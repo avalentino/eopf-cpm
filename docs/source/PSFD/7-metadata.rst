@@ -1,6 +1,5 @@
 .. _psfd_metadata:
 
-
 **********************************************
 7 Metadata Representation in EOPF Product
 **********************************************
@@ -15,7 +14,7 @@ not directly related to catalogue collections, like the sensor status informatio
 The processing history shall contain relevant information on the processing steps
 performed to result the current product.
 
-The “global” attributes section is implemented using an extension to the
+The **global** attributes section is implemented using an extension to the
 STAC standard that suits the data model of the legacy XFDU
 implementation. The additional metadata follows a format closely related
 to STAC (aiming at being considered as an official extension to the
@@ -29,7 +28,7 @@ product looks like.
 Metadata storage in EOPF data shall be based on the SpatioTemporal Asset
 Catalogue (STAC) standard for general geospatial information data. The
 basic entities of STAC are derived from the well-known GeoJSON standard
-using the “foreign member” extension mechanism, so that each STAC
+using the **foreign member** extension mechanism, so that each STAC
 element is also a valid GeoJSON element. All specifications, JSON
 schema, examples, and generic code to test metadata conformity are
 stored on a public Github repository
@@ -102,36 +101,47 @@ Table 7‑1-1-1: STAC Item elements
    * - Name
      - Example
      - Comment
+     - Req.
    * - type
      - Feature
      - constant
+     - Mandatory
    * - stac_version
      - 1.1.0
      - STAC version
+     - Mandatory
    * - stac_extensions
-     - EOPF extension TBD (draft version available at https://github.com/CS-SI/eopf-stac-extension)
+     - https://stac-extensions.github.io/eopf/v1.2.0/schema.json
      - links to extensions used in the item, including eopf extension
+     - Mandatory
    * - id
      - S03OLCEFR_2023…
      - EOPF product name without format extension
+     - Mandatory
    * - collection
      - C002
      - (re)processing collection or baseline identification
+     - Optional
    * - geometry
      - GeoJSON polygon
      - from GML representation or from lon/lat data
+     - Optional
    * - bbox
      - GeoJSON bounding box
      - from GML polygon or from lon/lat data
+     - Optional
    * - properties
-     - ...
+     - -
      - container for further data fields (see below)
+     - Mandatory
    * - links
      - “links” : []
      - only reference to self
+     - Mandatory
    * - assets
      - “assets” : {}
      - list of downloadable components, can be empty
+     - Mandatory
 
 
 
@@ -156,16 +166,15 @@ from GML to GeoJSON. Here is an example:
 
 .. code-block:: json
 
-   "geometry": {
-   "type": "Polygon",
-   "coordinates": [
-    [
-    -65.2022,
-    -13.2254
-    ],
-    ]
-   }
-
+    {
+       "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+                -65.2022,
+                -13.225
+            ]
+       }
+    }
 
 
 The coordinate values are longitude and latitude or easting and
@@ -183,12 +192,14 @@ Here is an example:
 
 .. code-block:: json
 
-   "bbox": [
-    -71.6733,
-    -13.2254,
-    -60.4992,
-    19.1747
-   ]
+    {
+       "bbox": [
+            -71.6733,
+            -13.2254,
+            -60.4992,
+            19.1747
+       ]
+    }
 
 
 
@@ -213,6 +224,7 @@ object. All tags marked with ER, ES or EO are part of the EOPF extension.
 
 Table 7‑1-1-2: STAC properties and EOPF extension
 
+
 .. list-table:: STAC properties and EOPF extension
    :widths: 20 20 40 5
    :header-rows: 1
@@ -220,51 +232,67 @@ Table 7‑1-1-2: STAC properties and EOPF extension
    * - Name
      - Example
      - Comment
+     - Req.
    * - datetime
      - 2016-03-29T08:46:52.000000Z
      - set to the middle of the start and stop times of the acquisition
+     - Mandatory
    * - start_datetime
      - 2016-03-29T08:45:22.000000Z
      - required field to be set
+     - Mandatory
    * - end_datetime
      - 2016-03-29T08:48:22.399810Z
      - required field to be set
+     - Mandatory
    * - created
      - 2016-03-30T14:58:46.000000Z
      - ISO 8601 date
+     - Mandatory
    * - updated
      - 2016-03-30T14:58:46.000000Z
      - ISO 8601 date
+     - Optional
    * - platform
      - sentinel-3b
      - required field to be set
+     - Mandatory
    * - instruments
      - ["slstr","olci","synergy"]
      - required field to be set
+     - Mandatory
    * - constellation
      - sentinel-3
      - STAC constellation key
+     - Mandatory
    * - mission
      - copernicus
      - STAC mission key
+     - Mandatory
    * - providers
      - list of data providers
      - STAC providers key
+     - Optional
    * - gsd
      - 270
      - ground sample distance in m
+     - Optional
    * - eopf:datatake_id
      - 208100
      - unique acquisition identifier for Sentinel-1
+     - Optional
    * - eopf:datastrip_id
      - 208100
      - unique acquisition identifier for Sentinel-2
+     - Optional
    * - eopf:instrument_mode
      - VIC
      - instrument mode
+     - Optional
    * - eopf:origin_datetime
      - 2020-04-30T19:51:46.000000Z
      - timestamp of the availability of all CADU data on the CADIP/XBIP
+     - Optional
 
 
 A **datetime** field is required to be present by STAC specification. As for
@@ -351,7 +379,7 @@ If it is not provided, the EOPF-CPM considers an EOProduct by default.
 Table 7-1-2-a: Additional metadata attributes
 
 .. list-table:: EOPF other_metadata
-   :widths: 20 20 40 5
+   :widths: 20 20 40
    :header-rows: 1
 
    * - Name
@@ -401,7 +429,7 @@ configurations (e.g. the tandem phase of Sentinel-3).
 Table 7-1-2-b: data_information structure
 
 .. list-table:: data_information structure
-   :widths: 20 20 40 5
+   :widths: 20 20 40
    :header-rows: 1
 
    * - Name
@@ -449,7 +477,7 @@ the measurement raster.
 Table 7-1-2-c: band_description structure
 
 .. list-table:: band_description structure
-   :widths: 20 20 40 5
+   :widths: 20 20 40
    :header-rows: 1
 
    * - Name
@@ -508,7 +536,7 @@ It also provides attributes concerning the spectral sensor.
 Table 7-1-2-d: orbit_ephemeris structure
 
 .. list-table:: orbit_ephemeris structure
-   :widths: 20 20 40 5
+   :widths: 20 20 40
    :header-rows: 1
 
    * - Name
@@ -531,15 +559,13 @@ Table 7-1-2-d: orbit_ephemeris structure
      - orbit state vector velocity
 
 
-
-
 **orbit_ephemeris** is a structure with time in different calendar systems
 and position and velocity vectors.
 
 Table 7-1-2-e: position or velocity structure inside the orbit_ephemeris
 
 .. list-table:: position or velocity structure
-   :widths: 10 20 5
+   :widths: 10 20
    :header-rows: 1
 
    * - Name
@@ -559,7 +585,7 @@ in a cartesian coordinate system.
 Table 7-1-2-f: product_unit structure
 
 .. list-table:: product_unit structure
-   :widths: 20 20 40 5
+   :widths: 20 20 40
    :header-rows: 1
 
    * - Name
@@ -586,7 +612,7 @@ of the processing frame.
 Table 7-1-2-g: meteo structure
 
 .. list-table:: meteo structure
-   :widths: 20 20 40 5
+   :widths: 20 20 40
    :header-rows: 1
 
    * - Name
@@ -690,22 +716,23 @@ Figure 7‑1-4 depics a PHE example.
 .. code-block:: json
 
    {
-    'type': "object"
-    'processor': 'IPF-OL-2',
-    'version': '06.18',
-    'facility': 'ACRI-Land Reprocessing Centre 1 [LR1]',
-    'time': '2024-11-22T06:26:03.862902Z',
-    'inputs': ['S3A_OL_1_ERR____20230512T013319_20230512T013619_20241010T102724_0179_098_345______LR1_D_NR_003.SEN3',
-    'S3IPF PDS 004.2 - i2r4 - Product Data Format Specification - OLCI Level 2 Land'],
-    'outputs': ['S3A_OL_2_LRR____20230512T013319_20230512T013619_20241122T062431_0179_098_345______LR1_D_NR_002.SEN3'],
-    'adfs': ['S3A_OL_2_PCP_AX_20160216T000000_20991231T235959_20210628T120000___________________MPC_O_AL_003.SEN3',
-     'S3A_OL_2_PPP_AX_20160216T000000_20991231T235959_20170609T120000___________________MPC_O_AL_005.SEN3',
-     'S3A_OL_2_WVP_AX_20160216T000000_20991231T235959_20170113T120000___________________MPC_O_AL_003.SEN3',
-     'S3A_OL_2_ACP_AX_20160216T000000_20991231T235959_20191023T120000___________________MPC_O_AL_005.SEN3',
-     'S3A_OL_2_OCP_AX_20160216T000000_20991231T235959_20191023T120000___________________MPC_O_AL_005.SEN3',
-     'S3A_OL_2_VGP_AX_20160216T000000_20991231T235959_20210628T120000___________________MPC_O_AL_005.SEN3',
-     'S3A_OL_2_CLP_AX_20160216T000000_20991231T235959_20170210T120000___________________MPC_O_AL_003.SEN3',
-     'S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3']}]}
+    "type": "object",
+    "processor": "IPF-OL-2",
+    "version": "06.18",
+    "facility": "ACRI-Land Reprocessing Centre 1 [LR1]",
+    "time": "2024-11-22T06:26:03.862902Z",
+    "inputs": ["S3A_OL_1_ERR____20230512T013319_20230512T013619_20241010T102724_0179_098_345______LR1_D_NR_003.SEN3",
+    "S3IPF PDS 004.2 - i2r4 - Product Data Format Specification - OLCI Level 2 Land"],
+    "outputs": ["S3A_OL_2_LRR____20230512T013319_20230512T013619_20241122T062431_0179_098_345______LR1_D_NR_002.SEN3"],
+    "adfs": ["S3A_OL_2_PCP_AX_20160216T000000_20991231T235959_20210628T120000___________________MPC_O_AL_003.SEN3",
+     "S3A_OL_2_PPP_AX_20160216T000000_20991231T235959_20170609T120000___________________MPC_O_AL_005.SEN3",
+     "S3A_OL_2_WVP_AX_20160216T000000_20991231T235959_20170113T120000___________________MPC_O_AL_003.SEN3",
+     "S3A_OL_2_ACP_AX_20160216T000000_20991231T235959_20191023T120000___________________MPC_O_AL_005.SEN3",
+     "S3A_OL_2_OCP_AX_20160216T000000_20991231T235959_20191023T120000___________________MPC_O_AL_005.SEN3",
+     "S3A_OL_2_VGP_AX_20160216T000000_20991231T235959_20210628T120000___________________MPC_O_AL_005.SEN3",
+     "S3A_OL_2_CLP_AX_20160216T000000_20991231T235959_20170210T120000___________________MPC_O_AL_003.SEN3",
+     "S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3"
+    ]
    }
 
 Each PHE shall be placed in an array of PHE specific for each processing history level (PHL). The array is to be sorted
@@ -716,9 +743,9 @@ Figure 7‑1-5 presents the json schema of the **processing history level**, fur
 .. code-block:: json
 
    {
-    'type': "array",
-    'items': {
-       'type': "PHE_Type",
+    "type": "array",
+    "items": {
+       "type": "PHE_Type"
     }
    }
 
@@ -728,32 +755,32 @@ Figure 7‑1-6 depics a PHL example.
 
    [
     {
-     'processor': 'IPF-0',
-     'version': '06.15',
-     'facility': 'ACRI-ST-S3A Processing Service [PS1]',
-     'time': '2023-05-12T03:17:48.044037Z',
-     'inputs': ['S3A_OL_0_EFR__G_20230512T013300_20230512T013500_20230512T031212_0120______________SVL_O_NR_OPE.ISIP',
-      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
-      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
-      'S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0'],
-     'outputs': ['S3A_OL_0_EFR____20230512T013242_20230512T013442_20230512T031740_0119_098_345______PS1_O_NR_002.SEN3'],
-     'adfs': ['S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
-      'S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
-      'S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3']
+     "processor": "IPF-0",
+     "version": "06.15",
+     "facility": "ACRI-ST-S3A Processing Service [PS1]",
+     "time": "2023-05-12T03:17:48.044037Z",
+     "inputs": ["S3A_OL_0_EFR__G_20230512T013300_20230512T013500_20230512T031212_0120______________SVL_O_NR_OPE.ISIP",
+      "S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3",
+      "S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3",
+      "S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0"],
+     "outputs": ["S3A_OL_0_EFR____20230512T013242_20230512T013442_20230512T031740_0119_098_345______PS1_O_NR_002.SEN3"],
+     "adfs": ["S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3",
+      "S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3",
+      "S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3"]
     },
     {
-     'processor': 'IPF-0',
-     'version': '06.15',
-     'facility': 'ACRI-ST-S3A Processing Service [PS1]',
-     'time': '2023-05-12T03:17:52.196146Z',
-     'inputs': ['S3A_OL_0_EFR__G_20230512T013500_20230512T013700_20230512T031214_0120______________SVL_O_NR_OPE.ISIP',
-      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
-      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
-      'S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0'],
-     'outputs': ['S3A_OL_0_EFR____20230512T013442_20230512T013642_20230512T031744_0119_098_345______PS1_O_NR_002.SEN3'],
-     'adfs': ['S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
-      'S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
-      'S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3']
+     "processor": "IPF-0",
+     "version": "06.15",
+     "facility": "ACRI-ST-S3A Processing Service [PS1]",
+     "time": "2023-05-12T03:17:52.196146Z",
+     "inputs": ["S3A_OL_0_EFR__G_20230512T013500_20230512T013700_20230512T031214_0120______________SVL_O_NR_OPE.ISIP",
+      "S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3",
+      "S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3",
+      "S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0"],
+     "outputs": ["S3A_OL_0_EFR____20230512T013442_20230512T013642_20230512T031744_0119_098_345______PS1_O_NR_002.SEN3"],
+     "adfs": ["S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3",
+      "S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3",
+      "S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3"]
     }
    ]
 
@@ -769,13 +796,15 @@ Figure 7‑1-7 presents the JSON schema of the **processing history**.
 .. code-block:: json
 
    {
-    'type': "object",
-    'Level-0... Product': {"type": PHL_Type},
-    'Level-1... Product': {"type": PHL_Type},
-    'Level-2... Product': {"type": PHL_Type},
+    "type": "object",
+    "Level-0... Product": {"type": "PHL_Type"},
+    "Level-1... Product": {"type": "PHL_Type"},
+    "Level-2... Product": {"type": "PHL_Type"}
    }
 
 Figure 7‑1-8: presents the JSON schema for the detailed processing history
+
+.. code-block:: json
 
    {
     "type": "object",
@@ -811,8 +840,7 @@ Figure 7‑1-8: presents the JSON schema for the detailed processing history
           "execution_parameters": { "type": "object" },
           "case_specific": { "type": ["object", "array", "string"] }
        }
-    },
-    ...
+    }
    }
 
 

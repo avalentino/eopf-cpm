@@ -653,7 +653,7 @@ wheels = [
 
 [[package]]
 name = "dask"
-version = "2024.12.1"
+version = "2025.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -664,9 +664,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "toolz" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b6/19/1d1e57c0fa24dfd241bbec46d4b70c37ec15e8071a7e06d43d327c8dafbb/dask-2024.12.1.tar.gz", hash = "sha256:bac809af21c2dd7eb06827bccbfc612504f3ee6435580e548af912828f823195", size = 10693689, upload-time = "2024-12-17T20:26:53.546Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/00/cbb7cb07742955dfe77368aa40725d7000414a8a49f415ba40c5a4379ba9/dask-2025.7.0.tar.gz", hash = "sha256:c3a0d4e78882e85ea81dbc71e6459713e45676e2d17e776c2f3f19848039e4cf", size = 10972242, upload-time = "2025-07-14T20:03:42.701Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6d/5a/cdc78a77bb1c7290fd1ccfe6001437f99a2af63e28343299abd09336236e/dask-2024.12.1-py3-none-any.whl", hash = "sha256:1f32acddf1a6994e3af6734756f0a92467c47050bc29f3555bb9b140420e8e19", size = 1269300, upload-time = "2024-12-17T20:26:41.118Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/f9/3e04725358c17329652da8c1b2dbd88de723f3dc78bf52ca6d28d52c9279/dask-2025.7.0-py3-none-any.whl", hash = "sha256:073c29c4e99c2400a39a8a67874f35c1d15bf7af9ae3d0c30af3c7c1199f24ae", size = 1475117, upload-time = "2025-07-14T20:03:33.095Z" },
 ]
 
 [package.optional-dependencies]
@@ -674,31 +674,17 @@ array = [
     { name = "numpy" },
 ]
 dataframe = [
-    { name = "dask-expr" },
     { name = "numpy" },
     { name = "pandas" },
+    { name = "pyarrow" },
 ]
 distributed = [
     { name = "distributed" },
 ]
 
 [[package]]
-name = "dask-expr"
-version = "1.1.21"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "dask" },
-    { name = "pandas" },
-    { name = "pyarrow" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e2/d3/50af8a5826231a804b0286704ed7be494d685337e159bf600cb396fcfcf9/dask_expr-1.1.21.tar.gz", hash = "sha256:eb45de8e6fea1ce2608a431b4e03a484592defb1796665530c91386ffac581d3", size = 223929, upload-time = "2024-12-17T20:26:49.519Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/99/60c73ccb5a272ff396bc766bfa3c9caa71484424983f0334070263a16581/dask_expr-1.1.21-py3-none-any.whl", hash = "sha256:2c2a9a0b0e66b26cf918679988f97e947bc936544f3a106102055adb9a9edeba", size = 244297, upload-time = "2024-12-17T20:26:47.647Z" },
-]
-
-[[package]]
 name = "dask-gateway"
-version = "2024.1.0"
+version = "2025.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -708,9 +694,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tornado" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/66/f7/481546ba908de470ee0c805a514aaa763fa2027170a8f50af67b84d1a48c/dask-gateway-2024.1.0.tar.gz", hash = "sha256:b9f14dcc63780ac60ae2d2cb15a1bb01318758f831ff97128677e6dcade2e7c4", size = 22257, upload-time = "2024-01-16T08:43:05.784Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/0f/c5761fbc64db0174c1f3b17def81461ca2953c6c89b1b5d75ecfb9c42d5d/dask_gateway-2025.4.0.tar.gz", hash = "sha256:de9f880e909c6af6e369f94da8849bcca6cc18691cfd1ade2a83a796ed1c6b82", size = 20634, upload-time = "2025-04-10T14:46:28.13Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/20/1e1a37251ac66334059cda78112492d0113d5a7f7ca55a8b6f4ee1cd95f0/dask_gateway-2024.1.0-py3-none-any.whl", hash = "sha256:4bd362e8ca01c71d3417259fb239f5baa5b02fb36dd7e6bebbf9cc4344aa3f95", size = 24141, upload-time = "2024-01-16T08:43:03.413Z" },
+    { url = "https://files.pythonhosted.org/packages/72/8a/7214b7c38d2b3d07b51562e6ff11260e2bdb3eb26e32a2372494829b8728/dask_gateway-2025.4.0-py3-none-any.whl", hash = "sha256:2bd30f7ee0b771d3f7e03710fc63b0e5a2ece5a1c1da10b361959f86ccb7475c", size = 24700, upload-time = "2025-04-10T14:46:27.059Z" },
 ]
 
 [[package]]
@@ -818,7 +804,7 @@ wheels = [
 
 [[package]]
 name = "distributed"
-version = "2024.12.1"
+version = "2025.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -837,9 +823,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "zict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/67/ce/0ca6d4e1da90f5b3af135b3abbf0487b2602d046cc090b793869928880b5/distributed-2024.12.1.tar.gz", hash = "sha256:438aa3ae48bfac9c2bb2ad03f9d47899286f9cb3db8a627b3b8c0de9e26f53dd", size = 1115786, upload-time = "2024-12-17T20:26:47.227Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d4/df/4974e669d5c166fddc5e39c8e2dcde41fd90c7568e205f7bf861dc49b66c/distributed-2025.7.0.tar.gz", hash = "sha256:5f8ec20d3cdfb286452831c6f9ebee84527e9323256c20dd2938d9c6e62c5c18", size = 1108454, upload-time = "2025-07-14T20:03:33.842Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/90/82171cc7fe1c6d10bac57587c7ac012be80412ad06ef8c4952c5f067f869/distributed-2024.12.1-py3-none-any.whl", hash = "sha256:87e31abaa0ee3dc517b44fec4993d4b5d92257f926a8d2a12d52c005227154e7", size = 1022935, upload-time = "2024-12-17T20:26:42.471Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/dc/9f033526ed98b65cda8adbd10b6eeeca0659203f67bd3e065ce172008887/distributed-2025.7.0-py3-none-any.whl", hash = "sha256:51b74526c2bee409ca968ee5532c79de1c1a1713664f5ccf90bdd81f17cfdc73", size = 1015142, upload-time = "2025-07-14T20:03:30.834Z" },
 ]
 
 [[package]]
@@ -1095,13 +1081,13 @@ requires-dist = [
     { name = "click", specifier = ">=8,<9" },
     { name = "configparser", specifier = ">=7,<8" },
     { name = "dacite", specifier = ">=1,<2" },
-    { name = "dask", extras = ["array"], specifier = ">=2024,<2025" },
-    { name = "dask", extras = ["distributed"], specifier = ">=2024,<2025" },
-    { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024,<2025" },
-    { name = "dask-image", specifier = ">=2024,<2025" },
+    { name = "dask", extras = ["array"], specifier = ">=2024,<2026" },
+    { name = "dask", extras = ["distributed"], specifier = ">=2024,<2026" },
+    { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024,<2026" },
+    { name = "dask-image", specifier = ">=2024,<2026" },
     { name = "dask-jobqueue", marker = "extra == 'cluster-plugin'", specifier = ">=0,<1" },
     { name = "deepdiff", specifier = ">=8.6.1,<9" },
-    { name = "distributed", specifier = ">=2024,<2025" },
+    { name = "distributed", specifier = ">=2024,<2026" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2,<3" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'doc'" },

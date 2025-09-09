@@ -26,10 +26,10 @@ dependencies = [
         "Jinja2 >=3, <4",
         "beautifulsoup4 >=4, <5",
         "dacite >=1, <2",
-        "dask[distributed] >=2024, <2025",
-        "dask[array] >=2024, <2025",
-        "dask_image >=2024, <2025",
-        "distributed >=2024, <2025",
+        "dask[distributed] >=2024, <2026",
+        "dask[array] >=2024, <2026",
+        "dask_image >=2024, <2026",
+        "distributed >=2024, <2026",
         "xarray >=2024, <2026",
         "netcdf4 >=1, <2",
         "numpy >=2, <3",
@@ -71,7 +71,7 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 [project.optional-dependencies]
 cluster-plugin = [
     "dask-jobqueue >=0, <1",
-    "dask-gateway >=2024, <2025",
+    "dask-gateway >=2024, <2026",
 ]
 tests = [
     "pytest >=7, <8",

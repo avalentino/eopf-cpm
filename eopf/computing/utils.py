@@ -39,7 +39,7 @@ from eopf.product.eo_variable import EOVariable
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
-    """Processing unit responsible of extracting of the region of interest to be processed"""
+    """Processing unit responsible for extracting of the region of interest to be processed"""
 
     @staticmethod
     def get_available_modes() -> List[str]:
@@ -56,7 +56,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
         adfs: Optional[MappingAuxiliary] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Processing unit implementation method for ROI filtering.
         EOContainers are not allowed
@@ -97,7 +97,7 @@ class EORechunkingUnit(EOProcessingUnit):
         adfs: Optional[MappingAuxiliary] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
@@ -179,7 +179,7 @@ class EOConstantUnit(EOProcessingUnit):
         adfs: Optional[MappingAuxiliary] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Add a new variable with the given name to an EOProduct
         EOContainer are not allowed

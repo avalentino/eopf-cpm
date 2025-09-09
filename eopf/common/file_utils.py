@@ -23,7 +23,6 @@ import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
 from typing import Any, MutableMapping, Self, Tuple, Union, cast
-from warnings import warn
 
 import fsspec
 import s3fs
@@ -725,99 +724,3 @@ def load_yaml_file(yaml_path: Union[str, AnyPath]) -> Any:
     with yaml_path.open() as yaml_file:
         yaml_data = yaml.safe_load(yaml_file)
         return yaml_data
-
-
-def exists(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
-    """
-    Test if url exist
-    Parameters
-    ----------
-    url
-    storage_options
-
-    Returns
-    -------
-
-    """
-    warn("exist() is deprecated, use Anypath instead", DeprecationWarning)
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.exists(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.exists(url_stripped)
-        except FileNotFoundError:
-            return False
-
-
-def is_dir(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
-    """
-    Test if the url is a dir (warning on S3)
-    Parameters
-    ----------
-    url
-    storage_options
-
-    Returns
-    -------
-
-    """
-    warn("is_dir() is deprecated, use Anypath instead", DeprecationWarning)
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.isdir(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.isdir(url_stripped)
-        except FileNotFoundError:
-            return False
-
-
-def is_file(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
-    """
-    Test if is a file
-    Parameters
-    ----------
-    url
-    storage_options
-
-    Returns
-    -------
-
-    """
-    warn("is_file() is deprecated, use Anypath instead", DeprecationWarning)
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.isfile(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.isfile(url_stripped)
-        except FileNotFoundError:
-            return False

@@ -461,6 +461,13 @@ def S3_L0_SL_ZARR(request):
 
 
 # ############# S1 ##############
+@pytest.fixture
+def FAKE_S1_IW_SLC(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S1A_IW_SLC__1SDV_20240926T060410_20240926T060432_055832_06D2A3_30C8.SAFE",
+    )
 
 
 @glob_fixture("S1?*_GRD?_1*.SAFE")
@@ -524,6 +531,15 @@ def S1_SM_OCN_ZIP(request):
 
 
 # ############# S2 ##############
+@pytest.fixture
+def FAKE_S2_MSIL0(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S2B_OPER_MSI_L0__DS_2BPS_20221223T230531_S20221223T220352_N05.09",
+    )
+
+
 @glob_fixture("S2*_MSIL1C*.SAFE")
 def S2_MSIL1C(request):
     """Path to a S2 MSIL1C LEVEL 1 product"""

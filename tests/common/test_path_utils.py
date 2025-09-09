@@ -21,3 +21,29 @@ from eopf.common import path_utils
 def test_join_path():
     assert path_utils.join_path("truc", "machin") == "truc/machin"
     assert path_utils.join_path("truc", "machin", sep=":") == "truc:machin"
+
+
+@pytest.mark.unit
+def test_regex_path_append():
+    assert path_utils.regex_path_append("truc", "/machin") == "truc/machin"
+    assert path_utils.regex_path_append(None, "machin") == "machin"
+    assert path_utils.regex_path_append("truc", None) == "truc"
+    assert path_utils.regex_path_append("truc/", "/machin") == "truc/machin"
+
+
+@pytest.mark.unit
+def test_remove_specific_extension():
+    assert (
+        path_utils.remove_specific_extensions(
+            "truc.zarr.truc.bidule",
+            [
+                ".bidule",
+            ],
+        )
+        == "truc.zarr.truc"
+    )
+
+
+@pytest.mark.unit
+def test_add_extension():
+    assert path_utils.add_extension("machin", ".zarrt") == "machin.zarrt"

@@ -205,16 +205,18 @@ To use the logging configuration you previously created, apply the following ste
 
     .. code-block:: json
 
-        "loggers": {
-            "proto_s2_msi": {
-                "handlers": ["console"],
-                "level" : "INFO",
-                "propagate" : 1
-            },
-            "proto_s2_msi.radiometric": {
-                "handlers": ["console"],
-                "level" : "INFO",
-                "propagate" : 1
+        {
+            "loggers": {
+                "proto_s2_msi": {
+                    "handlers": ["console"],
+                    "level" : "INFO",
+                    "propagate" : 1
+                },
+                "proto_s2_msi.radiometric": {
+                    "handlers": ["console"],
+                    "level" : "INFO",
+                    "propagate" : 1
+                }
             }
         }
 

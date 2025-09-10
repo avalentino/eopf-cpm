@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+logging_parser.py
+
+parser for the logging section of triggering file
+
+
+"""
 import os.path
 from typing import Any
 
@@ -19,6 +26,10 @@ from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
 class EOLoggingConfParser(EOTriggeringKeyParser):
+    """
+    Logging section parser
+    """
+
     KEY: str = "logging"
     OPTIONAL: bool = True
     DEFAULT: list[str] = []

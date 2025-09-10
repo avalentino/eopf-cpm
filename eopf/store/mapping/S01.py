@@ -145,14 +145,7 @@ def build_gcp_variables(
     from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
     """
 
-    # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
-    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.data.sizes["grid_point"])]
-    for coord_name, coord_values in gcp.data.coords.items():
-        for idx, v in enumerate(coord_values.values):
-            geolocation_grid_points[idx].update({coord_name: v})
-    for var_name, var_values in gcp.data.items():
-        for idx, v in enumerate(var_values.values):
-            geolocation_grid_points[idx].update({var_name: v})
+    geolocation_grid_points = _generate_geolocation_grid(gcp)
 
     azimuth_time_sel = []
     range_coord_sel = []
@@ -204,6 +197,18 @@ def build_gcp_variables(
                 attrs=gcp.attrs,
             ),
         )
+
+
+def _generate_geolocation_grid(gcp: EOGroup) -> List[Dict[str, Any]]:
+    # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
+    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.data.sizes["grid_point"])]
+    for coord_name, coord_values in gcp.data.coords.items():
+        for idx, v in enumerate(coord_values.values):
+            geolocation_grid_points[idx].update({coord_name: v})
+    for var_name, var_values in gcp.data.items():
+        for idx, v in enumerate(var_values.values):
+            geolocation_grid_points[idx].update({var_name: v})
+    return geolocation_grid_points
 
 
 def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]) -> None:
@@ -259,7 +264,6 @@ class S01GRHSafeFinalize(EOSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 GRD products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01GRHSafeFinalize"
        }
     """
@@ -282,15 +286,17 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "processing_history": processing_history,
             }
             product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
                 "range_pixel_spacing"
@@ -342,7 +348,6 @@ class S01OCNSafeFinalize(EOSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 OCN products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01OCNSafeFinalize"
        }
     """
@@ -366,13 +371,15 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         # duplicate and merge attributes into subproducts
         for _, category in container.items():
             for _, product in category.items():
                 product_attrs = {
-                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                    "processing_history": processing_history,
                 }
                 product.attrs = product_attrs
 
@@ -382,7 +389,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 SLC products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01SLCSafeFinalize"
        }
     """
@@ -406,15 +412,17 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "processing_history": processing_history,
             }
             product.attrs = product_attrs
 
@@ -455,7 +463,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 SLC TOPSAR products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01SXWSLCSafeFinalize"
        }
     """
@@ -488,10 +495,42 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             **eop_kwargs,
         )
 
+        # Extract the container data
+        container_data = S01SXWSLCSafeFinalize._extract_container_data(container)
+
+        # empty the eocontainer
+        container_keys = list(container.keys())
+        for product_name in container_keys:
+            del container[product_name]
+
+        # rebuild eocontainer
+        for product_burst_name, product_burst_data in container_data.items():
+            product = EOProduct(name=product_burst_name)
+            product.attrs = product_burst_data["attributes"]
+            for var_name, var in product_burst_data["measurements"].items():
+                product[f"measurements/{var_name}"] = var
+            for group_name, group in product_burst_data["conditions"].items():
+                for var_name, var in group.items():
+                    product[f"conditions/{group_name}/{var_name}"] = var
+            for group_name, group in product_burst_data["quality"].items():
+                for var_name, var in group.items():
+                    product[f"quality/{group_name}/{var_name}"] = var
+            container[product_burst_name] = product
+
+    @staticmethod
+    def _extract_container_data(container: EOContainer) -> Dict[str, Any]:
+        """
+        Extract the container data to further rebuild a new one
+        Parameters
+        ----------
+        container
+
+        Returns
+        -------
+
+        """
         logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
-
         container_data = {}
-
         for product_name, product in container.items():
 
             # split into bursts
@@ -556,22 +595,4 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
-
-        # empty eocontainer
-        container_keys = list(container.keys())
-        for product_name in container_keys:
-            del container[product_name]
-
-        # rebuild eocontainer
-        for product_burst_name, product_burst_data in container_data.items():
-            product = EOProduct(name=product_burst_name)
-            product.attrs = product_burst_data["attributes"]
-            for var_name, var in product_burst_data["measurements"].items():
-                product[f"measurements/{var_name}"] = var
-            for group_name, group in product_burst_data["conditions"].items():
-                for var_name, var in group.items():
-                    product[f"conditions/{group_name}/{var_name}"] = var
-            for group_name, group in product_burst_data["quality"].items():
-                for var_name, var in group.items():
-                    product[f"quality/{group_name}/{var_name}"] = var
-            container[product_burst_name] = product
+        return container_data

@@ -18,9 +18,9 @@ Dask resources configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
-within :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` using :py:func:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`.
+within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
 
-See :ref:`dask` to get the possibility to configure dask.
+See :ref:`dask_setup_eo_conf` to get the possibility to configure dask.
 
 If no dask configuration is provided it will use the default : local cluster using all CPUs.
 
@@ -90,14 +90,36 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 
-.. warning::
+The conversion supports conversion both from local and remote s3 storage, from SAFE/SEN3/zip legacy zip formats.
+However, some limitations apply:
+- For Sentinel-2 products on remote s3 storage, the convert function will download the product automatically in a temporary folder;
+due to current limitations of rasterio on reading large JP2000 from s3. Make sure enough space is available on your computer under /tmp/eopf_<>.
+- All products in zip format, either stored locally or on remote storage, will be decompressed in a temporary folder; due to limitations
+of reading various data formats from zip format. Make sure enough space is available on your computer under /tmp/eopf_<>.
 
-   Due to some current limitations a product on an s3 will first be downloaded in a temporary folder /tmp/eopf_<> so make sure to have enough space in it.
 
-.. note::
+For Sentinel-1 and Sentinel-3 products we provide the user the ability to read products directly from s3 storage, via direct_read parameter.
+Nevertheless, the parameter is set by default to False, as directly reading from s3 storage can result in longer conversion times.
+To demonstrate this, we have tested various product types' conversion from local storage, s3 storage with temporary download (indirect read),
+s3 direct read, and s3 indirect read from zip format; see table below for results. Note, the remote storage was located more than 1000km away
+from the computer carrying in the conversion. With indirect reading, the convert will first download and the product, under /tmp/eopf_<>,
+unzip if necessary and then carry the conversion starting from the local copies.
 
-   If you aim at reading/exploiting the whole product it is much more efficient to first download it
-   locally as the performance can be 5 to 10 times worst when reading from a slow s3.
+============== ====================== ========================= ====================== =========================
+ Product type   local convert (safe)   s3 indirect read (safe)   s3 direct read (safe)  s3 indirect read zipped
+============== ====================== ========================= ====================== =========================
+ S03OLCL0\_.    *24s                   58s                       136s                   na
+ S03SLSRBT      *340s                  351s                      559s                   413s
+ S03OLCLFR      9s                     *7s                       14s                    11s
+ S01SEWRAW      137s                   *134s                     614s                   251s
+ S01SSMGRD      *13s                   26s                       80s                    55s
+ S01SSMOCN      *6s                    10s                       24s                    8s
+============== ====================== ========================= ====================== =========================
+
+As one can see in the above table, directly reading from s3 storage takes up to 5 times longer; even slower than indirect reading a zipped product.
+Nevertheless, if the the remote s3 storage is located in the near vicinity of the conversion computer, i.e. same cluster, we expect the conversion
+times to be more favourable.
+
 
 In order to establish connection to an S3 bucket, you must provide credentials in python-like structure. (Dictionary)
 Passing the structure to convert method is performed by ``source_kwargs`` (if the source path is an s3 bucket) and

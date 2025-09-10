@@ -1,9 +1,10 @@
 # Example TOML Configuration File
 
 [general]
-title = "My Application"
+title = "EOPF-CPM"
 version = 1.0
 description = "An example configuration file with complex structures."
+facility = "CS-SopraSteria"
 
 [logging]
 level = "INFO"
@@ -26,8 +27,10 @@ create_mask = false
 cluster_type = "local"
 [dask_context.cluster_config]
 # Default to use only multi-process dask local cluster
-#threads_per_worker = 1
-n_workers = 1
+threads_per_worker = 1
+#n_workers = 1
+processes = true
+memory_limit = "4GiB"
 
 
 

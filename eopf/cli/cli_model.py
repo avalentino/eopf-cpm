@@ -12,15 +12,22 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_model.py
 
+CLI command to request/validate pydantic models
+
+
+"""
 
 from typing import Any, cast
 
 import click
 
-from eopf import EOProduct
+from eopf import EOProduct, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.product.eo_product_validation import (
     EOProductModel,
@@ -57,10 +64,7 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
     )
 
     @staticmethod
-    def callback_function(
-        source_path: str,
-        target_path: str,
-    ) -> Any:
+    def callback_function(source_path: str, target_path: str, *args: Any, **kwargs: Any) -> Any:
         """
 
         Parameters
@@ -76,6 +80,7 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger("eopf.cli.model_create")
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"Creating model for product {source_path} to {target_path}")
 
         try:
@@ -126,10 +131,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
     )
 
     @staticmethod
-    def callback_function(
-        source_path: str,
-        model_path: str,
-    ) -> Any:
+    def callback_function(source_path: str, model_path: str, *args: Any, **kwargs: Any) -> Any:
         """
 
         Parameters
@@ -175,7 +177,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         except Exception as e:
             logger.error("Error while validating product against model")
             logger.error(f"{e}")
-            return 1
+            raise ExceptionWithExitCode("Error while validating product against model", exit_code=1) from e
 
         return 0
 

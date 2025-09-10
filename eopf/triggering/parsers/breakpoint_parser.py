@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+breakpoint_parser.py
+
+parser for the breakpoint section of triggering file
+
+
+"""
 from typing import Any, Optional
 
 from eopf.triggering.general_utils import EOTriggeringKeyParser, parse_store_params
@@ -28,6 +35,17 @@ class EOBreakPointParser(EOTriggeringKeyParser):
     DEFAULT: Optional[EOBreakPointParserResult] = None
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
+        """
+        Parse the section
+        Parameters
+        ----------
+        data_to_parse : section loaded data
+        kwargs :
+
+        Returns
+        -------
+        EOBreakPointParserResult, list(errors)
+        """
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         if errors:
             return None, errors

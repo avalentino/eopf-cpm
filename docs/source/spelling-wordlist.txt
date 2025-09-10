@@ -1,5 +1,6 @@
 accessor
 accessors
+adapters
 addr
 adf
 adfs
@@ -90,16 +91,19 @@ da
 darkgreen
 darkorange
 dask
+daskcontext
 daskhub
 dataarray
 dataArray
 Dataarray
 DataArray
 Dataclass
+dataclass
 Datacube
 dataflow
 Datalake
 dataset
+datasize
 datastrip
 datatake
 datatree
@@ -116,6 +120,7 @@ Dockerfiles
 docstring
 docstrings
 Docusaurus
+dom
 downlink
 doxygen
 dtype
@@ -194,6 +199,7 @@ https
 hv
 IaC
 IMG
+impl
 info
 ini
 init
@@ -287,7 +293,10 @@ Onda
 onf
 optimize
 optimized
+orchestrator
 organizations
+organized
+organizing
 os
 osw
 oswPartitions
@@ -322,7 +331,10 @@ pstat
 PurePath
 py
 pybind
+Pydantic
+pydantic
 Pypi
+pypi
 pyproject
 pyrsistent
 pytest
@@ -362,7 +374,10 @@ sde
 sed
 segregator
 sel
+sentineltoolbox
 Serco
+serialization
+Serialization
 sha
 shortnames
 slstr
@@ -409,6 +424,7 @@ td
 th
 tiepoint
 tif
+timedeltas
 tmp
 toml
 tomli

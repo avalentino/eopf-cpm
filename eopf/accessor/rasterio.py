@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+rasterio.py
+
+EOAccessor implementation for rasterio data access
+
+"""
 import logging
 import os
 import pathlib
@@ -25,6 +31,7 @@ import rasterio
 import rioxarray
 import xarray
 
+from eopf import EOGroup, EOVariable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
@@ -64,7 +71,7 @@ class EORasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
+        self._raster: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset]] = None
 
     def __getitem__(self, key: str) -> Any:
         """
@@ -78,10 +85,7 @@ class EORasterIOAccessor(EOAccessor):
         The EOVariable and EOGroup of the data
 
         """
-        from eopf.product import EOGroup
-        from eopf.product.eo_variable import EOVariable
-
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         node = self._select_node(key)
         if isinstance(node, xarray.Variable):
@@ -100,7 +104,7 @@ class EORasterIOAccessor(EOAccessor):
         return group
 
     def __len__(self) -> int:
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         return 2
 
@@ -116,17 +120,13 @@ class EORasterIOAccessor(EOAccessor):
         -------
 
         """
-        from eopf.product.eo_variable import EOVariable
-
         if self._mode == "r":
             raise AccessorInvalidRequestError("This function is only available in writing mode")
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before accessing it")
 
         # only rasters should be written
         if isinstance(value, EOVariable) and len(value.dims) == 2:
-            import xarray
-
             # unscale values if they were scaled
             if self._mask_and_scale:
                 value.unscale()
@@ -138,10 +138,10 @@ class EORasterIOAccessor(EOAccessor):
 
     # do    cstr-coverage: inherited
     def close(self) -> None:
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         super().close()
-        self._ref = None
+        self._raster = None
 
     # docstr-coverage: inherited
     @property
@@ -194,11 +194,12 @@ class EORasterIOAccessor(EOAccessor):
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
         kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
+        # If no chunks specified only do one
         if chunk_sizes is None:
-            self._chunk_sizes = True
+            self._chunk_sizes = -1
         if self._mode == OpeningMode.OPEN:
             if self.url.islocal():
-                self._ref = rioxarray.open_rasterio(
+                self._raster = rioxarray.open_rasterio(
                     self.url.path,
                     chunks=self._chunk_sizes,  # type: ignore
                     **kwargs_args,
@@ -207,13 +208,16 @@ class EORasterIOAccessor(EOAccessor):
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
                 with self.url.open() as fsh:
-                    self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
-        else:
-            self._ref = True
+                    self._raster = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
+
         return self
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
+    def write_attrs(
+        self,
+        group_path: str,
+        attrs: Optional[MutableMapping[str, Any]] = None,
+    ) -> None:  # pragma: no cover
         raise NotImplementedError
 
     # docstr-coverage: inherited
@@ -222,32 +226,35 @@ class EORasterIOAccessor(EOAccessor):
         return pathlib.Path(file_path).suffix in [".tiff", ".tif", ".jp2"]
 
     def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
-        if self._ref is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self._raster_is_ok()
 
-        if isinstance(self._ref, (list, xarray.Dataset)):
-            raise NotImplementedError
+        if isinstance(self._raster, xarray.Variable) or isinstance(self._raster, xarray.DataArray):
+            if path in ["", "/"]:
+                return self._raster
 
-        if isinstance(self._ref, bool):
-            raise NotImplementedError
+            if path in [
+                "value",
+                "/value",
+            ]:
+                return self._raster.variable
 
-        if path in ["", "/"]:
-            return self._ref
-        if (isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)) and path in [
-            "value",
-            "/value",
-        ]:
-            return self._ref.variable
-
-        if any(path.startswith(key) for key in ["coordinates", "/coordinates"]):
-            path = path.partition("coordinates")[-1]
-            if not path:
-                return self._ref.coords
-            if path.startswith("/"):
-                path = path[1:]
-            if path in self._ref.coords:
-                return self._ref.coords[path].variable.to_base_variable()
+            if any(path.startswith(key) for key in ["coordinates", "/coordinates"]):
+                path = path.partition("coordinates")[-1]
+                if not path:
+                    return self._raster.coords
+                if path.startswith("/"):
+                    path = path[1:]
+                if path in self._raster.coords:
+                    return self._raster.coords[path].variable.to_base_variable()
         raise AccessorInvalidRequestError(f"Not able to fullfill the {path} request on {self.url}")
+
+    def _raster_is_ok(self) -> None:
+        if self._raster is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        if isinstance(self._raster, (list, xarray.Dataset)):
+            raise NotImplementedError
+        if isinstance(self._raster, bool):
+            raise NotImplementedError
 
 
 @EOAccessorFactory.register_accessor("multi_source_raster")
@@ -307,7 +314,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         try:
             self._source_order = kwargs["source_order"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}") from e
 
         if not self.urls:
             raise FileNotFoundError(self.urls)
@@ -336,8 +343,8 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
                 pad_width = []
                 pad_width.append([0, padded_shape - ndarray_list[0].shape])
                 return dask.array.pad(ndarray_list[0], pad_width, constant_values=np.nan)
-            else:  # has_only_zero_padding
-                return dask.array.concatenate(ndarray_list[0])
+            # has_only_zero_padding
+            return dask.array.concatenate(ndarray_list[0])
 
         pad_width_list = []
         has_only_zero_padding: bool = True
@@ -373,7 +380,6 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         ----------
         EOVariable
         """
-        from eopf.product import EOVariable
 
         ndarray = self._get_ndarray_from_stores()
         return EOVariable(data=ndarray)
@@ -415,7 +421,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             raise KeyError(f"{path} is not iterable")
         yield from ()
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -451,7 +457,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}") from e
         return self
 
     def _parse_xml_xpath(self, xml_xpath: str) -> str:
@@ -477,7 +483,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
             elem = xpath_list[0]
         except (StopIteration, IndexError) as e:
-            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}")
+            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}") from e
         return elem.text
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -497,8 +503,6 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         ----------
         EOVariable
         """
-        from eopf.product import EOVariable
-
         if self._folded_dimension_size_xpath is None:
             raise KeyError("Missing configuration parameter: dimension_to_fold")
 

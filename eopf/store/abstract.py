@@ -12,13 +12,19 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+abstract.py
+
+EOStore abstract classes
+
+"""
 import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type, Union
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, EOProduct
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
@@ -32,11 +38,9 @@ EOConfiguration().register_requested_parameter(
     description="Activate default mask and scale on product read/write",
 )
 
-
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_product import EOProduct
 
 
 class StorageStatus(enum.Enum):
@@ -166,7 +170,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         Since all variables are dask lazy loaded elements this should be fast
 
         """
-        ...
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
@@ -234,7 +237,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
-        ...
 
     @abstractmethod
     def is_product(self, path: str) -> bool:
@@ -255,7 +257,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
-        ...
 
     @property
     def is_listable(self) -> bool:
@@ -286,7 +287,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
-        ...
 
     @property
     def is_writeable(self) -> bool:
@@ -349,13 +349,14 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
         """
         file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        if file_fspath.exists():
-            return True
-        else:
-            return False
+        return file_fspath.exists()
 
 
 class EOReadOnlyStore(EOProductStore, ABC):
+    """
+    Read only store
+    """
+
     def __setitem__(self, k: str, v: "EOObject") -> None:
         raise NotImplementedError()
 

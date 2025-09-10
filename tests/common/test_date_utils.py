@@ -114,7 +114,7 @@ def test_get_datetime_from_yyyymmdd(datestr: str, result: datetime.datetime):
     [
         (
             datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
-            "UTC=2021-10-01T01:01:01",
+            "2021-10-01T01:01:01Z",
         ),
     ],
 )

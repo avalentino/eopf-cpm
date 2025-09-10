@@ -23,6 +23,7 @@ import pytest
 import zarr
 
 from eopf.common.file_utils import AnyPath, load_json_file, load_yaml_file
+from eopf.common.functions_utils import is_serializable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -94,7 +95,7 @@ def test_file_exists_s3(url, result):
 def test_any_path_get_s3(url, result):
     path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
     local_path = path_obj.get(recursive=True)
-    assert AnyPath.cast(local_path).exists() == result
+    assert local_path.exists() == result
 
 
 @pytest.mark.unit
@@ -564,8 +565,8 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
     local_path_dir = path_obj.get()
-    local_path_file = osp.join(local_path_dir, "attrs.json")
-    with open(local_path_file, "rb") as file_obj:
+    local_path_file = local_path_dir / "attrs.json"
+    with local_path_file.open("rb") as file_obj:
         data = file_obj.read()
 
     if platform.system() == "Windows":
@@ -579,7 +580,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     path_obj = AnyPath(full_path)
     local_path = path_obj.get(recursive=True)
     print(local_path)
-    print(AnyPath.cast(local_path).glob("*"))
+    print(local_path.glob("*"))
 
     # Missing file in Zip archive
     path_obj = AnyPath(full_path) / "this_file_doesnt_exist.txt"
@@ -754,3 +755,26 @@ def test_any_path_add():
 
     assert isinstance(result, AnyPath)
     assert result.path.endswith("file.txt")
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "path, options, protocols",
+    [
+        ("foo/bar/file.txt", {}, ["local"]),
+        ("s3://bucket/data", {}, ["s3"]),
+        ("s3:bucket/data", {}, ["s3"]),
+    ],
+    ids=["file", "s3", "s3_short"],
+)
+def test_any_path_is_serializable(path, options, protocols, EMBEDED_TEST_DATA_FOLDER):
+    """
+    Unit test for AnyPath.protocol_list()
+    """
+
+    clean_path = path.replace("EMBEDED_TEST_DATA_FOLDER", EMBEDED_TEST_DATA_FOLDER)
+
+    path_obj = AnyPath(clean_path, **options)
+
+    assert is_serializable(path_obj)

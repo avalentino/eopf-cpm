@@ -29,13 +29,16 @@ from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 from xarray.core.datatree import DataTree
 
-from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
+from eopf.common.constants import (
+    EOPF_CPM_PATH,
+    PROCESSING_HISTORY_PROCESSOR_FIELD,
+    OpeningMode,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
-    StoreMissingAttr,
 )
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
@@ -135,6 +138,78 @@ def product() -> EOProduct:
                 "b02_10m": "/measurements/reflectance/r10m/b02",
             }
     return product
+
+
+@pytest.fixture
+def product_bis() -> EOProduct:
+    with patch.object(FindFormatter, "format", return_value="test"):
+        with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
+
+            product_bis: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
+
+            product_bis.attrs["stac_discovery"] = {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
+                },
+            }
+
+            product_bis["measurements/group1"] = EOGroup(
+                "measurements/group1",
+                dims=("c1", "c2", "group2"),
+            )
+            product_bis["group0"] = EOGroup("group0")
+            product_bis.measurements["group1"]["variable_a"] = EOVariable("variable_a")
+
+            product_bis["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+            product_bis["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
+                "/measurements/group1/group2/variable_c",
+                np.array([[1, 2, 3], [4, 5, 6]]),
+                dims=("c1", "c2"),
+            )
+            product_bis.measurements.group1.group2.assign_dims(["c1"])
+
+            product_bis.measurements["group3/variable_e"] = EOVariable(
+                "group3/variable_e",
+                attrs={"long_name": "some long name"},
+            )
+            product_bis.measurements["group3/sgroup3/variable_f"] = EOVariable("group3/sgroup3/variable_f")
+
+            product_bis["measurements/group1/group2/variable_d"] = EOVariable(
+                "measurements/group1/group2/variable_d",
+                [[1, 2, 3, 4], [5, 7, 4, 8]],
+            )
+
+            product_bis["measurements"]["group1"]["group2b"] = EOGroup()
+            product_bis.measurements["group1"]["/measurements/group1/group2b/group3"] = EOGroup(
+                "/measurements/group1/group2b/group3",
+            )
+            product_bis["measurements/group1/group2b/group3b"] = EOGroup()
+
+            product_bis.attrs["stac_discovery"] = {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
+                },
+            }
+
+            product_bis.short_names = {
+                "b01_60m": "/measurements/reflectance/r60m/b01",
+                "b02_10m": "/measurements/reflectance/r10m/b02",
+            }
+    return product_bis
 
 
 @pytest.fixture
@@ -260,7 +335,7 @@ def test_get_getattr(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
-    assert product.get_default_file_name_no_extension() == "S02MSIL1C_20210101T010101_0000_B128_T134"
+    assert product.get_default_file_name_no_extension() == "S02MSIL1C_20210101T010101_0000_B128_T38E"
     assert not product.get_default_file_name_no_extension().endswith("_")
     assert product.get_default_file_name_no_extension(mission_specific="T248").endswith("_T248")
     product.mission_specific = "T248"
@@ -270,7 +345,7 @@ def test_get_default_file_name_no_extension(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension_error_case(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs).pop("stac_discovery"))
-    with pytest.raises(StoreMissingAttr):
+    with pytest.raises(InvalidProductError):
         new_prod.get_default_file_name_no_extension()
 
 
@@ -515,7 +590,13 @@ def test_product_must_have_mandatory_group():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },
@@ -1077,3 +1158,57 @@ def test_eoproduct_name(product):
     product.name = "test_product"
     assert product.name == "test_product"
     product.name = "product_name"
+
+
+@pytest.mark.unit
+def test_sort_processing_history(product):
+    attrs_with_unsorted_history = {
+        "stac_discovery": {},
+        "other_metadata": {},
+        "processing_history": {
+            "Level-1 Product": [
+                {
+                    "processor": "L1.2 processor",
+                    "version": "2.2",
+                    "facility": "ESA-ESRIN",
+                    "time": "2022-06-14T13:15:43.459284Z",
+                    "inputs": ["SXX_L1-1.SAFE"],
+                    "outputs": ["SXX_L1-2.SAFE"],
+                    "adfs": ["ADF_L1.SAFE"],
+                },
+                {
+                    "processor": "L1.1 processor",
+                    "version": "2.2",
+                    "facility": "ESA-ESRIN",
+                    "time": "2022-06-14T13:10:43.459284Z",
+                    "inputs": ["SXX_L0.SAFE"],
+                    "outputs": ["SXX_L1-1.SAFE"],
+                    "adfs": ["ADF_L1.SAFE"],
+                },
+            ],
+            "Level-0 Product": [
+                {
+                    "processor": "L0 processor",
+                    "version": "2.1",
+                    "facility": "ESA-ESRIN",
+                    "time": "2022-06-14T13:03:43.459284Z",
+                    "inputs": ["sat_data.SAFE"],
+                    "outputs": ["SXX_L0.SAFE"],
+                    "adfs": ["ADF_L0.SAFE"],
+                },
+            ],
+        },
+    }
+    prod_name = "test"
+    eop = EOProduct(prod_name, attrs=attrs_with_unsorted_history)
+    from eopf.common.history_utils import get_history
+
+    assert get_history(eop, 0, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L0 processor"
+    assert get_history(eop, 1, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.1 processor"
+    assert get_history(eop, 1, 1)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.2 processor"
+
+
+@pytest.mark.unit
+def test_product_equal(product, product_bis, product_deepcopy):
+    assert product.__eq__(product_bis)
+    assert product.__ne__(product_deepcopy)

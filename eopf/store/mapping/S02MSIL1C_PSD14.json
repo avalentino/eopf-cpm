@@ -2242,6 +2242,16 @@
             }
         },
         {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "MTD_MSIL1C.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL1C_template_path]>'}#@"
+            }
+        },
+        {
             "target_path": "attrs:/:other_metadata",
             "source_path": "MTD_MSIL1C.xml",
             "accessor_id": "xmlmetadata",
@@ -2309,7 +2319,7 @@
             "processing:software": "sentinel-2 level-1 processor",
             "processing:level": "Text(L1C)",
             "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
-            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
+            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
             "bands": [
                 {
                     "name": "Text(01)",
@@ -2433,7 +2443,7 @@
         "absolute_location_assessment_from_AOCS": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Absolute_Location)",
         "planimetric_stability_assessment_from_AOCS": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Planimetric_Stability)",
         "multispectral_registration_assessment": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Multi_Spectral_Registration)",
-        "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
+        "reflectance_correction_factor_from_the_Sun_Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
         "percentage_of_degraded_MSI_data": "to_float(n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE)",
         "spectral_band_of_reference": "is_optional(to_int(n1:General_Info/Product_Image_Characteristics/REFERENCE_BAND))",
         "band_description": {
@@ -2628,69 +2638,7 @@
                 "x_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV)",
                 "y_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV)"
             }
-        },
-        "history": [
-            {
-                "type": "Text(Raw Data)",
-                "output": "Text(Downlinked Stream)"
-            },
-            {
-                "type": "Text(Level-0 Product)",
-                "processor": "Text(L0)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": "Text(Downlinked Stream)",
-                "output": "Text(S2MSIL0__etc)"
-            },
-            {
-                "type": "Text(Level-1A Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)",
-                    "Level-0 Product": "Text(S2MSIL0__etc)"
-                },
-                "output": "Text(S2MSIL1A_etc)"
-            },
-            {
-                "type": "Text(Level-1B Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)",
-                    "Level-1A Product": "Text(S2MSIL1A_etc)"
-                },
-                "output": "Text(S2MSIL1B_etc)"
-            },
-            {
-                "type": "Text(Level-1C Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)",
-                    "Level-1B Product": "Text(S2MSIL1B_etc)"
-                },
-                "output": "Text(S2MSIL1C_etc)"
-            }
-        ]
+        }
     },
     "xml_mapping": {
         "namespace": {
@@ -2737,5 +2685,50 @@
     "MTD_TL_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S02MSIL1C_MTD_TL.xml"
+    },
+    "processing_history": {
+        "Level-0 Product": [
+            {
+                "processor": "Text(L0 processor)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "inputs": "Text(Downlinked Data)",
+                "outputs": "Text(S02MSIL0__etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1A Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                "inputs": "Text(S02MSIL0__etc)",
+                "outputs": "Text(S02MSIL1A_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1B Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                "inputs": "Text(S02MSIL1A_etc)",
+                "outputs": "Text(S02MSIL1B_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1C Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
+                "time": "n1:General_Info/Product_Info/GENERATION_TIME",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                "inputs": "Text(S02MSIL1B_etc)",
+                "outputs": "Text(S02MSIL1C_etc)"
+            }
+        ]
     }
 }

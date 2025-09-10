@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+netcdf_accessors.py
+
+NetCDF EOAccessor implementation
+
+"""
 import itertools
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
@@ -20,6 +26,7 @@ import kerchunk.hdf
 import numpy as np
 from netCDF4 import Dataset, Group, Variable
 
+from eopf import EOGroup
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.accessor.zarr import EOZarrAccessor
@@ -34,6 +41,7 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
     NetcdfIncompatibilityError,
 )
+from eopf.formatting import EOFormatterFactory
 from eopf.formatting.decorators import (
     formatable_method,
     reverse_formatable_method,
@@ -147,7 +155,7 @@ class EONetCDFAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
+        kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
         mode = OpeningMode.cast(mode)
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
@@ -184,7 +192,7 @@ class EONetCDFAccessor(EOAccessor):
         return self._sub_accessor.iter(path)
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         return self._sub_accessor.write_attrs(group_path, attrs)
@@ -282,15 +290,12 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
 
-        from eopf.product import EOVariable
-
         if key in self._ds.dimensions:
             dim = self._ds.dimensions[key]
 
-            eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)], **self._kwargs)
+            eov_dim = EOVariable(name=dim.name, data=list(range(dim.size)), **self._kwargs)
             return eov_dim
-        else:
-            raise KeyError(f"{key} not found in {self.url.path}")
+        raise KeyError(f"{key} not found in {self.url.path}")
 
     # docstr-coverage: inherited
     @reverse_formatable_method()
@@ -324,7 +329,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
 
         # open the netCDF dataset contained in the file
         local_path = self.url.get()
-        self._ds = Dataset(local_path, mode="r")
+        self._ds = Dataset(local_path.path, mode="r")
         return self
 
     # docstr-coverage: inherited
@@ -363,7 +368,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -392,63 +397,89 @@ class EONetCDFDAttrAccessor(EOAccessor):
         super().__init__(url, **kwargs)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
-        self.nc_attrs: Dict[str, Any] = dict()
+        self._attrs_mapping: Optional[Dict[str, Any]] = None
+        self.nc_attrs: Dict[str, Any] = {}
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> dict[str, Any]:
-        from eopf.formatting import EOFormatterFactory
+        """
+        Parse the netcdf attr dict to construct the output attribute dict
 
-        nc_retrieved_attrs: dict[str, Any] = dict()
+        Parameters
+        ----------
+        attrs_mapping : mapping between netcdf attr and variable attribute
+
+        Returns
+        -------
+
+        """
+        nc_retrieved_attrs: dict[str, Any] = {}
         # loop over the attrs defined in the mapping
 
-        for k in attrs_mapping:
+        for key, attrs_expr in attrs_mapping.items():
             # identify just the paths that should be reconverd from netcdf files
-            if isinstance(attrs_mapping[k], str) and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]:
-                # check if any formatter is applied
-                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
-                # retrieve the data
-                file, var = mapping_path.split(":")
-                file_path = self.url / file
-                local_path = file_path.get()
-                try:
-                    ds = Dataset(local_path, mode="r")
-                    if var in ds.variables:
-                        # retrieve data
-                        if isinstance(ds[var][0], str):
-                            data = ds[var][0]
-                        elif isinstance(ds[var][0], np.ma.core.MaskedConstant):
-                            data = ds[var][:].fill_value
-                        else:
-                            data = ds[var][0].tolist()
-
-                        # apply formatter if needed
-                        if formatter_name is not None and formatter is not None:
-                            nc_retrieved_attrs[k] = formatter.format(data)
-                        else:
-                            nc_retrieved_attrs[k] = data
-                    else:
-                        self.LOGGER.debug(f"Can not find {var} in {file_path}")
-                except Exception as err:
-                    raise AccessorError(f"Can not retrieve {attrs_mapping[k]} due to: {err}")
-                finally:
-                    ds.close()
-            elif isinstance(attrs_mapping[k], dict):
-                nc_attrs = self._parse_attr_dict(attrs_mapping[k])
-                if len(nc_attrs) > 0:
-                    nc_retrieved_attrs[k] = nc_attrs
-            else:
+            if isinstance(attrs_expr, str) and self.NETCDF_PATH_INDETIFIER in attrs_expr:
+                attr_value = self._parse_attr(attrs_expr)
+                if attr_value is not None:
+                    nc_retrieved_attrs[key] = attr_value
                 continue
+            if isinstance(attrs_expr, dict):
+                nc_attrs = self._parse_attr_dict(attrs_expr)
+                if len(nc_attrs) > 0:
+                    nc_retrieved_attrs[key] = nc_attrs
 
         return nc_retrieved_attrs
+
+    def _parse_attr(self, attr_expr: str) -> Any:
+        """
+
+        Parameters
+        ----------
+        attr_expr : contains the path to the netcdf file, the attribute name and possible formatters to the result
+        of the netcdf request
+
+        Returns
+        -------
+        formatted attribute or None if not founc
+        """
+        # check if any formatter is applied
+        formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attr_expr)
+        # retrieve the data
+        file, var = mapping_path.split(":")
+        file_path = self.url / file
+        local_path = file_path.get()
+        try:
+            ds = Dataset(local_path, mode="r")
+            if var in ds.variables:
+                # retrieve data
+                if isinstance(ds[var][0], str):
+                    data = ds[var][0]
+                elif isinstance(ds[var][0], np.ma.core.MaskedConstant):
+                    data = ds[var][:].fill_value
+                else:
+                    data = ds[var][0].tolist()
+
+                # apply formatter if needed
+                if formatter_name is not None and formatter is not None:
+                    return formatter.format(data)
+                return data
+            else:
+                self.LOGGER.debug(f"Can not find {var} in {file_path}")
+                return None
+        except Exception as err:
+            raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
+        finally:
+            ds.close()
 
     # docstr-coverage: inherited
     @unformatable_method()
     def __getitem__(self, key: str) -> "EOObject":
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
-        from eopf.product import EOGroup
-
-        self.nc_attrs = self._parse_attr_dict(self._attrs_mapping)
+        if self._attrs_mapping is not None:
+            self.nc_attrs = self._parse_attr_dict(self._attrs_mapping)
+        else:
+            self.nc_attrs = {}
         eog: EOGroup = EOGroup("product_metadata", attrs=self.nc_attrs)
         return eog
 
@@ -522,7 +553,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
@@ -569,20 +600,17 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
 
-        from eopf.product import EOGroup, EOVariable
-
         try:
             obj = self._select_node(key)
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
-            raise KeyError(e)
+            raise KeyError(e) from e
         attrs = decode_all_attrs(obj.__dict__)
         if isinstance(obj, (Dataset, Group)):
             return EOGroup(attrs=attrs)
-        else:
-            raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
-            # manually apply msk and scaling
-            # is equivalent to netcdf default mask_and_scale behaviour.
-            return raw_eovar
+        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
+        # manually apply msk and scaling
+        # is equivalent to netcdf default mask_and_scale behaviour.
+        return raw_eovar
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -596,8 +624,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
 
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        from eopf.product import EOGroup, EOVariable
-
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
@@ -719,11 +745,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
         try:
             # Type ignored because mode is expected to be as Literal[] by netcdf
             self._root = Dataset(local_path, self._mode.value.file_opening_mode, **kwargs)  # type: ignore
-        except PermissionError:
+        except PermissionError as err:
             if self.url.exists():
-                self._root = Dataset(local_path, mode="a", **kwargs)
+                self._root = Dataset(local_path.path, mode="a", **kwargs)
             else:
-                raise FileNotFoundError(self.url.path)
+                raise FileNotFoundError(self.url.path) from err
         self._root.set_auto_maskandscale(False)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
@@ -732,7 +758,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
     def write_attrs(
         self,
         group_path: str,
-        attrs: MutableMapping[str, Any] = {},
+        attrs: Optional[MutableMapping[str, Any]] = None,
         data_type: Any = int,
     ) -> None:
         """
@@ -746,9 +772,10 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         current_node = self._select_node(group_path)
-
-        conv_attr = encode_all_attrs(attrs)
-        current_node.setncatts(conv_attr)
+        used_attrs: MutableMapping[str, Any] = attrs if attrs is not None else {}
+        if attrs is not None:
+            conv_attr = encode_all_attrs(used_attrs)
+            current_node.setncatts(conv_attr)
 
     def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:  # type: ignore
         """Retrieve and return the netcdf4 object corresponding to the node at the given path
@@ -788,10 +815,10 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if value.dtype == np.dtype("bool"):
             return value.astype(np.uint8)
         # convert datetime to unix time float 32
-        elif value.dtype == np.dtype("datetime64[us]"):
+        if value.dtype == np.dtype("datetime64[us]"):
             return value.astype("datetime64[s]").astype(np.uint32)
         # convert complex numbers to real and imaginary parts
-        elif value.dtype == np.dtype("complex64"):
+        if value.dtype == np.dtype("complex64"):
             data_computed = value.data.compute()
             data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
             if hasattr(data_computed, "mask"):
@@ -802,8 +829,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             attrs["_ARRAY_DIMENSIONS"] += ("real_imag",)
             val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
             return val
-        else:
-            return value
+        return value
 
 
 @EOAccessorFactory.register_accessor("NcMetadata")
@@ -831,62 +857,70 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         super().__init__(url, **kwargs)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
-        self.nc_attrs: Dict[str, Any] = dict()
+        self._attrs_mapping: Optional[Dict[str, Any]] = None
+        self.nc_attrs: Dict[str, Any] = {}
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
-        from eopf.formatting import EOFormatterFactory
 
         self.nc_attrs = {}
+        local_path = self.url.get()
+        try:
+            ds = Dataset(local_path.path, mode="r")
+            # loop over the attrs defined in the mapping
+            for key, attr_expr in attrs_mapping.items():
+                # identify just the paths that should be reconverd from netcdf files
+                if not isinstance(attr_expr, str):
+                    continue
+                new_attr = self._parse_attr(attr_expr, ds, local_path)
+                if new_attr is not None:
+                    self.nc_attrs[key] = new_attr
+        finally:
+            ds.close()
 
-        # loop over the attrs defined in the mapping
-        for k in attrs_mapping:
-            # identify just the paths that should be reconverd from netcdf files
-            if isinstance(attrs_mapping[k], str):
-                # check if any formatter is applied
-                formatter_name, formatter, var = EOFormatterFactory().get_formatter(attrs_mapping[k])
-                # retrieve the data
-                local_path = self.url.get()
-                try:
-                    ds = Dataset(local_path, mode="r")
-                    if var in ds.variables:
-                        if isinstance(ds[var][0], str):
-                            data = ds[var][0]
-                        else:
-                            data = ds[var][0].tolist()
-                        # apply formatter if needed
-                        if formatter_name is not None and formatter is not None:
-                            self.nc_attrs[k] = formatter.format(data)
-                        else:
-                            self.nc_attrs[k] = data
-                    elif var in ds.ncattrs():
-                        if isinstance(getattr(ds, var), str):
-                            data = getattr(ds, var)
-                        else:
-                            data = getattr(ds, var).tolist()
-                        # apply formatter if needed
-                        if formatter_name is not None and formatter is not None:
-                            self.nc_attrs[k] = formatter.format(data)
-                        else:
-                            self.nc_attrs[k] = data
+    def _parse_attr(self, attr_expr: str, ds: Dataset, local_path: AnyPath) -> Any:
+        # check if any formatter is applied
+        formatter_name, formatter, var = EOFormatterFactory().get_formatter(attr_expr)
+        do_format = formatter_name is not None and formatter is not None
+        # retrieve the data
+        try:
+            if var in ds.variables:
+                if isinstance(ds[var][0], str):
+                    data = ds[var][0]
+                else:
+                    data = ds[var][0].tolist()
+                # apply formatter if needed
+                if do_format:
+                    # ignore type : it doesn't understand the do_format
+                    return formatter.format(data)  # type: ignore
+                return data
+            if var in ds.ncattrs():
+                if isinstance(getattr(ds, var), str):
+                    data = getattr(ds, var)
+                else:
+                    data = getattr(ds, var).tolist()
+                # apply formatter if needed
+                if do_format:
+                    # ignore type : it doesn't understand the do_format
+                    return formatter.format(data)  # type: ignore
+                return data
 
-                    elif formatter_name is not None and formatter is not None:
-                        self.nc_attrs[k] = formatter.format(var)
-                    else:
-                        self.LOGGER.debug(f"Can not find {var} in {local_path}")
-                except Exception as err:
-                    raise AccessorError(f"Can not retrieve {attrs_mapping[k]} due to: {err}")
-                finally:
-                    ds.close()
+            if do_format:
+                # ignore type : it doesn't understand the do_format
+                return formatter.format(var)  # type: ignore
+
+            self.LOGGER.debug(f"Can not find {var} in {local_path}")
+            return None
+        except Exception as err:
+            raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
 
     # docstr-coverage: inherited
     @unformatable_method()
     def __getitem__(self, key: str) -> "EOObject":
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
-        from eopf.product import EOGroup
-
-        self._parse_attr_dict(self._attrs_mapping)
+        if self._attrs_mapping is not None:
+            self._parse_attr_dict(self._attrs_mapping)
         eog: EOGroup = EOGroup("product_metadata", attrs=self.nc_attrs)
         return eog
 
@@ -957,6 +991,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return

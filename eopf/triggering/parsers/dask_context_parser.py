@@ -12,11 +12,18 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+dask_context_parser.py
+
+parser for the dask_context section of triggering file
+
+
+"""
 from contextlib import nullcontext
 from typing import Any
 
-from eopf.daskconfig import DaskContext
-from eopf.daskconfig.dask_context_manager import get_enum_from_value
+from eopf.dask_utils import DaskContext
+from eopf.dask_utils.dask_cluster_type import get_enum_from_value
 from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
@@ -27,7 +34,6 @@ class EODaskContextParser(EOTriggeringKeyParser):
     OPTIONAL = True
     OPTIONAL_KEYS = (
         "cluster_type",
-        "address",
         "cluster_config",
         "client_config",
         "dask_config",
@@ -50,7 +56,6 @@ class EODaskContextParser(EOTriggeringKeyParser):
         return (
             DaskContext(
                 cluster_type=get_enum_from_value(str(data_to_parse.get("cluster_type", "address"))),
-                address=data_to_parse.get("address", None),
                 cluster_config=data_to_parse.get("cluster_config", None),
                 client_config=data_to_parse.get("client_config", None),
                 dask_config=data_to_parse.get("dask_config", None),

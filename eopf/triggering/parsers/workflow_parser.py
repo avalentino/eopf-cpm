@@ -12,8 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+workflow_parser.py
+
+parser for the workflow section of triggering file
+
+
+"""
 import importlib
-from typing import Any, Union
+from typing import Any, Optional, Union
 
 from eopf import EOLogging
 from eopf.exceptions.errors import TriggerInvalidWorkflow
@@ -36,7 +43,18 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         self,
         data_to_parse: Any,
         **kwargs: Any,
-    ) -> tuple[Any, list[str]]:
+    ) -> tuple[Optional[WorkFlowUnitDescription], list[str]]:
+        """
+        Parse the section
+        Parameters
+        ----------
+        data_to_parse : section loaded data
+        kwargs :
+
+        Returns
+        -------
+        WorkFlowUnitDescription, list(errors)
+        """
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         if errors:
             return None, errors
@@ -88,7 +106,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
 
         return processing_unit_descr, errors
 
-    def parse(self, data_to_parse: Union[str, dict[str, Any]], **kwargs: Any) -> Any:
+    def parse(self, data_to_parse: Union[str, dict[str, Any]], **kwargs: Any) -> EOProcessorWorkFlow:
         self.LOGGER.debug(f" >> {EOTriggerWorkflowParser.parse.__qualname__}")
         result = super().parse(data_to_parse, **kwargs)
 

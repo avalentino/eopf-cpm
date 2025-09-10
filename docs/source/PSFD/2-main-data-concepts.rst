@@ -1,17 +1,17 @@
 .. _psfd_concepts:
 
 
-******************************************
-2      Overview of main EOPF data concepts
-******************************************
+*************************************
+2 Overview of main EOPF data concepts
+*************************************
 
 This section is an overview of the main concepts of the EOPF product
 data representation.
 
  
 
-2.1     Earth Observation data, product type, and product item
-##############################################################
+2.1 Earth Observation data, product type, and product item
+##########################################################
 
 Earth observation satellite sensors generate data streams of sensor
 data. Often, for scanning sensors this is a continuous series of scan
@@ -26,12 +26,11 @@ by providing some overlap between adjacent items.
 The term commonly used for these data items is "Earth Observation data
 product”. The concept of product comes with two aspects:
 
-·       Product type encompasses the commonalities of all product items
-of a series, i.e. the kind of data included, the variables (see below)
-
-·       Product item identifies the individual member of a series, i.e.
-the acquisition of a certain sensor during a certain time period
-processed to a certain level
+* Product type encompasses the commonalities of all product items
+  of a series, i.e. the kind of data included, the variables (see below)
+* Product item identifies the individual member of a series, i.e.
+  the acquisition of a certain sensor during a certain time period
+  processed to a certain level
 
 Earth observation data products contain data that is referenced to the
 observed domain, in particular spatial reference of gridded data, and
@@ -43,22 +42,18 @@ other, e.g. in variables for different wavelength that form a spectrum.
 
 Product types are distinguished by criteria like
 
-·       In-orbit sensor
-
-·       Processing level [Levels]
-
-·       Set of variables (which depends on the first two criteria)
-
-·       Attributes like sensor mode or spatial resolution
+* In-orbit sensor
+* Processing level [Levels]
+* Set of variables (which depends on the first two criteria)
+* Attributes like sensor mode or spatial resolution
 
 Purposes of the distinction into product types are:
 
-·       To define a common data representation schema, in particular the
-set of variables and attributes expected for each item of the respective
-product type
-
-·       To use the type like a collection, to identify all items that
-can be used together in a time series.
+* To define a common data representation schema, in particular the
+  set of variables and attributes expected for each item of the respective
+  product type.
+* To use the type like a collection, to identify all items that
+  can be used together in a time series.
 
 There can be different approaches for a type system, depending on
 whether to focus on the representation schema (same variables=same type)
@@ -75,14 +70,14 @@ OL_1_EFR. This shows that sensor mode was not part of the type, nor
 was the platform, but the resolution of OLCI products (EFR, ERR) was
 part of the type.
 
-2.2     Variables and Groups
-############################
+2.2 Variables and Groups
+########################
 
 A variable is a representation of measurements that share common
 properties. All data contained in a variable has the same geophysical or
 technical origin, the same physical unit, and also the same data type in
 a technical sense (floating point, integer, etc.). The data of a
-variable is in most cases stored as grid of equidistant single
+variable is in most cases stored as a grid of equidistant single
 acquisitions, the pixels.
 
 The set of variables are the main constituent of the product type. Each
@@ -105,8 +100,8 @@ the possible data content that can be represented by a product type. It
 is rather a syntactic means to provide structure and to have simpler
 variable names.
 
-2.3     Dimensions and coordinate variables
-###########################################
+2.3 Dimensions and coordinate variables
+#######################################
 
 Dimensions determine the size of variables. Each product type has a set
 of dimension names. Within the product type, each variable has a tuple
@@ -139,26 +134,30 @@ specified as coordinate reference system CRS with a name and certain
 parameters. For other dimensions, there may be coordinate variables as
 well. Coordinate variables provide meaning to dimensions.
 
-For example, Sentinel-2 Level-1C product type contains radiance variables
+For example, the Sentinel-2 Level-1C product type contains radiance variables
 with different spatial resolutions that use different dimension names and
 different coordinate variables to represent their grids. So the grids can be
 spatially related by the values of their respective coordinate variables.
 
-2.4     Option of stacking 2-dimensional variables
-##################################################
+2.4 Option of stacking 2-dimensional variables
+##############################################
 
 There are cases where several 2-dimensional variables of the same shape
 and type exist in a data product. Examples are the bands of a
 multi-spectral image product or the polarizations available in a SAR
 product. They can either be represented as n variables, one for each
-wavelength or polarization, or as 3-dimensional array with the
+wavelength or polarization, or as a 3-dimensional array with the
 wavelength or polarization as additional dimension.
 
-·       oa01_radiance(rows, columns), oa02_radiance(rows, columns), …
+.. code-block::
+
+   oa01_radiance(rows, columns), oa02_radiance(rows, columns)
 
 or
 
-·       radiance(wavelength, rows, columns)
+.. code-block::
+
+   radiance(wavelength, rows, columns)
 
 The second representation is suitable for hyperspectral data and may
 also be used for multi-spectral data. On the other hand, there is no
@@ -167,12 +166,12 @@ representation uses 2-dimensional representations in most cases. But it
 does not exclude 3-dimensional representations. Future evolutions may
 modify this choice.
 
-Note also that a 3D or 4D variable cannot be directly converted to COG
-format. In such case, the variable is split in 2D arrays and result in
+Note also that a 3D or 4D variable cannot be directly converted to the COG
+format. In such case, the variable is split in 2D arrays and results in
 several 2D TIFF images inside the COG product.
 
-2.5     Stored chunks and in-memory blocks
-##########################################
+2.5 Stored chunks and in-memory blocks
+######################################
 
 EOPF makes use of Dask, a framework for concurrent computation in Python.
 EOPF variables in memory are represented by Dask arrays. Dask arrays are
@@ -239,8 +238,8 @@ EOPF user can select the adequate Dask chunk size.
 Optimal chunk sizes are provided for single PC
 and cloud with predefined configuration.
 
-2.6     Attributes
-##################
+2.6 Attributes
+##############
 
 While variables are able to represent uniform gridded data, attributes
 are means to represent scalar or structured information.
@@ -266,21 +265,21 @@ product type
 
 In EOPF, attributes are used in two places:
 
-·       Variable attributes follow the CF convention and describe
-features of variables like name, unit, value range, scale and offset.
-They are flat. An example is shown in Figure 2‑6.
+* Variable attributes follow the CF convention and describe
+  features of variables like name, unit, value range, scale and offset.
+  They are flat. An example is shown in Figure 2‑6.
 
-·       Product attributes are structured with the structure defined
-for each product type. The value of an attribute may be either a string
-of characters, a single value or a structure of attributes again.
-Among the product attributes there is one structured tree with discovery
-metadata. The discovery_metadata follow a STAC extension defined for EOPF.
-The other product type-specific attribute structure is called other_metadata.
-It contains record structures or simple tabular data.
+* Product attributes are structured with the structure defined
+  for each product type. The value of an attribute may be either a string
+  of characters, a single value or a structure of attributes again.
+  Among the product attributes there is one structured tree with discovery
+  metadata. The discovery_metadata follow a STAC extension defined for EOPF.
+  The other product type-specific attribute structure is called other_metadata.
+  It contains record structures or simple tabular data.
 
-2.7     Storage
-###############
+2.7 Storage
+###########
 
-Default storage for EOPF product is ZARR.
-However, other formats can be optional chosen in EOPF: SAFE, COG and NetCDF.
+The default storage for EOPF products is ZARR.
+However, other formats can be optionally chosen in EOPF: SAFE, COG and NetCDF.
 More details on the different storages and comparisons are available in another chapter.

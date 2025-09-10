@@ -59,7 +59,8 @@ dependencies = [
     "deepdiff == 8.6.1",
     "jsonschema == 4.23.0",
     "shapely",
-    "geopandas"
+    "geopandas",
+    "overrides == 7.7.0",
 ]
 license = { file = "LICENSE" }
 
@@ -146,15 +147,19 @@ doc = [
     "tomark == 0.1.4",
     "urllib3 >= 1.26.17", # deps-sec
     "python-gitlab == 4.4.0",
-    "overrides == 7.7.0",
+    "rstcheck == 6.2.5",
+    "rstcheck-core == 1.2.2",
 ]
 complexity = [
     "xenon ==0.9.3",
 ]
-
 doc-cov = [
     "tqdm >= 4.66.3", # deps-sec,
     "docstr-coverage ==2.3.2",
+]
+doc-check = [
+    "rstcheck == 6.2.5",
+    "rstcheck-core == 1.2.2",
 ]
 dev = [
     "pre-commit ==3.5.0",
@@ -192,3 +197,7 @@ markers = [
     "unit",
     "need_files",
 ]
+
+[tool.rstcheck]
+report_level = "ERROR"
+ignore_messages = "\\.*Unknown directive type\\.*" #jupyter-execute, automodule, spelling:word-list

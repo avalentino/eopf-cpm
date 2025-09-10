@@ -282,6 +282,14 @@ docs-cov:
       - docstrcov.svg
   allow_failure: true
 
+docs-check:
+  stage: test
+  before_script:
+    - pip install .[doc-check]
+  script:
+    - rstcheck -r docs/source/PSFD/
+  allow_failure: false
+
 complexity:
   stage: test
   before_script:

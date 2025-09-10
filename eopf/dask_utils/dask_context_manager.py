@@ -486,7 +486,12 @@ class DaskContext:
         """
         self._logger.debug(f"Stopping dask client and cluster {self}")
         if self._performance_report:
-            self._performance_report.__exit__(*args, **kwargs)
+            try:
+                self._performance_report.__exit__(*args, **kwargs)
+            except RecursionError:
+                self._logger.error(
+                    "Well known dask recursion error in performance report writing, skipping the generation",
+                )
 
         if self._client is not None:
             self._logger.debug(f"Stopping dask client : {id(self._client)}")

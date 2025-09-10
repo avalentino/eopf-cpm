@@ -353,7 +353,7 @@ class EOContainer(EOObject):
             return False
 
         # Check if the two EOContainer have the same structure
-        if set(list(self.keys())) != set(list(other.keys())):
+        if sorted(list(self.keys())) != sorted(list(other.keys())):
             return False
 
         # Compare the two EOContainer attributes

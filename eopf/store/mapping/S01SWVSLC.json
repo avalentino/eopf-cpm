@@ -2596,7 +2596,8 @@
         },
         "image_information": {
             "slice_number": "to_int(imageAnnotation/imageInformation/sliceNumber)",
-            "slices": "imageAnnotation/imageInformation/sliceList/slice/sliceNumber","slice_sensing_start_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStartTime",
+            "slices": "imageAnnotation/imageInformation/sliceList/slice/sliceNumber",
+            "slice_sensing_start_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStartTime",
             "slice_sensing_stop_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStopTime"
         },
         "swath_merging": {

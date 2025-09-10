@@ -1,11 +1,11 @@
 import copy
 import glob
-from overrides import overrides
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
+from overrides import overrides
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
@@ -18,7 +18,7 @@ from eopf.store.safe import EOSafeFinalize, EOSafeInit
 class S01NoiseRangeTag(EOSafeInit):
     """Set the proper noise range tag for different versions of S01"""
 
-    def _sanitise_mapping(self, mapping: Optional[dict[str, Any]], url: AnyPath):
+    def _sanitise_mapping(self, mapping: Optional[dict[str, Any]], url: AnyPath) -> Optional[dict[str, Any]]:
         new_mapping = copy.deepcopy(mapping)
         noise_path = glob.glob(f"{url}/annotation/calibration/noise*.xml")[0]
         with open(noise_path, "r") as f:
@@ -54,7 +54,8 @@ class S01NoiseRangeTag(EOSafeInit):
             processing_version=processing_version,
             mapping=self._mapping,
             mapping_manager=mapping_manager,
-            **eop_kwargs)
+            **eop_kwargs,
+        )
 
     @overrides
     def init_product(
@@ -541,8 +542,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
                     dims=("azimuth_time",),
                 )
-                first_valid_sample = first_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
-                last_valid_sample = last_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
+                first_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
+                last_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
                 container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
                     variables=dict(first_valid_sample=first_valid_sample, last_valid_sample=last_valid_sample),
                 )

@@ -58,7 +58,7 @@ A command line is also available:
 
 Here is a description of the tasktable content:
 
-.. code-block::
+.. code-block:: text
 
     {
         # Version of the processor

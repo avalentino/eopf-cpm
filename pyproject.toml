@@ -156,7 +156,7 @@ doc-check = [
 ]
 dev = [
     "pre-commit >=3, <4",
-    "eopf[complexity,tests,doc-cov]",
+    "eopf[complexity,tests,doc-cov,doc-check]",
     "eopf[linter,typing,formatter]",
     "eopf[security,doc,notebook]",
     "eopf[cluster-plugin]",

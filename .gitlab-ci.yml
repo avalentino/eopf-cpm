@@ -285,7 +285,7 @@ docs-check:
   before_script:
     - pip install .[doc-check]
   script:
-    - rstcheck -r docs/source/PSFD/
+    - rstcheck -r docs/source/
   allow_failure: false
 
 complexity:

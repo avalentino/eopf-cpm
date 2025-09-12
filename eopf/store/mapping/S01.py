@@ -524,7 +524,10 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 first_valid_sample_data = first_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
                 last_valid_sample_data = last_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
                 container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
-                    variables=dict(first_valid_sample=first_valid_sample_data, last_valid_sample=last_valid_sample_data),  # type: ignore
+                    variables=dict(
+                        first_valid_sample=first_valid_sample_data,  # type: ignore
+                        last_valid_sample=last_valid_sample_data,  # type: ignore
+                    ),
                 )
 
                 for group_name, group in product.quality.items():

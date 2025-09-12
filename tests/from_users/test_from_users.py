@@ -20,7 +20,7 @@ import pytest
 import yaml
 
 from eopf import EOProduct
-from eopf.daskconfig import ClusterType, DaskContext
+from eopf.dask_utils import ClusterType, DaskContext
 
 
 @pytest.mark.unit

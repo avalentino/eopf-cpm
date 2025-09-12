@@ -1,7 +1,7 @@
 {
     "quality_inspections": [
         {
-            "id": "common_inspections",
+            "identifier": "common_inspections",
             "version": "1.0.0",
             "type": "group",
             "inspections": [
@@ -13,7 +13,7 @@
             ]
         },
         {
-            "id": "product_data_size",
+            "identifier": "product_data_size",
             "version": "1.0.0",
             "type": "product_data_size",
             "thematic": "GENERAL_QUALITY",
@@ -23,7 +23,7 @@
             "max": 10737418240
         },
         {
-            "id": "product_attr_size",
+            "identifier": "product_attr_size",
             "version": "1.0.0",
             "type": "product_attr_size",
             "thematic": "GENERAL_QUALITY",
@@ -33,7 +33,7 @@
             "max": 1048576
         },
         {
-            "id": "validate_product",
+            "identifier": "validate_product",
             "version": "1.0.0",
             "thematic": "GENERAL_QUALITY",
             "type": "validate",
@@ -41,7 +41,7 @@
             "precondition": {}
         },
         {
-            "id": "absolute_orbit",
+            "identifier": "absolute_orbit",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -69,7 +69,7 @@
             }
         },
         {
-            "id": "relative_orbit",
+            "identifier": "relative_orbit",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",

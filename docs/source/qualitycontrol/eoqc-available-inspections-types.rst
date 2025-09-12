@@ -29,7 +29,7 @@ Preconditions use the same configuration as the Formula inspection and is evalua
 .. code-block:: json
 
     {
-            "id": "check_radiance",
+            "identifier": "check_radiance",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Check that radiance is less than K",
@@ -68,7 +68,7 @@ same list:
 .. code-block:: json
 
     {
-            "id": "common_inspection_group",
+            "identifier": "common_inspection_group",
             "version": "0.0.1",
             "type": "group",
             "inspections": ["common_inspection_1", "common_inspection_2"]
@@ -94,7 +94,7 @@ Formulas inspections allows to apply a simple formula using specific product att
 .. code-block:: json
 
     {
-            "id": "check_radiance",
+            "identifier": "check_radiance",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "Check that radiance is less than K",
@@ -126,13 +126,36 @@ Validate inspections validate the accordance of the eoproduct with the EOProduct
 .. code-block:: json
 
     {
-            "id": "validate_product",
+            "identifier": "validate_product",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Validate product structure",
             "type": "validate",
             "precondition": {},
     }
+
+Processing History inspection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Processing history inspection validate that the processing history part is present and valid against the PDFS.
+See :ref:`pdfs_processing_history`
+
+
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_impl.EOQCProductProcessingHistory
+
+**json sample :**
+
+.. code-block:: json
+
+    {
+            "identifier": "validate_product_history",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "Validate product processing history section",
+            "type": "product_processing_history",
+            "precondition": {},
+    }
+
 
 Dimension coherence inspection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -148,7 +171,7 @@ length en values.
 .. code-block:: json
 
     {
-            "id": "dimensions_check",
+            "identifier": "dimensions_check",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Validate product dimensions coherency",
@@ -168,7 +191,7 @@ This inspection allows to execute any external EOQC class
 .. code-block:: json
 
     {
-            "id": "check_3",
+            "identifier": "check_3",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "eoqc runner check",
@@ -204,7 +227,7 @@ This inspection allows to verify that the value of an attribute is in a specifie
 .. code-block:: json
 
     {
-            "id": "attr_in_list",
+            "identifier": "attr_in_list",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr in list",
@@ -227,7 +250,7 @@ This inspection allows to verify that the value of an attribute matches a patter
 .. code-block:: json
 
     {
-            "id": "attr_match_pattern",
+            "identifier": "attr_match_pattern",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Attribute matched the pattern INS-[A-Z]{4}",
@@ -249,7 +272,7 @@ This inspection allows to verify that the number of sub-elements in the attribut
 .. code-block:: json
 
     {
-            "id": "integration_time_count",
+            "identifier": "integration_time_count",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Integration time should contain the 13 bands",
@@ -264,18 +287,18 @@ Attribute exists
 
 This inspection allows to verify that the attribute exists
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCPathAvailable
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrAvailable
 
 **json sample :**
 
 .. code-block:: json
 
     {
-            "id": "integration_time_exists",
+            "identifier": "integration_time_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Integration time exists for all bands",
-            "type": "path_exists",
+            "type": "attr_exists",
             "precondition": {},
             "attributes": ["other_metadata/integration_time/b01",
                            "other_metadata/integration_time/b02",
@@ -297,7 +320,7 @@ All checks are performed using numpy float64.
 .. code-block:: json
 
     {
-            "id": "integration_time_range",
+            "identifier": "integration_time_range",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "type": "attr_in_range",
@@ -327,7 +350,7 @@ This inspection allows to verify that the number of elements in the group is the
 .. code-block:: json
 
     {
-            "id": "radiance_count",
+            "identifier": "radiance_count",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "radiance should contains the 13 bands",
@@ -342,18 +365,18 @@ Group/Variable exists
 
 This inspection allows to verify that the group/variable exists in the product.
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCVarAvailable
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCPathAvailable
 
 **json sample :**
 
 .. code-block:: json
 
     {
-            "id": "radiance_exists",
+            "identifier": "radiance_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Band 01 exists",
-            "type": "var_exists",
+            "type": "path_exists",
             "precondition": {},
             "variables": ["measurements/radiance/oa01_radiance"],
    }
@@ -373,7 +396,7 @@ All checks are performed using numpy float64.
 .. code-block:: json
 
     {
-            "id": "radiance_range",
+            "identifier": "radiance_range",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "type": "var_in_range",
@@ -400,7 +423,7 @@ This inspection allows to verify that the variable has data attached.
 .. code-block:: json
 
     {
-            "id": "radiance_filled",
+            "identifier": "radiance_filled",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "type": "var_notzerosize",

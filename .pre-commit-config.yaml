@@ -59,10 +59,21 @@ repos:
   rev: v3.1.0
 - hooks:
   - args:
-    - --max-average=C
-    - --max-modules=C
-    - --max-absolute=F
-    - --exclude=eopf/accessors/xml_accessors.py
+    - --recursive
+    id: rstcheck
+    files: docs/source/PSFD/
+  repo: https://github.com/rstcheck/rstcheck
+  rev: v6.2.5
+- hooks:
+  - args:
+    - --max-average=B
+    - --max-modules=B
+    - --max-absolute=B
+    exclude: '(?x)^(tests/.*|docs/.*|scripts/.*
+
+      )$
+
+      '
     id: xenon
   repo: https://github.com/yunojuno/pre-commit-xenon
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
@@ -72,8 +83,8 @@ repos:
     - numcodecs == 0.15.1
     - overrides == 7.7.0
     - Jinja2 ==3.1.6
-    - sentineltoolbox >=0.4.0
     - beautifulsoup4 == 4.12.3
+    - cloudpickle == 3.1.1
     - future == 1.0.0
     - dacite == 1.9.2
     - dask[distributed] ==2024.5.2
@@ -86,20 +97,17 @@ repos:
     - zarr ==2.18.4
     - fsspec ==2024.5.0
     - lxml ==4.9.4
-    - eccodes ==1.7.1
-    - ecmwflibs ==0.6.3
-    - cfgrib ==0.9.10.4
+    - cfgrib ==0.9.15.0
     - rioxarray ==0.15.5
     - rasterio ==1.3.10
     - kerchunk == 0.2.7
     - h5py ==3.13.0
     - s3fs ==2024.5.0
-    - boto3 ==1.34.106
     - click ==8.1.7
-    - starlette[full] ==0.40.0
-    - fastapi ==0.115.5
+    - starlette[full] ==0.47.2
+    - fastapi ==0.116.1
     - uvicorn[standard] ==0.34.0
-    - requests ==2.32.2
+    - requests ==2.32.4
     - aiokafka ==0.12.0
     - pytz ==2024.1
     - Shapely ==2.0.7

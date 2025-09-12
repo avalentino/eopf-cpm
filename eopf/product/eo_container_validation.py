@@ -1,3 +1,23 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+eo_container_validation.py
+
+EOContainer validation implementation
+
+"""
 import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -18,12 +38,12 @@ from eopf.product.eo_product_validation import (
     validate_product_against_model,
 )
 from eopf.product.eo_validation import (
-    MANDATORY_TOP_ATTR_CATEGORY,
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
     ValidationMode,
     append_to_anomalies,
+    check_attributes_top_category,
     check_stac_validity,
     validate_attrs_list,
     validate_attrs_schema,
@@ -84,8 +104,6 @@ def is_valid_container(
             for check in checks_to_do[m]:
                 check(container, anomalies, logger)
     return len(anomalies) == 0, anomalies
-    # except Exception as e:
-    #    return (False, anomalies)
 
 
 ############################################
@@ -107,20 +125,13 @@ def check_eocontainer_validity(container: EOContainer, out_anomalies: List[Anoma
     """
     # ----------------- Generic checks
     # Check mandatory attribute categories exist in the EOProduct
-    if any(key not in container.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            f"Missing container top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
-            logger,
-        )
+    check_attributes_top_category(container, out_anomalies, logger)
 
-    for name, element in container.items():
+    for _, element in container.items():
         if isinstance(element, EOProduct):
             check_eoproduct_validity(element, out_anomalies, logger)
         if isinstance(element, EOContainer):
             check_eocontainer_validity(element, out_anomalies, logger)
-    return
 
 
 ############################################
@@ -129,8 +140,12 @@ def check_eocontainer_validity(container: EOContainer, out_anomalies: List[Anoma
 
 
 class EOContainerModel(BaseModel):
+    """
+    Pydantic container model
+    """
+
     container_type_regex: str = ".*"
-    sub_products: Optional[Dict[str, "EOProductModel"]] = None
+    sub_products: Optional[Dict[str, EOProductModel]] = None
     sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
     attrs: Optional[Dict[str, "AttributeModel"]] = None
     # Will retain a jsonschema
@@ -145,6 +160,21 @@ def validate_container_against_model(
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
+    """
+    Validate container against its model
+
+    Parameters
+    ----------
+    container
+    model
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     _validate_container_type(container, model, out_anomalies, logger)
     product_regex_matched, container_regex_matched = _validate_container_elements(
         container,
@@ -175,7 +205,24 @@ def _validate_mandatory_container_elements(
     container_regex_matched: list[str],
     product_regex_matched: list[str],
 ) -> None:
-    if mode == "EXACT" or mode == "AT_LEAST":
+    """
+    Validate mandatory elements in a container
+
+    Parameters
+    ----------
+    container
+    model
+    mode
+    out_anomalies
+    logger
+    container_regex_matched
+    product_regex_matched
+
+    Returns
+    -------
+
+    """
+    if mode in ("EXACT", "AT_LEAST"):
         if model.sub_products is not None:
             for name_regex, product_model in model.sub_products.items():
                 if name_regex not in product_regex_matched and product_model.required:
@@ -204,6 +251,21 @@ def _validate_container_elements(
     out_anomalies: List[AnomalyDescriptor],
     logger: Logger,
 ) -> Tuple[list[str], list[str]]:
+    """
+    Validate sub element of container
+
+    Parameters
+    ----------
+    container
+    model
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     product_regex_matched: list[str] = []
     container_regex_matched: list[str] = []
     for name, element in container.items():
@@ -237,6 +299,23 @@ def _validate_sub_container(
     name: str,
     container_regex_matched: list[str],
 ) -> bool:
+    """
+    Validate sub containers of the container
+
+    Parameters
+    ----------
+    container
+    model
+    mode
+    out_anomalies
+    logger
+    name
+    container_regex_matched
+
+    Returns
+    -------
+
+    """
     found = False
     if model.sub_containers is not None:
         for name_regex, container_model in model.sub_containers.items():
@@ -256,6 +335,23 @@ def _validate_sub_product(
     name: str,
     product_regex_matched: list[str],
 ) -> bool:
+    """
+    Validate sub product of the container
+
+    Parameters
+    ----------
+    product
+    model
+    mode
+    out_anomalies
+    logger
+    name
+    product_regex_matched
+
+    Returns
+    -------
+
+    """
     found = False
     if model.sub_products is not None:
         for name_regex, product_model in model.sub_products.items():
@@ -272,6 +368,20 @@ def _validate_container_type(
     out_anomalies: List[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
+    """
+    Validate the container type according to the model
+
+    Parameters
+    ----------
+    container
+    model
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     if model.container_type_regex != ".*":
         return
     if container.container_type is None:
@@ -338,7 +448,18 @@ def check_container_model_validity(
 
 
 def container_to_model(container: EOContainer) -> EOContainerModel:
+    """
+    Get the pydantic model out of the container
+    might need some manual modifications
 
+    Parameters
+    ----------
+    container
+
+    Returns
+    -------
+
+    """
     return EOContainerModel(
         container_type_regex=container.container_type if container.container_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(container.attrs)},
@@ -348,11 +469,34 @@ def container_to_model(container: EOContainer) -> EOContainerModel:
 
 
 def container_to_model_json_file(container: EOContainer, filepath: AnyPath) -> None:
+    """
+    Create pydantic json model file from the container
+
+    Parameters
+    ----------
+    container
+    filepath
+
+    Returns
+    -------
+
+    """
     with filepath.open("w") as f:
         f.write(container_to_model(container).model_dump_json(indent=4, exclude_unset=True))
 
 
 def model_to_container(model: EOContainerModel) -> EOContainer:
+    """
+    Create a dummy container from a model
+
+    Parameters
+    ----------
+    model
+
+    Returns
+    -------
+
+    """
     attrs_to_use = {} if model.attrs is None else model.attrs
     result = EOContainer(
         name="TOBEDEFINED",
@@ -374,7 +518,19 @@ def check_coherent_dimension_container(
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Chack that the dimensions of the container are coherent together
 
+    Parameters
+    ----------
+    eo_container
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     for p in eo_container.values():
         if isinstance(p, EOProduct):
             check_coherent_dimension_product(p, out_anomalies, logger)

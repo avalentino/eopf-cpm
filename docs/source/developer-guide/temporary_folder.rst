@@ -7,11 +7,22 @@ In some cases you need a temporary folder in your processing unit to store inter
 The class :py:class:`~eopf.common.temp_utils.EOTemporaryFolder` provides a temporary folder that will subsist along all
 the execution. It can also be checked if this folder is reachable from the dask workers to share data between dask jobs.
 
+The class :py:class:`~eopf.common.temp_utils.EOLocalTemporaryFolder` provides a local temporary folder that will subsist along all
+the execution but with a verification that the folder is local to the user.
+
+It will uses the following EOConfiguration parameters:
+
+  - **temporary__folder** : base path to use, can be s3, local or any accepted in AnyPath. Default to tempfile.gettempdir()
+  - **temporary__folder_s3_secret** : s3 secret name to use for s3 credentials. See :ref:`configuration`
+  - **temporary__folder_create_folder** : Create or not the folder if doesn't exists. Default True
+  - **temporary__folder_local** : base path to use for local temp folder, only local folder. Default to tempfile.gettempdir()
+
+
   .. jupyter-execute::
 
     from eopf import EOConfiguration
     from eopf.common.temp_utils import EOTemporaryFolder
-    from eopf.daskconfig import dask_utils
+    from eopf.dask_utils import dask_helpers
 
     # Setup the parameters
     EOConfiguration()["temporary__folder"] = "/tmp"
@@ -24,7 +35,7 @@ the execution. It can also be checked if this folder is reachable from the dask 
     temp_dir = EOTemporaryFolder().get()
     # Test if the folder is reachable from worker,
     # in case no distributed client is set just test if exist locally
-    if not dask_utils.is_worker_reachable(temp_dir):
+    if not dask_helpers.is_worker_reachable(temp_dir):
       raise KeyError(f"Folder {temp_dir} is not reachable from the workers")
     # Do some stuff on the temp_dir
     new_file = temp_dir / "testfile.txt"

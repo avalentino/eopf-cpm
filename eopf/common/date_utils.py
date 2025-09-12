@@ -14,56 +14,117 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+"""
+
+date_utils.py
+
+utilities to handle date format and conversion
+
+"""
 
 import datetime
 import math
 from typing import Union
 
+import pandas as pd
 import pytz
 
 
 def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
+    """
+    Extracr a datetime.datetime from an UTC formatted string
+    Parameters
+    ----------
+    utcstr
+
+    Returns
+    -------
+    datetime.datetime
+    """
     if utcstr.startswith("UTC"):
         if "Z" in utcstr:
             return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%fZ")
-        elif "." in utcstr:
+        if "." in utcstr:
             return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%f")
-        else:
-            return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S")
-    else:
-        if "Z" in utcstr:
-            return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
-        if "+" in utcstr:
-            # TMP FIX sentineltoolbox
-            if "." in utcstr:
-                # found on S02MSIL1C/L2A
-                return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f%z")
-            else:
-                # found on S03SYNAOD
-                return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S%z")
-        elif "." in utcstr:
-            return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f")
-        else:
-            return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S")
+        return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S")
+    if "Z" in utcstr:
+        return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
+    if "+" in utcstr:
+        # support old EOPF products
+        if "." in utcstr:
+            # found on S02MSIL1C/L2A
+            return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f%z")
+        # found on S03SYNAOD
+        return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S%z")
+    if "." in utcstr:
+        return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f")
+    return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S")
 
 
 def get_datetime_from_yyyymmddthhmmss(datestr: str) -> datetime.datetime:
+    """
+    Get a datetime.datetime from a yyyymmddthhmmss string
+    Parameters
+    ----------
+    datestr
+
+    Returns
+    -------
+    datetime.datetime
+    """
     return datetime.datetime.strptime(datestr, "%Y%m%dT%H%M%S")
 
 
 def get_datetime_from_yyyymmdd(datestr: str) -> datetime.datetime:
+    """
+    Get a datetime.datetime from a yyyymmdd string
+    Parameters
+    ----------
+    datestr
+
+    Returns
+    -------
+    datetime.datetime
+    """
     return datetime.datetime.strptime(datestr, "%Y%m%d")
 
 
 def get_utc_from_datetime(datet: datetime.datetime) -> str:
-    return datetime.datetime.strftime(datet, "UTC=%Y-%m-%dT%H:%M:%S")
+    """
+    Get an UTC formatted string from a datetime.datetime
+    Parameters
+    ----------
+    datet : a datetime
+
+    Returns
+    -------
+    string UTC formatted
+    """
+    return datetime.datetime.strftime(datet, "%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_utc_str_now() -> str:
-    return datetime.datetime.strftime(datetime.datetime.now(), "UTC=%Y-%m-%dT%H:%M:%S")
+    """
+    Get UTC str from now()
+    Returns
+    -------
+    UTC formatted string of now()
+    """
+
+    return datetime.datetime.strftime(datetime.datetime.now(), "%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_julianday_as_double(datet: datetime.datetime) -> float:
+    """
+    Compute the julian day of a datetime
+    Parameters
+    ----------
+    datet : a datetime
+
+    Returns
+    -------
+    julien day in float
+    """
     year = datet.year
     month = datet.month
     day = datet.day
@@ -72,7 +133,7 @@ def get_julianday_as_double(datet: datetime.datetime) -> float:
     sec = datet.second
     millisec = datet.microsecond // 1000
     # Conversion to julian day according to
-    #  http: // en.wikipedia.org / wiki / Julian_day
+    # http: // en.wikipedia.org / wiki / Julian_day
     # division are integer divisions:
     a = (14 - month) // 12
     y = year + 4800 - a
@@ -86,10 +147,32 @@ def get_julianday_as_double(datet: datetime.datetime) -> float:
 
 
 def get_julianday_as_int(datet: datetime.datetime) -> int:
+    """
+    Compute the julian day of a datetime
+    Parameters
+    ----------
+    datet : a datetime
+
+    Returns
+    -------
+    julien day in int floored
+    """
+
     return math.floor(get_julianday_as_double(datet))
 
 
 def get_average_julian_day(ptimestartutc: str, ptimestoputc: str) -> float:
+    """
+    Compute the average julian day between two date
+    Parameters
+    ----------
+    datet : a datetime
+
+    Returns
+    -------
+    julien day in float
+    """
+
     # Get the validity start date in julian day
     l_timestart_jd = get_julianday_as_double(get_datetime_from_utc(ptimestartutc))
     # Get the validity stop date in julian day
@@ -99,11 +182,31 @@ def get_average_julian_day(ptimestartutc: str, ptimestoputc: str) -> float:
 
 
 def get_date_yyyymmdd_from_tm(datet: datetime.datetime) -> str:
+    """
+    get yyyymmdd formatted str from a datettime
+    Parameters
+    ----------
+    datet
+
+    Returns
+    -------
+    str formatted yyymmdd
+    """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
     return "{:04d}{:02d}{:02d}".format(datet.year, datet.month, datet.day)
 
 
 def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
+    """
+    get yyyymmddthhmmss formatted str from a datettime
+    Parameters
+    ----------
+    datet
+
+    Returns
+    -------
+    str formatted yyyymmddthhmmss
+    """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
     return str("{:04d}{:02d}{:02d}T{:02d}{:02d}{:02d}").format(
         datet.year,
@@ -116,15 +219,41 @@ def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
 
 
 def get_date_hhmmss_from_tm(datet: datetime.datetime) -> str:
+    """
+    get hhmmss formatted str from a datettime
+    Parameters
+    ----------
+    datet
+
+    Returns
+    -------
+    str formatted hhmmss
+    """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
     return str("{:02d}{:02d}{:02d}").format(datet.hour, datet.minute, datet.second)
 
 
 def get_date_millisecs_from_tm(datet: datetime.datetime) -> str:
+    """
+    Get the milliseconds str part of a datetime
+    Parameters
+    ----------
+    datet
+
+    Returns
+    -------
+    milliseconds of the datetime on 3 digits
+    """
     return str("{:03d}").format(int(datet.microsecond / 1000.0))
 
 
 def get_min_datetime_for_timestamp() -> datetime.datetime:
+    """
+    Get the reference datetime for UTC
+    Returns
+    -------
+
+    """
     return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
 
 
@@ -148,7 +277,6 @@ def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
         return int(date.timestamp() * 1000000)  # microseconds
 
     if isinstance(date, str):
-        import pandas as pd
 
         start = pd.to_datetime(datetime.datetime.fromtimestamp(0, tz=pytz.UTC))
         try:
@@ -166,9 +294,9 @@ def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
                     pytz.UTC,
                 )
                 end = pd.to_datetime(str(proxy_date))
-        except pd.errors.OutOfBoundsDatetime:
+        except pd.errors.OutOfBoundsDatetime as exc:
             # Just return string if something went wrong.
-            raise ValueError(f"{date} cannot be converted to an accepted format!")
+            raise ValueError(f"{date} cannot be converted to an accepted format!") from exc
         time_delta = (end - start) // pd.Timedelta("1microsecond")
         return time_delta
     raise ValueError(f"{date} cannot be converted to an accepted format!")

@@ -12,11 +12,18 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_qualitycontrol_triggers.py
+
+QualityControl CLI command implementation
+
+
+"""
 from typing import Any, List, Optional
 
 import click
 
-from eopf import EOContainer, EOZarrStore, OpeningMode
+from eopf import EOContainer, EOZarrStore, OpeningMode, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath
 from eopf.logging import EOLogging
@@ -61,6 +68,8 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
         output_report: None | str,
         config_folder: None | str,
         add_config_folder: None | str,
+        *args: Any,
+        **kwargs: Any,
     ) -> Any:
         """
 
@@ -78,6 +87,7 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger()
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"Checking product  {product_path}")
         if output_product is None and output_report is None:
             logger.error("Need at least one of output_product or output_report")

@@ -75,39 +75,39 @@ Figure 5‑1: Top-level groups of EO data products common to all product types
 
 Each of the groups either contains product type-specific variables.
 
-·       The coordinates group contains coordinate variables, i.e.
-latitude, longitude, y, x, altitude, time if they exist. Coordinate
-variables are variables that provide location information to other grid
-variables for shared dimensions. There can be subgroups if there are
-grids of different dimensions, in particular for an image grid and a
-tie-point grid. Rules are defined in section 5.1.2. Details are provided
-with the product type definitions in subsequent sections. The coordinates
-is available in the mapping configuration of the EOProduct type for the sake of
-definition. However, in EOProduct in memory, the coordinates group does
-not exist as the coordinates are present near the associated variables.
-
-·       The measurements group shall contain variables for the sensed
-data. There may be subgroups, in particular if there are primary
-and orphan measurements (e.g. data in the overlapping area of optical
-detectors where one is primary and the other is orphan), or if there are
-different grids.
-
-·       The quality group shall contain variables with flags and quality
-information that help to filter measurements. Again, there can be
-subgroups, e.g. in case of different grids. Details for flag masks and
-flag value variables are described in section 5.4 and with the product
-type definitions in subsequent sections.
-
-·       The conditions group shall contain variables that describe
-measurement conditions. These conditions may be geometric (angles),
-meteorological (pressure, wind, etc.), and instrumental (detectors,
-clock, …). There may be subgroups (geometry, meteo, instrument) for the
-different conditions. Details are defined in the product type
-definitions in subsequent sections.
+* The measurements group shall contain variables for the sensed
+  data. There may be subgroups, in particular if there are primary
+  and orphan measurements (e.g. data in the overlapping area of optical
+  detectors where one is primary and the other is orphan), or if there are
+  different grids.
+* The quality group shall contain variables with flags and quality
+  information that help to filter measurements. Again, there can be
+  subgroups, e.g. in case of different grids. Details for flag masks and
+  flag value variables are described in section 5.4 and with the product
+  type definitions in subsequent sections.
+* The conditions group shall contain variables that describe
+  measurement conditions. These conditions may be geometric (angles),
+  meteorological (pressure, wind, etc.), and instrumental (detectors,
+  clock, ...). There may be subgroups (geometry, meteo, instrument) for the
+  different conditions. Details are defined in the product type
+  definitions in subsequent sections.
 
 The top-level groups are common to all Sentinel Level-0/1/2 data. The
 subgroups may however differ according to the specific variables of the
 respective product type.
+
+In addition, a coordinates group is present in the EOPF ZARR storage format.
+However, in an EOProduct in memory, the coordinates group does
+not exist as the coordinates are present near the associated variables.
+The coordinates group contains coordinate variables, i.e.
+latitude, longitude, y, x, altitude, time if they exist. Coordinates
+are variables that provide location information to other grid
+variables with shared dimensions. There can be subgroups if there are
+grids of different dimensions, in particular for an image grid and a
+tie-point grid. Rules are defined in section 5.1.2. Details are provided
+with the product type definitions in subsequent sections. The coordinates
+are available in the mapping configuration of the EOProduct type for the sake of
+definition.
 
 5.1.2     General Rules for Group Names
 ***************************************

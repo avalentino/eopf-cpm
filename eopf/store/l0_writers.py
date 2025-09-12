@@ -12,6 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+
+l0_writers.py
+
+
+Dedicated module to manually write L0 products
+
+
+"""
+import re
 from pathlib import Path
 from typing import cast
 
@@ -26,8 +36,25 @@ from eopf.product.eo_variable import EOVariable
 
 
 class L0Writers:
+    """
+    L0Writers class
+
+    """
+
     @staticmethod
     def S3L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+        """
+        Statix S3 L0 writers
+
+        Parameters
+        ----------
+        source
+        url
+
+        Returns
+        -------
+
+        """
         filename = AnyPath.cast(url)
         filename.mkdir(exist_ok=True)
 
@@ -42,77 +69,27 @@ class L0Writers:
         packet_data_length = source["/conditions/packet_data_length"]
         if not isinstance(packet_data_length, EOVariable):
             raise EOProductError("missing variable for l0 writer : packet_data_length")
-        pid = source["/conditions/pid"]
-        if not isinstance(pid, EOVariable):
+        isp = source["/measurements/isp"]
+        if not isinstance(isp, EOVariable):
             raise EOProductError("missing variable for l0 writer")
-        pcat = source["/conditions/pcat"]
-        if not isinstance(pcat, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        packet_sequence_count = source["/conditions/packet_sequence_count"]
-        if not isinstance(packet_sequence_count, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        service_packet_type = source["/conditions/service_packet_type"]
-        if not isinstance(service_packet_type, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        service_packet_subtype = source["/conditions/service_packet_subtype"]
-        if not isinstance(service_packet_subtype, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        destination_id = source["/conditions/destination_id"]
-        if not isinstance(destination_id, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        coarse_time = source["/coordinates/coarse_time"]
-        if not isinstance(coarse_time, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        fine_time = source["/coordinates/fine_time"]
-        if not isinstance(fine_time, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        time_status = source["/conditions/time_status"]
-        if not isinstance(time_status, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        user_data = source["/measurements/user_data"]
-        if not isinstance(user_data, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        fep = source["/conditions/fep"]
-        if not isinstance(fep, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        gps_time_days = source["/coordinates/gps_time_days"]
-        if not isinstance(gps_time_days, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        gps_time_seconds = source["/coordinates/gps_time_seconds"]
-        if not isinstance(gps_time_seconds, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        gps_time_microseconds = source["/coordinates/gps_time_microseconds"]
-        if not isinstance(gps_time_microseconds, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
+        if "gps_time_days" not in isp.coords:
+            raise EOProductError("missing coordinate for l0 writer")
+        if "gps_time_seconds" not in isp.coords:
+            raise EOProductError("missing coordinate for l0 writer")
+        if "gps_time_microseconds" not in isp.coords:
+            raise EOProductError("missing coordinate for l0 writer")
 
         ispdat.build_buffer(np.asarray(packet_data_length.data))
 
-        ispdat.write_key(0, 3, np.asarray(source.attrs["other_metadata"]["packet_version"]), "s_uint8")
-        ispdat.write_key(3, 1, np.asarray(source.attrs["other_metadata"]["packet_type"]), "s_uint8")
-        ispdat.write_key(4, 1, np.asarray(source.attrs["other_metadata"]["header_flag"]), "s_bool")
-        ispdat.write_key(5, 7, np.asarray(pid.data), "uint8")
-        ispdat.write_key(12, 4, np.asarray(pcat.data), "uint8")
-        ispdat.write_key(16, 2, np.asarray(source.attrs["other_metadata"]["sequence_flag"]), "s_uint8")
-        ispdat.write_key(
-            18,
-            14,
-            np.asarray(packet_sequence_count.data),
-            "uint16",
-        )
+        ispdat.write_key(0, 3, np.asarray([source.attrs["other_metadata"]["packet_version"]]), "s_uint8")
+        ispdat.write_key(3, 1, np.asarray([source.attrs["other_metadata"]["packet_type"]]), "s_uint8")
+        ispdat.write_key(4, 1, np.asarray([source.attrs["other_metadata"]["header_flag"]]), "s_bool")
+        ispdat.write_key(16, 2, np.asarray([source.attrs["other_metadata"]["sequence_flag"]]), "s_uint8")
+
         ispdat.write_key(32, 16, np.asarray(packet_data_length.data), "uint8")
-        ispdat.write_key(49, 7, np.asarray(source.attrs["other_metadata"]["packet_category"]), "s_uint8")
-        ispdat.write_key(56, 8, np.asarray(service_packet_type.data), "uint8")
-        ispdat.write_key(
-            64,
-            8,
-            np.asarray(service_packet_subtype.data),
-            "uint8",
-        )
-        ispdat.write_key(72, 8, np.asarray(destination_id.data), "uint8")
-        ispdat.write_key(80, 32, np.asarray(coarse_time.data), "uint32")
-        ispdat.write_key(112, 24, np.asarray(fine_time.data), "uint32")
-        ispdat.write_key(136, 1, np.asarray(time_status.data), "bool")
-        ispdat.write_key(144, -1, np.asarray(user_data.data), "var_bytearray")
+        ispdat.write_key(49, 7, np.asarray([source.attrs["other_metadata"]["packet_category"]]), "s_uint8")
+
+        ispdat.write_key(144, -1, np.asarray(isp.data), "var_bytearray")
 
         ispdat.save_buffer()
         ispdat.reset()
@@ -120,18 +97,17 @@ class L0Writers:
         ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length_bytes=30)
         ispann.build_buffer(np.asarray(packet_data_length.data).size)
 
-        ispann.write_key(0, 144, np.asarray(fep.data), "bytearray")
-        ispann.write_key(144, 32, np.asarray(gps_time_days.data), "uint32")
+        ispann.write_key(0, 32, np.asarray(isp.coords["gps_time_days"].data), "uint32")
         ispann.write_key(
-            176,
             32,
-            np.asarray(gps_time_seconds.data),
+            32,
+            np.asarray(isp.coords["gps_time_seconds"].data),
             "uint32",
         )
         ispann.write_key(
-            208,
+            64,
             32,
-            np.asarray(gps_time_microseconds.data),
+            np.asarray(isp.coords["gps_time_microseconds"].data),
             "uint32",
         )
 
@@ -150,12 +126,23 @@ class L0Writers:
 
     @staticmethod
     def S1L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+        """
+        Staticx S1 L0 product writer
+
+        Parameters
+        ----------
+        source
+        url
+
+        Returns
+        -------
+
+        """
+
         out_dir = AnyPath.cast(url)
         out_dir.mkdir(exist_ok=True)
 
         # file name reconstruction based on the name of the output file
-        import re
-
         match = re.search(
             r"(S1[ABCD])_(..)_RAW__0S.._(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_(\w{6})",
             out_dir.path,
@@ -199,6 +186,19 @@ class L0Writers:
 
     @staticmethod
     def s1_handle_pola_writings(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
+        """
+        Handle S1 polarisation dependent file (hh hv vv etc)
+        Parameters
+        ----------
+        file_name_pattern
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
         if L0Writers.exists(source, f"/conditions/{polarisation}/packet_sequence_count_{polarisation}"):
             file_name = file_name_pattern.replace("{polarisation}", polarisation) + ".dat"
 
@@ -215,6 +215,19 @@ class L0Writers:
         polarisation: str,
         source: EOProduct,
     ) -> None:
+        """
+        Handle ISP dat files writing
+        Parameters
+        ----------
+        file_name
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
 
         list_to_extract: dict[str, EOVariable] = {
             "packet_data_length": cast(
@@ -390,115 +403,123 @@ class L0Writers:
         polarisation: str,
         source: EOProduct,
     ) -> None:
-        packet_data_length = source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"]
-        if not isinstance(packet_data_length, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_days = source[f"/coordinates/sensing_time_days_{polarisation}"]
-        if not isinstance(sensing_time_days, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_millisec = source[f"/coordinates/sensing_time_millisec_{polarisation}"]
-        if not isinstance(sensing_time_millisec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_microsec = source[f"/coordinates/sensing_time_microsec_{polarisation}"]
-        if not isinstance(sensing_time_microsec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_microsec = source[f"/coordinates/sensing_time_microsec_{polarisation}"]
-        if not isinstance(sensing_time_microsec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        downlink_time_days = source[f"/coordinates/downlink_time_days_{polarisation}"]
-        if not isinstance(downlink_time_days, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        downlink_time_millisec = source[f"/coordinates/downlink_time_millisec_{polarisation}"]
-        if not isinstance(downlink_time_millisec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        downlink_time_microsec = source[f"/coordinates/downlink_time_microsec_{polarisation}"]
-        if not isinstance(downlink_time_microsec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        frames = source[f"/conditions/{polarisation}/frames"]
-        if not isinstance(frames, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        missing_frames = source[f"/conditions/{polarisation}/missing_frames"]
-        if not isinstance(missing_frames, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        crc_flag = source[f"/quality/crc_flag_{polarisation}"]
-        if not isinstance(crc_flag, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        vcid_present_flag = source[f"/conditions/{polarisation}/vcid_present_flag"]
-        if not isinstance(vcid_present_flag, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        vcid = source[f"/conditions/{polarisation}/vcid"]
-        if not isinstance(vcid, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        channel = source[f"/conditions/{polarisation}/channel"]
-        if not isinstance(channel, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
+        """
+        Handle ISP annotation file writing
+
+        Parameters
+        ----------
+        file_name_pattern
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
+        variable_paths: dict[str, str] = {
+            "packet_data_length": f"/conditions/{polarisation}/packet_data_length_{polarisation}",
+            "sensing_time_days": f"/coordinates/sensing_time_days_{polarisation}",
+            "sensing_time_millisec": f"/coordinates/sensing_time_millisec_{polarisation}",
+            "sensing_time_microsec": f"/coordinates/sensing_time_microsec_{polarisation}",
+            "downlink_time_days": f"/coordinates/downlink_time_days_{polarisation}",
+            "downlink_time_millisec": f"/coordinates/downlink_time_millisec_{polarisation}",
+            "downlink_time_microsec": f"/coordinates/downlink_time_microsec_{polarisation}",
+            "frames": f"/conditions/{polarisation}/frames",
+            "missing_frames": f"/conditions/{polarisation}/missing_frames",
+            "crc_flag": f"/quality/crc_flag_{polarisation}",
+            "vcid_present_flag": f"/conditions/{polarisation}/vcid_present_flag",
+            "vcid": f"/conditions/{polarisation}/vcid",
+            "channel": f"/conditions/{polarisation}/channel",
+        }
+
+        variables: dict[str, EOVariable] = {}
+
+        for name, path in variable_paths.items():
+            var = source[path]
+            if not isinstance(var, EOVariable):
+                raise EOProductError(f"missing variable for l0 writer: {name}")
+            variables[name] = var
 
         file_name = file_name_pattern.replace("{polarisation}", polarisation) + "-annot.dat"
         ispann = FixedMemMap(out_dir / file_name, fixed_packet_length_bytes=26)
-        ispann.build_buffer(np.asarray(packet_data_length.data).size)
+        ispann.build_buffer(np.asarray(variables["packet_data_length"].data).size)
         ispann.write_key(
             0,
             16,
-            np.asarray(sensing_time_days.data),
+            np.asarray(variables["sensing_time_days"].data),
             "uint16",
         )
         ispann.write_key(
             16,
             32,
-            np.asarray(sensing_time_millisec.data),
+            np.asarray(variables["sensing_time_millisec"].data),
             "uint32",
         )
         ispann.write_key(
             48,
             16,
-            np.asarray(sensing_time_microsec.data),
+            np.asarray(variables["sensing_time_microsec"].data),
             "uint16",
         )
         ispann.write_key(
             64,
             16,
-            np.asarray(downlink_time_days.data),
+            np.asarray(variables["downlink_time_days"].data),
             "uint16",
         )
         ispann.write_key(
             80,
             32,
-            np.asarray(downlink_time_millisec.data),
+            np.asarray(variables["downlink_time_millisec"].data),
             "uint32",
         )
         ispann.write_key(
             112,
             16,
-            np.asarray(downlink_time_microsec.data),
+            np.asarray(variables["downlink_time_microsec"].data),
             "uint16",
         )
         ispann.write_key(
             128,
             16,
-            np.asarray(packet_data_length.data),
+            np.asarray(variables["packet_data_length"].data),
             "uint16",
         )
-        ispann.write_key(144, 16, np.asarray(frames.data), "uint16")
+        ispann.write_key(144, 16, np.asarray(variables["frames"].data), "uint16")
         ispann.write_key(
             160,
             16,
-            np.asarray(missing_frames.data),
+            np.asarray(variables["missing_frames"].data),
             "uint16",
         )
-        ispann.write_key(176, 8, np.asarray(crc_flag.data), "bool")
+        ispann.write_key(176, 8, np.asarray(variables["crc_flag"].data), "bool")
         ispann.write_key(
             184,
             1,
-            np.asarray(vcid_present_flag.data),
+            np.asarray(variables["vcid_present_flag"].data),
             "bool",
         )
-        ispann.write_key(186, 6, np.asarray(vcid.data), "uint8")
-        ispann.write_key(192, 2, np.asarray(channel.data), "s_uint8")
+        ispann.write_key(186, 6, np.asarray(variables["vcid"].data), "uint8")
+        ispann.write_key(192, 2, np.asarray(variables["channel"].data), "s_uint8")
         ispann.save_buffer()
         ispann.reset()
 
     @staticmethod
     def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
+        """
+        Handles S1 ISP index idx files
+        Parameters
+        ----------
+        file_name_pattern
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
         date_time = source[f"/conditions/index/{polarisation}/date_time"]
         if not isinstance(date_time, EOVariable):
             raise EOProductError("missing variable for l0 writer")
@@ -566,6 +587,17 @@ class L0Writers:
     # TODO move to EOProduct directly !!!
     @staticmethod
     def exists(product: EOProduct, the_path: str) -> bool:
+        """
+        test if exist in product
+        Parameters
+        ----------
+        product
+        the_path
+
+        Returns
+        -------
+
+        """
         try:
             product[the_path]
             return True

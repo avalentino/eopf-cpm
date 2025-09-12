@@ -24,7 +24,7 @@ from hypothesis import HealthCheck, settings
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -122,9 +122,9 @@ def EMBEDED_TEST_DATA_FOLDER():
 
 
 @pytest.fixture(scope="session")
-def S01SIWGRH_MAPPING(MAPPING_FOLDER: str):
+def S01SIWGRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S01SIWGRH.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWGRD.json")
 
 
 @pytest.fixture(scope="session")
@@ -461,6 +461,13 @@ def S3_L0_SL_ZARR(request):
 
 
 # ############# S1 ##############
+@pytest.fixture
+def FAKE_S1_IW_SLC(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S1A_IW_SLC__1SDV_20240926T060410_20240926T060432_055832_06D2A3_30C8.SAFE",
+    )
 
 
 @glob_fixture("S1?*_GRD?_1*.SAFE")
@@ -524,6 +531,15 @@ def S1_SM_OCN_ZIP(request):
 
 
 # ############# S2 ##############
+@pytest.fixture
+def FAKE_S2_MSIL0(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S2B_OPER_MSI_L0__DS_2BPS_20221223T230531_S20221223T220352_N05.09",
+    )
+
+
 @glob_fixture("S2*_MSIL1C*.SAFE")
 def S2_MSIL1C(request):
     """Path to a S2 MSIL1C LEVEL 1 product"""
@@ -966,11 +982,11 @@ def FILL_YAML(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
     )
-    data["dask_context"] = {
-        "cluster_type": "local",
-        "cluster_config": {"processes": True},
-        "client_config": {},
-    }
+    # data["dask_context"] = {
+    #    "cluster_type": "local",
+    #    "cluster_config": {"processes": True},
+    #    "client_config": {},
+    # }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
@@ -1240,6 +1256,23 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
+@pytest.fixture(scope="module")
+def dask_context_processes(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+
 @pytest.fixture(scope="function")
 def dask_gateway_context(
     setup_log_and_conf,
@@ -1308,7 +1341,13 @@ def fake_quality_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },
@@ -1322,6 +1361,7 @@ def fake_quality_product():
             "created": "2022-06-14T13:57:37Z",
             "instruments": ["slstr"],
             "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
             "mission": "copernicus",
             "platform": "sentinel-3A",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
@@ -1361,6 +1401,40 @@ def fake_quality_product():
         "b12",
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
 
     return product
 
@@ -1518,7 +1592,13 @@ def fake_template_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },

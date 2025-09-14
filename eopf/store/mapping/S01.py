@@ -1,3 +1,4 @@
+import copy
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
@@ -482,7 +483,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_name = f"{product_name}_{burst_id}"
 
-                product_burst_attrs = product.attrs.copy()
+                product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
 
                 container_data[product_burst_name] = {
@@ -511,6 +512,23 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
+
+                first_valid_sample = EOVariable(
+                    data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+                last_valid_sample = EOVariable(
+                    data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+                first_valid_sample_data = first_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
+                last_valid_sample_data = last_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
+                container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
+                    variables=dict(
+                        first_valid_sample=first_valid_sample_data,  # type: ignore
+                        last_valid_sample=last_valid_sample_data,  # type: ignore
+                    ),
+                )
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})

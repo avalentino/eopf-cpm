@@ -64,7 +64,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "antenna Temperature",
+                    "long_name": "antenna temperature",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -94,7 +94,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "brightness Temperature",
+                    "long_name": "brightness temperature",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -124,7 +124,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "error voltage in mode in mode obs for mwr_l1b",
+                    "long_name": "error voltage in observation mode",
                     "units": "V"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -147,7 +147,7 @@
             "coords_namespace": "conditions"
         },
         {
-            "target_path": "coords:conditions:GPS_time",
+            "target_path": "coords:conditions:gps_time",
             "source_path": "measurement.nc:GPS_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -161,16 +161,15 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "gps time : mwr_l1b mode",
+                    "long_name": "gps time for observation mode in gregorian calendar",
                     "units": "seconds since 1980-01-06 00:00:00.0",
-                    "calendar": "gregorian",
-                    "_FillValue": 1.84467440737096e+19
+                    "fill_value": 1.84467440737096e+19
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:measurements:GPS_time",
+            "target_path": "coords:measurements:gps_time",
             "source_path": "measurement.nc:GPS_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -184,16 +183,15 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "gps time : mwr_l1b mode",
+                    "long_name": "gps time for observation mode in gregorian calendar",
                     "units": "seconds since 1980-01-06 00:00:00.0",
-                    "calendar": "gregorian",
-                    "_FillValue": 1.84467440737096e+19
+                    "fill_value": 1.84467440737096e+19
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:quality:GPS_time",
+            "target_path": "coords:quality:gps_time",
             "source_path": "measurement.nc:GPS_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -207,10 +205,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "gps time : mwr_l1b mode",
+                    "long_name": "gps time for observation mode in gregorian calendar",
                     "units": "seconds since 1980-01-06 00:00:00.0",
-                    "calendar": "gregorian",
-                    "_FillValue": 1.84467440737096e+19
+                    "fill_value": 1.84467440737096e+19
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -230,9 +227,8 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "isp coarse time : mwr_l1b mode",
-                    "units": "seconds",
-                    "_Unsigned": "true"
+                    "long_name": "isp coarse time for observation mode",
+                    "units": "seconds"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -252,9 +248,8 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "isp coarse time : mwr_l1b mode",
-                    "units": "seconds",
-                    "_Unsigned": "true"
+                    "long_name": "isp coarse time for observation mode",
+                    "units": "seconds"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -274,9 +269,8 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "isp coarse time : mwr_l1b mode",
-                    "units": "seconds",
-                    "_Unsigned": "true"
+                    "long_name": "isp coarse time for observation mode",
+                    "units": "seconds"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -296,10 +290,9 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "isp fine time : mwr_l1b mode",
+                    "long_name": "isp fine time for observation mode",
                     "units": "2^-24 seconds",
-                    "_Unsigned": "true",
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -319,10 +312,9 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "isp fine time : mwr_l1b mode",
+                    "long_name": "isp fine time for observation mode",
                     "units": "2^-24 seconds",
-                    "_Unsigned": "true",
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -342,10 +334,9 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "isp fine time : mwr_l1b mode",
+                    "long_name": "isp fine time for observation mode",
                     "units": "2^-24 seconds",
-                    "_Unsigned": "true",
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -367,12 +358,12 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : mwr_l1b mode",
+                    "long_name": "latitude for observation mode",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -394,12 +385,12 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : mwr_l1b mode",
+                    "long_name": "latitude for observation mode",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -421,12 +412,12 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : mwr_l1b mode",
+                    "long_name": "latitude for observation mode",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -448,12 +439,12 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : mwr_l1b mode",
+                    "long_name": "longitude for observation mode",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -475,12 +466,12 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : mwr_l1b mode",
+                    "long_name": "longitude for observation mode",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -502,12 +493,12 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : mwr_l1b mode",
+                    "long_name": "longitude for observation mode",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -522,8 +513,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of MWR channels; set to be compliant with the CF-1.6 convention",
-                    "units": "count"
+                    "long_name": "number of MWR channels"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -538,8 +528,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of MWR channels; set to be compliant with the CF-1.6 convention",
-                    "units": "count"
+                    "long_name": "number of MWR channels"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -554,8 +543,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of MWR channels; set to be compliant with the CF-1.6 convention",
-                    "units": "count"
+                    "long_name": "number of MWR channels"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -628,8 +616,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "noise pulse length for both channels",
-                    "units": "/"
+                    "long_name": "noise pulse length for both channels"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -658,7 +645,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the Calibration waveguides",
+                    "long_name": "physical temperature of the calibration waveguides",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -688,7 +675,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the Dickie Loads",
+                    "long_name": "physical temperature of the dickie loads",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -834,7 +821,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the Switch Assemblies",
+                    "long_name": "physical temperature of the switch assemblies",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -995,16 +982,15 @@
             "coords_namespace": "quality"
         },
         {
-            "short_name": "time_delay_DNB",
-            "target_path": "/conditions/time_delay_DNB",
+            "short_name": "time_delay_dnb",
+            "target_path": "/conditions/time_delay_dnb",
             "source_path": "measurement.nc:time_delay_DNB_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "time delay between observation and DNB cal",
-                    "units": "seconds",
-                    "calendar": "gregorian"
+                    "long_name": "time delay between observation and dicke non-balanced calibration ",
+                    "units": "seconds"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
@@ -1019,16 +1005,15 @@
             "coords_namespace": "conditions"
         },
         {
-            "short_name": "time_delay_NIR",
-            "target_path": "/conditions/time_delay_NIR",
+            "short_name": "time_delay_nir",
+            "target_path": "/conditions/time_delay_nir",
             "source_path": "measurement.nc:time_delay_NIR_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "time delay between observation and NIR cal",
-                    "units": "seconds",
-                    "calendar": "gregorian"
+                    "long_name": "time delay between observation and near-infrared calibration",
+                    "units": "seconds"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
@@ -1057,10 +1042,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc : mwr_l1b mode",
+                    "long_name": "utc for observation mode in gregorian calendar",
                     "standard_name": "time",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1080,10 +1064,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc : mwr_l1b mode",
+                    "long_name": "utc for observation mode in gregorian calendar",
                     "standard_name": "time",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1103,16 +1086,15 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc : mwr_l1b mode",
+                    "long_name": "utc for observation mode in gregorian calendar",
                     "standard_name": "time",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:conditions:UTC_day",
+            "target_path": "coords:conditions:utc_day",
             "source_path": "measurement.nc:UTC_day_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1126,15 +1108,15 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC : mwr_l1b mode",
+                    "long_name": "day utc for observation mode",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "_FillValue": 32762
+                    "fill_value": 32762
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:measurements:UTC_day",
+            "target_path": "coords:measurements:utc_day",
             "source_path": "measurement.nc:UTC_day_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1148,15 +1130,15 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC : mwr_l1b mode",
+                    "long_name": "day utc for observation mode",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "_FillValue": 32762
+                    "fill_value": 32762
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:quality:UTC_day",
+            "target_path": "coords:quality:utc_day",
             "source_path": "measurement.nc:UTC_day_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1170,15 +1152,15 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC : mwr_l1b mode",
+                    "long_name": "day utc for observation mode",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "_FillValue": 32762
+                    "fill_value": 32762
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:conditions:UTC_sec",
+            "target_path": "coords:conditions:utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1192,15 +1174,15 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "seconds in the day UTC : mwr_l1b mode",
+                    "long_name": "second in the day utc for observation mode",
                     "units": "s",
-                    "_FillValue": 1.84467440737096e+19
+                    "fill_value": 1.84467440737096e+19
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:measurements:UTC_sec",
+            "target_path": "coords:measurements:utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1214,15 +1196,15 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "seconds in the day UTC : mwr_l1b mode",
+                    "long_name": "second in the day utc for observation mode",
                     "units": "s",
-                    "_FillValue": 1.84467440737096e+19
+                    "fill_value": 1.84467440737096e+19
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:quality:UTC_sec",
+            "target_path": "coords:quality:utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1236,9 +1218,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "seconds in the day UTC : mwr_l1b mode",
+                    "long_name": "second in the day utc for observation mode",
                     "units": "s",
-                    "_FillValue": 1.84467440737096e+19
+                    "fill_value": 1.84467440737096e+19
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1329,8 +1311,7 @@
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
             "instruments": [
-                "mwr",
-                "sral"
+                "mwr"
             ],
             "constellation": "Text(sentinel-3)",
             "altm:instrument_type": "Text(sar)",
@@ -1401,12 +1382,12 @@
         "band_description": {
             "band 1": {
                 "unit": "Hz",
-                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 1'][1]/sentinel3:centralFrequency)",
+                "central_frequency": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 1'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 1'][1]/sentinel3:bandwidth)"
             },
             "band 2": {
                 "unit": "Hz",
-                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 2'][1]/sentinel3:centralFrequency)",
+                "central_frequency": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 2'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 2'][1]/sentinel3:bandwidth)"
             }
         }

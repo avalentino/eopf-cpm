@@ -413,7 +413,7 @@ class S01OCNSafeFinalize(EOSafeFinalize):
                     "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "processing_history": processing_history,
                 }
-                product.attrs = product_attrs
+                product.attrs.update(product_attrs)
 
 
 class S01SLCSafeFinalize(EOSafeFinalize):
@@ -458,7 +458,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
-            product.attrs = product_attrs
+            product.attrs.update(product_attrs)
             product.attrs["other_metadata"] = reformat_other_metadata(
                 product_attrs["other_metadata"], annotations_metadata
             )
@@ -636,19 +636,4 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
 
-        # empty eocontainer
-        container_keys = list(container.keys())
-        for product_name in container_keys:
-            del container[product_name]
-
-        # rebuild eocontainer
-        for product_burst_name, product_burst_data in container_data.items():
-            product = EOProduct(name=product_burst_name)
-            product.attrs = product_burst_data["attributes"]
-            for var_name, var in product_burst_data["measurements"].items():
-                product[f"measurements/{var_name}"] = var
-            for section in ("conditions", "quality"):
-                for group_name, group in product_burst_data[section].items():
-                    for var_name, var in group.items():
-                        product[f"{section}/{group_name}/{var_name}"] = var
-            container[product_burst_name] = product
+        return container_data

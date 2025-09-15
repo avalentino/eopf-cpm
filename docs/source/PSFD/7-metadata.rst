@@ -658,7 +658,7 @@ Execution parameters should not be confused with processing parameters. Processi
 while execution parameters are to be provided here and in another external file mentioned in the task table and the job order.
 
 The optional fields shall be added if necessary. For example, eopf_cpm_version shall only
-be included when the processor relies on EOPF-CPM. 
+be included when the processor relies on EOPF-CPM.
 
 To maximise compatibility with different platforms and software, the JSON object should only
 have values of type string, array of strings and/or sub-objects with the same restrictions.
@@ -877,4 +877,3 @@ including some mission-specific discovery STAC extensions metadata attributes, o
 metadata with band characteristics, detectors temperatures and orbit information,
 and a processing history with all auxiliary and input files and steps to
 generate the product.
-

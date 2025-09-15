@@ -59,7 +59,8 @@ dependencies = [
     "deepdiff == 8.6.1",
     "jsonschema == 4.23.0",
     "shapely",
-    "geopandas"
+    "geopandas",
+    "overrides == 7.7.0",
 ]
 license = { file = "LICENSE" }
 

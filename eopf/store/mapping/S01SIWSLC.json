@@ -1868,6 +1868,7 @@
             "first_valid_sample": "swathTiming/burstList/burst/firstValidSample",
             "last_valid_sample": "swathTiming/burstList/burst/lastValidSample"
         },
+        "image_number": "to_str(adsHeader/imageNumber)",
         "polarisation": "to_str(adsHeader/polarisation)",
         "swath": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
         "eopf_category": "Text(eoproduct)"

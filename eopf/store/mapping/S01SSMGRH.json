@@ -1847,6 +1847,7 @@
         "data_take_id": "to_int(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:missionDataTakeID)"
     },
     "other_metadata_annotations": {
+        "image_number": "to_str(adsHeader/imageNumber)",
         "polarisation": "to_str(adsHeader/polarisation)",
         "swath": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
         "eopf_category": "Text(eoproduct)"

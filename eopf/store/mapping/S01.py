@@ -98,10 +98,9 @@ def parse_annotations(safe_path):
 
 
 def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]):
-    pol = other_metadata["polarisation"]
-    swath = other_metadata["swath"]
+    image_number = other_metadata["image_number"]
     for a in annotations_metadata:
-        if all(attr.lower() in a for attr in (pol, swath)):
+        if image_number in a:
             for meta in annotations_metadata[a]:
                 other_metadata[meta] = annotations_metadata[a][meta]
     return other_metadata

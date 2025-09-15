@@ -12,6 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+
+eo_qc_utils.py
+
+Provides utility function to the quality control modules
+
+"""
+
+
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -21,7 +31,8 @@ from eopf.common.functions_utils import resolve_path_in_dict, safe_eval
 
 @dataclass
 class EOQCFormulaEvaluator:
-    """Formula evaluator.
+    """
+    Formula evaluator.
 
     Parameters
     ----------
@@ -55,6 +66,16 @@ class EOQCFormulaEvaluator:
 
     # docstr-coverage: inherited
     def evaluate(self, eo_object: EOProduct | EOContainer) -> Any:
+        """
+
+        Parameters
+        ----------
+        eo_object : the eo_object to evaluate ( product or container
+
+        Returns
+        -------
+        the result of the evaluation of the formula
+        """
         # Getting and defining variables/attributes from eoproduct
         local_var = {}
         if isinstance(eo_object, EOProduct):

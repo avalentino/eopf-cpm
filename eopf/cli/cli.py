@@ -167,5 +167,6 @@ def click_callback(func: Callable[..., Any]) -> Callable[..., Any]:
     def wrapper(ctx: click.Context, param: click.Parameter, value: Any) -> Any:
         if value is not None:
             return func(value)
+        return None
 
     return wrapper

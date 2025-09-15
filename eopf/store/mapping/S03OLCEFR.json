@@ -3456,6 +3456,16 @@
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
+        },
+        {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "xfdumanifest.xml:conditions",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
         }
     ],
     "stac_discovery": {
@@ -3692,7 +3702,6 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "data_information": {
             "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
             "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:accuracyReference",
@@ -3753,6 +3762,7 @@
             "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
         }
     },
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S03OLCEFR_manifest.xml"

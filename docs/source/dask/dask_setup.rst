@@ -41,14 +41,14 @@ How to configure a Dask Cluster ?
 
 One can configure a Dask cluster context in different ways:
 
-#. Use eopf-cpm method :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`
-   in :py:class:`~eopf.daskconfig.dask_utils`: this method instantiates a DaskContext using the Dask parameters available in EOConfiguration.
+#. Use eopf-cpm method :py:meth:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`
+   in :py:class:`~eopf.dask_utils.dask_helpers`: this method instantiates a DaskContext using the Dask parameters available in EOConfiguration.
    This method is best suited to easily switch from one context to another (e.g. from a local cluster to a remote cluster): in this case, one just needs to load the adapted EOConfiguration.
 
-#. Manually instantiate an eopf-cpm :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext`.
+#. Manually instantiate an eopf-cpm :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext`.
    This method is the most suitable for a developer who wants to quickly execute tests with DaskContext without having to use a configuration file.
 
-#. Use one of the decorators :py:meth:`~eopf.daskconfig.dask_utils.remote_dask_cluster_decorator` and :py:meth:`~eopf.daskconfig.dask_utils.local_dask_cluster_decorator`
+#. Use one of the decorators :py:meth:`~eopf.dask_utils.dask_context_utils.remote_dask_cluster_decorator` and :py:meth:`~eopf.dask_utils.dask_context_utils.local_dask_cluster_decorator`
 
 #. Otherwise, one can also setup a Dask context following the Dask documentation https://tutorial.dask.org/00_overview.html
 
@@ -57,6 +57,30 @@ The first two methods are explained below.
 .. note::
 
    In all cases except Gateway mode all the cluster_config parameters will go directly to the cluster constructor while the client_config will go to the client constructor
+
+Specific local cluster parameters handling
+-------------------------------------------
+
+In a local cluster configuration:
+
+ - Dask doesn't validates that you have at least a minimum memory per worker to process, thus it can start worker with less RAM than you need to compute a chunk ( basically size_chunk*nb_chunk_input + size_output_chunk).
+ - Dask takes your memory_limit by the word and applies it, even if it will overload your computer capabilities.
+
+So we implement a specific mode to compute the real number of worker your computer can support.
+
+To activate it you have to:
+
+  - Put a "memory_limit" string parameter such as "2GiB" to set your worker requested memory
+ - [Optional] Put a number of worker "n_workers" in the configuration. Final "n_workers" will be the minimum between the CPU_COUNT, the possible workers for the available memory and your number
+
+.. warning::
+
+    As per Dask documentation "memory_limit" is per worker, not per thread. This means that if you put "threads_per_worker"=4 and "memory_limit"=4GiB each thread will only have "1GiB" available
+
+
+
+
+
 
 Specific gateway parameters handling
 ---------------------------------------
@@ -68,20 +92,32 @@ Here are the several parameters and their means:
 #. "n_workers" :  Number of worker to scale the cluster, can be dict[minimum, maximum, active] to activate dynamic scaling
 #. "address" : gateway url
 #. "reuse_cluster" : To reuse an existing cluster on the gateway, if not available will throw a ClusterNotFoundException
-#. all the remaining cluster_config parameters : passed to the gateway.new_cluster() when not reusing a previous cluster
+#. "connect_timeout" : Timeout on the connect/new_cluster function as dask doesn't provides them, default 60
+#. all the remaining cluster_config parameters : passed to the gateway.new_cluster/connect
 
 
+Other cluster_config parameters added by CPM
+-----------------------------------------------
 
-Instantiate a Dask context Using :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` and EOConfiguration
+Some additional cluster parameters to be put in cluster_config are available on top of those provided by dask :
+
+#. "wait_workers" : Wait for workers to be available before resuming, default True
+#. "wait_timeout" : Timeout to wait for the workers to be available before giving up, default 999
+#. "wait_raises" : Raise or not an exception when timeout occurred and the number of minimum workers is not reached. Default True
+
+
+.. _dask_setup_eo_conf:
+
+Instantiate a Dask context Using :py:meth:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration` and EOConfiguration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To instantiate a Dask cluster, one can use the eopf-cpm :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` method located in
-:py:class:`~eopf.daskconfig.dask_utils`: this method instantiates a Dask context manager
-(:py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` built-in class) which automatically manages the creation and then the
+To instantiate a Dask cluster, one can use the eopf-cpm :py:meth:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration` method located in
+:py:class:`~eopf.dask_utils.dask_helpers`: this method instantiates a Dask context manager
+(:py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` built-in class) which automatically manages the creation and then the
 closure of the Dask cluster. To do so, this method searches for the following parameters in the EOConfiguration
 ( see :ref:`configuration` ) :
 
-- dask_context__cluster_type : the cluster type can be any of the enum :py:class:`~eopf.daskconfig.dask_cluster_type.ClusterType`. Only LOCAL and GATEWAY should be normally used
+- dask_context__cluster_type : the cluster type can be any of the enum :py:class:`~eopf.dask_utils.dask_cluster_type.ClusterType`. Only LOCAL and GATEWAY should be normally used
   as others use a cluster (PBS/SLURM) on the local machine that might not be compatible.
 - dask_context__addr : only for ADDRESS clusters, connect directly the client to this address
 - dask_context__cluster_config__* : recreate a cluster_config dictionary from the parameters starting with this prefix. For example : dask_context_cluster_config_memory_limit
@@ -94,7 +130,7 @@ Use the following snippet to instantiate the Dask context (examples for both loc
 .. code-block:: python
 
     import eopf
-    from eopf.daskconfig.dask_utils import init_from_eo_configuration
+    from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 
     # Activate graph exporting in ./graphs folder for each written zarr array in EOZarrStore
     eopf.EOConfiguration()["dask__export_graphs"] = "./graphs/"
@@ -119,12 +155,12 @@ Use the following snippet to instantiate the Dask context (examples for both loc
         log.info(f"Link to the Dask dashboard: {ctx.client.dashboard_link}")
         # Apply the Dask computations inside the 'with' statement
 
-The :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` method then reads the parameters from the configuration and
-instantiates the corresponding :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` for the remote Dask cluster.
-If no Dask parameters have been specified in the configuration file, a :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` for a
+The :py:meth:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration` method then reads the parameters from the configuration and
+instantiates the corresponding :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` for the remote Dask cluster.
+If no Dask parameters have been specified in the configuration file, a :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` for a
 default local Dask cluster is implemented.
 
-The :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` object works with the 'with' statement: it means that the Dask cluster
+The :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` object works with the 'with' statement: it means that the Dask cluster
 and client are created at the beginning of this statement and are closed at the end: thus, all the Dask processes have to be put inside this 'with' statement.
 
 Furthermore, one can monitor the status of the computation using the Dask dashboard: on the above snippet, the
@@ -139,11 +175,11 @@ To manually instantiate a Dask context, use the following snippet:
 .. code-block:: python
 
     import eopf
-    import eopf.daskconfig
+    import eopf.dask_utils
 
     # local cluster
     with DaskContext(
-        cluster_type=eopf.daskconfig.ClusterType.LOCAL,
+        cluster_type=eopf.dask_utils.ClusterType.LOCAL,
         cluster_config={"n_workers": 5, "memory_limit": 0.1},
         performance_report_file="./report.html",
     ) as d:
@@ -151,7 +187,7 @@ To manually instantiate a Dask context, use the following snippet:
 
     # connect to a gateway, considering that the auth configuration has been done by sysadmin
     with DaskContext(
-        cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
+        cluster_type=eopf.dask_utils.ClusterType.GATEWAY,
         cluster_config={"address": "<IP>", "n_workers": 5, "worker_memory": 1.0},
     ) as d:
         print(d)
@@ -162,7 +198,7 @@ To manually instantiate a Dask context, use the following snippet:
 
     # connect to a gateway and create a new cluster, setup the auth manually,
     with DaskContext(
-        cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
+        cluster_type=eopf.dask_utils.ClusterType.GATEWAY,
         cluster_config={
             "auth": {"auth": "jupyterhub", "api_token": "<token>"},
             "address": "<IP>",
@@ -178,7 +214,7 @@ To manually instantiate a Dask context, use the following snippet:
 
     # connect to a gateway and connect to an existing cluster, setup the auth manually, adapt cluster size
     with DaskContext(
-        cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
+        cluster_type=eopf.dask_utils.ClusterType.GATEWAY,
         cluster_config={
             "reuse_cluster": "<previous_cluster>",
             "auth": {"auth": "jupyterhub", "api_token": "<token>"},

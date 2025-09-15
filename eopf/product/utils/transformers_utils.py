@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+transformers_utils.py
+
+transformers utility functions
+
+"""
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -34,6 +40,7 @@ from xarray import DataArray, Dataset, decode_cf
 from eopf import EOConfiguration
 from eopf.common.constants import (
     ADD_OFFSET,
+    DIMENSIONS_NAME,
     DTYPE,
     FILL_VALUE,
     SCALE_FACTOR,
@@ -60,8 +67,8 @@ def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
     """
     try:
         scale_dtype = np.dtype(parameter)
-    except KeyError:
-        raise KeyError("Unknown dtype")
+    except KeyError as e:
+        raise KeyError("Unknown dtype") from e
 
     if isinstance(eo_obj, EOVariable):
         if np.issubdtype(parameter, np.datetime64):
@@ -89,8 +96,7 @@ def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
                 parent=eo_obj.parent,
             )
         return eov
-    else:
-        return eo_obj
+    return eo_obj
 
 
 def transformation_expand_dims(eo_obj: "EOObject", parameter: Dict[str, Any]) -> EOVariable:
@@ -138,7 +144,7 @@ def transformation_squeeze(eo_obj: "EOObject", parameter: Dict[str, Any]) -> EOV
         attrs=eo_obj.attrs,
         dims=parameter["dimensions"],
         parent=eo_obj.parent,
-        **eo_obj._kwargs,
+        **eo_obj.kwargs,
     )
     return eov
 
@@ -162,7 +168,7 @@ def transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tup
         dims=eo_obj.dims,
         attrs=eo_obj.attrs,
         parent=eo_obj.parent,
-        **eo_obj._kwargs,
+        **eo_obj.kwargs,
     )
 
     return eov
@@ -170,7 +176,6 @@ def transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tup
 
 def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """Replace the object dimension with the list of dimensions parameter"""
-    from eopf.common.constants import DIMENSIONS_NAME
 
     if not isinstance(eo_obj, EOVariable):
         pass
@@ -226,13 +231,24 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         eopf_config = EOConfiguration()
         mask_and_scale_apply = bool(eopf_config.get("product__mask_and_scale"))
 
+    eo_obj = _transformation_mask(eo_obj, mask_and_scale_apply, parameter)
+    return _transformation_scale(eo_obj, mask_and_scale_apply, parameter)
+
+
+def _transformation_mask(eo_obj: "EOObject", mask_and_scale_apply: bool, parameter: Any) -> "EOObject":
+    """
+    Mask are applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
     # masking
     # retrieve masking parameters and update EOV attrs
     valid_min = parameter.get(VALID_MIN, None)
     valid_max = parameter.get(VALID_MAX, None)
     fill_value = parameter.get(FILL_VALUE, None)
-
-    if mask_and_scale_apply is True:
+    if mask_and_scale_apply:
         # apply masking
         eo_obj.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value, mask_apply=mask_and_scale_apply)
     else:
@@ -247,25 +263,36 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
             eo_obj._data.attrs[XARRAY_FILL_VALUE] = fill_value
             eo_obj._attrs[FILL_VALUE] = fill_value
 
+    return eo_obj
+
+
+def _transformation_scale(eo_obj: "EOObject", mask_and_scale_apply: bool, parameter: Any) -> "EOObject":
+    """
+    Scale is applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
     # scaling
     # retrieve scaling parameters and update EOV attrs
     scale_factor = parameter.get(SCALE_FACTOR, None)
     add_offset = parameter.get(ADD_OFFSET, None)
     target_dtype = parameter.get(TARGET_DTYPE, None)
 
-    if mask_and_scale_apply is True:
+    if mask_and_scale_apply:
         # apply scaling
         eo_obj.scale(scale_factor, add_offset, target_dtype=target_dtype, scale_apply=mask_and_scale_apply)
-    else:
-        # do not apply scalling but update EOV._data.attrs and EOV._attrs to allow future scaling
-        if scale_factor is not None:
-            eo_obj._data.attrs[SCALE_FACTOR] = scale_factor
-            eo_obj._attrs[SCALE_FACTOR] = scale_factor
-        if add_offset is not None:
-            eo_obj._data.attrs[ADD_OFFSET] = add_offset
-            eo_obj._attrs[ADD_OFFSET] = add_offset
-        if target_dtype is not None:
-            eo_obj.attrs[TARGET_DTYPE] = target_dtype
+        return eo_obj
+    # do not apply scalling but update EOV._data.attrs and EOV._attrs to allow future scaling
+    if scale_factor is not None:
+        eo_obj._data.attrs[SCALE_FACTOR] = scale_factor
+        eo_obj._attrs[SCALE_FACTOR] = scale_factor
+    if add_offset is not None:
+        eo_obj._data.attrs[ADD_OFFSET] = add_offset
+        eo_obj._attrs[ADD_OFFSET] = add_offset
+    if target_dtype is not None:
+        eo_obj.attrs[TARGET_DTYPE] = target_dtype
 
     return eo_obj
 
@@ -312,8 +339,8 @@ def transformation_rechunk(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EO
     if not isinstance(eo_obj, EOVariable):
         return eo_obj
 
-    chunk_size_by_dim: dict[Hashable, int] = dict()
-    for dim, size in eo_obj.sizes.items():
+    chunk_size_by_dim: dict[Hashable, int] = {}
+    for dim in eo_obj.sizes:
         if dim in parameter:
             chunk_size_by_dim[dim] = parameter[str(dim)]
 
@@ -321,16 +348,24 @@ def transformation_rechunk(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EO
 
 
 def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
+    """
+    scaling transform
 
+    Parameters
+    ----------
+    eo_obj
+    parameter
+
+    Returns
+    -------
+
+    """
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")
 
-    if (
-        "basepath" not in parameter
-        or "relpath" not in parameter
-        or "spacing" not in parameter
-        or "n_lines" not in parameter
-    ):
+    required_keys = ["basepath", "relpath", "spacing", "n_lines"]
+
+    if not all(key in parameter for key in required_keys):
         raise KeyError("Missing parameters")
 
     # Open annotation file
@@ -354,10 +389,7 @@ def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOOb
         coeff = spacing * (n_lines - 1)
         # Scale variable
         return eo_obj * coeff
-    else:
-        return eo_obj
-
-    # Scale variable
+    return eo_obj
 
 
 def _xarray_to_data_map_block(

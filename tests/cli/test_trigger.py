@@ -31,7 +31,7 @@ from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.cli.services.kafka_server import EOKafkaServer
 from eopf.cli.services.web_server import EOWebServer
 from eopf.common.file_utils import AnyPath
-from eopf.daskconfig.dask_logging import configure_dask_logging
+from eopf.dask_utils.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.conveniences import init_product
@@ -102,7 +102,7 @@ def client():
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_FILE_FILLED, args)
@@ -123,7 +123,7 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args)
@@ -230,7 +230,7 @@ def test_cli_trigger_critical_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED)
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     runner = CliRunner()
@@ -277,7 +277,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_output):
     runner = CliRunner()

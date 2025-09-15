@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+xml_utils.py
+
+xml utils to access data in xml to centralize all the xml calls
+
+"""
 from io import TextIOWrapper
 from typing import Any, Dict, List, Optional, TextIO, Union, overload
 
@@ -50,9 +56,19 @@ def parse_xml(path: str) -> Any:
 
 
 def get_namespaces(dom: Any) -> Dict[str, str]:
-    namespaces = dict()
+    """
+    Get the namespaces listed in th dom etree
+    Parameters
+    ----------
+    dom
+
+    Returns
+    -------
+
+    """
+    namespaces = {}
     # Use iterparse to collect namespaces
-    for event, elem in etree.iterparse(dom, events=("start-ns",)):
+    for _, elem in etree.iterparse(dom, events=("start-ns",)):
         prefix, uri = elem
         namespaces[prefix] = uri
     return namespaces
@@ -85,8 +101,8 @@ def get_xpath_results(dom: _ElementOrTree, xpath: str, namespaces: dict[str, str
     """
     try:
         return dom.xpath(xpath, namespaces=namespaces)
-    except etree.XPathEvalError:
-        raise XmlXpathError("Invalid path " + xpath)
+    except etree.XPathEvalError as exc:
+        raise XmlXpathError("Invalid path " + xpath) from exc
 
 
 def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
@@ -114,27 +130,35 @@ def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> 
     if isinstance(ret, list):
         if len(ret) > 0:
             return ret[0]
-        else:
-            raise XmlXpathError(f"No element found for {xpath} in file")
-    else:
-        return ret
+        raise XmlXpathError(f"No element found for {xpath} in file")
+    return ret
 
 
 def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
+    """
+    Get the text of the xml node
+    None if this is not a text node
+
+    Parameters
+    ----------
+    xml_data
+
+    Returns
+    -------
+
+    """
     if isinstance(xml_data, list):
         return [get_text(f) for f in xml_data]
-    elif isinstance(xml_data, _ElementUnicodeResult):
+    if isinstance(xml_data, _ElementUnicodeResult):
         # Convert ElementUnicodeResult to string
         return str(xml_data)
-    elif hasattr(xml_data, "text"):
+    if hasattr(xml_data, "text"):
         if xml_data.text is None:
             # Case where data is stored as attribute eg: <olci:invalidPixels value="749556" percentage="4.000000"/>
             return xml_data.values()[0]
-        else:
-            # Nominal case, eg: <olci:alTimeSampling>44001</olci:alTimeSampling>
-            return xml_data.text
-    else:
-        return None
+        # Nominal case, eg: <olci:alTimeSampling>44001</olci:alTimeSampling>
+        return xml_data.text
+    return None
 
 
 def flatten_str_list(xpath_result: list[etree._Element]) -> Optional[str]:

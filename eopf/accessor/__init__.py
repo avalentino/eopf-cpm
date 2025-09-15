@@ -12,11 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""The accessor package provides accessor that allow reading and writing the data from files.
+"""
+
+The accessor package provides accessor that allow reading and writing the data from files.
 
 All accessor are based on the main abstract EOAccessor class.
 """
-
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.accessor_factory import EOAccessorFactory
 from eopf.accessor.attribute_to_flag_var import (
@@ -51,6 +52,7 @@ from eopf.accessor.xml_accessors import (
 
 __all__ = [
     "EOAccessor",
+    "EOAccessorFactory",
     "EONetCDFDimensionAccessor",
     "XMLManifestAccessor",
     "XMLAnglesAccessor",
@@ -68,5 +70,4 @@ __all__ = [
     "EOFoldedMultiSourceRasterIOAccessor",
     "MultipleFilesMemMapAccessor",
     "EONetCDFDAttrAccessor",
-    "EOAccessorFactory",
 ]

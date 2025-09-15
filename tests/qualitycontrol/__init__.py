@@ -24,7 +24,6 @@ from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 
 @dataclass
 class QC01(EOQC):
-
     threshold: int
     param_2: int
     adf_probas: AuxiliaryDataFile
@@ -33,7 +32,6 @@ class QC01(EOQC):
         self,
         eoproduct: EOProduct,
     ) -> EOQCPartialCheckResult:
-
         return EOQCPartialCheckResult(message="OK", status=True)
 
 
@@ -50,7 +48,7 @@ def sample_config_path(config_folder, EMBEDED_TEST_DATA_FOLDER):
 def check_data(id):
     switcher = {
         "passed_formula": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed formula check",
@@ -68,7 +66,7 @@ def check_data(id):
             },
         },
         "failed_formula": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed formula check",
@@ -84,7 +82,7 @@ def check_data(id):
             },
         },
         "passed_formula_precond_ok": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "valid formula check",
@@ -109,7 +107,7 @@ def check_data(id):
             },
         },
         "passed_formula_precond_nok": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "valid formula check",
@@ -134,7 +132,7 @@ def check_data(id):
             },
         },
         "security_issue_formula": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "security issue check",
@@ -150,7 +148,7 @@ def check_data(id):
             },
         },
         "passed_valid_range": {
-            "id": "valid_range",
+            "identifier": "valid_range",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "passed_valid_range check",
@@ -161,7 +159,7 @@ def check_data(id):
             "strict": False,
         },
         "failed_valid_range": {
-            "id": "valid_range",
+            "identifier": "valid_range",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "failed_valid_range check",
@@ -172,7 +170,7 @@ def check_data(id):
             "strict": False,
         },
         "passed_path_exists": {
-            "id": "path_exists",
+            "identifier": "path_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed var exist",
@@ -180,7 +178,7 @@ def check_data(id):
             "variables": ["measurements/radiance/oa01_radiance"],
         },
         "failed_path_exists": {
-            "id": "path_exists",
+            "identifier": "path_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed var exists",
@@ -188,7 +186,7 @@ def check_data(id):
             "variables": ["measurements/radiance/oa11_radiance"],
         },
         "passed_var_counts": {
-            "id": "var_counts",
+            "identifier": "var_counts",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed var counts",
@@ -197,7 +195,7 @@ def check_data(id):
             "expected": 2,
         },
         "failed_var_counts": {
-            "id": "var_counts",
+            "identifier": "var_counts",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed var counts",
@@ -206,7 +204,7 @@ def check_data(id):
             "expected": 1,
         },
         "passed_var_notzerosized": {
-            "id": "var_counts",
+            "identifier": "var_counts",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed var zerosized",
@@ -214,7 +212,7 @@ def check_data(id):
             "variables": ["measurements/radiance/oa01_radiance"],
         },
         "failed_var_notzerosized": {
-            "id": "var_counts",
+            "identifier": "var_counts",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed var zerosized",
@@ -222,7 +220,7 @@ def check_data(id):
             "variables": ["measurements/empty"],
         },
         "eoqc_runner": {
-            "id": "check_3",
+            "identifier": "check_3",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "eoqc_runner check",
@@ -236,14 +234,21 @@ def check_data(id):
             },
         },
         "validate": {
-            "id": "check_1",
+            "identifier": "check_1",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "valid product check",
+            "precondition": {},
+        },
+        "history": {
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "valid product check",
             "precondition": {},
         },
         "passed_product_data_size": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Evaluate the data size in Bytes for anomaly detection",
@@ -252,7 +257,7 @@ def check_data(id):
             "max": 10737418240,
         },
         "failed_product_data_size": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Evaluate the data size in Bytes for anomaly detection",
@@ -261,7 +266,7 @@ def check_data(id):
             "max": 10737418240,
         },
         "passed_product_attr_size": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Evaluate the attr size in Bytes for anomaly detection",
@@ -270,7 +275,7 @@ def check_data(id):
             "max": 1048576,
         },
         "failed_product_attr_size": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Evaluate the attr size in Bytes for anomaly detection",
@@ -279,13 +284,13 @@ def check_data(id):
             "max": 1048576,
         },
         "malformed": {
-            "id": "check_1",
+            "identifier": "check_1",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "precondition": {},
         },
         "passed_attr_in_list": {
-            "id": "attr_in_list",
+            "identifier": "attr_in_list",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr in list check",
@@ -294,7 +299,7 @@ def check_data(id):
             "possible_values": ["INS-NOBS"],
         },
         "failed_attr_in_list": {
-            "id": "attr_in_list",
+            "identifier": "attr_in_list",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr in list check",
@@ -303,7 +308,7 @@ def check_data(id):
             "possible_values": ["INS-DASC"],
         },
         "passed_attr_match": {
-            "id": "attr_matches",
+            "identifier": "attr_matches",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr match regex",
@@ -312,7 +317,7 @@ def check_data(id):
             "pattern": "INS-[A-Z]{4}",
         },
         "failed_attr_match": {
-            "id": "attr_matches",
+            "identifier": "attr_matches",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr match",
@@ -321,7 +326,7 @@ def check_data(id):
             "pattern": "[a-z]*",
         },
         "passed_attr_exists": {
-            "id": "attr_exists",
+            "identifier": "attr_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr exist",
@@ -329,7 +334,7 @@ def check_data(id):
             "attributes": ["other_metadata/datatake_type"],
         },
         "failed_attr_exists": {
-            "id": "attr_exists",
+            "identifier": "attr_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr exists",
@@ -337,7 +342,7 @@ def check_data(id):
             "attributes": ["other_metadata/datatake_typop"],
         },
         "passed_attr_count": {
-            "id": "attr_count",
+            "identifier": "attr_count",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr count",
@@ -346,7 +351,7 @@ def check_data(id):
             "expected": 13,
         },
         "failed_attr_count": {
-            "id": "attr_count",
+            "identifier": "attr_count",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr count",
@@ -355,7 +360,7 @@ def check_data(id):
             "expected": 1,
         },
         "passed_attr_in_range": {
-            "id": "attr_count",
+            "identifier": "attr_count",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "passed attr in range",
@@ -366,7 +371,7 @@ def check_data(id):
             "strict": True,
         },
         "failed_attr_in_range": {
-            "id": "attr_count",
+            "identifier": "attr_count",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "failed attr count",
@@ -377,7 +382,7 @@ def check_data(id):
             "strict": False,
         },
         "dimensions": {
-            "id": "dimension_check",
+            "identifier": "dimension_check",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed dimensions",

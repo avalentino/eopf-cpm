@@ -12,6 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import os
+
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
@@ -24,17 +26,18 @@ from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 @pytest.mark.unit
 @pytest.mark.need_files
 @pytest.mark.parametrize(
-    "input_path",
+    "input_path, glob_pattern",
     [
-        (lazy_fixture("S3_OL_1")),
+        (lazy_fixture("S3_OL_1"), "S03OLCERR*"),
     ],
 )
 def test_convert(
     input_path: str,
+    glob_pattern,
     OUTPUT_DIR: str,
 ):
-    convert(input_path, OUTPUT_DIR)
-    products = AnyPath.cast(OUTPUT_DIR).glob("S03OLCERR*")
+    convert(input_path, os.path.join(OUTPUT_DIR, "convert"))
+    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert")).glob(glob_pattern)
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1

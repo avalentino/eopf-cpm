@@ -1,3 +1,4 @@
+from logging import Logger
 from typing import Any
 
 from xarray import DataTree
@@ -7,7 +8,7 @@ from eopf.computing.merge_attributes_utils import (
     general_treatment,
     merge_bbox,
     merge_coordinates,
-    merge_created,
+    merge_created_attribute,
     merge_ignore,
     merge_proj_bbox,
     merge_proj_transform,
@@ -19,7 +20,7 @@ SPECIFIC_ATTRS_HANDLERS_DICT = {
     "proj:transform": merge_proj_transform,
     "bbox": merge_bbox,
     "proj:bbox": merge_proj_bbox,
-    "created": merge_created,
+    "created": merge_created_attribute,
     "coordinates": merge_coordinates,
     "history": merge_ignore,
     "proj:wkt2": merge_ignore,
@@ -51,49 +52,66 @@ def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) ->
         # if param is a dict, recursive iteration over it
         if isinstance(tiles_attrs[0][key], dict):
             output[key] = fun_combine_attrs([attr[key] for attr in tiles_attrs], context)
+            continue
+        try:
+            values_key = [tile_attr[key] for tile_attr in tiles_attrs]
+        except KeyError:
+            logger.debug(f"   {key} is not present in all the tiles; skipping")
+            continue
 
-        else:
-            # store all data in a array
-            try:
-                values_key = [tile_attr[key] for tile_attr in tiles_attrs]
-            except KeyError:
-                logger.debug(f"   {key} is not present everywhere")
-                continue
-
-            if len(values_key) == 1:
-                output[key] = values_key[0]
-
-            # if key need a specific treatment
-            if key in SPECIFIC_ATTRS_HANDLERS_DICT.keys():
-                output[key] = SPECIFIC_ATTRS_HANDLERS_DICT[key](key, values_key, logger)
-
-            # if values are numeric or string
-            elif not isinstance(values_key[0], list):
-                output[key] = general_treatment(key, values_key)
-
-            # if values are another list
-            else:
-                # if values are list of numerical/string, they should all be identical
-                # as we don't know the way to handle differences
-                if isinstance(values_key[0][0], (str, int, float, complex, list)):
-                    all_identical = all(sublist == values_key[0] for sublist in values_key)
-                    if all_identical:
-                        output[key] = values_key[0]
-                    else:
-                        output[key] = []
-                        logger.debug(f"{key} can't be naively merged : different values found")
-
-                # if values are list of dict
-                elif isinstance(values_key[0][0], dict):
-                    new_value = []
-                    for b in range(len(values_key[0])):
-                        new_value.append(fun_combine_attrs([key_[b] for key_ in values_key], context))
-                    output[key] = new_value
-
-                else:
-                    logger.error(f"   {key} error : no attr merging method found")
+        _handle_single_attr(key, values_key, output, context, logger)
 
     return output
+
+
+def _handle_single_attr(
+    key: str,
+    values_key: list[Any],
+    output: dict[Any, Any],
+    context: dict[Any, Any] | None,
+    logger: Logger,
+) -> None:
+    # Only one value, don't bother
+    if len(values_key) == 1:
+        output[key] = values_key[0]
+        return
+    # if key need a specific treatment
+    if key in SPECIFIC_ATTRS_HANDLERS_DICT:
+        output[key] = SPECIFIC_ATTRS_HANDLERS_DICT[key](key, values_key, logger)
+        return
+    # if values are numeric or string
+    if not isinstance(values_key[0], list):
+        output[key] = general_treatment(key, values_key)
+        return
+    # Handle sub element treatment
+    new_val = _fun_combine_sub_attrs(key, values_key, context)
+    if new_val is not None:
+        output[key] = new_val
+        return
+    logger.error(f"   {key} error : no attr merging method found")
+
+
+def _fun_combine_sub_attrs(key: str, values_key: list[Any], context: dict[Any, Any] | None) -> Any:
+    logger = EOLogging().get_logger("eopf.computing.merge_attribute")
+    # if values are another list
+    # if values are list of numerical/string, they should all be identical
+    # as we don't know the way to handle differences
+    if isinstance(values_key[0][0], (str, int, float, complex, list)):
+
+        all_identical = all(sublist == values_key[0] for sublist in values_key)
+        if all_identical:
+            return values_key[0]
+        logger.debug(f"{key} can't be naively merged : different values found")
+        return []
+
+    # if values are list of dict
+    if isinstance(values_key[0][0], dict):
+        new_value = []
+        for b in range(len(values_key[0])):
+            new_value.append(fun_combine_attrs([key_[b] for key_ in values_key], context))
+        return new_value
+
+    return None
 
 
 PRODUCT_TYPE_RECOMP_ATTR_DICT = {

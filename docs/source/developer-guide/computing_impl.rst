@@ -93,7 +93,76 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
 
       from eopf.logging import EOLogging
 
-      from eopf.product.utils.eoobj_utils import copy_variable
+      def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:
+          """
+          Copies a variable into a group of a different product without duplicating data or attributes.
+
+          Parameters
+          ----------
+          source: EOVariable
+              the variable to copy, part of a source EOProduct
+         target: EOGroup
+              the group to place the new EOVariable into, part of a target EOProduct
+          Returns
+         -------
+          EOVariable
+              the variable of the target product just added
+          """
+          var_copy = EOVariable(name or source.name, source.data, attrs=source.attrs, dims=source.dims)  # avoids data dupli.
+          target[name or source.name] = var_copy
+          return var_copy
+
+
+      def copy_group(source: "EOGroup", target: "EOGroup", name: Optional[str] = None) -> "EOGroup":
+          """
+          Copies a group into a different product, without duplicating the data or attributes.
+
+          Parameters
+          ----------
+          source: EOGroup
+              the group to copy, part of a source EOProduct
+          target: EOGroup
+              the product or group to place the new EOGroup into, part of a target EOProduct
+          name: str
+              optional name of the target group, overwrites source.name as group name for target if provided
+          Returns
+          -------
+          EOGroup
+              the group of the target product just added
+          """
+          group_copy = EOGroup(name or source.name, attrs=copy_attrs(source.attrs), dims=source.dims)
+          target[name or source.name] = group_copy
+          for n, g in source.groups:
+              copy_group(g, group_copy, n)
+          for n, v in source.variables:
+              copy_variable(v, group_copy, n)
+          return group_copy
+
+
+      def copy_attrs(source: Any) -> Any:
+          """
+          Deep-copies an attribute tree (but not the leaves) and returns the copy.
+
+          Parameters
+          ----------
+          source: Any
+              either a dict or a list or a leaf of the attribute tree
+          Returns
+          -------
+          Any
+              a copy of the dict or just a reference to the value.
+          """
+          if isinstance(source, collections.abc.Mapping):
+              target = {}
+              for k in source:
+                  target[k] = copy_attrs(source[k])
+              return target
+          if isinstance(source, list):
+              return [copy_attrs(i) for i in source]
+          return source
+
+
+
 
 - Now, create a new :py:class:`~eopf.product.eo_product.EOProduct`:
 
@@ -182,6 +251,8 @@ corresponding to the sum of two input EOVariables.
         MANDATORY_INPUTS: dict[str, list[str]] = {DEFAULT_MODE: ["l1"]}
         MANDATORY_ADFS: dict[str, list[str]] = {DEFAULT_MODE: []}
         PROCESSOR_NAME = "MyNewProcessor"
+        PROCESSOR_VERSION = "1.0.0"
+        PROCESSOR_LEVEL = "Level-2 Product"
 
         def __init__(self):
             # Get a logger from your logging configuration
@@ -439,6 +510,54 @@ The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_
 
 The structure of the processor is ready: let's now launch it !
 
+
+(Optional) Setup the processing history
+-------------------------------------------
+
+In the production chain the processing history is important to understand what has been done to the product.
+After processing, if the processor is in a production chain, it should add an history event to the product metadata.
+See :ref:`pdfs_processing_history` for the history format definition.
+
+Processing units can be setup to automatically add an history event at the end of run_validating.
+
+.. note::
+
+    In order to fill the processing facility history field the parameter EOConfiguration()["processing_facility"] must be provided
+
+
+.. jupyter-execute::
+
+      # Implementation of the processor
+      class MyNewHistoryProcessor(EOProcessingUnit):
+        PROCESSOR_NAME = "TestHistoryProcessor"
+        PROCESSOR_VERSION = "1.2"
+        PROCESSOR_LEVEL = "Level-2 Product"
+
+        def __init__(self, identifier: Any = "") -> None:
+            super().__init__(identifier)
+            # This processor will trigger a new history event
+            self._update_history = True
+            # Additional history property to add, must be valid with PDFS definition
+            self._additional_history = {"eopf_asgard_version": "2.1.0"}
+
+This will generate a new history event of level "PROCESSOR_LEVEL" containing:
+
+.. code-block::
+
+    new_history_entry = {
+            "processor": PROCESSOR_NAME,
+            "version": PROCESSOR_VERSION,
+            "facility": EOConfiguration()["processing_facility"],
+            "time": date_utils.get_utc_str_now(),
+            "inputs": input_id_list,
+            "outputs": output_id_list,
+            "adfs" : adfs_name_list, # If adfs is set
+            "execution_parameters" : {"mode": mode, **run_validating_kwargs},
+            "eopf_cpm_version": eopf.__version__,
+            **self._additional_history,
+        }
+
+
 Launch the new processor
 -------------------------
 
@@ -507,16 +626,15 @@ For example for the NOMINAL mode of the L0 processor you should provide this fil
 
 
 
-Examples
+Example
 --------
 
-Please find below two examples of processors:
+Please find below an example of processor template to use to initialiaze a processor repository:
 
-* `S2 MSI L1 processor example`_
-* `S3 OLCI L2 processor example`_
+* `CPM Example processor`_
 
-.. _S2 MSI L1 processor example: https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example
-.. _S3 OLCI L2 processor example: https://proc-examples.pages.eopf.copernicus.eu/s3-olci-l2-example/
+.. _CPM Example processor: https://gitlab.eopf.copernicus.eu/cpm/processor-template
+
 
 .. |br| raw:: html
 

@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+io_parser.py
+
+parser for the IO section of triggering file
+
+
+"""
 from abc import ABC
 from typing import Any, Optional, Type
 
@@ -31,6 +38,10 @@ from eopf.triggering.interfaces import (
 
 
 class ProductStoreParser(EOTriggeringKeyParser, ABC):
+    """
+    Product abstract store parser
+    """
+
     @staticmethod
     def get_store_driver_cls(
         path: Optional[str] = None,
@@ -145,6 +156,10 @@ class EOInputProductParser(ProductStoreParser):
 
 
 class EOADFStoreParser(EOTriggeringKeyParser):
+    """
+    ADF store parser
+    """
+
     KEY = "adfs"
     OPTIONAL = True
     MANDATORY_KEYS = ("id", "path")

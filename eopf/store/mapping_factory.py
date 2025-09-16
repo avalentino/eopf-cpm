@@ -385,7 +385,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
 
-    def _replace_for_legacy(self, mapping_content: MappingContentType, product_path: AnyPath):
+    def _replace_for_legacy(self, mapping_content: MappingContentType, product_path: AnyPath) -> MappingContentType:
         """Ensure S01 mapping use the right tag for noise for different product version"""
         recognition = mapping_content["recognition"]
         if REPLACE_FOR_LEGACY_KEY not in recognition:

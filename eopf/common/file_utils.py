@@ -703,7 +703,7 @@ def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: s
         return text in f.read()
 
 
-def replace_text_in_json(json_obj: Union[list, dict], text: str, replacement: str) -> Any:
+def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:
     """Replace string in json object"""
     obj_str = json.dumps(json_obj).replace(text, replacement)
     return json.loads(obj_str)

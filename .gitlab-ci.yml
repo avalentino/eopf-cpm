@@ -280,12 +280,12 @@ docs-cov:
       - docstrcov.svg
   allow_failure: true
 
-docs-check:
+doc-check:
   stage: test
   before_script:
-    - pip install .[doc-check]
+    - pip install uv
   script:
-    - rstcheck -r docs/source/
+    - uv run --extra doc-check --link-mode=copy rstcheck -r docs/source/
   allow_failure: false
 
 complexity:

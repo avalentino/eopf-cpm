@@ -285,7 +285,7 @@ doc-check:
   before_script:
     - pip install uv
   script:
-    - uv run --extra doc-check --link-mode=copy rstcheck -r docs/source/
+    - uv run --extra doc --link-mode=copy rstcheck -r docs/source/
   allow_failure: false
 
 complexity:

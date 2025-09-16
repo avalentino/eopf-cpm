@@ -850,7 +850,7 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
             create_mask=create_mask,
         )
 
-        self._mask_update_eov_attrs(fill_value, valid_max, valid_min)
+        self._mask_update_eov_attrs(valid_min, valid_max, fill_value)
 
         # mask the coordinates: all except index coordinates
         mask_applied = self._mask_coords(mask_applied)

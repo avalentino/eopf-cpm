@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.6.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.0>`_,
+`2.6.1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.1>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.6.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.0>`_,
+eopf-cpm last release: `2.6.1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.1>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -50,52 +50,58 @@ Evolution since previous version
 
 **Content of the release:**
 
-Evolutions of 2.6.0
+Evolutions of 2.6.1
 
-- mapping updates for S01 L1 (GRD/SLC) and L2 products (OCN)
-- mapping updates for S02 L1C and L2A products
-- mapping updates for S03 products with the exception of Altimetry L1 and L2
-- real delayed computation in triggering: write a product while continuing the workflow
-- detect dask computation error and exit cleanly
-- add ErrorPolicy management: FAIL_FAST, FAIL_ON_CRITICAL and BEST_EFFORT
-- add exit code on exception to be able to set the CLI exit code in the triggering : calibration mode, errors
-- add dask_config settings in the triggering to set dask parameters and clean them at the end of execution
-- add STAC validation on EOProduct
-- add STAC validation in EOQCValidCheck
-- intermediate product cache
-- EOTemporaryDirectory shared with workers
-- DaskClusterMonitor
-- EOProduct validation ( STRUCTURE / STAC / MODEL )
-- Regex/Folder product search -> List of products in ProcessingUnit
-- possible external module load
-- convert is now available also as a CLI command
-- merging tool for Sentinel-2 L1C/L2A tiles (with no meteo data)
-- same name for coordinates and dimensions is now possible
-- improvements of nominal product type mapping models
+Product related:
 
-API Breaking changes:
+- S01:
+    - merge GRDM and GRDH product types under one generic GRD product
+    - multiple other corrections for Level-1 and Level-2 products
+- S02
+    - fix eo:cloud_covert and eo:snow_cover retrieval
+- S03
+    - rename product type S03SRCRL0 to S03SRAL0C
+    - rename product type S03SYNVG1 to S03SYNV01
+- make EOProduct CRC in hexadecimal
+- reduce conversion time
+- allow direct streaming of S01 and S03 from s3 storage
+- EOProduct processing history revamped
 
-- Dask context gateway "workers" params become "n_workers" to be in accordance with the localCluster n_worker param
-- ProductStore get a cancel parameter on the close call to cancel all ongoing operations (mostly dask stuff but can be any async)
-- Not a real API change but the exit code on the triggering can vary depending on the exception raised. Still 0 in case of no error
-- Processors have to provide their input and output validation schemas. It can be empty json if no rule
-- Processors now have an optional mode parameter on the run method
-- triggering always uses run_validating but the validation mode is turned to STRUCTURE if triggering__validate is false
-- EOProduct.shortnames returns a Mapping, i.e the user can't change the content directly it has to use the setters of shortnames of EOProduct
-- EOQCProcessor takes a list of config folder. If it is none it will uses the qualitycontrol__folder only
-- EOQCProcessor no longer allows to specify checklist, always uses the type search mecanism except it default config builder is replaced
-- default_filename_convention 3 digits CRC is now computed on the attrs dict hash, thus it gives the same value at each consecutive calls with    the same product
+Dask iprovements:
 
-Deprecated:
+- better management of Dask worker memory on local cluster
+- gateway small improvements
+- on using Dask config with convert function
 
-- remove EOProduct and EOGroup add_group methods, they are deprecated
-- remove EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
-- remove EOPRoduct set_type, deprecated
-- remove enter and exit on EOProduct as it is not a context manager
-- remove update_attrs and replace_attrsfrom eo_abstract
-- ProcessingStep :CPM no longer enforce a specific API for function calls for algorithm as it doesn't add anything but constraints. Free choice on xarray/numpy function signature
-- Conveniences.get_product_type and set_product_type set as deprecated, one should directly use the EOProduct/EOcontainer methods to avoid circular dependencies
-- parameter dask__compute__step is no longer needed as the dask computation flow has been corrected
+Increased overall maintainability due to:
+
+- code refactoring
+- pylint integration
+- incresed tests' code coverage
+- additional checks on SonarQube
+
+Ddocs updated on:
+
+- kafka user info
+- correct supported product type table
+- processing history
+
+Other:
+
+- add Polygon EOProduct STAC check
+- ensure EOPF-ASGARD compatibility via CI job
+- implement additional QC checks
+- remember execution parameters for a Processing Unit
+- fix python logger
+
+Breaking changes:
+
+- id in EOQC checklist and inspection becomes identifier as id in Python has a special meaning
+- some function parameters are now named only to improve readability
+- remove non-working COGStore and NetCDFStore
+- AnyPath.get now returns a new AnyPath
+- processing_history is now a separate part of the top metadata and the specifications are documented
+
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 
@@ -107,7 +113,7 @@ Known problems or limitations
 
 - Conversions to EOCog format via EOCogStore should not be used, EOCogStore is under a design review and update
 - Conversions to EONetCDF format via EONetCDFStore should not be used, EONetCDFStore is in a refactoring processing
-- Conversion of old Sentinel (reprocessed) products can fail; see issue  `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
+- Conversion of old Sentinel 1 products can fail; see issue  `738 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/738>`_
 
 
 **General limitations:**
@@ -118,8 +124,7 @@ In its current state, eopf-cpm has a few limitations:
   :ref:`supported_formats`
 - EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). We are doing our best to keep Windows compatibility, however issues might arise due to dependencies. Note that an automated solution to test Windows compatibility is underway, see issue `601 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/601>`_
 
-- Due to the use sentinel-toolbox for Sentinel 2 and Sentinel 3 conversions, as temporary solution, streaming of products from s3 storage is not working; to be reinstated once sentinel-toolbox is removed
-- EOProduct template generation is still under development; hence, issues might arise.
+- Due to rasterio library limitations direct streaming (from s3 storage) of Sentinel 2 products is not possible. Products are downloaded in temporary folder for Sentinel 2.
 
 
 Advice for use of the software configuration item

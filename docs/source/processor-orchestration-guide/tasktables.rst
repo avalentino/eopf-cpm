@@ -33,7 +33,7 @@ For the I/O section the orchestrator has to fill it with the data location and a
 
 A command line is also available:
 
-    .. code-block:: bash
+    .. code-block:: console
 
         eopf trigger tasktable "eopf.computing.utils"  EOExtractRoiUnit
 

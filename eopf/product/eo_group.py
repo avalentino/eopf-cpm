@@ -109,7 +109,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         # Compare each contained EOGroup or EOVariable
         for item_key in self:
-            if self[item_key] != other[item_key]:  # compare sub-groups or eovariables
+            if self[item_key].__ne__(other[item_key]):  # compare sub-groups or eovariables
                 return False
 
         return True
@@ -258,7 +258,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     def __len__(self) -> int:
         return len(set(self))
 
-    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+    def _repr_html_(self, prettier: bool = True) -> str:
         """Returns the html representation of the current group displaying the tree.
 
         Parameters
@@ -434,7 +434,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         data: Optional[Any] = None,
         new_eo: bool = True,
         **kwargs: Any,
-    ) -> "EOVariable":  # pragma: no cover
+    ) -> "EOVariable":
         """Add a variable local to the EOVariable. Does not support paths and recursively adding subgroups.
 
         The given data is copied to create the new EOVariable object.
@@ -500,43 +500,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             self[key] = va.persist()
         for key, gr in self._groups.items():
             gr.persist()
-
-    def _create_structure(self, group: Union["EOGroup", tuple[str, "EOGroup"]], level: int, detailed: bool) -> None:
-        """
-        Print a display structure
-
-        Parameters
-        ----------
-        group
-        level
-        detailed
-
-        Returns
-        -------
-
-        """
-        if isinstance(group, tuple):
-            group = group[1]
-        if level > 0:
-            indent = "|" + " " * level
-        else:
-            indent = ""
-        for v in group.variables:
-            print(f"{indent}└───Variable {v[0]}")
-            # display details about variables
-            if detailed:
-                print(f"{indent}     Attributes:")
-                for name, value in v[1].attrs.items():
-                    print(f"{indent}        {name}:{value}")
-                print(f"{indent}     Data:")
-                print(f"{indent}        {v[1].data}")
-                print(f"{indent}        {v[1].coords}")
-                print(f"{indent}     Dimensions:")
-                print(f"{indent}        {v[1].dims}")
-
-        for g in group.groups:
-            print(f"{indent}├───Group {g[0]}")
-            self._create_structure(g, level + 2, detailed)
 
     def export_dask_graph(self, folder: AnyPath) -> None:
         for v in self.variables:

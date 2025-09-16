@@ -22,13 +22,7 @@ import kerchunk
 import pytest
 import zarr
 
-from eopf.common.file_utils import (
-    AnyPath,
-    check_for_substring,
-    load_json_file,
-    load_yaml_file,
-    replace_text_in_json
-)
+from eopf.common.file_utils import AnyPath, check_for_substring, load_json_file, load_yaml_file, replace_text_in_json
 from eopf.common.functions_utils import is_serializable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,

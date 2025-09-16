@@ -1,76 +1,16 @@
 import copy
-import glob
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
-from overrides import overrides
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
-from eopf.store.safe import EOSafeFinalize, EOSafeInit
+from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
-
-
-class S01NoiseRangeTag(EOSafeInit):
-    """Set the proper noise range tag for different versions of S01"""
-
-    def _sanitise_mapping(self, mapping: Optional[dict[str, Any]], url: AnyPath) -> Optional[dict[str, Any]]:
-        new_mapping = copy.deepcopy(mapping)
-        noise_path = glob.glob(f"{url}/annotation/calibration/noise*.xml")[0]
-        with open(noise_path, "r") as f:
-            is_tag_noise_range = "noiseRange" in f.read()
-        if not is_tag_noise_range:
-            new_data_mapping = []
-            for d in mapping.get("data_mapping", []):
-                elem = copy.deepcopy(d)
-                if "noiseRange" in d["source_path"]:
-                    elem["source_path"] = d["source_path"].replace("noiseRange", "noise")
-                new_data_mapping.append(elem)
-            new_mapping["data_mapping"] = new_data_mapping  # type: ignore
-            self._mapping = new_mapping
-        return new_mapping
-
-    def init_container(
-        self,
-        url: AnyPath,
-        name: str,
-        attrs: Dict[str, Any],
-        product_type: str,
-        processing_version: str,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> EOContainer:
-        self._mapping = self._sanitise_mapping(mapping, url)
-        return EOContainer(
-            url=url,
-            name=name,
-            attrs=attrs,
-            product_type=product_type,
-            processing_version=processing_version,
-            mapping=self._mapping,
-            mapping_manager=mapping_manager,
-            **eop_kwargs,
-        )
-
-    @overrides
-    def init_product(
-        self,
-        url: AnyPath,
-        name: str,
-        attrs: Dict[str, Any],
-        product_type: str,
-        processing_version: str,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        metadata_only: bool = False,
-        **eop_kwargs: Any,
-    ) -> EOProduct:
-        raise NotImplementedError("Product mode not implement in this init class")
 
 
 def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:

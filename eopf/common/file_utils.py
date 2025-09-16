@@ -18,6 +18,7 @@ file_utils.py
 file handling utilities
 
 """
+import glob
 import json
 import os
 import re
@@ -693,6 +694,19 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
             return json_data
         except json.JSONDecodeError as e:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}") from e
+
+
+def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
+    """Check if text is present in file at product/pattern location"""
+    path = glob.glob(f"{product_path}/{pattern}")[0]
+    with open(path, "r") as f:
+        return text in f.read()
+
+
+def replace_text_in_json(json_obj: Union[list, dict], text: str, replacement: str) -> Any:
+    """Replace string in json object"""
+    obj_str = json.dumps(json_obj).replace(text, replacement)
+    return json.loads(obj_str)
 
 
 def compute_json_size(adict: MutableMapping[str, Any]) -> int:

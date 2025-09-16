@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional, Type, TypeAlias, Union
 from lxml import etree
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import AnyPath, check_for_substring, load_json_file, replace_text_in_json
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
@@ -40,6 +40,7 @@ from eopf.logging import EOLogging
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
 PRODUCT_TYPE_REGOCNITION = "product_type"
+REPLACE_FOR_LEGACY_KEY = "replace_for_legacy"
 VERSION_RECOGNITION = "processing_version"
 MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
@@ -384,6 +385,20 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
 
+    def _replace_for_legacy(self, mapping_content: MappingContentType, product_path: AnyPath):
+        """Ensure S01 mapping use the right tag for noise for different product version"""
+        recognition = mapping_content["recognition"]
+        if REPLACE_FOR_LEGACY_KEY not in recognition:
+            return mapping_content
+        replace_info = recognition[REPLACE_FOR_LEGACY_KEY]
+        for info in replace_info:
+            pattern = info.pop("pattern")
+            for text, replacement in info.items():
+                if not check_for_substring(product_path, pattern, text):
+                    mapping_content = replace_text_in_json(mapping_content, text, replacement)
+                    self._logger.warning(f"Replacing '{text}' with '{replacement}' for '{pattern}' in mapping.")
+        return mapping_content
+
     def get_mapping(
         self,
         product_path: Optional[str | AnyPath] = None,
@@ -418,6 +433,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 mapping_content = load_json_file(mapping_description.path)
                 if self.guess_can_read(mapping_content, product_path):
                     self._logger.debug(f"Found {mapping_description.path} for product {product_path}")
+                    mapping_content = self._replace_for_legacy(mapping_content, product_path)
                     return mapping_content
             elif (product_type is not None) and (processing_version is not None):
                 if (product_type == mapping_description.product_type) and (

@@ -150,10 +150,6 @@ complexity = [
 doc-cov = [
     "docstr-coverage >=2, <3",
 ]
-doc-check = [
-    "rstcheck >=6, <7",
-    "rstcheck-core >=1, <2",
-]
 dev = [
     "pre-commit >=3, <4",
     "eopf[complexity,tests,doc-cov,doc-check]",

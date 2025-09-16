@@ -4,6 +4,10 @@
         "product_type": "S01SWVSLC",
         "processing_version": "004.00"
     },
+    "init_function": {
+        "module": "eopf.store.mapping.S01",
+        "class": "S01NoiseRangeTag"
+    },
     "chunk_sizes": {
         "azimuth_time": 2048,
         "degree": -1,
@@ -2420,11 +2424,12 @@
     },
     "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "other_metadata_annotations": {
+        "polarisation": "to_str(adsHeader/polarisation)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
         "platform_heading": "generalAnnotation/productInformation/platformHeading",
         "projection": "generalAnnotation/productInformation/projection",
-        "pulse_repetition_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+        "pulse_repetition_frequency": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/prf)",
         "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
         "azimuth_steering_rate": "to_float(generalAnnotation/productInformation/azimuthSteeringRate)",
         "product_quality": {
@@ -2481,7 +2486,7 @@
             }
         },
         "downlink_information": {
-            "swath": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
+            "swath": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
             "azimuth_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/azimuthTime)",
             "first_line_sensing_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/firstLineSensingTime)",
             "last_line_sensing_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/lastLineSensingTime)",
@@ -2529,10 +2534,10 @@
             "tx_pulse_start_frequency": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/txPulseStartFrequency)",
             "tx_pulse_ramp_rate": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/txPulseRampRate)",
             "swath_number": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swathNumber)",
-            "swst_azimuth_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swstList/swst/azimuthTime)",
-            "swst_value": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swstList/swst/value)",
-            "swl_azimuth_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swlList/swl/azimuthTime)",
-            "swl_value": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swlList/swl/value)",
+            "swst_azimuth_time": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swstList/swst/azimuthTime",
+            "swst_value": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swstList/swst/value",
+            "swl_azimuth_time": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swlList/swl/azimuthTime",
+            "swl_value": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swlList/swl/value",
             "baq_block_length": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/baqBlockLength)",
             "echo_format": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/echoFormat)",
             "noise_format": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/noiseFormat)",
@@ -2597,8 +2602,10 @@
             }
         },
         "image_information": {
-            "slice_sensing_start_time": "to_str(imageAnnotation/imageInformation/sliceList/slice#sensingStartTime)",
-            "slice_sensing_stop_time": "to_str(imageAnnotation/imageInformation/sliceList/slice#sensingStopTime)"
+            "slice_number": "to_int(imageAnnotation/imageInformation/sliceNumber)",
+            "slices": "imageAnnotation/imageInformation/sliceList/slice/sliceNumber",
+            "slice_sensing_start_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStartTime",
+            "slice_sensing_stop_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStopTime"
         },
         "swath_merging": {
             "swath_id": "to_int(swathMerging/swathMergeList/swathMerge/swath)",

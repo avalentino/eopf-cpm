@@ -141,6 +141,78 @@ def product() -> EOProduct:
 
 
 @pytest.fixture
+def product_bis() -> EOProduct:
+    with patch.object(FindFormatter, "format", return_value="test"):
+        with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
+
+            product_bis: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
+
+            product_bis.attrs["stac_discovery"] = {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
+                },
+            }
+
+            product_bis["measurements/group1"] = EOGroup(
+                "measurements/group1",
+                dims=("c1", "c2", "group2"),
+            )
+            product_bis["group0"] = EOGroup("group0")
+            product_bis.measurements["group1"]["variable_a"] = EOVariable("variable_a")
+
+            product_bis["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+            product_bis["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
+                "/measurements/group1/group2/variable_c",
+                np.array([[1, 2, 3], [4, 5, 6]]),
+                dims=("c1", "c2"),
+            )
+            product_bis.measurements.group1.group2.assign_dims(["c1"])
+
+            product_bis.measurements["group3/variable_e"] = EOVariable(
+                "group3/variable_e",
+                attrs={"long_name": "some long name"},
+            )
+            product_bis.measurements["group3/sgroup3/variable_f"] = EOVariable("group3/sgroup3/variable_f")
+
+            product_bis["measurements/group1/group2/variable_d"] = EOVariable(
+                "measurements/group1/group2/variable_d",
+                [[1, 2, 3, 4], [5, 7, 4, 8]],
+            )
+
+            product_bis["measurements"]["group1"]["group2b"] = EOGroup()
+            product_bis.measurements["group1"]["/measurements/group1/group2b/group3"] = EOGroup(
+                "/measurements/group1/group2b/group3",
+            )
+            product_bis["measurements/group1/group2b/group3b"] = EOGroup()
+
+            product_bis.attrs["stac_discovery"] = {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
+                },
+            }
+
+            product_bis.short_names = {
+                "b01_60m": "/measurements/reflectance/r60m/b01",
+                "b02_10m": "/measurements/reflectance/r10m/b02",
+            }
+    return product_bis
+
+
+@pytest.fixture
 def product_deepcopy(product) -> EOProduct:
     return deepcopy(product)
 
@@ -1134,3 +1206,9 @@ def test_sort_processing_history(product):
     assert get_history(eop, 0, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L0 processor"
     assert get_history(eop, 1, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.1 processor"
     assert get_history(eop, 1, 1)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.2 processor"
+
+
+@pytest.mark.unit
+def test_product_equal(product, product_bis, product_deepcopy):
+    assert product.__eq__(product_bis)
+    assert product.__ne__(product_deepcopy)

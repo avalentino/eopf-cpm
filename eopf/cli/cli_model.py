@@ -27,6 +27,7 @@ import click
 from eopf import EOProduct, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.product.eo_product_validation import (
     EOProductModel,
@@ -176,7 +177,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         except Exception as e:
             logger.error("Error while validating product against model")
             logger.error(f"{e}")
-            return 1
+            raise ExceptionWithExitCode("Error while validating product against model", exit_code=1) from e
 
         return 0
 

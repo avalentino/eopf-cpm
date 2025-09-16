@@ -1,15 +1,76 @@
+import copy
+import glob
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
+from overrides import overrides
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
-from eopf.store.safe import EOSafeFinalize
+from eopf.store.safe import EOSafeFinalize, EOSafeInit
 
 # mypy: disable-error-code="union-attr"
+
+
+class S01NoiseRangeTag(EOSafeInit):
+    """Set the proper noise range tag for different versions of S01"""
+
+    def _sanitise_mapping(self, mapping: Optional[dict[str, Any]], url: AnyPath) -> Optional[dict[str, Any]]:
+        new_mapping = copy.deepcopy(mapping)
+        noise_path = glob.glob(f"{url}/annotation/calibration/noise*.xml")[0]
+        with open(noise_path, "r") as f:
+            is_tag_noise_range = "noiseRange" in f.read()
+        if not is_tag_noise_range:
+            new_data_mapping = []
+            for d in mapping.get("data_mapping", []):
+                elem = copy.deepcopy(d)
+                if "noiseRange" in d["source_path"]:
+                    elem["source_path"] = d["source_path"].replace("noiseRange", "noise")
+                new_data_mapping.append(elem)
+            new_mapping["data_mapping"] = new_data_mapping  # type: ignore
+            self._mapping = new_mapping
+        return new_mapping
+
+    def init_container(
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> EOContainer:
+        self._mapping = self._sanitise_mapping(mapping, url)
+        return EOContainer(
+            url=url,
+            name=name,
+            attrs=attrs,
+            product_type=product_type,
+            processing_version=processing_version,
+            mapping=self._mapping,
+            mapping_manager=mapping_manager,
+            **eop_kwargs,
+        )
+
+    @overrides
+    def init_product(
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        metadata_only: bool = False,
+        **eop_kwargs: Any,
+    ) -> EOProduct:
+        raise NotImplementedError("Product mode not implement in this init class")
 
 
 def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
@@ -482,7 +543,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_name = f"{product_name}_{burst_id}"
 
-                product_burst_attrs = product.attrs.copy()
+                product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
 
                 container_data[product_burst_name] = {
@@ -511,6 +572,24 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
+
+                first_valid_sample = EOVariable(
+                    data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+                last_valid_sample = EOVariable(
+                    data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+
+                first_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
+                last_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
+                container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
+                    variables=dict(
+                        first_valid_sample=first_valid_sample.data,  # type: ignore
+                        last_valid_sample=last_valid_sample.data,  # type: ignore
+                    ),
+                )
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})

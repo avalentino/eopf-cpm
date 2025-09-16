@@ -141,8 +141,8 @@ doc = [
     "sqlalchemy >= 2.0.0b1, <3",
     "tomark >=0, <1",
     "python-gitlab >=4, <5",
-    "rstcheck == 6.2.5",
-    "rstcheck-core == 1.2.2",
+    "rstcheck >=6, <7",
+    "rstcheck-core >=1, <2",
 ]
 complexity = [
     "xenon >=0, <1",
@@ -151,8 +151,8 @@ doc-cov = [
     "docstr-coverage >=2, <3",
 ]
 doc-check = [
-    "rstcheck == 6.2.5",
-    "rstcheck-core == 1.2.2",
+    "rstcheck >=6, <7",
+    "rstcheck-core >=1, <2",
 ]
 dev = [
     "pre-commit >=3, <4",

@@ -811,7 +811,7 @@ def test_check_for_substring(tmp_path):
     pattern = "annotation/calibration/noise*.xml"
     text = "noiseRange"
     d = tmp_path / osp.dirname(pattern)
-    d.mkdir()
+    d.mkdir(parents=True)
     noise = d / "noise-s1a-wv2-slc-vv-20250331t193928-20250331t193931-058553-073efb-001.xml"
     noise.write_text(SAMPLE_LEGACY_NOISE, encoding="utf-8")
     assert not check_for_substring(tmp_path, pattern, text)

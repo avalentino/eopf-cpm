@@ -333,7 +333,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
-            product.attrs = product_attrs
+            product.attrs.update(product_attrs)
             product.attrs["other_metadata"] = reformat_other_metadata(
                 product_attrs["other_metadata"], annotations_metadata
             )

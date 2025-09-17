@@ -100,7 +100,7 @@ def parse_annotations(safe_path):
 def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]):
     image_number = other_metadata["image_number"]
     for a in annotations_metadata:
-        if image_number in a:
+        if a.endswith(f"-{image_number}.xml"):
             for meta in annotations_metadata[a]:
                 other_metadata[meta] = annotations_metadata[a][meta]
     return other_metadata

@@ -71,12 +71,12 @@ Examples
     from eopf.computing import EOProcessor
 
 
-    class MyProcessor(eoproduct: EOProduct):
+    class MyProcessor():
 
         def run(eoproduct: EOProduct) -> dict[str,EOProduct]:
             new_eo_product = EOProduct("new_one")
             brkp_trigger = declare_as_breakpoint(new_eo_product, identifier="my_function", description="my_function breakpoint", filename_prefix="myfct_")
-            new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"])
+            new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"]
             new_eo_product["measurements/an_other_variable"] = EOVariable(data=eoproduct["measurements/orphans/oa10_radiance"])
             brkp_trigger()
             return {"out":eo_product}

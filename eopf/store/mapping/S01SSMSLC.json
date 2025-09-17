@@ -5,7 +5,7 @@
         "processing_version": "004.00",
         "replace_for_legacy": [
             {
-                "pattern":"annotation/calibration/noise*.xml",
+                "pattern": "annotation/calibration/noise*.xml",
                 "noiseRange": "noise"
             }
         ]

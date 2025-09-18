@@ -174,6 +174,42 @@ def transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tup
     return eov
 
 
+def transformation_dopplerTime(eo_obj: "EOObject", parameter: Union[List[int], Tuple[int]]) -> EOVariable:
+    """Transpose EOVariables data such that raster dims are the last one in the list of dims
+
+    Parameters
+    ----------
+    eo_obj: EOVariable
+
+    parameter: Union[List[int], Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+
+    data = eo_obj.data.data.compute()
+    datat = data.transpose(0, 1, 3, 2)
+    new_shape = datat.shape[:-1]
+    new_data = np.full(new_shape, np.datetime64("NaT"), "<M8[ns]")
+    for i in range(new_shape[0]):
+        for j in range(new_shape[1]):
+            for k in range(new_shape[2]):
+                x = datat[i][j][k]
+                try:
+                    new_data[i][j][k] = np.datetime64(x.tobytes().decode("utf-8")).astype("<M8[ns]")
+                except ValueError:
+                    new_data[i][j][k] = np.datetime64("NaT")
+
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=new_data,
+        attrs=eo_obj.attrs,
+        parent=eo_obj.parent,
+        **eo_obj.kwargs,
+    )
+    return eov
+
+
 def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """Replace the object dimension with the list of dimensions parameter"""
 

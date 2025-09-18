@@ -2517,16 +2517,18 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl",
                 "transform": {
+                    "doppler_time": {
+                        "x": "y"
+                    },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "S1",
+                        "dtype": "<M8[ns]",
                         "coordinates": "latitude longitude",
                         "dimensions": "azimuth range swath"
                     },
                     "dimensions": [
                         "azimuth",
                         "range",
-                        "length",
                         "swath"
                     ]
                 },

@@ -749,15 +749,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 4294967295
-                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1a_echo_sar_ku mode",
                     "units": "second"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 4294967295
+                }
             }
         },
         {
@@ -773,15 +773,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 4294967295
-                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1a_echo_sar_ku mode",
                     "units": "second"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 4294967295
+                }
             }
         },
         {
@@ -797,15 +797,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 4294967295
-                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1a_echo_sar_ku mode",
                     "units": "second"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 4294967295
+                }
             }
         },
         {
@@ -821,15 +821,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1a_echo_sar_ku mode",
                     "units": "2^-24 second"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -845,15 +845,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1a_echo_sar_ku mode",
                     "units": "2^-24 second"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -869,15 +869,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1a_echo_sar_ku mode",
                     "units": "2^-24 second"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -921,17 +921,17 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_north"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "scale_factor": 1e-06,
+                    "add_offset": 0.0,
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -947,17 +947,17 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_north"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "scale_factor": 1e-06,
+                    "add_offset": 0.0,
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -973,17 +973,17 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_north"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "scale_factor": 1e-06,
+                    "add_offset": 0.0,
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -1027,17 +1027,17 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_east"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "scale_factor": 1e-06,
+                    "add_offset": 0.0,
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -1053,17 +1053,17 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_east"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "scale_factor": 1e-06,
+                    "add_offset": 0.0,
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -1079,17 +1079,17 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_east"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "scale_factor": 1e-06,
+                    "add_offset": 0.0,
+                    "fill_value": 2147483647
+                }
             }
         },
         {
@@ -1840,15 +1840,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 32767
-                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1a_echo_sar_ku mode",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 32767
+                }
             }
         },
         {
@@ -1864,15 +1864,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 32767
-                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1a_echo_sar_ku mode",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 32767
+                }
             }
         },
         {
@@ -1888,15 +1888,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 32767
-                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1a_echo_sar_ku mode",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 32767
+                }
             }
         },
         {
@@ -1912,15 +1912,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 1.8446744073709552e+19
-                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
                     "units": "s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 1.8446744073709552e+19
+                }
             }
         },
         {
@@ -1936,15 +1936,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 1.8446744073709552e+19
-                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
                     "units": "s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 1.8446744073709552e+19
+                }
             }
         },
         {
@@ -1960,15 +1960,15 @@
                         "time_l1a_echo_sar_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 1.8446744073709552e+19
-                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
                     "units": "s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 1.8446744073709552e+19
+                }
             }
         },
         {

@@ -2266,11 +2266,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2290,11 +2292,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2314,11 +2318,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2338,11 +2344,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2362,11 +2370,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2386,11 +2396,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2410,11 +2422,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2434,11 +2448,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2458,11 +2474,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2482,11 +2500,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2506,11 +2526,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2530,11 +2552,13 @@
                     "dtype": "<i4",
                     "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
-                    "standard_name": "latitude",
+                    "standard_name": "latitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2614,11 +2638,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2638,11 +2664,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2662,11 +2690,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2686,11 +2716,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2710,11 +2742,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2734,11 +2768,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2758,11 +2794,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2782,11 +2820,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2806,11 +2846,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2830,11 +2872,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2854,11 +2898,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -2878,11 +2924,13 @@
                     "dtype": "<i4",
                     "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
-                    "standard_name": "longitude",
+                    "standard_name": "longitude"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {

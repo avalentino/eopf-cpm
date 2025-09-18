@@ -115,11 +115,11 @@ class ToGeoJson(EOAbstractSingleValueFormatter):
             poly_coords = poly_coords_parsing(poly_coords_str)
             # as per geoJson, the first and last coords must match to close the Polygon
             if poly_coords[0] != poly_coords[-1]:
-                poly_coords.append[poly_coords[0]]  # type: ignore
+                poly_coords.append(poly_coords[0])
             # If polygon coordinates crosses any pole or antemeridian, split the polygon in a multipolygon
             if detect_pole_or_antemeridian(poly_coords):
                 return {"type": "MultiPolygon", "coordinates": split_poly(poly_coords)}
             # Otherwise, just return computed coordinates
-            return {"type": "Polygon", "coordinates": [poly_coords]}
+            return {"type": "Polygon", "coordinates": poly_coords}
         except Exception as e:
             raise FormattingError(f"{e}") from e

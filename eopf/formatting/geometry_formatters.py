@@ -120,6 +120,6 @@ class ToGeoJson(EOAbstractSingleValueFormatter):
             if detect_pole_or_antemeridian(poly_coords):
                 return {"type": "MultiPolygon", "coordinates": split_poly(poly_coords)}
             # Otherwise, just return computed coordinates
-            return {"type": "Polygon", "coordinates": poly_coords}
+            return {"type": "Polygon", "coordinates": [poly_coords]}
         except Exception as e:
             raise FormattingError(f"{e}") from e

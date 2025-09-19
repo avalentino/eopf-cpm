@@ -601,7 +601,7 @@ sonar-job:
       sonar-scanner -X
       -Dsonar.qualitygate.wait=true
       -Dsonar.host.url=${SQ_URL}
-      -sonar.token=${SQ_TOKEN}
+      -Dsonar.token=${SQ_TOKEN}
       -Dsonar.projectKey=${SQ_PROJECTKEY}
       -Dsonar.projectName="${SQ_PROJECTNAME}"
       -Dsonar.links.homepage=${CI_PROJECT_URL}

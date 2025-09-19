@@ -696,8 +696,8 @@ trigger-cpm-build-env-pipeline:
 update-eopf-public-zarr:
   stage: test
   before_script:
-    - pip install .
+    - pip install uv
   script:
-    python scripts/update_eopf_public.py zarr
+    - uv run --frozen python -m scripts/update_eopf_public.py zarr
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"

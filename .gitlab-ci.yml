@@ -25,7 +25,7 @@ variables:
   TESTS: tests
   REPORTS: .reports
   # SonarQube
-  SQ_PROJECTKEY: eopf-cpm
+  SQ_PROJECTKEY: 'cpm_eopf-cpm_91b18fca-8f3c-4e22-948e-b1094333e6da'
   SQ_PROJECTNAME: 'EOPF CPM'
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
@@ -588,7 +588,7 @@ sonar-job:
       sonar-scanner -X
       -Dsonar.qualitygate.wait=true
       -Dsonar.host.url=${SQ_URL}
-      -Dsonar.login=${SQ_LOGIN}
+      -sonar.token=${SQ_TOKEN}
       -Dsonar.projectKey=${SQ_PROJECTKEY}
       -Dsonar.projectName="${SQ_PROJECTNAME}"
       -Dsonar.links.homepage=${CI_PROJECT_URL}

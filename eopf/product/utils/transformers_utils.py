@@ -190,15 +190,9 @@ def transformation_dopplerTime(eo_obj: "EOObject", parameter: Union[List[int], T
     data = eo_obj.data.data.compute()
     datat = data.transpose(0, 1, 3, 2)
     new_shape = datat.shape[:-1]
-    new_data = np.full(new_shape, np.datetime64("NaT"), "<M8[ns]")
-    for i in range(new_shape[0]):
-        for j in range(new_shape[1]):
-            for k in range(new_shape[2]):
-                x = datat[i][j][k]
-                try:
-                    new_data[i][j][k] = np.datetime64(x.tobytes().decode("utf-8")).astype("<M8[ns]")
-                except ValueError:
-                    new_data[i][j][k] = np.datetime64("NaT")
+
+    dates_flat = datat.ravel().reshape(-1, 26)
+    new_data = np.array(list(map(reformat_s1_date, dates_flat))).reshape(new_shape)
 
     eov = EOVariable(
         name=eo_obj.name,
@@ -208,6 +202,39 @@ def transformation_dopplerTime(eo_obj: "EOObject", parameter: Union[List[int], T
         **eo_obj.kwargs,
     )
     return eov
+
+
+def reformat_s1_date(date: np.ndarray) -> np.datetime64:
+    """
+    Given a 1D numpy array containing date as split bytes, return a date as datetime (or NaT if
+    conversion failed).
+
+    Parameters
+    ----------
+    date: np.ndarray
+        Numpy array containing all bytes of a date.
+
+    Returns
+    -------
+    np.datetime64
+        The converted date.
+
+    Examples
+    --------
+
+
+    >>> old_date = np.array([b'2', b'0', b'2', b'2', b'-', b'0', b'4', b'-', b'1', b'2', b' ', b'0',
+    ...                      b'5', b':', b'4', b'4', b':', b'4', b'5', b'.', b'3', b'9', b'0', b'1',
+    ...                      b'3', b'3'], dtype='|S1')
+    >>> reformat_s1_date(old_date)
+    np.datetime64('2022-04-12T05:44:45.390133000')
+    """
+    try:
+        new_date = np.datetime64(date.tobytes().decode("utf-8")).astype("<M8[ns]")
+    except ValueError:
+        new_date = np.datetime64("NaT")
+
+    return new_date
 
 
 def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":

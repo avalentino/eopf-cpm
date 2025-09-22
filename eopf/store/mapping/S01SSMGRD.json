@@ -2,11 +2,13 @@
     "recognition": {
         "filename_pattern": "S1._S[123456]_GR(DH|DM|2_)_1.*SAFE|S01SSMGR(H|M).*",
         "product_type": "S01SSMGRD",
-        "processing_version": "004.00"
-    },
-    "init_function": {
-        "module": "eopf.store.mapping.S01",
-        "class": "S01NoiseRangeTag"
+        "processing_version": "004.00",
+        "replace_for_legacy": [
+            {
+                "pattern": "annotation/calibration/noise*.xml",
+                "noiseRange": "noise"
+            }
+        ]
     },
     "chunk_sizes": {
         "azimuth_time": 2048,
@@ -2336,7 +2338,9 @@
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
-            "instruments": "Text(sar)",
+            "instruments": [
+                "sar"
+            ],
             "provider": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
@@ -2398,15 +2402,14 @@
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
-            "instrument": "Text(sar)",
+            "instruments": [
+                "sar"
+            ],
             "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SSMGRD)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
-            "processing:software": {
-                "name": "Text(Sentinel-1 EOPF)",
-                "version": "Text(2.5.8)"
-            },
+            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",

@@ -1307,7 +1307,7 @@
             "processing:level": "Text(L2)",
             "processing:expression": "Text(systematic)",
             "processing:version": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
-            "processing:software": "Text(synergy level-2 processor)",
+            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:datetime": "Text(TDB)",
             "proj:shape": [
                 "to_int(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:imageSize/sentinel3:rows)",

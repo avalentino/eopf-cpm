@@ -535,7 +535,7 @@
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:level": "Text(L2)",
             "processing:expression": "Text(systematic)",
-            "processing:software": "Text(synergy level-2 processor)",
+            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:datetime": "Text(TDB)",
             "proj:shape": [
                 "to_int(B0.nc:dim_0)",

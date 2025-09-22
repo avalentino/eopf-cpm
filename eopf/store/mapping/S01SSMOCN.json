@@ -77,6 +77,17 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:osw/{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "target_path": "attrs:osw/{{product_name}}:other_metadata",
                 "source_path": "{{product_path}}",
                 "accessor_id": "NcMetadata",
@@ -1401,6 +1412,17 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:owi/{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "target_path": "attrs:owi/{{product_name}}:other_metadata",
                 "source_path": "{{product_path}}",
                 "accessor_id": "NcMetadata",
@@ -1877,6 +1899,17 @@
                     ]
                 },
                 "local_path": "owiWindQuality"
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:rvl/{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
             }
         },
         {

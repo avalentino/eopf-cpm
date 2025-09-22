@@ -443,7 +443,7 @@ class EOSafeStore(EOProductStore):
         has_missing_coords = any(
             coord_dims is None
             for coord_dims in (
-                self._resolve_coord_dims(coord_description) for coord_description in self._coords_dict[namespace]
+                self._resolve_dims(coord_description) for coord_description in self._coords_dict[namespace]
             )
         )
         return has_missing_coords
@@ -452,7 +452,7 @@ class EOSafeStore(EOProductStore):
         coords_dict = {}
         coords_attrs: dict[Any, Any] = {}
         for coord_description in self._coords_dict[namespace]:
-            coord_dims = self._resolve_coord_dims(coord_description)
+            coord_dims = self._resolve_dims(coord_description)
             if self._is_coord(eov.dims, coord_dims):
                 eov_coord_name = self.__resolve_eov_coord_name(coord_description)
                 coord = self._get_eo_obj(coord_description)
@@ -496,32 +496,30 @@ class EOSafeStore(EOProductStore):
             )
         return coord_name
 
-    def _resolve_coord_dims(self, coord_description: Any) -> Any:
+    def _resolve_dims(self, eo_obj_description: MutableMapping[str, Any]) -> list[str]:
         """
-        Resolve the coordinate dimension name
+        Resolve the dimensions from an eo_pbj description
         Parameters
         ----------
-        coord_description
+        eo_obj_description: MutableMapping[str, Any]
 
         Returns
         -------
-
+        list[str]
         """
-        if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
-            # TBD, harmonization, attributes should be under transform not directly under the eo_obj_description
-            return coord_description["attributes"]["dimensions"].split(" ")
-        if "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
-            return coord_description["transform"]["attributes"]["dimensions"].split(" ")
-        if "dimensions" in coord_description["transform"]:
-            if "eopf" in coord_description["transform"]["dimensions"]:
+        if "transform" in eo_obj_description and "dimensions" in eo_obj_description["transform"]:
+            if "eopf" in eo_obj_description["transform"]["dimensions"]:
                 # when both the eopf and legacy safe dimensions are specified
-                return coord_description["transform"]["dimensions"]["eopf"]
-            return coord_description["transform"]["dimensions"]
+                return eo_obj_description["transform"]["dimensions"]["eopf"]
+            return eo_obj_description["transform"]["dimensions"]
+
+        # coordinates are assigned to eov based on dimensions
+        # hence, if no dimension is assigned the coord is not used
         self._logger.warning(
-            f"{coord_description['source_path']} is missing dimensions."
+            f"{eo_obj_description['source_path']} is missing dimensions."
             f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
         )
-        return None
+        return []
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """

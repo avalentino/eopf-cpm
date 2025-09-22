@@ -71,7 +71,7 @@ def parse_tag(
     return tag_dict
 
 
-def parse_annotations(safe_path):
+def parse_annotations(safe_path: str) -> Dict[str, Any]:
     schema = f"{safe_path}/{ANNOTATION_SCHEMA}"
     annotations = glob.glob(f"{safe_path}/annotation/*.xml")
     annotations_metadata = {}
@@ -97,7 +97,7 @@ def parse_annotations(safe_path):
     return annotations_metadata
 
 
-def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]):
+def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]) -> Dict[str, Any]:
     image_number = other_metadata["image_number"]
     for a in annotations_metadata:
         if a.endswith(f"-{image_number}.xml"):

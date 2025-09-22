@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
-import xmlschema
+import xmlschema  # type: ignore
 from pydantic import alias_generators
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable

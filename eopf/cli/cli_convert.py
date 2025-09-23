@@ -105,7 +105,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         except Exception as e:
             logger.error("Error while converting product")
             logger.error(f"{e}")
-            return 1
+            raise e
 
         logger.info(f"Product successfully written in {target_path}")
         return 0

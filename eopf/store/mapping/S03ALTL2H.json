@@ -7740,10 +7740,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC at 1Hz",
+                    "long_name": "UTC at 1Hz in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7763,10 +7762,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC: 1 Hz",
+                    "long_name": "UTC at 1Hz in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7786,10 +7784,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC at 1Hz",
+                    "long_name": "UTC at 1Hz in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7809,11 +7806,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz C band",
+                    "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian",
-                    "comment": "Datation of C-band and Pseudo-LRM measurements"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7833,10 +7828,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz C-band and pseudo-LRM measurements",
+                    "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7856,10 +7850,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz C-band and pseudo-LRM measurements",
+                    "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7879,10 +7872,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz C-band and pseudo-LRM measurements",
+                    "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7902,10 +7894,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz C-band and pseudo-LRM measurements",
+                    "long_name": "UTC for 20Hz C band and pseudo-LRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7925,10 +7916,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz C-band and pseudo-LRM measurements",
+                    "long_name": "UTC for 20Hz C band and pseudo-LRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7948,10 +7938,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz Ku band SAR mode measurements",
+                    "long_name": "UTC for 20Hz Ku band SAR mode, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7971,10 +7960,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz Ku band SAR mode measurements",
+                    "long_name": "UTC for 20Hz Ku band SAR mode, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7994,10 +7982,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC for 20Hz Ku band SAR mode measurements",
+                    "long_name": "UTC for 20Hz Ku band SAR mode, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
-                    "standard_name": "time",
-                    "calendar": "gregorian"
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8661,9 +8648,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8683,9 +8669,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8705,9 +8690,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8727,9 +8711,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8749,9 +8732,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8771,9 +8753,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8793,9 +8774,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8815,9 +8795,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -8837,9 +8816,8 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "UTC of the 1Hz measurement",
-                    "units": "seconds since 2000-01-01 00:00:00.0",
-                    "calendar": "gregorian"
+                    "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
+                    "units": "seconds since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

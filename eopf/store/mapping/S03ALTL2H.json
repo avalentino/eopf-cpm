@@ -434,9 +434,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "amplitude from ocean retracking FFT power unit for 20Hz PLRM Ku band (LRM only)",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : N.A."
+                    "long_name": "amplitude from ocean retracking FFT power unit for 20Hz PLRM Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -576,7 +574,6 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "look angles in stack for 20Hz Ku band; these are looking angles and not beam angles; the useful values of the table are the first n_useful values where n_useful is the number of waveforms summed in stack (nb_stack_20_ku)",
-                    "comment": "",
                     "units": "rad"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",

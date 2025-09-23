@@ -758,7 +758,7 @@
                 "target_path": "{{product_name}}/conditions/orbit/position",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
                 },
                 "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
@@ -781,7 +781,7 @@
                 "target_path": "{{product_name}}/conditions/orbit/velocity",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
                 },
                 "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
@@ -1528,6 +1528,10 @@
             },
             "float": {
                 "name": "float32",
+                "default_value": "NaN"
+            },
+            "double": {
+                "name": "float64",
                 "default_value": "NaN"
             },
             "int": {

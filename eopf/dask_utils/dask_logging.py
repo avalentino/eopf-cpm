@@ -84,9 +84,5 @@ def print_dask_client_cluster_info(client: "Client") -> None:
         logger.info(scheduler_info["address"])
 
         for worker, worker_info in scheduler_info["workers"].items():
-            logger.info("Worker: %s", worker)
-            logger.info("  - Address: %s", worker_info["address"])
-            logger.info("  - Memory: %s", worker_info["memory"])
-            logger.info("  - CPUs: %s", worker_info["nthreads"])
-            logger.info("  - Processes: %s", worker_info["nprocesses"])
-            logger.info("  - GPU Info: %s", worker_info["gpu"])
+            logger.info(f"Worker: {worker}")
+            logger.info(f"Worker info: {worker_info}")

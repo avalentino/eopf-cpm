@@ -298,6 +298,8 @@ class DaskContext:
             memory_limit_gb = parse_bytes(self._cluster_config["memory_limit"]) / (1024**3)
             nb_possible_workers = min(math.floor(available_memory / memory_limit_gb), CPU_COUNT)
             n_workers = min(nb_possible_workers, self._cluster_config.get("n_workers", CPU_COUNT))
+            # Minimum one worker
+            n_workers = max(n_workers, 1)
             self._cluster_config["n_workers"] = n_workers
 
     def _setup_custom_cluster(self) -> None:

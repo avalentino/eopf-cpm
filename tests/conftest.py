@@ -25,6 +25,7 @@ from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -1268,7 +1269,9 @@ def dask_context_processes(
         cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
     ) as ctx:
         print(f"DASK Context : {ctx}")
+        print_dask_client_cluster_info(ctx.client)
         yield ctx
+
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
 
@@ -1625,6 +1628,7 @@ def fake_template_product():
             "processing:version": "1.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "product:timeliness": "PT1H30M",
+            "product:timeliness_category": "NRT",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",

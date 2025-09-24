@@ -80,7 +80,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
             quality_information = parse_tag(fp, schema, "qualityInformation")
             general_annotation = parse_tag(fp, schema, "generalAnnotation")
             image_information = parse_tag(fp, schema, "imageAnnotation")
-            swath_merginig = parse_tag(fp, schema, "swathMerging")
+            swath_merging = parse_tag(fp, schema, "swathMerging")
             swath_timing = parse_tag(fp, schema, "swathTiming")
 
         annotations_metadata.update(
@@ -90,7 +90,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
                     "general_annotation": filter_metadata_dict(general_annotation),
                     "image_annotation": filter_metadata_dict(image_information),
                     "swath_timing": filter_metadata_dict(swath_timing),
-                    "swath_merging": filter_metadata_dict(swath_merginig),
+                    "swath_merging": filter_metadata_dict(swath_merging),
                 }
             }
         )

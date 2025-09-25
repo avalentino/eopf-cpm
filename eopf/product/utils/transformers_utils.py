@@ -188,13 +188,17 @@ def transformation_dopplerTime(eo_obj: "EOObject", parameter: Union[List[int], T
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")
 
-    data = eo_obj.data.data
-    datat = data.transpose(0, 1, 3, 2)
-    new_shape = datat.shape[:-1]
+    input_data = eo_obj.data.data
+    if len(input_data.shape) == 4:
+        input_data = input_data.transpose(0, 1, 3, 2)
 
-    x = datat.ravel().reshape(-1, 26)
+    new_shape = input_data.shape[:-1]
+
+    # Flatten all dates and convert to dask dataframe
+    x = input_data.ravel().reshape(-1, 26)
     df = x.to_dask_dataframe()
 
+    # Each row consists of 26 columns each with one character of the date => join these characters
     df = df.astype(str).map_partitions(lambda pdf: pdf.apply("".join, axis=1), meta=(None, str))
     df = df.map(lambda s: None if set(s) == {"-"} else s, meta=(None, str))
     df = dd.to_datetime(df, format="%Y-%m-%d %H:%M:%S.%f", errors="coerce")

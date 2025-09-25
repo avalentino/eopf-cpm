@@ -2436,16 +2436,18 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl",
                 "transform": {
+                    "doppler_time": {
+                        "x": "y"
+                    },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "S1",
-                        "dimensions": "azimuth range length",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
                     "dimensions": [
                         "azimuth",
-                        "range",
-                        "length"
+                        "range"
                     ]
                 },
                 "local_path": "rvlZeroDopplerTime"

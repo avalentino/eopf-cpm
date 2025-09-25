@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
-import xmlschema  # type: ignore
+import xmlschema
 from pydantic import alias_generators
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
@@ -67,7 +67,6 @@ def parse_tag(
         xml_fp.seek(0)
     xml_tree = ElementTree.parse(xml_fp)
     tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
-    assert isinstance(tag_dict, dict), f"{type(tag_dict)} is not dict"
     return tag_dict
 
 
@@ -91,8 +90,8 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
                     "image_annotation": filter_metadata_dict(image_information),
                     "swath_timing": filter_metadata_dict(swath_timing),
                     "swath_merging": filter_metadata_dict(swath_merging),
-                }
-            }
+                },
+            },
         )
     return annotations_metadata
 
@@ -335,7 +334,8 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             }
             product.attrs.update(product_attrs)
             product.attrs["other_metadata"] = reformat_other_metadata(
-                product_attrs["other_metadata"], annotations_metadata
+                product_attrs["other_metadata"],
+                annotations_metadata,
             )
 
             # build coordinates
@@ -460,7 +460,8 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             }
             product.attrs.update(product_attrs)
             product.attrs["other_metadata"] = reformat_other_metadata(
-                product_attrs["other_metadata"], annotations_metadata
+                product_attrs["other_metadata"],
+                annotations_metadata,
             )
 
             # build coordinates

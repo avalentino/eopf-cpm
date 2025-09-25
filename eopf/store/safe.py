@@ -62,6 +62,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_astype,
     transformation_attributes,
     transformation_dimensions,
+    transformation_dopplerTime,
     transformation_expand_dims,
     transformation_mask_and_scale,
     transformation_pack_bits,
@@ -259,6 +260,7 @@ class EOSafeStore(EOProductStore):
 
     EXTENSION = ".SAFE"
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
+        ("doppler_time", transformation_dopplerTime),
         ("attributes", transformation_attributes),
         ("mask_and_scale", transformation_mask_and_scale),
         ("astype", transformation_astype),

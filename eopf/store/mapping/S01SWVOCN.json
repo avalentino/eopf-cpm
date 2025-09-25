@@ -2456,6 +2456,7 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl_{{product_name}}",
                 "transform": {
+                    "doppler_time": "no_params",
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
                         "dtype": "<M8[ns]",

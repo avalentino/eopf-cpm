@@ -816,16 +816,22 @@ class EOProduct(EOGroup):
 
         eoproduct = cls(name=str(datatree.name), attrs=mutable_attrs)
         for obj in datatree.subtree:
+
+            # avoid my dtype reports
+            obj_attrs = dict()
+            for k, v in obj.attrs.items():
+                if isinstance(k, str):
+                    obj_attrs[k] = v
+
             if obj.path == ROOT_PATH_DATATREE:
                 continue
             try:
                 eoproduct[obj.path]
             except (EOPathError, KeyError):
-                eoproduct[obj.path] = EOGroup(Path(obj.path).name, attrs=obj.attrs)
+                eoproduct[obj.path] = EOGroup(Path(obj.path).name, attrs=obj_attrs)
             else:
-                eoproduct[obj.path].attrs.update(obj.attrs)
+                eoproduct[obj.path].attrs.update(obj_attrs)
             for var_name in obj.variables:
                 if var_name not in obj.coords:
-                    variable = obj[var_name]
-                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
+                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=obj[var_name])  # type: ignore
         return eoproduct

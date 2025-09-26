@@ -548,7 +548,7 @@ def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int)
     if multiplicity == "exactly_one":
         if len(in_list) != 1:
             raise ValueError(
-                "List should have exactly one element",
+                f"List should have exactly one element, found : {len(in_list)}",
             )
         return
     elif multiplicity == "at_least_one":

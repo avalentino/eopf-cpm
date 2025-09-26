@@ -1049,6 +1049,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     data = FILL_YAML(

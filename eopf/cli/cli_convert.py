@@ -53,6 +53,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
     ]
     help = (
         "Convert a product to an other format\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  source_path = Source product to convert\n\n"
         "  target_path = Product to write the result to or directory\n\n"

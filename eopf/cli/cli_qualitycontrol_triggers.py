@@ -53,6 +53,7 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
     ]
     help = (
         "Request the OLQC check on zarr eoproduct\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  product_path = Path to the zarr eoproduct\n\n"
         "  [--output-product] = Product to write the result to, if not not written\n\n"

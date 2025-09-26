@@ -61,6 +61,7 @@ dependencies = [
     "shapely",
     "geopandas",
     "overrides == 7.7.0",
+    "xmlschema == 4.1.0",
 ]
 license = { file = "LICENSE" }
 

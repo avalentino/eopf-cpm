@@ -19,18 +19,25 @@ CLI command to request/validate pydantic models
 
 
 """
-
-from typing import Any, cast
+from logging import Logger
+from typing import Any, Optional
 
 import click
 
-from eopf import EOProduct, __version__
+from eopf import EOConfiguration, EOContainer, EOProduct, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
+from eopf.product.eo_container_validation import (
+    EOContainerModel,
+    check_container_model_validity,
+    container_to_model_json_file,
+    validate_container_against_model,
+)
 from eopf.product.eo_product_validation import (
     EOProductModel,
+    check_product_model_validity,
     product_to_model_json_file,
     validate_product_against_model,
 )
@@ -51,20 +58,22 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
     click.Command
     """
 
+    help = "CPM Command line tools\n\nCPM Version {__version__}\n\nExtra info here"
     name = "create"
     cli_params: list[click.Parameter] = [
         click.Argument(["source_path"], type=click.Path()),
-        click.Argument(["target_path"], type=click.Path()),
+        click.Option(["--target_path"], type=click.Path()),
     ]
     help = (
         "Generate the json model of a product\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  source_path = Source product \n\n"
-        "  target_path = json file to write to\n\n"
+        "  [target_path] = json file to write to, if not provided will take the product_type.json along the product\n\n"
     )
 
     @staticmethod
-    def callback_function(source_path: str, target_path: str, *args: Any, **kwargs: Any) -> Any:
+    def callback_function(source_path: str, target_path: Optional[str], *args: Any, **kwargs: Any) -> Any:
         """
 
         Parameters
@@ -81,7 +90,7 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
 
         logger = EOLogging().get_logger("eopf.cli.model_create")
         logger.info(f"CPM Version {__version__}")
-        logger.info(f"Creating model for product {source_path} to {target_path}")
+        logger.info(f"Creating model for product {source_path}")
 
         try:
             source_fspath: AnyPath = AnyPath.cast(url=source_path)
@@ -91,17 +100,33 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
             # load the EOProduct from source_path
             source_store = source_store_class(source_fspath.path)
             source_store.open()
-            eop: EOProduct = cast(EOProduct, source_store.load())
+            eop: EOProduct | EOContainer = source_store.load()
+
             source_store.close()
 
-            logger.info(f"EOProduct {eop} successfully loaded, starting to write json model")
-            product_to_model_json_file(eop, AnyPath.cast(target_path))
+            logger.info(f"EO {eop} successfully loaded, starting to write json model")
+
+            if isinstance(eop, EOProduct):
+                target_fspath = (
+                    AnyPath.cast(target_path)
+                    if target_path is not None
+                    else source_fspath.dirname() / eop.product_type + ".json"
+                )
+                product_to_model_json_file(eop, target_fspath)
+            elif isinstance(eop, EOContainer):
+                target_fspath = (
+                    AnyPath.cast(target_path)
+                    if target_path is not None
+                    else source_fspath.dirname() / eop.container_type + ".json"
+                )
+                container_to_model_json_file(eop, target_fspath)
+
         except Exception as e:
             logger.error("Error while generating product model")
             logger.error(f"{e}")
-            return 1
+            raise click.ClickException("Error while generating product model")
 
-        logger.info(f"Model successfully written in {target_path}")
+        logger.info("Model successfully written")
         return 0
 
 
@@ -121,17 +146,18 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
     name = "validate"
     cli_params: list[click.Parameter] = [
         click.Argument(["source_path"], type=click.Path()),
-        click.Argument(["model_path"], type=click.Path()),
+        click.Option(["--model_path"], type=click.Path()),
     ]
     help = (
         "Validate a product against its model\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  source_path = Source product \n\n"
-        "  model_path = json file to read model from\n\n"
+        "  [model_path] = json file to read model from, if not provided takes the official ones\n\n"
     )
 
     @staticmethod
-    def callback_function(source_path: str, model_path: str, *args: Any, **kwargs: Any) -> Any:
+    def callback_function(source_path: str, model_path: Optional[str], *args: Any, **kwargs: Any) -> Any:
         """
 
         Parameters
@@ -147,8 +173,12 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger("eopf.cli.model_validate")
-        logger.info(f"Validation product {source_path} with {model_path}")
-
+        logger.info(f"CPM Version {__version__}")
+        logger.info(f"Validation product {source_path}")
+        if model_path is not None:
+            logger.info(f"Using model file {model_path}")
+        else:
+            logger.info(f"Using official models in : {EOConfiguration().model__folder}")
         try:
             source_fspath: AnyPath = AnyPath.cast(url=source_path)
 
@@ -157,29 +187,74 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
             # load the EOProduct from source_path
             source_store = source_store_class(source_fspath.path)
             source_store.open()
-            eop: EOProduct = cast(EOProduct, source_store.load())
+            eop: EOProduct | EOContainer = source_store.load()
             source_store.close()
 
-            logger.info(f"EOProduct {eop.name} successfully loaded, starting to validate model")
+            logger.info(f"EO {eop.name} successfully loaded, starting to validate model")
             anomalies: list[AnomalyDescriptor] = []
-            json_path = AnyPath(model_path)
-            data = load_json_file(json_path)
-            loaded = EOProductModel(**data)
-            validate_product_against_model(eop, out_anomalies=anomalies, logger=logger, model=loaded, mode="EXACT")
+
+            if isinstance(eop, EOProduct):
+                EOCLIModelValidate._validate_product(anomalies, eop, logger, model_path)
+            elif isinstance(eop, EOContainer):
+                EOCLIModelValidate._validate_container(anomalies, eop, logger, model_path)
             if len(anomalies) != 0:
-                logger.error("Product is not valid against it's model")
+                logger.error(f"Product {eop.name} is not valid against it's model")
             else:
-                logger.info("Product is valid against it's model !!!")
+                logger.info(f"Product {eop.name} is valid against it's model !!!")
             for anom in anomalies:
                 logger.error(f"** {anom.description}")
             if len(anomalies) != 0:
-                return 1
+                raise ExceptionWithExitCode(f"Product {eop.name} is not valid against it's model !!!")
+        except ExceptionWithExitCode as e:
+            raise e
         except Exception as e:
             logger.error("Error while validating product against model")
             logger.error(f"{e}")
             raise ExceptionWithExitCode("Error while validating product against model", exit_code=1) from e
 
         return 0
+
+    @staticmethod
+    def _validate_container(
+        anomalies: list[AnomalyDescriptor],
+        eop: EOContainer,
+        logger: Logger,
+        model_path: str | None,
+    ) -> None:
+        if model_path:
+            json_path = AnyPath(model_path)
+            data = load_json_file(json_path)
+            loadedc = EOContainerModel(**data)
+            validate_container_against_model(
+                eop,
+                out_anomalies=anomalies,
+                logger=logger,
+                model=loadedc,
+                mode="EXACT",
+            )
+        else:
+            check_container_model_validity(eop, out_anomalies=anomalies, logger=logger, check_submodels=False)
+
+    @staticmethod
+    def _validate_product(
+        anomalies: list[AnomalyDescriptor],
+        eop: EOProduct,
+        logger: Logger,
+        model_path: str | None,
+    ) -> None:
+        if model_path:
+            json_path = AnyPath(model_path)
+            data = load_json_file(json_path)
+            loaded = EOProductModel(**data)
+            validate_product_against_model(
+                eop,
+                out_anomalies=anomalies,
+                logger=logger,
+                model=loaded,
+                mode="EXACT",
+            )
+        else:
+            check_product_model_validity(eop, out_anomalies=anomalies, logger=logger)
 
 
 class EOCLIModel(EOPFPluginGroupCLI):
@@ -197,4 +272,4 @@ class EOCLIModel(EOPFPluginGroupCLI):
 
     name = "model"
     cli_commands: list[click.Command] = [EOCLIModelCreate(), EOCLIModelValidate()]
-    help = "CLI commands for pydantic model handlings"
+    help = f"CLI commands for pydantic model handlings\n\nCPM Version {__version__}\n\n"

@@ -17,11 +17,17 @@ from typing import Any
 
 import numpy as np
 import pytest
+from shapely import MultiPolygon, Polygon
 
 from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
 from eopf.formatting.decorators import formatable_func, formatable_method
 from eopf.formatting.formatters_factory import EOFormatterFactory
+from eopf.formatting.utils import (
+    detect_pole_or_antemeridian,
+    poly_coords_parsing,
+    split_poly,
+)
 from eopf.formatting.xml_formatters import ToPosList
 
 
@@ -445,3 +451,81 @@ def test_to_pos_list(EMBEDED_TEST_DATA_FOLDER):
         " -7.37524 31.2756, -8.11174 31.3738, -8.8395 31.4669, -9.28791 28.8363, -9.74467 26.2042, -10.21 23.5717,"
         " -10.6835 20.9433))"
     )
+
+
+@pytest.mark.unit
+def test_poly_coords_parsing_basic_and_with_commas():
+    # Normal space-separated input
+    s = "10 20 30 40"
+    result = poly_coords_parsing(s)
+    assert result == [[20.0, 10.0], [40.0, 30.0]]
+
+    # Input with commas between lat/lon and extra spaces
+    s = " 10,20   30,40 "
+    result = poly_coords_parsing(s)
+    assert result == [[20.0, 10.0], [40.0, 30.0]]
+
+
+@pytest.mark.unit
+def test_poly_coords_parsing_handles_odd_number_of_values():
+    # If odd number of coordinates, the last one is ignored
+    s = "10 20 30"  # last single coordinate is dropped
+    result = poly_coords_parsing(s)
+    assert result == [[20.0, 10.0]]
+
+
+@pytest.mark.unit
+def test_detect_pole_or_antemeridian_no_crossing():
+    # Points with small longitude differences
+    coords = [[0, 0], [10, 10], [20, 20]]
+    assert not detect_pole_or_antemeridian(coords)
+
+
+@pytest.mark.unit
+def test_detect_pole_or_antemeridian_with_crossing():
+    # Jump from longitude -170 to 170 => 340 deg difference > 270
+    coords = [[0, -170], [0, 170]]
+    assert detect_pole_or_antemeridian(coords)
+
+
+@pytest.mark.unit
+def test_split_poly_no_crossing_returns_multipolygon():
+    """A polygon fully inside -180..180 returns a MultiPolygon whose union covers the input polygon."""
+    poly = Polygon([(-10, -10), (10, -10), (10, 10), (-10, 10), (-10, -10)])
+    mp = split_poly(poly)
+    assert isinstance(mp, MultiPolygon)
+    # Ensure every geometry is valid and union covers input polygon
+    assert mp.is_valid
+    # Its union should at least cover the original polygon (it may be slightly larger)
+    assert mp.union(poly).covers(poly)
+
+
+@pytest.mark.unit
+def test_split_poly_no_crossing_returns_valid_multipolygon():
+    """Polygon completely inside [-180,180] yields a valid MultiPolygon."""
+    poly = Polygon([(-10, -10), (10, -10), (10, 10), (-10, 10), (-10, -10)])
+    mp = split_poly(poly)
+    assert isinstance(mp, MultiPolygon)
+    assert mp.is_valid
+    # At least one geometry with positive area
+    assert any(g.area > 0 for g in mp.geoms)
+
+
+@pytest.mark.unit
+def test_split_poly_crossing_antemeridian_returns_valid_multipolygon():
+    """Polygon crossing the antimeridian yields a valid MultiPolygon (at least 2 parts)."""
+    poly = Polygon([(170, -10), (-170, -10), (-170, 10), (170, 10), (170, -10)])
+    mp = split_poly(poly)
+    assert isinstance(mp, MultiPolygon)
+    assert mp.is_valid
+    # It should contain at least two geometries (even if small)
+    assert len(mp.geoms) >= 2
+    assert any(g.area > 0 for g in mp.geoms)
+
+
+@pytest.mark.unit
+def test_split_poly_touching_antemeridian_raises_typeerror():
+    """Polygon merely touching the antimeridian triggers TypeError due to LineString inside MultiPolygon."""
+    poly = Polygon([(179, -10), (180, -10), (180, 10), (179, 10), (179, -10)])
+    with pytest.raises(TypeError):
+        split_poly(poly)

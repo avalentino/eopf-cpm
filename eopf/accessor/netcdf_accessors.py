@@ -954,21 +954,12 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         return self
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def is_group(self, path: str) -> bool:
         return True
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def is_variable(self, path: str) -> bool:
         return False
-
-    # docstr-coverage: inherited
-    @unformatable_method()
-    def iter(self, path: str) -> Iterator[str]:
-        if not self.status == AccessorStatus.OPEN:
-            raise AccessorNotOpenError("Accessor must be open before access ")
-        return iter([])
 
     # docstr-coverage: inherited
     @staticmethod
@@ -984,13 +975,3 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         Boolean
         """
         return False  # We don't want this store to be our default netcdf store.
-
-    # docstr-coverage: inherited
-    @reverse_formatable_method()
-    def __setitem__(self, key: str, value: "EOObject") -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return

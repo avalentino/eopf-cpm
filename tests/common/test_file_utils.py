@@ -22,7 +22,13 @@ import kerchunk
 import pytest
 import zarr
 
-from eopf.common.file_utils import AnyPath, load_json_file, load_yaml_file
+from eopf.common.file_utils import (
+    AnyPath,
+    check_for_substring,
+    load_json_file,
+    load_yaml_file,
+    replace_text_in_json,
+)
 from eopf.common.functions_utils import is_serializable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
@@ -33,6 +39,26 @@ from tests.data_retrieval import (
 SAMPLE_OL_1_EFR = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3.zip"
 )
+SAMPLE_LEGACY_NOISE = """
+<noise>
+  <noiseVectorList count="1">
+    <noiseVector>
+      <noiseLut count="2">2.654077e+02 2.630001e+02
+      </noiseLut>
+    </noiseVector>
+  </noiseVectorList>
+</noise>
+"""
+SAMPLE_NOISE = """
+<noise>
+  <noiseRangeVectorList count="1">
+    <noiseRangeVector>
+      <noiseRangeLut count="2">2.654077e+02 2.630001e+02
+      </noiseRangeLut>
+    </noiseRangeVector>
+  </noiseRangeVectorList>
+</noise>
+"""
 
 
 @pytest.mark.unit
@@ -421,7 +447,7 @@ def test_any_path_remote(path, auto_zip, exists, isfile, isdir, size, iscompress
     Unit test for AnyPath wrapper functions
     """
 
-    full_path = os.path.join("s3://", "cpm-input", "cpm", "unit_test_data", path)
+    full_path = os.path.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", path)
     path_obj = AnyPath(full_path, auto_open_archives=auto_zip, **S3_CONFIG_REAL)
     assert path_obj.exists() == exists
     assert path_obj.isfile() == isfile
@@ -444,9 +470,7 @@ def test_any_path_glob_remote():
     Unit test for AnyPath.glob() on remote filesystem
     """
 
-    protocol = "s3://"
-
-    full_path = os.path.join(protocol, "cpm-input", "cpm", "unit_test_data", SAMPLE_OL_1_EFR)
+    full_path = os.path.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR)
     path_obj = AnyPath(full_path, **S3_CONFIG_REAL)
 
     results = path_obj.glob("Oa12_*.nc")
@@ -728,8 +752,8 @@ def test_any_path_info(EMBEDED_TEST_DATA_FOLDER):
         ("s3://bucket/data", {}, ["s3"]),
         ("s3:bucket/data", {}, ["s3"]),
         ("EMBEDED_TEST_DATA_FOLDER/OLCI_COG_light.zip", {}, ["zip", "local"]),
-        (osp.join("s3://cpm-input/cpm/unit_test_data", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
-        (osp.join("zip::s3://cpm-input/cpm/unit_test_data", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
+        (osp.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
+        (osp.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
     ],
     ids=["file", "s3", "s3_short", "zip", "zip_s3", "zip::s3"],
 )
@@ -778,3 +802,25 @@ def test_any_path_is_serializable(path, options, protocols, EMBEDED_TEST_DATA_FO
     path_obj = AnyPath(clean_path, **options)
 
     assert is_serializable(path_obj)
+
+
+@pytest.mark.unit
+def test_check_for_substring(tmp_path):
+    pattern = "annotation/calibration/noise*.xml"
+    text = "noiseRange"
+    d = tmp_path / osp.dirname(pattern)
+    d.mkdir(parents=True)
+    noise = d / "noise-s1a-wv2-slc-vv-20250331t193928-20250331t193931-058553-073efb-001.xml"
+    noise.write_text(SAMPLE_LEGACY_NOISE, encoding="utf-8")
+    assert not check_for_substring(tmp_path, pattern, text)
+    noise.write_text(SAMPLE_NOISE, encoding="utf-8")
+    assert check_for_substring(tmp_path, pattern, text)
+
+
+@pytest.mark.unit
+def test_replace_text_in_json():
+    text = "Old"
+    replacement = "NEW"
+    json_obj = {"key": f"contain{text}"}
+    res = replace_text_in_json(json_obj, text, replacement)
+    assert replacement in res["key"]

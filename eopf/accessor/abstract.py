@@ -97,6 +97,9 @@ class EOAccessor(MutableMapping[str, Any]):
     def __enter__(self) -> "EOAccessor":
         return self
 
+    def __len__(self) -> int:
+        return 0
+
     def __exit__(
         self,
         exc_type: Optional[Type[BaseException]],
@@ -110,7 +113,6 @@ class EOAccessor(MutableMapping[str, Any]):
                 # Caused by deletion caused by exceptions in the init issues.
                 self._status = AccessorStatus.CLOSE
 
-    @abstractmethod
     def iter(self, path: str) -> Iterator[str]:
         """Iterate over the given path
 
@@ -129,6 +131,7 @@ class EOAccessor(MutableMapping[str, Any]):
         AccessorNotOpenError
             If the store is closed
         """
+        yield from ()
 
     def open(
         self,

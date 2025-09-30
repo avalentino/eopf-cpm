@@ -9571,7 +9571,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "dew_point_tp",
@@ -9612,7 +9613,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "east_west_stress_tp",
@@ -9643,7 +9645,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "latent_heat_tp",
@@ -9674,7 +9677,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "north_south_stress_tp",
@@ -9705,7 +9709,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "p_atmos",
@@ -9761,7 +9766,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "sea_surface_temperature_tp",
@@ -9799,7 +9805,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "sensible_heat_tp",
@@ -9830,7 +9837,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "skin_temperature_tp",
@@ -9868,7 +9876,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "snow_albedo_tp",
@@ -9905,7 +9914,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "snow_depth_tp",
@@ -9943,7 +9953,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "soil_wetness_tp",
@@ -9981,7 +9992,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "solar_radiation_tp",
@@ -10012,7 +10024,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "specific_humidity_tp",
@@ -10052,7 +10065,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "surface_pressure_tp",
@@ -10090,7 +10104,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "t_series",
@@ -10153,7 +10168,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "temperature_tp",
@@ -10194,7 +10210,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "thermal_radiation_tp",
@@ -10225,7 +10242,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "total_column_ozone_tp",
@@ -10263,7 +10281,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "total_column_water_vapour_tp",
@@ -10301,7 +10320,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "u_wind_tp",
@@ -10341,7 +10361,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "v_wind_tp",
@@ -10381,7 +10402,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "short_name": "s1_fee_offset_an",
@@ -27129,7 +27151,9 @@
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instruments": "Text(slstr)",
+            "instruments": [
+                "slstr"
+            ],
             "constellation": "Text(sentinel-3)",
             "gsd": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='1 km']/slstr:spatialResolution)",
             "providers": [
@@ -27155,7 +27179,7 @@
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:level": "Text(L1)",
             "bands": [

@@ -26,13 +26,13 @@ from eopf.common.file_utils import AnyPath
 def test_cli_model(OUTPUT_DIR, S2_MSIL2A):
     runner = CliRunner()
     output_model_file = os.path.join(OUTPUT_DIR, "S2_MSIL2A.json")
-    r = runner.invoke(EOCLIModelCreate(), args=" ".join([S2_MSIL2A, output_model_file]))
+    r = runner.invoke(EOCLIModelCreate(), args=" ".join([S2_MSIL2A, "--target_path", output_model_file]))
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None
     assert r.exit_code == 0
     assert AnyPath.cast(output_model_file).exists()
-    r = runner.invoke(EOCLIModelValidate(), args=" ".join([S2_MSIL2A, output_model_file]))
+    r = runner.invoke(EOCLIModelValidate(), args=" ".join([S2_MSIL2A, "--model_path", output_model_file]))
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None

@@ -827,5 +827,9 @@ class EOProduct(EOGroup):
             for var_name in obj.variables:
                 if var_name not in obj.coords:
                     variable = obj[var_name]
-                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
+                    eoproduct[obj.path][var_name] = EOVariable(  # type: ignore
+                        name=var_name,
+                        data=variable,
+                        attrs=obj[var_name].attrs,
+                    )
         return eoproduct

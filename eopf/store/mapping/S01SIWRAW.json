@@ -260,6 +260,9 @@
             ],
             "numberOfQuads:(520,536)": [
                 "{{product_name}}/conditions/radar_sample_count_service"
+            ],
+            "annot.CRCFlag:(176,184)": [
+                "{{product_name}}/conditions/crc_flag"
             ]
         },
         "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
@@ -1307,6 +1310,28 @@
                     ]
                 },
                 "local_path": "numberOfQuads",
+                "coords_namespace": "{{polarization}}"
+            }
+        },
+        {
+            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*-annot\\.dat', 'json_data_in':'<VALUE>'}#@": {
+                "short_name": "crc_flag",
+                "source_path": "{{product_path}}",
+                "target_path": "{{product_name}}/conditions/crc_flag",
+                "accessor_id": "L0Accessor",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "transform": {
+                    "attributes": {
+                        "long_name": [
+                            "crc error flag indicating detection of crc error in packet vh"
+                        ]
+                    },
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                    "dimensions": [
+                        "packet_number"
+                    ]
+                },
+                "local_path": "annot.CRCFlag",
                 "coords_namespace": "{{polarization}}"
             }
         }

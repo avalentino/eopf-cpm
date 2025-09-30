@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+dask_helpers.py
+
+Utilities for processor implementation
+
+
+"""
+import ast
 from typing import Any, Dict, List, Optional, Tuple
 
 import dask.array as da
@@ -31,7 +39,7 @@ from eopf.product.eo_variable import EOVariable
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
-    """Processing unit responsible of extracting of the region of interest to be processed"""
+    """Processing unit responsible for extracting of the region of interest to be processed"""
 
     @staticmethod
     def get_available_modes() -> List[str]:
@@ -46,8 +54,9 @@ class EOExtractRoiUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Processing unit implementation method for ROI filtering.
         EOContainers are not allowed
@@ -58,6 +67,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
             The products from which we want to extract the region of interest.
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
+        mode: mode to select
         kwargs: Any
 
 
@@ -68,7 +78,6 @@ class EOExtractRoiUnit(EOProcessingUnit):
         """
         region: str = kwargs["region"]
         ref_variable: Optional[str] = kwargs.get("ref_variable", None)
-        import ast
 
         # return the ROI
         ret: dict[str, DataType] = {}
@@ -86,8 +95,9 @@ class EORechunkingUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
@@ -100,6 +110,8 @@ class EORechunkingUnit(EOProcessingUnit):
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
 
+        mode: mode to select
+
         chunks: Dict
             new chunks to be applied : {'rows':1000,'columns' : -1}
             -1 indicates the full size of the corresponding dimension.
@@ -110,13 +122,24 @@ class EORechunkingUnit(EOProcessingUnit):
             rechunked inputs using the provided dimensions sizes
         """
         chunks: Dict[str, int] = kwargs["chunks"]
-        for key, eoproduct in inputs.items():
+        for eoproduct in inputs.values():
             if not isinstance(eoproduct, EOProduct):
                 raise TypeError("Only EOProduct allowed on this ProcessingUnit")
             self.rechunk_product(eoproduct, chunks)
         return inputs
 
     def rechunk_product(self, prod: DataType, chunks: Dict[str, int]) -> None:
+        """
+        Rechunk a whole procut by iterating through variables
+        Parameters
+        ----------
+        prod : product to rechunk
+        chunks : chunks to apply
+
+        Returns
+        -------
+
+        """
         if isinstance(prod, EOContainer):
             for prod_keys in prod.keys():
                 self.rechunk_product(prod[prod_keys], chunks)
@@ -154,8 +177,9 @@ class EOConstantUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Add a new variable with the given name to an EOProduct
         EOContainer are not allowed
@@ -166,6 +190,8 @@ class EOConstantUnit(EOProcessingUnit):
 
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
+
+        mode: mode to select
 
         value: np.float64
             constant value of the new variable to add.
@@ -187,7 +213,7 @@ class EOConstantUnit(EOProcessingUnit):
         value: np.float64 = kwargs["value"]
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
-        for key, eoproduct in inputs.items():
+        for eoproduct in inputs.values():
             if not isinstance(eoproduct, EOProduct):
                 raise TypeError("Only EOProduct allowed on this ProcessingUnit")
             eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))
@@ -206,6 +232,7 @@ class EODummyUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
@@ -215,6 +242,7 @@ class EODummyUnit(EOProcessingUnit):
             The product that is going to be modified.
         adfs: Optional[MappingAuxiliary]
             all the ADFs needed to process
+        mode: mode to select
         kwargs: Any
 
         Returns

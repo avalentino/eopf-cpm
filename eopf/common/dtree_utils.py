@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+dtree_utils.py
+
+datatree utils
+
+"""
 from typing import Any, Dict, cast
 
 import xarray as xr
@@ -88,13 +94,15 @@ def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> Da
         Path to directory in file system or name of zip file (as an AnyPath object)
     product_id: str
         Id of the product as passed in the payload
+    kwargs:
+        any parameters passed to xarray dtree
 
     Returns
     -------
         DataTree
     """
 
-    zarr_store = produt_anypath._fs.get_mapper(produt_anypath.path)
+    zarr_store = produt_anypath.filesystem.get_mapper(produt_anypath.path)
     # Open the Zarr root group
     root_group = zarr.open_group(zarr_store, mode="r")
 
@@ -117,6 +125,18 @@ def write_datatree(eo_data: DataTree, output_anypath: AnyPath, **kwargs: Any) ->
 
 
 def get_default_file_name_datatree(eo_data: DataTree) -> str:
+    """
+    Get the default filename as per PDFS convention on a datatreee
+    Should only be used in triggering when datatree activated
+
+    Parameters
+    ----------
+    eo_data
+
+    Returns
+    -------
+
+    """
 
     # TODO: mission specific for datatree
     mission_specific = None

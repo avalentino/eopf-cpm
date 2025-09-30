@@ -43,10 +43,10 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)"
@@ -55,7 +55,7 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s1-level0:frameSet/s1-level0:frame/s1-level0:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s1-level0:frameSet/s1-level0:frame/s1-level0:footPrint/gml:coordinates)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/@stop)",
@@ -69,7 +69,9 @@
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number))",
-            "instrument": "Text(sar)",
+            "instruments": [
+                "sar"
+            ],
             "constellation": "Text(sentinel-1)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
@@ -116,7 +118,6 @@
         "noise_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
         "cal_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
         "first_burst_cycle_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumber)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
         "packet_version": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8",
         "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
         "header_flag": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(4,5):scalar_bool)",
@@ -4367,6 +4368,17 @@
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
+        },
+        {
+            "source_path": "manifest.safe",
+            "target_path": "attrs:/:processing_history",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
         }
-    ]
+    ],
+    "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)"
 }

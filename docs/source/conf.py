@@ -73,6 +73,16 @@ extensions = [
     "sphinx_copybutton",
 ]
 
+latex_engine = "xelatex"
+
+latex_elements = {
+    "preamble": r"""
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+""",
+}
 source_suffix = [".rst", ".md"]
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]

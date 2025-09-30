@@ -30,11 +30,12 @@ Table of contents
    Processor orchestration guide <processor-orchestration-guide/index>
    Dask in eopf-cpm <dask/index>
    Quality Control Processor <qualitycontrol/index>
+   How to configure eopf-cpm <configuration>
    Available Configuration Parameters <conf-params>
+   How to configure logging with eopf-cpm <logging>
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFD/index>
-   Exceptions/Warnings <exceptions>
-   Troubleshooting <troubleshooting>
+   Troubleshooting and Exceptions/Warnings <troubleshooting>
    Design Justification File <djf>
    Software Reuse File <srf>
    Software Release Note <srn>

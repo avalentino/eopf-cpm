@@ -12,10 +12,18 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+eo_qc_config.py
+
+EOQC Configuration file handling
+
+"""
+
 import os
 import re
 from dataclasses import dataclass
-from typing import Any, Mapping, Optional, Union
+from typing import Any, List, Mapping, Optional, Union
 
 import dacite
 
@@ -50,14 +58,14 @@ class EOQCConfig:
 
     """
 
-    id: str
+    identifier: str
     product_type: str
     version: str
     inspection_dict: Mapping[str, EOQC]
 
 
 class EOQCConfigBuilder:
-    """Quality control configuration factory. It contain one or multiple quality control configuration.
+    """Quality control configuration factory. It contains one or multiple quality control configuration.
 
     Attributes
     ----------
@@ -67,31 +75,20 @@ class EOQCConfigBuilder:
 
     PATTERN_REPLACE = r"@@@(\w+)@@@"
 
-    def __init__(self, config_folder: Optional[Union[AnyPath, str]] = "default") -> None:
+    def __init__(self, config_folders: Optional[List[Union[AnyPath, str]]] = None) -> None:
         # logger
         self._logger = EOLogging().get_logger("eopf.quality_control.config")
         # Cache
         self._configs: dict[str, EOQCConfig] = {}
         self._inspections: dict[str, EOQC] = {}
         # Config
-        self._qc_inspection_files = []
-        self._qc_config_files = []
+        self._qc_inspection_files: List[AnyPath] = []
+        self._qc_config_files: List[AnyPath] = []
         # If set to None then no folder registered
-        if config_folder is None:
-            return
-        # Default one
-        if config_folder == "default":
-            qc_base_folder = AnyPath.cast(EOConfiguration().qualitycontrol__folder)
-        else:
-            qc_base_folder = AnyPath.cast(config_folder)
-        if not qc_base_folder.exists() or not qc_base_folder.isdir():
-            raise ValueError(f"No folder found under {qc_base_folder}")
-        self._qc_config_files.extend(
-            [j for j in qc_base_folder.glob("*json") if not j.path.endswith("_inspections.json")],
-        )
-        self._qc_inspection_files.extend(qc_base_folder.glob("*_inspections.json"))
-        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
-        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
+        if config_folders is None:
+            config_folders = [AnyPath.cast(EOConfiguration().qualitycontrol__folder)]
+        for folder in config_folders:
+            self.add_config_folder(folder)
 
     def add_config_folder(self, config_folder: Union[AnyPath, str]) -> None:
         """
@@ -105,6 +102,7 @@ class EOQCConfigBuilder:
         -------
 
         """
+        self._logger.debug(f"Added EOQC config folder : {str(config_folder)}")
         config_anypath = AnyPath.cast(config_folder)
         if not config_anypath.exists() or not config_anypath.isdir():
             raise ValueError(f"No folder found under {config_anypath}")
@@ -225,7 +223,7 @@ class EOQCConfigBuilder:
         return EOQCConfig(
             product_type=config_dict["product_type"],
             version=config_dict["version"],
-            id=config_dict["id"],
+            identifier=config_dict["identifier"],
             inspection_dict=inspection_dict,
         )
 
@@ -235,10 +233,10 @@ class EOQCConfigBuilder:
             if "quality_inspections" not in inspection_content:
                 raise EOQCInspectionMalformed(f"No quality_inspection list in {inspection_file}")
             for inspection in inspection_content["quality_inspections"]:
-                if inspection["id"] == inspection_id:
+                if inspection["identifier"] == inspection_id:
                     return inspection
 
-        raise EOQCInspectionMissing(f"No inspection was found for id : {inspection_id}")
+        raise EOQCInspectionMissing(f"No inspection was found for identifier : {inspection_id}")
 
     @staticmethod
     def _replace_parameters(config_dict: dict[str, Any], parameters: dict[str, Any]) -> dict[str, Any]:

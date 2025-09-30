@@ -4,13 +4,17 @@
         "product_type": "S02MSIL2A",
         "processing_version": "04.00"
     },
-    "chunk_sizes": {
-        "y_10m": 1830,
-        "x_10m": 1830,
-        "y_20m": 915,
-        "x_20m": 915,
-        "y_60m": 305,
-        "x_60m": 305
+    "chunk_sizes_10m": {
+        "y": 1830,
+        "x": 1830
+    },
+    "chunk_sizes_20m": {
+        "y": 915,
+        "x": 915
+    },
+    "chunk_sizes_60m": {
+        "x": 305,
+        "y": 305
     },
     "data_mapping": [
         {
@@ -45,15 +49,14 @@
                 "attributes": {
                     "long_name": "solar angles",
                     "dtype": "<f8",
-                    "dimensions": "angle y_a x_a",
+                    "dimensions": "angle y x",
                     "units": "degrees"
                 },
                 "dimensions": [
                     "angle",
-                    "y_a",
-                    "x_a"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                    "y",
+                    "x"
+                ]
             },
             "coords_namespace": "geometry"
         },
@@ -75,8 +78,7 @@
                     "dtype": "<f8",
                     "dimensions": "angle",
                     "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             },
             "coords_namespace": "geometry"
         },
@@ -86,15 +88,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_10m"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of the image at 10m in meters from up-left pixel",
-                    "dimensions": "y_10m",
+                    "dimensions": "y",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "local_path": "coordinates/y"
         },
@@ -104,15 +106,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_10m"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of the image at 10m in meters from up-left pixel",
-                    "dimensions": "x_10m",
+                    "dimensions": "x",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "local_path": "coordinates/x"
         },
@@ -122,15 +124,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_20m"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of the image at 20m in meters from up-left pixel",
-                    "dimensions": "y_20m",
+                    "dimensions": "y",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "local_path": "coordinates/y"
         },
@@ -140,15 +142,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_20m"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of the image at 20m in meters from up-left pixel",
-                    "dimensions": "x_20m",
+                    "dimensions": "x",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "local_path": "coordinates/x"
         },
@@ -158,15 +160,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_60m"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of the image at 60m in meters from up-left pixel",
-                    "dimensions": "y_60m",
+                    "dimensions": "y",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "coordinates/y"
@@ -177,15 +179,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_60m"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of the image at 60m in meters from up-left pixel",
-                    "dimensions": "x_60m",
+                    "dimensions": "x",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "local_path": "coordinates/x"
         },
@@ -201,15 +203,14 @@
             },
             "transform": {
                 "dimensions": [
-                    "y_a"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "dimensions": "y_a",
+                    "dimensions": "y",
                     "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -224,15 +225,14 @@
             },
             "transform": {
                 "dimensions": [
-                    "x_a"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "dimensions": "x_a",
+                    "dimensions": "x",
                     "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -267,8 +267,7 @@
                         12
                     ],
                     "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -303,8 +302,7 @@
                         12
                     ],
                     "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -328,8 +326,7 @@
                     "long_name": "detector module number",
                     "dimensions": "detector",
                     "dtype": "<U3"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -348,8 +345,7 @@
                     "long_name": "detector module number",
                     "dimensions": "detector",
                     "dtype": "<u1"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -366,8 +362,7 @@
                 },
                 "dimensions": [
                     "latitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "coordinates/latitude"
         },
@@ -385,8 +380,7 @@
                 },
                 "dimensions": [
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "coordinates/longitude"
         },
@@ -400,8 +394,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -413,10 +407,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -431,8 +425,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -444,10 +438,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -462,8 +456,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -475,10 +469,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -493,8 +487,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -506,10 +500,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -524,8 +518,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -537,10 +531,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -555,8 +549,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -568,10 +562,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -586,8 +580,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -599,10 +593,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -617,8 +611,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -630,10 +624,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 842 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -648,8 +642,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -661,10 +655,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 09 940 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -679,8 +673,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -692,10 +686,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -710,8 +704,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -723,10 +717,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -741,8 +735,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -754,9 +748,9 @@
                 "attributes": {
                     "long_name": "Aerosol Optical Thickness map (at 550nm)",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -771,8 +765,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -784,10 +778,10 @@
                 "attributes": {
                     "long_name": "Water Vapour Content map at 60m",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "cm"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -802,8 +796,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -815,9 +809,9 @@
                 "attributes": {
                     "long_name": "scene classification map",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -832,8 +826,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -845,10 +839,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -863,8 +857,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -876,10 +870,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -894,8 +888,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -907,10 +901,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -925,8 +919,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -938,10 +932,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -956,8 +950,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -969,10 +963,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -987,8 +981,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1000,10 +994,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1018,8 +1012,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1031,10 +1025,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1049,8 +1043,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1062,10 +1056,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1080,8 +1074,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1093,10 +1087,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 865 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1111,8 +1105,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1124,10 +1118,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1142,8 +1136,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1155,10 +1149,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1173,8 +1167,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -1186,9 +1180,9 @@
                 "attributes": {
                     "long_name": "Aerosol Optical Thickness map at 20m (for 550nm)",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1203,8 +1197,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -1216,10 +1210,10 @@
                 "attributes": {
                     "long_name": "Water Vapour Content map at 20m",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "cm"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1234,8 +1228,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -1247,9 +1241,9 @@
                 "attributes": {
                     "long_name": "scene classification map at 20m",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1264,8 +1258,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -1277,9 +1271,9 @@
                 "attributes": {
                     "long_name": "Aerosol Optical Thickness map at 10m (for 550nm) resampled from 20m AOT map",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1294,8 +1288,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": 0,
@@ -1307,10 +1301,10 @@
                 "attributes": {
                     "long_name": "Water Vapour Content map at 10m",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "cm"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1325,8 +1319,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1338,10 +1332,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 08 842 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1356,8 +1350,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1369,10 +1363,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1387,8 +1381,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -1400,10 +1394,10 @@
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1425,14 +1419,14 @@
                 "attributes": {
                     "long_name": "snow probability mask at 20m",
                     "dtype": "<f4",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "percentage"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1454,14 +1448,14 @@
                 "attributes": {
                     "long_name": "cloud probability mask at 20m",
                     "dtype": "<f4",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "percentage"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1481,14 +1475,14 @@
                     "flag_meanings": "opaque cirrus snow_ice",
                     "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1515,14 +1509,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1549,14 +1543,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1583,14 +1577,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1617,14 +1611,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1651,14 +1645,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1685,14 +1679,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1719,14 +1713,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1753,14 +1747,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1787,14 +1781,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1821,14 +1815,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1855,14 +1849,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1889,14 +1883,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1923,14 +1917,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1959,16 +1953,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1997,16 +1991,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -2035,16 +2029,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -2073,16 +2067,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -2111,16 +2105,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -2149,16 +2143,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -2187,16 +2181,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -2225,16 +2219,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -2263,16 +2257,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -2301,16 +2295,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -2339,16 +2333,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -2377,16 +2371,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -2415,16 +2409,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -2443,17 +2437,16 @@
                     "band",
                     "detector",
                     "angle",
-                    "y_a",
-                    "x_a"
+                    "y",
+                    "x"
                 ],
                 "attributes": {
                     "long_name": "viewing incidence angles",
                     "dtype": "<f8",
-                    "dimensions": "band detector angle y_a x_a",
+                    "dimensions": "band detector angle y x",
                     "units": "degrees"
                 },
-                "coords_namespace": "geometry",
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "coords_namespace": "geometry"
             },
             "coords_namespace": "geometry"
         },
@@ -2477,8 +2470,7 @@
                     "dimensions": "band angle",
                     "units": "degrees"
                 },
-                "coords_namespace": "geometry",
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "coords_namespace": "geometry"
             },
             "coords_namespace": "geometry"
         },
@@ -2497,10 +2489,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "tcwv"
+            "local_path": "tcwv",
+            "is_optional": true
         },
         {
             "short_name": "msl",
@@ -2517,10 +2509,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "msl"
+            "local_path": "msl",
+            "is_optional": true
         },
         {
             "short_name": "tco3",
@@ -2537,10 +2529,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "tco3"
+            "local_path": "tco3",
+            "is_optional": true
         },
         {
             "short_name": "u10",
@@ -2557,10 +2549,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "u10"
+            "local_path": "u10",
+            "is_optional": true
         },
         {
             "short_name": "v10",
@@ -2577,10 +2569,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "v10"
+            "local_path": "v10",
+            "is_optional": true
         },
         {
             "short_name": "r",
@@ -2597,10 +2589,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "r"
+            "local_path": "r",
+            "is_optional": true
         },
         {
             "short_name": "z",
@@ -2617,10 +2609,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "z"
+            "local_path": "z",
+            "is_optional": true
         },
         {
             "short_name": "aod469",
@@ -2636,10 +2628,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "aod469"
+            "local_path": "aod469",
+            "is_optional": true
         },
         {
             "short_name": "aod550",
@@ -2655,10 +2647,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "aod550"
+            "local_path": "aod550",
+            "is_optional": true
         },
         {
             "short_name": "aod670",
@@ -2674,10 +2666,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "aod670"
+            "local_path": "aod670",
+            "is_optional": true
         },
         {
             "short_name": "aod865",
@@ -2693,10 +2685,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "aod865"
+            "local_path": "aod865",
+            "is_optional": true
         },
         {
             "short_name": "bcaod550",
@@ -2712,10 +2704,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "bcaod550"
+            "local_path": "bcaod550",
+            "is_optional": true
         },
         {
             "short_name": "aod1240",
@@ -2731,10 +2723,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "aod1240"
+            "local_path": "aod1240",
+            "is_optional": true
         },
         {
             "short_name": "bcaod550",
@@ -2750,10 +2742,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "bcaod550"
+            "local_path": "bcaod550",
+            "is_optional": true
         },
         {
             "short_name": "duaod550",
@@ -2769,10 +2761,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "duaod550"
+            "local_path": "duaod550",
+            "is_optional": true
         },
         {
             "short_name": "omaod550",
@@ -2788,10 +2780,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "omaod550"
+            "local_path": "omaod550",
+            "is_optional": true
         },
         {
             "short_name": "ssaod550",
@@ -2807,10 +2799,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "ssaod550"
+            "local_path": "ssaod550",
+            "is_optional": true
         },
         {
             "short_name": "suaod550",
@@ -2826,10 +2818,10 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
-            "local_path": "suaod550"
+            "local_path": "suaod550",
+            "is_optional": true
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
@@ -2917,6 +2909,16 @@
             "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
+            }
+        },
+        {
+            "source_path": "MTD_MSIL2A.xml",
+            "target_path": "attrs:/:processing_history",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
@@ -2926,8 +2928,9 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+            "Text(https://stac-extensions.github.io/raster/v2.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
@@ -2938,12 +2941,14 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
         "properties": {
-            "datetime": "to_datetime_s02(n1:General_Info/Product_Info)",
+            "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name(), '_TIME')])",
             "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
             "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
             "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
-            "instrument": "Text(msi)",
+            "instruments": [
+                "msi"
+            ],
             "constellation": "Text(sentinel-2)",
             "providers": [
                 {
@@ -2964,6 +2969,7 @@
             "eopf:instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
             "product:type": "Text(S02MSIL2A)",
             "eopf:datatake_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
+            "eopf:datastrip_id": "n1:General_Info/Product_Info/Product_Organisation/Granule_List/Granule/@datastripIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber)",
             "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",
@@ -2973,95 +2979,109 @@
             "processing:lineage": "Text(IPF L2A processor)",
             "processing:facility": "Text(ESA)",
             "processing:software": "sentinel-2 level-2 processor",
+            "processing:version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
             "processing:level": "Text(L2A)",
-            "eo:cloud_cover": "to_float(n1:quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+            "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
             "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
-            "eo:bands": [
+            "bands": [
                 {
                     "name": "Text(01)",
-                    "common_name": "Text(coastal)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0'])"
+                    "eo:common_name": "Text(coastal)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
                 },
                 {
                     "name": "Text(02)",
-                    "common_name": "Text(blue)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.065)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1'])"
+                    "eo:common_name": "Text(blue)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.065)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION"
                 },
                 {
                     "name": "Text(03)",
-                    "common_name": "Text(green)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.035)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2'])"
+                    "eo:common_name": "Text(green)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.035)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/RESOLUTION"
                 },
                 {
                     "name": "Text(04)",
-                    "common_name": "Text(red)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.030)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3'])"
+                    "eo:common_name": "Text(red)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.030)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/RESOLUTION"
                 },
                 {
                     "name": "Text(05)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.015)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4'])"
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.015)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION"
                 },
                 {
                     "name": "Text(06)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.015)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5'])"
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.015)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/RESOLUTION"
                 },
                 {
                     "name": "Text(07)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6'])"
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/RESOLUTION"
                 },
                 {
                     "name": "Text(08)",
-                    "common_name": "Text(nir)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.105)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7'])"
+                    "eo:common_name": "Text(nir)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.105)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/RESOLUTION"
                 },
                 {
                     "name": "Text(8A)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "tp_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8'])"
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "tp_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/RESOLUTION"
                 },
                 {
                     "name": "Text(09)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9'])"
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/RESOLUTION"
                 },
                 {
                     "name": "Text(10)",
-                    "common_name": "Text(cirrus)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.030)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10'])"
+                    "eo:common_name": "Text(cirrus)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.030)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/RESOLUTION"
                 },
                 {
                     "name": "Text(11)",
-                    "common_name": "Text(swir16)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.090)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11'])"
+                    "eo:common_name": "Text(swir16)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.090)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/RESOLUTION"
                 },
                 {
                     "name": "Text(12)",
-                    "common_name": "Text(swir22)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.180)",
-                    "solar_illumination": "to_flooat(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])"
+                    "eo:common_name": "Text(swir22)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.180)",
+                    "eo:solar_illumination": "to_flooat(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION"
                 }
             ]
         },
@@ -3076,7 +3096,7 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "UTM_zone_identification": "n1:General_Info/TILE_ID",
+        "UTM_zone_identification": "to_utm_zone(n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME)",
         "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
         "horizontal_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",
@@ -3089,7 +3109,7 @@
         "mean_value_of_total_water_vapour_content": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/GRANULE_MEAN_WV)",
         "ozone_source": "n1:Quality_Indicators_Info/Image_Content_QI/OZONE_SOURCE",
         "ozone_value": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/OZONE_VALUE)",
-        "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
+        "reflectance_correction_factor_from_the_Sun_Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
         "product_quality_status": "n1:Quality_Indicators_Info/Quality_Control_Checks/Quality_Inspections/quality_check['GENERAL_QUALITY']",
         "NUC_table_ID": "to_int(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
         "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
@@ -3104,11 +3124,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/MAX)",
                 "bandwidth": "Text(20.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='0']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='0'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/INTEGRATION_TIME)"
             },
             "02": {
                 "units": "Text(nm)",
@@ -3116,11 +3136,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/MAX)",
                 "bandwidth": "Text(65.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='1']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='1'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/INTEGRATION_TIME)"
             },
             "03": {
                 "units": "Text(nm)",
@@ -3128,11 +3148,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/MAX)",
                 "bandwidth": "Text(35.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='2']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='2'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/INTEGRATION_TIME)"
             },
             "04": {
                 "units": "Text(nm)",
@@ -3140,11 +3160,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/MAX)",
                 "bandwidth": "Text(30.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='3']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='3'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/INTEGRATION_TIME)"
             },
             "05": {
                 "units": "Text(nm)",
@@ -3152,11 +3172,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/MAX)",
                 "bandwidth": "Text(15.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='4']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='4'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/INTEGRATION_TIME)"
             },
             "06": {
                 "units": "Text(nm)",
@@ -3164,11 +3184,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/MAX)",
                 "bandwidth": "Text(13.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='5']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='5'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/INTEGRATION_TIME)"
             },
             "07": {
                 "units": "Text(nm)",
@@ -3176,11 +3196,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/MAX)",
                 "bandwidth": "Text(19.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='6']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='6'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/INTEGRATION_TIME)"
             },
             "08": {
                 "units": "Text(nm)",
@@ -3188,11 +3208,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/MAX)",
                 "bandwidth": "Text(105.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='7']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='7'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/INTEGRATION_TIME)"
             },
             "8A": {
                 "units": "Text(nm)",
@@ -3200,11 +3220,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/MAX)",
                 "bandwidth": "Text(20.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='8']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='8'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/INTEGRATION_TIME)"
             },
             "09": {
                 "units": "Text(nm)",
@@ -3212,11 +3232,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/MAX)",
                 "bandwidth": "Text(20.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='9']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='9'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/INTEGRATION_TIME)"
             },
             "10": {
                 "units": "Text(nm)",
@@ -3224,11 +3244,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/MAX)",
                 "bandwidth": "Text(30.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='10']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='10'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/INTEGRATION_TIME)"
             },
             "11": {
                 "units": "Text(nm)",
@@ -3236,11 +3256,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/MAX)",
                 "bandwidth": "Text(90.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='11']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='11'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/INTEGRATION_TIME)"
             },
             "12": {
                 "units": "Text(nm)",
@@ -3248,11 +3268,11 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/MAX)",
                 "bandwidth": "Text(180.0)",
-                "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/STEP",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/VALUES",
-                "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='12']",
-                "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/COMPRESSION_RATE",
-                "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/INTEGRATION_TIME"
+                "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='12'])",
+                "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/COMPRESSION_RATE)",
+                "onboard_integration_time": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/INTEGRATION_TIME)"
             }
         },
         "geometric_refinement": {
@@ -3278,89 +3298,7 @@
                 "x_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV)",
                 "y_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV)"
             }
-        },
-        "history": [
-            {
-                "type": "Text(Raw Data)",
-                "output": "Text(Downlinked Stream)"
-            },
-            {
-                "type": "Text(Level-0 Product)",
-                "processor": "Text(L0)",
-                "organisation": "Text(ESA)",
-                "inputs": "Text(Downlinked Stream)",
-                "output": "Text(S2MSIL0__etc)"
-            },
-            {
-                "type": "Text(Level-1A Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                    "Level-0 Product": "Text(S2MSIL0__etc)"
-                },
-                "output": "Text(S2MSIL1A_etc)"
-            },
-            {
-                "type": "Text(Level-1B Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                    "Level-1A Product": "Text(S2MSIL1A_etc)"
-                },
-                "output": "Text(S2MSIL1B_etc)"
-            },
-            {
-                "type": "Text(Level-1C Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                    "Level-1B Product": "Text(S2MSIL1B_etc)"
-                },
-                "output": "Text(S2MSIL1C_etc)"
-            },
-            {
-                "type": "Text(Level-2A Product)",
-                "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": {
-                    "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
-                    "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                    "used snow climatology map file name": "n1:Auxiliary_Data_Info/SNOW_CLIMATOLOGY_MAP",
-                    "used ESA CCI water bodies map file name": "n1:Auxiliary_Data_Info/ESACCI_WaterBodies_Map",
-                    "used ESA CCI land cover map file name": "n1:Auxiliary_Data_Info/ESACCI_LandCover_Map",
-                    "used ESA CCI snow condition map folder name": "n1:Auxiliary_Data_Info/ESACCI_SnowCondition_Map_Dir",
-                    "used LibRadTran Look-Up Tables list": "n1:Auxiliary_Data_Info/LUT_List/LUT_FILENAME",
-                    "Level-1C Product": "Text(S2MSIL1C_etc)"
-                },
-                "output": "Text(S2MSIL2A_etc)"
-            }
-        ]
+        }
     },
     "xml_mapping": {
         "namespace": {
@@ -3406,5 +3344,61 @@
     "MTD_TL_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S02MSIL2A_MTD_TL.xml"
+    },
+    "processing_history": {
+        "Level-0 Product": [
+            {
+                "processor": "Text(Sentinel-2 L0 processor)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "inputs": "Text(Downlinked Data)",
+                "outputs": "Text(S02MSIL0__etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1A Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                "inputs": "Text(S02MSIL0__etc)",
+                "outputs": "Text(S02MSIL1A_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1B Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                "inputs": "Text(S02MSIL1A_etc)",
+                "outputs": "Text(S02MSIL1B_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1C Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(Unknown)",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                "inputs": "Text(S02MSIL1B_etc)",
+                "outputs": "Text(S02MSIL1C_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-2A Product": [
+            {
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
+                "time": "n1:General_Info/Product_Info/GENERATION_TIME",
+                "facility": "Text(ESA)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME', 'SNOW_CLIMATOLOGY_MAP', 'ESACCI_WaterBodies_Map', 'ESACCI_LandCover_Map', 'ESACCI_SnowCondition_Map_Dir', 'LUT_List/LUT_FILENAME'])",
+                "inputs": "Text(S02MSIL1C_etc)",
+                "outputs": "Text(S02MSIL2A_etc)"
+            }
+        ]
     }
 }

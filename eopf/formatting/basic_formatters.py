@@ -12,29 +12,40 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+basic_formatters.py
+
+basic formatter : float etc
+
+"""
 from ast import literal_eval
-from typing import Any, Union
+from typing import Any, List, Union
 
 import numpy
 
+from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
 
-from .abstract import EOAbstractFormatter
+from .abstract import (
+    EOAbstractFormatter,
+    EOAbstractListValuesFormatter,
+    EOAbstractSingleValueFormatter,
+)
 
 
-class ToStr(EOAbstractFormatter):
+class ToStr(EOAbstractSingleValueFormatter):
     """Formatter for string conversion"""
 
     # docstr-coverage: inherited
     name = "to_str"
 
     # docstr-coverage: inherited
-    def _format(self, input: Any) -> str:
+    def _format(self, xpath_input: str) -> str:
         """Convert input to string
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -47,24 +58,24 @@ class ToStr(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return str(input)
+            return str(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
-class ToLowerStr(EOAbstractFormatter):
+class ToLowerStr(EOAbstractListValuesFormatter):
     """Formatter for string conversion to lowercase"""
 
     # docstr-coverage: inherited
     name = "to_str_lower"
 
     # docstr-coverage: inherited
-    def _format(self, input: Any) -> str:
+    def _format(self, xpath_input: List[str]) -> list[str] | str:
         """Convert input to string
 
         Parameters
         ----------
-        input: Any
+        xpath_input: List[str]
 
         Returns
         ----------
@@ -77,26 +88,27 @@ class ToLowerStr(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            if isinstance(input, list) and len(input) == 1:
-                return str(input[0]).lower()
-            else:
-                return str(input).lower()
+            if isinstance(xpath_input, list):
+                if len(xpath_input) == 1:
+                    return str(xpath_input[0]).lower()
+                return [str(x).lower() for x in xpath_input]
+            return str(xpath_input).lower()
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
-class ToFloat(EOAbstractFormatter):
+class ToFloat(EOAbstractSingleValueFormatter):
     """Formatter for float conversion"""
 
     # docstr-coverage: inherited
     name = "to_float"
 
-    def _format(self, input: Any) -> float:
+    def _format(self, xpath_input: str) -> float:
         """Convert input to float
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -109,23 +121,23 @@ class ToFloat(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return float(input)
+            return float(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
-class ToInt(EOAbstractFormatter):
+class ToInt(EOAbstractSingleValueFormatter):
     """Formatter for int conversion"""
 
     # docstr-coverage: inherited
     name = "to_int"
 
-    def _format(self, input: Any) -> Union[int, float]:
+    def _format(self, xpath_input: str) -> Union[int, float]:
         """Convert input to int
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -138,25 +150,27 @@ class ToInt(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            if input == "N/A":
+            if xpath_input is None or xpath_input == "N/A":
                 return numpy.nan
-            return int(input)
+            # NOTE: int(float(..)) allow to parse '176008.000000'
+            # avoid: ValueError: invalid literal for int() with base 10: '176008.000000'
+            return int(float(xpath_input))
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
-class ToBool(EOAbstractFormatter):
+class ToBool(EOAbstractSingleValueFormatter):
     """Formatter for bool conversion"""
 
     # docstr-coverage: inherited
     name = "to_bool"
 
-    def _format(self, input: Any) -> bool:
+    def _format(self, xpath_input: str) -> bool:
         """Convert input to boolean
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -169,46 +183,48 @@ class ToBool(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return bool(input)
+            return bool(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class IsOptional(EOAbstractFormatter):
+    """Formatter for optional conversion"""
+
+    # docstr-coverage: inherited
     name = "is_optional"
 
-    def _format(self, input: Any) -> Any:
-        """Silent formatter, used only for parsing the path
-        logic is present in stac_mapper method of XMLManifestAccessor
+    def format_xpath_results(self, xpath_results: Any) -> Any:
+        """format xpath first result"""
+        try:
+            if isinstance(xpath_results, list):
+                if len(xpath_results) == 0:
+                    return "null"
+                xpath_results = xpath_results[0]
+            if isinstance(xpath_results, (str, int, float)):
+                return self.format(xpath_results)
 
-        Parameters
-        ----------
-        input: Any
-            input
-
-        Returns
-        ----------
-        Any:
-            Returns "Not found"
-        """
-        if input is None:
+            return self.format(xml_utils.get_text(xpath_results))
+        except Exception:
             return "null"
-        else:
-            return input
+
+    def _format(self, xpath_input: Any) -> Any:
+        # can pass here if ".dat:" in path (memmap_accessor)
+        return "null" if xpath_input is None else xpath_input
 
 
-class ToMicromFromNanom(EOAbstractFormatter):
+class ToMicromFromNanom(EOAbstractSingleValueFormatter):
     """Formatter converting nanometers to micrometers"""
 
     # docstr-coverage: inherited
     name = "to_microm_from_nanom"
 
-    def _format(self, input: Any) -> float:
+    def _format(self, xpath_input: str) -> float:
         """Convert nanometers to micrometers
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -221,23 +237,23 @@ class ToMicromFromNanom(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return float(input) * float(0.001)
+            return float(xpath_input) * float(0.001)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
-class ToNumber(EOAbstractFormatter):
+class ToNumber(EOAbstractSingleValueFormatter):
     """Formatter for number representation"""
 
     # docstr-coverage: inherited
     name = "to_number"
 
-    def _format(self, input: Any) -> Any:
+    def _format(self, xpath_input: str) -> Any:
         """Formatter converting a string which represents a number to a specific data type. eg: '12' int(12)
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -268,54 +284,59 @@ class ToNumber(EOAbstractFormatter):
                 numpy.complex128,
             ]
             for num_type in num_types:
-                try:
-                    # check the current dtype that is floating or not
-                    if numpy.issubdtype(num_type, numpy.floating):
-                        type_info: Any = numpy.finfo(num_type)  # type: ignore
-                        # get the maximum possible value of the number
-                        potential_number = float(input)
-                        # check in case we have overflow
-                        if type_info.min <= potential_number <= type_info.max and input == str(num_type(input)):
-                            data = num_type(input)
-                        else:
-                            continue
-                    else:
-                        type_info = numpy.iinfo(num_type)
-                        # get the maximum possible value of the number
-                        potential_number = float(input)
-                        # check in case we have overflow
-                        if type_info.min <= potential_number <= type_info.max and input == str(num_type(input)):
-                            data = num_type(input)
-                        else:
-                            continue
-                    data = num_type(input)
-                    data + data, data - data, data * data, data**2, data / data  # type: ignore
+                data = ToNumber._try_type(num_type, xpath_input)
+                if data is not None:
                     break
-                except Exception as _:  # nosec # noqa: F841
-                    continue
             if data is None:
-                data = literal_eval(input)
-                data + data, data - data, data * data, data**2, data / data  # type: ignore
+                data = literal_eval(xpath_input)
+                data + data, data - data, data * data, data**2, data / data
         except ZeroDivisionError:
             return data
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
         else:
             return data
 
+    @staticmethod
+    def _try_type(tested_type: Any, xpath_input: str) -> Any:
 
-class ToAuto(EOAbstractFormatter):
+        try:
+            # check the current dtype that is floating or not
+            if numpy.issubdtype(tested_type, numpy.floating):
+                type_info: Any = numpy.finfo(tested_type)
+                # get the maximum possible value of the number
+                potential_number = float(xpath_input)
+                # check in case we have overflow
+                if type_info.min <= potential_number <= type_info.max and xpath_input == str(
+                    tested_type(xpath_input),
+                ):
+                    return tested_type(xpath_input)
+                return None
+            type_info = numpy.iinfo(tested_type)
+            # get the maximum possible value of the number
+            potential_number = float(xpath_input)
+            # check in case we have overflow
+            if type_info.min <= potential_number <= type_info.max and xpath_input == str(
+                tested_type(xpath_input),
+            ):
+                return tested_type(xpath_input)
+            return None
+        except Exception as _:  # nosec # noqa: F841
+            return None
+
+
+class ToAuto(EOAbstractSingleValueFormatter):
     """Formatter for converting data to what it is supposed to be"""
 
     # docstr-coverage: inherited
     name = "auto"
 
-    def _format(self, input: str) -> Any:
+    def _format(self, xpath_input: str) -> Any:
         """Convert input to whatever it should be
 
         Parameters
         ----------
-        input: Any
+        xpath_input: str
 
         Returns
         ----------
@@ -328,23 +349,23 @@ class ToAuto(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return literal_eval(input)
+            return literal_eval(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
-class ToCorrectedDateISO8601(EOAbstractFormatter):
+class ToCorrectedDateISO8601(EOAbstractSingleValueFormatter):
     """Formatter to correct the date given as string"""
 
     name = "corrected_Date_ISO8601"
 
-    def _format(self, input: str) -> Any:
+    def _format(self, xpath_input: str) -> Any:
         """This formatter should be used when the date has to be corrected.
         A real case would be for missing characters such as 'Z' which stands for UTC
 
         Parameters
         ----------
-        input: string
+        xpath_input: string
 
         Returns
         ----------
@@ -356,9 +377,8 @@ class ToCorrectedDateISO8601(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            if input and input[-1] != "Z":
-                return input + "Z"
-            else:
-                return input
+            if xpath_input and xpath_input[-1] != "Z":
+                return xpath_input + "Z"
+            return xpath_input
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e

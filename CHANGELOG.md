@@ -8,7 +8,51 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.9 - Due date: 05/06/2025
+## Release 2.6.1 - Due date: 14/09/2025
+
+### Description
+
+2.6.0 corrections, code quality improvements and better conversion speeed
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 712 | closed | No burst id in metadata of converted S1 SLC product |
+| 582 | closed | EOPF Processing Unit Feature - Remember execution parameters |
+| 837 | closed | Python logger is disabled after using eopf |
+| 830 | closed | Implement memory_per_worker for localcluster |
+| 824 | closed | Increase code coverage in unit tests |
+| 819 | closed | Docs: add kafka user info |
+| 818 | closed | rename product type S03SRCRL0 to S03SRAL0C |
+| 817 | closed | Sentinel-1 hardcoded processing:software 2.5.8 in metadata |
+| 814 | closed | Add Polygon EOProduct STAC check |
+| 812 | closed | Longer data conversion time in version 2.6.0 |
+| 809 | closed | Inconsistent publication of eopf stac extension fields across all product types |
+| 806 | closed | correct product type table |
+| 793 | closed | make CRC in hexadecimal (0...9,A...F) |
+| 792 | closed | mistakes in description of file name creation |
+| 789 | closed | Overall maintainability refactor  + pylint integration |
+| 787 | closed | Miscellaneous S1 mapping issues |
+| 785 | closed | Properties `eo:cloud_cover` and `eo:snow_cover` missing in Sentinel-2 metadata |
+| 781 | closed | triggering with use_datatree return numpy arrays instead of dask arrays (version 2.5.9) |
+| 778 | closed | Dask Config when using eopf.store.convert |
+| 776 | closed | Dask gateway small improvements |
+| 774 | closed | Add SonarQube quality gate result check in CI + add missing checks ( duplication code) |
+| 744 | closed | Add asgard install step in CI to validate compatibility |
+| 737 | closed | incorrect output product naming for S1 EW GRDM product after conversion using CPM version 2.5.7 |
+| 735 | closed | Ambiguous EOPF product identifier for Sentinel-3 product SY_2_VG1 |
+| 696 | closed | Issue using to_lower_str formatter in mapping |
+| 628 | closed | implement additional common QC checks |
+| 625 | closed | Streaming of the conversion between safe product and Zarr ? |
+| 437 | closed | Move history out of other_metadata |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 2.6.2 - Due date: 2025-09-30
 
 ### Description
 
@@ -19,20 +63,13 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 742 | closed | Zarr version is not compatible with asgard |
-| 736 | closed | Missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products |
-| 731 | rejected | Conversion of Sentinel-3 SLSTR L2 FRP fails |
-| 643 | closed | Datetime value of 'null' must be without double quotes |
-| 620 | closed | S1 OCN and S2 L1C conversions error |
-| 739 | closed | Add changelog in pypi page |
-| 734 | closed | Monitor dask cluster health |
-| 732 | closed | Add external path to import in payload external modules |
-| 713 | closed | Add proper testing on the to_datatree and from_datatree feature |
-| 676 | closed | Publish to pytest pypi in CI/CD for tags |
+| 801 | opened | The stac_discovery and other_metadata attributes are wrongly traced to top EOContainer and not to the underlying products |
+| 795 | opened | meteo data to be optional |
+| 738 | opened | AttributeError: noise_range when converting S-1 IWGRDH product with CPM 2.5.7 |
+| 708 | opened | Invalid geometry in converted S1 products |
+| 704 | opened | Invalid STAC item id for converted S1 products |
+| 683 | opened | rvl_zero_doppler_time issue |
 
-
-
-# Future/unreleased milestones
 
 ## Milestone 3.0.0 - Due date: Unknown
 
@@ -45,19 +82,176 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
+| 847 | opened | Test/Merge Altimetry mappings |
+| 846 | opened | Release version 3.0.0 |
+| 838 | opened | RecursionError when writing performance_report_file |
+| 802 | opened | pip-tools version 7.5.0 issues |
+| 800 | opened | EOProduct.attrs may have different values when converted |
+| 794 | opened | Make pypi push work |
+| 788 | opened | Improve profiling/tracing within CPM |
+| 753 | opened | New strategy for CPM dependencies' versioning |
 | 614 | opened | Zarr V3 switch |
-| 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
-| 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
-| 537 | opened | Update Mapping for Product templates: S03SYNVGT, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNV01 and S03SYNVGK |
-| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR/LRR |
-| 490 | opened | Update Mapping for Product templates |
-| 439 | opened | Product Data Structure Template |
-| 254 | opened | Product validation |
+| 585 | opened | Python 3.13 update |
+| 748 | closed | Add support for Zarr V3 |
+| 553 | closed | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
+| 552 | closed | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
+| 537 | closed | Update Mapping for Product templates: S03SYNVGT, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNV01 and S03SYNVGK |
+| 533 | closed | Update Mapping for Product templates: S03 EFR/ERR/LFR/LRR |
+| 490 | closed | Update Mapping for Product templates |
 | 463 | closed | Specifications on mapping template |
 | 456 | closed | Arbitrary number of input products for the same triggering.yaml file |
+| 439 | closed | Product Data Structure Template |
 
 
 # Past releases
+
+## Release 2.6.0 - Release date: 03/08/2025
+
+### Description
+
+
+Evolutions of 2.6.0
+
+- mapping updates for S01 L1 (GRD/SLC) and L2 products (OCN)
+- mapping updates for S02 L1C and L2A products
+- mapping updates for S03 products with the exception of Altimetry L1 and L2
+- real delayed computation in triggering: write a product while continuing the workflow
+- detect dask computation error and exit cleanly
+- add ErrorPolicy management: FAIL_FAST, FAIL_ON_CRITICAL and BEST_EFFORT
+- add exit code on exception to be able to set the CLI exit code in the triggering : calibration mode, errors
+- add dask_config settings in the triggering to set dask parameters and clean them at the end of execution
+- add STAC validation on EOProduct
+- add STAC validation in EOQCValidCheck
+- intermediate product cache
+- EOTemporaryDirectory shared with workers
+- DaskClusterMonitor
+- EOProduct validation ( STRUCTURE / STAC / MODEL )
+- Regex/Folder product search -> List of products in ProcessingUnit
+- possible external module load
+- convert is now available also as a CLI command
+- merging tool for Sentinel-2 L1C/L2A tiles (with no meteo data)
+- same name for coordinates and dimensions is now possible
+- improvements of nominal product type mapping models
+
+API Breaking changes:
+
+- Dask context gateway "workers" params become "n_workers" to be in accordance with the localCluster n_worker param
+- ProductStore get a cancel parameter on the close call to cancel all ongoing operations (mostly dask stuff but can be any async)
+- Not a real API change but the exit code on the triggering can vary depending on the exception raised. Still 0 in case of no error
+- Processors have to provide their input and output validation schemas. It can be empty json if no rule
+- Processors now have an optional mode parameter on the run method
+- triggering always uses run_validating but the validation mode is turned to STRUCTURE if triggering__validate is false
+- EOProduct.shortnames returns a Mapping, i.e the user can't change the content directly; it has to use the setters of shortnames of EOProduct
+- EOQCProcessor takes a list of config folders. If it is none it will uses the qualitycontrol__folder only
+- EOQCProcessor no longer allows specifying a checklist, always uses the type search mechanism, except it default config builder is replaced
+- default_filename_convention 3 digits CRC is now computed on the attrs dict hash, thus it gives the same value at each consecutive calls with    the same product
+
+Deprecated:
+
+- remove EOProduct and EOGroup add_group methods, they are deprecated
+- remove EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
+- remove EOPRoduct set_type, deprecated
+- remove enter and exit on EOProduct as it is not a context manager
+- remove update_attrs and replace_attrsfrom eo_abstract
+- ProcessingStep :CPM no longer enforce a specific API for function calls for the algorithm, as it doesn't add anything but constraints. Free choice on xarray/numpy function signature
+- Conveniences.get_product_type and set_product_type set as deprecated; one should directly use the EOProduct/EOcontainer methods to avoid circular dependencies
+- parameter dask__compute__step is no longer needed as the dask computation flow has been corrected
+
+Please find the technical changes since the previous version in the file.
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 786 | closed | Group attribute with problematic character |
+| 784 | closed | EOZarrStore cannot load zarr if there's a coordinate with 'time' dimension and duplicate values |
+| 783 | closed | Mappings do not supports dot in subproduct names |
+| 780 | closed | Sentinel-2 EOPF Metadata Type Inconsistency in XML-to-Zarr Transformation |
+| 775 | closed | Missing parameters in Sentinel-3 SLSTR/OLCI metadata |
+| 772 | closed | Implement fixed CRC computation on filename |
+| 771 | closed | mappings: to_str_lower doesn't work if multiple elements |
+| 768 | closed | External accessor load in mappings |
+| 765 | closed | CPM documentation |
+| 763 | closed | Same name of a 2D coordinate and a 1D dimension in Sentinel-1 GRD product |
+| 759 | closed | SRAL and MWR L0 product type maps for conversion |
+| 757 | closed | Add default configuration file load on processors |
+| 756 | closed | Define chunking on Sentinel 1 L1 products |
+| 755 | closed | Overall complexity refactor |
+| 754 | closed | EOQC on unique dimension name |
+| 749 | closed | remove deprecation related to eopf_category |
+| 746 | closed | EOContainer checks in EOQC |
+| 745 | closed | Mypy checks fail on cryptography library |
+| 727 | closed | Invalid UTM zone id in L1C Mapping |
+| 719 | closed | Implement attribute merging mecanism |
+| 716 | closed | GRD converted products - various issues |
+| 710 | closed | duration in EOproduct name can be longer than 9999 s |
+| 707 | closed | Bug in function EOProduct.get_default_file_name_no_extension |
+| 706 | closed | Some stac_discovery properties are not set correctly for converted S1 SLC and GRD products |
+| 701 | closed | Pass store params from triggering to the store input/output, also on breakpoints |
+| 697 | closed | Outdated eopf on PyPi (2.5.2) |
+| 689 | closed | Mismatch between eopf-stac-extension properties in stac_discovery and specification |
+| 686 | closed | Update documentation on Converter |
+| 681 | closed | Triggering : Add global s3 secret direclty in the payload + resolve secret VENV |
+| 680 | closed | `DaskContext::_setup_gateway_cluster` should fail if the `reuse_cluster` cluster does not exist |
+| 678 | closed | Update dask context documentation |
+| 677 | closed | Offuscate s3 credentials in logs |
+| 675 | closed | mapping: error converting some meteo variables |
+| 672 | closed | Mapping issue when converting old met_tx variable (2019) |
+| 671 | closed | Get back the classic 'r','w','a' possibilities |
+| 670 | closed | Computing: get the validate input fonction from S2MSI projects |
+| 668 | closed | New EOContainer naming convention |
+| 665 | closed | Triggering/ZarrStore : parallel writings of products |
+| 664 | closed | product conversion: encoding information lost for products comming from init_function ? |
+| 662 | closed | Triggering: refactor payload parsing to dataclasses/from dict |
+| 641 | closed | variable attribute standard_name should not appear as "unknown" |
+| 639 | closed | Unable to open product samples from EOPF website with CPM 2.5.2 |
+| 629 | closed | Remove deprecated add_group and load_container methods |
+| 606 | closed | Fill STAC asset dictionary when writing EOProduct |
+| 597 | closed | Merging tool |
+| 594 | closed | Update/Enhance short_names retrieval mechanism |
+| 441 | closed | Needs for substituting an existing Processing Unit |
+| 254 | closed | Product validation |
+
+
+
+## Release 2.5.9 - Release date: 27/07/2025
+
+### Description
+
+
+Minor patch on numpy version to unblock Asgard install
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 752 | closed | Incompatibility between CPM > 2.5.5 and TensorFlow due to strict NumPy pinning |
+
+
+
+## Release 2.5.8 - Release date: 19/05/2025
+
+### Description
+
+
+This release introduces mappings for S02 L1C/L2A as well as S03 SLS RBT/LST/FRP. However, this should be treated as a beta release. Further corrections to the mappings are underway and will be released in subsequent versions, 2.5.9 and 2.6.0.
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 742 | closed | Zarr version is not compatible with asgard |
+| 739 | closed | Add changelog in pypi page |
+| 736 | closed | Missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products |
+| 734 | closed | Monitor dask cluster health |
+| 732 | closed | Add external path to import in payload external modules |
+| 731 | closed | Conversion of Sentinel-3 SLSTR L2 FRP fails |
+| 713 | closed | Add proper testing on the to_datatree and from_datatree feature |
+| 676 | closed | Publish to pytest pypi in CI/CD for tags |
+| 643 | closed | Datetime value of 'null' must be without double quotes |
+| 620 | closed | S1 OCN and S2 L1C conversions error |
+
+
 
 ## Release 2.5.7 - Release date: 28/04/2025
 
@@ -70,7 +264,6 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 717 | opened | retrocompatibility for EOPF version 2.5.1 |
 | 724 | closed | define mandatory STAC metadata |
 | 721 | closed | Triggering : handle exit codes + error handling strategy |
 | 720 | closed | Add license header in all files |
@@ -102,6 +295,7 @@ Templates mechanism for mappings
 | 695 | closed | Scaling/unscaling when writing |
 | 679 | closed | Inconsistency of the EOZarrStore in CPM 2.5.4 |
 | 659 | closed | Triggering: setup a temporary working folder |
+| 657 | closed | Computing: Allows list of products/container in PU input dicts |
 | 656 | closed | Triggering: input folder with a regex selector |
 | 613 | closed | write some specification on intermediate product naming convention in PDFS |
 
@@ -151,11 +345,11 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 651 | opened | Open Sentinel-3 Zarr products fails with EOZarrStore (CPM 2.5.2) |
 | 673 | closed | CI : use tagged version of Python Build Env Docker instead of CPM build ones |
 | 667 | closed | Docs: Update doc according to public gitlab + pypi |
 | 653 | closed | Coordinates not associated to variables |
 | 652 | closed | Mapping: final variable dtype is wrong. |
+| 651 | closed | Open Sentinel-3 Zarr products fails with EOZarrStore (CPM 2.5.2) |
 | 649 | closed | Update PyPi pckaging infos |
 | 647 | closed | Update Docs on EOProduct Update/Append mode |
 | 640 | closed | Add all the triggering parameters possible in docs |

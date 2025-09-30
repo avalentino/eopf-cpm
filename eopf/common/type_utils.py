@@ -12,8 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+type_utils.py
+
+utilities to handle type issues
+
+Numpy etc
+
+"""
 import datetime
-from typing import Any, Literal, Mapping, Optional, Sequence, Union
+from typing import Any, Callable, Literal, Mapping, Optional, Sequence, Union
 
 import numpy as np
 
@@ -21,8 +30,9 @@ from eopf.common import date_utils
 
 
 def convert_to_native_python_type(obj: Any) -> Any:
-    """Convert an object to native python data types if possible,
-    otherwise return the the obj as it is
+    """
+    Convert an object to native python data types if possible,
+    otherwise return the obj as it is
 
     Parameters
     ----------
@@ -35,24 +45,21 @@ def convert_to_native_python_type(obj: Any) -> Any:
         either the obj converted to native Python data type,
         or the obj as received
     """
+    conversion_map: dict[Any, Callable[[Any], Any]] = {
+        dict: convert_dict_to_native_python_type,
+        list: convert_iterable_to_native_python,
+        tuple: convert_iterable_to_native_python,
+        set: convert_iterable_to_native_python,
+        np.ndarray: convert_numpy_array_to_native_python_type,
+        np.bool_: bool,
+        str: str,
+        datetime.datetime: date_utils.convert_to_unix_time,
+        float: float,
+    }
     # check dict
-    if isinstance(obj, dict):
-        res = {}
-        for k, v in obj.items():
-            res[k] = convert_to_native_python_type(v)
-        return res
-
-    # check if list or tuple or register_requested_parameter
-    if isinstance(obj, (list, tuple, set)):
-        return type(obj)(map(convert_to_native_python_type, obj))
-
-    # check numpy
-    if isinstance(obj, np.ndarray):
-        return [convert_to_native_python_type(i) for i in obj.tolist()]
-
-    # check numpy bool_
-    if isinstance(obj, np.bool_):
-        return bool(obj)
+    for t, f in conversion_map.items():
+        if isinstance(obj, t):
+            return f(obj)
 
     # check np int
     if isinstance(obj, (*get_managed_numpy_dtype("int"), int)) and not isinstance(obj, bool):
@@ -62,19 +69,26 @@ def convert_to_native_python_type(obj: Any) -> Any:
     if isinstance(obj, (*get_managed_numpy_dtype("float"), float)):
         return float(obj)
 
-    # check str or datetime-like string
-    if isinstance(obj, str):
-        return str(obj)
-
-    # check datetime
-    if isinstance(obj, datetime.datetime):
-        return date_utils.convert_to_unix_time(obj)
-
     if isinstance(obj, bytes):
         return obj.decode()
 
     # if no conversion can be done
     return obj
+
+
+def convert_numpy_array_to_native_python_type(obj: Any) -> Any:
+    return [convert_to_native_python_type(i) for i in obj.tolist()]
+
+
+def convert_iterable_to_native_python(obj: Any) -> Any:
+    return type(obj)(map(convert_to_native_python_type, obj))
+
+
+def convert_dict_to_native_python_type(obj: Any) -> Any:
+    res = {}
+    for k, v in obj.items():
+        res[k] = convert_to_native_python_type(v)
+    return res
 
 
 def reverse_conv(data_type: Any, obj: Any) -> Any:
@@ -119,6 +133,13 @@ Chunk = Union[
 
 
 class Singleton(type):
+    """
+    Singleton pattern holder to use as metaclass
+
+    Can hold multiple singleton in the same
+
+    """
+
     _instances: dict[Any, Any] = {}
 
     def __call__(cls, *args: Any, **kwargs: Any) -> Any:
@@ -134,9 +155,8 @@ def format_bytes(nbytes: int) -> str:
     """Human-readable bytes formatter"""
     if nbytes < 1024:
         return f"{nbytes} B"
-    elif nbytes < 1024**2:
+    if nbytes < 1024**2:
         return f"{nbytes/1024:.1f} KB"
-    elif nbytes < 1024**3:
+    if nbytes < 1024**3:
         return f"{nbytes/1024**2:.1f} MB"
-    else:
-        return f"{nbytes/1024**3:.1f} GB"
+    return f"{nbytes/1024**3:.1f} GB"

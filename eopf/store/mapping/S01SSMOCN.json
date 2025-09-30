@@ -30,6 +30,16 @@
             }
         },
         {
+            "source_path": "manifest.safe",
+            "target_path": "attrs:/:processing_history",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "target_path": "attrs:/osw:other_metadata",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -63,6 +73,17 @@
                 },
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:osw/{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
             }
         },
         {
@@ -154,9 +175,6 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "m/m",
                     "long_name": "normalised positive frequencies array of the cartesian cross-spectra in range direction, it is normalized by osw_ground_range_size and has to be divided by this later in order to get the actual spatial frequency vector for the given imagette",
@@ -174,9 +192,6 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "m/m",
                     "long_name": "normalised positive frequencies array of the cartesian cross-spectra in azimuth direction, it is normalized by osw_azimuth_size and has to be divided by this later in order to get the actual spatial frequency vector for the given imagette",
@@ -1132,6 +1147,7 @@
                 "target_path": "osw/{{product_name}}/conditions/range_size_slc",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1146,7 +1162,7 @@
                         "range"
                     ]
                 },
-                "local_path": "oswGroundRngSize"
+                "local_path": "oswRaSizeSLC"
             }
         },
         {
@@ -1393,6 +1409,17 @@
                     ]
                 },
                 "local_path": "oswSnr"
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:owi/{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
             }
         },
         {
@@ -1873,6 +1900,17 @@
                     ]
                 },
                 "local_path": "owiWindQuality"
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:rvl/{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
             }
         },
         {
@@ -2432,19 +2470,16 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": "-1"
-                    },
+                    "doppler_time": "no_params",
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "S1",
-                        "dimensions": "azimuth range length",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
                     "dimensions": [
                         "azimuth",
-                        "range",
-                        "length"
+                        "range"
                     ]
                 },
                 "local_path": "rvlZeroDopplerTime"
@@ -2531,10 +2566,10 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)"
@@ -2543,12 +2578,14 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
-            "instrument": "Text(sar)",
+            "instruments": [
+                "sar"
+            ],
             "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SSMOCN)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
@@ -2571,12 +2608,10 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eocontainer)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+        "eopf_category": "Text(eocontainer)"
     },
     "osw_attributes": {
         "title": "Text('Sentinel-1 OCN OSW Product')",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "oswAlgorithmVersion",
@@ -2603,7 +2638,6 @@
     },
     "owi_attributes": {
         "title": "Text(Sentinel-1 OCN OWI Product)",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "owiAlgorithmVersion",
@@ -2630,7 +2664,6 @@
     },
     "rvl_attributes": {
         "title": "Text(Sentinel-1 OCN RVL Product)",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "rvlAlgorithmVersion",
@@ -2690,10 +2723,10 @@
             "leap_second_sign": "is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
             "slice_product_flag": "to_bool_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceProductFlag)",
             "slice_number": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceNumber))",
-            "total_number_of_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
-            "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+            "total_number_of_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))"
         }
     },
+    "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",

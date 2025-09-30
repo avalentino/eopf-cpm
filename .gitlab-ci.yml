@@ -7,11 +7,13 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:2-2-1
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:latest
 
 stages:
   - test
+  - asgard
   - sonarqube-runner
+  - sonar-quality-gate
   - build
   - deploy
   - trigger
@@ -23,7 +25,7 @@ variables:
   TESTS: tests
   REPORTS: .reports
   # SonarQube
-  SQ_PROJECTKEY: eopf-cpm
+  SQ_PROJECTKEY: 'cpm_eopf-cpm_91b18fca-8f3c-4e22-948e-b1094333e6da'
   SQ_PROJECTNAME: 'EOPF CPM'
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
@@ -55,6 +57,7 @@ linter:
     - pip install .[linter]
   script:
     - python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
+    - python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
   artifacts:
     # The flake8 command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -62,6 +65,7 @@ linter:
     expire_in: 1h
     paths:
       - linter.txt
+      - pylint-report.txt
 
 formater:
   stage: test
@@ -87,7 +91,7 @@ freeze-environment:
     # Install required tools
     - pip install --upgrade pip
     - pip install --upgrade flit-core # Build backend
-    - pip install --upgrade pip-tools
+    - pip install pip-tools==7.4.1
   script:
     # Generate pinned dependency list
     # Generate to plain file to ease the use of the artifact by
@@ -257,7 +261,7 @@ deps-sec-safety:
 deps-sec-trivy:
   stage: test
   image:
-    name: aquasec/trivy:0.36.0
+    name: aquasec/trivy:0.64.0
     entrypoint: [ "" ]
   needs: [ security ]
   dependencies:
@@ -278,13 +282,21 @@ docs-cov:
       - docstrcov.svg
   allow_failure: true
 
+docs-check:
+  stage: test
+  before_script:
+    - pip install .[doc-check]
+  script:
+    - rstcheck -r docs/source/PSFD/
+  allow_failure: false
+
 complexity:
   stage: test
   before_script:
     - pip install .[complexity]
   script:
-    - python -m xenon --max-average B --max-modules C --max-absolute D ${SOURCES}
-  allow_failure: true
+    - python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
+  allow_failure: false
 
 # This job checks the documentation for spelling warnings.
 spell-check:
@@ -323,6 +335,33 @@ spell-check:
       - docs/build/spelling
     expire_in: 1 week
     when: always
+
+#############################################
+########## TEST INSTALL ASGARD   ############
+#############################################
+
+install-asgard:
+  stage: asgard
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .
+    - pip install asgard-eopf
+    - pip check
+
+install-asgard-legacy:
+  stage: asgard
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .
+    - pip install asgard-eopf
+    - pip install sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - pip install asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - pip check
+
+
+
+
+
 
 #############################################
 ############# BUILD SECTION #################
@@ -389,10 +428,12 @@ deploy-package-pypi:
     - build-package
   script:
     - pip install twine
-    - >-
-      TWINE_PASSWORD=${PYPI_TOKEN}
-      TWINE_USERNAME=__token__
-      python -m twine upload --repository-url ${PYPI_URL} dist/*
+    - |
+      ls dist/*
+      export TWINE_PASSWORD=${PYPI_TOKEN}
+      export TWINE_USERNAME=__token__
+      echo python -m twine upload --verbose --repository-url "${PYPI_URL}" dist/*
+      python -m twine upload --verbose --repository-url "${PYPI_URL}" dist/*
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -547,7 +588,7 @@ sonar-job:
       sonar-scanner -X
       -Dsonar.qualitygate.wait=true
       -Dsonar.host.url=${SQ_URL}
-      -Dsonar.login=${SQ_LOGIN}
+      -Dsonar.token=${SQ_TOKEN}
       -Dsonar.projectKey=${SQ_PROJECTKEY}
       -Dsonar.projectName="${SQ_PROJECTNAME}"
       -Dsonar.links.homepage=${CI_PROJECT_URL}
@@ -558,11 +599,62 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.10
+      -Dsonar.python.version=3.11
+      -Dsonar.python.pylint.reportPaths="pylint-report.txt"
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"
       -Dsonar.python.coverage.reportPaths="${REPORTS}/coverage.xml"
+  artifacts:
+    paths:
+      - .scannerwork/report-task.txt
+    expire_in: 1 hour
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+  allow_failure: true
+
+sonar-quality-gate:
+  stage: sonar-quality-gate
+  image: alpine:latest
+  needs:
+    - sonar-job
+  dependencies:
+    - sonar-job
+  script:
+    - |
+      apk add --no-cache curl jq
+      # Extract CE Task ID
+      CE_TASK_ID=$(grep "ceTaskId" .scannerwork/report-task.txt | cut -d= -f2)
+      if [ -z "$CE_TASK_ID" ]; then
+        echo "❌ CE Task ID not found in report-task.txt"
+        cat .scannerwork/report-task.txt || echo "report-task.txt missing"
+        exit 1
+      fi
+      echo "SonarQube CE Task ID: $CE_TASK_ID"
+
+      # Poll until analysis is complete
+      while true; do
+        STATUS=$(curl -s -u ${SQ_TOKEN}: \
+          "${SQ_URL}api/ce/task?id=$CE_TASK_ID" | jq -r '.task.status')
+        echo "Current task status: $STATUS"
+        if [ "$STATUS" = "SUCCESS" ]; then
+          break
+        elif [ "$STATUS" = "FAILED" ]; then
+          echo "❌ SonarQube analysis failed"
+          exit 1
+        fi
+        sleep 5
+      done
+
+      # Get Quality Gate result
+      PROJECT_STATUS=$(curl -s -u ${SQ_TOKEN}: \
+        "${SQ_URL}api/qualitygates/project_status?projectKey=$SQ_PROJECTKEY" \
+        | jq -r '.projectStatus.status')
+      echo "Quality Gate Status: $PROJECT_STATUS"
+      if [ "$PROJECT_STATUS" != "OK" ]; then
+        echo "❌ Quality Gate failed"
+        exit 1
+      fi
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
   allow_failure: true

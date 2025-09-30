@@ -12,7 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+kafka_server.py
+
+Kafka consumer service implementation
+
+"""
 import logging
+import warnings
+from typing import Any
 
 import click
 import yaml
@@ -50,7 +58,8 @@ class EOKafkaServer(EOPFPluginCommandCLI):
 
     @staticmethod
     @async_cmd
-    async def callback_function(kafka_server: str, kafka_topic: str) -> None:
+    async def callback_function(kafka_server: str, kafka_topic: str, *args: Any, **kwargs: Any) -> None:
+        warnings.warn("Kafka call is deprecated, no guarantee to work", DeprecationWarning)
         """Run the EOTrigger.run for each message found in the topic"""
         consumer = AIOKafkaConsumer(kafka_topic, bootstrap_servers=kafka_server)
         await consumer.start()

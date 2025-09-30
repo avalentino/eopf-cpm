@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+constants.py
+
+hold the constants and enums of the project
+"""
+
 from enum import Enum
 from typing import Any
 
@@ -23,20 +30,58 @@ from eopf.common.file_utils import AnyPath
 
 
 class OpeningInfo:
-    def __init__(self, str_mode: str):
-        self.file_opening_mode: str = str_mode
+    """
+    Opening mode retainer
+    """
+
+    def __init__(self, str_mode: str) -> None:
+        """
+        OpeningInfo enum, kind of useless if using standard r,w etc
+        Parameters
+        ----------
+        str_mode
+        """
+        self._file_opening_mode: str = str_mode
+
+    def __repr__(self) -> str:
+        """
+        Representation is the opening mode str
+        Returns
+        -------
+
+        """
+        return self.file_opening_mode
+
+    @property
+    def file_opening_mode(self) -> str:
+        return self._file_opening_mode
 
 
 class OpeningMode(Enum):
-    CREATE: OpeningInfo = OpeningInfo("w")
-    CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w")
-    CREATE_NO_OVERWRITE: OpeningInfo = OpeningInfo("w-")
-    OPEN: OpeningInfo = OpeningInfo("r")
-    UPDATE: OpeningInfo = OpeningInfo("r+")
-    APPEND: OpeningInfo = OpeningInfo("a")
+    """
+    Opening mode retainer
+    """
+
+    CREATE = OpeningInfo("w")
+    CREATE_OVERWRITE = OpeningInfo("w+")
+    CREATE_NO_OVERWRITE = OpeningInfo("w-")
+    OPEN = OpeningInfo("r")
+    UPDATE = OpeningInfo("r+")
+    APPEND = OpeningInfo("a")
 
     @classmethod
     def cast(cls, value: Any) -> "OpeningMode":
+        """
+        Cast the value to an opening mode
+        Transition to go from OpeningMode to simple rw str
+        Parameters
+        ----------
+        value
+
+        Returns
+        -------
+
+        """
         if isinstance(value, OpeningMode):
             return value
         if isinstance(value, str):
@@ -45,6 +90,16 @@ class OpeningMode(Enum):
 
     @classmethod
     def from_standard_str_mode(cls, mode: str) -> "OpeningMode":
+        """
+        Get the corresponding standard mode
+        Parameters
+        ----------
+        mode : str, r w etc
+
+        Returns
+        -------
+        The corresponding mode
+        """
         for v in OpeningMode:
             if v.value.file_opening_mode == mode:
                 return v
@@ -52,18 +107,22 @@ class OpeningMode(Enum):
 
 
 class ProductType(Enum):
-    S01SEWGRH = "S01SEWGRH"
+    """
+    Product Type enum
+    """
+
+    S01SEWGRD = "S01SEWGRD"
     S01SEWRAW = "S01SEWRAW"
     S01SEWSLC = "S01SEWSLC"
-    S01SIWGRH = "S01SIWGRH"
+    S01SIWGRD = "S01SIWGRD"
     S01SIWOCN = "S01SIWOCN"
     S01SIWRAW = "S01SIWRAW"
     S01SIWSLC = "S01SIWSLC"
-    S01SSMGRH = "S01SSMGRH"
+    S01SSMGRD = "S01SSMGRD"
     S01SSMOCN = "S01SSMOCN"
     S01SSMRAW = "S01SSMRAW"
     S01SSMSLC = "S01SSMSLC"
-    S01SWVGRH = "S01SWVGRH"
+    S01SWVGRD = "S01SWVGRD"
     S01SWVRAW = "S01SWVRAW"
     S01SWVSLC = "S01SWVSLC"
     S02MSIL0_ = "S02MSIL0_"
@@ -106,7 +165,7 @@ class Style:
         self.end = "\u2514\u2500\u2500 "
         self.empty = "    "
         if len(self.cont) != len(self.vertical) != len(self.end) != len(self.empty):
-            raise Exception(
+            raise ValueError(
                 f"'{self.vertical}', '{self.cont}', '{self.empty}' and '{self.end}' need to have equal length",
             )
 
@@ -156,4 +215,36 @@ DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
     (float, np.float16, np.float32, np.float64),
     # Grouping complex number types with complex
     (complex, np.complex64, np.complex128),
+]
+
+PROCESSING_HISTORY_UNKNOWN_MARKER = "Unknown"
+PROCESSING_HISTORY_UNKNOWN_TIME_MARKER = "1970-01-01T00:00:00.000000Z"
+PROCESSING_HISTORY_ATTR = "processing_history"
+PROCESSING_HISTORY_PROCESSOR_FIELD = "processor"
+PROCESSING_HISTORY_VERSION_FIELD = "version"
+PROCESSING_HISTORY_FACILITY_FIELD = "facility"
+PROCESSING_HISTORY_TIME_FIELD = "time"
+PROCESSING_HISTORY_ADFS_FIELD = "adfs"
+PROCESSING_HISTORY_INPUTS_FIELD = "inputs"
+PROCESSING_HISTORY_OUTPUTS_FIELD = "outputs"
+PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD = "execution_parameters"
+PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD = "eopf_cpm_version"
+PROCESSING_HISTORY_EOPF_ASGARD_VERSION_FIELD = "eopf_asgard_version"
+PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD = "eopf_python_version"
+PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN = r"^Level-\d.*Product$"
+PROCESSING_HISTORY_TIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%fZ"
+PROCESSING_HISTORY_MANDATORY_FIELDS = [
+    PROCESSING_HISTORY_PROCESSOR_FIELD,
+    PROCESSING_HISTORY_VERSION_FIELD,
+    PROCESSING_HISTORY_FACILITY_FIELD,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_INPUTS_FIELD,
+    PROCESSING_HISTORY_OUTPUTS_FIELD,
+]
+PROCESSING_HISTORY_OPTIONAL_FIELDS = [
+    PROCESSING_HISTORY_ADFS_FIELD,
+    PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD,
+    PROCESSING_HISTORY_EOPF_ASGARD_VERSION_FIELD,
+    PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD,
+    PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD,
 ]

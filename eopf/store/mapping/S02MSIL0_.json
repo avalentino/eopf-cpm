@@ -353,9 +353,9 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
@@ -366,12 +366,14 @@
         "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
         "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(n1:General_Info/Datastrip_Time_Info/*[contains(local-name(), 'DATASTRIP_SENSING_ST')])",
             "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
             "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
             "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
             "platform": "to_platform(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
-            "instrument": "Text(msi)",
+            "instruments": [
+                "msi"
+            ],
             "constellation": "Text(sentinel-2)",
             "providers": [
                 {

@@ -12,13 +12,21 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+eo_qc_var_impl.py
+
+EOVariable/EOGroup specific checks implementation
+
+"""
+
 from abc import abstractmethod
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 
-from eopf import EOGroup, EOProduct, EOVariable
+from eopf import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 
@@ -30,7 +38,7 @@ class EOQCVarBase(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -48,13 +56,26 @@ class EOQCVarBase(EOQC):
     variables: list[str]
 
     # docstr-coverage: inherited
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """
+        Check each variabless
+
+        Parameters
+        ----------
+        eo_object : EOObject to analyse
+
+        Returns
+        -------
+        Result of the check
+        """
+        if not isinstance(eo_object, EOProduct):
+            raise TypeError("Target is not an EOProduct, only EOProduct accepted")
         res = EOQCPartialCheckResult()
         if len(self.variables) == 0:
             return EOQCPartialCheckResult(status=True, message="SKIPPED: No variable/group to check")
         for var_path in self.variables:
             try:
-                attr_value = eoproduct[var_path]
+                attr_value = eo_object[var_path]
             except KeyError:
                 res = res + EOQCPartialCheckResult(
                     status=False,
@@ -62,25 +83,37 @@ class EOQCVarBase(EOQC):
                     f"in product for check {type(self).__name__}",
                 )
                 continue
-            res = res + self._var_check(var_path, attr_value, eoproduct)
+            res = res + self._var_check(var_path, attr_value, eo_object)
         if res is None:
             return EOQCPartialCheckResult(status=False, message="ERROR: This should not happen")
         return res
 
     @abstractmethod
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-        pass
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """
+        Placeholder to be overriden in sub class
+
+        Parameters
+        ----------
+        var_path: path in the product of the var
+        value : Any value to pass to the check (expected values etc)
+        eo_object : : EOObject to analyse
+
+        Returns
+        -------
+            Result of the check
+        """
 
 
 @dataclass
-@EOQCFactory.register_eoqc("var_exists")
-class EOQCVarAvailable(EOQCVarBase):
+@EOQCFactory.register_eoqc("path_exists")
+class EOQCPathAvailable(EOQCVarBase):
     """
     This EOQC checks that the variables/groups are available in the product.
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -95,7 +128,20 @@ class EOQCVarAvailable(EOQCVarBase):
 
     """
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """
+        Path is available in the product check
+
+        Parameters
+        ----------
+        var_path: path in the product of the var
+        value : Any value to pass to the check (expected values etc)
+        eo_object : : EOObject to analyse
+
+        Returns
+        -------
+            Result of the check
+        """
         if value is not None:
             return EOQCPartialCheckResult(
                 status=True,
@@ -115,7 +161,7 @@ class EOQCVarInRange(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -140,31 +186,41 @@ class EOQCVarInRange(EOQCVarBase):
     max: np.float64
     strict: bool = False
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """
+        Check that the variable value are in the specified range
+
+        Parameters
+        ----------
+        var_path: path in the product of the var
+        value : Any value to pass to the check (expected values etc)
+        eo_object : : EOObject to analyse
+
+        Returns
+        -------
+            Result of the check
+        """
         if not isinstance(value, EOVariable):
-            raise Exception("Target is not an EOVariable")
+            raise TypeError("Target is not an EOVariable")
         if self.strict:
             if self.min < np.float64(value.data.max().compute().item()) < self.max:
                 return EOQCPartialCheckResult(
                     status=True,
                     message=f"PASSED: Variable {var_path} is strictly within {self.min} and {self.max}",
                 )
-            else:
-                return EOQCPartialCheckResult(
-                    status=False,
-                    message=f"FAILED: Variable {var_path} is not strictly within {self.min} and {self.max}",
-                )
-        else:
-            if self.min <= np.float64(value.data.max().compute().item()) <= self.max:
-                return EOQCPartialCheckResult(
-                    status=True,
-                    message=f"PASSED: Variable {var_path} is within {self.min} and {self.max}",
-                )
-            else:
-                return EOQCPartialCheckResult(
-                    status=False,
-                    message=f"FAILED: Variable {var_path} is not within {self.min} and {self.max}",
-                )
+            return EOQCPartialCheckResult(
+                status=False,
+                message=f"FAILED: Variable {var_path} is not strictly within {self.min} and {self.max}",
+            )
+        if self.min <= np.float64(value.data.max().compute().item()) <= self.max:
+            return EOQCPartialCheckResult(
+                status=True,
+                message=f"PASSED: Variable {var_path} is within {self.min} and {self.max}",
+            )
+        return EOQCPartialCheckResult(
+            status=False,
+            message=f"FAILED: Variable {var_path} is not within {self.min} and {self.max}",
+        )
 
 
 @dataclass
@@ -175,7 +231,7 @@ class EOQCCountVar(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -194,10 +250,22 @@ class EOQCCountVar(EOQCVarBase):
 
     expected: int
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """
+        Check var has the expected number of sub elements, for example number of detectors
 
+        Parameters
+        ----------
+        var_path: path in the product of the var
+        value : Any value to pass to the check (expected values etc)
+        eo_object : : EOObject to analyse
+
+        Returns
+        -------
+            Result of the check
+        """
         if not isinstance(value, EOGroup):
-            raise Exception("Target is not a group, can't count element")
+            raise TypeError("Target is not a group, can't count element")
 
         if len(value) != self.expected:
             return EOQCPartialCheckResult(
@@ -218,7 +286,7 @@ class EOQCNotZeroSizeVar(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -234,9 +302,22 @@ class EOQCNotZeroSizeVar(EOQCVarBase):
 
     """
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """
+        Check that the variable is not zero sized
+
+        Parameters
+        ----------
+        var_path: path in the product of the var
+        value : Any value to pass to the check (expected values etc)
+        eo_object : : EOObject to analyse
+
+        Returns
+        -------
+            Result of the check
+        """
         if not isinstance(value, EOVariable):
-            raise Exception("Target is not an EOVariable")
+            raise TypeError("Target is not an EOVariable")
 
         if value.data.size == 0:
             return EOQCPartialCheckResult(

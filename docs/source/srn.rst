@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.5.8 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.8>`_,
+`2.6.1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.1>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.8 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.8>`_,
+eopf-cpm last release: `2.6.1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.1>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,27 +35,73 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-Current release should be treated as a beta release, since futher corrections on the mappings are in progress; to be released in 2.5.9 and 2.6.0.
+This version focuses on releasing more mature mappings for conversion:
+- S01 L1 (GRD/SLC) and L2 products (OCN)
+- S02 L1C and L2A products
+- S03 majority of products.
+
+For a more detailed status see `supported formats <./eoproduct-user-guide/supported_formats.rst>`_
+
+Note, further corrections are still possible. Nevertheless, we expect them to be minor corrections or evolutions related
+to the structure and not to the conversion functionality.
 
 Evolution since previous version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Content of the release:**
 
+Evolutions of 2.6.1
 
-- fix Sentinel-1 L2 OCN conversion: see MR `854 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/854>`_
-- update of Sentinel-3 SLSTR RBT/FRP/LST mappings: see MR `853 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/853>`_
-- update of Sentinel-2 L1C/L2A mappings: see MR `849 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/849>`_
-- Update product types table in PDFS: see MR `847 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/847>`_
-- align Zarr library version with Asgard: see issue `742 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/742>`_
-- add changelog in pypi page: `739 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/739>`_
-- missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products: see issue `736 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/736>`_
-- monitor dask cluster health: see issue `734 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/734>`_
-- add external path to import in payload external modules: see issue `732 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/732>`_
-- add proper testing on the to_datatree and from_datatree feature: see issue `713 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/713>`_
-- datetime value of 'null' must be without double quotes: see issue `643 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/643>`_
-- Publish to pytest pypi in CI/CD for tags: see issue `676 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/676>`_
-- S1 OCN and S2 L1C conversions error: see issue `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
+Product related:
+
+- S01:
+    - merge GRDM and GRDH product types under one generic GRD product
+    - multiple other corrections for Level-1 and Level-2 products
+- S02
+    - fix eo:cloud_covert and eo:snow_cover retrieval
+- S03
+    - rename product type S03SRCRL0 to S03SRAL0C
+    - rename product type S03SYNVG1 to S03SYNV01
+- make EOProduct CRC in hexadecimal
+- reduce conversion time
+- allow direct streaming of S01 and S03 from s3 storage
+- EOProduct processing history revamped
+
+Dask iprovements:
+
+- better management of Dask worker memory on local cluster
+- gateway small improvements
+- on using Dask config with convert function
+
+Increased overall maintainability due to:
+
+- code refactoring
+- pylint integration
+- incresed tests' code coverage
+- additional checks on SonarQube
+
+Ddocs updated on:
+
+- kafka user info
+- correct supported product type table
+- processing history
+
+Other:
+
+- add Polygon EOProduct STAC check
+- ensure EOPF-ASGARD compatibility via CI job
+- implement additional QC checks
+- remember execution parameters for a Processing Unit
+- fix python logger
+
+Breaking changes:
+
+- id in EOQC checklist and inspection becomes identifier as id in Python has a special meaning
+- some function parameters are now named only to improve readability
+- remove non-working COGStore and NetCDFStore
+- AnyPath.get now returns a new AnyPath
+- processing_history is now a separate part of the top metadata and the specifications are documented
+
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 
@@ -67,7 +113,7 @@ Known problems or limitations
 
 - Conversions to EOCog format via EOCogStore should not be used, EOCogStore is under a design review and update
 - Conversions to EONetCDF format via EONetCDFStore should not be used, EONetCDFStore is in a refactoring processing
-- Conversion of old Sentinel (reprocessed) products can fail; see issue  `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
+- Conversion of old Sentinel 1 products can fail; see issue  `738 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/738>`_
 
 
 **General limitations:**
@@ -78,8 +124,7 @@ In its current state, eopf-cpm has a few limitations:
   :ref:`supported_formats`
 - EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). We are doing our best to keep Windows compatibility, however issues might arise due to dependencies. Note that an automated solution to test Windows compatibility is underway, see issue `601 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/601>`_
 
-- Due to the use sentinel-toolbox for Sentinel 2 and Sentinel 3 conversions, as temporary solution, streaming of products from s3 storage is not working; to be reinstated once sentinel-toolbox is removed
-- EOProduct template generation is still under development; hence, issues might arise.
+- Due to rasterio library limitations direct streaming (from s3 storage) of Sentinel 2 products is not possible. Products are downloaded in temporary folder for Sentinel 2.
 
 
 Advice for use of the software configuration item

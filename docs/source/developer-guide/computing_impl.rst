@@ -87,10 +87,82 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       # EOPF libraries
       from eopf.product.eo_product import EOGroup, EOProduct
       from eopf.product.eo_variable import EOVariable
-      from eopf.computing.abstract import ADF, EOProcessingUnit
+      from eopf.computing.abstract import ADF, EOProcessingUnit,MappingDataType,MappingAuxiliary
+      from eopf.product.eo_validation import ValidationMode
+      from eopf import EOConfiguration
+
       from eopf.logging import EOLogging
 
-      from eopf.product.utils.eoobj_utils import copy_variable
+      def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:
+          """
+          Copies a variable into a group of a different product without duplicating data or attributes.
+
+          Parameters
+          ----------
+          source: EOVariable
+              the variable to copy, part of a source EOProduct
+         target: EOGroup
+              the group to place the new EOVariable into, part of a target EOProduct
+          Returns
+         -------
+          EOVariable
+              the variable of the target product just added
+          """
+          var_copy = EOVariable(name or source.name, source.data, attrs=source.attrs, dims=source.dims)  # avoids data dupli.
+          target[name or source.name] = var_copy
+          return var_copy
+
+
+      def copy_group(source: "EOGroup", target: "EOGroup", name: Optional[str] = None) -> "EOGroup":
+          """
+          Copies a group into a different product, without duplicating the data or attributes.
+
+          Parameters
+          ----------
+          source: EOGroup
+              the group to copy, part of a source EOProduct
+          target: EOGroup
+              the product or group to place the new EOGroup into, part of a target EOProduct
+          name: str
+              optional name of the target group, overwrites source.name as group name for target if provided
+          Returns
+          -------
+          EOGroup
+              the group of the target product just added
+          """
+          group_copy = EOGroup(name or source.name, attrs=copy_attrs(source.attrs), dims=source.dims)
+          target[name or source.name] = group_copy
+          for n, g in source.groups:
+              copy_group(g, group_copy, n)
+          for n, v in source.variables:
+              copy_variable(v, group_copy, n)
+          return group_copy
+
+
+      def copy_attrs(source: Any) -> Any:
+          """
+          Deep-copies an attribute tree (but not the leaves) and returns the copy.
+
+          Parameters
+          ----------
+          source: Any
+              either a dict or a list or a leaf of the attribute tree
+          Returns
+          -------
+          Any
+              a copy of the dict or just a reference to the value.
+          """
+          if isinstance(source, collections.abc.Mapping):
+              target = {}
+              for k in source:
+                  target[k] = copy_attrs(source[k])
+              return target
+          if isinstance(source, list):
+              return [copy_attrs(i) for i in source]
+          return source
+
+
+
 
 - Now, create a new :py:class:`~eopf.product.eo_product.EOProduct`:
 
@@ -166,24 +238,57 @@ corresponding to the sum of two input EOVariables.
 
   .. jupyter-execute::
 
+     # Register a required parameter for the processor
+     EOConfiguration().register_requested_parameter(
+       name="shouldbehere", description="Mandatory parameter for MyNewProcessor "
+     )
+
      # Structure of the processor
      class MyNewProcessor(EOProcessingUnit):
-      def __init__(self):
-          # Get a logger from your logging configuration
-          self._log = EOLogging().get_logger(name="proto_s3_olci")
 
-      def run(self, new_eoproduct: EOProduct, chunks, context: Dict[str, Any] = {}) -> EOProduct:
-        # Implement the content of your processor
-        self._log.info("Starting your new processor")
-        pass
+        DEFAULT_MODE = "nominal"
+        MODES = [DEFAULT_MODE]
+        MANDATORY_INPUTS: dict[str, list[str]] = {DEFAULT_MODE: ["l1"]}
+        MANDATORY_ADFS: dict[str, list[str]] = {DEFAULT_MODE: []}
+        PROCESSOR_NAME = "MyNewProcessor"
+        PROCESSOR_VERSION = "1.0.0"
+        PROCESSOR_LEVEL = "Level-2 Product"
+
+        def __init__(self):
+            # Get a logger from your logging configuration
+            self._log = EOLogging().get_logger(name="proto_s3_olci")
+
+        def run(
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
+        ) -> MappingDataType:
+            # Implement the content of your processor
+            self._log.info("Starting your new processor")
+            # Get the configuration value
+            should_be_here = EOConfiguration()["shouldbehere"]
+            pass
 
   The ``run`` method is responsible for calling both processing units.
 
-  .. note::
 
-     On any part of the processor, one can get the logger defined previously in the eopf-cpm logging
-     configuration (see :ref:`logging`). In the snippet above, the logger is defined in the ``__init__()`` method of the
-     current class.
+Depending on your use case some methods coming from the EOProcessingUnit might need to be overloaded:
+
+    - **get_mandatory_input_list** : Provides the list of mandatory input name to run in a particular mode with the parameters given.
+      Might be overloaded to take into accounts some specificities
+    - **get_mandatory_adf_list** : Provides the list of mandatory adf name to run in a particular mode with the parameters given.
+      Might be overloaded to take into accounts some specificities
+    - **get_provided_output_list** : Provides the list of output names in a particular mode with the parameters given.
+      Might be overloaded to take into accounts some specificities
+
+
+.. note::
+
+   On any part of the processor, one can get the logger defined previously in the eopf-cpm logging
+   configuration (see :ref:`logging`). In the snippet above, the logger is defined in the ``__init__()`` method of the
+   current class.
 
 
 Create the processing units and processing steps
@@ -205,11 +310,12 @@ Create the processing units and processing steps
       class RechunkingUnit(EOProcessingUnit):
           """Processing unit rechunking all EOProduct variables"""
           def run(
-              self,
-              inputs: dict[str, EOProduct],
-              adfs: Optional[dict[str, ADF]] = None,
-              **kwargs: Any,
-              )-> dict[str, EOProduct]:
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
+            ) -> MappingDataType:
 
               try:
                   eoproduct = inputs['l1']
@@ -270,11 +376,12 @@ Create the processing units and processing steps
           Processing unit responsible of a computation on two EOVariables
           """
           def run(
-              self,
-              inputs: dict[str, EOProduct],
-              adfs: Optional[dict[str, ADF]] = None,
-              **kwargs: Any,
-              )-> dict[str, EOProduct]:
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
+            ) -> MappingDataType:
 
               try:
                   my_eoproduct = inputs['l1_rechunked']
@@ -327,10 +434,11 @@ Create the processing units and processing steps
 
           def run(
               self,
-              inputs: dict[str, EOProduct],
-              adfs: Optional[dict[str, ADF]] = None,
+              inputs: MappingDataType,
+              adfs: Optional[MappingAuxiliary] = None,
+              mode: Optional[str] = None,
               **kwargs: Any,
-              )-> dict[str, EOProduct]:
+              ) -> MappingDataType:
 
               try:
                   new_eoproduct = inputs['l1']
@@ -349,7 +457,105 @@ Create the processing units and processing steps
               final_data = process_variable_unit.run(inputs=rechunked_data)
               return final_data
 
+Create the input/output validation model
+---------------------------------------------
+
+The validation of the correct input variables attributes and so on are done using a Pydantic model.
+Thus the models should be provided but they can be only an empty JSON file if no validation is foreseen.
+They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<mode>_[in/out]_<name>.json`
+
+See :ref:`pydantic_models` for the documentation on these models.
+
+Here is the model we can establish on our processor:
+
+.. code-block:: json
+
+    {
+    "product_type_regex": ".*",
+    "variables": {
+        "/measurements/image/sensor1": {
+            "dtype": "int16",
+            "dims": [
+                "dim_0",
+                "dim_1"
+            ]
+        },
+       "/measurements/image/sensor2": {
+            "dtype": "int16",
+            "dims": [
+                "dim_0",
+                "dim_1"
+            ]
+        }
+    },
+    "attrs": {}
+    }
+
+
+
+
+
+(Optional) Add a default configuration file
+---------------------------------------------
+
+A default processor configuration file can be provided to set EOConfiguration parameters values.
+
+.. warning::
+
+  This parameter files only set values, they should still be declared using EOConfiguration().register_requested_params
+
+The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_to_snake(PROCESSOR_NAME)_><mode>.toml`
+
+
+
 The structure of the processor is ready: let's now launch it !
+
+
+(Optional) Setup the processing history
+-------------------------------------------
+
+In the production chain the processing history is important to understand what has been done to the product.
+After processing, if the processor is in a production chain, it should add an history event to the product metadata.
+See :ref:`pdfs_processing_history` for the history format definition.
+
+Processing units can be setup to automatically add an history event at the end of run_validating.
+
+.. note::
+
+    In order to fill the processing facility history field the parameter EOConfiguration()["processing_facility"] must be provided
+
+
+.. jupyter-execute::
+
+      # Implementation of the processor
+      class MyNewHistoryProcessor(EOProcessingUnit):
+        PROCESSOR_NAME = "TestHistoryProcessor"
+        PROCESSOR_VERSION = "1.2"
+        PROCESSOR_LEVEL = "Level-2 Product"
+
+        def __init__(self, identifier: Any = "") -> None:
+            super().__init__(identifier)
+            # This processor will trigger a new history event
+            self._update_history = True
+            # Additional history property to add, must be valid with PDFS definition
+            self._additional_history = {"eopf_asgard_version": "2.1.0"}
+
+This will generate a new history event of level "PROCESSOR_LEVEL" containing:
+
+.. code-block::
+
+    new_history_entry = {
+            "processor": PROCESSOR_NAME,
+            "version": PROCESSOR_VERSION,
+            "facility": EOConfiguration()["processing_facility"],
+            "time": date_utils.get_utc_str_now(),
+            "inputs": input_id_list,
+            "outputs": output_id_list,
+            "adfs" : adfs_name_list, # If adfs is set
+            "execution_parameters" : {"mode": mode, **run_validating_kwargs},
+            "eopf_cpm_version": eopf.__version__,
+            **self._additional_history,
+        }
 
 
 Launch the new processor
@@ -375,8 +581,6 @@ Once the processor is stopped, one can navigate in the output product and check 
 The processor is now ready !
 
 The next step is to orchestrate the new processor using the eopf-cpm :ref:`triggering <triggering-usage>` functionality.
-
-
 
 Orchestrate the processing units
 ---------------------------------
@@ -404,52 +608,33 @@ There are two ways to launch a processor:
   :ref:`triggering <triggering-usage>` section.
 
 
-Provide the tasktable description
-----------------------------------
+TaskTables
+-----------
+
 
 Tasktable description are JSON files ( see :ref:`start-with-code` ) provided by the processor to easily integrate
-into an Orchestration system.
+into an Orchestration system.The tasktable JSON file is the new version of the legacy xml tasktables.
+It provides mechanism to request auxiliary files and products from a STAC Catalog to build the processing payload.
+See :ref:`tasktables` for more details on how to build your tasktable.
 
-To do so you must implement :
-    .. code-block:: python
+The main request language is the CQL2-json. See this module for an implementation used in reference system : https://github.com/RS-PYTHON/pygeofilter
 
-        class MyNewProcessor(EOProcessingUnit):
-            def get_available_modes() -> List[str]:
-                """
-                Get the list of available mode for the processor
+For each mode implemented in Class.MODES for a processor a dedicated tasktable should be provided. The default implementation of `MyNewProcessor.get_tasktable_description(mode)` is getting the file
+`<MyNewProcessorPyFileFolder>/taskables/<camel_to_snake(PROCESSOR_NAME)>_<mode>.json` but you are free to implement your own versionof this accessor if needed.
 
-                Returns
-                -------
-                The list of processor's mode
-                """
-                return ["default"]
-
-            @staticmethod
-            def get_default_mode() -> str:
-                 """
-                Get the default mode of the processor
-
-                Returns
-                -------
-                The default processor mode
-                """
-                return "default"
-
-The default implementation of `MyNewProcessor.get_tasktable_description(mode)` is getting the file
-`<MyNewProcessorPyFileFolder>/taskables/<mode>.json` but you are free to implement your own version if needed
+For example for the NOMINAL mode of the L0 processor you should provide this file : `L0_module/taskables/L0_NOMINAL.json`
 
 
 
-Examples
+Example
 --------
 
-Please find below two examples of processors:
+Please find below an example of processor template to use to initialiaze a processor repository:
 
-* `S2 MSI L1 processor example`_
-* `S3 OLCI L2 processor example`_
+* `CPM Example processor`_
 
-.. _S2 MSI L1 processor example: https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example
-.. _S3 OLCI L2 processor example: https://proc-examples.pages.eopf.copernicus.eu/s3-olci-l2-example/
+.. _CPM Example processor: https://gitlab.eopf.copernicus.eu/cpm/processor-template
+
 
 .. |br| raw:: html
 

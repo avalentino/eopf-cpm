@@ -31,7 +31,7 @@ or::
     $ pre-commit run --all-files
 
 
- CI/CD
+CI/CD
 -------
 The CI/CD will execute a list of tools to ensure that the code is clean. If the CI computation fails the branch won't be able to be merged.
 
@@ -42,9 +42,9 @@ Testing
 ========
 
 Test are written using `pytest`_ and provided in the ``tests`` folder.
-To run all the tests, be sure to have the needed data or filter them by marks (described below).
+To run all the tests, be sure to have the needed data or filter them by marks.
 
-Also, we use marking to categorise tests, thus we are able to run unit tests and integration tests.
+We use marking to categorise tests, thus we are able to run unit tests and integration tests.
 
 - to mark unit tests, please mark them with ``@pytest.mark.unit``
 - to mark integration tests, please mark them with ``@pytest.mark.integration``
@@ -68,6 +68,60 @@ Currently, external test data concerns:
 
 You can setup an output folder to write data to by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
 If it is not set, a temporary folder is used.
+
+
+unit test data
+--------------
+
+unit test data are kept in a private s3 bucket.
+
+However a public copy is available in this public bucker:
+dpr-common (URL : https://dpr-common.s3.sbg.io.cloud.ovh.net/cpm/unit_test_data/)
+Region: sbg
+
+You can then synchronize this s3 folder to a local folder that you will set as TEST_DATA_FOLDER env variables.
+
+
+.. note::
+    In case this copy is not up to date please inform us in a gitlab ticket.
+
+
+s3 test cases
+---------------
+
+Some tests marked as `real_s3` necessitate additional envirronment variables to be executed.
+They use as input the same unit_test_data as other tests but they target the s3 direclty.
+
+You will also need an output temporary bucket. We have our own dpr-cpm-output on our side but we can't make it public
+so you have to provide it yourself
+
+.. code-block:: bash
+
+    export S3_KEY=*************************
+    export S3_REGION=*****************************
+    export S3_SECRET=***************************
+    export S3_URL=*******************************
+    export S3_TEST_DATA_FOLDER=****************/unit_test_data
+
+    export S3_OUTPUT_KEY=*****************************
+    export S3_OUTPUT_REGION=*****************************
+    export S3_OUTPUT_SECRET=*****************************
+    export S3_OUTPUT_URL=*****************************
+    export S3_OUTPUT_TEST_DATA_FOLDER=s3://dpr-cpm-output
+
+
+Also some processor necessitate the AWS version of keys for both input and output:
+
+.. code-block:: bash
+
+    export AWS_S3_ENDPOINT=************
+    export AWS_REGION=************
+    export AWS_SECRET_ACCESS_KEY=************
+    export AWS_ACCESS_KEY_ID=************
+    export AWS_ENDPOINT_URL=************
+
+
+
 
 Example
 ~~~~~~~
@@ -104,7 +158,7 @@ The coverage is checked using `pytest-cov`_, a pytest plugin for `coverage`_.
 Linting and formatting
 ======================
 
-To ensure that our code follows the coding guide lines, we use:
+To ensure that our code follows the coding guidelines, we use:
 
 * `flake8`_ as linter, to ensure code conventions are respected, with the ``.flake8`` configuration file
 * `black`_ as formatter, to ensure PEP8 code compliance, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)

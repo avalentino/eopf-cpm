@@ -12,13 +12,18 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+file_utils.py
+
+file handling utilities
+
+"""
+import glob
 import json
 import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
-from tempfile import TemporaryDirectory
-from typing import Any, MutableMapping, Self, Union, cast
-from warnings import warn
+from typing import Any, MutableMapping, Self, Tuple, Union, cast
 
 import fsspec
 import s3fs
@@ -45,6 +50,7 @@ class AnyPath:
     def __init__(
         self,
         url: str,
+        *,
         parent: Self | None = None,
         trim_archive_component: bool = True,
         auto_open_archives: bool = True,
@@ -63,14 +69,42 @@ class AnyPath:
         """
 
         path: str = url
+        self._path: str = ""
         self._original_url = url
         self._parent: Self | None = None
         self._fs = fsspec.filesystem("file")
         self._auto_open_archives = auto_open_archives
         self._trim_archive_component = trim_archive_component
-        self._tmp_dir: TemporaryDirectory[str] | None = None
+        self._tmp_dir: Self | None = None
 
-        # start by detecting protocol and remove it (default is 'local')
+        # start by detecting protocol (default is 'local')
+        prefix_size, protocol, protocol_length, protocol_list = AnyPath._resolve_protocols(path)
+
+        # resolve parent protocols first
+        if len(protocol_list) > 1:
+            self._parent = type(self)(
+                path[prefix_size:],
+                parent=None,
+                trim_archive_component=self._trim_archive_component,
+                auto_open_archives=False,
+                **kwargs,
+            )
+        elif isinstance(parent, type(self)):
+            self._parent = parent
+
+        # clean path from protocol marks
+        if protocol not in ("https", "http"):
+            path = path[protocol_length:]
+
+        # resolve current protocol
+        self._init_fs_and_path(path, protocol, **kwargs)
+
+        # detect if any sub filesystem has to be done, for example zips
+        self._detect_sub_filesystems()
+
+    @staticmethod
+    def _resolve_protocols(path: str) -> Tuple[int, str, int, list[str]]:
+        # start by detecting protocol (default is 'local')
         protocol = "local"
         prefix_size = 0
         protocol_length = 0
@@ -95,63 +129,22 @@ class AnyPath:
         elif path.startswith("zip::"):
             protocol_length = 5
             protocol = "zip"
+        return prefix_size, protocol, protocol_length, protocol_list
 
-        # resolve parent protocols first
-        if len(protocol_list) > 1:
-            self._parent = type(self)(
-                path[prefix_size:],
-                parent=None,
-                trim_archive_component=self._trim_archive_component,
-                auto_open_archives=False,
-                **kwargs,
-            )
-        elif isinstance(parent, type(self)):
-            self._parent = parent
-
-        # clean path from protocol marks
-        if protocol != "https" and protocol != "http":
-            path = path[protocol_length:]
-
-        # resolve current protocol
+    def _init_fs_and_path(
+        self,
+        path: str,
+        protocol: str,
+        **kwargs: dict[str, Any],
+    ) -> None:
         if protocol == "s3":
             self._fs = s3fs.S3FileSystem(**kwargs)
 
         elif protocol == "reference":
-            if self._parent is None:
-                source_fs = fsspec.filesystem("file")
-                source_url = make_path_posix(path)
-                path = ""
-            else:
-                source_fs = self._parent._fs
-                source_url = self._parent.path
-            if "fo" in kwargs:
-                fo = kwargs.pop("fo")
-            else:
-                fo = source_fs.open(source_url, mode="rb")
-            self._fs = ReferenceFileSystem(fo=fo, fs=source_fs, **kwargs)
+            path = self._init_reference_fs(path, **kwargs)
 
         elif protocol == "zip":
-            if self._parent is None:
-                source_fs = fsspec.filesystem("file")
-                source_url = make_path_posix(path)
-            else:
-                source_fs = self._parent._fs
-                source_url = self._parent.path
-
-            if source_fs.isfile(source_url):
-                # Open archive
-                self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url))
-                path = ""
-                if self._trim_archive_component:
-                    path = self._get_archive_component()
-            else:
-                # missing file coming from source filesystem: we expose source filesystem
-                path = source_url
-                self._fs = source_fs
-                if self._parent is not None:
-                    # collapse one level
-                    next_parent = self._parent._parent
-                    self._parent = next_parent
+            path = self._init_zip_fs(path)
 
         elif protocol == "local":
             path = make_path_posix(path)
@@ -165,9 +158,45 @@ class AnyPath:
             self._fs = fsspec.filesystem("http")
 
         # remove trailing / etc
-        self._path: str = self._clean_path(path)
-        # detect if any sub filesystem has to be done, for example zips
-        self._detect_sub_filesystems()
+        self._path = self._clean_path(path)
+
+    def _init_zip_fs(self, path: str) -> str:
+        if self._parent is None:
+            source_fs = fsspec.filesystem("file")
+            source_url = make_path_posix(path)
+        else:
+            source_fs = self._parent.filesystem
+            source_url = self._parent.path
+        if source_fs.isfile(source_url):
+            # Open archive
+            self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url))
+            path = ""
+            if self._trim_archive_component:
+                path = self._get_archive_component()
+        else:
+            # missing file coming from source filesystem: we expose source filesystem
+            path = source_url
+            self._fs = source_fs
+            if self._parent is not None:
+                # collapse one level
+                next_parent = self._parent.parent
+                self._parent = next_parent
+        return path
+
+    def _init_reference_fs(self, path: str, **kwargs: dict[str, Any]) -> str:
+        if self._parent is None:
+            source_fs = fsspec.filesystem("file")
+            source_url = make_path_posix(path)
+            path = ""
+        else:
+            source_fs = self._parent.filesystem
+            source_url = self._parent.path
+        if "fo" in kwargs:
+            fo = kwargs.pop("fo")
+        else:
+            fo = source_fs.open(source_url, mode="rb")
+        self._fs = ReferenceFileSystem(fo=fo, fs=source_fs, **kwargs)
+        return path
 
     def _clean_path(self, path: str) -> str:
         """
@@ -319,6 +348,16 @@ class AnyPath:
             else:
                 protocol = protocol[0]
         return protocol
+
+    @property
+    def filesystem(self) -> Any:
+        """
+        Return the underlying fsspec filesystem
+        Returns
+        -------
+
+        """
+        return self._fs
 
     def copy(self) -> Self:
         """
@@ -529,30 +568,31 @@ class AnyPath:
         """
         return os.path.relpath(self._path, start=reference.path)
 
-    def get(self, recursive: bool = False) -> str:
+    def get(self, recursive: bool = False) -> Self:
         """
-        Copy files to local storage (if needed) and return a Posix path
+        Copy files to local storage (if needed) and return a Local Anypath Posix path
         Will unzip files also
         :param recursive: Recursively copy directory content
         :return: Path to local files
         """
 
         if self.islocal():
-            return self._path
+            return self
 
         if not self.exists():
             raise FileNotFoundError(f"Can't get the file  {self._path} as it doesn't exists")
 
         if self._tmp_dir is None:
-            self._tmp_dir = TemporaryDirectory(prefix="eopf-")
+            from eopf.common.temp_utils import EOLocalTemporaryFolder
 
-        self._fs.get(self._path, self._tmp_dir.name, recursive=recursive)
+            self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get())
+
+        self._fs.get(self._path, self._tmp_dir.path, recursive=recursive)
 
         if self.iscompressed():
             # If the file is compressed the get will uncompress it in this folder
-            return self._tmp_dir.name
-        else:
-            return os.path.join(self._tmp_dir.name, self.basename)
+            return self._tmp_dir
+        return self._tmp_dir / self.basename
 
     def to_zarr_store(self) -> Store:
         """
@@ -572,9 +612,9 @@ class AnyPath:
 
         if isinstance(url, cls):
             return url
-        elif isinstance(url, PurePath):
+        if isinstance(url, PurePath):
             return cls(str(url))
-        elif isinstance(url, str):
+        if isinstance(url, str):
             return cls(
                 url,
                 parent=None,
@@ -582,8 +622,7 @@ class AnyPath:
                 auto_open_archives=True,
                 **kwargs,
             )
-        else:
-            raise NotImplementedError(f"AnyPath.cast not implemented for {type(url)}")
+        raise NotImplementedError(f"AnyPath.cast not implemented for {type(url)}")
 
     def __eq__(self, other: Any) -> bool:
         """
@@ -591,7 +630,13 @@ class AnyPath:
         """
 
         obj = self.cast(other)
-        return self._path == obj._path and self._fs == obj._fs
+
+        return (
+            self._path == obj._path
+            and self._fs == obj._fs
+            and self._original_url == obj._original_url
+            and self._parent == obj._parent
+        )
 
     def __hash__(self) -> int:
         """
@@ -648,7 +693,20 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
             json_data = json.load(json_file)
             return json_data
         except json.JSONDecodeError as e:
-            raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
+            raise JSONParsingError(f"Error parsing json file {json_path} : {e}") from e
+
+
+def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
+    """Check if text is present in file at product/pattern location"""
+    path = glob.glob(f"{product_path}/{pattern}")[0]
+    with open(path, "r") as f:
+        return text in f.read()
+
+
+def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:
+    """Replace string in json object"""
+    obj_str = json.dumps(json_obj).replace(text, replacement)
+    return json.loads(obj_str)
 
 
 def compute_json_size(adict: MutableMapping[str, Any]) -> int:
@@ -680,66 +738,3 @@ def load_yaml_file(yaml_path: Union[str, AnyPath]) -> Any:
     with yaml_path.open() as yaml_file:
         yaml_data = yaml.safe_load(yaml_file)
         return yaml_data
-
-
-def exists(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
-    warn("exist() is deprecated, use Anypath instead", DeprecationWarning)
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.exists(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.exists(url_stripped)
-        except FileNotFoundError:
-            return False
-
-
-def is_dir(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
-    warn("is_dir() is deprecated, use Anypath instead", DeprecationWarning)
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.isdir(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.isdir(url_stripped)
-        except FileNotFoundError:
-            return False
-
-
-def is_file(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
-    warn("is_file() is deprecated, use Anypath instead", DeprecationWarning)
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.isfile(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.isfile(url_stripped)
-        except FileNotFoundError:
-            return False

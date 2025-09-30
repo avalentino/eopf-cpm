@@ -149,11 +149,12 @@ def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, par
         ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}, (32, 5490, 5490)),
     ],
 )
-def test_read_multi_rasters_s3(dask_context, format_file: str, params: dict[str, Any], shape: Any):
+def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: Any):
     file_pattern = AnyPath(
         f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/rasterio/*.{format_file}",
         **dict(S3_CONFIG_REAL),
     )
+    print(S3_CONFIG_REAL)
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
     with pytest.raises(NotImplementedError):

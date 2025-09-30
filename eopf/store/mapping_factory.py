@@ -12,13 +12,26 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+mapping_factory.py
+
+mapping factory pattern for EOSafeStore conversion
+
+"""
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Callable, Optional, Type, TypeAlias, Union
 
+from lxml import etree
+
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import (
+    AnyPath,
+    check_for_substring,
+    load_json_file,
+    replace_text_in_json,
+)
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
@@ -32,6 +45,7 @@ from eopf.logging import EOLogging
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
 PRODUCT_TYPE_REGOCNITION = "product_type"
+REPLACE_FOR_LEGACY_KEY = "replace_for_legacy"
 VERSION_RECOGNITION = "processing_version"
 MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
@@ -78,22 +92,31 @@ class EOProductRecognition(ABC):
 
 
 class EOPFAbstractProductRecognitionFactory(ABC):
+    """
+    Product version recognition abstract factory
+    """
+
     @abstractmethod
-    def get_recognition_function(self, *args: Any, **kwargs: Any) -> Any:
+    def get_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         pass
 
     @abstractmethod
-    def register_recognition_function(self, *args: Any, **kwargs: Any) -> Any:
+    def register_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         pass
 
 
 class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
-    function_uids: dict[str, Type[EOProductRecognition]] = dict()
+    """
+    Product recognition factory impl
+    """
+
+    function_uids: dict[str, Type[EOProductRecognition]] = {}
 
     @classmethod
     def register_recognition_function(
         cls,
-        *args: str,
+        *args: Any,
+        **kwargs: Any,
     ) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
         def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
             for mapping in args:
@@ -103,16 +126,17 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
         return inner_register
 
     @classmethod
-    def get_recognition_function(  # type: ignore
+    def get_recognition_function(
         cls,
         function_uid: Optional[str] = None,
+        **kwargs: Any,
     ) -> Type[EOProductRecognition]:
         if function_uid is not None:
             if function_uid in cls.function_uids:
                 return cls.function_uids[function_uid]
-            raise RecognitionFunctionNotDefinedError(
-                f"Recognition function with uid : {function_uid} is not registered in the RecognitionFactory",
-            )
+        raise RecognitionFunctionNotDefinedError(
+            f"Recognition function with uid : {function_uid} is not registered in the RecognitionFactory",
+        )
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("regexp_recognition")
@@ -149,18 +173,12 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
         if mtd_msil1c_path.exists():
-            from lxml import etree
-
             with mtd_msil1c_path.open() as xml_fobj:
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            if "psd-15" in tree.tag:
-                return True
-            else:
-                return False
-        else:
-            raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-15" in tree.tag
+        raise KeyError(f"Can not recognise product {product_path}")
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL1C_PSD14")
@@ -176,18 +194,12 @@ class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
         if mtd_msil1c_path.exists():
-            from lxml import etree
-
             with mtd_msil1c_path.open() as xml_fobj:
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            if "psd-14" in tree.tag:
-                return True
-            else:
-                return False
-        else:
-            raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-14" in tree.tag
+        raise KeyError(f"Can not recognise product {product_path}")
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD14")
@@ -203,18 +215,12 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
         if mtd_msil2a_path.exists():
-            from lxml import etree
-
             with mtd_msil2a_path.open() as xml_fobj:
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            if "psd-14" in tree.tag:
-                return True
-            else:
-                return False
-        else:
-            raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-14" in tree.tag
+        raise KeyError(f"Can not recognise product {product_path}")
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD15")
@@ -223,9 +229,6 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
     Example of a class with a product recognition function
     """
 
-    def __init__(self) -> None:
-        pass
-
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
         Recognize L2A as defined by PSD 15
@@ -233,28 +236,48 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
         if mtd_msil2a_path.exists():
-            from lxml import etree
-
             with mtd_msil2a_path.open() as xml_fobj:
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            if "psd-15" in tree.tag:
-                return True
-            else:
-                return False
-        else:
-            raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-15" in tree.tag
+
+        raise KeyError(f"Can not recognise product {product_path}")
 
 
 class EOPFAbstractMappingFactory(ABC):
+    """
+    Abstract mapping factory
+    """
+
     @abstractmethod
     def get_mapping(self, *args: Any, **kwargs: Any) -> Any:
-        pass
+        """
+        Get a mapping
+        Parameters
+        ----------
+        args
+        kwargs
+
+        Returns
+        -------
+
+        """
 
     @abstractmethod
     def register_mapping(self, *args: Any, **kwargs: Any) -> Any:
-        pass
+        """
+        Register a mapping to the factory
+
+        Parameters
+        ----------
+        args
+        kwargs
+
+        Returns
+        -------
+
+        """
 
 
 class EOPFMappingFactory(EOPFAbstractMappingFactory):
@@ -287,9 +310,6 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             # use mappings under a dir provided by user
             path = AnyPath.cast(mapping_path, kwargs=kwargs)
             self.register_mapping(path)
-        else:
-            # allow the user to have an empty mapping_set
-            pass
 
     def _register_dir(self, mapping_dir: AnyPath) -> None:
         """
@@ -319,7 +339,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             for map_path in map_paths:
                 self._register_file(map_path)
         except Exception as err:
-            raise MappingRegistrationError(f"{err}")
+            raise MappingRegistrationError(f"{err}") from err
 
     def _register_file(self, map_path: AnyPath) -> None:
         """
@@ -368,7 +388,21 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             )
             self.mapping_set.add(map_description)
         except Exception as err:
-            raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}")
+            raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
+
+    def _replace_for_legacy(self, mapping_content: MappingContentType, product_path: AnyPath) -> MappingContentType:
+        """Ensure S01 mapping use the right tag for noise for different product version"""
+        recognition = mapping_content["recognition"]
+        if REPLACE_FOR_LEGACY_KEY not in recognition:
+            return mapping_content
+        replace_info = recognition[REPLACE_FOR_LEGACY_KEY]
+        for info in replace_info:
+            pattern = info.pop("pattern")
+            for text, replacement in info.items():
+                if not check_for_substring(product_path, pattern, text):
+                    mapping_content = replace_text_in_json(mapping_content, text, replacement)
+                    self._logger.warning(f"Replacing '{text}' with '{replacement}' for '{pattern}' in mapping.")
+        return mapping_content
 
     def get_mapping(
         self,
@@ -382,6 +416,8 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
         Parameters
         ----------
+        product_type
+        processing_version
         product_path : str | AnyPath
             path to the product
         kwargs: Any
@@ -402,6 +438,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 mapping_content = load_json_file(mapping_description.path)
                 if self.guess_can_read(mapping_content, product_path):
                     self._logger.debug(f"Found {mapping_description.path} for product {product_path}")
+                    mapping_content = self._replace_for_legacy(mapping_content, product_path)
                     return mapping_content
             elif (product_type is not None) and (processing_version is not None):
                 if (product_type == mapping_description.product_type) and (
@@ -424,6 +461,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         self,
         mapping_content: MappingContentType,
         product_path: str | AnyPath,
+        *args: Any,
         **kwargs: Any,
     ) -> bool:
         """
@@ -447,16 +485,15 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             if FILENAME_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
                 filename_pattern = mapping_content[MAPPING_RECOGNITION_SECTION][FILENAME_RECO]
                 return re.match(filename_pattern, product_path.basename) is not None
-            elif FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
+            if FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
                 function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
                 recognition_cls = self.my_pr_factory.get_recognition_function(function_uid)
                 return recognition_cls().guess_can_read(product_path)
-            else:
-                return False
+            return False
         except Exception:
             return False
 
-    def register_mapping(self, path: str | AnyPath, **kwargs: Any) -> None:
+    def register_mapping(self, path: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         """
         Method to register new mappings
 

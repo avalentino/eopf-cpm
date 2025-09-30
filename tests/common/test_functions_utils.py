@@ -13,11 +13,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+import time
 from enum import Flag, auto
+from typing import Any, Sized
 
 import pytest
 
+from eopf.common import functions_utils
 from eopf.common.functions_utils import (
+    AllowedMultiplicity,
+    compute_crc,
     expand_env_var_in_dict,
     is_last,
     nested_apply,
@@ -25,7 +30,9 @@ from eopf.common.functions_utils import (
     parse_flag_expr,
     resolve_path_in_dict,
     safe_eval,
+    verify_multiplicity,
 )
+from eopf.exceptions.errors import TimeOutError
 
 
 @pytest.mark.unit
@@ -95,6 +102,7 @@ def test_safe_eval(formula, variables, modules, should_raise, result):
 
 
 class TestFlags(Flag):
+    NONE = 0
     RUNNING = auto()
     PAUSED = auto()
     STUCK_SPILL = auto()
@@ -110,8 +118,86 @@ class TestFlags(Flag):
     [
         ("RUNNING", TestFlags.RUNNING),
         ("PAUSED | STUCK_SPILL", TestFlags.PAUSED | TestFlags.STUCK_SPILL),
+        ("NONE", TestFlags.NONE),
     ],
 )
 def test_parse_flag_expr(data, expected):
 
     assert parse_flag_expr(data, TestFlags) == expected
+
+
+@pytest.mark.unit
+def test_crc():
+
+    nested_dict = {
+        "properties": {
+            "product:type": "S02MSIL1C",
+            "processing:version": "04.00",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
+        },
+    }
+
+    crc_result = compute_crc(nested_dict, digits=8)
+
+    assert crc_result == "6D1010AD"
+
+    crc_result = compute_crc(nested_dict, digits=3)
+
+    assert crc_result == "0AD"
+
+
+def slow_func(cluster_name: str, **kwargs: Any):
+    if cluster_name is None:
+        raise RuntimeError("cluster name can't be None")
+    time.sleep(10)
+    return "OK"
+
+
+@pytest.mark.unit
+def test_run_with_timeout():
+    cluster_config = {
+        "address": "truc",
+        "auth": {"type": "jupyterhub", "api_token": "the_token"},
+        "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+        "worker_memory": 4,
+        "n_workers": 8,
+        "connect_timeout": 60,
+    }
+    with pytest.raises(TimeOutError):
+        functions_utils.run_with_timeout(slow_func, 3, "doudidou", **cluster_config)
+
+    functions_utils.run_with_timeout(slow_func, 11, "doudidou", **cluster_config)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "value, multiplicity",
+    [
+        ([1], "exactly_one"),
+        ([1, 2], "at_least_one"),
+        ([1, 2, 3], "more_than_one"),
+        ([1, 2, 3, 4], 4),
+    ],
+)
+def test_verify_multiplicity(value: Sized, multiplicity: AllowedMultiplicity | int):
+    verify_multiplicity(value, multiplicity)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "value, multiplicity",
+    [
+        ([], "exactly_one"),
+        ([], "at_least_one"),
+        ([1], "more_than_one"),
+        ([1, 2], 4),
+    ],
+)
+def test_verify_multiplicity_error(value: Sized, multiplicity: AllowedMultiplicity | int):
+    with pytest.raises(ValueError):
+        verify_multiplicity(value, multiplicity)

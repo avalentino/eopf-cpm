@@ -54,7 +54,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__temporary_shared: true
       # Validate the outputs of the processing units
       triggering__validate_run: true
-      # Validation mode on product if validate_run is True
+      # Validation mode on product if validate_run is True, can be STAC/STRUCTURE/NONE ( see ValidationMode)
       triggering__validate_mode: STAC
       # Triggering error policy, FAIL_FAST, FAIL_ON_CRITICAL and BEST_EFFORTS
       triggering__error_policy: FAIL_FAST
@@ -200,7 +200,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
         type: folder
         store_type: zarr
         store_params: {}
-    # > dask_context : Dask context configuration, see eopf.daskconfig.dask_context_manager
+    # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
     dask_context: # Optional
       # Cluster type
       cluster_type: local # Optional but if not available "address" is mandatory
@@ -276,7 +276,7 @@ general_configuration:
     Some triggering parameters are also available:
 
     * **"triggering__use_basic_logging"** : setup a basic logging configuration, useful if the user does not have any logging configuration file
-    * **"triggering__validate_run"** : activate the validation around the run method
+    * **"triggering__validate_run"** : activate the validation around the run method, default to False
     * **"triggering__validate_mode"** : mode of validation in case the validate run is activated. Default STRUCTURE. see :ref:`product_validation`
     * **"triggering__use_default_filename"** : use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_logging"** : load the default EOPF logging configuration files installed along the software
@@ -322,7 +322,7 @@ workflow:
           Can also use an output id from output I/O section if a previous processing unit had used it for output writing.
           In this case, this firstly writes it to disc then reload it for the next processing unit.
         * **"outputs"**: dict of output products with their I/O output to use,
-          output product name supports python regex matching 'l1b_.*' for example.
+          output product name supports python regex matching 'l1b\_.*' for example.
           Special "cache" output type to put the output in temporary cache disc
         * **"adfs"**: dict of adf identifiers to use
         * **"parameters"**: parameters given to the processing unit at execution time

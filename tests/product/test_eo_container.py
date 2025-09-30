@@ -22,7 +22,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf import OpeningMode
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
-from eopf.exceptions.errors import StoreMissingAttr
+from eopf.exceptions.errors import InvalidProductError
 from eopf.product import EOGroup, EOProduct
 from eopf.product.eo_container import EOContainer
 from eopf.product.eo_variable import EOVariable
@@ -188,7 +188,7 @@ def test_get_default_file_name_no_extension(container):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension_error_case(container):
     new_cont = EOContainer("test", attrs=copy(container.attrs).pop("stac_discovery"))
-    with pytest.raises(StoreMissingAttr):
+    with pytest.raises(InvalidProductError):
         new_cont.get_default_file_name_no_extension()
 
 
@@ -294,6 +294,7 @@ def test_hierarchy_html(container: EOContainer):
                             "sat:relative_orbit": 128,
                             "start_datetime": "2021-01-01T01:01:01",
                         },
+                        "assets": {},
                     },
                     "other_metadata": {"eopf_category": "eoproduct"},
                 },
@@ -303,7 +304,7 @@ def test_hierarchy_html(container: EOContainer):
             "attrs": {
                 "other_metadata": {"eopf_category": "eocontainer"},
                 "stac_discovery": {
-                    "links": ["product_name"],
+                    "assets": {"product_name": {"href": "product_name"}},
                     "properties": {
                         "end_datetime": "2021-01-01T01:01:01",
                         "product:timeliness_category": "NR",

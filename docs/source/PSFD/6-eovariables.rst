@@ -1,4 +1,4 @@
-.. _psfd:
+.. _psfd_variable:
 
 
 
@@ -59,13 +59,11 @@ and dimensions follows in sub-sections 6.2, 6.3, and 6.5.
 CF shall be used to represent variable metadata in variable attributes.
 The reasons for that are:
 
-·       CF defines suitable pieces of information for variables like
-units or fill values.
-
-·       CF is widely accepted.
-
-·       CF is supported by the Python software stack EOPF is based on,
-mainly xarray and zarr.
+* CF defines suitable pieces of information for variables like
+  units or fill values.
+* CF is widely accepted.
+* CF is supported by the Python software stack EOPF is based on,
+  mainly xarray and zarr.
 
 CF further attempts to provide meaning to values, as in the definition
 of units including time units, valid ranges, flag masks, flag values,
@@ -77,24 +75,21 @@ attributes and on spatial reference follows in sub-sections 6.4 and 6.5.
 One goal of the EOPF model is harmonization. What can be harmonized on
 the level of variables?
 
-·       **variable names** – they shall be lower-case with \_ as word
-segregator. The reason is that variable names can directly be used as
-attributes in the implementation. The convention in Python [PEP-8] is to
-use lower-case names with \_.
-
-·       **spatial reference and coordinates** – There shall be coordinate
-variables to provide spatial and other reference to variables. The
-reason is that this is essential information that must be automatically
-decodable to interpret the measurements. It is part of the
-self-descriptiveness of the data.
-
-·       **flag masks and flag values** – The notion of binary or
-multi-valued masks is common to many EO data products. They shall make
-use of bit patterns to combine binary masks into a packed variable or
-flag values for multi-valued masks. The reason is that this can be
-supported by EOPF software in a common way and is ready-to-use in the
-software together with measurements available as gridded data as well.
-
+* **variable names** – they shall be lower-case with \_ as word
+  segregator. The reason is that variable names can directly be used as
+  attributes in the implementation. The convention in Python [PEP-8] is to
+  use lower-case names with \_.
+* **spatial reference and coordinates** – There shall be coordinate
+  variables to provide spatial and other reference to variables. The
+  reason is that this is essential information that must be automatically
+  decodable to interpret the measurements. It is part of the
+  self-descriptiveness of the data.
+* **flag masks and flag values** – The notion of binary or
+  multi-valued masks is common to many EO data products. They shall make
+  use of bit patterns to combine binary masks into a packed variable or
+  flag values for multi-valued masks. The reason is that this can be
+  supported by EOPF software in a common way and is ready-to-use in the
+  software together with measurements available as gridded data as well.
 
 6.2     Variable Names
 ######################
@@ -118,9 +113,8 @@ The target implementation language is Python. The convention in Python
 
 Variable names shall be selected such that they are composed of
 
-·       either widely accepted acronyms – like sza
-
-·       or self-descriptive names – like total_column_ozone
+* either widely accepted acronyms – like sza
+* or self-descriptive names – like total_column_ozone
 
 Variable names must be unique within their group. Different from CF that
 does not provide any meaning to variable names beyond identification,
@@ -129,9 +123,8 @@ variable names shall be selected such that they indicate their content.
 Each variable shall have a short name. The short name shall be unique
 within the product. Example:
 
-·       variable name longitude in a group coordinates/image_grid_10m
-
-·       short name longitude_10m
+* variable name longitude in a group coordinates/image_grid_10m
+* short name longitude_10m
 
 To make short names of variables with the same name unique, the variable
 name shall be suffixed with underscore and the name of the grid or
@@ -315,11 +308,12 @@ An example (from OLCI L1 EFR product type) of a variable with its attributes is:
 6.5     Scaling and Masking
 ###########################
 
-**Packed Data** refers to the data array as it is stored in the ZARR file,
-which may be in a packed representation to save space.
+**Packed Data** refers to the data array as it is stored on disk,
+usually as integers, with the purpose of saving storage size.
 
 **Unpacked Data** refers to the data array after it has been read
-from the ZARR file and decoded into its original form.
+from the disk representation file and decoded into its original form,
+usually as floating point numbers.
 
 1.	**Scaling**: Scaling involves converting packed data values
 to their corresponding unpacked (decoded) values by applying scaling factors.
@@ -329,16 +323,15 @@ For example, if the data is stored as packed integers with a scale factor of 0.1
 unpacking would involve multiplying the packed integer values by 0.1
 to obtain the actual values.
 
-2.	**Masking**: Masking involves applying a mask to the unpacked data
+2.	**Masking**: Masking involves applying a mask to the packed data
 to identify and handle missing or invalid values. Masks are often specified
 using variable attributes such as fill_value, valid_min, and valid_max.
 These attributes define values that are considered missing or invalid,
-and they are typically applied after scaling to identify
+and they are typically applied before scaling to identify
 and handle such values in the unpacked data.
 
-So, the typical order of operations when unpacking data is scaling followed by masking.
-This ensures that the packed data is first converted to its actual values
-using scaling factors before applying any masking to handle missing or invalid values.
+So, the typical order of operations when unpacking data is masking followed by scaling.
+This ensures that invalid values are not scaled.
 
 NB: In ZARR format, the fill_value and dtype in the .zarray file
 of the zarr product are related to data inside the zarr,
@@ -353,22 +346,21 @@ On the contrary, fill_value and dtype in the variable attributes
 The scaling function uses the “scale_factor” and “add_offset” variable attributes.
 The “scale_factor” or “add_offset” (or both) is mandatory to use the scaling function.
 The scaling operation is automatically applied if scale_factor or add_offset is provided,
-with the formula stored_values * scale_factor + add_offset. If add_offset is missing,
-it is set to uint(0). If scale_factor is missing, it is set to uint(1).
-Note that the “dtype” variable attribute gives the data type of the unpacked variable.
-unpacked_value = packed_value * scale_factor + add_offset
-The type of the stored variable is the type of the packed data type,
-typically byte or integer.
+with the formula stored_values * scale_factor + add_offset.
+Note that the “dtype” variable attribute gives the data type of the packed variable.
+The data type of the unpacked variable, unpacked_value = packed_value * scale_factor + add_offset,
+is deducted from the data type of the scale_factor. However, since Python only considers 64-bit-precision
+floating data ,we have introduced the variable attribute “eopf_target_dtype” to be able to enforce
+the data type of the unpacked data to a specific data type.
 
 The type of the scale_factor and add_offset attributes should be
 the type of the unpacked data, typically float or double.
-The dtype attribute helps define the data type of the unpacked data,
-which is crucial for interpreting and working with the data correctly in Python.
+
 
 6.5.2     Masking
 *****************
 
-The valid_max and valid_min variable attributes apply to the unpacked (decoded) data.
+The valid_max and valid_min variable attributes apply to the packed data to remove invalid data.
 These attributes are used to define the valid range of values for the variable
 in question after it has been unpacked from the packed representation.
 When one reads the data in Python, the CPM automatically handles unpacking the data
@@ -394,10 +386,9 @@ The valid_min and valid_max are used only to select the unpacked valid/unvalid d
 so their dtype is identical to the dtype of the unpacked variable,
 provided in the variable attributes.
 The unpacked array values equal to fill_value are automatically masked by default.
-The use of NaN is not allowed in EOPF products, for the sake of code reliability.
-The mask and unmask operations follow the dask.ma module.
-
-The fill_value must be of the same data type as the unpacked masked variable data.
+By default the EOPF replaces invalid data with NaN (as per Xarray) in memory,
+and with the fill_value on disk. Note, in EOPF one can obtain a numpy type masked array,
+with data and mask, by setting the create_mask flag of EOConfiguration to true.
 
 
 6.6     Dimensions and Coordinates
@@ -447,31 +438,26 @@ Though chunking is very important for concurrent processing, reading,
 and writing, there is no simple rule how to chunk EO data products. It
 depends on the use. What can be stated:
 
-·       For each EO data product type the selection of chunk sizes for
-each variable is an essential step.
-
-·       Variables that are used together shall be chunked homogeneously,
-with the same chunk size for variables of the same dimensions.
-
-·       Variables with small amounts of data (< 1 MB) shall usually not
-be chunked. Note that dask chunks are rather large compared to tiles
-that may be optimal for display.
-
-·       Specific algorithms may take advantage of having complete (sets
-of) rows in memory. If other algorithms or the storage representation
-preferably use smaller blocks then re-chunking during processing can
-help to merge smaller blocks into full-width blocks. They can be split
-later in the chain into smaller blocks again.
-
-·       The number of chunks usually shall be in the order of the target
-concurrency aimed at for processing the data. The number of chunks may
-be a small multiple of the target concurrency.
-
-·       The other aspect of chunks is that they are the smallest unit
-that must fit into memory uncompressed during processing. Chunks shall
-be selected small enough that they easily fit into memory. As many
-chunks of different variables as required for a single processing step
-need to fit into memory.
+* For each EO data product type the selection of chunk sizes for
+  each variable is an essential step.
+* Variables that are used together shall be chunked homogeneously,
+  with the same chunk size for variables of the same dimensions.
+* Variables with small amounts of data (< 1 MB) shall usually not
+  be chunked. Note that dask chunks are rather large compared to tiles
+  that may be optimal for display.
+* Specific algorithms may take advantage of having complete (sets
+  of) rows in memory. If other algorithms or the storage representation
+  preferably use smaller blocks then re-chunking during processing can
+  help to merge smaller blocks into full-width blocks. They can be split
+  later in the chain into smaller blocks again.
+* The number of chunks usually shall be in the order of the target
+  concurrency aimed at for processing the data. The number of chunks may
+  be a small multiple of the target concurrency.
+* The other aspect of chunks is that they are the smallest unit
+  that must fit into memory uncompressed during processing. Chunks shall
+  be selected small enough that they easily fit into memory. As many
+  chunks of different variables as required for a single processing step
+  need to fit into memory.
 
 As a very draft rule of thumb, large grids shall be split into between
 2*2 to 4*4 chunks.
@@ -486,26 +472,25 @@ For product types in EOPF the default chunking is defined with the
 dimensions. This ensures that variables that share dimensions are
 chunked in the same blocks. Furthermore,
 
-·       Chunking shall be defined in a way that spatially corresponding
-grids in different resolutions are chunked into spatially corresponding
-blocks.
-
-·       Dimensions of axis that are usually used together have a chunk
-size identical to the dimension, i.e. they are not chunked.
-
-·       Dimensions of axis that are usually used one by one shall have a
-chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
-
-·       In addition to a chunk size number the specification shall allow
-to specify that a dimension shall not be chunked.
+* Chunking shall be defined in a way that spatially corresponding
+  grids in different resolutions are chunked into spatially corresponding
+  blocks.
+* Dimensions of axis that are usually used together have a chunk
+  size identical to the dimension, i.e. they are not chunked.
+* Dimensions of axis that are usually used one by one shall have a
+  chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
+* In addition to a chunk size number the specification shall allow
+  to specify that a dimension shall not be chunked.
 
 6.7.1     Dimensions and chunk sizes of Level-0 products
 ********************************************************
-This section will be written by mid 2024.
+
+This section will be written at a later stage.
 
 6.7.2     Dimensions and chunk sizes of Sentinel-1 products
 ***********************************************************
-This section will be written by mid 2024.
+
+This section will be written at a later stage.
 
 6.7.3     Dimensions and chunk sizes of Sentinel-2 products
 ***********************************************************

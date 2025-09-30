@@ -12,6 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+attribute_to_flag_var.py
+
+Accessor to transform attributes to eovariables
+
+"""
+
+
 import importlib
 import numbers
 from collections.abc import MutableMapping
@@ -27,6 +36,7 @@ from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.formatting.decorators import formatable_method, unformatable_method
+from eopf.product import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore, StorageStatus
@@ -74,6 +84,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
+        *,
         store_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,
@@ -102,7 +113,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.attr_name = attr_name
         self.index = index
         super().open(mode, chunk_sizes, **kwargs)
-        self.store.open(self._mode, **kwargs)  # type: ignore[union-attr]
+        self.store.open(self._mode, **kwargs)
 
         return self
 
@@ -143,7 +154,6 @@ class FromAttributesToVariableAccessor(EOAccessor):
         -------
 
         """
-        from eopf.product import EOGroup
 
         self.check_is_opened()
         store = not_none(self.store)
@@ -194,7 +204,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         return path in not_none(self.store)
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = ...) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError
 
     # docstr-coverage: inherited
@@ -263,6 +273,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
+        *,
         store_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,
@@ -291,7 +302,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         **kwargs: Any
             extra kwargs of open for wrapped store
         """
-        super().open(mode, chunk_sizes, store_cls, attr_name, index, **kwargs)
+        super().open(mode, chunk_sizes, store_cls=store_cls, attr_name=attr_name, index=index, **kwargs)
         self.flag_meanings = flag_meanings.split(" ")
         if flag_values is None:
             self.flag_values = []
@@ -315,7 +326,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         data = self._apply_flags(self._extract_data(key))
         return EOVariable(data=data)
 
-    def _apply_flags(self, data: list[Any]) -> list[int]:
+    def _apply_flags(self, data: list[Any]) -> list[str | int]:
         """Map the given data values to flag values
 
         Parameters
@@ -331,9 +342,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
             if all(isinstance(index, str) for index in data):
                 # Nominal case, reading global attributes from nc as strings and apply values
                 return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
-            else:
-                # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
-                # Note: flag mappings start from 1
-                return [self.flag_meanings[index - 1] for index in data]
-        else:
-            return []
+            # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
+            # Note: flag mappings start from 1
+            return [self.flag_meanings[index - 1] for index in data]
+        return []

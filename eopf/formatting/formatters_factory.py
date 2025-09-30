@@ -12,14 +12,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from re import compile
+"""
+formatters_factory.py
+
+Yet again an other factory pattern
+
+"""
+# Proper to factory to register plugin
+# pylint: disable=import-outside-toplevel
+
+import re
 from typing import Any, Optional, Union
 
 from eopf.exceptions.warnings import FormatterAlreadyRegistered
 from eopf.formatting.abstract import EOAbstractFormatter
 
 
-class EOFormatterFactory(object):
+class EOFormatterFactory:
     """
     Factory for formatters
 
@@ -46,7 +55,7 @@ class EOFormatterFactory(object):
     """
 
     def __init__(self, default_formatters: bool = True) -> None:
-        self._formatters: dict[str, type[EOAbstractFormatter]] = dict()
+        self._formatters: dict[str, type[EOAbstractFormatter]] = {}
         if default_formatters:
             from eopf.formatting.basic_formatters import (
                 IsOptional,
@@ -66,7 +75,7 @@ class EOFormatterFactory(object):
             from eopf.formatting.xml_formatters import (
                 ToBands,
                 ToBoolInt,
-                ToDatetimeS02,
+                ToDatetime,
                 ToDetectors,
                 ToList,
                 ToListFloat,
@@ -74,13 +83,17 @@ class EOFormatterFactory(object):
                 ToListStr,
                 ToMean,
                 ToPlatform,
-                ToProcessingHistory,
+                ToPosList,
+                ToProcessingHistoryS01,
+                ToProcessingHistoryS03,
                 ToProcessingSoftware,
                 ToProductTimeliness,
                 ToProviders,
+                ToS02Adfs,
                 ToSarPolarizations,
                 ToSatOrbitState,
                 ToSciDOI,
+                ToUTMZone,
             )
 
             self.register_formatter(ToStr)
@@ -91,7 +104,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)
             self.register_formatter(ToBbox)
-            self.register_formatter(ToDatetimeS02)
+            self.register_formatter(ToDatetime)
             self.register_formatter(ToGeoJson)
             self.register_formatter(ToInt)
             self.register_formatter(Text)
@@ -101,7 +114,8 @@ class EOFormatterFactory(object):
             self.register_formatter(ToMean)
             self.register_formatter(ToDetectors)
             self.register_formatter(ToList)
-            self.register_formatter(ToProcessingHistory)
+            self.register_formatter(ToProcessingHistoryS03)
+            self.register_formatter(ToProcessingHistoryS01)
             self.register_formatter(ToListStr)
             self.register_formatter(ToListInt)
             self.register_formatter(ToListFloat)
@@ -116,6 +130,9 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProviders)
             self.register_formatter(ToPlatform)
             self.register_formatter(ToSarPolarizations)
+            self.register_formatter(ToUTMZone)
+            self.register_formatter(ToPosList)
+            self.register_formatter(ToS02Adfs)
         else:
             # to implement another logic of importing formatters
             pass
@@ -130,7 +147,7 @@ class EOFormatterFactory(object):
             a formatter
         """
         formatter_name = str(formatter.name)
-        if formatter_name in self._formatters.keys():
+        if formatter_name in self._formatters:
             raise FormatterAlreadyRegistered(f"{formatter_name} already registered")
         self._formatters[formatter_name] = formatter
 
@@ -152,18 +169,17 @@ class EOFormatterFactory(object):
             A tuple containing the formatter name, the formatting method and
             a the path (without the formatter name)
         """
-        from eopf.formatting.basic_formatters import IsOptional
 
         # try to get a string representation of the path
         try:
             str_repr = str(path)
-        except:  # noqa
+        except ValueError:  # noqa
             # path can not be searched and is passed to the reader/accessor as is
             return None, None, path
 
         # build regex expression for formatters
         registered_formaters = "|".join(self._formatters.keys())
-        regex = compile("^(.+:/{2,})?(%s)\\((.+)\\)" % registered_formaters)
+        regex = re.compile("^(.+:/{2,})?(%s)\\((.+)\\)" % registered_formaters)
         # check if regex matches
         m = regex.match(str_repr)
         if m:
@@ -172,21 +188,18 @@ class EOFormatterFactory(object):
             inner_path = m[3]
             # nested formatting ?
             m_inner = regex.match(inner_path)
-            # IsOptional won't parse nested formatters, for the user to handle it
-            if m_inner and formatter_name != IsOptional.name:
-                nested_name, nested_formatter, nested_path = (
+            if m_inner:
+                _, nested_formatter, nested_path = (
                     EOFormatterFactory().get_formatter(prefix + inner_path)
                     if prefix
                     else EOFormatterFactory().get_formatter(inner_path)
                 )
-                if nested_name is not IsOptional.name:
-                    return formatter_name, self._formatters[formatter_name](nested_formatter), nested_path
+                return formatter_name, self._formatters[formatter_name](nested_formatter), nested_path
 
             return (
                 (formatter_name, self._formatters[formatter_name](), prefix + inner_path)
                 if prefix
                 else (formatter_name, self._formatters[formatter_name](), inner_path)
             )
-        else:
-            # no formatter pattern found
-            return None, None, path
+        # no formatter pattern found
+        return None, None, path

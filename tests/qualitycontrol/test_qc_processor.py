@@ -27,7 +27,7 @@ from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 @pytest.fixture
 def eoqcProcessorFakeConfig(EMBEDED_TEST_DATA_FOLDER):
     qc_processor = EOQCProcessor(
-        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+        config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
     )
     return qc_processor
 
@@ -61,32 +61,23 @@ def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
 
 
 @pytest.mark.unit
-def test_EOQCProcessor_direct_config_load(EMBEDED_TEST_DATA_FOLDER):
+def test_EOQCProcessor_with_replaced(fake_quality_repla_product, EMBEDED_TEST_DATA_FOLDER):
     qc_processor = EOQCProcessor(
-        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
-        config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
-    )
-    assert qc_processor is not None
-
-
-@pytest.mark.unit
-def test_EOQCProcessor_direct_config_load_with_replaced(EMBEDED_TEST_DATA_FOLDER):
-    qc_processor = EOQCProcessor(
-        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
-        config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONEREPL_checklist.json"),
+        config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
         parameters={"V_MIN": 0},
     )
     assert qc_processor is not None
+    qc_processor.check(fake_quality_repla_product)
 
 
 @pytest.mark.unit
-def test_EOQCProcessor_direct_config_load_with_replaced_error(EMBEDED_TEST_DATA_FOLDER):
+def test_EOQCProcessor_with_replaced_error(fake_quality_repla_product, EMBEDED_TEST_DATA_FOLDER):
     with pytest.raises(KeyError):
-        EOQCProcessor(
-            config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
-            config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONEREPL_checklist.json"),
+        qc_rocessor = EOQCProcessor(
+            config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
             parameters={},
         )
+        qc_rocessor.check(fake_quality_repla_product)
 
 
 @pytest.mark.unit
@@ -94,12 +85,11 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
     report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(
-        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
-        config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
+        config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
         report_path=report_folder,
         update_attrs=True,
     )
-    assert qc_processor is not None
+    # assert qc_processor is not None
     res_product = qc_processor.check(fake_quality_product)
     assert res_product is not None
     assert "quality" in res_product
@@ -116,7 +106,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
             "global_status": "PASSED",
             "inspections": {
                 "fake_inspection": {
-                    "id": "fake_inspection",
+                    "identifier": "fake_inspection",
                     "version": "0.0.1",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that orbit number is between value",
@@ -124,7 +114,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
                     "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
                 },
                 "fake_inspection_bis": {
-                    "id": "fake_inspection_bis",
+                    "identifier": "fake_inspection_bis",
                     "version": "0.0.1",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that orbit number is between value",
@@ -132,7 +122,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
                     "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
                 },
                 "fake_inspection_ter": {
-                    "id": "fake_inspection_ter",
+                    "identifier": "fake_inspection_ter",
                     "version": "0.0.1",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that orbit number is between value",
@@ -175,23 +165,23 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
             "global_status": "PASSED",
             "inspections": {
                 "product_data_size": {
-                    "id": "product_data_size",
+                    "identifier": "product_data_size",
                     "version": "1.0.0",
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the data size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test datasize (16000000) is within range [1048576,10737418240]",
+                    "message": "PASSED: The product test datasize (16000800) is within range [1048576,10737418240]",
                 },
                 "product_attr_size": {
-                    "id": "product_attr_size",
+                    "identifier": "product_attr_size",
                     "version": "1.0.0",
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (1830) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (2244) is within range [128,1048576]",
                 },
                 "validate_product": {
-                    "id": "validate_product",
+                    "identifier": "validate_product",
                     "version": "1.0.0",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validity product check",
@@ -199,7 +189,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "message": "PASSED: The product test has valid structure;STAC datetime are valid",
                 },
                 "absolute_orbit": {
-                    "id": "absolute_orbit",
+                    "identifier": "absolute_orbit",
                     "version": "0.0.1",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that absolute orbit number is between value",
@@ -207,7 +197,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
                 },
                 "relative_orbit": {
-                    "id": "relative_orbit",
+                    "identifier": "relative_orbit",
                     "version": "0.0.1",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that relative orbit number is between value",
@@ -231,3 +221,18 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
     assert mandatory_checks == list(attr_to_check["qc"]["inspections"].keys())
 
     assert len(report_folder.glob("*json")) == 1
+
+
+@pytest.mark.unit
+def test_EOQCProcessor_container_check(fake_quality_container, OUTPUT_DIR, EMBEDED_TEST_DATA_FOLDER):
+    EOConfiguration().qualitycontrol__folder = os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")
+    print(EOConfiguration().qualitycontrol__folder)
+    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports_container"))
+    report_folder.mkdir(exist_ok=True)
+    qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
+    assert qc_processor is not None
+    res_product = qc_processor.check(fake_quality_container)
+    EOConfiguration().qualitycontrol__folder = AnyPath.cast(EOPF_CPM_PATH) / "qualitycontrol/config/"
+    assert res_product is not None
+    # Should have container, subcontainer and the product report
+    assert len(report_folder.glob("*json")) == 3

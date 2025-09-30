@@ -4,11 +4,14 @@
         "product_type": "S03SLSLST",
         "processing_version": "004"
     },
-    "chunk_sizes": {
-        "rows_in": 601,
-        "columns_in": 750,
-        "rows_tp": 600,
-        "columns_tp": 130
+    "chunk_sizes": {},
+    "chunk_sizes_in": {
+        "rows": 601,
+        "columns": 750
+    },
+    "chunk_sizes_tp": {
+        "rows": 600,
+        "columns": 130
     },
     "data_mapping": [
         {
@@ -45,13 +48,13 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "rows_tp"
+                    "rows"
                 ],
                 "attributes": {
                     "long_name": "rows of meteo grid",
                     "dtype": "<i8"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -60,13 +63,13 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "columns_tp"
+                    "columns"
                 ],
                 "attributes": {
                     "long_name": "columns of meteo grid",
                     "dtype": "<i8"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -75,13 +78,13 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "rows_in"
+                    "rows"
                 ],
                 "attributes": {
                     "long_name": "rows of image nadir view",
                     "dtype": "<i8"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -90,13 +93,13 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "columns_in"
+                    "columns"
                 ],
                 "attributes": {
                     "long_name": "columns of image nadir view",
                     "dtype": "<i8"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -106,8 +109,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -127,7 +130,7 @@
                     "dtype": "<i4",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -137,8 +140,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -158,7 +161,7 @@
                     "dtype": "<i4",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -168,8 +171,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -190,7 +193,7 @@
                     "dtype": "<i2",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "elevation"
         },
@@ -201,8 +204,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -223,7 +226,7 @@
                     "dtype": "<i4",
                     "units": "degrees_north"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -233,8 +236,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -255,7 +258,7 @@
                     "dtype": "<i4",
                     "units": "degrees_east"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -265,8 +268,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -278,7 +281,7 @@
                     "dtype": "<f8",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -288,8 +291,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -301,7 +304,7 @@
                     "dtype": "<f8",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -311,8 +314,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -329,7 +332,7 @@
                     "dtype": "<f8",
                     "units": "degrees_north"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -339,8 +342,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -357,7 +360,7 @@
                     "dtype": "<f8",
                     "units": "degrees_east"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -366,13 +369,13 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "orphan_pixels_in"
+                    "orphan_pixels"
                 ],
                 "attributes": {
                     "long_name": "columns of orphan nadir view",
                     "dtype": "<i8"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -382,8 +385,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -403,7 +406,7 @@
                     "dtype": "<i4",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -413,8 +416,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -434,7 +437,7 @@
                     "dtype": "<i4",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -444,8 +447,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -466,7 +469,7 @@
                     "dtype": "<i2",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "elevation_auxiliary_orphan"
         },
@@ -477,8 +480,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -499,7 +502,7 @@
                     "dtype": "<i4",
                     "units": "degrees_north"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -509,8 +512,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -531,7 +534,7 @@
                     "dtype": "<i4",
                     "units": "degrees_east"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -541,8 +544,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -572,7 +575,7 @@
                     ],
                     "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "cloud_in"
         },
@@ -583,8 +586,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -614,7 +617,7 @@
                     ],
                     "flag_meanings": "coastline ocean tidal land inland_water unfilled spare spare cosmetic duplicate day twilight sun_glint snow summary_cloud summary_pointing"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "confidence_in"
         },
@@ -625,8 +628,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -648,7 +651,7 @@
                     ],
                     "flag_meanings": "flipmirrorabsoluteerror flipmirrorintegratederror flipmirrorrmserror scanmirrorabsoluteerror scanmirrorintegratederror scanmirrorrmserror scantimeerror platform_mode"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "pointing_in"
         },
@@ -659,8 +662,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -690,7 +693,7 @@
                     ],
                     "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "cloud_orphan_in"
         },
@@ -701,8 +704,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -732,7 +735,7 @@
                     ],
                     "flag_meanings": "coastline ocean tidal land inland_water unfilled spare spare cosmetic duplicate day twilight sun_glint snow summary_cloud summary_pointing"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "confidence_orphan_in"
         },
@@ -743,8 +746,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -766,7 +769,7 @@
                     ],
                     "flag_meanings": "flipmirrorabsoluteerror flipmirrorintegratederror flipmirrorrmserror scanmirrorabsoluteerror scanmirrorintegratederror scanmirrorrmserror scantimeerror platform_mode"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "pointing_orphan_in"
         },
@@ -776,7 +779,7 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "rows_tn"
+                    "rows"
                 ],
                 "attributes": {
                     "long_name": "rows of solar nadir view",
@@ -791,7 +794,7 @@
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "columns_tn"
+                    "columns"
                 ],
                 "attributes": {
                     "long_name": "columns of solar nadir view",
@@ -807,8 +810,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -818,11 +821,11 @@
                 "attributes": {
                     "long_name": "satellite azimuth angle",
                     "standard_name": "satellite_azimuth_angle",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f8",
                     "units": "degrees"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
             "short_name": "sat_azimuth_tn"
@@ -834,8 +837,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -844,11 +847,11 @@
                 },
                 "attributes": {
                     "long_name": "distance from satellite to surface",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f8",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
             "short_name": "sat_path_tn"
@@ -860,8 +863,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -871,11 +874,11 @@
                 "attributes": {
                     "long_name": "satellite zenith angle",
                     "standard_name": "satellite_zenith_angle",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f8",
                     "units": "degrees"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
             "short_name": "sat_zenith_tn"
@@ -887,8 +890,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -898,11 +901,11 @@
                 "attributes": {
                     "long_name": "solar azimuth angle",
                     "standard_name": "solar_azimuth_angle",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f8",
                     "units": "degrees"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
             "short_name": "solar_azimuth_tn"
@@ -914,8 +917,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -924,11 +927,11 @@
                 },
                 "attributes": {
                     "long_name": "distance from sun to surface",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f8",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
             "short_name": "solar_path_tn"
@@ -940,8 +943,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -951,11 +954,11 @@
                 "attributes": {
                     "long_name": "solar zenith angle",
                     "standard_name": "solar_zenith_angle",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f8",
                     "units": "degrees"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
             "short_name": "solar_zenith_tn"
@@ -967,8 +970,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -984,7 +987,7 @@
                     "dtype": "<u1",
                     "coordinates": "latitude_in longitude_in"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "detector"
         },
@@ -995,8 +998,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1012,7 +1015,7 @@
                     "dtype": "<u2",
                     "coordinates": "latitude_in longitude_in"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "pixel"
         },
@@ -1023,8 +1026,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1040,7 +1043,7 @@
                     "dtype": "<u2",
                     "coordinates": "latitude_in longitude_in"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "scan"
         },
@@ -1051,8 +1054,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1067,7 +1070,7 @@
                     "long_name": "gridded pixel detector number",
                     "dtype": "<u1"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "detector_processing_orphan"
         },
@@ -1078,8 +1081,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1094,7 +1097,7 @@
                     "long_name": "gridded pixel number",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "pixel_processing_orphan"
         },
@@ -1105,8 +1108,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1121,7 +1124,7 @@
                     "long_name": "pixel scan number",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "scan_processing_orphan"
         },
@@ -1132,8 +1135,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1154,7 +1157,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_atm"
         },
@@ -1165,8 +1168,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1187,7 +1190,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_geo"
         },
@@ -1198,8 +1201,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1220,7 +1223,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_sf"
         },
@@ -1231,8 +1234,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1253,7 +1256,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_t"
         },
@@ -1264,8 +1267,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1286,7 +1289,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_random"
         },
@@ -1297,8 +1300,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1319,7 +1322,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_sys"
         },
@@ -1330,8 +1333,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1352,7 +1355,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_atm_orphan"
         },
@@ -1363,8 +1366,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1385,7 +1388,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_geo_orphan"
         },
@@ -1396,8 +1399,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1418,7 +1421,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_sf_orphan"
         },
@@ -1429,8 +1432,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1451,7 +1454,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_t_orphan"
         },
@@ -1462,8 +1465,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1484,7 +1487,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_random_orphan"
         },
@@ -1495,8 +1498,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1517,7 +1520,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_sys_orphan"
         },
@@ -1528,8 +1531,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1550,7 +1553,7 @@
                     "dtype": "<i2",
                     "coordinates": "latitude_in longitude_in"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "ndvi"
         },
@@ -1561,8 +1564,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1584,7 +1587,7 @@
                     "coordinates": "latitude_in longitude_in",
                     "units": "kg m-2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "tcwv"
         },
@@ -1595,8 +1598,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1640,7 +1643,7 @@
                     "dtype": "<u1",
                     "coordinates": "latitude_in longitude_in"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
         },
         {
@@ -1673,8 +1676,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -1695,7 +1698,7 @@
                     "dtype": "<i2",
                     "coordinates": "latitude_in longitude_in"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "fraction"
         },
@@ -1706,8 +1709,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1727,7 +1730,7 @@
                     "standard_name": "normalized_difference_vegetation_index",
                     "dtype": "<i2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "ndvi_auxiliary_orphan"
         },
@@ -1738,8 +1741,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1760,7 +1763,7 @@
                     "dtype": "<i2",
                     "units": "kg m-2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "tcwv_auxiliary_orphan"
         },
@@ -1771,8 +1774,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1785,7 +1788,7 @@
                     "long_name": "ungridded globcover surface classification code",
                     "dtype": "<u1"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "biome_auxiliary_orphan"
         },
@@ -1796,8 +1799,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -1817,7 +1820,7 @@
                     "standard_name": "vegetation_area_fraction",
                     "dtype": "<i2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "fraction_auxiliary_orphan"
         },
@@ -1851,8 +1854,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -1868,15 +1871,16 @@
                 "attributes": {
                     "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
                     "standard_name": "cloud_area_fraction",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "164"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "cloud_fraction_tp"
+            "short_name": "cloud_fraction_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/dew_point_tp",
@@ -1889,8 +1893,8 @@
                         1
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -1908,16 +1912,17 @@
                 "attributes": {
                     "long_name": "2m dew point from ECMWF parameter 168 at synoptic time",
                     "standard_name": "dew_point_temperature",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "168",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "dew_point_tp"
+            "short_name": "dew_point_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/east_west_stress_tp",
@@ -1927,8 +1932,8 @@
                 "dimensions": {
                     "eopf": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "t_series",
@@ -1938,17 +1943,18 @@
                 },
                 "attributes": {
                     "long_name": "east-west integrated surface wind stress from ECMWF parameter 180 at synoptic times",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "180",
                     "standard_name": "integral_of_surface_downward_eastward_stress_wrt_time",
                     "units": "N m-2 s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "east_west_stress_tp"
+            "short_name": "east_west_stress_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/latent_heat_tp",
@@ -1958,8 +1964,8 @@
                 "dimensions": {
                     "eopf": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "t_series",
@@ -1969,17 +1975,18 @@
                 },
                 "attributes": {
                     "long_name": "integrated surface latent heat flux from ECMWF parameter 147 at synoptic times",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "147",
                     "standard_name": "integral_of_surface_downward_latent_heat_flux_wrt_time",
                     "units": "W m-2 s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "latent_heat_tp"
+            "short_name": "latent_heat_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/north_south_stress_tp",
@@ -1989,8 +1996,8 @@
                 "dimensions": {
                     "eopf": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "t_series",
@@ -2000,17 +2007,18 @@
                 },
                 "attributes": {
                     "long_name": "north-south integrated surface wind stress from ECMWF parameter 181 at synoptic times",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "181",
                     "standard_name": "integral_of_surface_downward_northward_stress_wrt_time",
                     "units": "N m-2 s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "north_south_stress_tp"
+            "short_name": "north_south_stress_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sea_ice_fraction_tp",
@@ -2022,8 +2030,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2039,15 +2047,16 @@
                 "attributes": {
                     "long_name": "sea ice fraction from ECMWF parameter 31 at synoptic time",
                     "standard_name": "sea_ice_fraction",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "31"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_ice_fraction_tp"
+            "short_name": "sea_ice_fraction_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sea_surface_temperature_tp",
@@ -2059,8 +2068,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2076,16 +2085,17 @@
                 "attributes": {
                     "long_name": "sea surface temperature from ECMWF parameter 34 at synoptic time",
                     "standard_name": "sea_surface_temperature",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "34",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_surface_temperature_tp"
+            "short_name": "sea_surface_temperature_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sensible_heat_tp",
@@ -2095,8 +2105,8 @@
                 "dimensions": {
                     "eopf": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "t_series",
@@ -2106,17 +2116,18 @@
                 },
                 "attributes": {
                     "long_name": "integrated surface sensible heat flux from ECMWF parameter 146 at synoptic times",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "146",
                     "standard_name": "integral_of_surface_downward_sensible_heat_flux_wrt_time",
                     "units": "W m-2 s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sensible_heat_tp"
+            "short_name": "sensible_heat_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/skin_temperature_tp",
@@ -2128,8 +2139,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2145,16 +2156,17 @@
                 "attributes": {
                     "long_name": "skin temperature from ECMWF parameter 235 at synoptic time",
                     "standard_name": "surface_temperature",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "235",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "skin_temperature_tp"
+            "short_name": "skin_temperature_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/snow_albedo_tp",
@@ -2166,8 +2178,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2183,15 +2195,16 @@
                 "attributes": {
                     "long_name": "snow albedo from ECMWF parameter 32 at synoptic time",
                     "standard_name": "snow_albedo",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "32"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "snow_albedo_tp"
+            "short_name": "snow_albedo_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/snow_depth_tp",
@@ -2203,8 +2216,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2220,15 +2233,16 @@
                 "attributes": {
                     "long_name": "snow liquid water equivalent thickness from ECMWF parameter 141 at synoptic time",
                     "standard_name": "lwe_thickness_of_surface_snow_amount",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "141",
                     "units": "metre"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
-            "coords_namespace": "tie_point"
+            "coords_namespace": "tie_point",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/soil_wetness_tp",
@@ -2240,8 +2254,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2257,16 +2271,17 @@
                 "attributes": {
                     "long_name": "volumetric soil water layer 1 from ECMWF parameter 39 at synoptic time",
                     "standard_name": "moisture_content_of_soil_layer",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "39",
                     "units": "m"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "soil_wetness_tp"
+            "short_name": "soil_wetness_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/solar_radiation_tp",
@@ -2276,8 +2291,8 @@
                 "dimensions": {
                     "eopf": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "t_series",
@@ -2287,17 +2302,18 @@
                 },
                 "attributes": {
                     "long_name": "integrated surface solar radiation from ECMWF parameter 176 at synoptic times",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "176",
                     "standard_name": "integral_of_surface_net_downward_shortwave_flux_wrt_time",
                     "units": "W m-2 s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "solar_radiation_tp"
+            "short_name": "solar_radiation_tp",
+            "is_optional": true
         },
         {
             "target_path": "coords:tie_point:p_atmos",
@@ -2314,7 +2330,7 @@
                     "axis": "Z",
                     "units": "hPa"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
         },
         {
@@ -2328,8 +2344,8 @@
                     ],
                     "dimensions": [
                         "p_atmos",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2346,16 +2362,17 @@
                 "attributes": {
                     "long_name": "specific humidity vertical profile from ECMWF parameter 133 at synoptic time",
                     "standard_name": "specific_humidity",
-                    "coordinates": "p_atmos latitude_tp longitude_tp",
+                    "coordinates": "p_atmos latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "133",
                     "units": "kg/kg"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "specific_humidity_tp"
+            "short_name": "specific_humidity_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/surface_pressure_tp",
@@ -2367,8 +2384,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2384,16 +2401,17 @@
                 "attributes": {
                     "long_name": "surface atmospheric pressure from ECMWF parameter 134 at synoptic time",
                     "standard_name": "surface_air_pressure",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "134",
                     "units": "hPa"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "surface_pressure_tp"
+            "short_name": "surface_pressure_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/temperature_profile_tp",
@@ -2406,8 +2424,8 @@
                     ],
                     "dimensions": [
                         "p_atmos",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2424,16 +2442,17 @@
                 "attributes": {
                     "long_name": "atmospheric temperature vertical profile from ECMWF parameter 130 at synoptic time",
                     "standard_name": "air_temperature",
-                    "coordinates": "p_atmos latitude_tp longitude_tp",
+                    "coordinates": "p_atmos latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "130",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_profile_tp"
+            "short_name": "temperature_profile_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/temperature_tp",
@@ -2446,8 +2465,8 @@
                         1
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2465,16 +2484,17 @@
                 "attributes": {
                     "long_name": "2m air temperature from ECMWF parameter 167 at synoptic time",
                     "standard_name": "air_temperature",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "167",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_tp"
+            "short_name": "temperature_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/thermal_radiation_tp",
@@ -2484,8 +2504,8 @@
                 "dimensions": {
                     "eopf": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "t_series",
@@ -2495,17 +2515,18 @@
                 },
                 "attributes": {
                     "long_name": "integrated surface thermal radiation from ECMWF parameter 177 at synoptic times",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "177",
                     "standard_name": "integral_of_surface_net_downward_longwave_flux_wrt_time",
                     "units": "W m-2 s"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "thermal_radiation_tp"
+            "short_name": "thermal_radiation_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_column_ozone_tp",
@@ -2517,8 +2538,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2534,16 +2555,17 @@
                 "attributes": {
                     "long_name": "total atmospheric column ozone from ECMWF parameter 206 at synoptic time",
                     "standard_name": "atmosphere_mass_content_of_ozone",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "206",
                     "units": "kg m-2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_column_ozone_tp"
+            "short_name": "total_column_ozone_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_column_water_vapour_tp",
@@ -2555,8 +2577,8 @@
                         0
                     ],
                     "dimensions": [
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2572,16 +2594,17 @@
                 "attributes": {
                     "long_name": "total column water vapour from ECMWF parameter 137 at synoptic time",
                     "standard_name": "atmosphere_water_vapor_content",
-                    "coordinates": "latitude_tp longitude_tp",
+                    "coordinates": "latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "137",
                     "units": "kg m-2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_column_water_vapour_tp"
+            "short_name": "total_column_water_vapour_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/u_wind_tp",
@@ -2594,8 +2617,8 @@
                     ],
                     "dimensions": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2612,16 +2635,17 @@
                 "attributes": {
                     "long_name": "10m U wind component from ECMWF parameter 165 at synoptic times",
                     "standard_name": "eastward_wind",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "165",
-                    "units": "m s-2"
+                    "units": "m s-1"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "u_wind_tp"
+            "short_name": "u_wind_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/v_wind_tp",
@@ -2634,8 +2658,8 @@
                     ],
                     "dimensions": [
                         "t_series",
-                        "rows_tp",
-                        "columns_tp"
+                        "rows",
+                        "columns"
                     ]
                 },
                 "expand_dims": {
@@ -2652,16 +2676,17 @@
                 "attributes": {
                     "long_name": "10m V wind component from ECMWF parameter 166 at synoptic times",
                     "standard_name": "northward_wind",
-                    "coordinates": "t_series latitude_tp longitude_tp",
+                    "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "166",
-                    "units": "m s-2"
+                    "units": "m s-1"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "v_wind_tp"
+            "short_name": "v_wind_tp",
+            "is_optional": true
         },
         {
             "target_path": "/measurements/lst",
@@ -2670,8 +2695,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -2693,7 +2718,7 @@
                     "dtype": "<i2",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "coords_namespace": "in",
             "short_name": "lst"
@@ -2705,8 +2730,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -2728,7 +2753,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty"
         },
@@ -2739,8 +2764,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "columns_in"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "rows",
@@ -2767,7 +2792,7 @@
                     "dtype": "<i2",
                     "standard_name": "surface_temperature status_flags"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "exception"
         },
@@ -2778,8 +2803,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -2800,7 +2825,7 @@
                     "dtype": "<i2",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "coords_namespace": "in_orphan",
             "short_name": "lst_orphan"
@@ -2812,8 +2837,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -2834,7 +2859,7 @@
                     "standard_name": "surface_temperature_standard_error",
                     "units": "K"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "lst_uncertainty_orphan"
         },
@@ -2845,8 +2870,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
+                        "rows",
+                        "orphan_pixels"
                     ],
                     "safe": [
                         "rows",
@@ -2872,7 +2897,7 @@
                     "dtype": "<i2",
                     "standard_name": "surface_temperature status_flags"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "exception_orphan"
         },
@@ -2883,7 +2908,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -2899,7 +2924,7 @@
                     "long_name": "scan number of the first nadir scan contributing to each line",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "nadir_first_scan_i"
         },
@@ -2910,7 +2935,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -2926,7 +2951,7 @@
                     "long_name": "scan number of the last nadir scan contributing to each line",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "nadir_last_scan_i"
         },
@@ -2937,7 +2962,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -2952,7 +2977,7 @@
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "nadir_maximal_ts_i"
         },
@@ -2963,7 +2988,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -2978,7 +3003,7 @@
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "nadir_minimal_ts_i"
         },
@@ -2989,7 +3014,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -3005,7 +3030,7 @@
                     "long_name": "scan number of the first oblique scan contributing to each line",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "oblique_first_scan_i"
         },
@@ -3016,7 +3041,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -3032,7 +3057,7 @@
                     "long_name": "scan number of the last oblique scan contributing to each line",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "oblique_last_scan_i"
         },
@@ -3043,7 +3068,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -3058,7 +3083,7 @@
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "oblique_maximal_ts_i"
         },
@@ -3069,7 +3094,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -3084,7 +3109,7 @@
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "oblique_minimal_ts_i"
         },
@@ -3095,7 +3120,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows"
                     ],
                     "safe": [
                         "rows"
@@ -3110,7 +3135,7 @@
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "short_name": "time_stamp_i"
         },
@@ -3141,15 +3166,25 @@
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@"
             }
+        },
+        {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
         }
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
+        "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
@@ -3160,14 +3195,16 @@
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
         "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(slstr)",
+            "instruments": [
+                "slstr"
+            ],
             "constellation": "Text(sentinel-3)",
-            "gsd": "to_number(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
+            "gsd": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name)",
@@ -3191,9 +3228,25 @@
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[0]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
-            "processing:level": "Text(L2)"
+            "processing:level": "Text(L2)",
+            "proj:shape": [
+                {
+                    "name": "Text(nadir)",
+                    "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:startOffset)",
+                    "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:trackOffset)",
+                    "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:rows)",
+                    "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:columns)"
+                },
+                {
+                    "name": "Text(oblique)",
+                    "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:startOffset)",
+                    "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:trackOffset)",
+                    "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:rows)",
+                    "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:columns)"
+                }
+            ]
         },
         "links": [
             {
@@ -3206,7 +3259,6 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
         "i_nadir_first_acquired_pixel": "time_in.nc:NADIR_FIRST_PIXEL_i",
         "i_oblique_first_acquired_pixel": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
@@ -3313,5 +3365,6 @@
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "slstr": "http://www.esa.int/safe/sentinel/sentinel-3/slstr/1.0"
-    }
+    },
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
 }

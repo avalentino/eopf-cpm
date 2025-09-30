@@ -12,32 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+misc_formatters.py
+
+Miscellaneous formatters
+
+"""
 from typing import Any
 
+from eopf.common import xml_utils
+
 from .abstract import EOAbstractFormatter
-
-
-class ToImageSize(EOAbstractFormatter):
-    """Silent Formatter used to read metadata files"""
-
-    # docstr-coverage: inherited
-    name = "to_imageSize"
-
-    def _format(self, input: Any) -> Any:
-        """Silent formatter, used only for parsing the path
-        logic is present in stac_mapper method of XMLManifestAccessor
-
-        Parameters
-        ----------
-        input: Any
-            input
-
-        Returns
-        ----------
-        Any:
-            Returns the input
-        """
-        return input
 
 
 class Text(EOAbstractFormatter):
@@ -46,18 +31,31 @@ class Text(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "Text"
 
-    def _format(self, input: Any) -> Any:
+    def format_stac_mapper(self, dom: xml_utils._ElementOrTree, xpath: str, namespaces: dict[str, str]) -> Any:
         """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
         Parameters
         ----------
-        input: Any
-            input
+        xpath: str
 
         Returns
-        ----------
-        Any:
-            Returns the input
+        -------
+        Returns the xpath input
         """
-        return input
+        return xpath
+
+    def _format(self, xpath_input: Any) -> Any:
+        """Returns the input"""
+        return xpath_input
+
+    def format_xpath_results(self, xpath_results: Any) -> Any:
+        """Returns the input"""
+        return xpath_results
+
+
+class ToImageSize(Text):
+    """Silent Formatter used to read metadata files"""
+
+    # docstr-coverage: inherited
+    name = "to_imageSize"

@@ -14,6 +14,7 @@
 # limitations under the License.
 from abc import ABC, abstractmethod
 from os import linesep
+from pathlib import PurePosixPath
 from typing import TYPE_CHECKING, Any, Hashable, Iterable, List, Optional, Tuple, Union
 
 from eopf.common.constants import DIMENSIONS_NAME, Style
@@ -91,7 +92,7 @@ class EOObject(EOAbstract, ABC):
 
         """
         if self._parent is not None:
-            if self._name != "" and self._name != name:
+            if self._name not in ("", name):
                 raise EOObjectMultipleParentError("The EOObject name does not match it's new path")
             if self._parent is not parent:
                 raise EOObjectMultipleParentError("The EOObject product does not match it's new parent")
@@ -107,6 +108,10 @@ class EOObject(EOAbstract, ABC):
     @name.setter
     def name(self, aname: str) -> None:
         self._name = aname
+
+    @property
+    def kwargs(self) -> dict[str, Any]:
+        return self._kwargs
 
     @property
     def is_root(self) -> "bool":
@@ -136,10 +141,7 @@ class EOObject(EOAbstract, ABC):
     def path(self) -> str:
         if self.parent is None:
             return self.name
-        else:
-            from pathlib import PurePosixPath
-
-            return str(PurePosixPath(self.parent.path) / self.name)
+        return str(PurePosixPath(self.parent.path) / self.name)
 
     # docstr-coverage: inherited
     @property
@@ -154,7 +156,7 @@ class EOObject(EOAbstract, ABC):
     # docstr-coverage: inherited
     @property
     def relative_path(self) -> Iterable[str]:
-        rel_path: list[str] = list()
+        rel_path: list[str] = []
         if self.parent is not None:
             if self.parent.is_root:
                 return ["/"]
@@ -192,7 +194,7 @@ class EOObject(EOAbstract, ABC):
         """
         return self.attrs["stac_discovery"]["eopf:type"]
 
-    def tree(self, return_tree: bool = False) -> Optional[str]:
+    def tree(self, return_tree: bool = False, detailed: bool = False) -> Optional[str]:
         """Display or return the hierarchy of the EOObject.
 
         Parameters
@@ -207,15 +209,14 @@ class EOObject(EOAbstract, ABC):
 
         # Iterate and print EOObject structure
         buffer: List[str] = []
-        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=False)
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=detailed)
 
         indent = ""
         tree_str_repr = f"{indent}{linesep}".join(buffer)
-        if return_tree is True:
+        if return_tree:
             return tree_str_repr
-        else:
-            print(tree_str_repr)
-            return None
+        print(tree_str_repr)
+        return None
 
     def __repr__(self) -> str:
         # Iterate and print EOProduct structure otherwise (CLI)
@@ -301,6 +302,7 @@ class EOObjectWithDims(EOObject, ABC):
         self,
         name: str,
         parent: Optional[EOObject] = None,
+        *,
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
     ) -> None:

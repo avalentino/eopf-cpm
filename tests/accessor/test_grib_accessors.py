@@ -36,6 +36,7 @@ EXPECTED_GRIB_MSL_ATTR = {
     "GRIB_stepUnits": 1,
     "GRIB_stepType": "instant",
     "GRIB_gridType": "regular_ll",
+    "GRIB_uvRelativeToGrid": 0,
     "GRIB_NV": 0,
     "GRIB_Nx": 9,
     "GRIB_Ny": 9,

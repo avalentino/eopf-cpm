@@ -174,7 +174,7 @@ I/O:
       type: folder
       store_type: zarr
       store_params: { }
-# > dask_context : Dask context configuration, see eopf.daskconfig.dask_context_manager
+# > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
 dask_context: # Optional
   # on of ClusterType
   cluster_type: local
@@ -198,10 +198,9 @@ config: # Optional
 secret: # Optional
   - "$EOPF_CONFIG/secrets.json"
 eoqc: # Optional
-  config_folder: "$EOPF_ROOT/qualitycontrol/config" # Optional
+  config_folders:
+    - "$EOPF_ROOT/qualitycontrol/config" # Optional
+    - "./config" # Optional
   parameters: { } # Optional
   update_attrs: true # Optional
   report_path: "./reports/" # Optional
-  config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
-  additional_config_folders:
-    - "./config" # Optional

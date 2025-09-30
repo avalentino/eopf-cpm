@@ -16,12 +16,18 @@
         "module" : "tests.store.fake_init_function",
         "class" : "DefaultFinalizeClass"
     },
+    "external_accessors": [
+        {
+          "module" : "tests.store.fake_accessor",
+          "class" : "GloubiAccessor"
+        }
+    ],
     "data_mapping": [
         {
             "short_name": "total_ozone",
             "target_path": "/conditions/meteo/total_ozone",
             "source_path": "tie_meteo.nc:total_ozone",
-            "accessor_id": "netcdf",
+            "accessor_id": "gloubigoulba",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -143,7 +149,7 @@
             "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
             "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
             "properties": {
-                "datetime": "Text(null)",
+                "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
                 "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
                 "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
                 "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",

@@ -21,10 +21,11 @@ import pytest
 import yaml
 from hypothesis import HealthCheck, settings
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -122,9 +123,9 @@ def EMBEDED_TEST_DATA_FOLDER():
 
 
 @pytest.fixture(scope="session")
-def S01SIWGRH_MAPPING(MAPPING_FOLDER: str):
+def S01SIWGRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S01SIWGRH.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWGRD.json")
 
 
 @pytest.fixture(scope="session")
@@ -461,6 +462,13 @@ def S3_L0_SL_ZARR(request):
 
 
 # ############# S1 ##############
+@pytest.fixture
+def FAKE_S1_IW_SLC(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S1A_IW_SLC__1SDV_20240926T060410_20240926T060432_055832_06D2A3_30C8.SAFE",
+    )
 
 
 @glob_fixture("S1?*_GRD?_1*.SAFE")
@@ -524,6 +532,15 @@ def S1_SM_OCN_ZIP(request):
 
 
 # ############# S2 ##############
+@pytest.fixture
+def FAKE_S2_MSIL0(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S2B_OPER_MSI_L0__DS_2BPS_20221223T230531_S20221223T220352_N05.09",
+    )
+
+
 @glob_fixture("S2*_MSIL1C*.SAFE")
 def S2_MSIL1C(request):
     """Path to a S2 MSIL1C LEVEL 1 product"""
@@ -893,6 +910,7 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
@@ -965,13 +983,14 @@ def FILL_YAML(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
     )
-    data["dask_context"] = {
-        "cluster_type": "local",
-        "cluster_config": {"processes": True},
-        "client_config": {},
-    }
+    # data["dask_context"] = {
+    #    "cluster_type": "local",
+    #    "cluster_config": {"processes": True},
+    #    "client_config": {},
+    # }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
     return data
 
 
@@ -1030,6 +1049,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     data = FILL_YAML(
@@ -1194,10 +1214,15 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
     conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_parameter("logging__level", "DEBUG")
+    # conf.register_requested_parameter(
+    #    "qualitycontrol__folder",
+    #    os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+    # )
     conf.register_requested_parameter(
-        "qualitycontrol__folder",
-        os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+        "model__folder",
+        default_value=os.path.join(EMBEDED_TEST_DATA_FOLDER, "product", "models"),
     )
+    conf["model__folder"] = os.path.join(EMBEDED_TEST_DATA_FOLDER, "product", "models")
     conf.register_requested_parameter(
         "dask_utils__compute__step",
         9999,
@@ -1229,6 +1254,25 @@ def dask_context(
     with init_from_eo_configuration() as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+
+@pytest.fixture(scope="module")
+def dask_context_processes(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        print_dask_client_cluster_info(ctx.client)
+        yield ctx
+
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
 
@@ -1275,14 +1319,14 @@ def fake_quality_product():
     product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
     product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
     product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
-    product["measurements/empty"] = dask.array.random.random((0, 0), (250, 250)) * 2048
+    product["measurements/empty"] = dask.array.random.random((10, 10), (10, 10)) * 2048
     product["measurements/empty"].attrs["long_name"] = "truc"
     product["measurements/empty"].attrs["short_name"] = "truc"
     product["measurements/empty"].attrs["dtype"] = "truc"
 
     product.short_names = {
-        "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
-        "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
+        "oa01_radiance": "measurements/radiance/oa01_radiance",
+        "oa02_radiance": "measurements/radiance/oa02_radiance",
     }
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
@@ -1301,7 +1345,13 @@ def fake_quality_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },
@@ -1313,9 +1363,11 @@ def fake_quality_product():
             "start_datetime": "2022-06-14T13:00:43.45Z",
             "end_datetime": "2022-06-14T13:12:40.45Z",
             "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
+            "mission": "copernicus",
             "platform": "sentinel-3A",
-            "instrument": "slstr",
-            "mission": "sentinel-3",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
             "sat:relative_orbit": 238,
@@ -1325,6 +1377,8 @@ def fake_quality_product():
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
@@ -1352,36 +1406,56 @@ def fake_quality_product():
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
+
     return product
 
 
 @pytest.fixture
-def fake_template_product():
+def fake_quality_repla_product(fake_quality_product):
     product = init_product("test")
-    product.product_type = "TEMPLATE_PRODUCT_TYPE"
-    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
-    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
-    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
-    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
+    product.attrs = fake_quality_product.attrs.copy()
+    product.product_type = "FAKEONEREPLA"
+    return product
 
-    product["measurements/empty"] = dask.array.random.random((0, 0), (250, 250)) * 2048
-    product["measurements/empty"].attrs["long_name"] = "truc"
-    product["measurements/empty"].attrs["short_name"] = "truc"
-    product["measurements/empty"].attrs["dtype"] = "truc"
-    product.short_names = {
-        "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
-        "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
-    }
-    product.attrs["other_metadata"] = {
-        "radiance_coeff": 2.03,
-        "absolute_orbit_number": 12,
-        "datatake_type": "INS-NOBS",
-    }
-    product.attrs["stac_discovery"] = {
+
+@pytest.fixture
+def fake_quality_container(fake_quality_product):
+    container = EOContainer("testcont")
+    container["subproduct"] = fake_quality_product
+    container.attrs["stac_discovery"] = {
         "type": "Feature",
         "stac_version": "1.1.0",
         "stac_extensions": [
@@ -1405,9 +1479,145 @@ def fake_template_product():
             "start_datetime": "2022-06-14T13:00:43.45Z",
             "end_datetime": "2022-06-14T13:12:40.45Z",
             "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
             "platform": "sentinel-3A",
-            "instrument": "slstr",
-            "mission": "sentinel-3",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKECONT",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
+    container.container_type = "FAKECONT"
+
+    container["subcont"] = EOContainer("subconty")
+    container["subcont"].container_type = "FAKECTONY"
+    container["subcont"].attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
+            "platform": "sentinel-3A",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKECONTY",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
+    return container
+
+
+@pytest.fixture
+def fake_template_product():
+    product = init_product("test")
+    product.product_type = "TEMPLATE_PRODUCT_TYPE"
+    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
+
+    product["measurements/empty"] = dask.array.random.random((10, 10), (10, 10)) * 2048
+    product["measurements/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty"].attrs["dtype"] = "truc"
+    product.short_names = {
+        "oa01_radiance": "measurements/radiance/oa01_radiance",
+        "oa02_radiance": "measurements/radiance/oa02_radiance",
+    }
+    product.attrs["other_metadata"] = {
+        "radiance_coeff": 2.03,
+        "absolute_orbit_number": 12,
+        "datatake_type": "INS-NOBS",
+    }
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "platform": "sentinel-3A",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
             "sat:relative_orbit": 238,
@@ -1416,7 +1626,10 @@ def fake_template_product():
             "eopf:instrument_mode": "INS-NOBS",
             "eopf:datatake_id": "350542",
             "product:type": "TEMPLATE_PRODUCT_TYPE",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
             "product:timeliness": "PT1H30M",
+            "product:timeliness_category": "NRT",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",

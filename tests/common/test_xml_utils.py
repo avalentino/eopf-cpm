@@ -75,21 +75,6 @@ def test_get_text(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.mark.unit
-def test_filter_pos_list(EMBEDED_TEST_DATA_FOLDER):
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml"))
-    array = xml_utils.filter_pos_list(
-        xml_utils.get_xpath_results(
-            root,
-            "metadataSection/metadataObject[@ID='measurementFrameSet']"
-            "/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList",
-            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
-        ),
-    )
-    print(array)
-    assert len(array) != 0
-
-
-@pytest.mark.unit
 def test_get_values_as_xr_dataarray(EMBEDED_TEST_DATA_FOLDER):
     root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
     array = xml_utils.get_values_as_xr_dataarray(

@@ -12,12 +12,19 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+abstract.py
+
+EOStore abstract classes
+
+"""
 import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type, Union
 
+from eopf import EOConfiguration, EOProduct
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
@@ -25,10 +32,15 @@ from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.logging import EOLogging
 
+EOConfiguration().register_requested_parameter(
+    "product__mask_and_scale",
+    True,
+    description="Activate default mask and scale on product read/write",
+)
+
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_product import EOProduct
 
 
 class StorageStatus(enum.Enum):
@@ -84,13 +96,13 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         )
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         self._logger = EOLogging().get_logger("eopf.store.safe")
-        if not self.is_valid_url(self.url):
+        if not self.is_valid_url(self._url):
             raise EOStoreInvalidPathError(
-                f"{str(self.url)} is no a valid filename for store {self.__class__.__name__}"
+                f"{str(self._url)} is no a valid filename for store {self.__class__.__name__}"
                 f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
             )
 
@@ -158,30 +170,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         Since all variables are dask lazy loaded elements this should be fast
 
         """
-        ...
-
-    @abstractmethod
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
-        """
-        Creates and returns an EOContainer
-
-        Parameters
-        ----------
-        name: str
-            Name of the EOContainer
-        kwargs:
-            eop_kwargs: EOProduct init kwargs
-            open_kwargs: kwargs for the open function, if open is not called previously
-
-        Raises
-        -------
-        StoreLoadFailure
-
-        Returns
-        -------
-        EOContainer
-        """
-        ...
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
@@ -217,6 +205,10 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return True
 
     @property
+    def url(self) -> AnyPath:
+        return self._url
+
+    @property
     def mode(self) -> Optional[OpeningMode]:
         """
         Get the opening mode
@@ -245,7 +237,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
-        ...
 
     @abstractmethod
     def is_product(self, path: str) -> bool:
@@ -266,7 +257,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
-        ...
 
     @property
     def is_listable(self) -> bool:
@@ -297,7 +287,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
-        ...
 
     @property
     def is_writeable(self) -> bool:
@@ -360,13 +349,14 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
         """
         file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        if file_fspath.exists():
-            return True
-        else:
-            return False
+        return file_fspath.exists()
 
 
 class EOReadOnlyStore(EOProductStore, ABC):
+    """
+    Read only store
+    """
+
     def __setitem__(self, k: str, v: "EOObject") -> None:
         raise NotImplementedError()
 

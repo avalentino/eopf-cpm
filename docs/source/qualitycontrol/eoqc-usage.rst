@@ -7,10 +7,16 @@ What is EOQC Processor and how to use it ?
 
 
 The EOQC Processor is in charge of applying checklist on product in order to provide a quality report.
-Defaults checklist for the official EOPF Product Types are provided in <EOPF_ROOT_INSTALL>/qualitycontrol/config.
-The processor will automatically detect the first checklist compatible with the product_type.
+Defaults checklist for the official EOPF Product Types are provided in <EOPF_ROOT_INSTALL>/qualitycontrol/config
+but the default qualitycontrol folder can be changed using  EOConfiguration().qualitycontrol__folder configuration
+parameter. For EOContainer the EOQC will iterate over subproduct and subcontainer and will add the quality attributes
+on sub-products (container don't have the quality group) and generates reports for each element including the top-level
+one.
 
- If no checklist is available an EOQCConfigMissing exception will be raised.
+The processor will automatically detect the first checklist compatible with the product_type/container_type in the list
+of available checklist in the configuration folders.
+
+If no checklist is available an EOQCConfigMissing exception will be raised.
 
 The main entry point for the EOQC Processor is :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor`
 
@@ -18,10 +24,7 @@ The main entry point for the EOQC Processor is :py:class:`~eopf.qualitycontrol.e
 
 
 Additional checklist and inspection files (files with "*_inspections.json" naming) can be registered at the EOQCProcessor
-creation ( see ... ) using the additional_config_folders parameters.
-If you want to directly apply your checklist and bypass the automatic detection you can directly
-set the checklist you want at EOQCProcessor creation using the config_path parameter.
-
+creation using the config_folders parameters.
 
 
 Usage
@@ -65,7 +68,7 @@ The checklist :
 .. code-block:: json
 
     {
-    "id": "DUMMY",
+    "identifier": "DUMMY",
     "version": "01.00.00",
     "product_type": "DUMMY_PRODUCT_TYPE",
     "inspection_list": [
@@ -80,7 +83,7 @@ The inspection definition :
     {
     "quality_inspections": [
         {
-            "id": "always_true",
+            "identifier": "always_true",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -96,22 +99,20 @@ The inspection definition :
     ]
     }
 
-When using a custom checklist there is no validation of the matching of the product_type of the checklist and
-the product itself.
 
 .. jupyter-execute::
 
     import json
     my_checklist_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_checklist.json'))
     with open(my_checklist_file,"w") as f:
-        json.dump({"id": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
+        json.dump({"identifier": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
                 "inspection_list": ["check_datatake_type","always_true"]},f)
 
     my_inspection_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_inspections.json'))
     with open(my_inspection_file,"w") as f:
         json.dump({"quality_inspections": [
             {
-               "id": "check_datatake_type",
+               "identifier": "check_datatake_type",
                 "version": "0.0.1",
                 "type": "attr_in_list",
                 "thematic": "GENERAL_QUALITY",
@@ -119,14 +120,28 @@ the product itself.
                 "precondition": {},
                 "attributes": ["stac_discovery/datatake_type"],
                 "possible_values": ["INS-NOBS","INS-DASC"],
+            },
+            {
+            "identifier": "always_true",
+            "version": "0.0.1",
+            "type": "formulas",
+            "thematic": "GENERAL_QUALITY",
+            "description": "Fake inspection always returning True",
+            "precondition": {},
+            "evaluator" : {
+                "parameters": [],
+                "variables": [],
+                "attributes": [],
+                "formula": "True"
             }
+        }
         ]},f)
 
-    eoqc_proc: EOQCProcessor = EOQCProcessor(additional_config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))],
-                report_path=DIR_TO_WRITE_YOUR_REPORT, config_path=my_checklist_file)
+    eoqc_proc: EOQCProcessor = EOQCProcessor(config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))],
+                report_path=DIR_TO_WRITE_YOUR_REPORT)
 
     product = init_product("test")
-    product.product_type = "DUMMY_PRODUCT_TYPE"
+    product.product_type = "MY_PRODUCT_TYPE"
     product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
     product.attrs["stac_discovery"]["properties"].update(
         {

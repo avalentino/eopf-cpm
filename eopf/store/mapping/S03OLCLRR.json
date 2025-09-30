@@ -6,9 +6,7 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024,
-        "tp_rows": 1024,
-        "tp_columns": 1024
+        "columns": 1024
     },
     "data_mapping": [
         {
@@ -148,8 +146,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -180,8 +178,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -543,8 +541,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -576,8 +574,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -609,8 +607,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -642,8 +640,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -716,8 +714,8 @@
                 "dimensions": {
                     "eopf": [
                         "pressure_level",
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -762,8 +760,8 @@
                 "dimensions": {
                     "eopf": [
                         "wind_vector",
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -797,7 +795,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "horizontal_wind"
+            "short_name": "horizontal_wind",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/humidity",
@@ -806,8 +805,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -829,7 +828,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "humidity"
+            "short_name": "humidity",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sea_level_pressure",
@@ -838,8 +838,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -861,7 +861,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_level_pressure"
+            "short_name": "sea_level_pressure",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_columnar_water_vapour",
@@ -870,8 +871,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -893,7 +894,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_columnar_water_vapour"
+            "short_name": "total_columnar_water_vapour",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_ozone",
@@ -902,8 +904,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -925,7 +927,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_ozone"
+            "short_name": "total_ozone",
+            "is_optional": true
         },
         {
             "target_path": "coords:image:bands",
@@ -1093,15 +1096,25 @@
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
+        },
+        {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "xfdumanifest.xml:conditions",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
         }
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
@@ -1112,12 +1125,14 @@
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
         "collection": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(olci)",
+            "instruments": [
+                "olci"
+            ],
             "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
             "providers": [
@@ -1139,8 +1154,11 @@
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "product:type": "Text(S03OLCLRR)",
             "proj:shape": [
-                "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:rows)",
-                "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:columns)"
+                {
+                    "name": "Text(RR)",
+                    "rows": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:rows)",
+                    "columns": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:columns)"
+                }
             ],
             "classification:classes": [
                 {
@@ -1194,7 +1212,7 @@
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:level": "Text(L2)",
             "mission": "Text(copernicus)"
@@ -1210,7 +1228,6 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "data_information": {
             "atm_correction_type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:atmosphericCorrectionType",
             "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
@@ -1285,5 +1302,6 @@
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-    }
+    },
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
 }

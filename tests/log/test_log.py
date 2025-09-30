@@ -13,17 +13,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import logging
-from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger
+from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, Logger
 from pathlib import Path
 
 import pytest
 
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import LoggingConfigurationDirDoesNotExist
-from eopf.exceptions.warnings import (
-    LoggingLevelIsNoneStandard,
-    NoLoggingConfigurationFile,
-)
+from eopf.exceptions.warnings import NoLoggingConfigurationFile
 from eopf.logging import EOLogging
 from eopf.logging.log import obfuscate_passwords
 
@@ -113,30 +110,28 @@ def test_override_log_cfg_level_with_standard_level_value(expected_log_level: in
 
 
 @pytest.mark.parametrize(
-    "expected_log_level",
+    "log_level",
     [
-        5,
-        100,
+        "TARTENPION",
+        "BECASSE",
     ],
 )
 @pytest.mark.unit
-def test_override_log_cfg_level_with_non_standard_level_value(expected_log_level: int):
+def test_override_log_cfg_level_with_non_standard_level_value(log_level: str):
     """Test the override log level functionaly of the get_logger"""
-
-    with pytest.raises(LoggingLevelIsNoneStandard):
-        logger = EOLogging().get_logger(level=expected_log_level)
-        assert logger.level == expected_log_level
+    with pytest.raises(ValueError):
+        logger = EOLogging().get_logger(level=log_level)
+        assert logger.level == log_level
 
 
 @pytest.mark.parametrize(
     "given_log_level",
     [
         None,
-        NOTSET,
     ],
 )
 @pytest.mark.unit
-def test_override_log_cfg_level_with_none_and_notset(given_log_level: int):
+def test_override_log_cfg_level_with_none(given_log_level: int):
     """Test the override log level functionaly of the get_logger"""
 
     # test_override_log_cfg_level_with_standard_level_value modies the log level to CRITICAL

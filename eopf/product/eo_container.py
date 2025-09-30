@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eo_container.py
+
+EOContainer implementation
+
+"""
 import copy
 import warnings
 from pathlib import PurePosixPath
@@ -28,12 +34,11 @@ from typing import (
     Self,
     Union,
     ValuesView,
+    cast,
 )
 
-import numpy as np
 from deepdiff import DeepDiff
 
-from eopf.common import date_utils
 from eopf.common.constants import (
     DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     EOCONTAINER_CATEGORY,
@@ -42,8 +47,8 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
-from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
-from eopf.product.conveniences import set_product_type
+from eopf.exceptions import EOContainerSetitemError, InvalidProductError
+from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
@@ -51,7 +56,7 @@ from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_product_validation import AllowedValidationMode
+    from eopf.product.eo_validation import ValidationMode
 
 
 class EOContainer(EOObject):
@@ -92,7 +97,6 @@ class EOContainer(EOObject):
 
         # create container
         container = EOContainer(name, type=container_type)
-        container._declare_as_container()
 
         # iterate over products and add them to the container
         for product in products:
@@ -109,12 +113,12 @@ class EOContainer(EOObject):
     ) -> None:
         super().__init__(name, **kwargs)
         self._prod_dict: dict[str, EOProduct | EOContainer] = {}
-        self._attrs: MutableMapping[str, Any] = dict(attrs) if attrs is not None else {}
+        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         self._mission_specific: Optional[str] = None
 
         if type is None:
             if attrs is None:
-                product_type = None
+                product_type: Optional[str] = None
             else:
                 try:
                     product_type = attrs["stac_discovery"]["properties"]["product:type"]
@@ -123,14 +127,15 @@ class EOContainer(EOObject):
         else:
             product_type = type
 
-        set_product_type(self, product_type)
+        self.container_type: Optional[str] = product_type
 
         self._declare_as_container()
 
     @property
-    def attrs(self) -> MutableMapping[str, Any]:
-        for prod in self.values():
-            self._add_product_to_links(prod)
+    def attrs(self) -> dict[str, Any]:
+
+        for prod in self.keys():
+            self._add_product_to_assets(prod)
         return self._attrs
 
     @attrs.setter
@@ -168,10 +173,14 @@ class EOContainer(EOObject):
         try:
             return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
-            return None
+            try:
+                # support old EOPF products
+                return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            except KeyError:
+                return None
 
     @container_type.setter
-    def container_type(self, intype: str) -> None:
+    def container_type(self, intype: Optional[str]) -> None:
         """
         Set product_type
 
@@ -179,7 +188,8 @@ class EOContainer(EOObject):
         ----------
         inversion: str
         """
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+        if intype is not None:
+            self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
     @property
     def processing_version(self) -> Optional[str]:
@@ -205,6 +215,55 @@ class EOContainer(EOObject):
         inversion: str
         """
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
+
+    @property
+    def datasize(self) -> int:
+        """
+        Compute container datasize recursively
+
+        Returns
+        -------
+        the datasize in bytes
+        """
+        total_size = 0
+        for _, v in self.items():
+            if isinstance(v, EOProduct):
+                total_size += v.datasize
+        return total_size
+
+    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
+        """Check if the product is a valid eopf container
+
+        Returns
+        -------
+        bool
+
+        See Also
+        --------
+        EOProduct.validate
+        """
+        # Mandtory lazy import for circular deps
+        from eopf.product import (
+            eo_container_validation,  # pylint: disable=import-outside-toplevel
+        )
+
+        flag, _ = eo_container_validation.is_valid_container(self, validation_mode=validation_mode)
+        return flag
+
+    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
+        """check if the product is a valid eopf container, raise an error if is not a valid one
+
+        Raises
+        ------
+        InvalidProductError
+            If the product not follow the harmonized common data model
+
+        See Also
+        --------
+        EOProduct.is_valid
+        """
+        if not self.is_valid(validation_mode=validation_mode):
+            raise InvalidProductError(f"Invalid container {self} with mode {str(validation_mode)}")
 
     def __setitem__(self, key: str, value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]) -> None:
         """
@@ -233,57 +292,53 @@ class EOContainer(EOObject):
 
         eopath = PurePosixPath(key)
 
-        try:
-            if eopath.is_absolute():
-                # do not consider root "/" as a part
-                # as it refers to self/current container
-                eopath_parts = eopath.parts[1:]
+        if eopath.is_absolute():
+            # do not consider root "/" as a part
+            # as it refers to self/current container
+            eopath_parts = eopath.parts[1:]
+        else:
+            eopath_parts = eopath.parts
+
+        if isinstance(value, (EOContainer, EOProduct)):
+            if len(eopath_parts) > 1:
+                # recursively add the EOProduct/EOContainer
+                sub_key = "/".join(eopath_parts[1:])
+                sub_obj = self[eopath_parts[0]]
+                sub_obj[sub_key] = value
+                value.parent = self
             else:
-                eopath_parts = eopath.parts
+                # add product/container to current object
+                self._prod_dict[key] = value
+                value.parent = self
+                self._add_product_to_assets(key)
 
-            if isinstance(value, (EOContainer, EOProduct)):
-                if len(eopath_parts) > 1:
-                    # recursively add the EOProduct/EOContainer
-                    sub_key = "/".join(eopath_parts[1:])
-                    sub_obj = self[eopath_parts[0]]
-                    sub_obj[sub_key] = value
-                    value.parent = self
-                else:
-                    # add product/container to current object
-                    self._prod_dict[key] = value
-                    value.parent = self
-                    self._add_product_to_links(value)
+        else:
+            # isinstance(value, (EOVariable, EOGroup)):
+            # EOVariables can not be attached to EOContainers
+            # hence, we need to discover a descendant EOProduct and attach the EOV to it
+            i = 0
+            sub_obj = self
+            while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
+                # recursively search for an EOProduct
+                sub_obj = sub_obj[eopath_parts[i]]
+                i += 1
 
-            else:
-                # isinstance(value, (EOVariable, EOGroup)):
-                # EOVariables can not be attached to EOContainers
-                # hence, we need to discover a descendant EOProduct and attach the EOV to it
-                i = 0
-                sub_obj = self
-                while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
-                    # recursively search for an EOProduct
-                    sub_obj = sub_obj[eopath_parts[i]]
-                    i += 1
+            if i == len(eopath_parts):
+                # when there is no EOProduct we can not attach the EOV
+                raise EOContainerSetitemError(
+                    "EOVariables and EOGroups can only be added to an EOProduct,"
+                    "which does not exist in the given path hierarchy {key}",
+                )
 
-                if i == len(eopath_parts):
-                    # when there is no EOProduct we can not attach the EOV
-                    raise EOContainerSetitemError(
-                        "EOVariables and EOGroups can only be added to an EOProduct,"
-                        "which does not exist in the given path hierarchy {key}",
-                    )
-
-                # attach the EOV to the EOP
-                eoproduct_path = "/".join(eopath_parts[i:])
-                sub_obj[eoproduct_path] = value
-
-        except Exception as err:
-            raise EOContainerSetitemError(f"EOContainer setitem error: {err}")
+            # attach the EOV to the EOP
+            eoproduct_path = "/".join(eopath_parts[i:])
+            sub_obj[eoproduct_path] = value
 
     def __getitem__(self, item: str) -> Union["EOProduct", "EOContainer"]:
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
-        self._remove_product_to_links(self._prod_dict[key])
+        self._remove_product_from_assets(key)
         del self._prod_dict[key]
 
     def __iter__(self) -> Iterator["str"]:
@@ -298,7 +353,7 @@ class EOContainer(EOObject):
             return False
 
         # Check if the two EOContainer have the same structure
-        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+        if sorted(list(self.keys())) != sorted(list(other.keys())):
             return False
 
         # Compare the two EOContainer attributes
@@ -324,7 +379,7 @@ class EOContainer(EOObject):
         new_instance: EOContainer = EOContainer(
             self.name,
             copy.deepcopy(self.attrs),
-            self.type if self.type is not None else "",
+            self.container_type if self.container_type is not None else "",
         )
         for k, v in self._prod_dict.items():
             new_instance[k] = copy.deepcopy(v)
@@ -360,6 +415,21 @@ class EOContainer(EOObject):
         level: int,
         detailed: bool,
     ) -> None:
+        """
+        print tree structure of the container in he buffer
+
+        Parameters
+        ----------
+        buffer
+        obj
+        continues
+        level
+        detailed
+
+        Returns
+        -------
+
+        """
         if isinstance(obj, tuple):
             cont = obj[1]
         else:
@@ -367,103 +437,30 @@ class EOContainer(EOObject):
         if not isinstance(cont, EOContainer):
             return
 
-        fill, pre = EOObject._compute_tree_indents(continues)
+        _, pre = EOObject._compute_tree_indents(continues)
         buffer.append(f"{pre}Container({cont.name})")
         level += 1
         for var, last in is_last(cont.values()):
             var._print_tree_structure(buffer, var, continues + (not last,), level, detailed)
 
     def items(self) -> ItemsView[str, "EOProduct" | Self]:
-        yield from self._prod_dict.items()
+        return cast(ItemsView[str, EOProduct | Self], self._prod_dict.items())
 
     def keys(self) -> KeysView[str]:
-        yield from self._prod_dict.keys()
+        return self._prod_dict.keys()
 
     def values(self) -> ValuesView["EOProduct" | Self]:
-        yield from self._prod_dict.values()
-
-    def validate(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> None:
-        for pro in self._prod_dict.items():
-            pro[1].validate(validation_mode=validation_mode)
+        return cast(ValuesView[EOProduct | Self], self._prod_dict.values())
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
-        get the default filename using the convention :
-        - Take product:type or internal product_type (8 characters, see #97)
-        - Add "_"
-        - Take start_datetime as YYYYMMDDTHHMMSS
-        - Add "_"
-        - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
-        - Add "_"
-        - Take the last character of "platform"  (A or B)
-        - Take sat:relative_orbit (between 000 and 999)
-        - Add "_"
-        - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-        - Generate CRC on 3 characters
-        If mission specific provided :
-        - Add "_"
-        - Add <mission_specific>
+        See eopf.product.conveniences.get_default_file_name_no_extension
         """
-        _req_attr_in_properties = [
-            "start_datetime",
-            "end_datetime",
-            "platform",
-            "sat:relative_orbit",
-            "product:timeliness_category",
-            "product:timeliness",
-        ]
-        filename = ""
-        # get the properties attribute dict
-        attributes_dict: MutableMapping[str, Any] = self.attrs
-        if "stac_discovery" not in attributes_dict:
-            raise StoreMissingAttr("Missing [stac_discovery] in attributes")
-        if "properties" not in attributes_dict["stac_discovery"]:
-            raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
-        attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
-        for attrib in _req_attr_in_properties:
-            if attrib not in attributes_dict_properties:
-                raise StoreMissingAttr(
-                    f"Missing one required property in product to generate default filename : {attrib}",
-                )
-        # get the product type
-        type = attributes_dict["stac_discovery"]["properties"]["product:type"]
-        if type is None:
-            raise StoreMissingAttr("Missing product type and product:type attributes")
-        else:
-            product_type: str = type
-        start_datetime = attributes_dict_properties["start_datetime"]
-        start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
-            date_utils.get_datetime_from_utc(start_datetime),
-        )
-        end_datetime = attributes_dict_properties["end_datetime"]
-        duration_in_second = int(
-            (
-                date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
-            ).total_seconds(),
-        )
-        platform_unit = attributes_dict_properties["platform"][-1]
-        relative_orbit = attributes_dict_properties["sat:relative_orbit"]
-        timeline_tag = "X"
-        if attributes_dict_properties["product:timeliness_category"] in ["NR", "NRT", "NRT-3h"]:
-            timeline_tag = "T"
-        elif attributes_dict_properties["product:timeliness_category"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
-            timeline_tag = "_"
-        elif attributes_dict_properties["product:timeliness_category"] in ["NTC", "NT"]:
-            timeline_tag = "S"
-        else:
-            raise StoreMissingAttr("Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC")
-        crc = np.random.randint(100, 999, 1)[0]
-        if mission_specific is not None:
-            mission_specific = f"_{mission_specific}"
-        elif self.mission_specific is not None:
-            mission_specific = f"_{self.mission_specific}"
-        else:
-            mission_specific = ""
-        filename = (
-            f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
-            f"{timeline_tag}{crc}{mission_specific}"
-        )
-        return filename
+        if mission_specific is None and self.mission_specific is not None:
+            mission_specific = self.mission_specific
+        if self.container_type is None:
+            raise InvalidProductError("Container Type is mandatory to request the default filename")
+        return get_default_file_name_no_extension(self.container_type, self.attrs, mission_specific=mission_specific)
 
     def export_dask_graph(self, folder: AnyPath) -> None:
         for v in self:
@@ -480,16 +477,15 @@ class EOContainer(EOObject):
         return self.parent is None
 
     def _declare_as_container(self) -> None:
-        self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
-        self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOCONTAINER_CATEGORY)
+        self._attrs.setdefault("stac_discovery", {}).setdefault("links", [])
+        self._attrs.setdefault("other_metadata", {}).setdefault(EOPF_CATEGORY_ATTR, EOCONTAINER_CATEGORY)
 
-    def _add_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
-        link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
-        if prod.name not in link_list:
-            link_list.append(prod.name)
+    def _add_product_to_assets(self, prod_name: str) -> None:
+        assets_dict = self._attrs.setdefault("stac_discovery", {}).setdefault("assets", {})
+        assets_dict[prod_name] = {"href": prod_name}
 
-    def _remove_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
-        self._attrs.setdefault("stac_discovery", dict()).setdefault("links", []).remove(prod.name)
+    def _remove_product_from_assets(self, prod_name: str) -> None:
+        self._attrs.setdefault("stac_discovery", {}).setdefault("assets", {}).pop(prod_name)
 
     @staticmethod
     def is_container(objwithattr: Any) -> "bool":

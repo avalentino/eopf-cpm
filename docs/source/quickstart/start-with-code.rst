@@ -8,6 +8,8 @@ Let's now start to use the basic functionalities of eopf-cpm:
 
 The main steps are:
 
+#. Setup your configuration
+
 #. Create your first product (:py:class:`~eopf.product.eo_product.EOProduct`) and fill it with groups
    (:py:class:`~eopf.product.eo_group.EOGroup`) and variables (:py:class:`~eopf.product.eo_variable.EOVariable`)
 
@@ -21,6 +23,17 @@ The main steps are:
 
 #. Use an existing processor with your product
 
+Setup the configuration
+-------------------------
+
+Before anything let's setup the various cpm :
+
+.. jupyter-execute::
+
+   from eopf import EOConfiguration
+
+   EOConfiguration().logging__level = "DEBUG"
+   EOConfiguration().logging__dask_level = "DEBUG"
 
 Create your first product
 -------------------------
@@ -212,7 +225,7 @@ Update an existing zarr product
                                                     )
 
 Append to an existing zarr product
---------------------------------
+----------------------------------
 
 - Let's now open the ``zarr`` product you have just written in append mode.
   Specify the right url (path to your product) and the right store to use (here EOZarrStore).
@@ -261,6 +274,15 @@ Open a legacy product
          safe_eoproduct = st.load()
          # You can now read and use you product
          safe_eoproduct.tree()
+
+.. warning::
+      The EOSafeStore supports opening legacy SAFE/SEN3 from local and remote s3 storage for Sentinel-1 and Sentinel-3 products. However, for Sentinel-2
+      we only support local storage. Thus, the user will need to retrieve to local storage the Sentinel-2 products before opening them.
+
+.. warning::
+      The EOSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
+      opening them with the EOSafeStore.
+
 
 - You can then write it to zarr as seen previously
 

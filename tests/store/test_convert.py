@@ -21,6 +21,11 @@ from eopf import EOSafeStore, EOZarrStore, convert
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+)
 
 
 @pytest.mark.unit
@@ -38,6 +43,25 @@ def test_convert(
 ):
     convert(input_path, os.path.join(OUTPUT_DIR, "convert"))
     products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert")).glob(glob_pattern)
+    assert len(products) > 0
+    measurements = products[0].glob("measurements")
+    assert len(measurements) == 1
+    products[0].rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_convert_s3(
+    OUTPUT_DIR: str,
+):
+    input_path = AnyPath(
+        f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
+        f"/S3B_OL_1_ERR____20230506T015316_20230506T0156"
+        f"16_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3",
+        **S3_CONFIG_REAL,
+    )
+    convert(input_path, os.path.join(OUTPUT_DIR, "convert_s3"))
+    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert_s3")).glob("S03OLCERR*")
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1

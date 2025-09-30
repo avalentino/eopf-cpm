@@ -1579,7 +1579,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_surface_temperature_tp"
+            "short_name": "sea_surface_temperature_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sea_ice_fraction_tp",
@@ -1616,7 +1617,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_ice_fraction_tp"
+            "short_name": "sea_ice_fraction_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/u_wind_tp",
@@ -1656,7 +1658,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "u_wind_tp"
+            "short_name": "u_wind_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/v_wind_tp",
@@ -1696,7 +1699,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "v_wind_tp"
+            "short_name": "v_wind_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sensible_heat_tp",
@@ -1727,7 +1731,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sensible_heat_tp"
+            "short_name": "sensible_heat_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/latent_heat_tp",
@@ -1758,7 +1763,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "latent_heat_tp"
+            "short_name": "latent_heat_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/solar_radiation_tp",
@@ -1789,7 +1795,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "solar_radiation_tp"
+            "short_name": "solar_radiation_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/thermal_radiation_tp",
@@ -1820,7 +1827,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "thermal_radiation_tp"
+            "short_name": "thermal_radiation_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/temperature_profile_tp",
@@ -1860,7 +1868,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_profile_tp"
+            "short_name": "temperature_profile_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/specific_humidity_tp",
@@ -1900,7 +1909,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "specific_humidity_tp"
+            "short_name": "specific_humidity_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_column_water_vapour_tp",
@@ -1938,7 +1948,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_column_water_vapour_tp"
+            "short_name": "total_column_water_vapour_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/surface_pressure_tp",
@@ -1976,7 +1987,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "surface_pressure_tp"
+            "short_name": "surface_pressure_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/east_west_stress_tp",
@@ -2007,7 +2019,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "east_west_stress_tp"
+            "short_name": "east_west_stress_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/north_south_stress_tp",
@@ -2038,7 +2051,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "north_south_stress_tp"
+            "short_name": "north_south_stress_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/cloud_fraction_tp",
@@ -2075,7 +2089,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "cloud_fraction_tp"
+            "short_name": "cloud_fraction_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/soil_wetness_tp",
@@ -2113,7 +2128,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "soil_wetness_tp"
+            "short_name": "soil_wetness_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/temperature_tp",
@@ -2154,7 +2170,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_tp"
+            "short_name": "temperature_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/dew_point_tp",
@@ -2195,7 +2212,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "dew_point_tp"
+            "short_name": "dew_point_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/skin_temperature_tp",
@@ -2233,7 +2251,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "skin_temperature_tp"
+            "short_name": "skin_temperature_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/snow_depth_tp",
@@ -2271,7 +2290,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "snow_depth_tp"
+            "short_name": "snow_depth_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_column_ozone_tp",
@@ -2309,7 +2329,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_column_ozone_tp"
+            "short_name": "total_column_ozone_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/snow_albedo_tp",
@@ -2346,7 +2367,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "snow_albedo_tp"
+            "short_name": "snow_albedo_tp",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/time/anadir/time_stamp",
@@ -4811,6 +4833,7 @@
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
             "processing:level": "Text(L2)",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "proj:shape": [
                 {

@@ -447,7 +447,7 @@ def test_any_path_remote(path, auto_zip, exists, isfile, isdir, size, iscompress
     Unit test for AnyPath wrapper functions
     """
 
-    full_path = os.path.join("s3://", "cpm-input", "cpm", "unit_test_data", path)
+    full_path = os.path.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", path)
     path_obj = AnyPath(full_path, auto_open_archives=auto_zip, **S3_CONFIG_REAL)
     assert path_obj.exists() == exists
     assert path_obj.isfile() == isfile
@@ -470,9 +470,7 @@ def test_any_path_glob_remote():
     Unit test for AnyPath.glob() on remote filesystem
     """
 
-    protocol = "s3://"
-
-    full_path = os.path.join(protocol, "cpm-input", "cpm", "unit_test_data", SAMPLE_OL_1_EFR)
+    full_path = os.path.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR)
     path_obj = AnyPath(full_path, **S3_CONFIG_REAL)
 
     results = path_obj.glob("Oa12_*.nc")
@@ -754,8 +752,8 @@ def test_any_path_info(EMBEDED_TEST_DATA_FOLDER):
         ("s3://bucket/data", {}, ["s3"]),
         ("s3:bucket/data", {}, ["s3"]),
         ("EMBEDED_TEST_DATA_FOLDER/OLCI_COG_light.zip", {}, ["zip", "local"]),
-        (osp.join("s3://cpm-input/cpm/unit_test_data", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
-        (osp.join("zip::s3://cpm-input/cpm/unit_test_data", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
+        (osp.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
+        (osp.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
     ],
     ids=["file", "s3", "s3_short", "zip", "zip_s3", "zip::s3"],
 )

@@ -320,11 +320,11 @@ class EOZarrAccessor(EOAccessor):
                         fill_value=fill_value,
                     )
                     zarr_data.attrs.put(convert_to_native_python_type(value.attrs))
-                    zarr.save(zarr_path, zarr_data)
+                    zarr.save(zarr_path.to_zarr_store(), zarr_data)
                 else:
                     self.write_attrs(key, value.attrs)
                     delayed_val = dask_array.to_zarr(
-                        self.url,
+                        self.url.to_zarr_store(),
                         component=key,
                         fill_value=fill_value,
                         **self._dask_kwargs,

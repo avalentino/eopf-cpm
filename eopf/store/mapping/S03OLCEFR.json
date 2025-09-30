@@ -3128,7 +3128,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "atmospheric_temperature_profile"
+            "short_name": "atmospheric_temperature_profile",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/horizontal_wind",
@@ -3173,7 +3174,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "horizontal_wind"
+            "short_name": "horizontal_wind",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/humidity",
@@ -3205,7 +3207,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "humidity"
+            "short_name": "humidity",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sea_level_pressure",
@@ -3237,7 +3240,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_level_pressure"
+            "short_name": "sea_level_pressure",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_columnar_water_vapour",
@@ -3269,7 +3273,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_columnar_water_vapour"
+            "short_name": "total_columnar_water_vapour",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_ozone",
@@ -3301,7 +3306,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_ozone"
+            "short_name": "total_ozone",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/instrument/fwhm",
@@ -3574,7 +3580,7 @@
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:level": "Text(L1)",
             "bands": [

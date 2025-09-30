@@ -6349,12 +6349,8 @@
                         "time_01"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6375,12 +6371,8 @@
                         "time_01"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6401,12 +6393,8 @@
                         "time_01"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6427,12 +6415,8 @@
                         "time_20_c"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6453,12 +6437,8 @@
                         "time_20_c"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6479,12 +6459,8 @@
                         "time_20_c"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6505,12 +6481,8 @@
                         "time_20_c"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6531,12 +6503,8 @@
                         "time_20_c"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6557,12 +6525,8 @@
                         "time_20_c"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6583,12 +6547,8 @@
                         "time_20_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6609,12 +6569,8 @@
                         "time_20_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6635,12 +6591,8 @@
                         "time_20_ku"
                     ]
                 },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
-                    "dtype": "<i4",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"

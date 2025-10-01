@@ -25,7 +25,7 @@ variables:
   TESTS: tests
   REPORTS: .reports
   # SonarQube
-  SQ_PROJECTKEY: eopf-cpm
+  SQ_PROJECTKEY: 'cpm_eopf-cpm_91b18fca-8f3c-4e22-948e-b1094333e6da'
   SQ_PROJECTNAME: 'EOPF CPM'
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
@@ -281,6 +281,14 @@ docs-cov:
     paths:
       - docstrcov.svg
   allow_failure: true
+
+docs-check:
+  stage: test
+  before_script:
+    - pip install .[doc-check]
+  script:
+    - rstcheck -r docs/source/PSFD/
+  allow_failure: false
 
 complexity:
   stage: test
@@ -580,7 +588,7 @@ sonar-job:
       sonar-scanner -X
       -Dsonar.qualitygate.wait=true
       -Dsonar.host.url=${SQ_URL}
-      -Dsonar.login=${SQ_LOGIN}
+      -Dsonar.token=${SQ_TOKEN}
       -Dsonar.projectKey=${SQ_PROJECTKEY}
       -Dsonar.projectName="${SQ_PROJECTNAME}"
       -Dsonar.links.homepage=${CI_PROJECT_URL}
@@ -591,7 +599,7 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.10
+      -Dsonar.python.version=3.11
       -Dsonar.python.pylint.reportPaths="pylint-report.txt"
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"

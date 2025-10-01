@@ -205,9 +205,7 @@ class EOProduct(EOGroup):
             other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-            exclude_paths=[
-                "root['stac_discovery']['id']",
-            ],
+            exclude_paths=["root['stac_discovery']['id']", "root['processing_history']"],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -829,5 +827,9 @@ class EOProduct(EOGroup):
             for var_name in obj.variables:
                 if var_name not in obj.coords:
                     variable = obj[var_name]
-                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
+                    eoproduct[obj.path][var_name] = EOVariable(  # type: ignore
+                        name=var_name,
+                        data=variable,
+                        attrs=obj[var_name].attrs,
+                    )
         return eoproduct

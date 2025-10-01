@@ -76,12 +76,17 @@ EOConfiguration().register_requested_parameter(
     default_value=True,
     description="Obfuscate or not the sensitive elements : password;usernam etc",
 )
-
 EOConfiguration().register_requested_parameter(
     "logging__load_default",
     param_is_optional=True,
     default_value=False,
     description="Load the default logging config",
+)
+EOConfiguration().register_requested_parameter(
+    "logging__disable_existing_loggers",
+    param_is_optional=True,
+    default_value=True,
+    description="Disable existing loggers before setting up, same default as per dictConfig",
 )
 
 
@@ -119,7 +124,7 @@ def obfuscate_passwords(text: str, mask: str = "****") -> str:
 
 
 class EOLogging:
-    """A factory generating Python Logger based on given configuration"""
+    """A factory singleton generating Python Logger based on given configuration"""
 
     DEFAULT_LOG_FORMAT = "%(asctime)s - %(name)s : [%(levelname)s] %(module)s : %(funcName)s :: %(message)s"
     DEFAULT_LOG_LEVEL = logging.INFO
@@ -390,6 +395,9 @@ class EOLogging:
         """
 
         try:
+            # Default to not disable existing loggers. Loggers are removed by us if logger__disable_existing_loggers
+            # EOConfiguration is set
+            cfg.setdefault("disable_existing_loggers", EOConfiguration().logging__disable_existing_loggers)
             dictConfig(cfg)
         except Exception as e:
             raise LoggingDictConfigurationIsNotValid(f"Invalid configuration, reason: {e}") from e

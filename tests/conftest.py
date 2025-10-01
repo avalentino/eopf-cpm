@@ -25,6 +25,7 @@ from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -122,9 +123,9 @@ def EMBEDED_TEST_DATA_FOLDER():
 
 
 @pytest.fixture(scope="session")
-def S01SIWGRH_MAPPING(MAPPING_FOLDER: str):
+def S01SIWGRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S01SIWGRH.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWGRD.json")
 
 
 @pytest.fixture(scope="session")
@@ -461,6 +462,13 @@ def S3_L0_SL_ZARR(request):
 
 
 # ############# S1 ##############
+@pytest.fixture
+def FAKE_S1_IW_SLC(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S1A_IW_SLC__1SDV_20240926T060410_20240926T060432_055832_06D2A3_30C8.SAFE",
+    )
 
 
 @glob_fixture("S1?*_GRD?_1*.SAFE")
@@ -524,6 +532,15 @@ def S1_SM_OCN_ZIP(request):
 
 
 # ############# S2 ##############
+@pytest.fixture
+def FAKE_S2_MSIL0(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(
+        EMBEDED_TEST_DATA_FOLDER,
+        "FAKE",
+        "S2B_OPER_MSI_L0__DS_2BPS_20221223T230531_S20221223T220352_N05.09",
+    )
+
+
 @glob_fixture("S2*_MSIL1C*.SAFE")
 def S2_MSIL1C(request):
     """Path to a S2 MSIL1C LEVEL 1 product"""
@@ -1032,6 +1049,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     data = FILL_YAML(
@@ -1252,7 +1270,9 @@ def dask_context_processes(
         cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
     ) as ctx:
         print(f"DASK Context : {ctx}")
+        print_dask_client_cluster_info(ctx.client)
         yield ctx
+
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
 
@@ -1609,6 +1629,7 @@ def fake_template_product():
             "processing:version": "1.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "product:timeliness": "PT1H30M",
+            "product:timeliness_category": "NRT",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",

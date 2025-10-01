@@ -26,12 +26,11 @@ from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 import cloudpickle
 import dask.config
+import distributed
 import psutil
 from dask.distributed import Client
 from dask.system import CPU_COUNT
 from dask.utils import parse_bytes
-from dask_gateway import GatewayCluster
-from dask_gateway.client import ClusterStatus
 from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
@@ -322,6 +321,9 @@ class DaskContext:
             from dask_gateway.auth import (
                 get_auth,  # pylint: disable=import-outside-toplevel
             )
+            from dask_gateway.client import (
+                ClusterStatus,  # pylint: disable=import-outside-toplevel
+            )
 
             # setup gateway Auth
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
@@ -387,7 +389,7 @@ class DaskContext:
 
     def _scale_gateway_cluster(
         self,
-        cluster: GatewayCluster,
+        cluster: distributed.SpecCluster,
         n_workers: int | dict[str, Any],
     ) -> None:
         """

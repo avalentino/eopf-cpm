@@ -173,7 +173,9 @@ class EOQCProcessor:
         """
         data_type = eo_object.product_type if isinstance(eo_object, EOProduct) else eo_object.container_type
         if not data_type:
-            raise InvalidProductError(f"Missing product/container type in product {eo_object.name}")
+            if isinstance(eo_object, EOProduct):
+                raise InvalidProductError(f"Missing product type in product {sub_path} /{eo_object.name}")
+            raise InvalidProductError(f"Missing container type in container {sub_path} / {eo_object.name}")
         qc_config = self._qc_config_builder.get_qc_config(data_type, self._qc_parameters)
 
         # Dict of qc_id:qc_results

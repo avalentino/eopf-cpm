@@ -23,7 +23,7 @@ from typing import Any, List, Optional
 
 import click
 
-from eopf import EOContainer, EOZarrStore, OpeningMode, __version__
+from eopf import EOZarrStore, OpeningMode, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath
 from eopf.logging import EOLogging
@@ -108,9 +108,6 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
             report_path=output_report,
         )
         inproduct = EOZarrStore(url=product_path).load()
-        if isinstance(inproduct, EOContainer):
-            logger.error("Can't check an EOContainer")
-            return 1
         eoqc_processor.check(inproduct)
         if output_product is not None:
             with EOZarrStore(url=output_product).open(mode=OpeningMode.CREATE) as store:

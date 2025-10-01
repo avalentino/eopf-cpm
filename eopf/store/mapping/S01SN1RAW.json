@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "TODO",
+        "filename_pattern": "S1[A-D]_N1_RAW__0S.*SAFE|S01SN1RAW.*",
         "product_type": "S01SN1RAW",
         "processing_version": "2025"
     },

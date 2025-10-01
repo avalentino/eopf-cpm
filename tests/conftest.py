@@ -275,9 +275,9 @@ def S03AHRL1B_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S03AHRL2H_MAPPING(MAPPING_FOLDER: str):
+def S03ALTL2H_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S03AHRL2H.json")
+    return os.path.join(MAPPING_FOLDER, "S03ALTL2H.json")
 
 
 @pytest.fixture

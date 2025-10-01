@@ -1536,7 +1536,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "sas ssb data field"
+                            "SAR antenna subsystem setting selector bus data field"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2438,7 +2438,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "sas ssb data field"
+                            "SAR antenna subsystem setting selector bus data field"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3340,7 +3340,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "sas ssb data field"
+                            "SAR antenna subsystem setting selector bus data field"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",

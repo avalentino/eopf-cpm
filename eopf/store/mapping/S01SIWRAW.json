@@ -1323,7 +1323,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "crc error flag indicating detection of crc error in packet vh"
+                            "crc error flag indicating detection of crc error in packet"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",

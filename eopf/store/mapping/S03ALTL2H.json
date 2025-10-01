@@ -10,7 +10,7 @@
     },
     "data_mapping": [
         {
-            "short_name": "acq_stat",
+            "short_name": "acq_stat_20_c",
             "target_path": "/conditions/20_c/acq_stat",
             "source_path": "enhanced_measurement.nc:acq_stat_20_c",
             "accessor_id": "netcdf",
@@ -37,7 +37,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "acq_stat",
+            "short_name": "acq_stat_20_ku",
             "target_path": "/conditions/20_ku/acq_stat",
             "source_path": "enhanced_measurement.nc:acq_stat_20_ku",
             "accessor_id": "netcdf",
@@ -64,7 +64,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "agc",
+            "short_name": "agc_20_c",
             "target_path": "/conditions/20_c/agc",
             "source_path": "enhanced_measurement.nc:agc_20_c",
             "accessor_id": "netcdf",
@@ -92,7 +92,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "agc",
+            "short_name": "agc_20_ku",
             "target_path": "/conditions/20_ku/agc",
             "source_path": "enhanced_measurement.nc:agc_20_ku",
             "accessor_id": "netcdf",
@@ -120,7 +120,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "agc",
+            "short_name": "agc_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/agc",
             "source_path": "enhanced_measurement.nc:agc_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -148,7 +148,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "agc_cor",
+            "short_name": "agc_cor_20_c",
             "target_path": "/conditions/20_c/agc_cor",
             "source_path": "enhanced_measurement.nc:agc_cor_20_c",
             "accessor_id": "netcdf",
@@ -176,7 +176,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "agc_cor",
+            "short_name": "agc_cor_20_ku",
             "target_path": "/conditions/20_ku/agc_cor",
             "source_path": "enhanced_measurement.nc:agc_cor_20_ku",
             "accessor_id": "netcdf",
@@ -204,7 +204,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "agc_cor",
+            "short_name": "agc_cor_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/agc_cor",
             "source_path": "enhanced_measurement.nc:agc_cor_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -232,7 +232,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "agc_qual",
+            "short_name": "agc_qual_20_c",
             "target_path": "/quality/20_c/agc_qual",
             "source_path": "enhanced_measurement.nc:agc_qual_20_c",
             "accessor_id": "netcdf",
@@ -259,7 +259,7 @@
             "coords_namespace": "quality_20_c"
         },
         {
-            "short_name": "agc_qual",
+            "short_name": "agc_qual_20_ku",
             "target_path": "/quality/20_ku/agc_qual",
             "source_path": "enhanced_measurement.nc:agc_qual_20_ku",
             "accessor_id": "netcdf",
@@ -286,7 +286,7 @@
             "coords_namespace": "quality_20_ku"
         },
         {
-            "short_name": "agc_qual",
+            "short_name": "agc_qual_20_plrm_ku",
             "target_path": "/quality/20_plrm_ku/agc_qual",
             "source_path": "enhanced_measurement.nc:agc_qual_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -313,7 +313,7 @@
             "coords_namespace": "quality_20_plrm_ku"
         },
         {
-            "short_name": "alt",
+            "short_name": "alt_20_c",
             "target_path": "/conditions/20_c/alt",
             "source_path": "enhanced_measurement.nc:alt_20_c",
             "accessor_id": "netcdf",
@@ -342,7 +342,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "alt",
+            "short_name": "alt_20_ku",
             "target_path": "/conditions/20_ku/alt",
             "source_path": "enhanced_measurement.nc:alt_20_ku",
             "accessor_id": "netcdf",
@@ -371,7 +371,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "amplitude_water",
+            "short_name": "amplitude_water_20_c",
             "target_path": "/conditions/20_c/amplitude_water",
             "source_path": "enhanced_measurement.nc:amplitude_water_20_c",
             "accessor_id": "netcdf",
@@ -399,7 +399,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "amplitude_water",
+            "short_name": "amplitude_water_20_ku",
             "target_path": "/conditions/20_ku/amplitude_water",
             "source_path": "enhanced_measurement.nc:amplitude_water_20_ku",
             "accessor_id": "netcdf",
@@ -427,7 +427,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "amplitude_water",
+            "short_name": "amplitude_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/amplitude_water",
             "source_path": "enhanced_measurement.nc:amplitude_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -454,7 +454,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "angle_coast",
+            "short_name": "angle_coast_20_ku",
             "target_path": "/conditions/20_ku/angle_coast",
             "source_path": "enhanced_measurement.nc:angle_coast_20_ku",
             "accessor_id": "netcdf",
@@ -482,7 +482,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "atm_cor_sig0_01_c",
+            "short_name": "atm_cor_sig0_01_c_01",
             "target_path": "/conditions/01/atm_cor_sig0_01_c",
             "source_path": "enhanced_measurement.nc:atm_cor_sig0_01_c",
             "accessor_id": "netcdf",
@@ -510,7 +510,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "atm_cor_sig0_01_ku",
+            "short_name": "atm_cor_sig0_01_ku_01",
             "target_path": "/conditions/01/atm_cor_sig0_01_ku",
             "source_path": "enhanced_measurement.nc:atm_cor_sig0_01_ku",
             "accessor_id": "netcdf",
@@ -538,7 +538,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "atm_cor_sig0_01_plrm_ku",
+            "short_name": "atm_cor_sig0_01_plrm_ku_01",
             "target_path": "/conditions/01/atm_cor_sig0_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:atm_cor_sig0_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -566,7 +566,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "beam_ang_stack",
+            "short_name": "beam_ang_stack_20_ku",
             "target_path": "/conditions/20_ku/beam_ang_stack",
             "source_path": "enhanced_measurement.nc:beam_ang_stack_20_ku",
             "accessor_id": "netcdf",
@@ -596,7 +596,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "beam_form",
+            "short_name": "beam_form_20_ku",
             "target_path": "/conditions/20_ku/beam_form",
             "source_path": "enhanced_measurement.nc:beam_form_20_ku",
             "accessor_id": "netcdf",
@@ -624,7 +624,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "cl_gain",
+            "short_name": "cl_gain_20_c",
             "target_path": "/conditions/20_c/cl_gain",
             "source_path": "enhanced_measurement.nc:cl_gain_20_c",
             "accessor_id": "netcdf",
@@ -651,7 +651,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "cl_gain",
+            "short_name": "cl_gain_20_ku",
             "target_path": "/conditions/20_ku/cl_gain",
             "source_path": "enhanced_measurement.nc:cl_gain_20_ku",
             "accessor_id": "netcdf",
@@ -678,7 +678,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "climato_use_flag_01_ku",
+            "short_name": "climato_use_flag_01_ku_01",
             "target_path": "/conditions/01/climato_use_flag_01_ku",
             "source_path": "enhanced_measurement.nc:climato_use_flag_01_ku",
             "accessor_id": "netcdf",
@@ -705,7 +705,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "climato_use_flag_01_plrm_ku",
+            "short_name": "climato_use_flag_01_plrm_ku_01",
             "target_path": "/conditions/01/climato_use_flag_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:climato_use_flag_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -732,7 +732,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "cog_cor_01",
+            "short_name": "cog_cor_01_01",
             "target_path": "/conditions/01/cog_cor_01",
             "source_path": "enhanced_measurement.nc:cog_cor_01",
             "accessor_id": "netcdf",
@@ -760,7 +760,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "comp_wet_tropo_cor_01_ku",
+            "short_name": "comp_wet_tropo_cor_01_ku_01",
             "target_path": "/conditions/01/comp_wet_tropo_cor_01_ku",
             "source_path": "enhanced_measurement.nc:comp_wet_tropo_cor_01_ku",
             "accessor_id": "netcdf",
@@ -789,7 +789,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "comp_wet_tropo_cor_01_plrm_ku",
+            "short_name": "comp_wet_tropo_cor_01_plrm_ku_01",
             "target_path": "/conditions/01/comp_wet_tropo_cor_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:comp_wet_tropo_cor_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -818,7 +818,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "corrected_off_nadir_angle_wf_water_01_ku",
+            "short_name": "corrected_off_nadir_angle_wf_water_01_ku_01",
             "target_path": "/conditions/01/corrected_off_nadir_angle_wf_water_01_ku",
             "source_path": "enhanced_measurement.nc:corrected_off_nadir_angle_wf_water_01_ku",
             "accessor_id": "netcdf",
@@ -847,7 +847,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "corrected_off_nadir_angle_wf_water_01_plrm_ku",
+            "short_name": "corrected_off_nadir_angle_wf_water_01_plrm_ku_01",
             "target_path": "/conditions/01/corrected_off_nadir_angle_wf_water_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:corrected_off_nadir_angle_wf_water_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -876,7 +876,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "dem_eeprom",
+            "short_name": "dem_eeprom_20_c",
             "target_path": "/conditions/20_c/dem_eeprom",
             "source_path": "enhanced_measurement.nc:dem_eeprom_20_c",
             "accessor_id": "netcdf",
@@ -903,7 +903,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "dem_eeprom",
+            "short_name": "dem_eeprom_20_ku",
             "target_path": "/conditions/20_ku/dem_eeprom",
             "source_path": "enhanced_measurement.nc:dem_eeprom_20_ku",
             "accessor_id": "netcdf",
@@ -930,7 +930,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "dist_coast",
+            "short_name": "dist_coast_20_ku",
             "target_path": "/conditions/20_ku/dist_coast",
             "source_path": "enhanced_measurement.nc:dist_coast_20_ku",
             "accessor_id": "netcdf",
@@ -956,7 +956,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "dop_cor",
+            "short_name": "dop_cor_20_c",
             "target_path": "/conditions/20_c/dop_cor",
             "source_path": "enhanced_measurement.nc:dop_cor_20_c",
             "accessor_id": "netcdf",
@@ -984,7 +984,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "dop_cor",
+            "short_name": "dop_cor_20_ku",
             "target_path": "/conditions/20_ku/dop_cor",
             "source_path": "enhanced_measurement.nc:dop_cor_20_ku",
             "accessor_id": "netcdf",
@@ -1012,7 +1012,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "dop_cor",
+            "short_name": "dop_cor_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/dop_cor",
             "source_path": "enhanced_measurement.nc:dop_cor_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -1072,7 +1072,7 @@
             }
         },
         {
-            "short_name": "elevation_ocog",
+            "short_name": "elevation_ocog_20_ku",
             "target_path": "/measurements/20_ku/elevation_ocog",
             "source_path": "enhanced_measurement.nc:elevation_ocog_20_ku",
             "accessor_id": "netcdf",
@@ -1100,7 +1100,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "epoch_water",
+            "short_name": "epoch_water_20_c",
             "target_path": "/conditions/20_c/epoch_water",
             "source_path": "enhanced_measurement.nc:epoch_water_20_c",
             "accessor_id": "netcdf",
@@ -1128,7 +1128,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "epoch_water",
+            "short_name": "epoch_water_20_ku",
             "target_path": "/conditions/20_ku/epoch_water",
             "source_path": "enhanced_measurement.nc:epoch_water_20_ku",
             "accessor_id": "netcdf",
@@ -1156,7 +1156,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "epoch_water",
+            "short_name": "epoch_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/epoch_water",
             "source_path": "enhanced_measurement.nc:epoch_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -1184,7 +1184,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "first_year_ice_class_01_ku",
+            "short_name": "first_year_ice_class_01_ku_01",
             "target_path": "/measurements/01/first_year_ice_class_01_ku",
             "source_path": "enhanced_measurement.nc:first_year_ice_class_01_ku",
             "accessor_id": "netcdf",
@@ -1211,7 +1211,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "first_year_ice_class_01_plrm_ku",
+            "short_name": "first_year_ice_class_01_plrm_ku_01",
             "target_path": "/measurements/01/first_year_ice_class_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:first_year_ice_class_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -1238,7 +1238,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "flag_man_plane",
+            "short_name": "flag_man_plane_20_c",
             "target_path": "/conditions/20_c/flag_man_plane",
             "source_path": "enhanced_measurement.nc:flag_man_plane_20_c",
             "accessor_id": "netcdf",
@@ -1265,7 +1265,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "flag_man_plane",
+            "short_name": "flag_man_plane_20_ku",
             "target_path": "/conditions/20_ku/flag_man_plane",
             "source_path": "enhanced_measurement.nc:flag_man_plane_20_ku",
             "accessor_id": "netcdf",
@@ -1292,7 +1292,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "flag_man_pres",
+            "short_name": "flag_man_pres_20_c",
             "target_path": "/conditions/20_c/flag_man_pres",
             "source_path": "enhanced_measurement.nc:flag_man_pres_20_c",
             "accessor_id": "netcdf",
@@ -1319,7 +1319,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "flag_man_pres",
+            "short_name": "flag_man_pres_20_ku",
             "target_path": "/conditions/20_ku/flag_man_pres",
             "source_path": "enhanced_measurement.nc:flag_man_pres_20_ku",
             "accessor_id": "netcdf",
@@ -1346,7 +1346,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "flag_man_thrust",
+            "short_name": "flag_man_thrust_20_c",
             "target_path": "/conditions/20_c/flag_man_thrust",
             "source_path": "enhanced_measurement.nc:flag_man_thrust_20_c",
             "accessor_id": "netcdf",
@@ -1373,7 +1373,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "flag_man_thrust",
+            "short_name": "flag_man_thrust_20_ku",
             "target_path": "/conditions/20_ku/flag_man_thrust",
             "source_path": "enhanced_measurement.nc:flag_man_thrust_20_ku",
             "accessor_id": "netcdf",
@@ -1400,7 +1400,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "geoid_01",
+            "short_name": "geoid_01_01",
             "target_path": "/conditions/01/geoid_01",
             "source_path": "enhanced_measurement.nc:geoid_01",
             "accessor_id": "netcdf",
@@ -1429,7 +1429,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "h0_nav_dem",
+            "short_name": "h0_nav_dem_20_ku",
             "target_path": "/conditions/20_ku/h0_nav_dem",
             "source_path": "enhanced_measurement.nc:h0_nav_dem_20_ku",
             "accessor_id": "netcdf",
@@ -1455,7 +1455,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "hf_fluct_cor_01",
+            "short_name": "hf_fluct_cor_01_01",
             "target_path": "/conditions/01/hf_fluct_cor_01",
             "source_path": "enhanced_measurement.nc:hf_fluct_cor_01",
             "accessor_id": "netcdf",
@@ -1484,7 +1484,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "index_1hz_meas",
+            "short_name": "index_1hz_meas_20_c",
             "target_path": "/conditions/20_c/index_1hz_meas",
             "source_path": "enhanced_measurement.nc:index_1hz_meas_20_c",
             "accessor_id": "netcdf",
@@ -1509,7 +1509,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "index_1hz_meas",
+            "short_name": "index_1hz_meas_20_ku",
             "target_path": "/conditions/20_ku/index_1hz_meas",
             "source_path": "enhanced_measurement.nc:index_1hz_meas_20_ku",
             "accessor_id": "netcdf",
@@ -1534,7 +1534,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "index_first_20hz_meas_01_c",
+            "short_name": "index_first_20hz_meas_01_c_01",
             "target_path": "/conditions/01/index_first_20hz_meas_01_c",
             "source_path": "enhanced_measurement.nc:index_first_20hz_meas_01_c",
             "accessor_id": "netcdf",
@@ -1559,7 +1559,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "index_first_20hz_meas_01_ku",
+            "short_name": "index_first_20hz_meas_01_ku_01",
             "target_path": "/conditions/01/index_first_20hz_meas_01_ku",
             "source_path": "enhanced_measurement.nc:index_first_20hz_meas_01_ku",
             "accessor_id": "netcdf",
@@ -1584,7 +1584,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "instr_op_mode",
+            "short_name": "instr_op_mode_20_c",
             "target_path": "/conditions/20_c/instr_op_mode",
             "source_path": "enhanced_measurement.nc:instr_op_mode_20_c",
             "accessor_id": "netcdf",
@@ -1611,7 +1611,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "instr_op_mode",
+            "short_name": "instr_op_mode_20_ku",
             "target_path": "/conditions/20_ku/instr_op_mode",
             "source_path": "enhanced_measurement.nc:instr_op_mode_20_ku",
             "accessor_id": "netcdf",
@@ -1638,7 +1638,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "int_path_cor",
+            "short_name": "int_path_cor_20_c",
             "target_path": "/conditions/20_c/int_path_cor",
             "source_path": "enhanced_measurement.nc:int_path_cor_20_c",
             "accessor_id": "netcdf",
@@ -1666,7 +1666,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "int_path_cor",
+            "short_name": "int_path_cor_20_ku",
             "target_path": "/conditions/20_ku/int_path_cor",
             "source_path": "enhanced_measurement.nc:int_path_cor_20_ku",
             "accessor_id": "netcdf",
@@ -1694,7 +1694,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "int_path_cor",
+            "short_name": "int_path_cor_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/int_path_cor",
             "source_path": "enhanced_measurement.nc:int_path_cor_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -1722,7 +1722,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "interp_flag_water_tide_sol1_01",
+            "short_name": "interp_flag_water_tide_sol1_01_01",
             "target_path": "/conditions/01/interp_flag_water_tide_sol1_01",
             "source_path": "enhanced_measurement.nc:interp_flag_water_tide_sol1_01",
             "accessor_id": "netcdf",
@@ -1749,7 +1749,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "interp_flag_water_tide_sol2_01",
+            "short_name": "interp_flag_water_tide_sol2_01_01",
             "target_path": "/conditions/01/interp_flag_water_tide_sol2_01",
             "source_path": "enhanced_measurement.nc:interp_flag_water_tide_sol2_01",
             "accessor_id": "netcdf",
@@ -1776,7 +1776,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "interpolated_c_band_range_water",
+            "short_name": "interpolated_c_band_range_water_20_ku",
             "target_path": "/conditions/20_ku/interpolated_c_band_range_water",
             "source_path": "enhanced_measurement.nc:interpolated_c_band_range_water_20_ku",
             "accessor_id": "netcdf",
@@ -1804,7 +1804,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "inv_bar_cor_01",
+            "short_name": "inv_bar_cor_01_01",
             "target_path": "/conditions/01/inv_bar_cor_01",
             "source_path": "enhanced_measurement.nc:inv_bar_cor_01",
             "accessor_id": "netcdf",
@@ -1833,7 +1833,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "iono_cor_alt",
+            "short_name": "iono_cor_alt_20_ku",
             "target_path": "/conditions/20_ku/iono_cor_alt",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_20_ku",
             "accessor_id": "netcdf",
@@ -1862,7 +1862,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "iono_cor_alt",
+            "short_name": "iono_cor_alt_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/iono_cor_alt",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -1891,7 +1891,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "iono_cor_alt_filtered_01_ku",
+            "short_name": "iono_cor_alt_filtered_01_ku_01",
             "target_path": "/conditions/01/iono_cor_alt_filtered_01_ku",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_filtered_01_ku",
             "accessor_id": "netcdf",
@@ -1920,7 +1920,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "iono_cor_alt_filtered_01_plrm_ku",
+            "short_name": "iono_cor_alt_filtered_01_plrm_ku_01",
             "target_path": "/conditions/01/iono_cor_alt_filtered_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_filtered_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -1949,7 +1949,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "iono_cor_gim_01_ku",
+            "short_name": "iono_cor_gim_01_ku_01",
             "target_path": "/conditions/01/iono_cor_gim_01_ku",
             "source_path": "enhanced_measurement.nc:iono_cor_gim_01_ku",
             "accessor_id": "netcdf",
@@ -1978,7 +1978,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "isp_time_status",
+            "short_name": "isp_time_status_20_c",
             "target_path": "/conditions/20_c/isp_time_status",
             "source_path": "enhanced_measurement.nc:isp_time_status_20_c",
             "accessor_id": "netcdf",
@@ -2005,7 +2005,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "isp_time_status",
+            "short_name": "isp_time_status_20_ku",
             "target_path": "/conditions/20_ku/isp_time_status",
             "source_path": "enhanced_measurement.nc:isp_time_status_20_ku",
             "accessor_id": "netcdf",
@@ -2032,7 +2032,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "kurt_stack",
+            "short_name": "kurt_stack_20_ku",
             "target_path": "/conditions/20_ku/kurt_stack",
             "source_path": "enhanced_measurement.nc:kurt_stack_20_ku",
             "accessor_id": "netcdf",
@@ -2371,7 +2371,7 @@
             }
         },
         {
-            "short_name": "load_tide_sol1_01",
+            "short_name": "load_tide_sol1_01_01",
             "target_path": "/conditions/01/load_tide_sol1_01",
             "source_path": "enhanced_measurement.nc:load_tide_sol1_01",
             "accessor_id": "netcdf",
@@ -2399,7 +2399,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "load_tide_sol2_01",
+            "short_name": "load_tide_sol2_01_01",
             "target_path": "/conditions/01/load_tide_sol2_01",
             "source_path": "enhanced_measurement.nc:load_tide_sol2_01",
             "accessor_id": "netcdf",
@@ -2739,7 +2739,7 @@
             }
         },
         {
-            "short_name": "loss_track",
+            "short_name": "loss_track_20_c",
             "target_path": "/conditions/20_c/loss_track",
             "source_path": "enhanced_measurement.nc:loss_track_20_c",
             "accessor_id": "netcdf",
@@ -2766,7 +2766,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "loss_track",
+            "short_name": "loss_track_20_ku",
             "target_path": "/conditions/20_ku/loss_track",
             "source_path": "enhanced_measurement.nc:loss_track_20_ku",
             "accessor_id": "netcdf",
@@ -2793,7 +2793,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "max_loc_stack",
+            "short_name": "max_loc_stack_20_ku",
             "target_path": "/conditions/20_ku/max_loc_stack",
             "source_path": "enhanced_measurement.nc:max_loc_stack_20_ku",
             "accessor_id": "netcdf",
@@ -2851,7 +2851,7 @@
             }
         },
         {
-            "short_name": "max_stack",
+            "short_name": "max_stack_20_ku",
             "target_path": "/conditions/20_ku/max_stack",
             "source_path": "enhanced_measurement.nc:max_stack_20_ku",
             "accessor_id": "netcdf",
@@ -2877,7 +2877,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "meteo_map_avail_01",
+            "short_name": "meteo_map_avail_01_01",
             "target_path": "/conditions/01/meteo_map_avail_01",
             "source_path": "enhanced_measurement.nc:meteo_map_avail_01",
             "accessor_id": "netcdf",
@@ -2904,7 +2904,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_dry_tropo_cor_meas_altitude_01",
+            "short_name": "mod_dry_tropo_cor_meas_altitude_01_01",
             "target_path": "/conditions/01/mod_dry_tropo_cor_meas_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_dry_tropo_cor_meas_altitude_01",
             "accessor_id": "netcdf",
@@ -2933,7 +2933,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_dry_tropo_cor_zero_altitude_01",
+            "short_name": "mod_dry_tropo_cor_zero_altitude_01_01",
             "target_path": "/conditions/01/mod_dry_tropo_cor_zero_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_dry_tropo_cor_zero_altitude_01",
             "accessor_id": "netcdf",
@@ -2962,7 +2962,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_off_nadir_angle_01_ku",
+            "short_name": "mod_instr_cor_off_nadir_angle_01_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_off_nadir_angle_01_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_off_nadir_angle_01_ku",
             "accessor_id": "netcdf",
@@ -2990,7 +2990,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_off_nadir_angle_01_plrm_ku",
+            "short_name": "mod_instr_cor_off_nadir_angle_01_plrm_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_off_nadir_angle_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_off_nadir_angle_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -3018,7 +3018,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_range_01_c",
+            "short_name": "mod_instr_cor_range_01_c_01",
             "target_path": "/conditions/01/mod_instr_cor_range_01_c",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_range_01_c",
             "accessor_id": "netcdf",
@@ -3046,7 +3046,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_range_01_ku",
+            "short_name": "mod_instr_cor_range_01_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_range_01_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_range_01_ku",
             "accessor_id": "netcdf",
@@ -3074,7 +3074,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_range_01_plrm_ku",
+            "short_name": "mod_instr_cor_range_01_plrm_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_range_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_range_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -3102,7 +3102,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_sig0_01_c",
+            "short_name": "mod_instr_cor_sig0_01_c_01",
             "target_path": "/conditions/01/mod_instr_cor_sig0_01_c",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_sig0_01_c",
             "accessor_id": "netcdf",
@@ -3130,7 +3130,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_sig0_01_ku",
+            "short_name": "mod_instr_cor_sig0_01_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_sig0_01_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_sig0_01_ku",
             "accessor_id": "netcdf",
@@ -3158,7 +3158,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_sig0_01_plrm_ku",
+            "short_name": "mod_instr_cor_sig0_01_plrm_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_sig0_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_sig0_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -3186,7 +3186,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_swh_01_c",
+            "short_name": "mod_instr_cor_swh_01_c_01",
             "target_path": "/conditions/01/mod_instr_cor_swh_01_c",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_swh_01_c",
             "accessor_id": "netcdf",
@@ -3214,7 +3214,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_swh_01_ku",
+            "short_name": "mod_instr_cor_swh_01_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_swh_01_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_swh_01_ku",
             "accessor_id": "netcdf",
@@ -3242,7 +3242,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_instr_cor_swh_01_plrm_ku",
+            "short_name": "mod_instr_cor_swh_01_plrm_ku_01",
             "target_path": "/conditions/01/mod_instr_cor_swh_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_swh_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -3270,7 +3270,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_wet_tropo_cor_meas_altitude_01",
+            "short_name": "mod_wet_tropo_cor_meas_altitude_01_01",
             "target_path": "/conditions/01/mod_wet_tropo_cor_meas_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_wet_tropo_cor_meas_altitude_01",
             "accessor_id": "netcdf",
@@ -3299,7 +3299,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mod_wet_tropo_cor_zero_altitude_01",
+            "short_name": "mod_wet_tropo_cor_zero_altitude_01_01",
             "target_path": "/conditions/01/mod_wet_tropo_cor_zero_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_wet_tropo_cor_zero_altitude_01",
             "accessor_id": "netcdf",
@@ -3328,7 +3328,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "mode_id",
+            "short_name": "mode_id_20_c",
             "target_path": "/conditions/20_c/mode_id",
             "source_path": "enhanced_measurement.nc:mode_id_20_c",
             "accessor_id": "netcdf",
@@ -3355,7 +3355,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "mode_id",
+            "short_name": "mode_id_20_ku",
             "target_path": "/conditions/20_ku/mode_id",
             "source_path": "enhanced_measurement.nc:mode_id_20_ku",
             "accessor_id": "netcdf",
@@ -3382,7 +3382,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "mqe_water",
+            "short_name": "mqe_water_20_c",
             "target_path": "/quality/20_c/mqe_water",
             "source_path": "enhanced_measurement.nc:mqe_water_20_c",
             "accessor_id": "netcdf",
@@ -3409,7 +3409,7 @@
             "coords_namespace": "quality_20_c"
         },
         {
-            "short_name": "mqe_water",
+            "short_name": "mqe_water_20_ku",
             "target_path": "/quality/20_ku/mqe_water",
             "source_path": "enhanced_measurement.nc:mqe_water_20_ku",
             "accessor_id": "netcdf",
@@ -3436,7 +3436,7 @@
             "coords_namespace": "quality_20_ku"
         },
         {
-            "short_name": "mqe_water",
+            "short_name": "mqe_water_20_plrm_ku",
             "target_path": "/quality/20_plrm_ku/mqe_water",
             "source_path": "enhanced_measurement.nc:mqe_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -3463,7 +3463,7 @@
             "coords_namespace": "quality_20_plrm_ku"
         },
         {
-            "short_name": "multi_year_ice_class_01_ku",
+            "short_name": "multi_year_ice_class_01_ku_01",
             "target_path": "/measurements/01/multi_year_ice_class_01_ku",
             "source_path": "enhanced_measurement.nc:multi_year_ice_class_01_ku",
             "accessor_id": "netcdf",
@@ -3490,7 +3490,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "multi_year_ice_class_01_plrm_ku",
+            "short_name": "multi_year_ice_class_01_plrm_ku_01",
             "target_path": "/measurements/01/multi_year_ice_class_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:multi_year_ice_class_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -3517,7 +3517,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "nav_bul_coarse_time",
+            "short_name": "nav_bul_coarse_time_20_c",
             "target_path": "/conditions/20_c/nav_bul_coarse_time",
             "source_path": "enhanced_measurement.nc:nav_bul_coarse_time_20_c",
             "accessor_id": "netcdf",
@@ -3543,7 +3543,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "nav_bul_coarse_time",
+            "short_name": "nav_bul_coarse_time_20_ku",
             "target_path": "/conditions/20_ku/nav_bul_coarse_time",
             "source_path": "enhanced_measurement.nc:nav_bul_coarse_time_20_ku",
             "accessor_id": "netcdf",
@@ -3569,7 +3569,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "nav_bul_fine_time",
+            "short_name": "nav_bul_fine_time_20_c",
             "target_path": "/conditions/20_c/nav_bul_fine_time",
             "source_path": "enhanced_measurement.nc:nav_bul_fine_time_20_c",
             "accessor_id": "netcdf",
@@ -3595,7 +3595,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "nav_bul_fine_time",
+            "short_name": "nav_bul_fine_time_20_ku",
             "target_path": "/conditions/20_ku/nav_bul_fine_time",
             "source_path": "enhanced_measurement.nc:nav_bul_fine_time_20_ku",
             "accessor_id": "netcdf",
@@ -3621,7 +3621,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "nav_bul_source",
+            "short_name": "nav_bul_source_20_c",
             "target_path": "/conditions/20_c/nav_bul_source",
             "source_path": "enhanced_measurement.nc:nav_bul_source_20_c",
             "accessor_id": "netcdf",
@@ -3648,7 +3648,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "nav_bul_source",
+            "short_name": "nav_bul_source_20_ku",
             "target_path": "/conditions/20_ku/nav_bul_source",
             "source_path": "enhanced_measurement.nc:nav_bul_source_20_ku",
             "accessor_id": "netcdf",
@@ -3675,7 +3675,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "nav_bul_status",
+            "short_name": "nav_bul_status_20_c",
             "target_path": "/conditions/20_c/nav_bul_status",
             "source_path": "enhanced_measurement.nc:nav_bul_status_20_c",
             "accessor_id": "netcdf",
@@ -3702,7 +3702,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "nav_bul_status",
+            "short_name": "nav_bul_status_20_ku",
             "target_path": "/conditions/20_ku/nav_bul_status",
             "source_path": "enhanced_measurement.nc:nav_bul_status_20_ku",
             "accessor_id": "netcdf",
@@ -3729,7 +3729,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "nb_stack",
+            "short_name": "nb_stack_20_ku",
             "target_path": "/conditions/20_ku/nb_stack",
             "source_path": "enhanced_measurement.nc:nb_stack_20_ku",
             "accessor_id": "netcdf",
@@ -3754,7 +3754,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "net_instr_cor_range",
+            "short_name": "net_instr_cor_range_20_c",
             "target_path": "/conditions/20_c/net_instr_cor_range",
             "source_path": "enhanced_measurement.nc:net_instr_cor_range_20_c",
             "accessor_id": "netcdf",
@@ -3782,7 +3782,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "net_instr_cor_range",
+            "short_name": "net_instr_cor_range_20_ku",
             "target_path": "/conditions/20_ku/net_instr_cor_range",
             "source_path": "enhanced_measurement.nc:net_instr_cor_range_20_ku",
             "accessor_id": "netcdf",
@@ -3810,7 +3810,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "net_instr_cor_range",
+            "short_name": "net_instr_cor_range_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/net_instr_cor_range",
             "source_path": "enhanced_measurement.nc:net_instr_cor_range_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -3838,7 +3838,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "net_instr_cor_sig0",
+            "short_name": "net_instr_cor_sig0_20_c",
             "target_path": "/conditions/20_c/net_instr_cor_sig0",
             "source_path": "enhanced_measurement.nc:net_instr_cor_sig0_20_c",
             "accessor_id": "netcdf",
@@ -3866,7 +3866,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "net_instr_cor_sig0",
+            "short_name": "net_instr_cor_sig0_20_ku",
             "target_path": "/conditions/20_ku/net_instr_cor_sig0",
             "source_path": "enhanced_measurement.nc:net_instr_cor_sig0_20_ku",
             "accessor_id": "netcdf",
@@ -3894,7 +3894,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "net_instr_cor_sig0",
+            "short_name": "net_instr_cor_sig0_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/net_instr_cor_sig0",
             "source_path": "enhanced_measurement.nc:net_instr_cor_sig0_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -3922,7 +3922,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "net_instr_cor_swh",
+            "short_name": "net_instr_cor_swh_20_c",
             "target_path": "/conditions/20_c/net_instr_cor_swh",
             "source_path": "enhanced_measurement.nc:net_instr_cor_swh_20_c",
             "accessor_id": "netcdf",
@@ -3950,7 +3950,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "net_instr_cor_swh",
+            "short_name": "net_instr_cor_swh_20_ku",
             "target_path": "/conditions/20_ku/net_instr_cor_swh",
             "source_path": "enhanced_measurement.nc:net_instr_cor_swh_20_ku",
             "accessor_id": "netcdf",
@@ -3978,7 +3978,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "net_instr_cor_swh",
+            "short_name": "net_instr_cor_swh_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/net_instr_cor_swh",
             "source_path": "enhanced_measurement.nc:net_instr_cor_swh_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -4006,7 +4006,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "num_20hz_meas_01_c",
+            "short_name": "num_20hz_meas_01_c_01",
             "target_path": "/conditions/01/num_20hz_meas_01_c",
             "source_path": "enhanced_measurement.nc:num_20hz_meas_01_c",
             "accessor_id": "netcdf",
@@ -4031,7 +4031,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "num_20hz_meas_01_ku",
+            "short_name": "num_20hz_meas_01_ku_01",
             "target_path": "/conditions/01/num_20hz_meas_01_ku",
             "source_path": "enhanced_measurement.nc:num_20hz_meas_01_ku",
             "accessor_id": "netcdf",
@@ -4056,7 +4056,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "number_of_iterations_water",
+            "short_name": "number_of_iterations_water_20_c",
             "target_path": "/conditions/20_c/number_of_iterations_water",
             "source_path": "enhanced_measurement.nc:number_of_iterations_water_20_c",
             "accessor_id": "netcdf",
@@ -4082,7 +4082,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "number_of_iterations_water",
+            "short_name": "number_of_iterations_water_20_ku",
             "target_path": "/conditions/20_ku/number_of_iterations_water",
             "source_path": "enhanced_measurement.nc:number_of_iterations_water_20_ku",
             "accessor_id": "netcdf",
@@ -4108,7 +4108,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "number_of_iterations_water",
+            "short_name": "number_of_iterations_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/number_of_iterations_water",
             "source_path": "enhanced_measurement.nc:number_of_iterations_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -4134,7 +4134,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "ocean_tide_eq_01",
+            "short_name": "ocean_tide_eq_01_01",
             "target_path": "/conditions/01/ocean_tide_eq_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_eq_01",
             "accessor_id": "netcdf",
@@ -4163,7 +4163,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "ocean_tide_non_eq_01",
+            "short_name": "ocean_tide_non_eq_01_01",
             "target_path": "/conditions/01/ocean_tide_non_eq_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_non_eq_01",
             "accessor_id": "netcdf",
@@ -4192,7 +4192,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "ocean_tide_sol1_01",
+            "short_name": "ocean_tide_sol1_01_01",
             "target_path": "/conditions/01/ocean_tide_sol1_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_sol1_01",
             "accessor_id": "netcdf",
@@ -4221,7 +4221,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "ocean_tide_sol2_01",
+            "short_name": "ocean_tide_sol2_01_01",
             "target_path": "/conditions/01/ocean_tide_sol2_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_sol2_01",
             "accessor_id": "netcdf",
@@ -4250,7 +4250,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "odle_01",
+            "short_name": "odle_01_01",
             "target_path": "/conditions/01/odle_01",
             "source_path": "enhanced_measurement.nc:odle_01",
             "accessor_id": "netcdf",
@@ -4278,7 +4278,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "off_nadir_angle_numval_01_ku",
+            "short_name": "off_nadir_angle_numval_01_ku_01",
             "target_path": "/conditions/01/off_nadir_angle_numval_01_ku",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_numval_01_ku",
             "accessor_id": "netcdf",
@@ -4303,7 +4303,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "off_nadir_angle_numval_01_plrm_ku",
+            "short_name": "off_nadir_angle_numval_01_plrm_ku_01",
             "target_path": "/conditions/01/off_nadir_angle_numval_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_numval_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -4328,7 +4328,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "off_nadir_angle_rms_01_ku",
+            "short_name": "off_nadir_angle_rms_01_ku_01",
             "target_path": "/quality/01/off_nadir_angle_rms_01_ku",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_rms_01_ku",
             "accessor_id": "netcdf",
@@ -4356,7 +4356,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "off_nadir_angle_rms_01_plrm_ku",
+            "short_name": "off_nadir_angle_rms_01_plrm_ku_01",
             "target_path": "/quality/01/off_nadir_angle_rms_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_rms_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -4384,7 +4384,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "off_nadir_angle_used",
+            "short_name": "off_nadir_angle_used_20_ku",
             "target_path": "/conditions/20_ku/off_nadir_angle_used",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_used_20_ku",
             "accessor_id": "netcdf",
@@ -4411,7 +4411,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "off_nadir_angle_used",
+            "short_name": "off_nadir_angle_used_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/off_nadir_angle_used",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_used_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -4438,7 +4438,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "off_nadir_angle_wf_water",
+            "short_name": "off_nadir_angle_wf_water_20_ku",
             "target_path": "/conditions/20_ku/off_nadir_angle_wf_water",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_wf_water_20_ku",
             "accessor_id": "netcdf",
@@ -4466,7 +4466,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "off_nadir_angle_wf_water",
+            "short_name": "off_nadir_angle_wf_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/off_nadir_angle_wf_water",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_wf_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -4494,7 +4494,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "off_nadir_pitch_angle_pf_01",
+            "short_name": "off_nadir_pitch_angle_pf_01_01",
             "target_path": "/conditions/01/off_nadir_pitch_angle_pf_01",
             "source_path": "enhanced_measurement.nc:off_nadir_pitch_angle_pf_01",
             "accessor_id": "netcdf",
@@ -4522,7 +4522,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "off_nadir_roll_angle_pf_01",
+            "short_name": "off_nadir_roll_angle_pf_01_01",
             "target_path": "/conditions/01/off_nadir_roll_angle_pf_01",
             "source_path": "enhanced_measurement.nc:off_nadir_roll_angle_pf_01",
             "accessor_id": "netcdf",
@@ -4550,7 +4550,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "off_nadir_yaw_angle_pf_01",
+            "short_name": "off_nadir_yaw_angle_pf_01_01",
             "target_path": "/conditions/01/off_nadir_yaw_angle_pf_01",
             "source_path": "enhanced_measurement.nc:off_nadir_yaw_angle_pf_01",
             "accessor_id": "netcdf",
@@ -4578,7 +4578,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "oltc_target_nadir",
+            "short_name": "oltc_target_nadir_20_ku",
             "target_path": "/conditions/20_ku/oltc_target_nadir",
             "source_path": "enhanced_measurement.nc:oltc_target_nadir_20_ku",
             "accessor_id": "netcdf",
@@ -4605,7 +4605,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "oltc_target_type",
+            "short_name": "oltc_target_type_20_ku",
             "target_path": "/conditions/20_ku/oltc_target_type",
             "source_path": "enhanced_measurement.nc:oltc_target_type_20_ku",
             "accessor_id": "netcdf",
@@ -4632,7 +4632,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "open_sea_ice_flag_01_ku",
+            "short_name": "open_sea_ice_flag_01_ku_01",
             "target_path": "/measurements/01/open_sea_ice_flag_01_ku",
             "source_path": "enhanced_measurement.nc:open_sea_ice_flag_01_ku",
             "accessor_id": "netcdf",
@@ -4659,7 +4659,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "open_sea_ice_flag_01_plrm_ku",
+            "short_name": "open_sea_ice_flag_01_plrm_ku_01",
             "target_path": "/measurements/01/open_sea_ice_flag_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:open_sea_ice_flag_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -4686,7 +4686,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "open_water_class_01_ku",
+            "short_name": "open_water_class_01_ku_01",
             "target_path": "/measurements/01/open_water_class_01_ku",
             "source_path": "enhanced_measurement.nc:open_water_class_01_ku",
             "accessor_id": "netcdf",
@@ -4713,7 +4713,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "open_water_class_01_plrm_ku",
+            "short_name": "open_water_class_01_plrm_ku_01",
             "target_path": "/measurements/01/open_water_class_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:open_water_class_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -4740,7 +4740,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "oper_instr",
+            "short_name": "oper_instr_20_c",
             "target_path": "/conditions/20_c/oper_instr",
             "source_path": "enhanced_measurement.nc:oper_instr_20_c",
             "accessor_id": "netcdf",
@@ -4767,7 +4767,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "oper_instr",
+            "short_name": "oper_instr_20_ku",
             "target_path": "/conditions/20_ku/oper_instr",
             "source_path": "enhanced_measurement.nc:oper_instr_20_ku",
             "accessor_id": "netcdf",
@@ -4794,7 +4794,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "orb_alt_rate",
+            "short_name": "orb_alt_rate_20_c",
             "target_path": "/conditions/20_c/orb_alt_rate",
             "source_path": "enhanced_measurement.nc:orb_alt_rate_20_c",
             "accessor_id": "netcdf",
@@ -4822,7 +4822,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "orb_alt_rate",
+            "short_name": "orb_alt_rate_20_ku",
             "target_path": "/conditions/20_ku/orb_alt_rate",
             "source_path": "enhanced_measurement.nc:orb_alt_rate_20_ku",
             "accessor_id": "netcdf",
@@ -4850,7 +4850,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "orbit_type_01",
+            "short_name": "orbit_type_01_01",
             "target_path": "/conditions/01/orbit_type_01",
             "source_path": "enhanced_measurement.nc:orbit_type_01",
             "accessor_id": "netcdf",
@@ -4877,7 +4877,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "peakiness_1",
+            "short_name": "peakiness_1_20_c",
             "target_path": "/measurements/20_c/peakiness_1",
             "source_path": "enhanced_measurement.nc:peakiness_1_20_c",
             "accessor_id": "netcdf",
@@ -4904,7 +4904,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "peakiness_1",
+            "short_name": "peakiness_1_20_ku",
             "target_path": "/measurements/20_ku/peakiness_1",
             "source_path": "enhanced_measurement.nc:peakiness_1_20_ku",
             "accessor_id": "netcdf",
@@ -4931,7 +4931,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "peakiness_1",
+            "short_name": "peakiness_1_20_plrm_ku",
             "target_path": "/measurements/20_plrm_ku/peakiness_1",
             "source_path": "enhanced_measurement.nc:peakiness_1_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -4958,7 +4958,7 @@
             "coords_namespace": "measurements_20_plrm_ku"
         },
         {
-            "short_name": "peakiness_2",
+            "short_name": "peakiness_2_20_c",
             "target_path": "/measurements/20_c/peakiness_2",
             "source_path": "enhanced_measurement.nc:peakiness_2_20_c",
             "accessor_id": "netcdf",
@@ -4985,7 +4985,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "peakiness_2",
+            "short_name": "peakiness_2_20_ku",
             "target_path": "/measurements/20_ku/peakiness_2",
             "source_path": "enhanced_measurement.nc:peakiness_2_20_ku",
             "accessor_id": "netcdf",
@@ -5012,7 +5012,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "pole_tide_01",
+            "short_name": "pole_tide_01_01",
             "target_path": "/conditions/01/pole_tide_01",
             "source_path": "enhanced_measurement.nc:pole_tide_01",
             "accessor_id": "netcdf",
@@ -5041,7 +5041,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rad_along_track_avg_flag_01",
+            "short_name": "rad_along_track_avg_flag_01_01",
             "target_path": "/conditions/01/rad_along_track_avg_flag_01",
             "source_path": "enhanced_measurement.nc:rad_along_track_avg_flag_01",
             "accessor_id": "netcdf",
@@ -5068,7 +5068,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rad_liquid_water_01_ku",
+            "short_name": "rad_liquid_water_01_ku_01",
             "target_path": "/measurements/01/rad_liquid_water_01_ku",
             "source_path": "enhanced_measurement.nc:rad_liquid_water_01_ku",
             "accessor_id": "netcdf",
@@ -5097,7 +5097,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "rad_surf_type_01",
+            "short_name": "rad_surf_type_01_01",
             "target_path": "/conditions/01/rad_surf_type_01",
             "source_path": "enhanced_measurement.nc:rad_surf_type_01",
             "accessor_id": "netcdf",
@@ -5124,7 +5124,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rad_water_vapor_01_ku",
+            "short_name": "rad_water_vapor_01_ku_01",
             "target_path": "/measurements/01/rad_water_vapor_01_ku",
             "source_path": "enhanced_measurement.nc:rad_water_vapor_01_ku",
             "accessor_id": "netcdf",
@@ -5153,7 +5153,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "rad_wet_tropo_cor_01_ku",
+            "short_name": "rad_wet_tropo_cor_01_ku_01",
             "target_path": "/conditions/01/rad_wet_tropo_cor_01_ku",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_01_ku",
             "accessor_id": "netcdf",
@@ -5182,7 +5182,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rad_wet_tropo_cor_01_plrm_ku",
+            "short_name": "rad_wet_tropo_cor_01_plrm_ku_01",
             "target_path": "/conditions/01/rad_wet_tropo_cor_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -5211,7 +5211,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rad_wet_tropo_cor_sst_gam_01_ku",
+            "short_name": "rad_wet_tropo_cor_sst_gam_01_ku_01",
             "target_path": "/conditions/01/rad_wet_tropo_cor_sst_gam_01_ku",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_sst_gam_01_ku",
             "accessor_id": "netcdf",
@@ -5240,7 +5240,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rad_wet_tropo_cor_sst_gam_01_plrm_ku",
+            "short_name": "rad_wet_tropo_cor_sst_gam_01_plrm_ku_01",
             "target_path": "/conditions/01/rad_wet_tropo_cor_sst_gam_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_sst_gam_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -5269,7 +5269,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rain_att_01_ku",
+            "short_name": "rain_att_01_ku_01",
             "target_path": "/conditions/01/rain_att_01_ku",
             "source_path": "enhanced_measurement.nc:rain_att_01_ku",
             "accessor_id": "netcdf",
@@ -5297,7 +5297,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rain_att_01_plrm_ku",
+            "short_name": "rain_att_01_plrm_ku_01",
             "target_path": "/conditions/01/rain_att_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:rain_att_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -5325,7 +5325,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "rain_flag_01_ku",
+            "short_name": "rain_flag_01_ku_01",
             "target_path": "/measurements/01/rain_flag_01_ku",
             "source_path": "enhanced_measurement.nc:rain_flag_01_ku",
             "accessor_id": "netcdf",
@@ -5352,7 +5352,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "rain_flag_01_plrm_ku",
+            "short_name": "rain_flag_01_plrm_ku_01",
             "target_path": "/measurements/01/rain_flag_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:rain_flag_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -5379,7 +5379,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "rain_rate_01",
+            "short_name": "rain_rate_01_01",
             "target_path": "/conditions/01/rain_rate_01",
             "source_path": "enhanced_measurement.nc:rain_rate_01",
             "accessor_id": "netcdf",
@@ -5407,7 +5407,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "range_ocog",
+            "short_name": "range_ocog_20_c",
             "target_path": "/measurements/20_c/range_ocog",
             "source_path": "enhanced_measurement.nc:range_ocog_20_c",
             "accessor_id": "netcdf",
@@ -5435,7 +5435,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "range_ocog",
+            "short_name": "range_ocog_20_ku",
             "target_path": "/measurements/20_ku/range_ocog",
             "source_path": "enhanced_measurement.nc:range_ocog_20_ku",
             "accessor_id": "netcdf",
@@ -5463,7 +5463,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "range_sea_ice",
+            "short_name": "range_sea_ice_20_ku",
             "target_path": "/measurements/20_ku/range_sea_ice",
             "source_path": "enhanced_measurement.nc:range_sea_ice_20_ku",
             "accessor_id": "netcdf",
@@ -5491,7 +5491,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "range_water",
+            "short_name": "range_water_20_c",
             "target_path": "/measurements/20_c/range_water",
             "source_path": "enhanced_measurement.nc:range_water_20_c",
             "accessor_id": "netcdf",
@@ -5519,7 +5519,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "range_water",
+            "short_name": "range_water_20_ku",
             "target_path": "/measurements/20_ku/range_water",
             "source_path": "enhanced_measurement.nc:range_water_20_ku",
             "accessor_id": "netcdf",
@@ -5547,7 +5547,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "range_water",
+            "short_name": "range_water_20_plrm_ku",
             "target_path": "/measurements/20_plrm_ku/range_water",
             "source_path": "enhanced_measurement.nc:range_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -5575,7 +5575,7 @@
             "coords_namespace": "measurements_20_plrm_ku"
         },
         {
-            "short_name": "range_water_numval_01_c",
+            "short_name": "range_water_numval_01_c_01",
             "target_path": "/conditions/01/range_water_numval_01_c",
             "source_path": "enhanced_measurement.nc:range_water_numval_01_c",
             "accessor_id": "netcdf",
@@ -5600,7 +5600,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "range_water_numval_01_ku",
+            "short_name": "range_water_numval_01_ku_01",
             "target_path": "/conditions/01/range_water_numval_01_ku",
             "source_path": "enhanced_measurement.nc:range_water_numval_01_ku",
             "accessor_id": "netcdf",
@@ -5625,7 +5625,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "range_water_numval_01_plrm_ku",
+            "short_name": "range_water_numval_01_plrm_ku_01",
             "target_path": "/conditions/01/range_water_numval_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:range_water_numval_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -5650,7 +5650,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "range_water_qual",
+            "short_name": "range_water_qual_20_c",
             "target_path": "/quality/20_c/range_water_qual",
             "source_path": "enhanced_measurement.nc:range_water_qual_20_c",
             "accessor_id": "netcdf",
@@ -5677,7 +5677,7 @@
             "coords_namespace": "quality_20_c"
         },
         {
-            "short_name": "range_water_qual",
+            "short_name": "range_water_qual_20_ku",
             "target_path": "/quality/20_ku/range_water_qual",
             "source_path": "enhanced_measurement.nc:range_water_qual_20_ku",
             "accessor_id": "netcdf",
@@ -5704,7 +5704,7 @@
             "coords_namespace": "quality_20_ku"
         },
         {
-            "short_name": "range_water_qual",
+            "short_name": "range_water_qual_20_plrm_ku",
             "target_path": "/quality/20_plrm_ku/range_water_qual",
             "source_path": "enhanced_measurement.nc:range_water_qual_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -5731,7 +5731,7 @@
             "coords_namespace": "quality_20_plrm_ku"
         },
         {
-            "short_name": "range_water_rms_01_c",
+            "short_name": "range_water_rms_01_c_01",
             "target_path": "/quality/01/range_water_rms_01_c",
             "source_path": "enhanced_measurement.nc:range_water_rms_01_c",
             "accessor_id": "netcdf",
@@ -5759,7 +5759,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "range_water_rms_01_ku",
+            "short_name": "range_water_rms_01_ku_01",
             "target_path": "/quality/01/range_water_rms_01_ku",
             "source_path": "enhanced_measurement.nc:range_water_rms_01_ku",
             "accessor_id": "netcdf",
@@ -5787,7 +5787,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "range_water_rms_01_plrm_ku",
+            "short_name": "range_water_rms_01_plrm_ku_01",
             "target_path": "/quality/01/range_water_rms_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:range_water_rms_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -5815,7 +5815,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "rip",
+            "short_name": "rip_20_ku",
             "target_path": "/measurements/20_ku/rip",
             "source_path": "enhanced_measurement.nc:rip_20_ku",
             "accessor_id": "netcdf",
@@ -5843,7 +5843,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "scale_factor",
+            "short_name": "scale_factor_20_c",
             "target_path": "/measurements/20_c/scale_factor",
             "source_path": "enhanced_measurement.nc:scale_factor_20_c",
             "accessor_id": "netcdf",
@@ -5871,7 +5871,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "scale_factor",
+            "short_name": "scale_factor_20_ku",
             "target_path": "/measurements/20_ku/scale_factor",
             "source_path": "enhanced_measurement.nc:scale_factor_20_ku",
             "accessor_id": "netcdf",
@@ -5899,7 +5899,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "scale_factor",
+            "short_name": "scale_factor_20_plrm_ku",
             "target_path": "/measurements/20_plrm_ku/scale_factor",
             "source_path": "enhanced_measurement.nc:scale_factor_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -5927,7 +5927,7 @@
             "coords_namespace": "measurements_20_plrm_ku"
         },
         {
-            "short_name": "sea_ice_concentration",
+            "short_name": "sea_ice_concentration_20_ku",
             "target_path": "/measurements/20_ku/sea_ice_concentration",
             "source_path": "enhanced_measurement.nc:sea_ice_concentration_20_ku",
             "accessor_id": "netcdf",
@@ -5955,7 +5955,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "sea_state_bias_01_c",
+            "short_name": "sea_state_bias_01_c_01",
             "target_path": "/conditions/01/sea_state_bias_01_c",
             "source_path": "enhanced_measurement.nc:sea_state_bias_01_c",
             "accessor_id": "netcdf",
@@ -5984,7 +5984,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sea_state_bias_01_ku",
+            "short_name": "sea_state_bias_01_ku_01",
             "target_path": "/conditions/01/sea_state_bias_01_ku",
             "source_path": "enhanced_measurement.nc:sea_state_bias_01_ku",
             "accessor_id": "netcdf",
@@ -6013,7 +6013,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sea_state_bias_01_plrm_ku",
+            "short_name": "sea_state_bias_01_plrm_ku_01",
             "target_path": "/conditions/01/sea_state_bias_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:sea_state_bias_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -6042,7 +6042,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "seq_count",
+            "short_name": "seq_count_20_c",
             "target_path": "/conditions/20_c/seq_count",
             "source_path": "enhanced_measurement.nc:seq_count_20_c",
             "accessor_id": "netcdf",
@@ -6068,7 +6068,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "seq_count",
+            "short_name": "seq_count_20_ku",
             "target_path": "/conditions/20_ku/seq_count",
             "source_path": "enhanced_measurement.nc:seq_count_20_ku",
             "accessor_id": "netcdf",
@@ -6094,7 +6094,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "sig0_cal",
+            "short_name": "sig0_cal_20_c",
             "target_path": "/conditions/20_c/sig0_cal",
             "source_path": "enhanced_measurement.nc:sig0_cal_20_c",
             "accessor_id": "netcdf",
@@ -6122,7 +6122,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "sig0_cal",
+            "short_name": "sig0_cal_20_ku",
             "target_path": "/conditions/20_ku/sig0_cal",
             "source_path": "enhanced_measurement.nc:sig0_cal_20_ku",
             "accessor_id": "netcdf",
@@ -6150,7 +6150,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "sig0_cal",
+            "short_name": "sig0_cal_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/sig0_cal",
             "source_path": "enhanced_measurement.nc:sig0_cal_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -6178,7 +6178,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "sig0_ocog",
+            "short_name": "sig0_ocog_20_c",
             "target_path": "/conditions/20_c/sig0_ocog",
             "source_path": "enhanced_measurement.nc:sig0_ocog_20_c",
             "accessor_id": "netcdf",
@@ -6207,7 +6207,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "sig0_ocog",
+            "short_name": "sig0_ocog_20_ku",
             "target_path": "/conditions/20_ku/sig0_ocog",
             "source_path": "enhanced_measurement.nc:sig0_ocog_20_ku",
             "accessor_id": "netcdf",
@@ -6236,7 +6236,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "sig0_sea_ice_sheet",
+            "short_name": "sig0_sea_ice_sheet_20_ku",
             "target_path": "/conditions/20_ku/sig0_sea_ice_sheet",
             "source_path": "enhanced_measurement.nc:sig0_sea_ice_sheet_20_ku",
             "accessor_id": "netcdf",
@@ -6265,7 +6265,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "sig0_water_01_c",
+            "short_name": "sig0_water_01_c_01",
             "target_path": "/conditions/01/sig0_water_01_c",
             "source_path": "enhanced_measurement.nc:sig0_water_01_c",
             "accessor_id": "netcdf",
@@ -6294,7 +6294,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sig0_water_01_ku",
+            "short_name": "sig0_water_01_ku_01",
             "target_path": "/conditions/01/sig0_water_01_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_01_ku",
             "accessor_id": "netcdf",
@@ -6323,7 +6323,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sig0_water_01_plrm_ku",
+            "short_name": "sig0_water_01_plrm_ku_01",
             "target_path": "/conditions/01/sig0_water_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -6352,7 +6352,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sig0_water",
+            "short_name": "sig0_water_20_c",
             "target_path": "/conditions/20_c/sig0_water",
             "source_path": "enhanced_measurement.nc:sig0_water_20_c",
             "accessor_id": "netcdf",
@@ -6381,7 +6381,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "sig0_water",
+            "short_name": "sig0_water_20_ku",
             "target_path": "/conditions/20_ku/sig0_water",
             "source_path": "enhanced_measurement.nc:sig0_water_20_ku",
             "accessor_id": "netcdf",
@@ -6410,7 +6410,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "sig0_water",
+            "short_name": "sig0_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/sig0_water",
             "source_path": "enhanced_measurement.nc:sig0_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -6439,7 +6439,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "sig0_water_numval_01_c",
+            "short_name": "sig0_water_numval_01_c_01",
             "target_path": "/conditions/01/sig0_water_numval_01_c",
             "source_path": "enhanced_measurement.nc:sig0_water_numval_01_c",
             "accessor_id": "netcdf",
@@ -6464,7 +6464,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sig0_water_numval_01_ku",
+            "short_name": "sig0_water_numval_01_ku_01",
             "target_path": "/conditions/01/sig0_water_numval_01_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_numval_01_ku",
             "accessor_id": "netcdf",
@@ -6489,7 +6489,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sig0_water_numval_01_plrm_ku",
+            "short_name": "sig0_water_numval_01_plrm_ku_01",
             "target_path": "/conditions/01/sig0_water_numval_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_numval_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -6514,7 +6514,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "sig0_water_qual_01_c",
+            "short_name": "sig0_water_qual_01_c_01",
             "target_path": "/quality/01/sig0_water_qual_01_c",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_01_c",
             "accessor_id": "netcdf",
@@ -6541,7 +6541,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "sig0_water_qual_01_ku",
+            "short_name": "sig0_water_qual_01_ku_01",
             "target_path": "/quality/01/sig0_water_qual_01_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_01_ku",
             "accessor_id": "netcdf",
@@ -6568,7 +6568,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "sig0_water_qual_01_plrm_ku",
+            "short_name": "sig0_water_qual_01_plrm_ku_01",
             "target_path": "/quality/01/sig0_water_qual_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -6595,7 +6595,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "sig0_water_qual",
+            "short_name": "sig0_water_qual_20_c",
             "target_path": "/quality/20_c/sig0_water_qual",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_20_c",
             "accessor_id": "netcdf",
@@ -6622,7 +6622,7 @@
             "coords_namespace": "quality_20_c"
         },
         {
-            "short_name": "sig0_water_qual",
+            "short_name": "sig0_water_qual_20_ku",
             "target_path": "/quality/20_ku/sig0_water_qual",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_20_ku",
             "accessor_id": "netcdf",
@@ -6649,7 +6649,7 @@
             "coords_namespace": "quality_20_ku"
         },
         {
-            "short_name": "sig0_water_qual",
+            "short_name": "sig0_water_qual_20_plrm_ku",
             "target_path": "/quality/20_plrm_ku/sig0_water_qual",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -6676,7 +6676,7 @@
             "coords_namespace": "quality_20_plrm_ku"
         },
         {
-            "short_name": "sig0_water_rms_01_c",
+            "short_name": "sig0_water_rms_01_c_01",
             "target_path": "/quality/01/sig0_water_rms_01_c",
             "source_path": "enhanced_measurement.nc:sig0_water_rms_01_c",
             "accessor_id": "netcdf",
@@ -6704,7 +6704,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "sig0_water_rms_01_ku",
+            "short_name": "sig0_water_rms_01_ku_01",
             "target_path": "/quality/01/sig0_water_rms_01_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_rms_01_ku",
             "accessor_id": "netcdf",
@@ -6732,7 +6732,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "sig0_water_rms_01_plrm_ku",
+            "short_name": "sig0_water_rms_01_plrm_ku_01",
             "target_path": "/quality/01/sig0_water_rms_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:sig0_water_rms_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -6760,7 +6760,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "sigmac_water",
+            "short_name": "sigmac_water_20_c",
             "target_path": "/conditions/20_c/sigmac_water",
             "source_path": "enhanced_measurement.nc:sigmac_water_20_c",
             "accessor_id": "netcdf",
@@ -6788,7 +6788,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "sigmac_water",
+            "short_name": "sigmac_water_20_ku",
             "target_path": "/conditions/20_ku/sigmac_water",
             "source_path": "enhanced_measurement.nc:sigmac_water_20_ku",
             "accessor_id": "netcdf",
@@ -6816,7 +6816,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "sigmac_water",
+            "short_name": "sigmac_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/sigmac_water",
             "source_path": "enhanced_measurement.nc:sigmac_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -6844,7 +6844,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "skew_stack",
+            "short_name": "skew_stack_20_ku",
             "target_path": "/conditions/20_ku/skew_stack",
             "source_path": "enhanced_measurement.nc:skew_stack_20_ku",
             "accessor_id": "netcdf",
@@ -6871,7 +6871,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "snow_density",
+            "short_name": "snow_density_20_ku",
             "target_path": "/measurements/20_ku/snow_density",
             "source_path": "enhanced_measurement.nc:snow_density_20_ku",
             "accessor_id": "netcdf",
@@ -6897,7 +6897,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "snow_depth",
+            "short_name": "snow_depth_20_ku",
             "target_path": "/measurements/20_ku/snow_depth",
             "source_path": "enhanced_measurement.nc:snow_depth_20_ku",
             "accessor_id": "netcdf",
@@ -6925,7 +6925,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "solid_earth_tide_01",
+            "short_name": "solid_earth_tide_01_01",
             "target_path": "/conditions/01/solid_earth_tide_01",
             "source_path": "enhanced_measurement.nc:solid_earth_tide_01",
             "accessor_id": "netcdf",
@@ -6954,7 +6954,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "stdev_stack",
+            "short_name": "stdev_stack_20_ku",
             "target_path": "/conditions/20_ku/stdev_stack",
             "source_path": "enhanced_measurement.nc:stdev_stack_20_ku",
             "accessor_id": "netcdf",
@@ -6982,7 +6982,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "surf_class_01",
+            "short_name": "surf_class_01_01",
             "target_path": "/measurements/01/surf_class_01",
             "source_path": "enhanced_measurement.nc:surf_class_01",
             "accessor_id": "netcdf",
@@ -7009,7 +7009,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "surf_class",
+            "short_name": "surf_class_20_c",
             "target_path": "/measurements/20_c/surf_class",
             "source_path": "enhanced_measurement.nc:surf_class_20_c",
             "accessor_id": "netcdf",
@@ -7036,7 +7036,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "surf_class",
+            "short_name": "surf_class_20_ku",
             "target_path": "/measurements/20_ku/surf_class",
             "source_path": "enhanced_measurement.nc:surf_class_20_ku",
             "accessor_id": "netcdf",
@@ -7063,7 +7063,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "surf_type",
+            "short_name": "surf_type_20_c",
             "target_path": "/conditions/20_c/surf_type",
             "source_path": "enhanced_measurement.nc:surf_type_20_c",
             "accessor_id": "netcdf",
@@ -7090,7 +7090,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "surf_type",
+            "short_name": "surf_type_20_ku",
             "target_path": "/conditions/20_ku/surf_type",
             "source_path": "enhanced_measurement.nc:surf_type_20_ku",
             "accessor_id": "netcdf",
@@ -7117,7 +7117,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "surf_type_class",
+            "short_name": "surf_type_class_20_ku",
             "target_path": "/conditions/20_ku/surf_type_class",
             "source_path": "enhanced_measurement.nc:surf_type_class_20_ku",
             "accessor_id": "netcdf",
@@ -7144,7 +7144,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "swh_water",
+            "short_name": "swh_water_20_c",
             "target_path": "/measurements/20_c/swh_water",
             "source_path": "enhanced_measurement.nc:swh_water_20_c",
             "accessor_id": "netcdf",
@@ -7173,7 +7173,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "swh_water",
+            "short_name": "swh_water_20_ku",
             "target_path": "/measurements/20_ku/swh_water",
             "source_path": "enhanced_measurement.nc:swh_water_20_ku",
             "accessor_id": "netcdf",
@@ -7202,7 +7202,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "swh_water",
+            "short_name": "swh_water_20_plrm_ku",
             "target_path": "/measurements/20_plrm_ku/swh_water",
             "source_path": "enhanced_measurement.nc:swh_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -7231,7 +7231,7 @@
             "coords_namespace": "measurements_20_plrm_ku"
         },
         {
-            "short_name": "swh_water_numval_01_c",
+            "short_name": "swh_water_numval_01_c_01",
             "target_path": "/conditions/01/swh_water_numval_01_c",
             "source_path": "enhanced_measurement.nc:swh_water_numval_01_c",
             "accessor_id": "netcdf",
@@ -7256,7 +7256,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "swh_water_numval_01_ku",
+            "short_name": "swh_water_numval_01_ku_01",
             "target_path": "/conditions/01/swh_water_numval_01_ku",
             "source_path": "enhanced_measurement.nc:swh_water_numval_01_ku",
             "accessor_id": "netcdf",
@@ -7281,7 +7281,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "swh_water_numval_01_plrm_ku",
+            "short_name": "swh_water_numval_01_plrm_ku_01",
             "target_path": "/conditions/01/swh_water_numval_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:swh_water_numval_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -7306,7 +7306,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "swh_water_qual",
+            "short_name": "swh_water_qual_20_c",
             "target_path": "/quality/20_c/swh_water_qual",
             "source_path": "enhanced_measurement.nc:swh_water_qual_20_c",
             "accessor_id": "netcdf",
@@ -7333,7 +7333,7 @@
             "coords_namespace": "quality_20_c"
         },
         {
-            "short_name": "swh_water_qual",
+            "short_name": "swh_water_qual_20_ku",
             "target_path": "/quality/20_ku/swh_water_qual",
             "source_path": "enhanced_measurement.nc:swh_water_qual_20_ku",
             "accessor_id": "netcdf",
@@ -7360,7 +7360,7 @@
             "coords_namespace": "quality_20_ku"
         },
         {
-            "short_name": "swh_water_qual",
+            "short_name": "swh_water_qual_20_plrm_ku",
             "target_path": "/quality/20_plrm_ku/swh_water_qual",
             "source_path": "enhanced_measurement.nc:swh_water_qual_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -7387,7 +7387,7 @@
             "coords_namespace": "quality_20_plrm_ku"
         },
         {
-            "short_name": "swh_water_rms_01_c",
+            "short_name": "swh_water_rms_01_c_01",
             "target_path": "/quality/01/swh_water_rms_01_c",
             "source_path": "enhanced_measurement.nc:swh_water_rms_01_c",
             "accessor_id": "netcdf",
@@ -7415,7 +7415,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "swh_water_rms_01_ku",
+            "short_name": "swh_water_rms_01_ku_01",
             "target_path": "/quality/01/swh_water_rms_01_ku",
             "source_path": "enhanced_measurement.nc:swh_water_rms_01_ku",
             "accessor_id": "netcdf",
@@ -7443,7 +7443,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "swh_water_rms_01_plrm_ku",
+            "short_name": "swh_water_rms_01_plrm_ku_01",
             "target_path": "/quality/01/swh_water_rms_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:swh_water_rms_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -7471,7 +7471,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "tb_238_01",
+            "short_name": "tb_238_01_01",
             "target_path": "/measurements/01/tb_238_01",
             "source_path": "enhanced_measurement.nc:tb_238_01",
             "accessor_id": "netcdf",
@@ -7500,7 +7500,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "tb_238_quality_flag_01",
+            "short_name": "tb_238_quality_flag_01_01",
             "target_path": "/quality/01/tb_238_quality_flag_01",
             "source_path": "enhanced_measurement.nc:tb_238_quality_flag_01",
             "accessor_id": "netcdf",
@@ -7527,7 +7527,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "tb_238_std_01",
+            "short_name": "tb_238_std_01_01",
             "target_path": "/measurements/01/tb_238_std_01",
             "source_path": "enhanced_measurement.nc:tb_238_std_01",
             "accessor_id": "netcdf",
@@ -7555,7 +7555,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "tb_365_01",
+            "short_name": "tb_365_01_01",
             "target_path": "/measurements/01/tb_365_01",
             "source_path": "enhanced_measurement.nc:tb_365_01",
             "accessor_id": "netcdf",
@@ -7584,7 +7584,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "tb_365_quality_flag_01",
+            "short_name": "tb_365_quality_flag_01_01",
             "target_path": "/quality/01/tb_365_quality_flag_01",
             "source_path": "enhanced_measurement.nc:tb_365_quality_flag_01",
             "accessor_id": "netcdf",
@@ -7611,7 +7611,7 @@
             "coords_namespace": "quality_01"
         },
         {
-            "short_name": "tb_365_std_01",
+            "short_name": "tb_365_std_01_01",
             "target_path": "/measurements/01/tb_365_std_01",
             "source_path": "enhanced_measurement.nc:tb_365_std_01",
             "accessor_id": "netcdf",
@@ -7639,7 +7639,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "thermal_noise_water",
+            "short_name": "thermal_noise_water_20_c",
             "target_path": "/conditions/20_c/thermal_noise_water",
             "source_path": "enhanced_measurement.nc:thermal_noise_water_20_c",
             "accessor_id": "netcdf",
@@ -7667,7 +7667,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "thermal_noise_water",
+            "short_name": "thermal_noise_water_20_ku",
             "target_path": "/conditions/20_ku/thermal_noise_water",
             "source_path": "enhanced_measurement.nc:thermal_noise_water_20_ku",
             "accessor_id": "netcdf",
@@ -7695,7 +7695,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "thermal_noise_water",
+            "short_name": "thermal_noise_water_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/thermal_noise_water",
             "source_path": "enhanced_measurement.nc:thermal_noise_water_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -7987,7 +7987,7 @@
             }
         },
         {
-            "short_name": "tracker_range",
+            "short_name": "tracker_range_20_c",
             "target_path": "/conditions/20_c/tracker_range",
             "source_path": "enhanced_measurement.nc:tracker_range_20_c",
             "accessor_id": "netcdf",
@@ -8015,7 +8015,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "tracker_range",
+            "short_name": "tracker_range_20_ku",
             "target_path": "/conditions/20_ku/tracker_range",
             "source_path": "enhanced_measurement.nc:tracker_range_20_ku",
             "accessor_id": "netcdf",
@@ -8043,7 +8043,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "tracker_range",
+            "short_name": "tracker_range_20_plrm_ku",
             "target_path": "/conditions/20_plrm_ku/tracker_range",
             "source_path": "enhanced_measurement.nc:tracker_range_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -8071,7 +8071,7 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "short_name": "uso_cor",
+            "short_name": "uso_cor_20_c",
             "target_path": "/conditions/20_c/uso_cor",
             "source_path": "enhanced_measurement.nc:uso_cor_20_c",
             "accessor_id": "netcdf",
@@ -8099,7 +8099,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "uso_cor",
+            "short_name": "uso_cor_20_ku",
             "target_path": "/conditions/20_ku/uso_cor",
             "source_path": "enhanced_measurement.nc:uso_cor_20_ku",
             "accessor_id": "netcdf",
@@ -8820,7 +8820,7 @@
             }
         },
         {
-            "short_name": "val_alt_off_nadir_angle_wf_water_01_ku",
+            "short_name": "val_alt_off_nadir_angle_wf_water_01_ku_01",
             "target_path": "/conditions/01/val_alt_off_nadir_angle_wf_water_01_ku",
             "source_path": "enhanced_measurement.nc:val_alt_off_nadir_angle_wf_water_01_ku",
             "accessor_id": "netcdf",
@@ -8847,7 +8847,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "val_alt_off_nadir_angle_wf_water_01_plrm_ku",
+            "short_name": "val_alt_off_nadir_angle_wf_water_01_plrm_ku_01",
             "target_path": "/conditions/01/val_alt_off_nadir_angle_wf_water_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:val_alt_off_nadir_angle_wf_water_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -8874,7 +8874,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "waveform",
+            "short_name": "waveform_20_c",
             "target_path": "/measurements/20_c/waveform",
             "source_path": "enhanced_measurement.nc:waveform_20_c",
             "accessor_id": "netcdf",
@@ -8904,7 +8904,7 @@
             "coords_namespace": "measurements_20_c"
         },
         {
-            "short_name": "waveform",
+            "short_name": "waveform_20_ku",
             "target_path": "/measurements/20_ku/waveform",
             "source_path": "enhanced_measurement.nc:waveform_20_ku",
             "accessor_id": "netcdf",
@@ -8934,7 +8934,7 @@
             "coords_namespace": "measurements_20_ku"
         },
         {
-            "short_name": "waveform",
+            "short_name": "waveform_20_plrm_ku",
             "target_path": "/measurements/20_plrm_ku/waveform",
             "source_path": "enhanced_measurement.nc:waveform_20_plrm_ku",
             "accessor_id": "netcdf",
@@ -8964,7 +8964,7 @@
             "coords_namespace": "measurements_20_plrm_ku"
         },
         {
-            "short_name": "waveform_qual_ice",
+            "short_name": "waveform_qual_ice_20_ku",
             "target_path": "/quality/20_ku/waveform_qual_ice",
             "source_path": "enhanced_measurement.nc:waveform_qual_ice_20_ku",
             "accessor_id": "netcdf",
@@ -8991,7 +8991,7 @@
             "coords_namespace": "quality_20_ku"
         },
         {
-            "short_name": "weighting",
+            "short_name": "weighting_20_c",
             "target_path": "/conditions/20_c/weighting",
             "source_path": "enhanced_measurement.nc:weighting_20_c",
             "accessor_id": "netcdf",
@@ -9018,7 +9018,7 @@
             "coords_namespace": "conditions_20_c"
         },
         {
-            "short_name": "weighting",
+            "short_name": "weighting_20_ku",
             "target_path": "/conditions/20_ku/weighting",
             "source_path": "enhanced_measurement.nc:weighting_20_ku",
             "accessor_id": "netcdf",
@@ -9045,7 +9045,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "short_name": "wet_ice_class_01_ku",
+            "short_name": "wet_ice_class_01_ku_01",
             "target_path": "/measurements/01/wet_ice_class_01_ku",
             "source_path": "enhanced_measurement.nc:wet_ice_class_01_ku",
             "accessor_id": "netcdf",
@@ -9072,7 +9072,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "wet_ice_class_01_plrm_ku",
+            "short_name": "wet_ice_class_01_plrm_ku_01",
             "target_path": "/measurements/01/wet_ice_class_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:wet_ice_class_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -9114,7 +9114,7 @@
             }
         },
         {
-            "short_name": "wind_speed_alt_01_ku",
+            "short_name": "wind_speed_alt_01_ku_01",
             "target_path": "/measurements/01/wind_speed_alt_01_ku",
             "source_path": "enhanced_measurement.nc:wind_speed_alt_01_ku",
             "accessor_id": "netcdf",
@@ -9143,7 +9143,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "wind_speed_alt_01_plrm_ku",
+            "short_name": "wind_speed_alt_01_plrm_ku_01",
             "target_path": "/measurements/01/wind_speed_alt_01_plrm_ku",
             "source_path": "enhanced_measurement.nc:wind_speed_alt_01_plrm_ku",
             "accessor_id": "netcdf",
@@ -9172,7 +9172,7 @@
             "coords_namespace": "measurements_01"
         },
         {
-            "short_name": "wind_speed_mod_u_01",
+            "short_name": "wind_speed_mod_u_01_01",
             "target_path": "/conditions/01/wind_speed_mod_u_01",
             "source_path": "enhanced_measurement.nc:wind_speed_mod_u_01",
             "accessor_id": "netcdf",
@@ -9201,7 +9201,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "short_name": "wind_speed_mod_v_01",
+            "short_name": "wind_speed_mod_v_01_01",
             "target_path": "/conditions/01/wind_speed_mod_v_01",
             "source_path": "enhanced_measurement.nc:wind_speed_mod_v_01",
             "accessor_id": "netcdf",

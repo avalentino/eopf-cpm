@@ -817,7 +817,7 @@ class EOProduct(EOGroup):
         eoproduct = cls(name=str(datatree.name), attrs=mutable_attrs)
         for obj in datatree.subtree:
 
-            # avoid my dtype reports
+            # avoid mypy dtype reports
             obj_attrs = dict()
             for k, v in obj.attrs.items():
                 if isinstance(k, str):
@@ -832,11 +832,12 @@ class EOProduct(EOGroup):
             else:
                 eoproduct[obj.path].attrs.update(obj_attrs)
             for var_name in obj.variables:
+                var_name_str = str(var_name)
                 if var_name not in obj.coords:
-                    variable = obj[var_name]
+                    variable = obj[var_name_str]
                     eoproduct[obj.path][var_name] = EOVariable(  # type: ignore
-                        name=var_name,
+                        name=var_name_str,
                         data=variable,
-                        attrs=obj[var_name].attrs,
+                        attrs=obj[var_name_str].attrs, # type: ignore
                     )
         return eoproduct

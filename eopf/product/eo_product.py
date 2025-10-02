@@ -838,6 +838,6 @@ class EOProduct(EOGroup):
                     eoproduct[obj.path][var_name] = EOVariable(  # type: ignore
                         name=var_name_str,
                         data=variable,
-                        attrs=obj[var_name_str].attrs, # type: ignore
+                        attrs=obj[var_name_str].attrs,  # type: ignore
                     )
         return eoproduct

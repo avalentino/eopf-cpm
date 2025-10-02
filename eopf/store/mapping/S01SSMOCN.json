@@ -1149,7 +1149,6 @@
                 "accessor_id": "netcdf",
                 "is_optional": true,
                 "coords_namespace": "osw",
-                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "m",

@@ -833,5 +833,10 @@ class EOProduct(EOGroup):
                 eoproduct[obj.path].attrs.update(obj_attrs)
             for var_name in obj.variables:
                 if var_name not in obj.coords:
-                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=obj[var_name])  # type: ignore
+                    variable = obj[var_name]
+                    eoproduct[obj.path][var_name] = EOVariable(  # type: ignore
+                        name=var_name,
+                        data=variable,
+                        attrs=obj[var_name].attrs,
+                    )
         return eoproduct

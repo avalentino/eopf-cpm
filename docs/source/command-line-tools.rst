@@ -96,7 +96,7 @@ qualitycontrol
 
     Usage: eopf qualitycontrol check [OPTIONS] PRODUCT_PATH
 
-    Request the OLQC check on zarr eoproduct
+    Request the OLQC check on zarr eoproduct/eocontainer
 
     Args:
         product_path = Path to the zarr eoproduct

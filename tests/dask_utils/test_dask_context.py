@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import sys
 import time
 import types
@@ -7,7 +21,6 @@ from unittest import mock
 
 import dask
 import pytest
-from dask_gateway.client import ClusterStatus
 from importlib_metadata import PackageNotFoundError
 
 from eopf.common.file_utils import AnyPath
@@ -91,7 +104,7 @@ class FakeCluster:
         self.adapted: Optional[Tuple[int, int]] = None
         self.scaled_to = 0
         self.name = name
-        self.status = ClusterStatus.RUNNING
+        self.status = "running"
         self.started_time: Optional[float] = None
 
     def scale(self, n: int):

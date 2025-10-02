@@ -344,18 +344,20 @@ install-asgard:
   stage: asgard
   script:
     # Make sure to install the up-to-date dependencies
+    - pip install --upgrade pip
     - pip install .
-    - pip install asgard-eopf
+    - pip install asgard-eopf==1.3.0rc1
     - pip check
 
 install-asgard-legacy:
   stage: asgard
   script:
     # Make sure to install the up-to-date dependencies
+    - pip install --upgrade pip
     - pip install .
-    - pip install asgard-eopf
-    - pip install sxgeo --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - pip install asgard-legacy --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - pip install asgard-eopf==1.3.0rc1
+    - pip install sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - pip install asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
     - pip check
 
 

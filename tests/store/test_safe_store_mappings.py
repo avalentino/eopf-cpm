@@ -43,7 +43,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.parametrize(
     "mapping_filename",
     [
-        lazy_fixture("S01SIWGRH_MAPPING"),
+        lazy_fixture("S01SIWGRD_MAPPING"),
         lazy_fixture("S01SIWOCN_MAPPING"),
         lazy_fixture("S01SSMOCN_MAPPING"),
         lazy_fixture("S02MSIL1C_MAPPING"),
@@ -57,7 +57,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
         lazy_fixture("S03SLSLST_MAPPING"),
         lazy_fixture("S03SYNSDR_MAPPING"),
         lazy_fixture("S03AHRL1B_MAPPING"),
-        lazy_fixture("S03AHRL2H_MAPPING"),
+        lazy_fixture("S03ALTL2H_MAPPING"),
     ],
 )
 def test_short_name_conflict(mapping_filename):

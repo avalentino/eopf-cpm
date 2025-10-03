@@ -58,6 +58,29 @@ The first two methods are explained below.
 
    In all cases except Gateway mode all the cluster_config parameters will go directly to the cluster constructor while the client_config will go to the client constructor
 
+Specific local cluster parameters handling
+-------------------------------------------
+
+In a local cluster configuration:
+
+ - Dask doesn't validates that you have at least a minimum memory per worker to process, thus it can start worker with less RAM than you need to compute a chunk ( basically size_chunk*nb_chunk_input + size_output_chunk).
+ - Dask takes your memory_limit by the word and applies it, even if it will overload your computer capabilities.
+
+So we implement a specific mode to compute the real number of worker your computer can support.
+
+To activate it you have to:
+
+  - Put a "memory_limit" string parameter such as "2GiB" to set your worker requested memory
+ - [Optional] Put a number of worker "n_workers" in the configuration. Final "n_workers" will be the minimum between the CPU_COUNT, the possible workers for the available memory and your number
+
+.. warning::
+
+    As per Dask documentation "memory_limit" is per worker, not per thread. This means that if you put "threads_per_worker"=4 and "memory_limit"=4GiB each thread will only have "1GiB" available
+
+
+
+
+
 
 Specific gateway parameters handling
 ---------------------------------------

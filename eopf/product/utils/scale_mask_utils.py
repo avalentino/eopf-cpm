@@ -254,6 +254,48 @@ def scale_val(
 
 
 @catch_and_raise(ScalingError)
+def unscale_val(
+    val: np.number[Any],
+    scale_factor: Optional[np.number[Any]],
+    add_offset: Optional[np.number[Any]],
+    target_dtype: Optional[np.dtype[Any]],
+) -> np.number[Any]:
+    """
+    Scale and/or offset a numpy number
+
+    Parameters
+    ----------
+    val
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number[Any]]
+        valid minimum value
+    add_offset : Optional[np.number[Any]]
+        valid maximum value
+    target_dtype: Optional[np.dtype[Any]]
+        force dtype after scaling/offsetting
+
+    Returns
+    -------
+    np.number[Any]
+    """
+
+    # apply offset if present
+    if add_offset is not None:
+        val = np.subtract(val, add_offset)
+
+    # apply scale factor if present
+    if scale_factor is not None:  # for these 0 is also ignored
+        val = np.divide(val, scale_factor)
+
+    # make sure the unscaled val has the target_dtype if present
+    if target_dtype is not None:
+        val = np.dtype(target_dtype).type(val)
+
+    return val
+
+
+@catch_and_raise(ScalingError)
 def unscale_array(
     data: da.Array,
     scale_factor: Optional[np.number[Any]],
@@ -337,45 +379,3 @@ def _get_array_mask(data: da.Array) -> Any:
         # the data mask is needed to avoid unscalling masked data
         return not da.ma.getmaskarray(data)
     return None
-
-
-@catch_and_raise(ScalingError)
-def unscale_val(
-    val: np.number[Any],
-    scale_factor: Optional[np.number[Any]],
-    add_offset: Optional[np.number[Any]],
-    target_dtype: Optional[np.dtype[Any]],
-) -> np.number[Any]:
-    """
-    Scale and/or offset a numpy number
-
-    Parameters
-    ----------
-    val
-    data : da.Array
-        dask array to mask
-    scale_factor : Optional[np.number[Any]]
-        valid minimum value
-    add_offset : Optional[np.number[Any]]
-        valid maximum value
-    target_dtype: Optional[np.dtype[Any]]
-        force dtype after scaling/offsetting
-
-    Returns
-    -------
-    np.number[Any]
-    """
-
-    # apply offset if present
-    if add_offset is not None:
-        val = np.subtract(val, add_offset)
-
-    # apply scale factor if present
-    if scale_factor is not None:  # for these 0 is also ignored
-        val = np.divide(val, scale_factor)
-
-    # make sure the unscaled val has the target_dtype if present
-    if target_dtype is not None:
-        val = np.dtype(target_dtype).type(val)
-
-    return val

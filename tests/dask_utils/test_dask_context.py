@@ -1,15 +1,35 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+import sys
 import time
+import types
 from pathlib import Path
 from typing import Optional, Tuple
 from unittest import mock
 
 import dask
 import pytest
-from dask_gateway.client import ClusterStatus
+from importlib_metadata import PackageNotFoundError
 
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
-from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout
+from eopf.exceptions.errors import (
+    DaskClusterNotFound,
+    DaskClusterTimeout,
+    TriggeringConfigurationError,
+)
 
 
 @pytest.fixture
@@ -84,7 +104,7 @@ class FakeCluster:
         self.adapted: Optional[Tuple[int, int]] = None
         self.scaled_to = 0
         self.name = name
-        self.status = ClusterStatus.RUNNING
+        self.status = "running"
         self.started_time: Optional[float] = None
 
     def scale(self, n: int):
@@ -234,3 +254,94 @@ def test_gateway_mock():
                         client_config={"timeout": "320s"},
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
+
+
+def fake_cluster_factory(name):
+    """Return a fake module with a single fake cluster class inside."""
+    mod = types.SimpleNamespace()
+    setattr(mod, name, lambda **kwargs: {"created_with": kwargs})
+    return mod
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "ctype,modname,clsname",
+    [
+        (ClusterType.YARN, "dask_yarn", "YarnCluster"),
+        (ClusterType.SLURM, "dask_jobqueue", "SLURMCluster"),
+        (ClusterType.LSF, "dask_jobqueue", "LSFCluster"),
+        (ClusterType.SGE, "dask_jobqueue", "SGECluster"),
+        (ClusterType.PBS, "dask_jobqueue", "PBSCluster"),
+        (ClusterType.KUBERNETES, "dask_kubernetes", "KubeCluster"),
+        (ClusterType.SSH, "dask.distributed", "SSHCluster"),
+    ],
+)
+def test_each_real_cluster_type(monkeypatch, ctype, modname, clsname):
+    """Simulate presence of each optional package and ensure cluster is created."""
+    fake_mod = fake_cluster_factory(clsname)
+    monkeypatch.setitem(sys.modules, modname, fake_mod)
+
+    ctx = DaskContext(
+        cluster_type=ctype,
+        cluster_config={"foo": "bar"},
+        client_config={},
+    )
+    assert ctx._cluster == {"created_with": {"foo": "bar"}}
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "ctype,modname",
+    [
+        (ClusterType.YARN, "dask_yarn"),
+        (ClusterType.SLURM, "dask_jobqueue"),
+        (ClusterType.LSF, "dask_jobqueue"),
+        (ClusterType.SGE, "dask_jobqueue"),
+        (ClusterType.PBS, "dask_jobqueue"),
+        (ClusterType.KUBERNETES, "dask_kubernetes"),
+        (ClusterType.SSH, "dask.distributed"),
+    ],
+)
+def test_missing_optional_package(monkeypatch, ctype, modname):
+    """Force ModuleNotFoundError to check PackageNotFoundError is raised."""
+
+    def fake_import(name, *args, **kwargs):
+        if name.split(".")[0] == modname.split(".")[0]:
+            raise ModuleNotFoundError
+        return real_import(name, *args, **kwargs)
+
+    import builtins
+
+    real_import = builtins.__import__
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+
+    with pytest.raises(PackageNotFoundError):
+        DaskContext(cluster_type=ctype, cluster_config={}, client_config={})
+
+
+@pytest.mark.unit
+def test_address_cluster_success():
+    ctx = DaskContext(
+        cluster_type=ClusterType.ADDRESS,
+        client_config={"address": "tcp://scheduler:8786"},
+    )
+    # _setup_address_cluster doesn't create a cluster, just checks config
+    assert ctx._cluster is None
+    assert ctx._cluster_type == ClusterType.ADDRESS
+
+
+@pytest.mark.unit
+def test_address_cluster_missing_address():
+    with pytest.raises(TriggeringConfigurationError):
+        DaskContext(cluster_type=ClusterType.ADDRESS, client_config={})
+
+
+@pytest.mark.unit
+def test_none_cluster_promotes_to_address():
+    """None cluster_type should call _setup_none_cluster and become ADDRESS."""
+    ctx = DaskContext(
+        cluster_type=None,
+        client_config={"address": "tcp://scheduler:8786"},
+    )
+    assert ctx._cluster_type == ClusterType.ADDRESS
+    assert ctx._cluster is None

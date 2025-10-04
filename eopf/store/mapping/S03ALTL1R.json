@@ -358,8 +358,9 @@
         },
         {
             "target_path": "coords:conditions_acquisition:time_l1b",
+            "is_optional": true,
             "source_path": "acquisition.nc:time_l1b_acq",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6093,8 +6094,9 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:time_l1a",
+            "is_optional": true,
             "source_path": "measurement.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6115,7 +6117,7 @@
         {
             "target_path": "coords:measurements_echo_sar_ku:time_l1a",
             "source_path": "measurement.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6135,8 +6137,9 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:time_l1b_echo_lrm",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6146,6 +6149,7 @@
                         "time_l1b_echo_lrm"
                     ]
                 },
+                "is_optional": true,
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "utc : l1b_echo_LRM mode",
@@ -6159,8 +6163,10 @@
         {
             "target_path": "coords:measurements_echo_lrm:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_lrm",
-            "accessor_id": "netcdf-dimension",
+            "is_optional": true,
+            "accessor_id": "netcdf",
             "transform": {
+                "is_optional": true,
                 "dimensions": {
                     "eopf": [
                         "time_l1b"
@@ -6181,8 +6187,9 @@
         },
         {
             "target_path": "coords:conditions_echo_plrm:time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:time_l1b_echo_plrm",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6205,7 +6212,7 @@
         {
             "target_path": "coords:measurements_echo_plrm:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_plrm",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6227,8 +6234,9 @@
         },
         {
             "target_path": "coords:quality_echo_plrm:time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:time_l1b_echo_plrm",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6251,7 +6259,8 @@
         {
             "target_path": "coords:conditions_echo_sar_ku:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "is_optional": true,
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6273,8 +6282,9 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:time_l1b_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -6297,7 +6307,8 @@
         {
             "target_path": "coords:quality_echo_sar_ku:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "is_optional": true,
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [

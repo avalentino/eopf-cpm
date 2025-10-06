@@ -26,12 +26,11 @@ from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 import cloudpickle
 import dask.config
+import distributed
 import psutil
 from dask.distributed import Client
 from dask.system import CPU_COUNT
 from dask.utils import parse_bytes
-from dask_gateway import GatewayCluster
-from dask_gateway.client import ClusterStatus
 from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
@@ -298,6 +297,8 @@ class DaskContext:
             memory_limit_gb = parse_bytes(self._cluster_config["memory_limit"]) / (1024**3)
             nb_possible_workers = min(math.floor(available_memory / memory_limit_gb), CPU_COUNT)
             n_workers = min(nb_possible_workers, self._cluster_config.get("n_workers", CPU_COUNT))
+            # Minimum one worker
+            n_workers = max(n_workers, 1)
             self._cluster_config["n_workers"] = n_workers
 
     def _setup_custom_cluster(self) -> None:
@@ -319,6 +320,9 @@ class DaskContext:
             from dask_gateway import Gateway  # pylint: disable=import-outside-toplevel
             from dask_gateway.auth import (
                 get_auth,  # pylint: disable=import-outside-toplevel
+            )
+            from dask_gateway.client import (
+                ClusterStatus,  # pylint: disable=import-outside-toplevel
             )
 
             # setup gateway Auth
@@ -385,7 +389,7 @@ class DaskContext:
 
     def _scale_gateway_cluster(
         self,
-        cluster: GatewayCluster,
+        cluster: distributed.SpecCluster,
         n_workers: int | dict[str, Any],
     ) -> None:
         """
@@ -486,7 +490,12 @@ class DaskContext:
         """
         self._logger.debug(f"Stopping dask client and cluster {self}")
         if self._performance_report:
-            self._performance_report.__exit__(*args, **kwargs)
+            try:
+                self._performance_report.__exit__(*args, **kwargs)
+            except RecursionError:
+                self._logger.error(
+                    "Well known dask recursion error in performance report writing, skipping the generation",
+                )
 
         if self._client is not None:
             self._logger.debug(f"Stopping dask client : {id(self._client)}")

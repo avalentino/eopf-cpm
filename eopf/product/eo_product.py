@@ -205,9 +205,7 @@ class EOProduct(EOGroup):
             other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-            exclude_paths=[
-                "root['stac_discovery']['id']",
-            ],
+            exclude_paths=["root['stac_discovery']['id']", "root['processing_history']"],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -818,16 +816,28 @@ class EOProduct(EOGroup):
 
         eoproduct = cls(name=str(datatree.name), attrs=mutable_attrs)
         for obj in datatree.subtree:
+
+            # avoid mypy dtype reports
+            obj_attrs = dict()
+            for k, v in obj.attrs.items():
+                if isinstance(k, str):
+                    obj_attrs[k] = v
+
             if obj.path == ROOT_PATH_DATATREE:
                 continue
             try:
                 eoproduct[obj.path]
             except (EOPathError, KeyError):
-                eoproduct[obj.path] = EOGroup(Path(obj.path).name, attrs=obj.attrs)
+                eoproduct[obj.path] = EOGroup(Path(obj.path).name, attrs=obj_attrs)
             else:
-                eoproduct[obj.path].attrs.update(obj.attrs)
+                eoproduct[obj.path].attrs.update(obj_attrs)
             for var_name in obj.variables:
+                var_name_str = str(var_name)
                 if var_name not in obj.coords:
-                    variable = obj[var_name]
-                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
+                    variable = obj[var_name_str]
+                    eoproduct[obj.path][var_name] = EOVariable(  # type: ignore
+                        name=var_name_str,
+                        data=variable,
+                        attrs=obj[var_name_str].attrs,  # type: ignore
+                    )
         return eoproduct

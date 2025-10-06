@@ -618,6 +618,39 @@ class ToSarPolarizations(EOAbstractListValuesFormatter):
         raise FormattingError("The xml path for sar:polarizations is wrong or it doesn't exist!")
 
 
+class TomissingElements(EOAbstractXMLFormatter):
+    """Formatter for data_information:missing_elements attribute"""
+
+    # docstr-coverage: inherited
+    name = "to_missing_elements"
+
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> list[dict[str, str]]:
+        if not isinstance(xpath_input, list):
+            raise FormattingError(
+                "The xml path for other_metadata/data_information/missing_elements is wrong or it doesn't exist!",
+            )
+        ret_value = []
+        for child in xpath_input:
+            start_time = child.get("startTime")
+            stop_time = child.get("stopTime")
+            if start_time and stop_time:
+                item = {"start_time": start_time, "stop_time": stop_time}
+                ret_value.append(item)
+        return ret_value
+
+
+class ToDegradationFlags(EOAbstractSingleValueFormatter):
+    """Formatter for the degradation_flags attribute"""
+
+    # docstr-coverage: inherited
+    name = "to_degradation_flags"
+
+    def _format(self, xpath_input: str) -> Any:
+        if isinstance(xpath_input, str) and xpath_input is not None:
+            return str(xpath_input).lower().split()
+        raise FormattingError("No data about other_metadata/data_information/degradation_flags")
+
+
 class ToS02Adfs(EOAbstractGenericXMLFormatter):
     """Formatter for S02 processing history adfs extraction"""
 

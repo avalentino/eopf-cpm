@@ -32,7 +32,7 @@ dependencies = [
     "dask[array] ==2024.5.2",
     "dask_image ==2024.5.2",
     "distributed ==2024.5.2",
-    "xarray ==2024.11.0",
+    "xarray ==2025.9.0",
     "netcdf4 ==1.7.2",
     "numpy >= 2.1.0",
     "zarr ==2.18.4",
@@ -59,7 +59,9 @@ dependencies = [
     "deepdiff == 8.6.1",
     "jsonschema == 4.23.0",
     "shapely",
-    "geopandas"
+    "geopandas",
+    "overrides == 7.7.0",
+    "xmlschema == 4.1.0",
 ]
 license = { file = "LICENSE" }
 
@@ -146,14 +148,19 @@ doc = [
     "tomark == 0.1.4",
     "urllib3 >= 1.26.17", # deps-sec
     "python-gitlab == 4.4.0",
+    "rstcheck == 6.2.5",
+    "rstcheck-core == 1.2.2",
 ]
 complexity = [
     "xenon ==0.9.3",
 ]
-
 doc-cov = [
     "tqdm >= 4.66.3", # deps-sec,
     "docstr-coverage ==2.3.2",
+]
+doc-check = [
+    "rstcheck == 6.2.5",
+    "rstcheck-core == 1.2.2",
 ]
 dev = [
     "pre-commit ==3.5.0",
@@ -174,6 +181,7 @@ qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigge
 merge = "eopf.cli.cli_merge:EOCLIMerge"
 convert = "eopf.cli.cli_convert:EOCLIConvert"
 model = "eopf.cli.cli_model:EOCLIModel"
+validate = "eopf.cli.cli_validate:EOCLIValidate"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"
@@ -191,3 +199,7 @@ markers = [
     "unit",
     "need_files",
 ]
+
+[tool.rstcheck]
+report_level = "ERROR"
+ignore_messages = "\\.*Unknown directive type\\.*" #jupyter-execute, automodule, spelling:word-list

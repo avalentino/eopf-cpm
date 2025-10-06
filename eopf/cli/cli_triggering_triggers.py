@@ -109,6 +109,7 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
     ]
     help = (
         "Request the tasktable description from module_name/pu_name\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  module_name = python module to load the ProcessingUnit from\n\n"
         "  pu_name = python ProcessingUnit\n\n"
@@ -364,4 +365,4 @@ class EOCLITriggeringTrigger(EOPFPluginGroupCLI):
         EORequestCLITrigger(),
         EOKafkaCLITrigger(),
     ]
-    help = "CLI commands to trigger EOProcessingUnit"
+    help = f"CLI commands to trigger EOProcessingUnit\n\n\nCPM Version {__version__}\n\n"

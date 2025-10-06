@@ -1,0 +1,73 @@
+#
+# This list is used by git-shortlog to fix a few botched name translations
+# in the git archive, either because the author's full name was messed up
+# and/or not always written the same way, making contributions from the
+# same person appearing not to be so or badly displayed. Also allows for
+# old email addresses to map to new email addresses.
+#
+# For format details, see "man gitmailmap" or "MAPPING AUTHORS" in
+# "man git-shortlog" on older systems.
+#
+# Please keep this list dictionary sorted.
+#
+# Based on: `git shortlog -se` and https://github.com/torvalds/linux/blob/v6.14/.mailmap
+# This should be used in Gitlab 18 https://gitlab.com/gitlab-org/gitlab/-/issues/14909
+# This file is up-to-date if the command: git log --format="%aN <%aE>" | sort -u
+# gives no duplicates, ref: https://github.com/numpy/numpy/blob/v2.3.0/.mailmap
+#
+Adrian Tabacioiu <Adi.Tabacioiu@c-s.ro> <adita@c-s.ro>
+Adrian Tabacioiu <Adi.Tabacioiu@c-s.ro> Adi Tabacioiu <adi.tabacioiu@c-s.ro>
+Alessio Siniscalchi <a.siniscalchi@bopen.eu> alessio siniscalchi
+Alexandre Ferrand <alexandre.ferrand@csgroup.eu> aferrand
+Alexandru Becheru <alexandru.becheru@cs-soprasteria.com> <alexandru.becheru@c-s.ro>
+Alexandru Becheru <alexandru.becheru@cs-soprasteria.com> Alex Becheru <alexandru.becheru@c-s.ro>
+Alexandru Becheru <alexandru.becheru@cs-soprasteria.com> Alex Becheru <alexandru.becheru@cs-soprasteria.com>
+Alexandru Becheru <alexandru.becheru@cs-soprasteria.com> <abecheru@c-s.ro>
+Alexandru Becheru <alexandru.becheru@cs-soprasteria.com> abecheru <abecheru@c-s.ro>
+Alexandru Becheru <alexandru.becheru@cs-soprasteria.com> root <root@dune.c-s.ro>
+Alex Grosu <alex.grosu@c-s.ro> <agrosu@c-s.ro>
+Alin Butu <alin.butu@c-s.ro>
+Arthur VINCENT <arthur.vincent@csgroup.eu>
+Benjamin Esquis <benjamin.esquis@cs-soprasteria.com> <benjamin.esquis@csgroup.eu>
+Benjamin Esquis <benjamin.esquis@cs-soprasteria.com> Esquis Benjamin <benjamin.esquis@csgroup.eu>
+Catherine BOUZINAC <catherine.bouzinac@csgroup.eu> cbouzina <73291817+cbouzina@users.noreply.github.com>
+Clément Dubos <clement.dubos.ext@csgroup.eu> Clement Dubos <clement.dubos.ext@csgroup.eu>
+Sébastien Dorgan <86040988+dorgan-csgroup@users.noreply.github.com> dorgan-csgroup
+Edhah Munaibari <edhah.munaibari@acri-st.fr>
+Espen Bjorntvedt <espen.bjorntvedt@csgroup.eu>
+Etienne Schalk <etienne.schalk@acri-st.fr>
+Eugene Planteur <eugene.planteur@csgroup.eu> EugenePlanteur
+Florin Despina <fdespina@c-s.ro> fdespina <fdespina@PCD3281.C-S.RO>
+Giuseppe Cammarota <g.cammarota@bopen.eu>
+Guillaume Baty <guillaume.baty@acri-st.fr> guillaume.baty
+Guillaume Beauchamp <guillaume.beauchamp@csgroup.eu> <guillaumebfree@gmail.com>
+Guillaume Pasero <guillaume.pasero@csgroup.eu>
+# Kobajaski <52322202+Kobajaski@users.noreply.github.com>
+Lidia Baciu <lidia.baciu@c-s.ro> Lidia <lbaciu@c-s.ro>
+Lidia Baciu <lidia.baciu@c-s.ro> Lidia <lidia.baciu97@gmail.com>
+Marco Nazzari <m.nazzari@bopen.eu> marco <mana-99@outlook.com>
+Marine Bouchet <marine.bouchet@csgroup.eu> marine.bouchet
+Martin Boettcher <martin.boettcher@brockmann-consult.de> martin-boettcher
+Matthieu Colin de Verdiere <matthieu.colin-de-verdiere@csgroup.eu> mcolinde <matthieu.colin-de-verdiere@csgroup.eu>
+Mattia Almansi <m.almansi@bopen.eu>
+Naceur Meskini <naceur.meskini@acri-st.fr> nmeskini <38050229+nmeskini@users.noreply.github.com>
+Naceur Meskini <naceur.meskini@acri-st.fr> nmeskini <naceur.meskini@acri-st.fr>
+Naceur Meskini <naceur.meskini@acri-st.fr> nmeskini <naceur.meskini@gmail.com>
+Naceur Meskini <naceur.meskini@csgroup.eu>
+Niccolò Franceschi <niccolo.franceschi@aresys.it>
+# Niccolò Franceschi <niccolo.franceschi@aresys.it> <Niccolo' Franceschi niccolo.franceschi@aresys.it>
+Ovidiu Padeanu <opadeanu@c-s.ro> opadea_x <opadea_x@gitlab.csc-eopf.csgroup.space>
+Ovidiu Padeanu <opadeanu@c-s.ro> opadea_x <opadeanu@c-s.ro>
+Ovidiu Padeanu <opadeanu@c-s.ro> opadeanu <opadea_x>
+Ovidiu Padeanu <opadeanu@c-s.ro> opadeanu <opadeanu@c-s.ro>
+Ovidiu Padeanu <opadeanu@c-s.ro> Pade <opadea_x@gitlab.eopf.copernicus.eu>
+Ovidiu Padeanu <opadeanu@c-s.ro> Pade88 <ovidiu.padeanu@gmail.com>
+Paolo Mazzucchelli <paolo.mazzucchelli@aresys.it> pmazzucchelli
+Petre Bazavan <petre.bazavan.ext@csgroup.eu> petre
+Pierrick Koch <pierrick.koch@cs-soprasteria.com>
+Romain Buguet de Chargere <romain.buguet-de-chargere@csgroup.eu> romain-bdc <romain.buguet-de-chargere@csgroup.eu>
+Theo Chassanite <theo.chassanite@acri-st.fr> tchassanite
+Theo Chassanite <theo.chassanite@acri-st.fr> theo chassanite <theo.chassanite@acri-st.fr>
+Tom Block <tom.block@brockmann-consult.de> tom <tom.block@brockmann-consult.de>
+Tom Block <tom.block@brockmann-consult.de> tom.block <tom.block@brockmann-consult.de>
+Tom Block <tom.block@brockmann-consult.de> TomBlock

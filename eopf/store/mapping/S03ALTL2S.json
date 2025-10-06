@@ -9906,7 +9906,7 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
-            "processing:expression": "Text(systematic)",
+            "processing:lineage": "Text(systematic)",
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
             "processing:level": "Text(L2)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
@@ -9978,12 +9978,12 @@
         "band_description": {
             "C": {
                 "unit": "Hz",
-                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:centralFrequency)",
+                "central_frequency": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:bandwidth)"
             },
             "Ku": {
                 "unit": "Hz",
-                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:centralFrequency)",
+                "central_frequency": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:bandwidth)"
             }
         },

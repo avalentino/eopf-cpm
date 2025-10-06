@@ -680,7 +680,7 @@ class EOSafeStore(EOProductStore):
         # retrieve data via accessor get_data
         try:
             eo_obj = self.__get_eo_obj_data(accessor, dynamic_params, eo_obj_description, file_path, var_path)
-        except (FileNotFoundError, KeyError) as err:
+        except (FileNotFoundError, KeyError, AccessorRetrieveError) as err:
             # optional eo_obj should not be reported as missing
             if is_optional:
                 return NONE_EOObj

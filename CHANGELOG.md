@@ -8,19 +8,83 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.6.1 - Due date: 14/09/2025
+## Release 2.6.2 - Due date: 06/10/2025
 
 ### Description
 
-2.6.0 corrections, code quality improvements and better conversion speeed
+
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 712 | closed | No burst id in metadata of converted S1 SLC product |
-| 582 | closed | EOPF Processing Unit Feature - Remember execution parameters |
+| 878 | closed | replace processing:expression with processing:lineage in all mapping models |
+| 847 | closed | Test/Merge Altimetry mappings |
+| 840 | closed | Impossibility to install recent Xarray in CPM due to dependency restrictions |
+| 735 | closed | Ambiguous EOPF product identifier for Sentinel-3 product SY_2_VG1 |
+| 873 | closed | [2.6.0][Code] Incorect ISP Array Dimension Handling in EOSafeStore Conversion (SAFE->ZARR) |
+| 864 | closed | Add eopf --version and version in help |
+| 858 | closed | Add in doc how to set S3 credentials for test and doc generation |
+| 855 | closed | Failed to convert S2 L1C and L2A with version 2.6.1 |
+| 853 | closed | Reformat metadata |
+| 852 | closed | Unknown product type S01SIVSLC for converted S1A_IW_SLC products |
+| 842 | closed | Script to create product_type pydantic models |
+| 839 | closed | Add unit tests on xml_accessor |
+| 836 | closed | Coordinate Validation Bug in Zarr Store Implementation |
+| 834 | closed | Incorrect value of STAC property processing:software for S1 SLC and GRD |
+| 833 | closed | Wrong type of STAC property instruments |
+| 801 | closed | The stac_discovery and other_metadata attributes are wrongly traced to top EOContainer and not to the underlying products |
+| 800 | closed | EOProduct.attrs may have different values when converted |
+| 795 | closed | meteo data to be optional |
+| 794 | closed | Make pypi push work |
+| 767 | closed | Missing "short_name" attribute when converting xr.DataTree to EOProduct |
+| 738 | closed | AttributeError: noise_range when converting S-1 IWGRDH product with CPM 2.5.7 |
+| 708 | closed | Invalid geometry in converted S1 products |
+| 704 | closed | Invalid STAC item id for converted S1 products |
+| 683 | closed | rvl_zero_doppler_time issue |
+
+
+
+# Future/unreleased milestones
+
+
+## Milestone 3.0.0 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 846 | opened | Release version 3.0.0 |
+| 838 | opened | RecursionError when writing performance_report_file |
+| 826 | opened | Move to Ruff |
+| 802 | opened | pip-tools version 7.5.0 issues |
+| 753 | opened | New strategy for CPM dependencies' versioning |
+| 614 | opened | Zarr V3 switch |
+| 585 | opened | Python 3.13 update |
+| 827 | closed | Replace safety |
+| 788 | closed | Improve profiling/tracing within CPM |
+| 456 | closed | Arbitrary number of input products for the same triggering.yaml file |
+
+
+# Past releases
+
+## Release 2.6.1 - Release date: 15/09/2025
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
 | 837 | closed | Python logger is disabled after using eopf |
 | 830 | closed | Implement memory_per_worker for localcluster |
 | 824 | closed | Increase code coverage in unit tests |
@@ -42,68 +106,14 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 774 | closed | Add SonarQube quality gate result check in CI + add missing checks ( duplication code) |
 | 744 | closed | Add asgard install step in CI to validate compatibility |
 | 737 | closed | incorrect output product naming for S1 EW GRDM product after conversion using CPM version 2.5.7 |
-| 735 | closed | Ambiguous EOPF product identifier for Sentinel-3 product SY_2_VG1 |
+| 712 | closed | No burst id in metadata of converted S1 SLC product |
 | 696 | closed | Issue using to_lower_str formatter in mapping |
 | 628 | closed | implement additional common QC checks |
 | 625 | closed | Streaming of the conversion between safe product and Zarr ? |
+| 582 | closed | EOPF Processing Unit Feature - Remember execution parameters |
 | 437 | closed | Move history out of other_metadata |
 
 
-
-# Future/unreleased milestones
-
-## Milestone 2.6.2 - Due date: 2025-09-30
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 801 | opened | The stac_discovery and other_metadata attributes are wrongly traced to top EOContainer and not to the underlying products |
-| 795 | opened | meteo data to be optional |
-| 738 | opened | AttributeError: noise_range when converting S-1 IWGRDH product with CPM 2.5.7 |
-| 708 | opened | Invalid geometry in converted S1 products |
-| 704 | opened | Invalid STAC item id for converted S1 products |
-| 683 | opened | rvl_zero_doppler_time issue |
-
-
-## Milestone 3.0.0 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 847 | opened | Test/Merge Altimetry mappings |
-| 846 | opened | Release version 3.0.0 |
-| 838 | opened | RecursionError when writing performance_report_file |
-| 802 | opened | pip-tools version 7.5.0 issues |
-| 800 | opened | EOProduct.attrs may have different values when converted |
-| 794 | opened | Make pypi push work |
-| 788 | opened | Improve profiling/tracing within CPM |
-| 753 | opened | New strategy for CPM dependencies' versioning |
-| 614 | opened | Zarr V3 switch |
-| 585 | opened | Python 3.13 update |
-| 748 | closed | Add support for Zarr V3 |
-| 553 | closed | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
-| 552 | closed | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
-| 537 | closed | Update Mapping for Product templates: S03SYNVGT, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNV01 and S03SYNVGK |
-| 533 | closed | Update Mapping for Product templates: S03 EFR/ERR/LFR/LRR |
-| 490 | closed | Update Mapping for Product templates |
-| 463 | closed | Specifications on mapping template |
-| 456 | closed | Arbitrary number of input products for the same triggering.yaml file |
-| 439 | closed | Product Data Structure Template |
-
-
-# Past releases
 
 ## Release 2.6.0 - Release date: 03/08/2025
 

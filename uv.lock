@@ -899,6 +899,15 @@ wheels = [
 ]
 
 [[package]]
+name = "elementpath"
+version = "5.0.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e7/bc/ccadb197f8ed565c0e39f5ee4302ffe96c81abb1f20a0979798a6271b668/elementpath-5.0.4.tar.gz", hash = "sha256:85ed93565d6e94aefa160b12f36b12cbe4be6bf9bbde06b80f2c5c94829a25fb", size = 365851, upload-time = "2025-08-16T18:19:55.717Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a9/b6/f85666707b9f9ff94ada851cbaa6f1c91a0f5802aa5e498772251e1e7772/elementpath-5.0.4-py3-none-any.whl", hash = "sha256:75d6f31c614d57e50eb749fc50806e3102880cd1f6552da3f2265f8eb8d3bbc6", size = 245512, upload-time = "2025-08-16T18:19:52.903Z" },
+]
+
+[[package]]
 name = "eopf"
 source = { editable = "." }
 dependencies = [
@@ -906,6 +915,7 @@ dependencies = [
     { name = "beautifulsoup4" },
     { name = "cfgrib" },
     { name = "click" },
+    { name = "cloudpickle" },
     { name = "configparser" },
     { name = "dacite" },
     { name = "dask", extra = ["array", "distributed"] },
@@ -914,6 +924,7 @@ dependencies = [
     { name = "distributed" },
     { name = "fastapi" },
     { name = "fsspec" },
+    { name = "future" },
     { name = "geopandas" },
     { name = "h5py" },
     { name = "importlib-metadata" },
@@ -924,6 +935,7 @@ dependencies = [
     { name = "netcdf4" },
     { name = "numcodecs" },
     { name = "numpy" },
+    { name = "overrides" },
     { name = "pydantic" },
     { name = "pytz" },
     { name = "rasterio" },
@@ -937,6 +949,7 @@ dependencies = [
     { name = "toml" },
     { name = "uvicorn", extra = ["standard"] },
     { name = "xarray" },
+    { name = "xmlschema" },
     { name = "zarr" },
 ]
 
@@ -996,6 +1009,7 @@ dev = [
     { name = "sqlalchemy" },
     { name = "tomark" },
     { name = "types-jsonschema" },
+    { name = "types-psutil" },
     { name = "types-python-dateutil" },
     { name = "types-pytz" },
     { name = "types-setuptools" },
@@ -1037,6 +1051,10 @@ doc = [
     { name = "sqlalchemy" },
     { name = "tomark" },
 ]
+doc-check = [
+    { name = "rstcheck" },
+    { name = "rstcheck-core" },
+]
 doc-cov = [
     { name = "docstr-coverage" },
 ]
@@ -1074,6 +1092,7 @@ typing = [
     { name = "lxml-stubs" },
     { name = "mypy" },
     { name = "types-jsonschema" },
+    { name = "types-psutil" },
     { name = "types-python-dateutil" },
     { name = "types-pytz" },
     { name = "types-setuptools" },
@@ -1089,6 +1108,7 @@ requires-dist = [
     { name = "breathe", marker = "extra == 'doc'", specifier = ">=4,<5" },
     { name = "cfgrib", specifier = ">=0,<1" },
     { name = "click", specifier = ">=8,<9" },
+    { name = "cloudpickle", specifier = ">=3,<4" },
     { name = "configparser", specifier = ">=7,<8" },
     { name = "dacite", specifier = ">=1,<2" },
     { name = "dask", extras = ["array"], specifier = ">=2024,<2025" },
@@ -1110,6 +1130,7 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0,<1" },
     { name = "fonttools", marker = "extra == 'notebook'", specifier = ">=4,<5" },
     { name = "fsspec", specifier = ">=2024,<2025" },
+    { name = "future", specifier = ">=1.0.0" },
     { name = "geopandas", specifier = ">=1,<2" },
     { name = "gitpython", marker = "extra == 'doc'", specifier = ">=3,<4" },
     { name = "graphviz", marker = "extra == 'notebook'", specifier = ">=0,<1" },
@@ -1135,6 +1156,7 @@ requires-dist = [
     { name = "numcodecs", specifier = "==0.15.1" },
     { name = "numpy", specifier = ">=2,<3" },
     { name = "numpydoc", marker = "extra == 'doc'", specifier = ">=1,<2" },
+    { name = "overrides", specifier = ">=7,<8" },
     { name = "pip-audit", marker = "extra == 'security'", specifier = ">=2,<3" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=3,<4" },
     { name = "pydantic", specifier = ">=2,<3" },
@@ -1150,7 +1172,9 @@ requires-dist = [
     { name = "rio-cogeo", specifier = ">=5,<6" },
     { name = "rioxarray", specifier = ">=0,<1" },
     { name = "rstcheck", marker = "extra == 'doc'", specifier = ">=6,<7" },
+    { name = "rstcheck", marker = "extra == 'doc-check'", specifier = "==6.2.5" },
     { name = "rstcheck-core", marker = "extra == 'doc'", specifier = ">=1,<2" },
+    { name = "rstcheck-core", marker = "extra == 'doc-check'", specifier = "==1.2.2" },
     { name = "ruff", marker = "extra == 'formatter'", specifier = "<1" },
     { name = "ruff", marker = "extra == 'linter'", specifier = "<1" },
     { name = "s3fs", specifier = ">=2024,<2025" },
@@ -1172,6 +1196,7 @@ requires-dist = [
     { name = "tomark", marker = "extra == 'doc'", specifier = ">=0,<1" },
     { name = "toml", specifier = ">=0,<1" },
     { name = "types-jsonschema", marker = "extra == 'typing'", specifier = ">=4,<5" },
+    { name = "types-psutil", marker = "extra == 'typing'", specifier = ">=7,<8" },
     { name = "types-python-dateutil", marker = "extra == 'typing'", specifier = ">=2,<3" },
     { name = "types-pytz", marker = "extra == 'typing'", specifier = ">=2023,<2024" },
     { name = "types-setuptools", marker = "extra == 'typing'", specifier = ">=68,<69" },
@@ -1179,9 +1204,10 @@ requires-dist = [
     { name = "uvicorn", extras = ["standard"], specifier = ">=0,<1" },
     { name = "xarray", specifier = ">=2024,<2026" },
     { name = "xenon", marker = "extra == 'complexity'", specifier = ">=0,<1" },
+    { name = "xmlschema", specifier = ">=4,<5" },
     { name = "zarr", specifier = ">=2,<3" },
 ]
-provides-extras = ["cluster-plugin", "complexity", "dev", "doc", "doc-cov", "formatter", "linter", "notebook", "security", "tests", "typing"]
+provides-extras = ["cluster-plugin", "complexity", "dev", "doc", "doc-check", "doc-cov", "formatter", "linter", "notebook", "security", "tests", "typing"]
 
 [[package]]
 name = "executing"
@@ -1314,6 +1340,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ee/11/de70dee31455c546fbc88301971ec03c328f3d1138cfba14263f651e9551/fsspec-2024.12.0.tar.gz", hash = "sha256:670700c977ed2fb51e0d9f9253177ed20cbde4a3e5c0283cc5385b5870c8533f", size = 291600, upload-time = "2024-12-19T19:57:30.333Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/de/86/5486b0188d08aa643e127774a99bac51ffa6cf343e3deb0583956dca5b22/fsspec-2024.12.0-py3-none-any.whl", hash = "sha256:b520aed47ad9804237ff878b504267a3b0b441e97508bd6d2d8774e3db85cee2", size = 183862, upload-time = "2024-12-19T19:57:28.258Z" },
+]
+
+[[package]]
+name = "future"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/b2/4140c69c6a66432916b26158687e821ba631a4c9273c474343badf84d3ba/future-1.0.0.tar.gz", hash = "sha256:bd2968309307861edae1458a4f8a4f3598c03be43b97521076aebf5d94c07b05", size = 1228490, upload-time = "2024-02-21T11:52:38.461Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/da/71/ae30dadffc90b9006d77af76b393cb9dfbfc9629f339fc1574a1c52e6806/future-1.0.0-py3-none-any.whl", hash = "sha256:929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216", size = 491326, upload-time = "2024-02-21T11:52:35.956Z" },
 ]
 
 [[package]]
@@ -4063,6 +4098,15 @@ wheels = [
 ]
 
 [[package]]
+name = "types-psutil"
+version = "7.0.0.20251001"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9e/91/b020f9100b196a1f247cd12575f68dcdad94f032c1e0c42987d7632142ce/types_psutil-7.0.0.20251001.tar.gz", hash = "sha256:60d696200ddae28677e7d88cdebd6e960294e85adefbaafe0f6e5d0e7b4c1963", size = 20469, upload-time = "2025-10-01T03:04:21.292Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/99/50f30e0b648e6f583165cb2e535b0256a02a03efa4868cb2f017ad25b3d8/types_psutil-7.0.0.20251001-py3-none-any.whl", hash = "sha256:adc31de8386d31c61bd4123112fd51e2c700c7502a001cad72a3d56ba6b463d1", size = 23164, upload-time = "2025-10-01T03:04:20.089Z" },
+]
+
+[[package]]
 name = "types-python-dateutil"
 version = "2.9.0.20250822"
 source = { registry = "https://pypi.org/simple" }
@@ -4367,6 +4411,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c4/7c/2b341eaeec69d514b635ea18481885a956d196a74322a4b0942ef0c31691/xenon-0.9.3.tar.gz", hash = "sha256:4a7538d8ba08aa5d79055fb3e0b2393c0bd6d7d16a4ab0fcdef02ef1f10a43fa", size = 9883, upload-time = "2024-10-21T10:27:53.722Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6f/5d/29ff8665b129cafd147d90b86e92babee32e116e3c84447107da3e77f8fb/xenon-0.9.3-py2.py3-none-any.whl", hash = "sha256:6e2c2c251cc5e9d01fe984e623499b13b2140fcbf74d6c03a613fa43a9347097", size = 8966, upload-time = "2024-10-21T10:27:51.121Z" },
+]
+
+[[package]]
+name = "xmlschema"
+version = "4.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "elementpath" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/dd/cb/dc0236ae209c924c1a7f4d3ae9d3371980beda85d1e0b5bd2d4f07372e48/xmlschema-4.1.0.tar.gz", hash = "sha256:88ac771cf94d5fc6bbd1a763db8c157f3d683ad23120b0d0b8c46fe4537f2adf", size = 633811, upload-time = "2025-06-05T21:17:39.32Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c5/2c/3ba8f8aeb3cb566e88a61ab0b0b767d5398d1e7293a0f7a76df9051e2b08/xmlschema-4.1.0-py3-none-any.whl", hash = "sha256:eabf610f398a58700bc4ac94380ad9ce558297a3f9ca8b7722ed3f7888eb4498", size = 458466, upload-time = "2025-06-05T21:17:35.265Z" },
 ]
 
 [[package]]

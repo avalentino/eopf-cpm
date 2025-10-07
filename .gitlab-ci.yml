@@ -349,6 +349,7 @@ install-asgard:
     - source .venv/bin/activate
   script:
     # Make sure to install the up-to-date dependencies
+    - pip install --upgrade pip
     - uv pip install --link-mode=copy .
     - uv pip install --link-mode=copy asgard-eopf
     - uv pip check
@@ -361,6 +362,7 @@ install-asgard-legacy:
     - source .venv/bin/activate
   script:
     # Make sure to install the up-to-date dependencies
+    - pip install --upgrade pip
     - uv pip install --link-mode=copy .
     - uv pip install --link-mode=copy asgard-eopf
     - uv pip install --link-mode=copy sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
@@ -612,7 +614,7 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.10
+      -Dsonar.python.version=3.11
       -Dsonar.python.pylint.reportPaths="pylint-report.txt"
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"

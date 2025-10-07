@@ -63,6 +63,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_astype,
     transformation_attributes,
     transformation_dimensions,
+    transformation_dopplerTime,
     transformation_expand_dims,
     transformation_mask_and_scale,
     transformation_pack_bits,
@@ -260,6 +261,7 @@ class EOSafeStore(EOProductStore):
 
     EXTENSION = ".SAFE"
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
+        ("doppler_time", transformation_dopplerTime),
         ("attributes", transformation_attributes),
         ("mask_and_scale", transformation_mask_and_scale),
         ("astype", transformation_astype),
@@ -676,7 +678,7 @@ class EOSafeStore(EOProductStore):
         # retrieve data via accessor get_data
         try:
             eo_obj = self.__get_eo_obj_data(accessor, dynamic_params, eo_obj_description, file_path, var_path)
-        except (FileNotFoundError, KeyError) as err:
+        except (FileNotFoundError, KeyError, AccessorRetrieveError) as err:
             # optional eo_obj should not be reported as missing
             if is_optional:
                 return NONE_EOObj

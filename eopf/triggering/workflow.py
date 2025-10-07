@@ -782,7 +782,7 @@ class EOProcessorWorkFlow:
             unit_outputs = unit_description.processing_unit.run_validating(
                 inputs=unit_inputs,
                 adfs=unit_adfs,
-                validation_mode=ValidationMode.STRUCTURE,
+                validation_mode=ValidationMode.NONE,
                 **unit_description.parameters,
             )
         else:

@@ -136,7 +136,7 @@ class AttributeModel(BaseModel):
     required: bool = True  # attribute must be present
 
 
-def validate_attrs_schema(
+def validate_attrs_against_jsonschema(
     eo_object: Union[EOGroup, EOVariable, EOContainer],
     attrs_jsonschema: Optional[Dict[str, Any]],
     mode: ModelValidationMode,
@@ -165,7 +165,7 @@ def validate_attrs_schema(
             append_to_anomalies(out_anomalies, "MODEL", f"Error validating schema on {e}", logger)
 
 
-def validate_attrs_list(
+def validate_attrs_against_model(
     eo_object: Union[EOGroup, EOVariable, EOContainer],
     attrs_constraints: Optional[Dict[str, "AttributeModel"]],
     mode: ModelValidationMode,
@@ -448,6 +448,8 @@ def check_stac_schemas_validity(
     for name, version, url in extensions.values():
         extension_local = AnyPath(path_to_stac_data) / "extensions" / f"{name}_{version}.json"
         if not extension_local.exists():
+            if logger is not None:
+                logger.warning(f"Extension {extension_local.path} doesn't exist in the CPM extension folder")
             extension_local = AnyPath(url)
         validate_against_jsonschema_file(extension_local, product_stac_dict, out_anomalies, logger)
 

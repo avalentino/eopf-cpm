@@ -766,6 +766,12 @@ class EOVariable(
     def __len__(self) -> int:
         return len(self._data)
 
+    def __ne__(self, other: Any) -> bool:
+        return EOVariableEqualMixin.__ne__(self, other)
+
+    def __eq__(self, other: Any) -> bool:
+        return EOVariableEqualMixin.__eq__(self, other)
+
     def _print_tree_structure(
         self,
         buffer: List[str],

@@ -343,6 +343,9 @@ class EOVariableEqualMixin(ABC):
 
         return True
 
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
+
     def __compare_data_coords(self, other: Any) -> bool:
         if set(self.data.coords) != set(other.data.coords):
             return False  # coordinates in self not as in other
@@ -845,7 +848,7 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
             create_mask=create_mask,
         )
 
-        self._mask_update_eov_attrs(fill_value, valid_max, valid_min)
+        self._mask_update_eov_attrs(valid_min, valid_max, fill_value)
 
         # mask the coordinates: all except index coordinates
         mask_applied = self._mask_coords(mask_applied)

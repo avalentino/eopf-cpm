@@ -1,8 +1,13 @@
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
+import copy
+import glob
+from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
+from xml.etree import ElementTree
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
+import xmlschema
+from pydantic import alias_generators
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
@@ -10,6 +15,94 @@ from eopf.store.mapping_manager import EOPFAbstractMappingManager
 from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
+
+ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
+
+
+def to_snake_recursive(
+    struct: dict[str, Any] | list[Any],
+) -> dict[str, Any] | list[Any]:
+    if isinstance(struct, dict):
+        struct = {alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
+    elif isinstance(struct, list):
+        struct = [to_snake_recursive(v) for v in struct]
+    return struct
+
+
+def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    fixed = {}
+    if isinstance(struct, dict):
+        for k, v in struct.items():
+            if k == "@count":
+                continue
+            if k[-5:] == "_list":
+                try:
+                    fixed[k] = fix_lists(struct[k][k[:-5]])
+                except Exception:
+                    fixed[k] = fix_lists(fix_lists(struct[k]))
+            else:
+                fixed[k] = fix_lists(struct[k])
+
+    elif isinstance(struct, list):
+        fixed = [fix_lists(v) for v in struct]  # type: ignore
+    else:
+        fixed = struct
+    return fixed
+
+
+def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    image_information = to_snake_recursive(image_information)
+    image_information = fix_lists(image_information)
+    return image_information
+
+
+def parse_tag(
+    xml_fp: TextIO,
+    schema_path: str,
+    query: str,
+    validation: str = "skip",
+) -> dict[str, Any]:
+    schema = xmlschema.XMLSchema(schema_path)
+    if hasattr(xml_fp, "seek"):
+        xml_fp.seek(0)
+    xml_tree = ElementTree.parse(xml_fp)
+    tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
+    return tag_dict
+
+
+def parse_annotations(safe_path: str) -> Dict[str, Any]:
+    schema = f"{safe_path}/{ANNOTATION_SCHEMA}"
+    annotations = glob.glob(f"{safe_path}/annotation/*.xml")
+    annotations_metadata = {}
+    for annotation in annotations:
+        with open(annotation, "r") as fp:
+            quality_information = parse_tag(fp, schema, "qualityInformation")
+            general_annotation = parse_tag(fp, schema, "generalAnnotation")
+            image_information = parse_tag(fp, schema, "imageAnnotation")
+            swath_merging = parse_tag(fp, schema, "swathMerging")
+            swath_timing = parse_tag(fp, schema, "swathTiming")
+
+        annotations_metadata.update(
+            {
+                annotation: {
+                    "quality_information": filter_metadata_dict(quality_information),
+                    "general_annotation": filter_metadata_dict(general_annotation),
+                    "image_annotation": filter_metadata_dict(image_information),
+                    "swath_timing": filter_metadata_dict(swath_timing),
+                    "swath_merging": filter_metadata_dict(swath_merging),
+                },
+            },
+        )
+    return annotations_metadata
+
+
+def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]) -> Dict[str, Any]:
+    image_number = other_metadata["image_number"]
+    for a in annotations_metadata:
+        if a.endswith(f"-{image_number}.xml"):
+            for meta in annotations_metadata[a]:
+                other_metadata[meta] = annotations_metadata[a][meta]
+    return other_metadata
 
 
 def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
@@ -225,6 +318,8 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
+        annotations_metadata = parse_annotations(url.path)
+
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
@@ -236,13 +331,11 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
-            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
-                "range_pixel_spacing"
-            ]
-            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_azimuth"] = additional_info[
-                "azimuth_pixel_spacing"
-            ]
-            product.attrs = product_attrs
+            product.attrs.update(product_attrs)
+            product.attrs["other_metadata"] = reformat_other_metadata(
+                product_attrs["other_metadata"],
+                annotations_metadata,
+            )
 
             # build coordinates
             azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
@@ -318,7 +411,7 @@ class S01OCNSafeFinalize(EOSafeFinalize):
                     "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "processing_history": processing_history,
                 }
-                product.attrs = product_attrs
+                product.attrs.update(product_attrs)
 
 
 class S01SLCSafeFinalize(EOSafeFinalize):
@@ -348,6 +441,8 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
+        annotations_metadata = parse_annotations(url.path)
+
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
@@ -359,7 +454,11 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
-            product.attrs = product_attrs
+            product.attrs.update(product_attrs)
+            product.attrs["other_metadata"] = reformat_other_metadata(
+                product_attrs["other_metadata"],
+                annotations_metadata,
+            )
 
             # build coordinates
             azimuth_time, pixel, line, _, slant_range_time = build_coordinates(additional_info)
@@ -474,7 +573,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
                 product_burst_name = f"{product_name}_{burst_id}"
 
-                product_burst_attrs = product.attrs.copy()
+                product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
 
                 container_data[product_burst_name] = {
@@ -504,6 +603,24 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
+                first_valid_sample = EOVariable(
+                    data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+                last_valid_sample = EOVariable(
+                    data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+
+                first_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
+                last_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
+                container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
+                    variables=dict(
+                        first_valid_sample=first_valid_sample.data,  # type: ignore
+                        last_valid_sample=last_valid_sample.data,  # type: ignore
+                    ),
+                )
+
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
@@ -512,4 +629,5 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
+
         return container_data

@@ -653,7 +653,7 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
-            self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=level * 10))
+            self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=len(self._futures_list) * 10 + 10))
         else:
             ds.to_zarr(
                 store=group_fsstore,

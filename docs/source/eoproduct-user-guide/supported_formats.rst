@@ -54,15 +54,19 @@ S02MSIL1A                  R W             R W                                  
 S02MSIL1B                  R W             R W                                          0
 S02MSIL1C                  R W             R W            R(+) W(+)        R(+) W(+)    2
 S02MSIL2A                  R W             R W            R(+) W(+)        R(+) W(+)    2
-S03AHRL1B                  R W             R W                                          0
-S03AHRL2H                  R W             R W                                          1
 S03ALTL0\_                 R W             R W                                          2
+S03ALTL1A                  R W             R W                                          1
+S03ALTL1R                  R W             R W                                          1
+S03ALTL2H                  R W             R W                                          1
+S03ALTL2L                  R W             R W                                          1
+S03ALTL2S                  R W             R W                                          1
 S03DORDOP                  R W             R W                                          2
 S03DORNAV                  R W             R W                                          2
 S03GNSL0\_                 R W             R W                                          2
 S03HKM2L0                  R W             R W                                          2
 S03HKML0\_                 R W             R W                                          2
 S03MWRL0\_                 R W             R W                                          2
+S03MWRL1\_                 R W             R W                                          1
 S03NATL0\_                 R W             R W                                          2
 S03OLCCR0                  R W             R W                                          2
 S03OLCCR1                  R W             R W                                          2
@@ -84,7 +88,7 @@ S03SYNVGK                  R W             R W            R(+) W(+)        R(+) 
 S03SYNVGP                  R W             R W            R(+) W(+)        R(+) W(+)    2
 ========================  =============  =============  ===============  ============  ============
 
-Below you will see a comparison of disk size between SAFE/SEN3 (not zipped) and EOPFZarr by product-type computed by linux <du -sh> command; based on some of our test products.
+Here is a comparison of disk size between SAFE/SEN3 (not zipped) and EOPFZarr by product-type computed by linux <du -sh> command; these products are some of the CPM test products. Units are bytes.
 
 ============== =============  ===========  =========================  ===============  =================================================================================================
 Product type   SAFE/SEN3      EOPFZarr     EOPFZarr % of SAFE/SEN3    Number of files  Product name

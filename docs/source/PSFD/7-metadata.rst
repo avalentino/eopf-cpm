@@ -74,7 +74,7 @@ as searchable metadata. These are described in section 7.1.2.
 
 All additional meta information not directly related to discovery
 purposes follows a similar structure as defined for STAC/EOPF extension,
-but is not part of the STAC standard.
+but is not yet part of the STAC standard.
 
 
 7.1.1 Discovery Metadata Attributes
@@ -277,22 +277,6 @@ Table 7‑1-1-2: STAC properties and EOPF extension
      - 270
      - ground sample distance in m
      - Optional
-   * - eopf:datatake_id
-     - 208100
-     - unique acquisition identifier for Sentinel-1
-     - Optional
-   * - eopf:datastrip_id
-     - 208100
-     - unique acquisition identifier for Sentinel-2
-     - Optional
-   * - eopf:instrument_mode
-     - VIC
-     - instrument mode
-     - Optional
-   * - eopf:origin_datetime
-     - 2020-04-30T19:51:46.000000Z
-     - timestamp of the availability of all CADU data on the CADIP/XBIP
-     - Optional
 
 
 A **datetime** field is required to be present by STAC specification. As for
@@ -320,6 +304,13 @@ developed. See https://github.com/CS-SI/eopf-stac-extension
 
 The name of the structure consists of the extension name and the
 field name, separated by a colon. This matches the STAC specifications.
+
+All EOPF STAC fields are optional.
+
+- eopf:instrument_mode is mainly for Sentinel-2
+- eopf:datatake_id is mainly for Sentinel-1
+- eopf:datastrip_id is mainly for Sentinel-2
+- eopf:instrument_configuration_id is mainly for Sentinel-1
 
 
 7.1.1.4 Other STAC Extensions
@@ -640,43 +631,40 @@ and it increases like the number of missing files for interpolation.
 7.1.3 Processing History
 ****************************
 
-Although the **stac_discovery** already provide the software identification
-used to produce the EOPF data object, the list of ancillary and of auxiliary input data
-are also necessary, therefore
+Although the **stac_discovery** part already provides the software identification
+used to produce the EOPF data object, the list of ancillary and auxiliary input data
+is also necessary, therefore
 the metadata of EOPF products must contain the complete **history** of the
 main processing steps that have been applied to the data after acquisition.
 
-Each processing step shall describe an atomic execution of one processor/software.
-The description shall be done via an JSON object, further mentioned as processing history entry (PHE),
+Each processing step describes an atomic execution of one software processor.
+The description is provided via a JSON object, further mentioned as processing history entry (PHE),
 with the following fields:
 
-- processor [mandatory]: Name of the software/processor
-- version [mandatory]: Version of the software/processor
-- facility [mandatory]: Name of the organisation and/or facility
+- processor [mandatory]: name of the software processor
+- version [mandatory]: version of the software processor
+- facility [mandatory]: name of the organisation and/or facility
 - time [mandatory]: UTC time stamp
-- inputs [mandatory]: List of input files
-- outputs [mandatory]: List of output files
-- adfs [optional]: List of auxiliary data files
-- eopf_cpm_version [optional]: Gitlab version of EOPF-CPM
-- eopf_asgard_version [optional]: Gitlab version of EOPF-ASGARD
-- eopf_python_version [optional]: Python version of EOPF
-- execution_parameters [optional]: Execution parameters
+- inputs [mandatory]: list of input product file names
+- outputs [mandatory]: list of output product file names
+- adfs [optional]: list of auxiliary data file names
+- eopf_cpm_version [optional]: gitlab version of EOPF-CPM
+- eopf_asgard_version [optional]: gitlab version of EOPF-ASGARD
+- eopf_python_version [optional]: python version of EOPF
+- execution_parameters [optional]: execution parameters
 
 Execution parameters should not be confused with processing parameters. Processing parameters should be in ADF,
 while execution parameters are to be provided here and in another external file mentioned in the task table and the job order.
 
 The optional fields shall be added if necessary. For example, eopf_cpm_version shall only
-be included when the processor relies on EOPF-CPM. Whenever necessary the user can add additional "case specific"
-fields, e.g., EOPF-ASGARD version.However, these fields should contain only information that can not be described in the
-above defined fields.
+be included when the processor relies on EOPF-CPM.
 
-To maximise compatibility with different platforms and software the JSON object should only
-have values of type string, array of strings and/or sub objects with the same restrictions.
+To maximise compatibility with different platforms and software, the JSON object should only
+have values of type string, array of strings and/or sub-objects with the same restrictions.
 The time value should be the string representaton of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
-For the facility value, it is recommend specifying the organistion name followed by a dash and the facility,
-e.g., "ESA-ESRIN".
+For the facility value, it is recommended specifying the organistion name followed by a dash and the facility, e.g. "ESA-ESRIN".
 
-Figure 7‑1-3 defines the JSON schema the **processing history entry**, further mentioned as PHE_Type.
+Figure 7‑1-3 defines the JSON schema of the **processing history entry**, further mentioned as PHE_Type.
 
 .. code-block:: json
 
@@ -735,8 +723,8 @@ Figure 7‑1-4 depics a PHE example.
     ]
    }
 
-Each PHE shall be placed in an array of PHE specific for each processing history level (PHL). The array is to be sorted
-in ascending manner by the time field of each PHE; i.e., from the oldest to the newest processing step carried.
+Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be sorted
+in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step performed.
 
 Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL_Type.
 
@@ -785,9 +773,9 @@ Figure 7‑1-6 depics a PHL example.
    ]
 
 
-The processing history levels should be defined in the top level JSON object of processing history.
-The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel 2 spefic level names, such as
-"Level-1B Product", are valid. Moreover, the levels should be ordered in ascending manner, i.e., from the oldest
+The processing history levels are defined in the top-level JSON object of the processing history.
+The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel-2 spefic level names, such as
+"Level-1B Product", are valid. Moreover, the levels are ordered in ascending manner, i.e. from the oldest
 to the newest level, according to the PHE times.
 
 
@@ -802,7 +790,7 @@ Figure 7‑1-7 presents the JSON schema of the **processing history**.
     "Level-2... Product": {"type": "PHL_Type"}
    }
 
-Figure 7‑1-8: presents the JSON schema for the detailed processing history
+Figure 7‑1-8: presents the JSON schema for the detailed processing history level
 
 .. code-block:: json
 
@@ -844,15 +832,13 @@ Figure 7‑1-8: presents the JSON schema for the detailed processing history
    }
 
 
-7.2 Metadata attributes of Sentinel products
+7.2 Other metadata attributes of Sentinel products
 ################################################
 
 **Level-0**
 
-No discovery attribute and no processing history are really necessary
-for L0 data as these data sets are not foreseen to be distributed to
-users. However, the single-scalar variables (dimension “one”) are now
-placed into the "other_metadata" and the basic "stac_discovery"
+The single-scalar variables (dimension “one”) are now
+placed into the "other_metadata" and the basic "stac_discovery" elements
 are present.
 
 **Sentinel-2**
@@ -881,15 +867,12 @@ processing history as Auxiliary Data Files.
 
 The product must be self-explanatory, the user should not be obliged to
 read a document to understand the data, that is why all possible details
-are given in the attribute name.
+are given in the metadata attribute name.
 
 **Sentinel-3**
 
-OLCI and SLSTR product items contain the common STAC attributes
+OLCI and SLSTR product items contain the common STAC metadata
 including some mission-specific discovery STAC extensions metadata attributes, other
 metadata with band characteristics, detectors temperatures and orbit information,
 and a processing history with all auxiliary and input files and steps to
 generate the product.
-
-Instead of the physical instruments, SYNERGY is considered
-as synthetic instrument for this product type.

@@ -15,12 +15,13 @@
 import os
 import time
 from enum import Flag, auto
-from typing import Any
+from typing import Any, Sized
 
 import pytest
 
 from eopf.common import functions_utils
 from eopf.common.functions_utils import (
+    AllowedMultiplicity,
     compute_crc,
     expand_env_var_in_dict,
     is_last,
@@ -29,6 +30,7 @@ from eopf.common.functions_utils import (
     parse_flag_expr,
     resolve_path_in_dict,
     safe_eval,
+    verify_multiplicity,
 )
 from eopf.exceptions.errors import TimeOutError
 
@@ -170,3 +172,32 @@ def test_run_with_timeout():
         functions_utils.run_with_timeout(slow_func, 3, "doudidou", **cluster_config)
 
     functions_utils.run_with_timeout(slow_func, 11, "doudidou", **cluster_config)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "value, multiplicity",
+    [
+        ([1], "exactly_one"),
+        ([1, 2], "at_least_one"),
+        ([1, 2, 3], "more_than_one"),
+        ([1, 2, 3, 4], 4),
+    ],
+)
+def test_verify_multiplicity(value: Sized, multiplicity: AllowedMultiplicity | int):
+    verify_multiplicity(value, multiplicity)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "value, multiplicity",
+    [
+        ([], "exactly_one"),
+        ([], "at_least_one"),
+        ([1], "more_than_one"),
+        ([1, 2], 4),
+    ],
+)
+def test_verify_multiplicity_error(value: Sized, multiplicity: AllowedMultiplicity | int):
+    with pytest.raises(ValueError):
+        verify_multiplicity(value, multiplicity)

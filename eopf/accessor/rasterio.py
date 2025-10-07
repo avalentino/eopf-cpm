@@ -443,6 +443,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
+        warnings.warn("Deprecated, use EOMultiSourceRasterIOAccessor instead", DeprecationWarning)
         super().__init__(url, **kwargs)
         self._folded_dimension_size_xpath: str = ""
         self._dimension_to_fold: int = 0

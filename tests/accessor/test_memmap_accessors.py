@@ -145,6 +145,7 @@ def test_fixed_memmap_open_scalar(EMBEDED_TEST_DATA_FOLDER: str):
 
 
 @pytest.mark.unit
+@pytest.mark.real_s3
 def test_fixed_memmap_open_scalar_s3(EMBEDED_TEST_DATA_FOLDER: str):
 
     fixed_memmap_accesssor = FixedMemMapAccessor(

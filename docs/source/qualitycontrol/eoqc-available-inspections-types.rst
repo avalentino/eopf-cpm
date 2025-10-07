@@ -36,23 +36,23 @@ Preconditions use the same configuration as the Formula inspection and is evalua
             "type": "formulas",
             "precondition": {
                 "parameters": [
-                    {"name": "ACQTYPE", "value": "INS-NOBS"},
+                    {"name": "ACQTYPE", "value": "INS-NOBS"}
                 ],
                 "variables": [],
                 "attributes": [{"name": "DTYPE", "path": "stac_discovery/instrument_mode"}],
-                "formula": "DTYPE == ACQTYPE",
+                "formula": "DTYPE == ACQTYPE"
             },
             "evaluator": {
                 "parameters": [
-                    {"name": "K", "value": 13368936},
+                    {"name": "K", "value": 13368936}
                 ],
                 "variables": [
                     {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var2", "path": "measurements/oa02_radiance"}
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
-                "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
-            },
+                "formula": "(var1._data.max() * coeff + var2._data.max() ) < K"
+            }
     }
 
 In case the precondition evaluates false, then the result status will be PASSED with a SKIPPED message.
@@ -102,15 +102,15 @@ Formulas inspections allows to apply a simple formula using specific product att
             "precondition": {},
             "evaluator": {
                 "parameters": [
-                    {"name": "K", "value": 13368936},
+                    {"name": "K", "value": 13368936}
                 ],
                 "variables": [
                     {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var2", "path": "measurements/oa02_radiance"}
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
-                "formula": "(var1.data.max() * coeff + var2.data.max() ) < K",
-            },
+                "formula": "(var1.data.max() * coeff + var2.data.max() ) < K"
+            }
     }
 
 
@@ -131,7 +131,7 @@ Validate inspections validate the accordance of the eoproduct with the EOProduct
             "thematic": "GENERAL_QUALITY",
             "description": "Validate product structure",
             "type": "validate",
-            "precondition": {},
+            "precondition": {}
     }
 
 Processing History inspection
@@ -153,7 +153,7 @@ See :ref:`pdfs_processing_history`
             "thematic": "GENERAL_QUALITY",
             "description": "Validate product processing history section",
             "type": "product_processing_history",
-            "precondition": {},
+            "precondition": {}
     }
 
 
@@ -176,7 +176,7 @@ length en values.
             "thematic": "GENERAL_QUALITY",
             "description": "Validate product dimensions coherency",
             "type": "dimensions",
-            "precondition": {},
+            "precondition": {}
     }
 
 EOQC runner inspections
@@ -200,8 +200,8 @@ This inspection allows to execute any external EOQC class
             "module": "s2msi.qualitycontrol",
             "eoqc_class": "QCBaseline",
             "parameters": {
-                "processing_baseline": "N05.11",
-            },
+                "processing_baseline": "N05.11"
+            }
     }
 
 
@@ -234,7 +234,7 @@ This inspection allows to verify that the value of an attribute is in a specifie
             "type" : "attr_in_list",
             "precondition": {},
             "attributes": ["stac_discovery/instrument_mode"],
-            "possible_values": ["INS-NOBS"],
+            "possible_values": ["INS-NOBS"]
     }
 
 
@@ -257,7 +257,7 @@ This inspection allows to verify that the value of an attribute matches a patter
             "type" : "attr_matches",
             "precondition": {},
             "attributes": ["stac_discovery/instrument_mode"],
-             "pattern": "INS-[A-Z]{4}",
+             "pattern": "INS-[A-Z]{4}"
     }
 
 Attribute sub elements count
@@ -279,7 +279,7 @@ This inspection allows to verify that the number of sub-elements in the attribut
             "type": "attr_count",
             "precondition": {},
             "attributes": ["other_metadata/integration_time"],
-            "expected": 13,
+            "expected": 13
    }
 
 Attribute exists
@@ -329,7 +329,7 @@ All checks are performed using numpy float64.
             "attributes": ["other_metadata/integration_time/b01","other_metadata/integration_time/b02"],
             "min": "0.1",
             "max": "1.5",
-            "strict": "True",
+            "strict": "True"
     }
 
 Variables/Groups inspections
@@ -357,7 +357,7 @@ This inspection allows to verify that the number of elements in the group is the
             "type": "var_count",
             "precondition": {},
             "variables": ["measurements/radiance/"],
-            "expected": 13,
+            "expected": 13
    }
 
 Group/Variable exists
@@ -378,7 +378,7 @@ This inspection allows to verify that the group/variable exists in the product.
             "description": "Band 01 exists",
             "type": "path_exists",
             "precondition": {},
-            "variables": ["measurements/radiance/oa01_radiance"],
+            "variables": ["measurements/radiance/oa01_radiance"]
    }
 
 
@@ -405,7 +405,7 @@ All checks are performed using numpy float64.
             "variables": ["measurements/radiance/oa01_radiance"],
             "min": "0.1",
             "max": "1.5",
-            "strict": "True",
+            "strict": "True"
     }
 
 
@@ -429,5 +429,5 @@ This inspection allows to verify that the variable has data attached.
             "type": "var_notzerosize",
             "description": "Radiance has data",
             "precondition": {},
-            "variables": ["measurements/radiance/oa01_radiance"],
+            "variables": ["measurements/radiance/oa01_radiance"]
     }

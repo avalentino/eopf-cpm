@@ -174,10 +174,9 @@ def get_default_file_name_no_extension(
 def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenameProperties:
     try:
         props = attributes_dict["stac_discovery"]["properties"]
-
         timeliness_category = props.get("product:timeliness_category")
         if not timeliness_category:
-            raise StoreMissingAttr("Missing product:timeliness attr")
+            raise StoreMissingAttr("Missing product:timeliness_category attr")
 
         return FilenameProperties(
             start_datetime=props["start_datetime"],

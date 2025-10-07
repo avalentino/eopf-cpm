@@ -371,7 +371,9 @@
             "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
             "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
             "platform": "to_platform(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
-            "instruments": "Text(msi)",
+            "instruments": [
+                "msi"
+            ],
             "constellation": "Text(sentinel-2)",
             "providers": [
                 {
@@ -396,7 +398,7 @@
             "sat:relative_orbit": "to_int(to_str_lower(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER))",
             "sat:orbit_state": "to_str_lower(n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION)",
             "sat:platform_international_designator": "Text(2015-028A)",
-            "processing:expression": "Text(systematic)",
+            "processing:lineage": "Text(systematic)",
             "processing:software": {
                 "Sentinel-2 IPF": "Text( )"
             }

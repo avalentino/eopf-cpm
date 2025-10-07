@@ -92,7 +92,7 @@ class DaskClusterMonitor:
             self._logger.warning("Dask client is not in a running state !!!!")
 
         # Check failures on scheduler
-        failures = self.get_failures()
+        failures = self._get_failures()
         if len(failures) != 0:
             self._logger.warning(f"Found error in tasks : {failures}")
             return self._update_cluster_state(ClusterState.FAILURES, 0)
@@ -148,7 +148,7 @@ class DaskClusterMonitor:
             final_state &= ~ClusterState.RUNNING
         return final_state
 
-    def get_failures(self) -> list[Any]:
+    def _get_failures(self) -> list[Any]:
         """
         Get the list of failed tasks from the scheduler
 
@@ -157,7 +157,11 @@ class DaskClusterMonitor:
         """
         if self._dask_client is not None and self._dask_client.status == "running":
             failed_task = self._dask_client.run_on_scheduler(
-                lambda dask_scheduler: dask_scheduler.plugins["failure-monitor"].failed_tasks,
+                lambda dask_scheduler: (
+                    dask_scheduler.plugins["failure-monitor"].failed_tasks
+                    if "failure-monitor" in dask_scheduler.plugins
+                    else None
+                ),
             )
             return failed_task
         return []

@@ -52,6 +52,14 @@ repos:
   rev: v3.1.0
 - hooks:
   - args:
+    - --recursive
+    id: rstcheck
+    files: docs/source/
+    additional_dependencies: ['rstcheck[sphinx]']
+  repo: https://github.com/rstcheck/rstcheck
+  rev: v6.2.5
+- hooks:
+  - args:
     - --max-average=B
     - --max-modules=B
     - --max-absolute=B
@@ -65,9 +73,9 @@ repos:
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
 - hooks:
   - additional_dependencies:
+    - setuptools >=78.1.1
     - pydantic >=2.5.0
     - numcodecs == 0.15.1
-    - overrides == 7.7.0
     - Jinja2 ==3.1.6
     - beautifulsoup4 == 4.12.3
     - cloudpickle == 3.1.1
@@ -77,7 +85,7 @@ repos:
     - dask[array] ==2024.5.2
     - dask_image ==2024.5.2
     - distributed ==2024.5.2
-    - xarray ==2024.11.0
+    - xarray ==2025.9.0
     - netcdf4 ==1.7.2
     - numpy >= 2.1.0
     - zarr ==2.18.4
@@ -101,12 +109,15 @@ repos:
     - rio-cogeo ==5.4.1
     - toml ==0.10.2
     - configparser ==7.0.0
-    - deepdiff == 8.0.1
+    - deepdiff == 8.6.1
     - jsonschema == 4.23.0
     - shapely
     - geopandas
+    - overrides == 7.7.0
+    - xmlschema == 4.1.0
     - types-jsonschema==4.23.0.20241208
     - types-python-dateutil ==2.8.19.14
+    - types-psutil == 7.0.0.20250822
     - types-pytz ==2023.3.1.1
     - types-setuptools ==68.2.0.1
     - types-toml ==0.10.8.7

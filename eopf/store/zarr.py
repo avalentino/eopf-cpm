@@ -166,7 +166,7 @@ class EOZarrStore(EOProductStore):
             if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
                 xds = decode_cf(Dataset({"aux": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 # for some reason decode_cf removes coordinates atrribute
-                # which we need to correctly assign secondary coords
+                # which we need to correctly assign coords
                 if "coordinates" in cur_var.attrs:
                     xds["aux"].attrs["coordinates"] = cur_var.attrs["coordinates"]
                 dataset[var_name] = xds["aux"]
@@ -185,7 +185,7 @@ class EOZarrStore(EOProductStore):
         # eov data should already have coords attached there is no need to keep coordinates attr
         # this is also done to keep eov representation harmonized over different data types
         if "coordinates" in dataset[var_name].attrs:
-            # retrieve secondary coords and assign them to the data
+            # retrieve coords and assign them to the data
             coords_list = dataset[var_name].attrs.pop("coordinates", "").split(" ")
             coords_dict = {}
             for coord_name in coords_list:
@@ -536,7 +536,7 @@ class EOZarrStore(EOProductStore):
                 **self._read_zarr_kwargs,
             )
             # coordinates which are not index coordinates
-            secondary_coords: list[str] = self.__extract_secondary_coords(ds)
+            coords: list[str] = self.__extract_coords(ds)
 
             # create current eo_obj based on type
             is_group = False
@@ -563,8 +563,8 @@ class EOZarrStore(EOProductStore):
                 self._decode_xarray_dataset(dataset=ds)
 
                 for var_name in ds:
-                    if var_name not in secondary_coords:
-                        # secondary coordinates are assigned to EOVariables
+                    if var_name not in coords:
+                        # coordinates are assigned to EOVariables
                         # hence, they should not be added directly under the EOProduct
                         eo_var = self._get_eov(var_name=var_name, dataset=ds)
 
@@ -576,15 +576,15 @@ class EOZarrStore(EOProductStore):
             ds.close()
 
     @staticmethod
-    def __extract_secondary_coords(ds: Dataset) -> list[str]:
-        secondary_coords: list[str] = []
+    def __extract_coords(ds: Dataset) -> list[str]:
+        coords: list[str] = []
         for var_name in ds:
             if "coordinates" in ds[var_name].attrs:
-                var_secondary_coords = ds[var_name].attrs["coordinates"].split(" ")
-                for secondary_coord in var_secondary_coords:
-                    if secondary_coord not in secondary_coords:
-                        secondary_coords.append(secondary_coord)
-        return secondary_coords
+                var_coords = ds[var_name].attrs["coordinates"].split(" ")
+                for coord in var_coords:
+                    if coord not in coords:
+                        coords.append(coord)
+        return coords
 
     def _iter_sub_dirs(self, url: AnyPath) -> list[AnyPath]:
         """
@@ -653,7 +653,7 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
-            self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=level * 10))
+            self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=len(self._futures_list) * 10 + 10))
         else:
             ds.to_zarr(
                 store=group_fsstore,

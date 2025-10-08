@@ -3,6 +3,17 @@ default_language_version:
 default_stages:
 - pre-commit
 repos:
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    # uv version.
+    rev: 0.9.0
+    hooks:
+      - id: uv-lock
+      - id: uv-export
+        name: export mandatory requirements
+      - id: uv-export
+        args: ["--extra=dev", "--output-file=requirements-dev.txt", "--quiet"]
+        name: export dev requirements
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:

@@ -22,7 +22,6 @@ Dedicated module to manually write L0 products
 
 """
 import re
-from hashlib import md5
 from pathlib import Path
 from typing import cast
 
@@ -31,7 +30,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf import EOProduct
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap
-from eopf.common.file_utils import AnyPath
+from eopf.common.file_utils import AnyPath, file_md5
 from eopf.exceptions.errors import EOProductError
 from eopf.product.eo_variable import EOVariable
 
@@ -122,11 +121,9 @@ class L0Writers:
 
         # compute MD5
         ISPData_path = AnyPath.cast(url) / "ISPData.dat"
-        with ISPData_path.open("rb") as fobj:
-            source.attrs["other_metadata"]["ISPDataMD5"] = md5(fobj.read()).hexdigest()  # nosec
+        source.attrs["other_metadata"]["ISPDataMD5"] = file_md5(ISPData_path)
         ISPAnnotation_path = AnyPath.cast(url) / "ISPAnnotation.dat"
-        with ISPAnnotation_path.open("rb") as fobj:
-            source.attrs["other_metadata"]["ISPAnnotationMD5"] = md5(fobj.read()).hexdigest()  # nosec
+        source.attrs["other_metadata"]["ISPAnnotationMD5"] = file_md5(ISPAnnotation_path)
         attrs = {"PRODUCT": source.attrs}
         output = templateS3L0.render(attrs)
 

@@ -22,6 +22,7 @@ Dedicated module to manually write L0 products
 
 """
 import re
+from hashlib import md5
 from pathlib import Path
 from typing import cast
 
@@ -118,6 +119,14 @@ class L0Writers:
         templates_folder_path = cur_file_path.parent.joinpath("templates")
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS3L0 = env.get_template("S03_L0_manifest.xml")
+
+        # compute MD5
+        ISPData_path = AnyPath.cast(url) / "ISPData.dat"
+        with ISPData_path.open("rb") as fobj:
+            source.attrs["other_metadata"]["ISPDataMD5"] = md5(fobj.read()).hexdigest()  # nosec
+        ISPAnnotation_path = AnyPath.cast(url) / "ISPAnnotation.dat"
+        with ISPAnnotation_path.open("rb") as fobj:
+            source.attrs["other_metadata"]["ISPAnnotationMD5"] = md5(fobj.read()).hexdigest()  # nosec
         attrs = {"PRODUCT": source.attrs}
         output = templateS3L0.render(attrs)
 

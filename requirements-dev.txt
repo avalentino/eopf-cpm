@@ -357,18 +357,23 @@ dacite==1.9.2 \
     --hash=sha256:053f7c3f5128ca2e9aceb66892b1a3c8936d02c686e707bee96e19deef4bc4a0 \
     --hash=sha256:6ccc3b299727c7aa17582f0021f6ae14d5de47c7227932c47fec4cdfefd26f09
     # via eopf
-dask==2025.9.1 \
-    --hash=sha256:2a8a7dc933caaea2f47745a65a6ec93d9e616e12aab53b4f03ee161d31939110 \
-    --hash=sha256:718df73e1fd3d7e2b8546e0f04ce08e1ed7f9aa3da1eecd0c1f44c8b6d52f7e0
+dask==2024.12.1 \
+    --hash=sha256:1f32acddf1a6994e3af6734756f0a92467c47050bc29f3555bb9b140420e8e19 \
+    --hash=sha256:bac809af21c2dd7eb06827bccbfc612504f3ee6435580e548af912828f823195
     # via
+    #   dask-expr
     #   dask-gateway
     #   dask-image
     #   dask-jobqueue
     #   distributed
     #   eopf
-dask-gateway==2025.4.0 \
-    --hash=sha256:2bd30f7ee0b771d3f7e03710fc63b0e5a2ece5a1c1da10b361959f86ccb7475c \
-    --hash=sha256:de9f880e909c6af6e369f94da8849bcca6cc18691cfd1ade2a83a796ed1c6b82
+dask-expr==1.1.21 \
+    --hash=sha256:2c2a9a0b0e66b26cf918679988f97e947bc936544f3a106102055adb9a9edeba \
+    --hash=sha256:eb45de8e6fea1ce2608a431b4e03a484592defb1796665530c91386ffac581d3
+    # via dask
+dask-gateway==2024.1.0 \
+    --hash=sha256:4bd362e8ca01c71d3417259fb239f5baa5b02fb36dd7e6bebbf9cc4344aa3f95 \
+    --hash=sha256:b9f14dcc63780ac60ae2d2cb15a1bb01318758f831ff97128677e6dcade2e7c4
     # via eopf
 dask-image==2024.5.3 \
     --hash=sha256:0c9f1fdf0215800aada7a706ae6d263f5995fe1dbf87b657f797ca1dec48823c \
@@ -412,9 +417,9 @@ distlib==0.4.0 \
     --hash=sha256:9659f7d87e46584a30b5780e43ac7a2143098441670ff0a49d5f9034c54a6c16 \
     --hash=sha256:feec40075be03a04501a973d81f633735b4b69f98b05450592310c0f401a4e0d
     # via virtualenv
-distributed==2025.9.1 \
-    --hash=sha256:285e0de86fd5e1b941f283f5fd661884645a6a28b06d2a2fdb18079b823aca58 \
-    --hash=sha256:9453a2216cb9c686be12ad66b9c8698df3c3917565367de5797993a5f83f30ba
+distributed==2024.12.1 \
+    --hash=sha256:438aa3ae48bfac9c2bb2ad03f9d47899286f9cb3db8a627b3b8c0de9e26f53dd \
+    --hash=sha256:87e31abaa0ee3dc517b44fec4993d4b5d92257f926a8d2a12d52c005227154e7
     # via
     #   dask
     #   dask-gateway
@@ -1244,6 +1249,7 @@ pandas==2.3.3 \
     # via
     #   bokeh
     #   dask
+    #   dask-expr
     #   dask-image
     #   geopandas
     #   xarray
@@ -1426,7 +1432,7 @@ pyarrow==21.0.0 \
     --hash=sha256:e99310a4ebd4479bcd1964dff9e14af33746300cb014aa4a3781738ac63baf4a \
     --hash=sha256:f522e5709379d72fb3da7785aa489ff0bb87448a9dc5a75f45763a795a089ebd \
     --hash=sha256:fc0d2f88b81dcf3ccf9a6ae17f89183762c8a94a5bdcfa09e05cfe413acf0503
-    # via dask
+    # via dask-expr
 pycparser==2.23 ; implementation_name != 'PyPy' \
     --hash=sha256:78816d4f24add8f10a06d6f05b4d424ad9e96cfebf68a4ddc99c65c0720d00c2 \
     --hash=sha256:e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934

@@ -129,7 +129,20 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     return azimuth_time, pixel, line, ground_range, slant_range_time
 
 
-def prepare_quality_noise(
+def sanitize_quality_range_coord(group, var_name, range_coord, range_coord_name):
+    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
+    range_values = np.where(pixel_indexes >= 0, range_coord[pixel_indexes], -1)
+    coords = {
+        range_coord_name: (range_coord_name, range_values),
+        "pixel": (range_coord_name, pixel_indexes),
+    }
+    group[var_name] = EOVariable(
+        data=group[var_name].data.assign_coords(coords=coords),
+        attrs=group[var_name].attrs,
+    )
+
+
+def prepare_quality(
     product: Union[EOProduct, EOContainer],
     range_coord: nptyping.NDArray[Any],
     range_coord_name: str,
@@ -154,16 +167,13 @@ def prepare_quality_noise(
         )
 
     # quality/noise_range
-    idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
-    noise_range_ground_range_time = np.where(idx_mask >= 0, range_coord[idx_mask], -1)
-    coords = {
-        range_coord_name: (("azimuth_time", range_coord_name), noise_range_ground_range_time),
-        "pixel": (("azimuth_time", range_coord_name), idx_mask),
-    }
-    product.quality.noise_range["noise_range_lut"] = EOVariable(
-        data=product.quality.noise_range.noise_range_lut.data.assign_coords(coords=coords),
-        attrs=product.quality.noise_range.noise_range_lut.attrs,
-    )
+    if "noise_range" in product.quality:
+        sanitize_quality_range_coord(product.quality.noise_range, "noise_range_lut", range_coord, range_coord_name)
+
+    # quality/calibration
+    if "calibration" in product.quality:
+        for var in product.quality.calibration:
+            sanitize_quality_range_coord(product.quality.calibration, var, range_coord, range_coord_name)
 
 
 def build_gcp_variables(
@@ -360,7 +370,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.grd.attrs,
             )
 
-            prepare_quality_noise(product, ground_range, "ground_range")
+            prepare_quality(product, ground_range, "ground_range")
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
             assign_range_coord_to_antena_pattern_vars(product)
@@ -486,7 +496,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.slc.attrs,
             )
 
-            prepare_quality_noise(product, slant_range_time, "slant_range_time")
+            prepare_quality(product, slant_range_time, "slant_range_time")
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
             assign_range_coord_to_antena_pattern_vars(product)

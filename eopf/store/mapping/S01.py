@@ -129,7 +129,12 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     return azimuth_time, pixel, line, ground_range, slant_range_time
 
 
-def sanitize_quality_range_coord(group, var_name, range_coord, range_coord_name):
+def sanitize_quality_range_coord(
+    group: EOContainer,
+    var_name: str,
+    range_coord: nptyping.NDArray[Any],
+    range_coord_name: str
+) -> None:
     pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
     range_values = np.where(pixel_indexes >= 0, range_coord[pixel_indexes], -1)
     coords = {

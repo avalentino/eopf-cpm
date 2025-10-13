@@ -473,7 +473,7 @@ def snake_to_camel(input_str: str) -> str:
 def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwargs: Any) -> Any:
     """
     Runs `func(*args, **kwargs)` in a thread and enforces timeout.
-
+    If timeout == 0, executes the function directly.
     Returns:
         The result of the function if it completes in time.
 
@@ -481,6 +481,9 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
         TimeOutError: If timeout is exceeded.
         ExceptionWithExitCode: If the function raises any exception.
     """
+
+    if timeout == 0:
+        return func(*args, **kwargs)
 
     def wrapper(queue_in: "Queue[Any]", *args_in: Any, **kwargs_in: Any) -> None:
         try:

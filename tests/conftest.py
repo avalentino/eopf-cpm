@@ -24,7 +24,11 @@ from hypothesis import HealthCheck, settings
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils import (
+    ClusterType,
+    DaskContext,
+    init_from_eo_configuration,
+)
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
 

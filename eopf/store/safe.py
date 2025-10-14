@@ -54,7 +54,10 @@ from eopf.exceptions.errors import (
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
+from eopf.exceptions.warnings import (
+    EOSafeStoreWarning,
+    MappingMissingDimensionsWarning,
+)
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
@@ -73,7 +76,10 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.store_factory import EOStoreFactory
 
 TARGET_PATH_SEPARATOR = ":"

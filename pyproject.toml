@@ -105,6 +105,7 @@ formatter = [
     "isort ==6.0.1",
 ]
 security = [
+    "Authlib >=1.6.5", # deps-sec
     "bandit ==1.8.5",
     "safety ==3.5.2",
 ]

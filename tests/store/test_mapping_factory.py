@@ -20,7 +20,10 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.common.constants import EOPF_CPM_PATH, EOPF_CPM_TESTS_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.config import EOConfiguration
-from eopf.exceptions.errors import MappingMissingError, MappingRegistrationError
+from eopf.exceptions.errors import (
+    MappingMissingError,
+    MappingRegistrationError,
+)
 from eopf.store.mapping_factory import MAPPING_FILE_PATTERN, EOPFMappingFactory
 
 TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/store/mapping_factory"

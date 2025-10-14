@@ -29,8 +29,16 @@ import numpy as np
 
 from eopf import EOGroup
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
-from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
+from eopf.accessor.abstract import (
+    AccessorStatus,
+    EOAccessor,
+    EOReadOnlyAccessor,
+)
+from eopf.accessor.memmap_accessors_impl import (
+    FixedMemMap,
+    MemMap,
+    MultipleFileMemMap,
+)
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk

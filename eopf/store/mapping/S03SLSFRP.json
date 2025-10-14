@@ -3402,7 +3402,7 @@
                     "long_name": "s6 Fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
@@ -3426,7 +3426,7 @@
                     "long_name": "s5 Fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
@@ -3475,7 +3475,7 @@
                     "long_name": "average S6 background window radiance used in the FRP equation.",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
@@ -3900,7 +3900,7 @@
                     "long_name": "s6 Fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
@@ -3924,7 +3924,7 @@
                     "long_name": "s5 Fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
@@ -3973,7 +3973,7 @@
                     "long_name": "average S6 background window radiance used in the FRP equation.",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
@@ -4328,7 +4328,7 @@
                     "long_name": "fire pixel radiance computed from S7 brightness Temperature",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -4352,7 +4352,7 @@
                     "long_name": "fire pixel radiance computed from F1 brightness Temperature",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -4401,7 +4401,7 @@
                     "long_name": "average background window radiance used in the FRP equation. This radiance is associated with the channel defined by the used_channel parameter",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.\udcc2\udcb5m-1"
+                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },

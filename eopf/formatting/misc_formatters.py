@@ -18,6 +18,7 @@ misc_formatters.py
 Miscellaneous formatters
 
 """
+
 from typing import Any
 
 from eopf.common import xml_utils

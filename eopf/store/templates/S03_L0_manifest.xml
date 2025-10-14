@@ -199,13 +199,13 @@
     <dataObject ID="ISPData" repID="ISPDataSchema">
       <byteStream mimeType="application/octetstream" size="Not Available">
         <fileLocation locatorType="URL" href="ISPData.dat"/>
-        <checksum checksumName="MD5">Not Available</checksum>
+        <checksum checksumName="MD5">{{ PRODUCT['other_metadata']['ISPDataMD5'] }}</checksum>
       </byteStream>
     </dataObject>
     <dataObject ID="ISPAnnotationData" repID="ISPAnnotationSchema">
       <byteStream mimeType="application/octetstream" size="Not Available">
         <fileLocation locatorType="URL" href="ISPAnnotation.dat"/>
-        <checksum checksumName="MD5">Not Available</checksum>
+        <checksum checksumName="MD5">{{ PRODUCT['other_metadata']['ISPAnnotationMD5'] }}</checksum>
       </byteStream>
     </dataObject>
   </dataObjectSection>

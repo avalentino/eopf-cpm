@@ -21,7 +21,6 @@ Provides utility function to the quality control modules
 
 """
 
-
 from dataclasses import dataclass, field
 from typing import Any
 

@@ -18,6 +18,7 @@ eo_validation.py
 EO validation implementation
 
 """
+
 import os
 from dataclasses import dataclass
 from enum import Flag, auto

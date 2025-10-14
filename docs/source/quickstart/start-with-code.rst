@@ -411,7 +411,7 @@ Selection rules are expressed in cql2-json as in STAC catalog requests.
 
 A command line is also available:
 
-    .. code-block:: bash
+    .. code-block:: console
 
         eopf trigger tasktable "eopf.computing.utils"  EOExtractRoiUnit
 

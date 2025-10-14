@@ -21,6 +21,7 @@ utilities to handle type issues
 Numpy etc
 
 """
+
 import datetime
 from typing import Any, Callable, Literal, Mapping, Optional, Sequence, Union
 
@@ -156,7 +157,7 @@ def format_bytes(nbytes: int) -> str:
     if nbytes < 1024:
         return f"{nbytes} B"
     if nbytes < 1024**2:
-        return f"{nbytes/1024:.1f} KB"
+        return f"{nbytes / 1024:.1f} KB"
     if nbytes < 1024**3:
-        return f"{nbytes/1024**2:.1f} MB"
-    return f"{nbytes/1024**3:.1f} GB"
+        return f"{nbytes / 1024**2:.1f} MB"
+    return f"{nbytes / 1024**3:.1f} GB"

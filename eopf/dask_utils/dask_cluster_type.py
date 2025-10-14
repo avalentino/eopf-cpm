@@ -18,6 +18,7 @@ dask_cluster_type.py
 List of possible dask cluster type
 
 """
+
 from enum import Enum
 
 

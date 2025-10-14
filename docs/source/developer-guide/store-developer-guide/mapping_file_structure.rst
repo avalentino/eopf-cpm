@@ -36,11 +36,13 @@ Let's try to understand the purpose of each of these attributes:
 
   .. code-block:: json
 
-    "recognition": {
+    {
+        "recognition": {
             "filename_pattern": "S3._OL_1_EFR.*SEN3|S03OLCEFR.*",
             "product_type": "S03OLCEFR",
             "processing_version": "01.00"
-        },
+        }
+    }
 
   The main parameter to provide is ``filename_pattern`` that contains the regex pattern to match the right safe (legacy) data folder. The other, ``product_type`` contains the name for the type of product and will be used when product type is referred (such as the log messages).
   The parameter ``processing_version`` was added to differentiate between the same type of product for which the structure has updated (or might be updated in the future).
@@ -53,16 +55,18 @@ Let's try to understand the purpose of each of these attributes:
 
   .. code-block:: json
 
-    "recognition": {
-        "function_uid": "rec_S02MSIL2A_PSD14",
-        "product_type": "S02MSIL2A",
-        "processing_version": "04.00"
-    }
+    {
+        "recognition": {
+            "function_uid": "rec_S02MSIL2A_PSD14",
+            "product_type": "S02MSIL2A",
+            "processing_version": "04.00"
+        },
 
-    "recognition": {
-        "function_uid": "rec_S02MSIL2A_PSD15",
-        "product_type": "S02MSIL2A",
-        "processing_version": "05.00"
+        "recognition": {
+            "function_uid": "rec_S02MSIL2A_PSD15",
+            "product_type": "S02MSIL2A",
+            "processing_version": "05.00"
+        }
     }
 
 

@@ -60,12 +60,17 @@ Evolutions of 2.6.2
 Product related:
 - set meteo variables optional
 - S01:
+
     - correct zero doppler time decoding for S01 L2 OCN products
     - add support for old Level-1 and Level-2 products
+
 - S03:
+
     - new SRAL L1 and L2 products: S03ALTL1A, S03ALTL1R, S03ALTL2H, S03ALTL2L, S03ALTL2S;
     - new MWR L1 products: S03MWRL1\_;
+
 - STAC related:
+
     - fix STAC instruments attribute
     - fix STAC processing:software
     - replace of STAC processing:expression with processing:lineage

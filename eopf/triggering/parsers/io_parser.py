@@ -19,6 +19,7 @@ parser for the IO section of triggering file
 
 
 """
+
 from abc import ABC
 from typing import Any, Optional, Type
 

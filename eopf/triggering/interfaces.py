@@ -20,7 +20,6 @@ dataclasses interfaces between parsers and runner
 
 """
 
-
 import enum
 from dataclasses import dataclass
 from typing import Any, List, Optional, Type

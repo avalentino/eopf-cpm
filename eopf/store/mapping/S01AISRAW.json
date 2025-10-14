@@ -69,16 +69,10 @@
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:orbitNumber[@type='stop'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:extension/s1:orbitProperties/s1:pass)",
             "processing:expression": "Text(systematic)",
-            "processing:level": "Text(L0)",
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:number))",
-            "instrument": "Text(sar)",
-            "constellation": "Text(sentinel-1)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(PT3H)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:instrument/s0:extension/s1sar:instrumentMode/s1sar:mode",
-            "product:type": "Text(S01AISRAW)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@site)",
@@ -92,7 +86,13 @@
                         "Text(producer)"
                     ]
                 }
-            ]
+            ],
+            "processing:level": "Text(L0)",
+            "product:type": "Text(S01AISRAW)",
+            "instrument": "Text(sar)",
+            "constellation": "Text(sentinel-1)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)"
         },
         "links": [
             {

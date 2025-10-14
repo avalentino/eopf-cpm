@@ -23,7 +23,10 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 from tests.utils import assert_eoobject_equal

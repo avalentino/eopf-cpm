@@ -32,6 +32,10 @@ for rapid configuration.
 """
 
 from eopf.dask_utils.profiler import single_thread_profiler
-from eopf.tracing.progress import EOProgress, distributed_progress, local_progress
+from eopf.tracing.progress import (
+    EOProgress,
+    distributed_progress,
+    local_progress,
+)
 
 __all__ = ["single_thread_profiler", "local_progress", "distributed_progress", "EOProgress"]

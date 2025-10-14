@@ -47,7 +47,11 @@ from eopf.product.eo_product_validation import (
     is_valid_product,
 )
 from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
-from eopf.qualitycontrol.eo_qc import EOQC, EOQCCheckResult, EOQCPartialCheckResult
+from eopf.qualitycontrol.eo_qc import (
+    EOQC,
+    EOQCCheckResult,
+    EOQCPartialCheckResult,
+)
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 

@@ -38,7 +38,10 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     MissingArgumentsMappingFormatterError,
 )
-from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
+from eopf.store.mapping_factory import (
+    EOPFAbstractMappingFactory,
+    EOPFMappingFactory,
+)
 
 
 class AbstractMappingFormatter(ABC):

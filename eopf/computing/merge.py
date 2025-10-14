@@ -30,7 +30,10 @@ import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
-from eopf.computing.merge_attributes import fun_combine_attrs, recompute_attributes
+from eopf.computing.merge_attributes import (
+    fun_combine_attrs,
+    recompute_attributes,
+)
 from eopf.exceptions.errors import MergingError
 
 if TYPE_CHECKING:

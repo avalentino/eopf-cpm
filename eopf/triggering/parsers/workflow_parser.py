@@ -26,7 +26,10 @@ from typing import Any, Optional, Union
 from eopf import EOLogging
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.triggering.general_utils import EOTriggeringKeyParser
-from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
+from eopf.triggering.workflow import (
+    EOProcessorWorkFlow,
+    WorkFlowUnitDescription,
+)
 
 
 class EOTriggerWorkflowParser(EOTriggeringKeyParser):

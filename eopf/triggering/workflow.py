@@ -26,12 +26,28 @@ import time
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple, Type, cast
+from typing import (
+    Any,
+    Iterable,
+    List,
+    Mapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Type,
+    cast,
+)
 
 from xarray import DataTree
 from zarr.errors import GroupNotFoundError
 
-from eopf import EOConfiguration, EOContainer, EOProduct, EOZarrStore, OpeningMode
+from eopf import (
+    EOConfiguration,
+    EOContainer,
+    EOProduct,
+    EOZarrStore,
+    OpeningMode,
+)
 from eopf.common import dtree_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.file_utils import AnyPath
@@ -45,7 +61,10 @@ from eopf.computing.abstract import (
     MappingDataType,
 )
 from eopf.dask_utils import DaskContext
-from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+from eopf.dask_utils.dask_cluster_monitor import (
+    ClusterState,
+    DaskClusterMonitor,
+)
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskMonitorCriticalError,

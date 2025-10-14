@@ -28,7 +28,10 @@ from eopf.accessor.netcdf_accessors import (
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    MissingArgumentError,
+)
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from tests.data_retrieval import (

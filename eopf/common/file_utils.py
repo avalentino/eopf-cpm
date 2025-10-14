@@ -23,6 +23,7 @@ import glob as gl
 import json
 import os
 import re
+from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
 from typing import Any, MutableMapping, Self, Tuple, Union, cast
 
@@ -739,3 +740,25 @@ def load_yaml_file(yaml_path: Union[str, AnyPath]) -> Any:
     with yaml_path.open() as yaml_file:
         yaml_data = yaml.safe_load(yaml_file)
         return yaml_data
+
+
+def file_md5(file_path: AnyPath | str) -> str:
+    """
+    Compute MD5 hash of a file
+
+    Parameters
+    ----------
+    file_path : AnyPath
+
+    Returns
+    -------
+    str
+    """
+    path = AnyPath.cast(file_path)
+    md5_hash = md5(usedforsecurity=False)
+    with path.open("rb") as f:
+        # chunk of 64KB to allow large file computation
+        for byte_block in iter(lambda: f.read(65536), b""):
+            md5_hash.update(byte_block)
+
+    return md5_hash.hexdigest()

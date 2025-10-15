@@ -1,0 +1,10 @@
+{
+    "available_modes": [
+        "default"
+    ],
+    "default_mode": "default",
+    "modes_config": {
+        "default": {
+        }
+    }
+}

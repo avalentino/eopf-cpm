@@ -24,7 +24,12 @@ from hypothesis import HealthCheck, settings
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils import (
+    ClusterType,
+    DaskContext,
+    init_from_eo_configuration,
+)
+from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -268,15 +273,15 @@ def S03SYNSDR_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S03AHRL1B_MAPPING(MAPPING_FOLDER: str):
+def S03ALTL1A_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 1 SRA mapping"""
-    return os.path.join(MAPPING_FOLDER, "S03AHRL1B.json")
+    return os.path.join(MAPPING_FOLDER, "S03ALTL1A.json")
 
 
 @pytest.fixture(scope="session")
-def S03AHRL2H_MAPPING(MAPPING_FOLDER: str):
+def S03ALTL2H_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S03AHRL2H.json")
+    return os.path.join(MAPPING_FOLDER, "S03ALTL2H.json")
 
 
 @pytest.fixture
@@ -1048,6 +1053,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     data = FILL_YAML(
@@ -1268,7 +1274,9 @@ def dask_context_processes(
         cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
     ) as ctx:
         print(f"DASK Context : {ctx}")
+        print_dask_client_cluster_info(ctx.client)
         yield ctx
+
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
 
@@ -1625,6 +1633,7 @@ def fake_template_product():
             "processing:version": "1.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "product:timeliness": "PT1H30M",
+            "product:timeliness_category": "NRT",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",

@@ -392,7 +392,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
 
         """
-        if validation_mode == ValidationMode.NONE:
+        if ValidationMode.MODEL not in validation_mode:
             return
 
         for input_name, input_ptr in inputs.items():

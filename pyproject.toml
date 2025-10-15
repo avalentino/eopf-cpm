@@ -32,7 +32,7 @@ dependencies = [
     "dask[array] ==2024.5.2",
     "dask_image ==2024.5.2",
     "distributed ==2024.5.2",
-    "xarray ==2024.11.0",
+    "xarray ==2025.9.0",
     "netcdf4 ==1.7.2",
     "numpy >= 2.1.0",
     "zarr ==2.18.4",
@@ -61,6 +61,7 @@ dependencies = [
     "shapely",
     "geopandas",
     "overrides == 7.7.0",
+    "xmlschema == 4.1.0",
 ]
 license = { file = "LICENSE" }
 
@@ -104,6 +105,7 @@ formatter = [
     "isort ==6.0.1",
 ]
 security = [
+    "Authlib >=1.6.5", # deps-sec
     "bandit ==1.8.5",
     "safety ==3.5.2",
 ]
@@ -180,6 +182,7 @@ qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigge
 merge = "eopf.cli.cli_merge:EOCLIMerge"
 convert = "eopf.cli.cli_convert:EOCLIConvert"
 model = "eopf.cli.cli_model:EOCLIModel"
+validate = "eopf.cli.cli_validate:EOCLIValidate"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

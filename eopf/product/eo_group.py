@@ -21,7 +21,16 @@ EOGroup implementation
 import copy
 import pprint
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Hashable,
+    Iterator,
+    List,
+    Optional,
+    Union,
+    cast,
+)
 
 from deepdiff import DeepDiff
 from xarray import Dataset

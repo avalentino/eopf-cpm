@@ -21,7 +21,10 @@ parser for the breakpoint section of triggering file
 """
 from typing import Any, Optional
 
-from eopf.triggering.general_utils import EOTriggeringKeyParser, parse_store_params
+from eopf.triggering.general_utils import (
+    EOTriggeringKeyParser,
+    parse_store_params,
+)
 from eopf.triggering.interfaces import EOBreakPointParserResult
 
 

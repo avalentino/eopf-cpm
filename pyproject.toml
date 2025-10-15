@@ -180,7 +180,6 @@ qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigge
 merge = "eopf.cli.cli_merge:EOCLIMerge"
 convert = "eopf.cli.cli_convert:EOCLIConvert"
 model = "eopf.cli.cli_model:EOCLIModel"
-tools_merge_l0_safe_manifest = "eopf.cli.cli_merge_l0_safe_manifests:main"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

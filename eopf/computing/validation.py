@@ -71,7 +71,6 @@ class AdfSpec(BaseModel):
 class ParameterSpec(BaseModel):
     """Defines an optional runtime parameter (a **kwarg)."""
 
-    dtype: Optional[type] = Field(None, description="Expected Python type")
     required: bool = Field(True, description="Whether this parameter is mandatory")
 
 
@@ -125,40 +124,6 @@ class EOProcessingModel(BaseModel):
             raise ValueError(f"modes is missing configs for: {', '.join(missing_modes)}")
         return self
 
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "available_modes": ["fast", "accurate"],
-                "default_mode": "fast",
-                "modes_config": {
-                    "fast": {
-                        "inputs": {
-                            "input_file.*": {"min_occurs": 1, "max_occurs": 1, "type": "product", "spec": {}},
-                        },
-                        "adfs": {
-                            "adf[0-9]+": {
-                                "min_occurs": 1,
-                                "max_occurs": 5,
-                                "spec": {},
-                            }
-                        },
-                        "outputs": {
-                            "summary": {
-                                "min_occurs": 1,
-                                "max_occurs": 1,
-                                "spec": {},
-                            },
-                            "burst[0-9][0-9][0-9]": {
-                                "min_occurs": 1,
-                                "max_occurs": 1,
-                                "spec": {},
-                            },
-                        },
-                    },
-                },
-            }
-        }
-
 
 ##################################################
 ###### ACtual validation part
@@ -192,7 +157,7 @@ def validate_run_parameters(
     _validate_kwargs(mode_config.parameters, **kwargs)
 
 
-def validate_outputs(
+def validate_output_models(
     processing_model: "EOProcessingModel",
     outputs: "MappingDataType",
     mode: Optional[str] = None,
@@ -211,15 +176,26 @@ def validate_outputs(
     _validate_outputs(mode_config.outputs, outputs, validate_model)
 
 
-def validate_inputs(
+def validate_input_models(
     processing_model: "EOProcessingModel",
     inputs: "MappingDataType",
     mode: Optional[str] = None,
     validate_model: bool = False,
 ) -> None:
     """
-    Validates the outputs provided.
-    Raises ValueError or TypeError on mismatch.
+
+    Validate input model
+
+    Parameters
+    ----------
+    processing_model
+    inputs
+    mode
+    validate_model
+
+    Returns
+    -------
+
     """
     mode = regularize_mode(processing_model, mode)
     if mode not in processing_model.modes_config:
@@ -231,14 +207,25 @@ def validate_inputs(
 
 
 def validate_input_keys(
-    processing_model: "EOProcessingModel",
+    processing_model: Optional["EOProcessingModel"],
     input_keys: List[str],
     mode: Optional[str] = None,
 ) -> None:
     """
     Validates the list of input provided has all the mandatories.
     Raises ValueError or TypeError on mismatch.
+    Parameters
+    ----------
+    processing_model
+    input_keys
+    mode
+
+    Returns
+    -------
+
     """
+    if processing_model is None:
+        return
     mode = regularize_mode(processing_model, mode)
     if mode not in processing_model.modes_config:
         raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
@@ -267,14 +254,22 @@ def validate_input_keys(
             )
 
 
-def validate_adfs(
+def validate_adf_models(
     processing_model: "EOProcessingModel",
     adfs: "MappingAuxiliary",
     mode: Optional[str] = None,
 ) -> None:
     """
-    Validates the outputs provided.
-    Raises ValueError or TypeError on mismatch.
+    Validate adf
+    Parameters
+    ----------
+    processing_model
+    adfs
+    mode
+
+    Returns
+    -------
+
     """
     mode = regularize_mode(processing_model, mode)
     if mode not in processing_model.modes_config:
@@ -286,14 +281,25 @@ def validate_adfs(
 
 
 def validate_adf_keys(
-    processing_model: "EOProcessingModel",
+    processing_model: Optional["EOProcessingModel"],
     adf_keys: List[str],
     mode: Optional[str] = None,
 ) -> None:
     """
     Validates the list of adfs provided has all the mandatories.
     Raises ValueError or TypeError on mismatch.
+    Parameters
+    ----------
+    processing_model
+    adf_keys
+    mode
+
+    Returns
+    -------
+
     """
+    if processing_model is None:
+        return
     mode = regularize_mode(processing_model, mode)
     if mode not in processing_model.modes_config:
         raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
@@ -323,6 +329,17 @@ def validate_adf_keys(
 
 
 def _validate_adfs(adfs_model: Dict[str, AdfRegexSpec], adfs: "MappingAuxiliary") -> None:
+    """
+
+    Parameters
+    ----------
+    adfs_model
+    adfs
+
+    Returns
+    -------
+
+    """
     for adf_name, adf_value in adfs.items():
         matched = match_regex_key(adf_name, adfs_model)
         if not matched:
@@ -343,6 +360,19 @@ def _validate_adfs(adfs_model: Dict[str, AdfRegexSpec], adfs: "MappingAuxiliary"
 def _validate_inputs(
     input_model: Dict[str, DataTypeModel], inputs: "MappingDataType", validate_model: bool = False
 ) -> None:
+    """
+
+    Parameters
+    ----------
+    input_model
+    inputs
+    validate_model
+
+    Returns
+    -------
+
+    """
+
     for user_key, value in inputs.items():
         matched = match_regex_key(user_key, input_model)
         if not matched:
@@ -352,10 +382,11 @@ def _validate_inputs(
         expected_type = EOProduct if spec.type == "product" else EOContainer
 
         # Handle iterable inputs
-        if spec.iterable_allowed:
-            if not isinstance(value, Iterable) and isinstance(value, (EOProduct, EOContainer, DataTree)):
-                raise TypeError(f"Input '{user_key}' must be an iterable of {spec.type}s")
-
+        if (
+            spec.iterable_allowed
+            and isinstance(value, Iterable)
+            and not isinstance(value, (EOProduct, EOContainer, DataTree))
+        ):
             count = 0
             for item in value:
                 count += 1
@@ -363,7 +394,6 @@ def _validate_inputs(
                     raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
                 if validate_model:
                     _validate_data_type(spec.spec, user_key, item)
-
             if count < spec.min_occurs:
                 raise ValueError(f"Input '{user_key}' requires at least {spec.min_occurs} elements")
             if spec.max_occurs is not None and count > spec.max_occurs:
@@ -394,12 +424,24 @@ def _validate_inputs(
 def _validate_outputs(
     output_model: Dict[str, DataTypeModel], outputs: "MappingDataType", validate_model: bool = False
 ) -> None:
+    """
+
+    Parameters
+    ----------
+    output_model
+    outputs
+    validate_model
+
+    Returns
+    -------
+
+    """
     for user_key, value in outputs.items():
         matched = match_regex_key(user_key, output_model)
         if not matched:
             raise ValueError(f"Unexpected output name '{user_key}' — no declared regex matches it.")
         pattern, spec = matched
-        expected_type = EOProductModel if spec.type == "product" else EOContainerModel
+        expected_type = EOProduct if spec.type == "product" else EOContainer
 
         # Handle iterable outputs
         if spec.iterable_allowed:
@@ -438,6 +480,8 @@ def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs) -> None:
 
     # Check for unexpected kwargs
     for key in kwargs:
+        if key in ["mode", "validate_mode"]:
+            continue
         if key not in attr_model:
             raise ValueError(f"Unexpected parameter '{key}' for mode.")
 
@@ -445,14 +489,6 @@ def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs) -> None:
     for key, spec in attr_model.items():
         if spec.required and key not in kwargs:
             raise ValueError(f"Missing required parameter '{key}'.")
-
-    # Type checking
-    for key, value in kwargs.items():
-        expected_type = attr_model[key].dtype
-        if expected_type is not None and not isinstance(value, expected_type):
-            raise TypeError(
-                f"Parameter '{key}' must be of type {expected_type.__name__}, " f"got {type(value).__name__}."
-            )
 
 
 ##################################################
@@ -497,7 +533,6 @@ def _validate_data_type(
             logger=EOLogging().get_logger("eopf.computing.processing_unit"),
             out_anomalies=out_anom,
         )
-        print(out_anom)
     elif isinstance(product, EOContainer):
         validate_container_against_model(
             model=cast(EOContainerModel, model),
@@ -547,7 +582,9 @@ def get_provided_output_list(model: EOProcessingModel, mode: Optional[str] = Non
     return mandatory_list
 
 
-def regularize_mode(model: EOProcessingModel, mode: Optional[str]) -> str:
+def regularize_mode(model: Optional[EOProcessingModel], mode: Optional[str]) -> str:
+    if model is None:
+        return "default" if mode is None else mode
     mode = model.default_mode if mode is None else mode
     if mode not in model.available_modes:
         modes_str = ", ".join(model.available_modes)

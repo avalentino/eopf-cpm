@@ -64,16 +64,12 @@ class TestAbstractProcessStep(EOProcessingStep):
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    PROCESSOR_NAME = "AbstractProcessing"
-    PROCESSOR_VERSION = "1.0.0"
-
     def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
 
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
     PROCESSOR_NAME = "TestAbstractProcessor"
-    PROCESSOR_VERSION = "1.0.0"
 
     @eopf_breakpoint_decorator(identifier="test_abstract_processor")
     def run(
@@ -228,8 +224,6 @@ class TestAbstractProcessor(EOProcessingUnit):
 
 class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestHeavyProcessingProcessor"
-    PROCESSOR_VERSION = "1.0.0"
 
     def run(
         self,
@@ -334,8 +328,6 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
 class TestSleepProcessingProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestSleepProcessingProcessor"
-    PROCESSOR_VERSION = "1.0.0"
 
     def run(
         self,
@@ -358,8 +350,6 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestAbstractContainerProcessor"
-    PROCESSOR_VERSION = "1.0.0"
 
     @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
     def run(
@@ -418,8 +408,6 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
 
 class TestAbstractErrorProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestAbstractErrorProcessor"
-    PROCESSOR_VERSION = "1.0.0"
 
     def run(
         self,
@@ -433,8 +421,6 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
 
 class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestAbstractCriticalErrorProcessor"
-    PROCESSOR_VERSION = "1.0.0"
 
     def run(
         self,

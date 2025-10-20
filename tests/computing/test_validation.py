@@ -1,9 +1,15 @@
 import os.path
 from pathlib import Path
+from typing import Optional, Any
 
+import dask
+import numpy as np
 import pytest
 
+from eopf import EOProduct, EOContainer
 from eopf.common.file_utils import load_json_file
+from eopf.computing import MappingDataType, MappingAuxiliary
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.computing.validation import (
     EOProcessingModel,
     ModeConfig,
@@ -15,7 +21,7 @@ from eopf.computing.validation import (
 )
 from eopf.product.eo_container_validation import EOContainerModel
 from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
-from eopf.product.eo_validation import AttributeModel
+from eopf.product.eo_validation import AttributeModel, ValidationMode
 
 
 @pytest.fixture
@@ -80,4 +86,101 @@ def test_computing_validation_invalid(computing_model, fake_quality_product):
             adfs={"machin1": "expo"},
             validate_model=True,
             chunk="test",
+        )
+
+
+####################################
+## ProcessingUnit validation part
+####################################
+
+
+class ValidationProcessor(EOProcessingUnit):
+    PROCESSOR_NAME = "ComputingValidation"
+    PROCESSOR_VERSION = "1.0.0"
+
+    def run(
+        self,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> MappingDataType:
+        values = list(inputs["in1"])
+        print("in1 values:", values)
+        return {"out986": values[0]}
+
+
+@pytest.fixture
+def valid_product():
+    product = EOProduct.init_product("test")
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {"collection": "004.06.00"},
+    }
+    product["measurements/radiance/oa01_radiance"] = (
+        dask.array.random.random((1000, 1000), (250, 250)).astype(np.float32) * 2048
+    ).astype(np.float32)
+    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
+    return product
+
+
+@pytest.mark.unit
+def test_computing_validation_processor(valid_product):
+    proc = ValidationProcessor()
+
+    output = proc.run_validating(
+        inputs={"in1": [valid_product for p in range(0, 5)], "in2": EOContainer(type="S011S12131", name="testC")},
+        adfs={"machin_S2B": "test"},
+        mode="definitus",
+        chunk=124,
+        validation_mode=ValidationMode.STRUCTURE,
+    )
+    assert output is not None
+
+
+@pytest.mark.unit
+def test_computing_validation_processor_failed(valid_product):
+    """
+    Bad input ; container expected
+    Parameters
+    ----------
+    valid_product
+
+    Returns
+    -------
+
+    """
+    proc = ValidationProcessor()
+
+    with pytest.raises(TypeError):
+        output = proc.run_validating(
+            inputs={"in1": (valid_product for p in range(0, 5)), "in2": valid_product},
+            adfs={"machin_S2B": "test"},
+            mode="definitus",
+            chunk=124,
+            validation_mode=ValidationMode.STRUCTURE,
         )

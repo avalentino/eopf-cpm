@@ -40,7 +40,7 @@ from eopf.computing.validation import (
     get_mandatory_adf_list,
     get_provided_output_list,
     validate_run_parameters,
-    validate_outputs,
+    validate_output_models,
 )
 from eopf.exceptions.errors import (
     EOComputeBadConfigurationError,
@@ -206,12 +206,7 @@ class EOProcessingUnit(EOProcessingBase):
         self._load_default_configuration()
 
     @classmethod
-    def processing_model(cls) -> EOProcessingModel:
-        if cls._processing_model is None:
-            raise RuntimeError(
-                f"{cls.__name__} has no processing model. "
-                f"Did you forget to set PROCESSOR_NAME and PROCESSOR_VERSION?"
-            )
+    def processing_model(cls) -> Optional[EOProcessingModel]:
         return cls._processing_model
 
     @classmethod
@@ -223,7 +218,10 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The list of processor's mode
         """
-        return cls.processing_model().available_modes
+        processing_model = cls.processing_model()
+        if processing_model is None:
+            return ["default"]
+        return processing_model.available_modes
 
     @classmethod
     def get_default_mode(cls) -> str:
@@ -234,7 +232,10 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The default processor mode
         """
-        return cls.processing_model().default_mode
+        processing_model = cls.processing_model()
+        if processing_model is None:
+            return "default"
+        return processing_model.default_mode
 
     @classmethod
     def get_tasktable_description(cls, mode: Optional[str] = None, **kwargs: Any) -> Mapping[str, Any]:
@@ -309,7 +310,10 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         the list of mandatory products to be provided
         """
-        return get_mandatory_input_list(cls.processing_model(), mode)
+        processing_model = cls.processing_model()
+        if processing_model is None:
+            return []
+        return get_mandatory_input_list(processing_model, mode)
 
     @classmethod
     def get_mandatory_adf_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
@@ -329,7 +333,10 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         the list of mandatory ADFs to be provided
         """
-        return get_mandatory_adf_list(cls.processing_model(), mode)
+        processing_model = cls.processing_model()
+        if processing_model is None:
+            return []
+        return get_mandatory_adf_list(processing_model, mode)
 
     @classmethod
     def get_provided_output_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
@@ -346,7 +353,10 @@ class EOProcessingUnit(EOProcessingBase):
         the list of products provided
 
         """
-        return get_provided_output_list(cls.processing_model(), mode)
+        processing_model = cls.processing_model()
+        if processing_model is None:
+            return []
+        return get_provided_output_list(processing_model, mode)
 
     @abstractmethod
     def run(
@@ -406,15 +416,18 @@ class EOProcessingUnit(EOProcessingBase):
         """
         mode = regularize_mode(self.processing_model(), mode)
         # verify that the parameters are valid to run
-        validate_run_parameters(self.processing_model(), inputs, mode, adfs, validate_mode=True)
+        processing_model = self.processing_model()
+        if processing_model is not None:
+            validate_run_parameters(processing_model, inputs, mode, adfs, **kwargs, validate_model=True)
 
         if adfs is not None:
             result_products = self.run(inputs, adfs, mode=mode, **kwargs)
         else:
             result_products = self.run(inputs, mode=mode, **kwargs)
         self._add_history_event(inputs=inputs, outputs=result_products, adfs=adfs, mode=mode, **kwargs)
-        validate_outputs(self.processing_model(), result_products, mode, validate_model=True)
-        self._validate_outputs(result_products, validation_mode)
+        if processing_model is not None:
+            validate_output_models(processing_model, result_products, mode, validate_model=True)
+        self._validate_products(result_products, validation_mode)
         return result_products
 
     def _add_history_event(
@@ -491,7 +504,7 @@ class EOProcessingUnit(EOProcessingBase):
             else:
                 raise ValueError("Can't handle history for non EOProduct/EOContainer types")
 
-    def _validate_outputs(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
+    def _validate_products(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.

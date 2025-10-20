@@ -152,7 +152,7 @@ def sanitize_quality_slant_range_coord(
 ) -> None:
     pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
     range_values = np.array(
-        [additional_info["image_slant_range_time"] * n / additional_info["range_sampling_rate"] for n in pixel_indexes]
+        [additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"] for n in pixel_indexes]
     )
     coords = {
         "slant_range_time": ("slant_range_time", range_values),

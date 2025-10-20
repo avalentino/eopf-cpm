@@ -22,7 +22,7 @@ import kerchunk
 import pytest
 import zarr
 
-from eopf.common.file_utils import AnyPath, load_json_file, load_yaml_file
+from eopf.common.file_utils import AnyPath, file_md5, load_json_file, load_yaml_file
 from eopf.common.functions_utils import is_serializable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
@@ -778,3 +778,10 @@ def test_any_path_is_serializable(path, options, protocols, EMBEDED_TEST_DATA_FO
     path_obj = AnyPath(clean_path, **options)
 
     assert is_serializable(path_obj)
+
+
+@pytest.mark.unit
+def test_file_md5(EMBEDED_TEST_DATA_FOLDER):
+    expected_output = "351f7f1e0dd24a485e8642cb1f476ced"
+    file_path = AnyPath.cast(EMBEDED_TEST_DATA_FOLDER) / "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc"
+    assert file_md5(file_path) == expected_output

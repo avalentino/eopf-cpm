@@ -33,6 +33,7 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_OUTPUTS_FIELD,
     PROCESSING_HISTORY_PROCESSOR_FIELD,
     PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_TIME_FORMAT,
     PROCESSING_HISTORY_UNKNOWN_MARKER,
     PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     PROCESSING_HISTORY_VERSION_FIELD,
@@ -362,14 +363,13 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             # time
             if "stop" in node.keys():
                 time = str(node.attrib["stop"])
-                if time == PROCESSING_HISTORY_UNKNOWN_MARKER:
-                    node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
-
-                else:
-                    # make sure the time has the UTC marker
-                    if not time.endswith("Z"):
-                        time += "Z"
+                # make sure the time has the UTC marker
+                if not time.endswith("Z"):
+                    time += "Z"
+                if match(time, PROCESSING_HISTORY_TIME_FORMAT) is not None:
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = time
+                else:
+                    node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
 
             # extract adfs and inputs
             self._retrieve_adfs_and_inputs(node, node_data)

@@ -26,6 +26,7 @@ mostly used in kerchunk for netcdf parsing
 import pathlib
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 
+import netCDF4 as nc
 import zarr
 from dask import array as da
 from distributed import Future
@@ -87,6 +88,8 @@ class EOZarrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath | Store, *args: Any, **kwargs: Any) -> None:
+        # recover the original url to be used with netCDF store if needed
+        self._original_url = url
         self._scale_apply = True
         self._mask_apply = True
         self._root: Optional[zarr.hierarchy.Group] = None
@@ -143,7 +146,7 @@ class EOZarrAccessor(EOAccessor):
            toggle masking of read data.
         scale_apply: bool
            toggle scaling of read data.
-        **kwargs: Any
+        **kwargs: Anystr
             extra kwargs of open on library used.
         """
         super().open(mode, chunk_sizes)
@@ -210,7 +213,7 @@ class EOZarrAccessor(EOAccessor):
         root: zarr.hierarchy.Group = not_none(self._root)
         self._compute()
 
-        # only if we write
+        # only if we writestr
         if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(root.store)
         super().close()
@@ -268,7 +271,21 @@ class EOZarrAccessor(EOAccessor):
 
         self.check_is_opened()
         root: zarr.hierarchy.Group = not_none(self._root)
-        obj = root[key]
+        # the issue comes from here
+        try:
+            obj = root[key]
+        except KeyError as err:
+            # in the case of S03ALTL1R some variables are empty which are non readable by zarr
+            # hence we try to open them with classic netcdf
+            ds = nc.Dataset(self._original_url.parent.path, "r")  # type: ignore
+            if key in ds.variables:
+                data = ds[key][:]
+                ds.close()
+                return EOVariable(data=data)
+            else:
+                ds.close()
+                raise err
+
         if self.is_group(key):
             return EOGroup(attrs=obj.attrs)
         # Use dask instead of zarr to read the object data to :

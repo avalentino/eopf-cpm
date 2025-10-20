@@ -72,15 +72,9 @@ class L0Writers:
         isp = source["/measurements/isp"]
         if not isinstance(isp, EOVariable):
             raise EOProductError("missing variable for l0 writer")
-        if "gps_time_days" not in isp.coords:
-            raise EOProductError("missing coordinate for l0 writer")
-        if "gps_time_seconds" not in isp.coords:
-            raise EOProductError("missing coordinate for l0 writer")
-        if "gps_time_microseconds" not in isp.coords:
-            raise EOProductError("missing coordinate for l0 writer")
 
         ispdat.build_buffer(np.asarray(packet_data_length.data))
-        ispdat.write_key(144, 0, np.asarray(isp.data), "var_bytearray")
+        ispdat.write_key(0, -1, np.asarray(isp.data), "var_bytearray")
 
         ispdat.save_buffer()
         ispdat.reset()

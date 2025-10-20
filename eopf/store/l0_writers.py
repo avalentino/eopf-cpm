@@ -72,6 +72,9 @@ class L0Writers:
         isp = source["/measurements/isp"]
         if not isinstance(isp, EOVariable):
             raise EOProductError("missing variable for l0 writer")
+        annot = source["/conditions/annot"]
+        if not isinstance(annot, EOVariable):
+            raise EOProductError("missing variable for l0 writer")
 
         ispdat.build_buffer(np.asarray(packet_data_length.data))
         ispdat.write_key(0, -1, np.asarray(isp.data), "var_bytearray")
@@ -81,7 +84,7 @@ class L0Writers:
 
         ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length_bytes=30)
         ispann.build_buffer(np.asarray(packet_data_length.data).size)
-        ispann.write_key(0, 240, source.conditions.annot, "bytearray")
+        ispann.write_key(0, 240, np.asarray(annot.data), "bytearray")
 
         ispann.save_buffer()
         ispann.reset()

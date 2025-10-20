@@ -146,7 +146,7 @@ class EOZarrAccessor(EOAccessor):
            toggle masking of read data.
         scale_apply: bool
            toggle scaling of read data.
-        **kwargs: Anystr
+        **kwargs: Any
             extra kwargs of open on library used.
         """
         super().open(mode, chunk_sizes)
@@ -213,7 +213,7 @@ class EOZarrAccessor(EOAccessor):
         root: zarr.hierarchy.Group = not_none(self._root)
         self._compute()
 
-        # only if we writestr
+        # only if we write
         if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(root.store)
         super().close()

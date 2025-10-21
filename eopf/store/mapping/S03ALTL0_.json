@@ -53,15 +53,6 @@
             }
         },
         {
-            "source_path": "ISPAnnotation.dat:(0,240)",
-            "target_path": "conditions/annot",
-            "accessor_id": "FixedMemMap",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bytearray]>'}#@",
-                "packet_length_bytes": 30
-            }
-        },
-        {
             "source_path": "ISPAnnotation.dat:(0,32)",
             "target_path": "coords:gps_time_days",
             "accessor_id": "FixedMemMap",

@@ -110,15 +110,6 @@
             }
         },
         {
-            "source_path": "ISPAnnotation.dat:(0,240)",
-            "target_path": "conditions/annot",
-            "accessor_id": "FixedMemMap",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bytearray]>'}#@",
-                "packet_length_bytes": 30
-            }
-        },
-        {
             "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
             "accessor_id": "xmlmetadata",

@@ -18,7 +18,7 @@ pydantic_helpers.py
 Pydantic helpers common
 
 """
-from typing import Optional, Any, Self
+from typing import Any, Optional, Self
 
 from pydantic import BaseModel, Field, model_validator
 

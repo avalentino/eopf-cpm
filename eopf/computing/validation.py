@@ -20,15 +20,34 @@ Processing Unit input/output validation
 """
 
 import re
-from typing import Union, Dict, Literal, Annotated, Optional, Any, Iterable, Mapping, cast, TYPE_CHECKING, List, Self
+from typing import (
+    TYPE_CHECKING,
+    Annotated,
+    Any,
+    Dict,
+    Iterable,
+    List,
+    Literal,
+    Mapping,
+    Optional,
+    Self,
+    Union,
+    cast,
+)
 
 from pydantic import BaseModel, Field, model_validator
 from xarray import DataTree
 
-from eopf import EOProduct, EOContainer, EOLogging
+from eopf import EOContainer, EOLogging, EOProduct
 from eopf.common.pydantic_helpers import BaseRegexSpec
-from eopf.product.eo_container_validation import EOContainerModel, validate_container_against_model
-from eopf.product.eo_product_validation import EOProductModel, validate_product_against_model
+from eopf.product.eo_container_validation import (
+    EOContainerModel,
+    validate_container_against_model,
+)
+from eopf.product.eo_product_validation import (
+    EOProductModel,
+    validate_product_against_model,
+)
 from eopf.product.eo_validation import AnomalyDescriptor
 
 DataTypeSpec = Annotated[
@@ -37,7 +56,7 @@ DataTypeSpec = Annotated[
 ]
 
 if TYPE_CHECKING:
-    from eopf.computing.abstract import MappingDataType, MappingAuxiliary, DataType
+    from eopf.computing.abstract import DataType, MappingAuxiliary, MappingDataType
 
 
 class DataTypeModel(BaseRegexSpec):
@@ -81,13 +100,16 @@ class AdfRegexSpec(BaseRegexSpec):
 # --- Mode configuration ---
 class ModeConfig(BaseModel):
     inputs: Dict[str, DataTypeModel] = Field(
-        default_factory=dict, description="Inputs required for this mode (keys may be regex)"
+        default_factory=dict,
+        description="Inputs required for this mode (keys may be regex)",
     )
     adfs: Dict[str, AdfRegexSpec] = Field(
-        default_factory=dict, description="ADFs required for this mode (keys may be regex)"
+        default_factory=dict,
+        description="ADFs required for this mode (keys may be regex)",
     )
     outputs: Dict[str, DataTypeModel] = Field(
-        default_factory=dict, description="Outputs generated in this mode (keys may be regex)"
+        default_factory=dict,
+        description="Outputs generated in this mode (keys may be regex)",
     )
     parameters: Dict[str, ParameterSpec] = Field(default_factory=dict)
 
@@ -99,7 +121,7 @@ class ModeConfig(BaseModel):
             ("adfs", self.adfs),
             ("outputs", self.outputs),
         ]:
-            for key in cast(Mapping, mapping).keys():
+            for key in cast(dict[str, Any], mapping).keys():
                 try:
                     re.compile(key)
                 except re.error:
@@ -126,7 +148,7 @@ class EOProcessingModel(BaseModel):
 
 
 ##################################################
-###### ACtual validation part
+# ACtual validation part
 ##################################################
 def validate_run_parameters(
     processing_model: "EOProcessingModel",
@@ -245,12 +267,12 @@ def validate_input_keys(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}"
+                f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}"
+                f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
             )
 
 
@@ -319,12 +341,12 @@ def validate_adf_keys(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing adf matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}"
+                f"Missing adf matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many adfs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}"
+                f"Too many adfs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
             )
 
 
@@ -353,12 +375,14 @@ def _validate_adfs(adfs_model: Dict[str, AdfRegexSpec], adfs: "MappingAuxiliary"
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing adfs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}"
+                f"Missing adfs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
             )
 
 
 def _validate_inputs(
-    input_model: Dict[str, DataTypeModel], inputs: "MappingDataType", validate_model: bool = False
+    input_model: Dict[str, DataTypeModel],
+    inputs: "MappingDataType",
+    validate_model: bool = False,
 ) -> None:
     """
 
@@ -412,17 +436,19 @@ def _validate_inputs(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}"
+                f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}"
+                f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
             )
 
 
 def _validate_outputs(
-    output_model: Dict[str, DataTypeModel], outputs: "MappingDataType", validate_model: bool = False
+    output_model: Dict[str, DataTypeModel],
+    outputs: "MappingDataType",
+    validate_model: bool = False,
 ) -> None:
     """
 
@@ -465,11 +491,11 @@ def _validate_outputs(
         count = len(matches)
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing outputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}"
+                f"Missing outputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
             )
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many outputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}"
+                f"Too many outputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
             )
 
 
@@ -492,7 +518,7 @@ def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs: Any) -> Non
 
 
 ##################################################
-###### Utility functions
+# Utility functions
 ##################################################
 def match_regex_key(key: str, specs: Mapping[str, Any]) -> Optional[tuple[str, Any]]:
     """

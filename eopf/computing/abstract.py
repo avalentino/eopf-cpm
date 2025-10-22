@@ -148,7 +148,7 @@ class EOProcessingStep(EOProcessingBase):
         """
 
 
-def _load_processing_model(cls: Type, processor_name: str, processor_version: str) -> EOProcessingModel:
+def _load_processing_model(cls: Type[Any], processor_name: str, processor_version: str) -> EOProcessingModel:
     if not processor_name and not processor_version:
         raise ValueError("PROCESSOR_NAME and PROCESSOR_VERSION can't be empty")
 
@@ -191,7 +191,7 @@ class EOProcessingUnit(EOProcessingBase):
     PROCESSOR_MODEL = True
     _processing_model: Optional[EOProcessingModel] = None
 
-    def __init_subclass__(cls):
+    def __init_subclass__(cls) -> None:
         super().__init_subclass__()
         if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION and cls.PROCESSOR_MODEL:
             cls._processing_model = _load_processing_model(cls, cls.PROCESSOR_NAME, cls.PROCESSOR_VERSION)
@@ -428,7 +428,6 @@ class EOProcessingUnit(EOProcessingBase):
             result_products = self.run(inputs, mode=mode, **kwargs)
         self._add_history_event(inputs=inputs, outputs=result_products, adfs=adfs, mode=mode, **kwargs)
         if processing_model is not None:
-            print("valdiation outputs")
             validate_output_models(processing_model, result_products, mode, validate_model=True)
         self._validate_products(result_products, validation_mode)
         return result_products

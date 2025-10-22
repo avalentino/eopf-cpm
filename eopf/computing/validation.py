@@ -31,6 +31,7 @@ from typing import (
     Mapping,
     Optional,
     Self,
+    Tuple,
     Union,
     cast,
 )
@@ -249,8 +250,6 @@ def validate_input_keys(
     if processing_model is None:
         return
     mode = regularize_mode(processing_model, mode)
-    if mode not in processing_model.modes_config:
-        raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
 
     input_model = processing_model.modes_config[mode].inputs
     # --- validate input keys ---
@@ -322,9 +321,8 @@ def validate_adf_keys(
     """
     if processing_model is None:
         return
+
     mode = regularize_mode(processing_model, mode)
-    if mode not in processing_model.modes_config:
-        raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
 
     adfs_model = processing_model.modes_config[mode].adfs
     # --- validate input keys ---
@@ -379,58 +377,146 @@ def _validate_adfs(adfs_model: Dict[str, AdfRegexSpec], adfs: "MappingAuxiliary"
             )
 
 
+##################################
+# Input validation sub functions
+##################################
+
+
 def _validate_inputs(
-    input_model: Dict[str, DataTypeModel],
+    input_model: Dict[str, "DataTypeModel"],
     inputs: "MappingDataType",
     validate_model: bool = False,
 ) -> None:
-    """
+    """Validate user inputs against declared input model."""
 
+    for user_key, value in inputs.items():
+        pattern, spec = _get_pattern_and_spec(user_key, input_model)
+        expected_type = _resolve_expected_type(spec)
+
+        if _is_iterable_input(value, spec):
+            # Based on _is_iterable we know it is an iterable of DataType
+            _validate_iterable_input(user_key, cast(Iterable[DataType], value), spec, expected_type, validate_model)
+        else:
+            _validate_single_input(user_key, value, spec, expected_type, validate_model)
+
+    _validate_missing_inputs(input_model, inputs)
+
+
+def _get_pattern_and_spec(user_key: str, input_model: Dict[str, "DataTypeModel"]) -> Tuple[str, "DataTypeModel"]:
+    """
+    Get the pattern and spec of a matched input in the model, raise if not found
     Parameters
     ----------
+    user_key
     input_model
-    inputs
+
+    Returns
+    -------
+
+    """
+    matched = match_regex_key(user_key, input_model)
+    if not matched:
+        raise ValueError(f"Unexpected input name '{user_key}' — no declared regex matches it.")
+    return matched
+
+
+def _resolve_expected_type(spec: "DataTypeModel") -> type:
+    """
+    Get the expected type for the spec
+    Parameters
+    ----------
+    spec
+
+    Returns
+    -------
+
+    """
+    return EOProduct if spec.type == "product" else EOContainer
+
+
+def _is_iterable_input(value: Any, spec: "DataTypeModel") -> bool:
+    return (
+        spec.iterable_allowed
+        and isinstance(value, Iterable)
+        and not isinstance(value, (EOProduct, EOContainer, DataTree))
+    )
+
+
+def _validate_iterable_input(
+    user_key: str,
+    value: Iterable[DataType],
+    spec: "DataTypeModel",
+    expected_type: type,
+    validate_model: bool,
+) -> None:
+    """
+    Validate an iterable input
+    Parameters
+    ----------
+    user_key
+    value
+    spec
+    expected_type
     validate_model
 
     Returns
     -------
 
     """
+    count = 0
+    for item in value:
+        count += 1
+        _validate_single_input(user_key, item, spec, expected_type, validate_model)
 
-    for user_key, value in inputs.items():
-        matched = match_regex_key(user_key, input_model)
-        if not matched:
-            raise ValueError(f"Unexpected input name '{user_key}' — no declared regex matches it.")
+    if count < spec.min_occurs:
+        raise ValueError(f"Input '{user_key}' requires at least {spec.min_occurs} elements")
+    if spec.max_occurs is not None and count > spec.max_occurs:
+        raise ValueError(f"Input '{user_key}' exceeds max_occurs={spec.max_occurs}")
 
-        pattern, spec = matched
-        expected_type = EOProduct if spec.type == "product" else EOContainer
 
-        # Handle iterable inputs
-        if (
-            spec.iterable_allowed
-            and isinstance(value, Iterable)
-            and not isinstance(value, (EOProduct, EOContainer, DataTree))
-        ):
-            count = 0
-            for item in value:
-                count += 1
-                if not isinstance(item, expected_type):
-                    raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
-                if validate_model:
-                    _validate_data_type(spec.spec, user_key, item)
-            if count < spec.min_occurs:
-                raise ValueError(f"Input '{user_key}' requires at least {spec.min_occurs} elements")
-            if spec.max_occurs is not None and count > spec.max_occurs:
-                raise ValueError(f"Input '{user_key}' exceeds max_occurs={spec.max_occurs}")
-        else:
-            if not isinstance(value, expected_type):
-                raise TypeError(f"Input '{user_key}' must be a single {expected_type.__name__}")
-            if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
-                _validate_data_type(spec.spec, user_key, value)
+def _validate_single_input(
+    user_key: str,
+    value: Any,
+    spec: "DataTypeModel",
+    expected_type: type,
+    validate_model: bool,
+) -> None:
+    """
 
-    # --- Check for missing declared inputs ---
+    Parameters
+    ----------
+    user_key
+    value
+    spec
+    expected_type
+    validate_model
+
+    Returns
+    -------
+
+    """
+    if not isinstance(value, expected_type):
+        raise TypeError(f"Input '{user_key}' must be a single {expected_type.__name__}")
+    if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
+        _validate_data_type(spec.spec, user_key, value)
+
+
+def _validate_missing_inputs(
+    input_model: Dict[str, "DataTypeModel"],
+    inputs: "MappingDataType",
+) -> None:
+    """
+    Test for missing input in the input dict compared to the model list
+    Parameters
+    ----------
+    input_model
+    inputs
+
+    Returns
+    -------
+
+    """
     for pattern, spec in input_model.items():
-        # Find all user inputs that match this declared pattern
         matches = [k for k in inputs if re.fullmatch(pattern, k)]
         count = len(matches)
 
@@ -438,65 +524,98 @@ def _validate_inputs(
             raise ValueError(
                 f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
             )
-
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
                 f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
             )
 
 
+##################################
+# Input validation sub functions
+##################################
+
+
 def _validate_outputs(
-    output_model: Dict[str, DataTypeModel],
+    output_model: Dict[str, "DataTypeModel"],
     outputs: "MappingDataType",
     validate_model: bool = False,
 ) -> None:
-    """
+    """Validate user outputs against declared output model."""
 
-    Parameters
-    ----------
-    output_model
-    outputs
-    validate_model
-
-    Returns
-    -------
-
-    """
     for user_key, value in outputs.items():
-        matched = match_regex_key(user_key, output_model)
-        if not matched:
-            raise ValueError(f"Unexpected output name '{user_key}' — no declared regex matches it.")
-        pattern, spec = matched
-        expected_type = EOProduct if spec.type == "product" else EOContainer
+        pattern, spec = _get_pattern_and_spec_output(user_key, output_model)
+        expected_type = _resolve_expected_type(spec)
 
-        # Handle iterable outputs
         if spec.iterable_allowed:
-            if not isinstance(value, Iterable) or isinstance(value, (str, bytes)):
-                raise TypeError(f"Output '{user_key}' must be an iterable of {spec.type}s")
-
-            for item in value:
-                if not isinstance(item, expected_type):
-                    raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
-                if validate_model and isinstance(item, (EOProduct, EOContainer, DataTree)):
-                    _validate_data_type(spec.spec, user_key, item)
-
+            _validate_iterable_output(user_key, value, spec, expected_type, validate_model)
         else:
-            if not isinstance(value, expected_type):
-                raise TypeError(f"Output '{user_key}' must be a single {expected_type.__name__}")
-            if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
-                _validate_data_type(spec.spec, user_key, value)
+            _validate_single_output(user_key, value, spec, expected_type, validate_model)
 
+    _validate_missing_outputs(output_model, outputs)
+
+
+def _get_pattern_and_spec_output(
+    user_key: str,
+    output_model: Dict[str, "DataTypeModel"],
+) -> Tuple[str, "DataTypeModel"]:
+    matched = match_regex_key(user_key, output_model)
+    if not matched:
+        raise ValueError(f"Unexpected output name '{user_key}' — no declared regex matches it.")
+    return matched
+
+
+def _validate_iterable_output(
+    user_key: str,
+    value: Any,
+    spec: "DataTypeModel",
+    expected_type: type,
+    validate_model: bool,
+) -> None:
+    if not isinstance(value, Iterable) or isinstance(value, (str, bytes)):
+        raise TypeError(f"Output '{user_key}' must be an iterable of {spec.type}s")
+
+    for item in value:
+        if not isinstance(item, expected_type):
+            raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
+        if validate_model and isinstance(item, (EOProduct, EOContainer, DataTree)):
+            _validate_data_type(spec.spec, user_key, item)
+
+
+def _validate_single_output(
+    user_key: str,
+    value: Any,
+    spec: "DataTypeModel",
+    expected_type: type,
+    validate_model: bool,
+) -> None:
+    if not isinstance(value, expected_type):
+        raise TypeError(f"Output '{user_key}' must be a single {expected_type.__name__}")
+    if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
+        _validate_data_type(spec.spec, user_key, value)
+
+
+def _validate_missing_outputs(
+    output_model: Dict[str, "DataTypeModel"],
+    outputs: "MappingDataType",
+) -> None:
     for pattern, spec in output_model.items():
         matches = [k for k in outputs if re.fullmatch(pattern, k)]
         count = len(matches)
+
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing outputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
+                f"Missing outputs matching pattern '{pattern}' — "
+                f"found {count}, requires at least {spec.min_occurs}",
             )
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many outputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
+                f"Too many outputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
             )
+
+
+##################################
+# Kwargs validation sub functions
+##################################
 
 
 def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs: Any) -> None:

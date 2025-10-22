@@ -24,7 +24,7 @@ import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, List, Mapping, Optional, TypeAlias, Union, Type
+from typing import Any, Iterable, List, Mapping, Optional, Type, TypeAlias, Union
 
 from xarray.core.datatree import DataTree
 
@@ -35,12 +35,12 @@ from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import camel_to_snake
 from eopf.computing.validation import (
     EOProcessingModel,
-    get_mandatory_input_list,
-    regularize_mode,
     get_mandatory_adf_list,
+    get_mandatory_input_list,
     get_provided_output_list,
-    validate_run_parameters,
+    regularize_mode,
     validate_output_models,
+    validate_run_parameters,
 )
 from eopf.exceptions.errors import (
     EOComputeBadConfigurationError,
@@ -188,16 +188,18 @@ class EOProcessingUnit(EOProcessingBase):
     PROCESSOR_NAME = ""
     PROCESSOR_VERSION = ""
     PROCESSOR_LEVEL = ""
+    PROCESSOR_MODEL = True
     _processing_model: Optional[EOProcessingModel] = None
 
     def __init_subclass__(cls):
         super().__init_subclass__()
-        if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION:
+        if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION and cls.PROCESSOR_MODEL:
             cls._processing_model = _load_processing_model(cls, cls.PROCESSOR_NAME, cls.PROCESSOR_VERSION)
 
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)
         # Flag to update history of output product or not
+        # To be updated in subclass to define if the processor is supposed to update
         self._update_history = False
         # Additional infos to add in history.
         # See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/PSFD/7-metadata.html#processing-history
@@ -426,6 +428,7 @@ class EOProcessingUnit(EOProcessingBase):
             result_products = self.run(inputs, mode=mode, **kwargs)
         self._add_history_event(inputs=inputs, outputs=result_products, adfs=adfs, mode=mode, **kwargs)
         if processing_model is not None:
+            print("valdiation outputs")
             validate_output_models(processing_model, result_products, mode, validate_model=True)
         self._validate_products(result_products, validation_mode)
         return result_products

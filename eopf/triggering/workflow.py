@@ -44,7 +44,7 @@ from eopf.computing.abstract import (
     MappingAuxiliary,
     MappingDataType,
 )
-from eopf.computing.validation import validate_input_keys, validate_adf_keys
+from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
@@ -172,6 +172,8 @@ class WorkFlowUnitDescription:
 
     active: bool
     """ Is the unit activated """
+    mode: str
+    """ Mode of the processing unit """
     processing_unit: EOProcessingUnit
     """Wrapped EOProcessingUnit"""
     inputs: dict[str, str]
@@ -795,10 +797,10 @@ class EOProcessorWorkFlow:
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
         )
         if not validate or not unit_description.validate:
-            unit_outputs = unit_description.processing_unit.run_validating(
+            unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
                 adfs=unit_adfs,
-                validation_mode=ValidationMode.NONE,
+                mode=unit_description.mode,
                 **unit_description.parameters,
             )
         else:
@@ -806,6 +808,7 @@ class EOProcessorWorkFlow:
                 inputs=unit_inputs,
                 adfs=unit_adfs,
                 validation_mode=validation_mode,
+                mode=unit_description.mode,
                 **unit_description.parameters,
             )
         if not isinstance(unit_outputs, dict):

@@ -10,8 +10,7 @@
                     "type": "product",
                     "min_occurs": 1,
                     "iterable_allowed": true,
-                    "spec": {
-                    }
+                    "spec": {}
                 }
             },
             "adfs": {
@@ -20,15 +19,14 @@
                 }
             },
             "outputs": {
-              "out.*": {
+                "out.*": {
                     "type": "product",
                     "min_occurs": 1,
-                    "spec": {
-                    }
+                    "spec": {}
                 }
             },
             "parameters": {
-                "band": { }
+                "band": {}
             }
         }
     }

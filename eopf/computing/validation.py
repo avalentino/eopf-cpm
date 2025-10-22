@@ -20,7 +20,7 @@ Processing Unit input/output validation
 """
 
 import re
-from typing import Union, Dict, Literal, Annotated, Optional, Any, Iterable, Mapping, cast, TYPE_CHECKING, List
+from typing import Union, Dict, Literal, Annotated, Optional, Any, Iterable, Mapping, cast, TYPE_CHECKING, List, Self
 
 from pydantic import BaseModel, Field, model_validator
 from xarray import DataTree
@@ -46,7 +46,7 @@ class DataTypeModel(BaseRegexSpec):
     iterable_allowed: bool = False
 
     @model_validator(mode="before")
-    def discriminate_spec(cls, values):
+    def discriminate_spec(cls, values: Dict[str, Any]) -> Dict[str, Any]:
         """Pick the right model for 'spec' depending on 'type'."""
         data_type = values.get("type")
         spec = values.get("spec", {})
@@ -92,14 +92,14 @@ class ModeConfig(BaseModel):
     parameters: Dict[str, ParameterSpec] = Field(default_factory=dict)
 
     @model_validator(mode="after")
-    def validate_regex_keys(self):
+    def validate_regex_keys(self) -> Self:
         """Ensure all dict keys are valid regex patterns."""
         for group_name, mapping in [
             ("inputs", self.inputs),
             ("adfs", self.adfs),
             ("outputs", self.outputs),
         ]:
-            for key in mapping.keys():
+            for key in cast(Mapping, mapping).keys():
                 try:
                     re.compile(key)
                 except re.error:
@@ -114,7 +114,7 @@ class EOProcessingModel(BaseModel):
     modes_config: Dict[str, ModeConfig] = Field(..., description="Per-mode configuration")
 
     @model_validator(mode="after")
-    def validate_modes(self):
+    def validate_modes(self) -> Self:
         if self.default_mode not in self.available_modes:
             raise ValueError("default_mode must be one of available_modes")
         if self.default_mode not in self.modes_config:
@@ -401,7 +401,7 @@ def _validate_inputs(
         else:
             if not isinstance(value, expected_type):
                 raise TypeError(f"Input '{user_key}' must be a single {expected_type.__name__}")
-            if validate_model:
+            if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
                 _validate_data_type(spec.spec, user_key, value)
 
     # --- Check for missing declared inputs ---
@@ -451,13 +451,13 @@ def _validate_outputs(
             for item in value:
                 if not isinstance(item, expected_type):
                     raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
-                if validate_model:
+                if validate_model and isinstance(item, (EOProduct, EOContainer, DataTree)):
                     _validate_data_type(spec.spec, user_key, item)
 
         else:
             if not isinstance(value, expected_type):
                 raise TypeError(f"Output '{user_key}' must be a single {expected_type.__name__}")
-            if validate_model:
+            if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
                 _validate_data_type(spec.spec, user_key, value)
 
     for pattern, spec in output_model.items():
@@ -473,7 +473,7 @@ def _validate_outputs(
             )
 
 
-def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs) -> None:
+def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs: Any) -> None:
     """
     Ensures **kwargs match the mode's declared parameter specs.
     """

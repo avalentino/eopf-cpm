@@ -18,7 +18,7 @@ pydantic_helpers.py
 Pydantic helpers common
 
 """
-from typing import Optional
+from typing import Optional, Any, Self
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -29,14 +29,14 @@ class BaseRegexSpec(BaseModel):
     max_occurs: Optional[int] = Field(None, ge=1, description="Maximum number of matches allowed (None = unlimited)")
 
     @model_validator(mode="before")
-    def normalize_unbounded(cls, values):
+    def normalize_unbounded(cls, values: dict[str, Any]) -> dict[str, Any]:
         max_occurs = values.get("max_occurs")
         if isinstance(max_occurs, str) and max_occurs.lower() in {"inf", "infinite", "unbounded"}:
             values["max_occurs"] = None
         return values
 
     @model_validator(mode="after")
-    def validate_cardinality(self):
+    def validate_cardinality(self) -> Self:
         if self.max_occurs is not None and self.max_occurs < self.min_occurs:
             raise ValueError("max_occurs must be >= min_occurs (or None)")
         return self

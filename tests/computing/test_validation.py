@@ -1,23 +1,23 @@
 import os.path
 from pathlib import Path
-from typing import Optional, Any
+from typing import Any, Optional
 
 import dask
 import numpy as np
 import pytest
 
-from eopf import EOProduct, EOContainer
+from eopf import EOContainer, EOProduct
 from eopf.common.file_utils import load_json_file
-from eopf.computing import MappingDataType, MappingAuxiliary
+from eopf.computing import MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.computing.validation import (
-    EOProcessingModel,
-    ModeConfig,
-    DataTypeModel,
     AdfRegexSpec,
     AdfSpec,
-    validate_run_parameters,
+    DataTypeModel,
+    EOProcessingModel,
+    ModeConfig,
     ParameterSpec,
+    validate_run_parameters,
 )
 from eopf.product.eo_container_validation import EOContainerModel
 from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
@@ -38,16 +38,26 @@ def computing_model():
                             variables={"/measurements/radiance/oa01_radiance": EOVariableModel()},
                             attrs={"stac_discovery/properties": AttributeModel()},
                         ),
-                    )
+                    ),
                 },
-                outputs={},
+                outputs={
+                    "out": DataTypeModel(
+                        type="product",
+                        spec=EOProductModel(
+                            variables={"/measurements/radiance/oa022_radiance": EOVariableModel()},
+                            attrs={"stac_discovery/properties": AttributeModel()},
+                        ),
+                    ),
+                },
                 adfs={
                     "machin.*": AdfRegexSpec(spec=AdfSpec()),
                 },
                 parameters={"chunk": ParameterSpec()},
             ),
             "accurate": ModeConfig(
-                inputs={"in1": DataTypeModel(type="container", spec=EOContainerModel())}, outputs={}, adfs={}
+                inputs={"in1": DataTypeModel(type="container", spec=EOContainerModel())},
+                outputs={},
+                adfs={},
             ),
         },
     )
@@ -90,7 +100,7 @@ def test_computing_validation_invalid(computing_model, fake_quality_product):
 
 
 ####################################
-## ProcessingUnit validation part
+# ProcessingUnit validation part
 ####################################
 
 
@@ -184,3 +194,4 @@ def test_computing_validation_processor_failed(valid_product):
             chunk=124,
             validation_mode=ValidationMode.STRUCTURE,
         )
+        assert output

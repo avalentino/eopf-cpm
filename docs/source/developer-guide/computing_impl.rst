@@ -17,9 +17,11 @@ The main steps to build a processor are:
 
 #. Define the main components of the processor
 #. Create a new :py:class:`~eopf.product.eo_product.EOProduct`
+#. (Optional) Create the validation schema of the product :ref:`product_validation`
 #. Create the structure of the processor
-#. Create the processing units and processing steps
+#. Create the processing units
 #. Create the specific exceptions of the processor
+#. Create the computing model of the processor
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
 #. (Optional) Provide the tasktable description for external users to integrate it
@@ -48,10 +50,9 @@ EOPF-CPM provide the concept of :py:class:`~eopf.computing.abstract.EOProcessing
   to launch Dask computations and to get variables as numpy arrays.
 
   The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can also be used to check an output product validity: to do this,
-  one can use the :py:meth:`~eopf.computing.abstract.EOProcessingUnit.run_validating` method which checks if the product
-  contains the required EOGroups: an exception is raised if it is not the case.
-  One can also overload the :py:meth:`~eopf.computing.abstract.EOProcessingUnit.validate_output_product` in order to perform specific
-  checks on the products (e.g. to check that certain attributes are present in the product metadata).
+  one can use the :py:meth:`~eopf.computing.abstract.EOProcessingUnit.run_validating` method which checks the output
+  product using the validation framework :ref:`product_validation`.
+
 
 Now that the main concepts are defined, let's start to implement a processor !
 
@@ -246,16 +247,14 @@ corresponding to the sum of two input EOVariables.
      # Structure of the processor
      class MyNewProcessor(EOProcessingUnit):
 
-        DEFAULT_MODE = "nominal"
-        MODES = [DEFAULT_MODE]
-        MANDATORY_INPUTS: dict[str, list[str]] = {DEFAULT_MODE: ["l1"]}
-        MANDATORY_ADFS: dict[str, list[str]] = {DEFAULT_MODE: []}
         PROCESSOR_NAME = "MyNewProcessor"
         PROCESSOR_VERSION = "1.0.0"
         PROCESSOR_LEVEL = "Level-2 Product"
+        PROCESSOR_MODEL = False
 
-        def __init__(self):
+        def __init__(self,identifier: Any = ""):
             # Get a logger from your logging configuration
+            super().__init__(identifier)
             self._log = EOLogging().get_logger(name="proto_s3_olci")
 
         def run(
@@ -274,15 +273,6 @@ corresponding to the sum of two input EOVariables.
   The ``run`` method is responsible for calling both processing units.
 
 
-Depending on your use case some methods coming from the EOProcessingUnit might need to be overloaded:
-
-    - **get_mandatory_input_list** : Provides the list of mandatory input name to run in a particular mode with the parameters given.
-      Might be overloaded to take into accounts some specificities
-    - **get_mandatory_adf_list** : Provides the list of mandatory adf name to run in a particular mode with the parameters given.
-      Might be overloaded to take into accounts some specificities
-    - **get_provided_output_list** : Provides the list of output names in a particular mode with the parameters given.
-      Might be overloaded to take into accounts some specificities
-
 
 .. note::
 
@@ -291,8 +281,8 @@ Depending on your use case some methods coming from the EOProcessingUnit might n
    current class.
 
 
-Create the processing units and processing steps
--------------------------------------------------
+Create the processing units
+------------------------------
 
 - One can now build the first processing unit to rechunk all EOVariables in the input EOProduct. In the same way as the processor
   was created, one can implement a new class that inherits from :py:class:`~eopf.computing.abstract.EOProcessingUnit` and contains a
@@ -428,9 +418,11 @@ Create the processing units and processing steps
 
       # Implementation of the processor
       class MyNewProcessor(EOProcessingUnit):
-          def __init__(self):
-              # Get a logger from logging configuration
-              self._log = EOLogging().get_logger(name="proto_s3_olci")
+          def __init__(self,identifier: Any = ""):
+            # Get a logger from your logging configuration
+            super().__init__(identifier)
+            self._log = EOLogging().get_logger(name="proto_s3_olci")
+
 
           def run(
               self,
@@ -457,40 +449,97 @@ Create the processing units and processing steps
               final_data = process_variable_unit.run(inputs=rechunked_data)
               return final_data
 
-Create the input/output validation model
----------------------------------------------
+Create the computing model
+--------------------------------
 
 The validation of the correct input variables attributes and so on are done using a Pydantic model.
-Thus the models should be provided but they can be only an empty JSON file if no validation is foreseen.
-They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<mode>_[in/out]_<name>.json`
 
-See :ref:`pydantic_models` for the documentation on these models.
+.. note::
+
+   The computing model is mandatory if you have set the PROCESSOR_NAME and PROCESSOR_VERSION as it will be considered
+   an `official` user callable processor.
+
+
+Thus the models should be provided but they can be only an empty JSON file if no validation is foreseen.
+They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<camel_to_snake(PROCESSOR_VERSION)>.json`
+
+spec part of the input/output specification are the same as per product validation framework, see :ref:`pydantic_models` for the documentation on these models.
 
 Here is the model we can establish on our processor:
 
 .. code-block:: json
 
     {
-    "product_type_regex": ".*",
-    "variables": {
-        "/measurements/image/sensor1": {
-            "dtype": "int16",
-            "dims": [
-                "dim_0",
-                "dim_1"
-            ]
+    "available_modes": [
+        "fast",
+        "accurate"
+    ],
+    "default_mode": "fast",
+    "modes_config": {
+        "fast": {
+            "inputs": {
+                "in1": {
+                    "type": "product",
+                    "min_occurs": 1,
+                    "iterable_allowed": true,
+                    "spec": {
+                        "variables": {
+                            "/measurements/radiance/oa01_radiance": {
+                              "dtype": "float32"
+                            }
+                        },
+                        "attrs": {
+                            "stac_discovery/properties": {}
+                        }
+                    }
+                },
+                "in2": {
+                    "type": "container",
+                    "min_occurs": 1,
+                    "spec": {
+                      "container_type_regex": "S01.*",
+                      "sub_products": {},
+                      "sub_containers": {}
+                    }
+                }
+            },
+            "adfs": {
+                "machin.*": {
+                    "spec": {}
+                }
+            },
+            "outputs": {
+              "out.*": {
+                    "type": "product",
+                    "min_occurs": 1,
+                    "spec": {
+                        "variables": {
+                            "/measurements/radiance/oa01_radiance": {
+                              "dtype": "float32"
+                            }
+                        },
+                        "attrs": {
+                            "stac_discovery/properties": {}
+                        }
+                    }
+                }
+            },
+            "parameters": {
+                "chunk": { }
+            }
         },
-       "/measurements/image/sensor2": {
-            "dtype": "int16",
-            "dims": [
-                "dim_0",
-                "dim_1"
-            ]
+        "accurate": {
+            "inputs": {
+                "in1": {
+                    "type": "container",
+                    "spec": {}
+                }
+            },
+            "adfs": {},
+            "outputs": {}
         }
-    },
-    "attrs": {}
     }
-
+    }
 
 
 
@@ -504,7 +553,7 @@ A default processor configuration file can be provided to set EOConfiguration pa
 
   This parameter files only set values, they should still be declared using EOConfiguration().register_requested_params
 
-The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_to_snake(PROCESSOR_NAME)_><mode>.toml`
+The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_to_snake(PROCESSOR_NAME)>_<mode>.toml`
 
 
 
@@ -520,6 +569,10 @@ See :ref:`pdfs_processing_history` for the history format definition.
 
 Processing units can be setup to automatically add an history event at the end of run_validating.
 
+.. warning::
+
+    In order to activate the processing history update PROCESSOR_NAME/PROCESSOR_VERSION/PROCESSOR_LEVEL are mandatory
+
 .. note::
 
     In order to fill the processing facility history field the parameter EOConfiguration()["processing_facility"] must be provided
@@ -532,6 +585,7 @@ Processing units can be setup to automatically add an history event at the end o
         PROCESSOR_NAME = "TestHistoryProcessor"
         PROCESSOR_VERSION = "1.2"
         PROCESSOR_LEVEL = "Level-2 Product"
+        PROCESSOR_MODEL = False
 
         def __init__(self, identifier: Any = "") -> None:
             super().__init__(identifier)
@@ -569,7 +623,8 @@ All that is left to do is to instantiate the processor and call the ``run`` meth
     # Instantiate and run the new processor
     processor = MyNewProcessor()
     chunks = {'dim_0':10,'dim_1' : -1}
-    final_product = processor.run(inputs={'l1':new_eoproduct}, adfs=None, chunks=chunks)
+    final_product = processor.run_validating(inputs={'l1':new_eoproduct}, adfs=None, mode="default", chunks=chunks,
+                       validation_mode = ValidationMode.NONE)
     final_product['l1_sum_data']
 
 |

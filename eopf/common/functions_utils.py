@@ -65,7 +65,7 @@ def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
     return func(nested_dict)
 
 
-def not_none(obj: Optional[T]) -> T:
+def not_none(obj: Any) -> Any:
     """Check that obj is not None. Raises TypeError if it is.
 
     This is meant to help get code to type check that uses Optional types.

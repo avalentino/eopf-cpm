@@ -98,9 +98,6 @@ arrow==1.3.0 \
     --hash=sha256:c728b120ebc00eb84e01882a6f5e7927a53960aa990ce7dd2b10f39005a67f80 \
     --hash=sha256:d4540617648cb5f895730f1ad8c82a65f2dad0166f57b75f3ca54759c4d67a85
     # via isoduration
-asciitree==0.3.3 \
-    --hash=sha256:4aa4b9b649f85e3fcb343363d97564aa1fb62e249677f2e18a96765145cc0f6e
-    # via zarr
 astroid==3.3.11 \
     --hash=sha256:1e5a5011af2920c7c67a53f65d536d65bfa7116feeaf2354d8b94f29573bb0ce \
     --hash=sha256:54c760ae8322ece1abd213057c4b5bba7c49818853fc901ef09719a60dbf9dec
@@ -345,6 +342,31 @@ coverage==7.10.7 \
     --hash=sha256:f57b2a3c8353d3e04acf75b3fed57ba41f5c0646bbf1d10c7c282291c97936b4 \
     --hash=sha256:f7941f6f2fe6dd6807a1208737b8a0cbcf1cc6d7b07d24998ad2d63590868260
     # via pytest-cov
+crc32c==2.7.1 \
+    --hash=sha256:03a92551a343702629af91f78d205801219692b6909f8fa126b830e332bfb0e0 \
+    --hash=sha256:24949bffb06fc411cc18188d33357923cb935273642164d0bb37a5f375654169 \
+    --hash=sha256:2d5d326e7e118d4fa60187770d86b66af2fdfc63ce9eeb265f0d3e7d49bebe0b \
+    --hash=sha256:55a77e29a265418fa34bef15bd0f2c60afae5348988aaf35ed163b4bbf93cf37 \
+    --hash=sha256:57a20dfc27995f568f64775eea2bbb58ae269f1a1144561df5e4a4955f79db32 \
+    --hash=sha256:5c056ef043393085523e149276a7ce0cb534b872e04f3e20d74d9a94a75c0ad7 \
+    --hash=sha256:60254251b88ec9b9795215f0f9ec015a6b5eef8b2c5fba1267c672d83c78fc02 \
+    --hash=sha256:724d5ff4d29ff093a983ae656be3307093706d850ea2a233bf29fcacc335d945 \
+    --hash=sha256:7d9ede7be8e4ec1c9e90aaf6884decbeef10e3473e6ddac032706d710cab5888 \
+    --hash=sha256:813af8111218970fe2adb833c5e5239f091b9c9e76f03b4dd91aaba86e99b499 \
+    --hash=sha256:881af0478a01331244e27197356929edbdeaef6a9f81b5c6bacfea18d2139289 \
+    --hash=sha256:88732070f6175530db04e0bb36880ac45c33d49f8ac43fa0e50cfb1830049d23 \
+    --hash=sha256:8fcd7f2f29a30dc92af64a9ee3d38bde0c82bd20ad939999427aac94bbd87373 \
+    --hash=sha256:ae38a4b6aa361595d81cab441405fbee905c72273e80a1c010fb878ae77ac769 \
+    --hash=sha256:b2416c4d88696ac322632555c0f81ab35e15f154bc96055da6cf110d642dbc10 \
+    --hash=sha256:ba110df60c64c8e2d77a9425b982a520ccdb7abe42f06604f4d98a45bb1fff62 \
+    --hash=sha256:c277f9d16a3283e064d54854af0976b72abaa89824955579b2b3f37444f89aae \
+    --hash=sha256:db9ac92294284b22521356715784b91cc9094eee42a5282ab281b872510d1831 \
+    --hash=sha256:edefc0e46f3c37372183f70338e5bdee42f6789b62fcd36ec53aa933e9dfbeaf \
+    --hash=sha256:eee2a43b663feb6c79a6c1c6e5eae339c2b72cfac31ee54ec0209fa736cf7ee5 \
+    --hash=sha256:f7186d098bfd2cff25eac6880b7c7ad80431b90610036131c1c7dd0eab42a332 \
+    --hash=sha256:f91b144a21eef834d64178e01982bb9179c354b3e9e5f4c803b0e5096384968c \
+    --hash=sha256:fb9424ec1a8ca54763155a703e763bcede82e6569fe94762614bb2de1412d4e1
+    # via numcodecs
 cycler==0.12.1 \
     --hash=sha256:85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30 \
     --hash=sha256:88bb128f02ba341da8ef447245a9e138fae777f6a23943da4540077d3601eb1c
@@ -405,10 +427,6 @@ defusedxml==0.7.1 \
     # via
     #   nbconvert
     #   py-serializable
-deprecated==1.2.18 \
-    --hash=sha256:422b6f6d859da6f2ef57857761bfb392480502a64c3028ca9bbe86085d72115d \
-    --hash=sha256:bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec
-    # via numcodecs
 dill==0.4.0 \
     --hash=sha256:0633f1d2df477324f53a895b02c901fb961bdbf65a17122586ea7019292cbcf0 \
     --hash=sha256:44f54bf6412c2c8464c14e8243eb163690a9800dbe2c367330883b19c7561049
@@ -441,6 +459,10 @@ docutils==0.19 \
     #   sphinx
     #   sphinx-panels
     #   sphinx-togglebutton
+donfig==0.8.1.post1 \
+    --hash=sha256:2a3175ce74a06109ff9307d90a230f81215cbac9a751f4d1c6194644b8204f9d \
+    --hash=sha256:3bef3413a4c1c601b585e8d297256d0c1470ea012afa6e8461dc28bfb7c23f52
+    # via zarr
 eccodes==2.44.0 \
     --hash=sha256:8aba9316749349e64db7d075100bff8e24a892814e3529132ec97b6d787eb8f4 \
     --hash=sha256:c3f11041bde7c3f53767c5bbed608c43695f257c09c58bb4de24bcd9cdae4e3a \
@@ -470,10 +492,6 @@ fastapi==0.118.0 \
     --hash=sha256:5e81654d98c4d2f53790a7d32d25a7353b30c81441be7d0958a26b5d761fa1c8 \
     --hash=sha256:705137a61e2ef71019d2445b123aa8845bd97273c395b744d5a7dfe559056855
     # via eopf
-fasteners==0.20 ; sys_platform != 'emscripten' \
-    --hash=sha256:55dce8792a41b56f727ba6e123fcaee77fd87e638a6863cec00007bfea84c8d8 \
-    --hash=sha256:9422c40d1e350e4259f509fb2e608d6bc43c0136f79a00db1b49046029d0b3b7
-    # via zarr
 fastjsonschema==2.21.2 \
     --hash=sha256:1c797122d0a86c5cace2e54bf4e819c36223b552017172f32c5c024a6b77e463 \
     --hash=sha256:b1eb43748041c880796cd077f1a07c3d94e93ae84bba5ed36800a33554ae05de
@@ -549,14 +567,15 @@ frozenlist==1.8.0 \
     # via
     #   aiohttp
     #   aiosignal
-fsspec==2024.12.0 \
-    --hash=sha256:670700c977ed2fb51e0d9f9253177ed20cbde4a3e5c0283cc5385b5870c8533f \
-    --hash=sha256:b520aed47ad9804237ff878b504267a3b0b441e97508bd6d2d8774e3db85cee2
+fsspec==2025.9.0 \
+    --hash=sha256:19fd429483d25d28b65ec68f9f4adc16c17ea2c7c7bf54ec61360d478fb19c19 \
+    --hash=sha256:530dc2a2af60a414a832059574df4a6e10cce927f6f4a78209390fe38955cfb7
     # via
     #   dask
     #   eopf
     #   kerchunk
     #   s3fs
+    #   zarr
 future==1.0.0 \
     --hash=sha256:929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216 \
     --hash=sha256:bd2968309307861edae1458a4f8a4f3598c03be43b97521076aebf5d94c07b05
@@ -825,9 +844,9 @@ jupytext==1.17.3 \
     --hash=sha256:09b0a94cd904416e823a5ba9f41bd181031215b6fc682d2b5c18e68354feb17c \
     --hash=sha256:8b6dae76d63c95cad47b493c38f0d9c74491fb621dcd0980abfcac4c8f168679
     # via eopf
-kerchunk==0.2.7 \
-    --hash=sha256:0425aa0fbf56f898053ee4c4dd40b35cea12d2fc986e036086e99a4ad16bd4e6 \
-    --hash=sha256:9c0b4f721d0d6fef93fb5ffd3e0906d7a776bb19fb8347c02449899972c9b48c
+kerchunk==0.2.8 \
+    --hash=sha256:85a932ffb6a26a38bebc45d5f978c962263704e34dd99f66008b402cded316af \
+    --hash=sha256:9174d4febcb53521849f3d00193e76d51470c706f622a202aa427cdff7efacdd
     # via eopf
 kiwisolver==1.4.9 \
     --hash=sha256:0749fd8f4218ad2e851e11cc4dc05c7cbc0cbc4267bdfdb31782e65aace4ee9c \
@@ -1129,12 +1148,13 @@ notebook-shim==0.2.4 \
     # via
     #   jupyterlab
     #   notebook
-numcodecs==0.15.1 \
-    --hash=sha256:1d471a1829ce52d3f365053a2bd1379e32e369517557c4027ddf5ac0d99c591e \
-    --hash=sha256:1dfdea4a67108205edfce99c1cb6cd621343bc7abb7e16a041c966776920e7de \
-    --hash=sha256:a4f7bdb26f1b34423cb56d48e75821223be38040907c9b5954eeb7463e7eb03c \
-    --hash=sha256:e3d82b70500cf61e8d115faa0d0a76be6ecdc24a16477ee3279d711699ad85f3 \
-    --hash=sha256:eeed77e4d6636641a2cc605fbc6078c7a8f2cc40f3dfa2b3f61e52e6091b04ff
+numcodecs==0.16.3 \
+    --hash=sha256:010d628c95be1214536fb22c0df4ced58da954b404b1fcb25ddebf64e4a3f7f3 \
+    --hash=sha256:53d705865faaf0a7927c973af3777532001c8fbb653de119c1e844608614d799 \
+    --hash=sha256:7cf50e351398a34b45817974c411527629e88937b7683695e276afd65da6ed6f \
+    --hash=sha256:947406b01c20f2ce7ce2e631e7f21b782e8a9d4b57b374a41c9e7b1341a8f3a2 \
+    --hash=sha256:e83115e3c32de798c7b7164503e06aae9f9746c1cef564d029616eb44bd6cd90 \
+    --hash=sha256:f7938502fcc060ed9543814f38ca67048b33d7bd2667756e36e6b1060455b17e
     # via
     #   eopf
     #   kerchunk
@@ -1193,6 +1213,22 @@ numpydoc==1.9.0 \
     --hash=sha256:5fec64908fe041acc4b3afc2a32c49aab1540cf581876f5563d68bb129e27c5b \
     --hash=sha256:8a2983b2d62bfd0a8c470c7caa25e7e0c3d163875cdec12a8a1034020a9d1135
     # via eopf
+obstore==0.8.2 \
+    --hash=sha256:089f33af5c2fe132d00214a0c1f40601b28f23a38e24ef9f79fb0576f2730b74 \
+    --hash=sha256:12c885a9ce5ceb09d13cc186586c0c10b62597eff21b985f6ce8ff9dab963ad3 \
+    --hash=sha256:212f033e53fe6e53d64957923c5c88949a400e9027f7038c705ec2e9038be563 \
+    --hash=sha256:4accc883b93349a81c9931e15dd318cc703b02bbef2805d964724c73d006d00e \
+    --hash=sha256:4c66594b59832ff1ced4c72575d9beb8b5f9b4e404ac1150a42bfb226617fd50 \
+    --hash=sha256:6e2e4fa92828c4fbc2d487f3da2d3588701a1b67d9f6ca3c97cc2afc912e9c63 \
+    --hash=sha256:a467bc4e97169e2ba749981b4fd0936015428d9b8f3fb83a5528536b1b6f377f \
+    --hash=sha256:ab440e89c5c37a8ec230857dd65147d4b923e0cada33297135d05e0f937d696a \
+    --hash=sha256:b75b4e7746292c785e31edcd5aadc8b758238372a19d4c5e394db5c305d7d175 \
+    --hash=sha256:b9beed107c5c9cd995d4a73263861fcfbc414d58773ed65c14f80eb18258a932 \
+    --hash=sha256:bee21fa4ba148d08fa90e47a96df11161661ed31e09c056a373cb2154b0f2852 \
+    --hash=sha256:d87f658dfd340d5d9ea2d86a7c90d44da77a0db9e00c034367dca335735110cf \
+    --hash=sha256:ec850adf9980e5788a826ccfd5819989724e2a2f712bfa3258e85966c8d9981e \
+    --hash=sha256:f33e6c366869d05ab0b7f12efe63269e631c5450d95d6b4ba4c5faf63f69de70
+    # via zarr
 orderly-set==5.5.0 \
     --hash=sha256:46f0b801948e98f427b412fcabb831677194c05c3b699b80de260374baa0b1e7 \
     --hash=sha256:e87185c8e4d8afa64e7f8160ee2c542a475b738bc891dc3f58102e654125e6ce
@@ -1231,6 +1267,7 @@ packaging==25.0 \
     #   rioxarray
     #   sphinx
     #   xarray
+    #   zarr
 pandas==2.3.3 \
     --hash=sha256:318d77e0e42a628c04dc56bcef4b40de67918f7041c2b061af1da41dcff670ac \
     --hash=sha256:4e0a175408804d566144e170d0476b15d78458795bb18f1304fb94160cabf40c \
@@ -1616,6 +1653,7 @@ pyyaml==6.0.3 \
     #   dask-gateway
     #   distributed
     #   docstr-coverage
+    #   donfig
     #   jupyter-cache
     #   jupyter-events
     #   jupytext
@@ -1790,9 +1828,9 @@ ruff==0.13.3 \
     --hash=sha256:f14e0d1fe6460f07814d03c6e32e815bff411505178a1f539a38f6097d3e8ee3 \
     --hash=sha256:fc6fa4637284708d6ed4e5e970d52fc3b76a557d7b4e85a53013d9d201d93286
     # via eopf
-s3fs==2024.12.0 \
-    --hash=sha256:1b0f3a8f5946cca5ba29871d6792ab1e4528ed762327d8aefafc81b73b99fd56 \
-    --hash=sha256:d8665549f9d1de083151582437a2f10d5f3b3227c1f8e67a2b0b730db813e005
+s3fs==2025.9.0 \
+    --hash=sha256:6d44257ef19ea64968d0720744c4af7a063a05f5c1be0e17ce943bef7302bc30 \
+    --hash=sha256:c33c93d48f66ed440dbaf6600be149cdf8beae4b6f8f0201a209c5801aeb7e30
     # via eopf
 scipy==1.16.2 \
     --hash=sha256:024dd4a118cccec09ca3209b7e8e614931a6ffb804b2a601839499cb88bdf925 \
@@ -2130,12 +2168,14 @@ typing-extensions==4.15.0 \
     #   fastapi
     #   mypy
     #   myst-nb
+    #   numcodecs
     #   pydantic
     #   pydantic-core
     #   pydata-sphinx-theme
     #   sqlalchemy
     #   typer
     #   typing-inspection
+    #   zarr
 typing-inspection==0.4.2 \
     --hash=sha256:4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7 \
     --hash=sha256:ba561c48a67c5958007083d386c3295464928b01faa735ab8547c5692e87f464
@@ -2270,9 +2310,7 @@ wrapt==1.17.3 \
     --hash=sha256:a47681378a0439215912ef542c45a783484d4dd82bac412b71e59cf9c0e1cea0 \
     --hash=sha256:e01375f275f010fcbf7f643b4279896d04e571889b8a5b3f848423d91bf07050 \
     --hash=sha256:f66eb08feaa410fe4eebd17f2a2c8e2e46d3476e9f8c783daa8e09e0faa666d0
-    # via
-    #   aiobotocore
-    #   deprecated
+    # via aiobotocore
 xarray==2025.10.0 \
     --hash=sha256:8808b856a84f640775b993dd09e61f80b8cf32f3e21564ee292d51d782200653 \
     --hash=sha256:d92c847f73c67a1cff8ca5571289af5cd2501353f93ada1bee702214c42824f0
@@ -2327,9 +2365,9 @@ yarl==1.22.0 \
     --hash=sha256:f4afb5c34f2c6fecdcc182dfcfc6af6cccf1aa923eed4d6a12e9d96904e1a0d8 \
     --hash=sha256:ff86011bd159a9d2dfc89c34cfd8aff12875980e3bd6a39ff097887520e60249
     # via aiohttp
-zarr==2.18.7 \
-    --hash=sha256:ac3dc4033e9ae4e9d7b5e27c97ea3eaf1003cc0a07f010bd83d5134bf8c4b223 \
-    --hash=sha256:b2b8f66f14dac4af66b180d2338819981b981f70e196c9a66e6bfaa9e59572f5
+zarr==3.1.3 \
+    --hash=sha256:01342f3e26a02ed5670db608a5576fbdb8d76acb5c280bd2d0082454b1ba6f79 \
+    --hash=sha256:45f67f87f65f14fa453f99dd8110a5936b7ac69f3a21981d33e90407c80c302a
     # via
     #   eopf
     #   kerchunk

@@ -27,14 +27,12 @@ from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
 import numpy as np
 from dask.delayed import Delayed
 from distributed import Future
-from numcodecs import Blosc
+from zarr.codecs import Blosc
 from numpy import isnan
 from xarray import Dataset, decode_cf, open_zarr
-from xarray.core.types import ZarrWriteModes
 from zarr import consolidate_metadata
-from zarr._storage.store import Store
+from zarr.abc.store import Store
 from zarr.errors import GroupNotFoundError
-from zarr.storage import FSStore
 
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
@@ -80,7 +78,7 @@ class EOZarrStore(EOProductStore):
 
     DEFAULT_COMPRESSION_ALGORITHM = "zstd"
     DEFAULT_COMPRESSION_LEVEL = 3
-    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
+    DEFAULT_SHUFFLE = 2  # BITSHUFFLE
     DEFAULT_COMPRESSOR = Blosc(
         cname=DEFAULT_COMPRESSION_ALGORITHM,
         clevel=DEFAULT_COMPRESSION_LEVEL,
@@ -126,7 +124,7 @@ class EOZarrStore(EOProductStore):
         self._chunking: Optional[Chunk] = None
         self._futures_list: list[Future | FutureLike] = []
         self._delayed_list: list[Delayed] = []
-        self._consolidate_list: list[FSStore] = []
+        self._consolidate_list: list[Store] = []
         self._cache: dict[str, EOProduct | EOContainer] = {}
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
@@ -626,9 +624,10 @@ class EOZarrStore(EOProductStore):
         StoreWriteFailure
         """
         self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
-        zmode: ZarrWriteModes | None = None
         if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
             zmode = "a"
+        else:
+            zmode = "w"
 
         # Build the dataset from the eo_obj
         append_dim, ds = self._build_dataset(
@@ -638,31 +637,35 @@ class EOZarrStore(EOProductStore):
 
         # create writing or delayed objects
         encoding = {
-            var_name: {"compressor": self._compressor}
+            var_name: {"compressors": [self._compressor]}
             for var_name in ds.variables
             if not self._zarray_exists(group_anypath / (sub_group_prefix or "") / var_name)
         }
+        self._delayed_writing = False
         if self._delayed_writing:
             delayed_zarr = ds.to_zarr(
-                store=group_fsstore,
+                store=group_fsstore,  # type: ignore
                 mode=zmode,
                 group=sub_group_prefix,
                 encoding=encoding,
                 consolidated=False,
                 compute=False,
                 append_dim=append_dim,
+                zarr_format=3,
                 **self._write_zarr_kwargs,
             )
+
             self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=len(self._futures_list) * 10 + 10))
         else:
             ds.to_zarr(
-                store=group_fsstore,
+                store=group_fsstore,  # type: ignore
                 mode=zmode,
                 group=sub_group_prefix,
                 encoding=encoding,
                 consolidated=False,
                 compute=True,
                 append_dim=append_dim,
+                zarr_format=3,
                 **self._write_zarr_kwargs,
             )
         ds.close()
@@ -670,9 +673,10 @@ class EOZarrStore(EOProductStore):
         # recursiverly write sub_groups
         sub_group_prefix_str = sub_group_prefix + "/" if sub_group_prefix is not None else ""
         for sub_group_name, sub_group in eo_obj.groups:
+            sub_group_anypath = group_anypath / sub_group_name
             self._write_eog(
-                group_anypath,
-                group_fsstore,
+                sub_group_anypath,
+                sub_group_anypath.to_zarr_store(),
                 sub_group,
                 sub_group_prefix_str + sub_group_name,
                 level=level + 1,
@@ -742,7 +746,7 @@ class EOZarrStore(EOProductStore):
         self.LOGGER.info(f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}")
         main_dataset = Dataset(attrs=container.attrs)
         main_dataset.to_zarr(
-            store=container_fspath.to_zarr_store(),
+            store=container_fspath.to_zarr_store(),  # type: ignore
             **self._write_zarr_kwargs,
             compute=True,
         )

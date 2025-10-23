@@ -22,7 +22,7 @@ requires-python = "~=3.13.0"
 dependencies = [
         "setuptools >=78.1.1", # deps-sec
         "pydantic >=2, <3",
-        "numcodecs ==0.15.1", # asgard
+        "numcodecs >0.15.1",
         "Jinja2 >=3, <4",
         "beautifulsoup4 >=4, <5",
         "cloudpickle >=3, <4",
@@ -35,15 +35,15 @@ dependencies = [
         "xarray >=2024, <2026",
         "netcdf4 >=1, <2",
         "numpy >=2, <3",
-        "zarr >=2, <3",
-        "fsspec >=2024, <2025",
+        "zarr[remote] >=3, <4",
+        "fsspec >=2024, <2026",
         "lxml >=6, <7",
         "cfgrib >=0, <1",
         "rioxarray >=0, <1",
         "rasterio >=1, <2",
         "kerchunk >=0, <1",
         "h5py >=3, <4",
-        "s3fs >=2024, <2025",
+        "s3fs >=2024, <2026",
         "click >=8, <9",
         "starlette[full] >=0, <1",
         "fastapi >=0, <1",

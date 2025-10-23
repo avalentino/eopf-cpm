@@ -1439,7 +1439,8 @@ def fake_quality_product():
             },
         ],
     }
-
+    print("in fixture !!!")
+    print(repr(product))
     return product
 
 

@@ -225,7 +225,6 @@ class TestAbstractProcessor(EOProcessingUnit):
 
 class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestHeavyProcessingProcessor"
 
     def run(
         self,
@@ -330,7 +329,6 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
 class TestSleepProcessingProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestSleepProcessingProcessor"
 
     def run(
         self,
@@ -353,7 +351,6 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestAbstractContainerProcessor"
 
     @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
     def run(
@@ -412,7 +409,6 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
 
 class TestAbstractErrorProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestAbstractErrorProcessor"
 
     def run(
         self,
@@ -426,7 +422,6 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
 
 class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
     __test__ = False
-    PROCESSOR_NAME = "TestAbstractCriticalErrorProcessor"
 
     def run(
         self,

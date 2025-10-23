@@ -21,7 +21,7 @@ The main steps to build a processor are:
 #. Create the structure of the processor
 #. Create the processing units
 #. Create the specific exceptions of the processor
-#. Create the computing model of the processor
+#. (Optional) Create the computing model of the processor
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
 #. (Optional) Provide the tasktable description for external users to integrate it
@@ -449,21 +449,25 @@ Create the processing units
               final_data = process_variable_unit.run(inputs=rechunked_data)
               return final_data
 
-Create the computing model
---------------------------------
+(Optional) Create the computing model
+-------------------------------------
+
+This is flagged as optional but highly recommended for real processors provided to external users.
 
 The validation of the correct input variables attributes and so on are done using a Pydantic model.
 
+To enable it you have to set the PROCESSOR_MODEL flag to True on your class implementing the EOProcessingUnit interface
+
 .. note::
 
-   The computing model is mandatory if you have set the PROCESSOR_NAME and PROCESSOR_VERSION as it will be considered
-   an `official` user callable processor.
+   The computing model needs PROCESSOR_NAME and PROCESSOR_VERSION to be set.
 
 
-Thus the models should be provided but they can be only an empty JSON file if no validation is foreseen.
 They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<camel_to_snake(PROCESSOR_VERSION)>.json`
 
-spec part of the input/output specification are the same as per product validation framework, see :ref:`pydantic_models` for the documentation on these models.
+The 'spec' part of the input/output specification are the same as per product validation framework, see :ref:`pydantic_models` for the documentation on these models.
+
+Processing models can be generated using :py:func:`~eopf.computing.validation.get_model_from_params`
 
 Here is the model we can establish on our processor:
 

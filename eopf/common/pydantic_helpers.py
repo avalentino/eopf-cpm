@@ -18,15 +18,18 @@ pydantic_helpers.py
 Pydantic helpers common
 
 """
-from typing import Any, Optional, Self
+from typing import Annotated, Any, Optional, Self
 
 from pydantic import BaseModel, Field, model_validator
 
 
 # --- Shared base class for regex specs ---
 class BaseRegexSpec(BaseModel):
-    min_occurs: int = Field(1, ge=0, description="Minimum number of matches required")
-    max_occurs: Optional[int] = Field(None, ge=1, description="Maximum number of matches allowed (None = unlimited)")
+    min_occurs: Annotated[int, Field(ge=0, description="Minimum number of matches required")] = 1
+    max_occurs: Annotated[
+        Optional[int],
+        Field(ge=1, description="Maximum number of matches allowed (None = unlimited)"),
+    ] = None
 
     @model_validator(mode="before")
     def normalize_unbounded(cls, values: dict[str, Any]) -> dict[str, Any]:

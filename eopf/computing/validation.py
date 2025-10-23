@@ -43,10 +43,12 @@ from eopf import EOContainer, EOLogging, EOProduct
 from eopf.common.pydantic_helpers import BaseRegexSpec
 from eopf.product.eo_container_validation import (
     EOContainerModel,
+    container_to_model,
     validate_container_against_model,
 )
 from eopf.product.eo_product_validation import (
     EOProductModel,
+    product_to_model,
     validate_product_against_model,
 )
 from eopf.product.eo_validation import AnomalyDescriptor
@@ -82,7 +84,7 @@ class DataTypeModel(BaseRegexSpec):
 
 
 class AdfSpec(BaseModel):
-    required: bool = Field(True, description="Whether this ADF is mandatory")
+    required: Annotated[bool, Field(description="Whether this ADF is mandatory")] = True
 
 
 # --- Specialized regex specs ---
@@ -91,7 +93,7 @@ class AdfSpec(BaseModel):
 class ParameterSpec(BaseModel):
     """Defines an optional runtime parameter (a **kwarg)."""
 
-    required: bool = Field(True, description="Whether this parameter is mandatory")
+    required: Annotated[bool, Field(description="Whether this ADF is mandatory")] = True
 
 
 class AdfRegexSpec(BaseRegexSpec):
@@ -444,7 +446,7 @@ def _is_iterable_input(value: Any, spec: "DataTypeModel") -> bool:
 
 def _validate_iterable_input(
     user_key: str,
-    value: Iterable[DataType],
+    value: Iterable["DataType"],
     spec: "DataTypeModel",
     expected_type: type,
     validate_model: bool,
@@ -571,7 +573,7 @@ def _validate_iterable_output(
     expected_type: type,
     validate_model: bool,
 ) -> None:
-    if not isinstance(value, Iterable) or isinstance(value, (str, bytes)):
+    if not isinstance(value, Iterable) and not isinstance(value, (EOProduct, EOContainer, DataTree)):
         raise TypeError(f"Output '{user_key}' must be an iterable of {spec.type}s")
 
     for item in value:
@@ -735,3 +737,59 @@ def regularize_mode(model: Optional[EOProcessingModel], mode: Optional[str]) -> 
         modes_str = ", ".join(model.available_modes)
         raise KeyError(f"Not accepted mode : {mode} , possibles:  {modes_str}")
     return mode
+
+
+#############################
+# Tools
+#############################
+
+
+def get_model_from_params(
+    inputs: "MappingDataType",
+    mode: str,
+    adfs: Optional["MappingAuxiliary"] = None,
+    **kwargs: Any,
+) -> "EOProcessingModel":
+    input_models = _get_inputs_model_from_params(inputs)
+    adfs_models: dict[str, AdfRegexSpec] = {}
+    if adfs is not None:
+        for k, i in adfs.items():
+            adfs_models[k] = AdfRegexSpec(spec=AdfSpec())
+    param_models: Dict[str, ParameterSpec] = {}
+    for k, i in kwargs.items():
+        if k == "validation_mode":
+            continue
+        param_models[k] = ParameterSpec()
+    return EOProcessingModel(
+        available_modes=[mode],
+        default_mode=mode,
+        modes_config={mode: ModeConfig(inputs=input_models, adfs=adfs_models, parameters=param_models)},
+    )
+
+
+def _get_inputs_model_from_params(
+    inputs: "MappingDataType",
+) -> dict[str, DataTypeModel]:
+    input_models: dict[str, DataTypeModel] = {}
+    for k, i in inputs.items():
+        if isinstance(i, Iterable) and not isinstance(i, (EOProduct, EOContainer, DataTree)):
+            for item in i:
+                if isinstance(item, EOProduct):
+                    input_models[k] = DataTypeModel(type="product", spec=product_to_model(item), iterable_allowed=True)
+                elif isinstance(item, EOContainer):
+                    input_models[k] = DataTypeModel(
+                        type="container",
+                        spec=container_to_model(item),
+                        iterable_allowed=True,
+                    )
+                else:
+                    raise ValueError("Only EOProduct or EOContainer allowed")
+                break
+        else:
+            if isinstance(i, EOProduct):
+                input_models[k] = DataTypeModel(type="product", spec=product_to_model(i))
+            elif isinstance(i, EOContainer):
+                input_models[k] = DataTypeModel(type="container", spec=container_to_model(i))
+            else:
+                raise ValueError("Only EOProduct or EOContainer allowed")
+    return input_models

@@ -17,6 +17,7 @@ from eopf.computing.validation import (
     EOProcessingModel,
     ModeConfig,
     ParameterSpec,
+    get_model_from_params,
     validate_run_parameters,
 )
 from eopf.product.eo_container_validation import EOContainerModel
@@ -195,3 +196,18 @@ def test_computing_validation_processor_failed(valid_product):
             validation_mode=ValidationMode.STRUCTURE,
         )
         assert output
+
+
+@pytest.mark.unit
+def test_model_from_param(valid_product, OUTPUT_DIR):
+    computing_model = get_model_from_params(
+        inputs={"in1": [valid_product for p in range(0, 5)], "in2": EOContainer(type="S011S12131", name="testC")},
+        adfs={"machin_S2B": "test"},
+        mode="definitus",
+        chunk=124,
+        validation_mode=ValidationMode.STRUCTURE,
+    )
+    Path(os.path.join(OUTPUT_DIR, "computing")).mkdir(exist_ok=True)
+    filepath = Path(os.path.join(OUTPUT_DIR, "computing", "computing_from_param.json"))
+    with filepath.open("w+") as f:
+        f.write(computing_model.model_dump_json(indent=4, exclude_unset=True))

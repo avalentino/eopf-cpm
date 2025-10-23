@@ -20,7 +20,7 @@ EOContainer validation implementation
 """
 import re
 from logging import Logger
-from typing import Any, Callable, Dict, List, Optional, Tuple, Literal
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel
 
@@ -48,7 +48,6 @@ from eopf.product.eo_validation import (
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
-
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 

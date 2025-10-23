@@ -397,7 +397,7 @@ def _validate_inputs(
 
         if _is_iterable_input(value, spec):
             # Based on _is_iterable we know it is an iterable of DataType
-            _validate_iterable_input(user_key, cast(Iterable[DataType], value), spec, expected_type, validate_model)
+            _validate_iterable_input(user_key, cast(Iterable["DataType"], value), spec, expected_type, validate_model)
         else:
             _validate_single_input(user_key, value, spec, expected_type, validate_model)
 

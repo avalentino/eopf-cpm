@@ -47,6 +47,7 @@ from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_validation import ValidationMode
 from eopf.product.eo_variable import EOVariable
+
 from ..utils import assert_is_subeocontainer
 
 

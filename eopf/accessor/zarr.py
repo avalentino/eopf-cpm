@@ -35,7 +35,7 @@ from zarr.abc.store import Store
 
 from eopf import EOLogging
 from eopf.accessor.abstract import EOAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import OpeningMode, ZARR_FORMAT_ATTR
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk, convert_to_native_python_type
@@ -43,6 +43,7 @@ from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product import EOGroup, EOVariable
+from eopf.config import EOConfiguration
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -107,6 +108,39 @@ class EOZarrAccessor(EOAccessor):
             self._zstore = self.url.to_zarr_store()
         # docstr-coverage: inherited
 
+    def _set_dask_kwargs(self, dask_kwargs: Optional[dict[str, Any]] = None, **kwargs: Any) -> dict[str, Any]:
+        """Set dask kwargs based on given dask kwargs and other kwargs
+
+        library specifics parameters :
+            - compressor : numcodecs compressor. ex : Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
+
+        Parameters
+        ----------
+        dask_kwargs: dict
+            kwargs for dask
+        **kwargs: Any
+            extra kwargs of open on library used.
+
+        Returns
+        ----------
+        dict[str, Any]
+        """
+        if dask_kwargs is None:
+            dask_kwargs = {}
+
+        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+            dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
+            dask_kwargs.setdefault("compute", False)
+            dask_kwargs.setdefault("overwrite", True)
+            if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
+                compressor_alg = kwargs.pop("dask_compression", self.default_alg)
+                compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
+                compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
+                custom_compressor = Blosc(cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle)
+                dask_kwargs["compressor"] = custom_compressor
+
+        return dask_kwargs
+
     def open(
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
@@ -148,30 +182,21 @@ class EOZarrAccessor(EOAccessor):
             extra kwargs of open on library used.
         """
         super().open(mode, chunk_sizes)
-        # dask can take specific kwargs (and probably zarr too).
 
+        # set dask kwargs
+        self._dask_kwargs = self._set_dask_kwargs(**kwargs)
+
+        # set zarr kwargs
         if zarr_kwargs is None:
-            zarr_kwargs = {}
+            self._zarr_kwargs = {}
 
-        if dask_kwargs is None:
-            dask_kwargs = {}
+        # get default zarr format
+        eopf_config = EOConfiguration()
+        zarr_format = eopf_config.get("product__zarr_format", default=3)
+        if ZARR_FORMAT_ATTR not in self._zarr_kwargs:
+            self._zarr_kwargs[ZARR_FORMAT_ATTR] = zarr_format
 
-        # ~ dask_kwargs.setdefault("storage_options", dict())
-        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
-            dask_kwargs.setdefault("compute", False)
-            dask_kwargs.setdefault("overwrite", True)
-            if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
-                compressor_alg = kwargs.pop("dask_compression", self.default_alg)
-                compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
-                compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
-                custom_compressor = Blosc(cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle)
-                dask_kwargs["compressor"] = custom_compressor
         self._delayed_writing = delayed_writing
-        self._zarr_kwargs = zarr_kwargs
-        self._dask_kwargs = dask_kwargs
-        # ~ self._zarr_kwargs.update(**kwargs)
-        # ~ self._dask_kwargs.update(**kwargs)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
         self._chunk_sizes = chunk_sizes
@@ -337,6 +362,7 @@ class EOZarrAccessor(EOAccessor):
                         component=key,
                         fill_value=fill_value,
                         **self._dask_kwargs,
+                        **self._zarr_kwargs,
                     )
                     if delayed_val is not None:
                         self._futures_list.extend(dask_helpers.compute(delayed_val))

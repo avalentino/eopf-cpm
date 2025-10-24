@@ -22,6 +22,7 @@ folder = "store/mapping/"
 [product]
 mask_and_scale = true
 create_mask = false
+zarr_format = 3 # either 2 or 3
 
 [dask_context]
 cluster_type = "local"

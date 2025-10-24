@@ -31,7 +31,6 @@ import s3fs
 import yaml
 from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
-import obstore as obs
 import zarr
 
 from eopf.exceptions import JSONParsingError
@@ -372,6 +371,7 @@ class AnyPath:
         """
         out = type(self)("")
         out._original_url = self._original_url
+        out._kwargs = self._kwargs
         out._path = self._path
         out._fs = self._fs
         out._parent = self._parent
@@ -623,15 +623,19 @@ class AnyPath:
         """
         Convert this path object to a zarr.abc.Store to be used with Zarr
         """
-
         if "local" in self._fs.protocol:
             zarr_store: zarr.abc.store.Store = zarr.storage.LocalStore(root=self._path)
         else:
-            obs_store: obs.store.ObjectStore = obs.store.S3Store.from_url(
-                url=self._original_url,
-                config=self._to_obstore_s3_config(),  # type: ignore[arg-type]
+            # import obstore as obs
+            # obs_store: obs.store.ObjectStore = obs.store.S3Store.from_url(
+            #    url = self.original_url,
+            #    config = self._to_obstore_s3_config(),
+            # )
+            # zarr_store = zarr.storage.ObjectStore(obs_store)
+            zarr_store = zarr.storage.FsspecStore.from_url(
+                url=self.original_url,
+                storage_options=self._kwargs,
             )
-            zarr_store = zarr.storage.ObjectStore(obs_store)
 
         return zarr_store
 

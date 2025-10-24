@@ -302,7 +302,9 @@ class AnyPath:
         """
         Get parent filesystem
         """
-        return self._parent
+        out = self.copy()
+        out._path = str(Path(out._path).parent)
+        return out
 
     @property
     def basename(self) -> str:

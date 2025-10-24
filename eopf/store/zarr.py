@@ -22,7 +22,7 @@ EOZarrStore implementation
 import copy
 import os
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple, Literal
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple, Literal, List
 
 import numpy as np
 from dask.delayed import Delayed
@@ -247,7 +247,7 @@ class EOZarrStore(EOProductStore):
             )
             return NONE_EOObj
 
-        var_zarray_fspath = self.url / key / ".zarray"
+        var_zarray_fspath = self.url / key
         var_eopath = PurePosixPath(key)
         var_name = var_eopath.name
         group_eopath = var_eopath.parent
@@ -256,7 +256,7 @@ class EOZarrStore(EOProductStore):
         if not group_fspath.exists():
             raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
 
-        if not var_zarray_fspath.exists():
+        if not self._zarray_exists(var_zarray_fspath):
             self.LOGGER.warning(
                 f"Only EOVariables or Products can be retrieved."
                 f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
@@ -550,7 +550,7 @@ class EOZarrStore(EOProductStore):
         -------
         None, root_eoobj is modified inplace
         """
-        for sub_dir in self._iter_sub_dirs(self.url):
+        for sub_dir in self._sub_groups(self.url):
             # read data from directory
             ds = open_zarr(
                 sub_dir.to_zarr_store(),
@@ -609,22 +609,43 @@ class EOZarrStore(EOProductStore):
                         coords.append(coord)
         return coords
 
-    def _iter_sub_dirs(self, url: AnyPath) -> list[AnyPath]:
+    @staticmethod
+    def _sub_groups(url: AnyPath) -> List[AnyPath]:
         """
-        Returns paths to all sub_dirroups in a zarr
+        Return a list of AnyPath to all zarr sub groups for zarr_format=[2,3]
 
         Returns
         -------
-        list[str]
+        list[AnyPath]
         """
-        self.check_is_opened()
-        zgroups_fspath: list[AnyPath] = url.find(".*zgroup")
-        groups_fspath: list[AnyPath] = []
-        for zg in zgroups_fspath:
-            groups_fspath.append(zg.dirname())
 
-        # the first path is the path of the product
-        return groups_fspath[1:]
+        if (url / "zarr.json").exists():
+            # zarr_format = 3
+            zmetadata_path = ".*zarr\.json"
+            array_indicator = "c"
+        elif (url / ".zgroup").exists():
+            # zarr_format = 2
+            zmetadata_path = ".*zgroup"
+            array_indicator = ".zarray"
+        else:
+            # unsupported format
+            return []
+
+        sub_groups: List[AnyPath] = []
+        # search all zarr metadata files
+        zarr_elements: List[AnyPath] = url.find(zmetadata_path)
+        for zelem in zarr_elements:
+            # the parent of the metadata represents the path to an array of group
+            zdir = zelem.parent
+            if (zdir / array_indicator).exists():  # type: ignore
+                # skip if dir contains arrays
+                continue
+            if url.path == zdir.path:  # type: ignore
+                # skip root url
+                continue
+            sub_groups.append(zdir)  # type: ignore
+
+        return sub_groups
 
     def _write_eog(
         self,
@@ -740,7 +761,7 @@ class EOZarrStore(EOProductStore):
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
         # Handle the APPEND mode
-        if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
+        if self._mode == OpeningMode.APPEND and self._zgroup_exists(group_anypath):
             current_ds = open_zarr(
                 group_anypath.to_zarr_store(),
                 consolidated=False,
@@ -945,7 +966,15 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        return (path / ".zgroup").exists()
+
+        if not (path / "c").exists() and (path / "zarr.json").exists():
+            # zarr_format = 3
+            return True
+        elif (path / ".zgroup").exists():
+            # zarr_format = 2
+            return True
+        else:
+            return False
 
     @staticmethod
     def _zarray_exists(path: AnyPath) -> bool:
@@ -961,7 +990,15 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        return (path / ".zarray").exists()
+
+        if (path / "c").exists():
+            # zarr_format = 3
+            return True
+        elif (path / ".zarray").exists():
+            # zarr_format = 2
+            return True
+        else:
+            return False
 
     def _is_valid_zarr(self, path: str, has_extension: bool = True) -> bool:
         """

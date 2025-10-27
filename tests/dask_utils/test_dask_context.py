@@ -166,6 +166,9 @@ class FakeClient:
     def processing(self, *args, **kwargs):
         return "42 "
 
+    def unregister_worker_plugin(self, name, nanny=None):
+        pass
+
     def scheduler_info(self):
         """Simulate workers arriving over time"""
         if self.started_time is None:

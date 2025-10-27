@@ -24,7 +24,6 @@ import warnings
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
-import cloudpickle
 import dask.config
 import distributed
 import psutil
@@ -35,22 +34,15 @@ from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
-from eopf.dask_utils import auto_gc_plugin, failure_monitor_plugin
 from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
-from eopf.dask_utils.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
     pass
-
-# https://github.com/dask/distributed/issues/8695
-
-cloudpickle.register_pickle_by_value(auto_gc_plugin)
-cloudpickle.register_pickle_by_value(failure_monitor_plugin)
 
 
 class DaskContext:
@@ -457,7 +449,6 @@ class DaskContext:
         # Initiate client
         self._logger.info(f"Dask Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
-        self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
         self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
         self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
@@ -501,6 +492,7 @@ class DaskContext:
             self._logger.debug(f"Stopping dask client : {id(self._client)}")
             self._logger.debug(f"processing : {self._client.processing()}")
             self._client.__exit__(*args, **kwargs)
+            self._client.unregister_scheduler_plugin(name="auto-gc")
 
         if self._cluster is not None:
             self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")

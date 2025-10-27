@@ -94,9 +94,6 @@ def test_gateway():
             "worker_memory": 4,
             "n_workers": 2,
             "connect_timeout": 60,
-            "wait_for_workers": True,
-            "wait_timeout": 120,
-            "wait_raises": True,
         },
         client_config={"timeout": "320s"},
     ) as ctx:

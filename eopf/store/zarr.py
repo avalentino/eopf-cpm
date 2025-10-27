@@ -645,7 +645,8 @@ class EOZarrStore(EOProductStore):
             if url.path == zdir.path:  # type: ignore
                 # skip root url
                 continue
-            zdir_eo_path = zdir.relpath(url)  # type: ignore
+            zdir_rel_path = zdir.relpath(url)  # type: ignore
+            zdir_eo_path = Path(zdir_rel_path).as_posix()
             zdir_eo_path_len = len(zdir_eo_path.split("/"))
             unsorted_sub_groups.append((zdir, zdir_eo_path_len))  # type: ignore
 

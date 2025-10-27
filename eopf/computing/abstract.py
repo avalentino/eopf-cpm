@@ -73,6 +73,10 @@ class AuxiliaryDataFile:
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
 
+    def __post_init__(self) -> None:
+        # Force Anypath, if path is already Anypath does nothing
+        self.path = AnyPath.cast(self.path)
+
     def __repr__(self) -> str:
         """
         string repr

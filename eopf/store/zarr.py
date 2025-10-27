@@ -33,7 +33,7 @@ from numpy import isnan
 from xarray import Dataset, decode_cf, open_zarr
 from zarr import consolidate_metadata
 from zarr.abc.store import Store
-from zarr.errors import GroupNotFoundError
+from zarr.errors import GroupNotFoundError, ContainsArrayError
 
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
@@ -552,12 +552,20 @@ class EOZarrStore(EOProductStore):
         """
         for sub_dir in self._sub_groups(self.url):
             # read data from directory
-            ds = open_zarr(
-                sub_dir.to_zarr_store(),
-                consolidated=False,
-                decode_cf=False,
-                **self._read_zarr_kwargs,
-            )
+            try:
+                ds = open_zarr(
+                    sub_dir.to_zarr_store(),
+                    consolidated=False,
+                    decode_cf=False,
+                    **self._read_zarr_kwargs,
+                )
+            except Exception as err:
+                if isinstance(err, ContainsArrayError):
+                    # in some case for zarr v3 format fsspec is not able to properly recoqnize zarray indicators
+                    # hence some array might be wrongly identified as groups, see func _sub_groups
+                    continue
+                else:
+                    raise err
             # coordinates which are not index coordinates
             coords: list[str] = self.__extract_coords(ds)
 

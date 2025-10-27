@@ -587,7 +587,7 @@ class EOZarrStore(EOProductStore):
 
                 for var_name in ds:
                     if var_name not in coords:
-                        # coordinates are assigned to EOVariables
+                        # coordinateload_subs are assigned to EOVariables
                         # hence, they should not be added directly under the EOProduct
                         eo_var = self._get_eov(var_name=var_name, dataset=ds)
 
@@ -632,6 +632,8 @@ class EOZarrStore(EOProductStore):
             return []
 
         sub_groups: List[AnyPath] = []
+        unsorted_sub_groups: List[Tuple[AnyPath, int]] = []
+        sorted_sub_groups: List[Tuple[AnyPath, int]] = []
         # search all zarr metadata files
         zarr_elements: List[AnyPath] = url.find(zmetadata_path)
         for zelem in zarr_elements:
@@ -643,7 +645,14 @@ class EOZarrStore(EOProductStore):
             if url.path == zdir.path:  # type: ignore
                 # skip root url
                 continue
-            sub_groups.append(zdir)  # type: ignore
+            zdir_eo_path = zdir.relpath(url)  # type: ignore
+            zdir_eo_path_len = len(zdir_eo_path.split("/"))
+            unsorted_sub_groups.append((zdir, zdir_eo_path_len))  # type: ignore
+
+        # we need to sort the list of subgroups to simulate a breadth first search of the product tree
+        # basically, the groups have to read from the root to the leafs
+        sorted_sub_groups = sorted(unsorted_sub_groups, key=lambda x: x[1])
+        sub_groups = [elem[0] for elem in sorted_sub_groups]
 
         return sub_groups
 

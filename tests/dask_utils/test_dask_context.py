@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import os
 import sys
 import time
 import types
@@ -77,26 +78,29 @@ def test_performance_report(OUTPUT_DIR):
     (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
 
 
-# @pytest.mark.unit
-# @pytest.mark.only_ci
-# def test_gateway():
-#     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
-#     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-#     if dask_gateway_address is None or jupyterhub_api_token is None:
-#         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-#     with DaskContext(
-#         cluster_type=ClusterType.GATEWAY,
-#         cluster_config={
-#             "address": dask_gateway_address,
-#             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-#             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-#             "worker_memory": 4,
-#             "n_workers": 8,
-#             "connect_timeout": 60,
-#         },
-#         client_config={"timeout": "320s"},
-#     ) as ctx:
-#         print(f"DASK Context : {ctx}")
+@pytest.mark.unit
+@pytest.mark.only_ci
+def test_gateway():
+    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
+    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
+    if dask_gateway_address is None or jupyterhub_api_token is None:
+        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
+    with DaskContext(
+        cluster_type=ClusterType.GATEWAY,
+        cluster_config={
+            "address": dask_gateway_address,
+            "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+            "worker_memory": 4,
+            "n_workers": 2,
+            "connect_timeout": 60,
+            "wait_for_workers": True,
+            "wait_timeout": 120,
+            "wait_raises": True,
+        },
+        client_config={"timeout": "320s"},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
 
 
 class FakeCluster:

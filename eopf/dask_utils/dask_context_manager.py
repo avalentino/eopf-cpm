@@ -459,8 +459,8 @@ class DaskContext:
         self._client.__enter__()
         self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         # Wait for the minimum workers to be available:
-        wait_workers: bool = self._cluster_config.pop("wait_for_workers", True)
-        wait_timeout: int = self._cluster_config.pop("wait_timeout", 999)
+        wait_workers: bool = self._cluster_config.pop("wait_for_workers", False)
+        wait_timeout: int = self._cluster_config.pop("wait_timeout", 120)
         wait_raises: bool = self._cluster_config.pop("wait_raises", True)
         if wait_workers:
             self._logger.info(f"Waiting for {self._minimum_workers} workers to be ready")

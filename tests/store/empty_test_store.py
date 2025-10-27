@@ -12,9 +12,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from typing import Any, Dict, Iterator, MutableMapping
+from typing import Any, Dict, Iterator, MutableMapping, Sequence
 
-from eopf import EOContainer, EOProduct
+from eopf import EOContainer, EOProduct, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
@@ -68,3 +68,13 @@ class EmptyTestStore(EOProductStore):
     @staticmethod
     def is_valid_url(file_path: str | AnyPath) -> bool:
         return True
+
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        return [
+            OpeningMode.OPEN,
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]

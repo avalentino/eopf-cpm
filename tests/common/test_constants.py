@@ -41,7 +41,11 @@ from eopf import OpeningMode
             "a",
             OpeningMode.APPEND,
         ),
+        (
+            "APPEND",
+            OpeningMode.APPEND,
+        ),
     ],
 )
 def test_opening_mode_from_str(modestr, expectedenum):
-    assert OpeningMode.from_standard_str_mode(modestr) == expectedenum
+    assert OpeningMode.cast(modestr) == expectedenum

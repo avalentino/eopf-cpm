@@ -23,7 +23,7 @@ import os
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
-from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 from eopf import EOLogging, OpeningMode
 from eopf.accessor import EOAccessor, EOAccessorFactory
@@ -932,6 +932,18 @@ class EOSafeStore(EOProductStore):
                 f"attributes' dict_path: {dict_path}; is not defined in the mapping",  # noqa: E501
             )
         return dict_path, eo_path
+
+    @classmethod
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        """
+        Get the list of allowed mode for opening
+        Returns
+        -------
+        Sequence[OpeningMode]
+        """
+        return [
+            OpeningMode.OPEN,
+        ]
 
     def open(
         self,

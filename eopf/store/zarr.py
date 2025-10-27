@@ -725,10 +725,9 @@ class EOZarrStore(EOProductStore):
         # recursiverly write sub_groups
         sub_group_prefix_str = sub_group_prefix + "/" if sub_group_prefix is not None else ""
         for sub_group_name, sub_group in eo_obj.groups:
-            sub_group_anypath = group_anypath / sub_group_name
             self._write_eog(
-                sub_group_anypath,
-                sub_group_anypath.to_zarr_store(),
+                group_anypath,
+                group_fsstore,
                 sub_group,
                 sub_group_prefix_str + sub_group_name,
                 level=level + 1,

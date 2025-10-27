@@ -635,7 +635,7 @@ class AnyPath:
             # )
             # zarr_store = zarr.storage.ObjectStore(obs_store)
             zarr_store = zarr.storage.FsspecStore.from_url(
-                url=self.original_url,
+                url="s3://" + self._path,
                 storage_options=self._kwargs,
             )
 

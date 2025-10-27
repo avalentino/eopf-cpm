@@ -964,6 +964,75 @@ def TRIGGER_YAML_ERROR_FILE_FILLED(
     return output_name
 
 
+@pytest.fixture
+def TRIGGER_YAML_BAD_OPEN_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger_bad_open.yaml"
+    data = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+    )
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger_not_accepted_open.yaml"
+    data = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+    )
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger_not_accepted_open_dtree.yaml"
+    data = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+    )
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name
+
+
 def FILL_YAML(
     EMBEDED_TEST_DATA_FOLDER,
     FOLDER_WITH_CONFIGS,

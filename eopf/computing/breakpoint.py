@@ -169,7 +169,8 @@ def write_eovar(
     logger = logging.getLogger("eopf.breakpoint.write_group")
     logger.info(f"Writing EOVariable breakpoint {path / eovar.name}")
     out_name = f"{filename_prefix}{eovar.name}" if filename_prefix is not None else eovar.name
-    eovar.data.to_zarr((path / out_name).to_zarr_store())
+    zarr_store = (path / out_name).to_zarr_store()
+    eovar.data.to_zarr(zarr_store)  # type: ignore[call-overload]
 
 
 def write_xarray_dataarray(
@@ -196,7 +197,8 @@ def write_xarray_dataarray(
     logger = logging.getLogger("eopf.breakpoint.write_xarray_dataarray")
     out_name = f"{filename_prefix}{da.name}" if filename_prefix is not None else da.name
     logger.info(f"Writing xarray dataarray breakpoint {path / out_name}")
-    da.to_zarr((path / out_name).to_zarr_store())
+    zarr_store = (path / out_name).to_zarr_store()
+    da.to_zarr(zarr_store)  # type: ignore[call-overload]
 
 
 def write_xarray_datatree(

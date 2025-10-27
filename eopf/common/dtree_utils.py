@@ -64,7 +64,7 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
             A subtree corresponding to the current Zarr group, with child nodes for each nested group or dataset.
         """
         try:
-            ds = xr.open_dataset(group.store, group=group.path, engine="zarr", **kwargs)
+            ds = xr.open_dataset(group.store, group=group.path, engine="zarr", **kwargs)  # type: ignore
         except ValueError:  # Handle the case where the group does not contain a dataset
             ds = xr.Dataset()
 

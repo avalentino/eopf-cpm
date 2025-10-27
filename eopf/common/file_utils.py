@@ -25,17 +25,21 @@ import os
 import re
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
-from typing import Any, MutableMapping, Self, Tuple, Union, cast
+from typing import Any, MutableMapping, Self, Tuple, Union, cast, TypedDict
 
 import fsspec
 import s3fs
 import yaml
 from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
-from zarr._storage.store import Store
-from zarr.storage import FSStore
+import zarr
 
 from eopf.exceptions import JSONParsingError
+
+S3Config = TypedDict(
+    "S3Config",
+    {"access_key_id": str, "secret_access_key": str, "endpoint": str, "region": str},
+)
 
 PROTOCOL_MARK = "://"
 
@@ -78,6 +82,7 @@ class AnyPath:
         self._auto_open_archives = auto_open_archives
         self._trim_archive_component = trim_archive_component
         self._tmp_dir: Self | None = None
+        self._kwargs = kwargs
 
         # start by detecting protocol (default is 'local')
         prefix_size, protocol, protocol_length, protocol_list = AnyPath._resolve_protocols(path)
@@ -298,7 +303,9 @@ class AnyPath:
         """
         Get parent filesystem
         """
-        return self._parent
+        out = self.copy()
+        out._path = str(Path(out._path).parent)
+        return out
 
     @property
     def basename(self) -> str:
@@ -367,6 +374,7 @@ class AnyPath:
         """
         out = type(self)("")
         out._original_url = self._original_url
+        out._kwargs = self._kwargs
         out._path = self._path
         out._fs = self._fs
         out._parent = self._parent
@@ -596,11 +604,43 @@ class AnyPath:
             return self._tmp_dir
         return self._tmp_dir / self.basename
 
-    def to_zarr_store(self) -> Store:
+    def _to_obstore_s3_config(self) -> S3Config | None:
         """
-        Convert this path object to a zarr.storage.FSStore encapsulated in LRU store to optimize S3 access
+        # this function is created to support EOPF v2.X.Y configuration kwargs for s3 remote storage
+        # in the future we should reimplement the AnyPAth based on OBStore, and this should be deprecated
         """
-        return FSStore(self._path, fs=self._fs)
+
+        if len(self._kwargs) == 0:
+            return None
+
+        obs_s3_config: S3Config = {
+            "access_key_id": str(self._kwargs["key"]),
+            "secret_access_key": str(self._kwargs["secret"]),
+            "endpoint": str(self._kwargs["client_kwargs"]["endpoint_url"]),
+            "region": str(self._kwargs["client_kwargs"]["region_name"]),
+        }
+
+        return obs_s3_config
+
+    def to_zarr_store(self) -> zarr.abc.store.Store:
+        """
+        Convert this path object to a zarr.abc.Store to be used with Zarr
+        """
+        if "local" in self._fs.protocol:
+            zarr_store: zarr.abc.store.Store = zarr.storage.LocalStore(root=self._path)
+        else:
+            # import obstore as obs
+            # obs_store: obs.store.ObjectStore = obs.store.S3Store.from_url(
+            #    url = self.original_url,
+            #    config = self._to_obstore_s3_config(),
+            # )
+            # zarr_store = zarr.storage.ObjectStore(obs_store)
+            zarr_store = zarr.storage.FsspecStore.from_url(
+                url="s3://" + self._path,
+                storage_options=self._kwargs,
+            )
+
+        return zarr_store
 
     @classmethod
     def cast(cls, url: Any, **kwargs: dict[str, Any]) -> Self:

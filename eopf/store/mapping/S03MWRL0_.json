@@ -287,11 +287,11 @@
             "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
             "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
         },
-        "packet_version": "ISPData.dat:(0,3):scalar_uint8",
-        "packet_type": "ISPData.dat:(3,4):scalar_uint8",
+        "packet_version": "to_int(ISPData.dat:(0,3):scalar_uint8)",
+        "packet_type": "to_int(ISPData.dat:(3,4):scalar_uint8)",
         "header_flag": "to_bool(ISPData.dat:(4,5):scalar_bool)",
-        "sequence_flag": "ISPData.dat:(16,18):scalar_uint8",
-        "packet_category": "ISPData.dat:(49,56):scalar_uint8"
+        "sequence_flag": "to_int(ISPData.dat:(16,18):scalar_uint8)",
+        "packet_category": "to_int(ISPData.dat:(49,56):scalar_uint8)"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",

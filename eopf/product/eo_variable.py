@@ -210,7 +210,7 @@ class EOVariable(
             xda_data = xarray.DataArray(data=lazy_data, name=name, attrs=xarray_attrs, **kwargs)
             if hasattr(data, "dtype"):
                 xda_data = xda_data.astype(data.dtype)
-        self._data: xarray.DataArray = xda_data
+        self._data: xarray.core.dataarray.DataArray = xda_data
         return xarray_attrs
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
@@ -284,7 +284,7 @@ class EOVariable(
         return self._data.chunks
 
     @property
-    def data(self) -> DataArray:
+    def data(self) -> xarray.core.dataarray.DataArray:
         return self._data
 
     @property

@@ -22,19 +22,18 @@ EOZarrStore implementation
 import copy
 import os
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple, Literal, List
 
 import numpy as np
 from dask.delayed import Delayed
 from distributed import Future
-from numcodecs import Blosc
+from numcodecs import Blosc as BloscV2
+from zarr.codecs import Blosc as BloscV3
 from numpy import isnan
 from xarray import Dataset, decode_cf, open_zarr
-from xarray.core.types import ZarrWriteModes
 from zarr import consolidate_metadata
-from zarr._storage.store import Store
-from zarr.errors import GroupNotFoundError
-from zarr.storage import FSStore
+from zarr.abc.store import Store
+from zarr.errors import GroupNotFoundError, ContainsArrayError
 
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
@@ -47,6 +46,7 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
+from eopf.common.constants import ZARR_FORMAT_ATTR
 from eopf.config.config import EOConfiguration
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
@@ -83,8 +83,8 @@ class EOZarrStore(EOProductStore):
 
     DEFAULT_COMPRESSION_ALGORITHM = "zstd"
     DEFAULT_COMPRESSION_LEVEL = 3
-    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
-    DEFAULT_COMPRESSOR = Blosc(
+    DEFAULT_SHUFFLE = 2  # BITSHUFFLE
+    DEFAULT_COMPRESSOR = BloscV3(
         cname=DEFAULT_COMPRESSION_ALGORITHM,
         clevel=DEFAULT_COMPRESSION_LEVEL,
         shuffle=DEFAULT_SHUFFLE,
@@ -98,6 +98,7 @@ class EOZarrStore(EOProductStore):
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
         short_names_map: Optional[dict[str, str]] = None,
+        zarr_format: Optional[Literal[2, 3]] = None,
         **kwargs: dict[str, Any],
     ) -> None:
         """
@@ -111,6 +112,10 @@ class EOZarrStore(EOProductStore):
            mapping manager used to retrieve short names
         mask_and_scale: Optional[bool] = None
             apply or not masking and scaling by overriding EOConfiguration
+        short_names_map: Optional[dict[str, str]]
+            mapping of short names
+        zarr_format: Optional[Literal[2,3]]
+            zarr format to be used for writing
         args:
             None
         kwargs:
@@ -129,7 +134,7 @@ class EOZarrStore(EOProductStore):
         self._chunking: Optional[Chunk] = None
         self._futures_list: list[Future | FutureLike] = []
         self._delayed_list: list[Delayed] = []
-        self._consolidate_list: list[FSStore] = []
+        self._consolidate_list: list[Store] = []
         self._cache: dict[str, EOProduct | EOContainer] = {}
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
@@ -143,11 +148,15 @@ class EOZarrStore(EOProductStore):
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
         )
         self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
+        eopf_config = EOConfiguration()
         if mask_and_scale is None:
-            eopf_config = EOConfiguration()
             self._mask_and_scale = eopf_config.get("product__mask_and_scale")
         else:
             self._mask_and_scale = mask_and_scale
+        if zarr_format is None:
+            self._zarr_format = eopf_config.get("product__zarr_format")
+        else:
+            self._zarr_format = zarr_format
 
     @staticmethod
     def _decode_xarray_dataset(dataset: Dataset) -> None:
@@ -241,7 +250,7 @@ class EOZarrStore(EOProductStore):
             )
             return NONE_EOObj
 
-        var_zarray_fspath = self.url / key / ".zarray"
+        var_zarray_fspath = self.url / key
         var_eopath = PurePosixPath(key)
         var_name = var_eopath.name
         group_eopath = var_eopath.parent
@@ -250,7 +259,7 @@ class EOZarrStore(EOProductStore):
         if not group_fspath.exists():
             raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
 
-        if not var_zarray_fspath.exists():
+        if not self._zarray_exists(var_zarray_fspath):
             self.LOGGER.warning(
                 f"Only EOVariables or Products can be retrieved."
                 f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
@@ -276,13 +285,25 @@ class EOZarrStore(EOProductStore):
 
         return eo_obj
 
+    def _set_compressor(self, compressor: Any) -> None:
+        # compressor are dependent on the zarr format
+        if compressor is None:
+            if self._zarr_format == 2:
+                self._compressor = BloscV2(
+                    cname=self.DEFAULT_COMPRESSION_ALGORITHM,
+                    clevel=self.DEFAULT_COMPRESSION_LEVEL,
+                    shuffle=self.DEFAULT_SHUFFLE,
+                )
+            else:
+                self._compressor = self.DEFAULT_COMPRESSOR
+
     def open(
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
         delayed_writing: bool = True,
         delayed_consolidate: bool = False,
         chunking: Optional[Chunk] = None,
-        compressor: Any = DEFAULT_COMPRESSOR,
+        compressor: Any = None,
         **kwargs: Any,
     ) -> "EOProductStore":
         """
@@ -319,6 +340,19 @@ class EOZarrStore(EOProductStore):
             return self
 
         super().open(mode=mode, **kwargs)
+        self._chunking = chunking
+        self._compressor = compressor
+        self._delayed_writing = delayed_writing
+        # Can only be activated if delayed_writing is also on
+        self._delayed_consolidate = delayed_consolidate and delayed_writing
+        # get EOVariable kwargs
+        if "eov_kwargs" in kwargs:
+            self._eov_kwargs = kwargs.pop("eov_kwargs")
+
+        # codecs are dependent on the zarr format
+        self._set_compressor(compressor)
+
+        # mode dependent operations
         if self._mode == OpeningMode.OPEN:
             # The given url is already a .zarr
             if self.guess_can_read(self.url):
@@ -327,15 +361,8 @@ class EOZarrStore(EOProductStore):
             elif not self.url.exists():
                 raise FileNotFoundError(f"{self.url} doesn't exists")
 
-            self._chunking = chunking
-
             # get xarray open_zarr kwargs
-            if "read_zarr_kwargs" in kwargs:
-                self._read_zarr_kwargs = kwargs.pop("read_zarr_kwargs")
-
-            # get EOVariable kwargs
-            if "eov_kwargs" in kwargs:
-                self._eov_kwargs = kwargs.pop("eov_kwargs")
+            self._read_zarr_kwargs = kwargs.pop("read_zarr_kwargs", {})
 
         elif self._mode in [
             OpeningMode.CREATE,
@@ -344,14 +371,10 @@ class EOZarrStore(EOProductStore):
             OpeningMode.UPDATE,
             OpeningMode.APPEND,
         ]:
-            self._delayed_writing = delayed_writing
-            # Can only be activated if delayed_writing is also on
-            self._delayed_consolidate = delayed_consolidate and delayed_writing
-            self._compressor = compressor
-
             # get xarray to_zarr kwargs
-            if "to_zarr_kwargs" in kwargs:
-                self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
+            self._write_zarr_kwargs = kwargs.pop("write_zarr_kwargs", {})
+            if ZARR_FORMAT_ATTR not in self._write_zarr_kwargs:
+                self._write_zarr_kwargs[ZARR_FORMAT_ATTR] = self._zarr_format
 
         else:
             raise StoreInvalidMode(f"EOZarrStore does not support mode: {self._mode}")
@@ -530,14 +553,22 @@ class EOZarrStore(EOProductStore):
         -------
         None, root_eoobj is modified inplace
         """
-        for sub_dir in self._iter_sub_dirs(self.url):
+        for sub_dir in self._sub_groups(self.url):
             # read data from directory
-            ds = open_zarr(
-                sub_dir.to_zarr_store(),
-                consolidated=False,
-                decode_cf=False,
-                **self._read_zarr_kwargs,
-            )
+            try:
+                ds = open_zarr(
+                    sub_dir.to_zarr_store(),
+                    consolidated=False,
+                    decode_cf=False,
+                    **self._read_zarr_kwargs,
+                )
+            except Exception as err:
+                if isinstance(err, ContainsArrayError):
+                    # in some case for zarr v3 format fsspec is not able to properly recoqnize zarray indicators
+                    # hence some array might be wrongly identified as groups, see func _sub_groups
+                    continue
+                else:
+                    raise err
             # coordinates which are not index coordinates
             coords: list[str] = self.__extract_coords(ds)
 
@@ -567,7 +598,7 @@ class EOZarrStore(EOProductStore):
 
                 for var_name in ds:
                     if var_name not in coords:
-                        # coordinates are assigned to EOVariables
+                        # coordinateload_subs are assigned to EOVariables
                         # hence, they should not be added directly under the EOProduct
                         eo_var = self._get_eov(var_name=var_name, dataset=ds)
 
@@ -589,22 +620,53 @@ class EOZarrStore(EOProductStore):
                         coords.append(coord)
         return coords
 
-    def _iter_sub_dirs(self, url: AnyPath) -> list[AnyPath]:
+    @staticmethod
+    def _sub_groups(url: AnyPath) -> List[AnyPath]:
         """
-        Returns paths to all sub_dirroups in a zarr
+        Return a list of AnyPath to all zarr sub groups for zarr_format=[2,3]
 
         Returns
         -------
-        list[str]
+        list[AnyPath]
         """
-        self.check_is_opened()
-        zgroups_fspath: list[AnyPath] = url.find(".*zgroup")
-        groups_fspath: list[AnyPath] = []
-        for zg in zgroups_fspath:
-            groups_fspath.append(zg.dirname())
 
-        # the first path is the path of the product
-        return groups_fspath[1:]
+        if (url / "zarr.json").exists():
+            # zarr_format = 3
+            zmetadata_path = ".*zarr\.json"
+            array_indicator = "c"
+        elif (url / ".zgroup").exists():
+            # zarr_format = 2
+            zmetadata_path = ".*zgroup"
+            array_indicator = ".zarray"
+        else:
+            # unsupported format
+            return []
+
+        sub_groups: List[AnyPath] = []
+        unsorted_sub_groups: List[Tuple[AnyPath, int]] = []
+        sorted_sub_groups: List[Tuple[AnyPath, int]] = []
+        # search all zarr metadata files
+        zarr_elements: List[AnyPath] = url.find(zmetadata_path)
+        for zelem in zarr_elements:
+            # the parent of the metadata represents the path to an array of group
+            zdir = zelem.parent
+            if (zdir / array_indicator).exists():  # type: ignore
+                # skip if dir contains arrays
+                continue
+            if url.path == zdir.path:  # type: ignore
+                # skip root url
+                continue
+            zdir_rel_path = zdir.relpath(url)  # type: ignore
+            zdir_eo_path = Path(zdir_rel_path).as_posix()
+            zdir_eo_path_len = len(zdir_eo_path.split("/"))
+            unsorted_sub_groups.append((zdir, zdir_eo_path_len))  # type: ignore
+
+        # we need to sort the list of subgroups to simulate a breadth first search of the product tree
+        # basically, the groups have to read from the root to the leafs
+        sorted_sub_groups = sorted(unsorted_sub_groups, key=lambda x: x[1])
+        sub_groups = [elem[0] for elem in sorted_sub_groups]
+
+        return sub_groups
 
     def _write_eog(
         self,
@@ -629,9 +691,10 @@ class EOZarrStore(EOProductStore):
         StoreWriteFailure
         """
         self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
-        zmode: ZarrWriteModes | None = None
         if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
             zmode = "a"
+        else:
+            zmode = "w"
 
         # Build the dataset from the eo_obj
         append_dim, ds = self._build_dataset(
@@ -641,13 +704,13 @@ class EOZarrStore(EOProductStore):
 
         # create writing or delayed objects
         encoding = {
-            var_name: {"compressor": self._compressor}
+            var_name: {"compressors": [self._compressor]}
             for var_name in ds.variables
             if not self._zarray_exists(group_anypath / (sub_group_prefix or "") / var_name)
         }
         if self._delayed_writing:
             delayed_zarr = ds.to_zarr(
-                store=group_fsstore,
+                store=group_fsstore,  # type: ignore
                 mode=zmode,
                 group=sub_group_prefix,
                 encoding=encoding,
@@ -656,10 +719,11 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
+
             self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=len(self._futures_list) * 10 + 10))
         else:
             ds.to_zarr(
-                store=group_fsstore,
+                store=group_fsstore,  # type: ignore
                 mode=zmode,
                 group=sub_group_prefix,
                 encoding=encoding,
@@ -717,7 +781,7 @@ class EOZarrStore(EOProductStore):
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
         # Handle the APPEND mode
-        if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
+        if self._mode == OpeningMode.APPEND and self._zgroup_exists(group_anypath):
             current_ds = open_zarr(
                 group_anypath.to_zarr_store(),
                 consolidated=False,
@@ -745,7 +809,7 @@ class EOZarrStore(EOProductStore):
         self.LOGGER.info(f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}")
         main_dataset = Dataset(attrs=container.attrs)
         main_dataset.to_zarr(
-            store=container_fspath.to_zarr_store(),
+            store=container_fspath.to_zarr_store(),  # type: ignore
             **self._write_zarr_kwargs,
             compute=True,
         )
@@ -922,7 +986,15 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        return (path / ".zgroup").exists()
+
+        if not (path / "c").exists() and (path / "zarr.json").exists():
+            # zarr_format = 3
+            return True
+        elif (path / ".zgroup").exists():
+            # zarr_format = 2
+            return True
+        else:
+            return False
 
     @staticmethod
     def _zarray_exists(path: AnyPath) -> bool:
@@ -938,7 +1010,15 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        return (path / ".zarray").exists()
+
+        if (path / "c").exists():
+            # zarr_format = 3
+            return True
+        elif (path / ".zarray").exists():
+            # zarr_format = 2
+            return True
+        else:
+            return False
 
     def _is_valid_zarr(self, path: str, has_extension: bool = True) -> bool:
         """

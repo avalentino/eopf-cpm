@@ -30,11 +30,12 @@ import zarr
 from dask import array as da
 from distributed import Future
 from numcodecs import Blosc
-from zarr.storage import Store, contains_array, contains_group
+from zarr.abc.store import Store
+# ZV2 from zarr.abc.store import contains_array, contains_group
 
 from eopf import EOLogging
 from eopf.accessor.abstract import EOAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import OpeningMode, ZARR_FORMAT_ATTR
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk, convert_to_native_python_type
@@ -42,6 +43,7 @@ from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product import EOGroup, EOVariable
+from eopf.config import EOConfiguration
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -89,7 +91,7 @@ class EOZarrAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath | Store, *args: Any, **kwargs: Any) -> None:
         self._scale_apply = True
         self._mask_apply = True
-        self._root: Optional[zarr.hierarchy.Group] = None
+        self._root: Optional[zarr.Group | zarr.Array] = None
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._delayed_writing: bool = True
@@ -105,6 +107,39 @@ class EOZarrAccessor(EOAccessor):
             super().__init__(url, *args, **kwargs)
             self._zstore = self.url.to_zarr_store()
         # docstr-coverage: inherited
+
+    def _set_dask_kwargs(self, dask_kwargs: Optional[dict[str, Any]] = None, **kwargs: Any) -> dict[str, Any]:
+        """Set dask kwargs based on given dask kwargs and other kwargs
+
+        library specifics parameters :
+            - compressor : numcodecs compressor. ex : Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
+
+        Parameters
+        ----------
+        dask_kwargs: dict
+            kwargs for dask
+        **kwargs: Any
+            extra kwargs of open on library used.
+
+        Returns
+        ----------
+        dict[str, Any]
+        """
+        if dask_kwargs is None:
+            dask_kwargs = {}
+
+        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+            dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
+            dask_kwargs.setdefault("compute", False)
+            dask_kwargs.setdefault("overwrite", True)
+            if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
+                compressor_alg = kwargs.pop("dask_compression", self.default_alg)
+                compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
+                compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
+                custom_compressor = Blosc(cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle)
+                dask_kwargs["compressor"] = custom_compressor
+
+        return dask_kwargs
 
     def open(
         self,
@@ -147,30 +182,21 @@ class EOZarrAccessor(EOAccessor):
             extra kwargs of open on library used.
         """
         super().open(mode, chunk_sizes)
-        # dask can take specific kwargs (and probably zarr too).
 
+        # set dask kwargs
+        self._dask_kwargs = self._set_dask_kwargs(**kwargs)
+
+        # set zarr kwargs
         if zarr_kwargs is None:
-            zarr_kwargs = {}
+            self._zarr_kwargs = {}
 
-        if dask_kwargs is None:
-            dask_kwargs = {}
+        # get default zarr format
+        eopf_config = EOConfiguration()
+        zarr_format = eopf_config.get("product__zarr_format", default=3)
+        if ZARR_FORMAT_ATTR not in self._zarr_kwargs:
+            self._zarr_kwargs[ZARR_FORMAT_ATTR] = zarr_format
 
-        # ~ dask_kwargs.setdefault("storage_options", dict())
-        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
-            dask_kwargs.setdefault("compute", False)
-            dask_kwargs.setdefault("overwrite", True)
-            if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
-                compressor_alg = kwargs.pop("dask_compression", self.default_alg)
-                compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
-                compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
-                custom_compressor = Blosc(cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle)
-                dask_kwargs["compressor"] = custom_compressor
         self._delayed_writing = delayed_writing
-        self._zarr_kwargs = zarr_kwargs
-        self._dask_kwargs = dask_kwargs
-        # ~ self._zarr_kwargs.update(**kwargs)
-        # ~ self._dask_kwargs.update(**kwargs)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
         self._chunk_sizes = chunk_sizes
@@ -188,7 +214,11 @@ class EOZarrAccessor(EOAccessor):
                 **self._zarr_kwargs,
             )
         else:
-            self._root = zarr.open(store=self._zstore, mode=self._mode.value.file_opening_mode, **self._zarr_kwargs)
+            self._root = zarr.open(
+                store=self._zstore,
+                mode=self._mode.value.file_opening_mode,  # type: ignore[arg-type]
+                **self._zarr_kwargs,
+            )
 
         return self
 
@@ -200,14 +230,14 @@ class EOZarrAccessor(EOAccessor):
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
-            self._root[group_path].attrs.update(convert_to_native_python_type(attrs))  # type: ignore[index]
+            self._root[group_path].attrs.update(convert_to_native_python_type(attrs))  # type: ignore
         self._futures_list = []
         self._waiting_attrs = {}
 
     # docstr-coverage: inherited
     def close(self) -> None:
         self.check_is_opened()
-        root: zarr.hierarchy.Group = not_none(self._root)
+        root: zarr.Group = not_none(self._root)
         self._compute()
 
         # only if we write
@@ -219,12 +249,16 @@ class EOZarrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
-        return contains_group(self._zstore, path=path)
+        if self._root is not None and isinstance(self._root[path], zarr.Group):  # type: ignore[index]
+            return True
+        return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
-        return contains_array(self._zstore, path=path)
+        if self._root is not None and isinstance(self._root[path], zarr.core.array.Array):  # type: ignore[index]
+            return True
+        return False
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
@@ -239,7 +273,7 @@ class EOZarrAccessor(EOAccessor):
 
         """
         self.check_is_opened()
-        root: zarr.hierarchy.Group = not_none(self._root)
+        root: zarr.Group = not_none(self._root)
         self._logger.debug("Starting write")
         self._compute()
 
@@ -250,8 +284,8 @@ class EOZarrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
         self.check_is_opened()
-        root: zarr.hierarchy.Group = not_none(self._root)
-        return iter(root.get(path, []))
+        root: zarr.Group = not_none(self._root)
+        return iter(not_none(root.get(path, [])))
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -267,14 +301,14 @@ class EOZarrAccessor(EOAccessor):
         """
 
         self.check_is_opened()
-        root: zarr.hierarchy.Group = not_none(self._root)
+        root: zarr.Group = not_none(self._root)
         obj = root[key]
         if self.is_group(key):
             return EOGroup(attrs=obj.attrs)
         # Use dask instead of zarr to read the object data to :
         # - avoid memory leak/let dask manage lazily close the data file
         # - read in parallel
-        z_array = zarr.Array(self._zstore, read_only=True, path=key)
+        z_array = zarr.create_array(self._zstore)
         # ~ var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         var_data = da.from_zarr(z_array)
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
@@ -294,7 +328,7 @@ class EOZarrAccessor(EOAccessor):
         """
 
         self.check_is_opened()
-        root: zarr.hierarchy.Group = not_none(self._root)
+        root: zarr.Group = not_none(self._root)
         if isinstance(value, EOGroup):
             root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
@@ -320,7 +354,7 @@ class EOZarrAccessor(EOAccessor):
                         fill_value=fill_value,
                     )
                     zarr_data.attrs.put(convert_to_native_python_type(value.attrs))
-                    zarr.save(zarr_path.to_zarr_store(), zarr_data)
+                    zarr.save(zarr_path.to_zarr_store(), zarr_data)  # type: ignore
                 else:
                     self.write_attrs(key, value.attrs)
                     delayed_val = dask_array.to_zarr(
@@ -328,6 +362,7 @@ class EOZarrAccessor(EOAccessor):
                         component=key,
                         fill_value=fill_value,
                         **self._dask_kwargs,
+                        **self._zarr_kwargs,
                     )
                     if delayed_val is not None:
                         self._futures_list.extend(dask_helpers.compute(delayed_val))
@@ -341,7 +376,7 @@ class EOZarrAccessor(EOAccessor):
 
     def __delitem__(self, key: str) -> None:
         self.check_is_opened()
-        root: zarr.hierarchy.Group = not_none(self._root)
+        root: zarr.Group = not_none(self._root)
         del root[key]
 
     def __len__(self) -> int:

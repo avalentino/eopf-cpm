@@ -74,6 +74,8 @@ if not tags.has("latex"):  # noqa: F821
         "sphinx_togglebutton",
         "sphinx_inline_tabs",
         "sphinx_panels",
+        "jupyter_sphinx",
+        "nbsphinx",
     ]
 highlight_language = "bash"
 pygments_style = "friendly"

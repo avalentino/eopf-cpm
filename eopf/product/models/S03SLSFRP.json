@@ -8,13 +8,6 @@
                 "columns"
             ]
         },
-        "/quality/fnadir/bayes_fn": {
-            "dtype": "uint8",
-            "dims": [
-                "rows",
-                "columns"
-            ]
-        },
         "/quality/fnadir/pointing_fn": {
             "dtype": "uint8",
             "dims": [
@@ -29,29 +22,8 @@
                 "columns"
             ]
         },
-        "/quality/inadir/probability_cloud_single_in": {
-            "dtype": "float64",
-            "dims": [
-                "rows",
-                "columns"
-            ]
-        },
-        "/quality/inadir/probability_cloud_dual_in": {
-            "dtype": "float64",
-            "dims": [
-                "rows",
-                "columns"
-            ]
-        },
         "/quality/inadir/cloud_in": {
             "dtype": "uint16",
-            "dims": [
-                "rows",
-                "columns"
-            ]
-        },
-        "/quality/inadir/bayes_in": {
-            "dtype": "uint8",
             "dims": [
                 "rows",
                 "columns"

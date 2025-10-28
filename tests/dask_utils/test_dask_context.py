@@ -91,9 +91,12 @@ def test_gateway():
             "address": dask_gateway_address,
             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-            "worker_memory": 4,
-            "n_workers": 8,
+            "worker_memory": 2,
+            "n_workers": 1,
             "connect_timeout": 60,
+            "wait_for_workers": True,
+            "wait_timeout": 120,
+            "wait_raises": True,
         },
         client_config={"timeout": "320s"},
     ) as ctx:
@@ -162,6 +165,9 @@ class FakeClient:
 
     def processing(self, *args, **kwargs):
         return "42 "
+
+    def unregister_worker_plugin(self, name, nanny=None):
+        pass
 
     def scheduler_info(self):
         """Simulate workers arriving over time"""

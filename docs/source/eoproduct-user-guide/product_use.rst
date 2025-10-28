@@ -323,6 +323,28 @@ Multiple levels of product/container validation are provided:
   and that a listed extension is used in the properties.
 - MODEL : Validation against a pydantic model.
 - NONE : Placeholder to deactivate validation. Only when developing
+- FULL : Activate STRUCTURE + STAC + MODEL
+
+
+These are Python Flags meaning that that can be aggregated :
+
+.. jupyter-execute::
+
+    from eopf.product.eo_validation import ValidationMode
+    from eopf.common.functions_utils import parse_flag_expr
+    mode = parse_flag_expr("STRUCTURE | MODEL", ValidationMode)
+    print("STRUCTURE | MODEL")
+    print(mode)
+    mode =  ValidationMode.STAC|ValidationMode.STRUCTURE
+    print("STRUCTURE | STAC")
+    print(mode)
+    mode = ValidationMode.FULL
+    print("FULL")
+    print(mode)
+    print(mode)                  # ValidationMode.FULL
+    print(mode & ValidationMode.STAC)    # ValidationMode.STAC
+    print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
+    print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
 Here is an exemple of a valid EOProduct :
 

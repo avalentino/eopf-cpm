@@ -64,12 +64,6 @@
                 "columns"
             ]
         },
-        "/conditions/auxiliary/validation": {
-            "dtype": "int8",
-            "dims": [
-                "nval"
-            ]
-        },
         "/conditions/auxiliary/fraction": {
             "dtype": "float32",
             "dims": [

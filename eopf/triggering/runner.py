@@ -168,18 +168,17 @@ class EORunner(ABC):
         None
 
         """
+        payload_dir = AnyPath.cast(payload_file).dirname()
         payload = file_utils.load_yaml_file(payload_file)
-        self.run(payload)
+        self.run(payload, payload_dir)
 
-    def run(
-        self,
-        payload: dict[str, Any],
-    ) -> None:
+    def run(self, payload: dict[str, Any], payload_dir: Optional[AnyPath] = None) -> None:
         """Generic method that apply the algorithm of the processing unit
         from the payload and write the result product.
 
         Parameters
         ----------
+        payload_dir : directory of the payload
         payload: dict[str, Any]
             dict of metadata to find and run the processing unit, create the output product
             and write it.
@@ -187,7 +186,7 @@ class EORunner(ABC):
 
         self.logger.debug(f" >> {EORunner.run.__qualname__}")
         self.logger.info(f"CPM Version {__version__}")
-        parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
+        parsers_results = self.extract_from_payload_and_init_conf_logging(payload, payload_dir)
         # Temporary dictionary ?
         if EOConfiguration().get("triggering__create_temporary", True):
             temp_dir = EOTemporaryFolder().get()
@@ -218,8 +217,7 @@ class EORunner(ABC):
             time.sleep(EOConfiguration().triggering__wait_before_exit)
 
     def extract_from_payload_and_init_conf_logging(
-        self,
-        payload: dict[str, Any],
+        self, payload: dict[str, Any], payload_dir: Optional[AnyPath] = None
     ) -> ParsersResults:
         """Retrieve all the information from the given payload
 
@@ -236,6 +234,7 @@ class EORunner(ABC):
 
         Parameters
         ----------
+        payload_dir : directory of payload to solve relative path
         payload: dict[str, Any]
 
         Returns
@@ -247,6 +246,8 @@ class EORunner(ABC):
         # First search for dotenv in payload
         result = EOProcessParser(EOEnvVarsParser).parse(payload)
         dotenvs = result["dotenv"]
+        for a in dotenvs:
+            a.make_absolute(payload_dir)
         self._load_dotenvs(dotenvs)
 
         # resolve all env_vars in the payload
@@ -259,13 +260,13 @@ class EORunner(ABC):
         config = result["config"]
         # register the provided configuration files
         for conf in config:
-            EOConfiguration().load_file(conf)
+            EOConfiguration().load_file(conf.make_absolute(payload_dir))
         # secrets
         result = EOProcessParser(EOSecretConfParser).parse(payload)
         secret_files = result["secret"]
         # register the provided secret files
         for sec in secret_files:
-            EOConfiguration().load_secret_file(sec)
+            EOConfiguration().load_secret_file(sec.make_absolute(payload_dir))
         # load the general config
         result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
         general_config = result["general_configuration"]
@@ -378,7 +379,7 @@ class EORunner(ABC):
                     # Add to sys.path if not already present
                     if import_path not in sys.path:
                         self.logger.info(f"Adding {import_path} to sys.path for imports")
-                        sys.path.insert(0, import_path)
+                        sys.path.insert(0, import_path.path)
 
                 # Determine the name to use in the global namespace
                 module_name_in_globals = module.alias if module.alias else module.name

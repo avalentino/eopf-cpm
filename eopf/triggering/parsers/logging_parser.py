@@ -22,6 +22,7 @@ parser for the logging section of triggering file
 import os.path
 from typing import Any
 
+from eopf.common.file_utils import AnyPath
 from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
@@ -32,7 +33,7 @@ class EOLoggingConfParser(EOTriggeringKeyParser):
 
     KEY: str = "logging"
     OPTIONAL: bool = True
-    DEFAULT: list[str] = []
+    DEFAULT: list[AnyPath] = []
     LOAD_JSON: bool = False
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
@@ -40,7 +41,7 @@ class EOLoggingConfParser(EOTriggeringKeyParser):
             return self.DEFAULT, []
         if not isinstance(data_to_parse, str):
             return self.DEFAULT, [f"logging misconfigured, should be a str, but is {type(data_to_parse)}"]
-        return os.path.expandvars(data_to_parse), []
+        return AnyPath(os.path.expandvars(data_to_parse)), []
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> dict[str, Any]:
         data = super().parse(data_to_parse, **kwargs)

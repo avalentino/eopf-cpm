@@ -1403,5 +1403,5 @@
         "module": "l0.common.eopf_converters.S01L0",
         "class": "SplitByBurstAndSwath"
     },
-    "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing)"
+    "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)"
 }

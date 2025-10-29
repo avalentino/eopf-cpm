@@ -460,7 +460,7 @@ class ToProcessingHistoryS01L0(ToProcessingHistoryS01):
     """Extract processing history from legacy S01 products"""
 
     name = "to_processing_history_s01l0"
-    _safe_namespace = "s01"
+    _safe_namespace = "s0"
 
 
 class ToProcessingHistoryS03(ToProcessingHistory):

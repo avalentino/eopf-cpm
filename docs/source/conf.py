@@ -63,17 +63,24 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
     "sphinx.ext.autodoc",
-    "sphinx_togglebutton",
-    "sphinx_inline_tabs",
-    "sphinx_panels",
-    "jupyter_sphinx",
-    "nbsphinx",
+    "myst_nb",
     "sphinxcontrib.spelling",
     "sphinxcontrib.plantuml",
     "sphinx_copybutton",
 ]
 
-latex_engine = "xelatex"
+if not tags.has("latex"):  # noqa: F821
+    extensions += [
+        "sphinx_togglebutton",
+        "sphinx_inline_tabs",
+        "sphinx_panels",
+        "jupyter_sphinx",
+        "nbsphinx",
+    ]
+highlight_language = "bash"
+pygments_style = "friendly"
+
+latex_engine = "xelatex"  # or "lualatex"
 
 latex_elements = {
     "preamble": r"""
@@ -83,6 +90,26 @@ latex_elements = {
 \setmonofont{DejaVu Sans Mono}
 """,
 }
+
+latex_documents = [
+    ("index", "eopf-cpm.tex", "CPM Documentation", "ESA", "manual"),
+]
+
+
+# Jupyter notebooks options
+# MyST markdown features
+myst_enable_extensions = ["colon_fence", "dollarmath", "amsmath", "deflist"]
+
+# Execute notebooks automatically during build
+nb_execution_mode = "auto"
+
+# Safe output for LaTeX
+nb_mime_priority_overrides = [
+    ("latex", "application/vnd.jupyter.stderr", 0),
+    ("latex", "text/plain", 10),
+]
+
+
 source_suffix = [".rst", ".md"]
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]
@@ -92,6 +119,8 @@ templates_path = ["_templates"]
 # This pattern also affects html_static_path and html_extra_path.
 # exclude_patterns = []
 exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates"]
+if tags.has("latex"):  # noqa: F821
+    exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates", "api/*"]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -183,7 +212,7 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # Sphinx variables for .rst files
 
 version = __version__  # eop-cpm version
-release = "2.5.2"
+release = "2.6.2"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

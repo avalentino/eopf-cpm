@@ -60,6 +60,7 @@ from eopf.computing.abstract import (
     MappingAuxiliary,
     MappingDataType,
 )
+from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_cluster_monitor import (
     ClusterState,
@@ -190,6 +191,8 @@ class WorkFlowUnitDescription:
 
     active: bool
     """ Is the unit activated """
+    mode: str
+    """ Mode of the processing unit """
     processing_unit: EOProcessingUnit
     """Wrapped EOProcessingUnit"""
     inputs: dict[str, str]
@@ -293,7 +296,10 @@ class EOProcessorWorkFlow:
                 break
             # create the list of adfs that will be requested in io section
             for adf_name, adf_id in workflow_unit.adfs.items():
-                if adf_name in workflow_unit.processing_unit.get_mandatory_adf_list(**workflow_unit.parameters):
+                if any(
+                    re.fullmatch(p, adf_name)
+                    for p in workflow_unit.processing_unit.get_mandatory_adf_list(**workflow_unit.parameters)
+                ):
                     self._requested_io_adfs[adf_id] = self._requested_io_adfs.get(adf_id, [])
                     self._requested_io_adfs[adf_id].append(f"{workflow_unit.identifier}.{adf_name}")
             # create the list of outputs that will be provided
@@ -361,8 +367,11 @@ class EOProcessorWorkFlow:
                     )
             return
         # create the list of products that will be requested in io section
-        if unit_input_name in workflow_unit.processing_unit.get_mandatory_input_list(
-            **workflow_unit.parameters,
+        if any(
+            re.fullmatch(p, unit_input_name)
+            for p in workflow_unit.processing_unit.get_mandatory_input_list(
+                **workflow_unit.parameters,
+            )
         ):
             self._requested_io_inputs[input_product_id] = self._requested_io_inputs.get(
                 input_product_id,
@@ -387,20 +396,29 @@ class EOProcessorWorkFlow:
             punits_indices[workflow_unit.identifier] = index
             indexed_unit_workflow[index] = workflow_unit
             index += 1
-            mandatory_input_list = workflow_unit.processing_unit.get_mandatory_input_list(
-                **workflow_unit.parameters,
-            )
-            if not all(elem in workflow_unit.inputs.keys() for elem in mandatory_input_list):
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory input for {workflow_unit.identifier} : {mandatory_input_list}",
+
+            try:
+                validate_input_keys(
+                    workflow_unit.processing_unit.processing_model(),
+                    list(workflow_unit.inputs.keys()),
+                    mode=workflow_unit.parameters.get("mode", None),
                 )
-            mandatory_adf_list = workflow_unit.processing_unit.get_mandatory_adf_list(
-                **workflow_unit.parameters,
-            )
-            if not all(elem in workflow_unit.adfs.keys() for elem in mandatory_adf_list):
+            except (ValueError, KeyError) as e:
                 raise TriggerInvalidWorkflow(
-                    f"Missing mandatory adf input for {workflow_unit.identifier} : {mandatory_adf_list}",
+                    f"Missing mandatory input for {workflow_unit.identifier}",
+                ) from e
+
+            try:
+                validate_adf_keys(
+                    workflow_unit.processing_unit.processing_model(),
+                    list(workflow_unit.adfs.keys()),
+                    mode=workflow_unit.parameters.get("mode", None),
                 )
+            except (ValueError, KeyError) as e:
+                raise TriggerInvalidWorkflow(
+                    f"Missing mandatory adf for {workflow_unit.identifier}",
+                ) from e
+
             for output in workflow_unit.outputs.items():
                 output_of_units_dict.setdefault(output[1], [])
                 output_of_units_dict[output[1]].append(workflow_unit.identifier)
@@ -798,10 +816,10 @@ class EOProcessorWorkFlow:
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
         )
         if not validate or not unit_description.validate:
-            unit_outputs = unit_description.processing_unit.run_validating(
+            unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
                 adfs=unit_adfs,
-                validation_mode=ValidationMode.NONE,
+                mode=unit_description.mode,
                 **unit_description.parameters,
             )
         else:
@@ -809,6 +827,7 @@ class EOProcessorWorkFlow:
                 inputs=unit_inputs,
                 adfs=unit_adfs,
                 validation_mode=validation_mode,
+                mode=unit_description.mode,
                 **unit_description.parameters,
             )
         if not isinstance(unit_outputs, dict):

@@ -24,7 +24,7 @@ import os
 import re
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
-from typing import Any, MutableMapping, Self, Tuple, Union, cast
+from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast
 
 import fsspec
 import s3fs
@@ -148,7 +148,6 @@ class AnyPath:
             path = self._init_zip_fs(path)
 
         elif protocol == "local":
-            path = make_path_posix(path)
             # remove redundant // or /./
             path = os.path.normpath(path)
 
@@ -307,11 +306,12 @@ class AnyPath:
         return Path(self.path).name
 
     @property
-    def absolute(self) -> str:
+    def absolute(self) -> Self:
         """
-        Return the path basename
+        Return the path resolved
         """
-        return str(Path(self.path).resolve())
+        out = self.copy()
+        return out.make_absolute()
 
     def dirname(self) -> Self:
         """
@@ -371,6 +371,36 @@ class AnyPath:
         out._parent = self._parent
         out._tmp_dir = self._tmp_dir
         return out
+
+    def make_absolute(self, reference: Optional["AnyPath"] = None) -> Self:
+        """
+        Make the path absolute to the given reference
+        If reference is file takes the dirname of it
+
+        Warnings
+        ---------
+        For other filesystems than local file the behaviour can be hazardous
+
+
+        Parameters
+        ----------
+        reference : reference folder/file to resolve relative files
+
+        Returns
+        -------
+        Absolute anypath using reference if input is relative
+        """
+        if not self.islocal():
+            return self
+        path_abs = Path(self._path)
+        if not path_abs.is_absolute():
+            if reference is None:
+                path_abs = make_path_posix(path_abs)
+            else:
+                path_abs = Path(reference.path) / path_abs
+
+        self._path = os.path.normpath(str(path_abs))
+        return self
 
     def rm(self, recursive: bool = False) -> None:
         """
@@ -545,14 +575,14 @@ class AnyPath:
         return output
         # ~ return [AnyPath(item, parent=self) for item in self._fs.glob(self._join(self._path, pattern))]
 
-    def open(self, mode: str = "rb") -> Any:
+    def open(self, mode: str = "rb", **kwargs: Any) -> Any:
         """
         Open the given path
 
         :param mode: Opening mode, like 'rb', 'w', ...
         :return: file-like object, suitable for 'with' block
         """
-        return self._fs.open(self._path, mode=mode)
+        return self._fs.open(self._path, mode=mode, **kwargs)
 
     def cat(self) -> bytes:
         """

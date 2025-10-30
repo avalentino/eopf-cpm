@@ -124,7 +124,7 @@
         "eopf_category": "Text(eocontainer)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)",
+        "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)",
         "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
@@ -606,7 +606,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "coarse time"
+                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -628,7 +628,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "fine time"
+                            "The Fine Time represents the subsecond time stamp of the Space Packet."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -650,7 +650,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "synchronisation marker"
+                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -672,7 +672,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",

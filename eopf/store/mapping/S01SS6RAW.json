@@ -124,7 +124,7 @@
         "eopf_category": "Text(eocontainer)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)",
+        "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)",
         "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
@@ -307,9 +307,6 @@
             "numberOfQuads/signalType=noise:(520,536)": [
                 "{{subproduct_anc_name}}/conditions/noise/radar_sample_count_service"
             ],
-            "annot.CRCFlag/signalType=noise:(176,184)": [
-                "{{subproduct_anc_name}}/conditions/noise/crc_flag"
-            ],
             "packetVersionNumber/signalType=calibration:(0,3)": [
                 "{{subproduct_anc_name}}/conditions/calibration/packet_version"
             ],
@@ -439,9 +436,6 @@
             "numberOfQuads/signalType=calibration:(520,536)": [
                 "{{subproduct_anc_name}}/conditions/calibration/radar_sample_count_service"
             ],
-            "annot.CRCFlag/signalType=calibration:(176,184)": [
-                "{{subproduct_anc_name}}/conditions/calibration/crc_flag"
-            ],
             "packetVersionNumber/signalType=echo:(0,3)": [
                 "{{subproduct_anc_name}}/conditions/echo/packet_version"
             ],
@@ -564,9 +558,6 @@
             ],
             "swathNumber/signalType=echo:(512,520)": [
                 "{{subproduct_anc_name}}/conditions/echo/swath_number"
-            ],
-            "annot.CRCFlag/signalType=echo:(176,184)": [
-                "{{subproduct_anc_name}}/conditions/echo/crc_flag"
             ]
         },
         "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
@@ -1083,7 +1074,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "coarse time"
+                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1105,7 +1096,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "fine time"
+                            "The Fine Time represents the subsecond time stamp of the Space Packet."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1127,7 +1118,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "synchronisation marker"
+                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1149,7 +1140,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1844,28 +1835,6 @@
             }
         },
         {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*-annot\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "crc_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/crc_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "crc error flag indicating detection of crc error in packet"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "annot.CRCFlag/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_version",
                 "source_path": "{{product_path}}",
@@ -2051,7 +2020,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "coarse time"
+                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2073,7 +2042,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "fine time"
+                            "The Fine Time represents the subsecond time stamp of the Space Packet."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2095,7 +2064,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "synchronisation marker"
+                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2117,7 +2086,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2812,28 +2781,6 @@
             }
         },
         {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*-annot\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "crc_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/crc_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "crc error flag indicating detection of crc error in packet"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "annot.CRCFlag/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_version",
                 "source_path": "{{product_path}}",
@@ -3019,7 +2966,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "coarse time"
+                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3041,7 +2988,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "fine time"
+                            "The Fine Time represents the subsecond time stamp of the Space Packet."
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3063,7 +3010,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "synchronisation marker"
+                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3085,7 +3032,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3776,28 +3723,6 @@
                     ]
                 },
                 "local_path": "numberOfQuads/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*-annot\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "crc_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/crc_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "crc error flag indicating detection of crc error in packet"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "annot.CRCFlag/signalType=echo",
                 "coords_namespace": "{{polarization}}_echo"
             }
         }

@@ -17,6 +17,7 @@ import os
 import os.path as osp
 import platform
 import shutil
+from pathlib import Path
 
 import kerchunk
 import pytest
@@ -576,7 +577,7 @@ def test_any_path_relpath(base, path, relpath):
         ("foo/bar", "./file.txt", "foo/bar/file.txt"),
         ("foo", "/foo/bar/file.txt", "/foo/bar/file.txt"),
         ("/foo/bar/", "../file.txt", "/foo/file.txt"),
-        (None, "../file.txt", "/foo/file.txt"),
+        (None, "../file.txt", str(Path(os.path.join(os.getcwd(), "../file.txt")).resolve())),
     ],
 )
 def test_any_path_make_absolute(ref, path, abspath):

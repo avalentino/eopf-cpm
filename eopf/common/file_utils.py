@@ -23,7 +23,7 @@ import json
 import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
-from typing import Any, MutableMapping, Self, Tuple, Union, cast, Optional
+from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast
 
 import fsspec
 import s3fs
@@ -395,8 +395,6 @@ class AnyPath:
         if not path_abs.is_absolute():
             if reference is None:
                 path_abs = make_path_posix(path_abs)
-            elif reference.isdir():
-                path_abs = Path(reference.dirname().path) / path_abs
             else:
                 path_abs = Path(reference.path) / path_abs
 
@@ -576,14 +574,14 @@ class AnyPath:
         return output
         # ~ return [AnyPath(item, parent=self) for item in self._fs.glob(self._join(self._path, pattern))]
 
-    def open(self, mode: str = "rb") -> Any:
+    def open(self, mode: str = "rb", **kwargs: Any) -> Any:
         """
         Open the given path
 
         :param mode: Opening mode, like 'rb', 'w', ...
         :return: file-like object, suitable for 'with' block
         """
-        return self._fs.open(self._path, mode=mode)
+        return self._fs.open(self._path, mode=mode, **kwargs)
 
     def cat(self) -> bytes:
         """

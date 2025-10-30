@@ -19,6 +19,7 @@ import time
 import traceback
 from contextlib import nullcontext
 from multiprocessing import Process
+from typing import Optional
 from unittest import mock
 
 import pytest
@@ -125,6 +126,29 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
+def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
+    data = run_cli_trigger(TRIGGER_YAML_RELATIVE_FILLED[0], args, TRIGGER_YAML_RELATIVE_FILLED[1])
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"]).make_absolute(
+        AnyPath.cast(TRIGGER_YAML_RELATIVE_FILLED[1]),
+    )
+    assert output_breakpoing.exists()
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load("test")
+                    assert "measurements" in loaded_prod
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "args, match_output",
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
+)
 def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args)
 
@@ -142,7 +166,7 @@ def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_out
                     assert "measurements" in loaded_prod
 
 
-def run_cli_trigger(yaml_file, args):
+def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     runner = CliRunner()
     with mock.patch(
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
@@ -161,12 +185,24 @@ def run_cli_trigger(yaml_file, args):
     with open(yaml_file) as f:
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
+    print(output_product)
+    if used_output_dir is not None:
+        output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"]).make_absolute(
+            AnyPath.cast(used_output_dir),
+        )
+        print(output_product)
+        print(AnyPath.cast(used_output_dir))
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
     output_product.rm(recursive=True)
-    outputs_product = AnyPath.cast(data["I/O"]["output_products"][1]["path"])
+    if used_output_dir is not None:
+        outputs_product = AnyPath.cast(data["I/O"]["output_products"][1]["path"]).make_absolute(
+            AnyPath.cast(used_output_dir),
+        )
+    else:
+        outputs_product = AnyPath.cast(data["I/O"]["output_products"][1]["path"])
     assert outputs_product.exists()
     print(outputs_product.glob("*zarr"))
     assert len(outputs_product.glob("*zarr")) == 2
@@ -462,7 +498,7 @@ def test_extract_payload(trigger_class, payload):
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         store_class = product.store_class
         assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
-        assert product.path == input_product_data.get("path")
+        assert product.make_absolute().path == AnyPath.cast(input_product_data.get("path")).make_absolute()
         assert product.store_params == parse_store_params(input_product_data.get("store_params", {}))
 
     output_product_data = payload["I/O"].get("output_products")

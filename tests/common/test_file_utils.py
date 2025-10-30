@@ -17,6 +17,7 @@ import os
 import os.path as osp
 import platform
 import shutil
+from pathlib import Path
 
 import kerchunk
 import pytest
@@ -486,7 +487,7 @@ def test_any_path_glob_remote():
         ("foo/bar/", "bar"),
         ("foo/some_archive.zip", "some_archive.zip"),
         ("/", ""),
-        (".", osp.basename(os.getcwd())),
+        (".", ""),
         ("s3://foo/bar", "bar"),
     ],
     ids=["dir", "trailing_slash", "zip", "root", "dot", "s3_dir"],
@@ -567,6 +568,26 @@ def test_any_path_relpath(base, path, relpath):
     current = AnyPath(path)
 
     assert os.path.normpath(current.relpath(root)) == os.path.normpath(relpath)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "ref, path, abspath",
+    [
+        ("foo/bar", "./file.txt", "foo/bar/file.txt"),
+        ("foo", "/foo/bar/file.txt", "/foo/bar/file.txt"),
+        ("/foo/bar/", "../file.txt", "/foo/file.txt"),
+        (None, "../file.txt", str(Path(os.path.join(os.getcwd(), "../file.txt")).resolve())),
+    ],
+)
+def test_any_path_make_absolute(ref, path, abspath):
+    """
+    Unit test for AnyPath.make_absolute()
+    """
+    ref_any = AnyPath(ref) if ref is not None else None
+    current = AnyPath(path)
+
+    assert current.make_absolute(ref_any).path == abspath
 
 
 @pytest.mark.unit
@@ -668,10 +689,10 @@ def test_any_path_dirname(EMBEDED_TEST_DATA_FOLDER):
         path_c._path = "/"
     assert dir_c.path == path_c.path
 
-    dir_d = path_d.dirname()
+    dir_d = path_d.dirname().absolute
     dir_dir_d = dir_d.dirname()
-    assert os.path.normpath(dir_d.path) == os.path.normpath(cwd)
-    assert os.path.normpath(dir_dir_d.path) == os.path.normpath(osp.dirname(cwd))
+    assert dir_d.absolute.path == os.path.normpath(cwd)
+    assert dir_dir_d.absolute.path == os.path.normpath(osp.dirname(cwd))
 
     # Zip filesystem
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")

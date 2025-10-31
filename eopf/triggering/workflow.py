@@ -33,7 +33,7 @@ from zarr.errors import GroupNotFoundError
 
 from eopf import EOConfiguration, EOContainer, EOProduct, EOZarrStore, OpeningMode
 from eopf.common import dtree_utils
-from eopf.common.dtree_utils import open_datatree
+from eopf.common.dtree_utils import open_datatree, open_eop_datatree
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
@@ -979,6 +979,7 @@ class EOProcessorWorkFlow:
                 EOStoreInvalidPathError,
                 TriggerInvalidWorkflow,
                 GroupNotFoundError,
+                KeyError,  # from .zmetadata missing on xarray.open_datatree
             ) as err:
                 if product_id in self._requested_io_inputs:
                     raise TriggerInvalidWorkflow(
@@ -1048,7 +1049,10 @@ class EOProcessorWorkFlow:
         self._logger.debug(f"Datatree flag : {bool(EOConfiguration().triggering__use_datatree)}")
         if bool(EOConfiguration().triggering__use_datatree):
             if store_class == EOZarrStore:
-                product: DataType = open_datatree(product_anypath, product_id, chunks="auto")
+                if bool(EOConfiguration().triggering__use_datatree_xarray):
+                    product: DataType = open_datatree(product_anypath, product_id, chunks="auto", **store_params)
+                else:
+                    product = open_eop_datatree(product_anypath, product_id, chunks="auto", **store_params)
             else:
                 tmp_product: EOProduct | EOContainer = (
                     store_class(url=product_anypath)

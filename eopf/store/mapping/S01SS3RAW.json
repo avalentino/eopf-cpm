@@ -602,6 +602,16 @@
     },
     "data_mapping": [
         {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "target_path": "attrs:/:stac_discovery",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -3730,5 +3740,6 @@
     "finalize_function": {
         "module": "l0.common.eopf_converters.S01L0",
         "class": "ExtractNoiseFromEcho"
-    }
+    },
+    "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)"
 }

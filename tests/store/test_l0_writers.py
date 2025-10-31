@@ -54,9 +54,6 @@ def test_s3_l0_writers(OUTPUT_DIR):
                 },
             )
             return isp
-        if key == "/conditions/annot":
-            data = numpy.full((39477, 30), fill_value=1, dtype=numpy.uint8)
-            return EOVariable(data=data)
 
         return EOVariable(data=numpy.full(1, fill_value=1, dtype=uint8))
 
@@ -113,7 +110,6 @@ def test_s3_l0_writers(OUTPUT_DIR):
             },
         ),
     ):
-        breakpoint()
         product = EOProduct(name="")
         L0Writers.S3L0Writer(product, os.path.join(OUTPUT_DIR, "S3_L0.SAFE"))
 

@@ -47,6 +47,14 @@ def recursive_copy_attrs_to_products(eoboject: EOContainer | EOProduct, referenc
 
 
 class L0GenericSafeFinalize(EOSafeFinalize):
+    """
+    This finalizer copy top container attrs to sub container or products recursively.
+    If an attribute is already present in children, we do not replace it because we consider it has been set volountary
+    before, for example by mapping.
+    Exception for processing_history, stac_discovery, other_metadata and properties: in this case, we complete dicts
+    with new values.
+    """
+
     def finalize_container(
         self,
         container: EOContainer,

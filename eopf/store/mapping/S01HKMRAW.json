@@ -24,22 +24,7 @@
             "var_bytearray": "var_bytearray",
             "bytearray": "bytearray"
         },
-        "annotation_mapping": {
-            "bool": "bool",
-            "scalar_bool": "s_bool",
-            "uint8": "uint8",
-            "scalar_uint8": "s_uint8",
-            "uint16": "uint16",
-            "scalar_uint16": "s_uint16",
-            "uint32": "uint32",
-            "scalar_uint32": "s_uint32",
-            "uint64": "uint64",
-            "scalar_uint64": "s_uint64",
-            "double": "double",
-            "var_bytearray": "var_bytearray",
-            "bytearray": "bytearray"
-        },
-        "accessor_config_l0": {
+        "accessor_config": {
             "product_type": "S01HKMRAW",
             "packet_fixed_length": 1912
         }
@@ -108,7 +93,6 @@
         "eopf_category": "Text(eoproduct)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)",
         "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
@@ -161,6 +145,16 @@
     },
     "data_mapping": [
         {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "target_path": "attrs:/:stac_discovery",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -198,7 +192,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "measurements/transfer_frames",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -218,7 +212,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/transfer_frame_version_number",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -237,7 +231,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/spacecraft_id",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -256,7 +250,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/virtual_channel_id",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -275,7 +269,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/virtual_channel_frame_count",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -294,7 +288,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/replay_flag",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -313,7 +307,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/reserved_spare_flags",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -332,7 +326,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/frame_header_error_control",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -351,7 +345,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "target_path": "conditions/m_pdu_headers",
             "accessor_id": "L0Accessor",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
                     "long_name": [
@@ -365,5 +359,6 @@
             },
             "local_path": "mpduHeader"
         }
-    ]
+    ],
+    "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)"
 }

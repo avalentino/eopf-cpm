@@ -24,22 +24,7 @@
             "var_bytearray": "var_bytearray",
             "bytearray": "bytearray"
         },
-        "annotation_mapping": {
-            "bool": "bool",
-            "scalar_bool": "s_bool",
-            "uint8": "uint8",
-            "scalar_uint8": "s_uint8",
-            "uint16": "uint16",
-            "scalar_uint16": "s_uint16",
-            "uint32": "uint32",
-            "scalar_uint32": "s_uint32",
-            "uint64": "uint64",
-            "scalar_uint64": "s_uint64",
-            "double": "double",
-            "var_bytearray": "var_bytearray",
-            "bytearray": "bytearray"
-        },
-        "accessor_config_l0": {
+        "accessor_config": {
             "signalType": {
                 "echo": 0,
                 "noise": 1,
@@ -54,7 +39,7 @@
             },
             "product_type": "S01SIWRAW"
         },
-        "accessor_config_l0_annot": {
+        "accessor_config_annot": {
             "packet_fixed_length": 26,
             "product_type": "S01SIWRAW"
         }
@@ -392,7 +377,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "coords:{{polarization}}:sensing_time",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -413,7 +398,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/measurements/isp",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -436,7 +421,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/packet_version",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -458,7 +443,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/packet_type",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -480,7 +465,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/header_flag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -502,7 +487,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/packet_category",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -524,7 +509,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/application_process_identifier",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -546,7 +531,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/sequence_flag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -568,7 +553,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/packet_sequence_count",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -590,7 +575,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/packet_data_length",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -612,7 +597,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/coarse_time",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -634,7 +619,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/fine_time",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -656,7 +641,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/synchronisation_marker",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -678,7 +663,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/datatake_id",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -700,7 +685,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/ecc_number",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -722,7 +707,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/test_mode",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -744,7 +729,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/rx_channel_id",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -766,7 +751,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/instrument_configuration_id",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -788,7 +773,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/sub_commutated_ancillary_data_word_index",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -810,7 +795,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/sub_commutated_ancillary_data_word",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -832,7 +817,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/space_packet_count",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -854,7 +839,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/mode_pri_count",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -876,7 +861,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/error_flag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -898,7 +883,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/baq_mode",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -920,7 +905,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/baq_block_length",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -942,7 +927,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/range_decimation",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -964,7 +949,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/rx_gain",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -986,7 +971,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/tx_pulse_ramp_rate",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1008,7 +993,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/tx_pulse_start_frequency",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1030,7 +1015,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/tx_pulse_length",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1052,7 +1037,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/rank",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1074,7 +1059,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/pulse_repetition_interval",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1096,7 +1081,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/sampling_window_start_time",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1118,7 +1103,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/sampling_window_length",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1140,7 +1125,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/ssbflag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1162,7 +1147,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/polarisation",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1184,7 +1169,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/temperature_compensation",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1206,7 +1191,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/elevation_and_cal_beam_address",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1228,7 +1213,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/beam_address",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1250,7 +1235,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/calibration_mode",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1272,7 +1257,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/tx_pulse_number",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1294,7 +1279,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/signal_type",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1316,7 +1301,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/swap_flag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1338,7 +1323,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/swath_number",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1360,7 +1345,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/radar_sample_count_service",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
@@ -1382,7 +1367,7 @@
                 "source_path": "{{product_path}}",
                 "target_path": "{{product_name}}/conditions/crc_flag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_l0_annot]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_annot]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [

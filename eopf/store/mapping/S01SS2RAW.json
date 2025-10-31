@@ -212,12 +212,6 @@
             "instrumentConfigurationID/signalType=noise:(176,208)": [
                 "{{subproduct_anc_name}}/conditions/noise/instrument_configuration_id"
             ],
-            "dataWordIndex/signalType=noise:(208,216)": [
-                "{{subproduct_anc_name}}/conditions/noise/sub_commutated_ancillary_data_word_index"
-            ],
-            "dataWord/signalType=noise:(216,232)": [
-                "{{subproduct_anc_name}}/conditions/noise/sub_commutated_ancillary_data_word"
-            ],
             "spacePacketCount/signalType=noise:(232,264)": [
                 "{{subproduct_anc_name}}/conditions/noise/space_packet_count"
             ],
@@ -261,7 +255,7 @@
                 "{{subproduct_anc_name}}/conditions/noise/sampling_window_length"
             ],
             "ssbFlag/signalType=noise:(472,473)": [
-                "{{subproduct_anc_name}}/conditions/noise/ssbflag"
+                "{{subproduct_anc_name}}/conditions/noise/sas_ssb_data_field"
             ],
             "polarisation/signalType=noise:(473,476)": [
                 "{{subproduct_anc_name}}/conditions/noise/polarisation"
@@ -270,10 +264,10 @@
                 "{{subproduct_anc_name}}/conditions/noise/temperature_compensation"
             ],
             "elevationBeamAddress/signalType=noise:(480,484)": [
-                "{{subproduct_anc_name}}/conditions/noise/elevation_and_cal_beam_address"
+                "{{subproduct_anc_name}}/conditions/noise/elevation_beam_address"
             ],
             "beamAddress/signalType=noise:(486,496)": [
-                "{{subproduct_anc_name}}/conditions/noise/beam_address"
+                "{{subproduct_anc_name}}/conditions/noise/azimuth_beam_address"
             ],
             "calMode/signalType=noise:(496,498)": [
                 "{{subproduct_anc_name}}/conditions/noise/calibration_mode"
@@ -341,12 +335,6 @@
             "instrumentConfigurationID/signalType=calibration:(176,208)": [
                 "{{subproduct_anc_name}}/conditions/calibration/instrument_configuration_id"
             ],
-            "dataWordIndex/signalType=calibration:(208,216)": [
-                "{{subproduct_anc_name}}/conditions/calibration/sub_commutated_ancillary_data_word_index"
-            ],
-            "dataWord/signalType=calibration:(216,232)": [
-                "{{subproduct_anc_name}}/conditions/calibration/sub_commutated_ancillary_data_word"
-            ],
             "spacePacketCount/signalType=calibration:(232,264)": [
                 "{{subproduct_anc_name}}/conditions/calibration/space_packet_count"
             ],
@@ -390,7 +378,7 @@
                 "{{subproduct_anc_name}}/conditions/calibration/sampling_window_length"
             ],
             "ssbFlag/signalType=calibration:(472,473)": [
-                "{{subproduct_anc_name}}/conditions/calibration/ssbflag"
+                "{{subproduct_anc_name}}/conditions/calibration/sas_ssb_data_field"
             ],
             "polarisation/signalType=calibration:(473,476)": [
                 "{{subproduct_anc_name}}/conditions/calibration/polarisation"
@@ -399,10 +387,10 @@
                 "{{subproduct_anc_name}}/conditions/calibration/temperature_compensation"
             ],
             "elevationBeamAddress/signalType=calibration:(480,484)": [
-                "{{subproduct_anc_name}}/conditions/calibration/elevation_and_cal_beam_address"
+                "{{subproduct_anc_name}}/conditions/calibration/elevation_beam_address"
             ],
             "beamAddress/signalType=calibration:(486,496)": [
-                "{{subproduct_anc_name}}/conditions/calibration/beam_address"
+                "{{subproduct_anc_name}}/conditions/calibration/azimuth_beam_address"
             ],
             "calMode/signalType=calibration:(496,498)": [
                 "{{subproduct_anc_name}}/conditions/calibration/calibration_mode"
@@ -467,12 +455,6 @@
             "instrumentConfigurationID/signalType=echo:(176,208)": [
                 "{{subproduct_anc_name}}/conditions/echo/instrument_configuration_id"
             ],
-            "dataWordIndex/signalType=echo:(208,216)": [
-                "{{subproduct_anc_name}}/conditions/echo/sub_commutated_ancillary_data_word_index"
-            ],
-            "dataWord/signalType=echo:(216,232)": [
-                "{{subproduct_anc_name}}/conditions/echo/sub_commutated_ancillary_data_word"
-            ],
             "spacePacketCount/signalType=echo:(232,264)": [
                 "{{subproduct_anc_name}}/conditions/echo/space_packet_count"
             ],
@@ -516,7 +498,7 @@
                 "{{subproduct_anc_name}}/conditions/echo/sampling_window_length"
             ],
             "ssbFlag/signalType=echo:(472,473)": [
-                "{{subproduct_anc_name}}/conditions/echo/ssbflag"
+                "{{subproduct_anc_name}}/conditions/echo/sas_ssb_data_field"
             ],
             "polarisation/signalType=echo:(473,476)": [
                 "{{subproduct_anc_name}}/conditions/echo/polarisation"
@@ -525,10 +507,10 @@
                 "{{subproduct_anc_name}}/conditions/echo/temperature_compensation"
             ],
             "elevationBeamAddress/signalType=echo:(480,484)": [
-                "{{subproduct_anc_name}}/conditions/echo/elevation_and_cal_beam_address"
+                "{{subproduct_anc_name}}/conditions/echo/elevation_beam_address"
             ],
             "beamAddress/signalType=echo:(486,496)": [
-                "{{subproduct_anc_name}}/conditions/echo/beam_address"
+                "{{subproduct_anc_name}}/conditions/echo/azimuth_beam_address"
             ],
             "calMode/signalType=echo:(496,498)": [
                 "{{subproduct_anc_name}}/conditions/echo/calibration_mode"
@@ -1238,50 +1220,6 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sub_commutated_ancillary_data_word_index",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/sub_commutated_ancillary_data_word_index",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "data word index"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataWordIndex/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sub_commutated_ancillary_data_word",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/sub_commutated_ancillary_data_word",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "data word"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataWord/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "space_packet_count",
                 "source_path": "{{product_path}}",
                 "target_path": "{{subproduct_anc_name}}/conditions/noise/space_packet_count",
@@ -1590,9 +1528,9 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "ssbflag",
+                "short_name": "sas_ssb_data_field",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/ssbflag",
+                "target_path": "{{subproduct_anc_name}}/conditions/noise/sas_ssb_data_field",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
@@ -1656,15 +1594,15 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "elevation_and_cal_beam_address",
+                "short_name": "elevation_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/elevation_and_cal_beam_address",
+                "target_path": "{{subproduct_anc_name}}/conditions/noise/elevation_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "elevation and cal beam address"
+                            "elevation beam address"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1678,15 +1616,15 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "beam_address",
+                "short_name": "azimuth_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/beam_address",
+                "target_path": "{{subproduct_anc_name}}/conditions/noise/azimuth_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "beam address"
+                            "azimuth beam address"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2184,50 +2122,6 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sub_commutated_ancillary_data_word_index",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sub_commutated_ancillary_data_word_index",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "data word index"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataWordIndex/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sub_commutated_ancillary_data_word",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sub_commutated_ancillary_data_word",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "data word"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataWord/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "space_packet_count",
                 "source_path": "{{product_path}}",
                 "target_path": "{{subproduct_anc_name}}/conditions/calibration/space_packet_count",
@@ -2536,9 +2430,9 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "ssbflag",
+                "short_name": "sas_ssb_data_field",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/ssbflag",
+                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sas_ssb_data_field",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
@@ -2602,15 +2496,15 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "elevation_and_cal_beam_address",
+                "short_name": "elevation_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/elevation_and_cal_beam_address",
+                "target_path": "{{subproduct_anc_name}}/conditions/calibration/elevation_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "elevation and cal beam address"
+                            "elevation beam address"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2624,15 +2518,15 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "beam_address",
+                "short_name": "azimuth_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/beam_address",
+                "target_path": "{{subproduct_anc_name}}/conditions/calibration/azimuth_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "beam address"
+                            "azimuth beam address"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3130,50 +3024,6 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sub_commutated_ancillary_data_word_index",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/sub_commutated_ancillary_data_word_index",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "data word index"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataWordIndex/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sub_commutated_ancillary_data_word",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/sub_commutated_ancillary_data_word",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "data word"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataWord/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "space_packet_count",
                 "source_path": "{{product_path}}",
                 "target_path": "{{subproduct_anc_name}}/conditions/echo/space_packet_count",
@@ -3482,9 +3332,9 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "ssbflag",
+                "short_name": "sas_ssb_data_field",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/ssbflag",
+                "target_path": "{{subproduct_anc_name}}/conditions/echo/sas_ssb_data_field",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
@@ -3548,15 +3398,15 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "elevation_and_cal_beam_address",
+                "short_name": "elevation_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/elevation_and_cal_beam_address",
+                "target_path": "{{subproduct_anc_name}}/conditions/echo/elevation_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "elevation and cal beam address"
+                            "elevation beam address"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3570,15 +3420,15 @@
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "beam_address",
+                "short_name": "azimuth_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/beam_address",
+                "target_path": "{{subproduct_anc_name}}/conditions/echo/azimuth_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
                         "long_name": [
-                            "beam address"
+                            "azimuth beam address"
                         ]
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",

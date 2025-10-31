@@ -115,6 +115,13 @@ EOConfiguration().register_requested_parameter(
 )
 
 EOConfiguration().register_requested_parameter(
+    "triggering__use_datatree_xarray",
+    True,
+    description="Use xarray.open_datatree directly to open dtree, otherwise iterate on zarr groups",
+)
+
+
+EOConfiguration().register_requested_parameter(
     "triggering__error_policy",
     "FAIL_FAST",
     description="Error handling policy : default to exit at first error",

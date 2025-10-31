@@ -74,7 +74,9 @@
             ],
             "processing:level": "Text(L0)",
             "product:type": "Text(S01GPSRAW)",
-            "instrument": "Text(gps)",
+            "instruments": [
+                "Text(gps)"
+            ],
             "constellation": "Text(sentinel-1)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)"

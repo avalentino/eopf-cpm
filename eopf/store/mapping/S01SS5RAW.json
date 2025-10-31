@@ -90,7 +90,9 @@
             ],
             "processing:level": "Text(L0)",
             "product:type": "Text(S01SS5RAW)",
-            "instrument": "Text(sar)",
+            "instruments": [
+                "Text(sar)"
+            ],
             "constellation": "Text(sentinel-1)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",

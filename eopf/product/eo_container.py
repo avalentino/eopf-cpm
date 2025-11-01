@@ -327,7 +327,7 @@ class EOContainer(EOObject):
         eoproduct_path = "/".join(eopath_parts[i:])
         sub_obj[eoproduct_path] = value
 
-    def _set_product_item(self, eopath_parts: tuple[str, ...], key: str, value: "EOContainer" | EOProduct) -> None:
+    def _set_product_item(self, eopath_parts: tuple[str, ...], key: str, value: "EOContainer | EOProduct") -> None:
         if len(eopath_parts) > 1:
             # recursively add the EOProduct/EOContainer
             sub_key = "/".join(eopath_parts[1:])

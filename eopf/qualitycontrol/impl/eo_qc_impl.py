@@ -478,6 +478,8 @@ class EOQCProductProcessingHistory(EOQC):
         if isinstance(eo_object, EOContainer):
             result = EOQCPartialCheckResult()
             for child_eoobj in eo_object:
-                result += self._check(eo_object[child_eoobj])
+                next_item = eo_object[child_eoobj]
+                if isinstance(next_item, (EOContainer, EOProduct)):
+                    result += self._check(next_item)
             return result
         raise ValueError("Only EOProduct or EOContainer allowed")

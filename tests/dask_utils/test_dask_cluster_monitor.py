@@ -18,7 +18,10 @@ import dask.array as da
 import pytest
 
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
-from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+from eopf.dask_utils.dask_cluster_monitor import (
+    ClusterState,
+    DaskClusterMonitor,
+)
 
 
 @pytest.fixture

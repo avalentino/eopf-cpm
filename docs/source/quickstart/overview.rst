@@ -7,9 +7,9 @@ What is eopf-cpm ?
 
 The **EOPF Core Python Modules (eopf-cpm)** is a Python library that provides all necessary tools to build satellite data
 processors: its first aim was to re-engineer the Level-0, Level-1 and Level-2 processors for instruments on board of the Copernicus
-Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions it but will then be extended to other missions/products. 
+Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions it but will then be extended to other missions/products.
 This library allows to implement the different
-processors in an homogeneous way, using generic structures (classes) that are used to represent products 
+processors in an homogeneous way, using generic structures (classes) that are used to represent products
 (data from satellites), to build the
 various blocks of a processor, etc. Also, this library allows the user to easily manipulate products and to implement and launch
 processors for these products.
@@ -65,7 +65,7 @@ Stores (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Provides convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`. For example, an
-`eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOStore that 
+`eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOStore that
 collects all necessary attributes/variables to write an EOProduct. One can see below a diagram showing the links between products and stores:
 
 .. figure:: ../_static/eoproduct_module.png
@@ -102,7 +102,7 @@ Each processor takes one or several EOProducts in input and produces one or seve
 EOPF triggering (:py:mod:`eopf.triggering`)
 """""""""""""""""""""""""""""""""""""""""""
 
-The triggering feature is the entry point for the user to launch a processor: it allows 
+The triggering feature is the entry point for the user to launch a processor: it allows
 to define the workflow to launch a processor such as defining the inputs, adding the eopf-cpm configuration (technical parameters, logging,
 ...), chaining the different blocks of the processor together, and finally launching the processor.
 
@@ -148,7 +148,7 @@ Let's now see a typical workflow using these components (steps shown in red on t
 - The user first provides the input product to be used (e.g. Sentinel-2 MSI product)
 
 - It then uses the right store to transform load its input product in eopf-cpm as an EOProduct. The store uses a mapping file
-  in order to map old variables into new ones that are used in the new product format. Thanks to the mapping file, the store 
+  in order to map old variables into new ones that are used in the new product format. Thanks to the mapping file, the store
   then calls the right accessors to get all necessary variables from different file formats (``zarr``, ``cog``, ``netcdf``,...).
 
 - Once all necessary accessors have been called, the store generates an :py:class:`~eopf.product.eo_product.EOProduct` which can be

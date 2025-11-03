@@ -18,6 +18,7 @@ auto_gc_plugin.py
 Dask worker plugin to trigger garbage collect
 
 """
+
 import gc
 from typing import TYPE_CHECKING, Any
 

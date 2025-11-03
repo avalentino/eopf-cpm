@@ -19,6 +19,7 @@ Workflow executor for the triggering
 
 
 """
+
 import gc
 import os.path
 import re
@@ -26,12 +27,28 @@ import time
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple, Type, cast
+from typing import (
+    Any,
+    Iterable,
+    List,
+    Mapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Type,
+    cast,
+)
 
 from xarray import DataTree
 from zarr.errors import GroupNotFoundError
 
-from eopf import EOConfiguration, EOContainer, EOProduct, EOZarrStore, OpeningMode
+from eopf import (
+    EOConfiguration,
+    EOContainer,
+    EOProduct,
+    EOZarrStore,
+    OpeningMode,
+)
 from eopf.common import dtree_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.file_utils import AnyPath
@@ -46,7 +63,10 @@ from eopf.computing.abstract import (
 )
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.dask_utils import DaskContext
-from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+from eopf.dask_utils.dask_cluster_monitor import (
+    ClusterState,
+    DaskClusterMonitor,
+)
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskMonitorCriticalError,
@@ -411,7 +431,6 @@ class EOProcessorWorkFlow:
         dask_context: DaskContext | None,
         eoqc: Optional[EOQCTriggeringConf],
     ) -> None:
-
         # Reset error policy
         self._init_error_policy()
         # If datatree option then deactivate validation
@@ -675,7 +694,7 @@ class EOProcessorWorkFlow:
                     )
                 else:
                     raise TriggerInvalidWorkflow(
-                        f"Output {output_name} contains invalid data : " f"{type(eo_data)} {type(current_output)}",
+                        f"Output {output_name} contains invalid data : {type(eo_data)} {type(current_output)}",
                     )
             return
         if isinstance(current_output, (EOProduct, EOContainer, DataTree)):
@@ -919,7 +938,7 @@ class EOProcessorWorkFlow:
             new_adf = AuxiliaryDataFile(name=adf_id, path=adf.path, store_params=adf.store_params)
             if not new_adf.path.exists() and adf_id in self._requested_io_adfs:
                 raise TriggerInvalidWorkflow(
-                    f"{adf_id} adf is requested for {self._requested_io_adfs[adf_id]}" f" but is not able to open it",
+                    f"{adf_id} adf is requested for {self._requested_io_adfs[adf_id]} but is not able to open it",
                 )
             io_interpreted_adf[adf_id] = new_adf
             self._logger.debug(f"Adding ADF : {new_adf} to the available list")
@@ -1238,7 +1257,7 @@ class EOProcessorWorkFlow:
         if not dirpath_anypath.exists():
             dirpath_anypath.mkdir()
         self._logger.info(
-            f"Writing Datatree {product_name} to {dirpath_anypath}/{product_name} " f"with params {store_params}",
+            f"Writing Datatree {product_name} to {dirpath_anypath}/{product_name} with params {store_params}",
         )
         dtree_utils.write_datatree(
             eo_data,

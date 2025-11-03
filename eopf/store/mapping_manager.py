@@ -18,6 +18,7 @@ mapping_manager.py
 mapping manager implementation
 
 """
+
 import copy
 import re
 from abc import ABC, abstractmethod
@@ -37,11 +38,13 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     MissingArgumentsMappingFormatterError,
 )
-from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
+from eopf.store.mapping_factory import (
+    EOPFAbstractMappingFactory,
+    EOPFMappingFactory,
+)
 
 
 class AbstractMappingFormatter(ABC):
-
     @abstractmethod
     def format(self, **kwargs: Any) -> Any:
         pass
@@ -456,7 +459,6 @@ class BurstFormatter(FindUnrollFormatter):
         product_burst_eo_obj_templates = []  # eo_obj_templates with products and bursts unrolled
 
         for product_eo_obj_template in product_eo_obj_templates:
-
             source_path = product_eo_obj_template["source_path"].partition(":")[0]
             product_name = re.match(SAFE_DATA_RE, source_path).groups()[0]  # type: ignore
             swath = product_name.split("-")[1].upper()

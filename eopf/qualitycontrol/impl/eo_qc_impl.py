@@ -47,7 +47,11 @@ from eopf.product.eo_product_validation import (
     is_valid_product,
 )
 from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
-from eopf.qualitycontrol.eo_qc import EOQC, EOQCCheckResult, EOQCPartialCheckResult
+from eopf.qualitycontrol.eo_qc import (
+    EOQC,
+    EOQCCheckResult,
+    EOQCPartialCheckResult,
+)
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 
@@ -116,7 +120,6 @@ class EOQCFormula(EOQC):
 
     # docstr-coverage: inherited
     def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         # Applying the formula
         result = bool(self.evaluator.evaluate(eo_object))
         if result:
@@ -344,8 +347,7 @@ class EOQCProductDataSize(EOQC):
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eo_object.name} datasize ({datasize}) "
-                f"is within range [{self.min},{self.max}]"
+                f"PASSED: The product {eo_object.name} datasize ({datasize}) is within range [{self.min},{self.max}]"
             )
         else:
             message = (
@@ -388,8 +390,7 @@ class EOQCProductAttrSize(EOQC):
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eo_object.name} attr size ({datasize}) "
-                f"is within range [{self.min},{self.max}]"
+                f"PASSED: The product {eo_object.name} attr size ({datasize}) is within range [{self.min},{self.max}]"
             )
         else:
             message = (
@@ -422,7 +423,6 @@ class EOQCProductProcessingHistory(EOQC):
 
     @staticmethod
     def _check_product_processing_history(eo_object: EOProduct) -> EOQCPartialCheckResult:
-
         product_status = EOQCPartialCheckResult()
         if PROCESSING_HISTORY_ATTR not in eo_object.attrs:
             message = f"FAILED : {PROCESSING_HISTORY_ATTR} is missing from EOProduct attributes: {eo_object.name}"
@@ -462,7 +462,7 @@ class EOQCProductProcessingHistory(EOQC):
                 if prev_entry_time > cur_entry_time:
                     message = (
                         f"FAILED : Not ascending time between current entry {entry[PROCESSING_HISTORY_TIME_FIELD]}"
-                        f" and previous entry {history_entries[index-1][PROCESSING_HISTORY_TIME_FIELD]}"
+                        f" and previous entry {history_entries[index - 1][PROCESSING_HISTORY_TIME_FIELD]}"
                         f"in {eo_object.name} history"
                     )
                     product_status += EOQCPartialCheckResult(status=False, message=message)

@@ -14,7 +14,7 @@
                     "spec": {
                         "variables": {
                             "/measurements/radiance/oa01_radiance": {
-                              "dtype": "float32"
+                                "dtype": "float32"
                             }
                         },
                         "attrs": {
@@ -26,9 +26,9 @@
                     "type": "container",
                     "min_occurs": 1,
                     "spec": {
-                      "container_type_regex": "S01.*",
-                      "sub_products": {},
-                      "sub_containers": {}
+                        "container_type_regex": "S01.*",
+                        "sub_products": {},
+                        "sub_containers": {}
                     }
                 }
             },
@@ -38,13 +38,13 @@
                 }
             },
             "outputs": {
-              "out.*": {
+                "out.*": {
                     "type": "product",
                     "min_occurs": 1,
                     "spec": {
                         "variables": {
                             "/measurements/radiance/oa01_radiance": {
-                              "dtype": "float32"
+                                "dtype": "float32"
                             }
                         },
                         "attrs": {
@@ -54,7 +54,7 @@
                 }
             },
             "parameters": {
-                "chunk": { }
+                "chunk": {}
             }
         },
         "accurate": {

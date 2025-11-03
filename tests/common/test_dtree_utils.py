@@ -23,7 +23,7 @@ from dask.array import Array
 from xarray.testing import assert_equal
 
 from eopf.common.constants import SHORT_NAME, ZARR_EOV_ATTRS
-from eopf.common.dtree_utils import open_datatree, write_datatree
+from eopf.common.dtree_utils import open_datatree, open_eop_datatree, write_datatree
 from eopf.common.file_utils import AnyPath
 from tests.utils import assert_contain
 
@@ -107,8 +107,17 @@ def zarr_file(OUTPUT_DIR: str):
 
 
 @pytest.mark.unit
+def test_open_eop_datatree(zarr_file: str):
+    dtree = open_eop_datatree(product_anypath=AnyPath.cast(zarr_file), product_id="a_product", chunks="auto")
+    assert dtree is not None
+    print(type(dtree["/coordinates/grid/orphan"].data))
+    assert isinstance(dtree["/coordinates/grid/orphan"].data, Array)
+    validate_zarr_product_load_dtree(dtree)
+
+
+@pytest.mark.unit
 def test_open_datatree(zarr_file: str):
-    dtree = open_datatree(produt_anypath=AnyPath.cast(zarr_file), product_id="a_product", chunks="auto")
+    dtree = open_datatree(product_anypath=AnyPath.cast(zarr_file), product_id="a_product", chunks="auto")
     assert dtree is not None
     print(type(dtree["/coordinates/grid/orphan"].data))
     assert isinstance(dtree["/coordinates/grid/orphan"].data, Array)
@@ -203,7 +212,7 @@ def test_write_datatree(dtree_mem: xarray.DataTree, OUTPUT_DIR):
 
     write_datatree(dtree_mem, AnyPath.cast(os.path.join(OUTPUT_DIR, "test_zarr_dtree_.zarr")))
 
-    dtree_read = open_datatree(AnyPath.cast(os.path.join(OUTPUT_DIR, "test_zarr_dtree_.zarr")), product_id="groot")
+    dtree_read = open_eop_datatree(AnyPath.cast(os.path.join(OUTPUT_DIR, "test_zarr_dtree_.zarr")), product_id="groot")
 
     assert dtree_read is not None
     # Compare trees

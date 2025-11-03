@@ -112,6 +112,7 @@ Usage examples
     import numpy as np
     import dask.array as da
     import xarray
+    import os
     from eopf.product import EOVariable
 
     # Create a 10x10 Dask array filled with ones
@@ -211,7 +212,7 @@ Example for EOSafeStore:
 
     from eopf.store.safe import EOSafeStore
 
-    url = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3"
+    url = os.path.join(os.getcwd(),"docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3")
     ss = EOSafeStore(url, mask_and_scale=True)
 
     product = ss.load()
@@ -241,8 +242,8 @@ Having the flag as False, it will not apply the masking and scaling when convert
 
     from eopf.store.convert import convert
 
-    url = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3/"
-    url_zarr = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_new.zarr/"
+    url =  os.path.join(os.getcwd(),"docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3/")
+    url_zarr =  os.path.join(os.getcwd(),"docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_new.zarr/")
 
     # convert from a legacy product to zarr format with passing the parameter for mask and scale
     convert(url, url_zarr)
@@ -253,7 +254,7 @@ Example for EOZarrStore:
 
     from eopf.store.zarr import EOZarrStore
 
-    url_zarr = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr/"
+    url_zarr = os.path.join(os.getcwd(),"docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr/")
     zs = EOZarrStore(url_zarr, mask_and_scale=True)
 
     product = zs.load()

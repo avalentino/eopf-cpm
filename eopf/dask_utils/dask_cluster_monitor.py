@@ -19,12 +19,14 @@ cluster state monitor
 
 """
 import time
+import weakref
 from enum import Flag, auto
 from typing import Any, Dict, Mapping
 
 from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
 from eopf.dask_utils import dask_helpers
+from eopf.dask_utils.failure_monitor_plugin import FailureMonitorPlugin
 
 
 class ClusterState(Flag):
@@ -68,11 +70,18 @@ class DaskClusterMonitor:
         if dask_client is None:
             self._logger.info("No distributed client found, nothing to monitor")
         self._dask_client = dask_client
+        if self._dask_client is not None:
+            self._dask_client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
+        self._finalizer = weakref.finalize(self, self._cleanup)
         self._grace_period = grace_period
         self._memory_threshold = memory_threshold
         self._max_cpu_threshold = max_cpu_threshold
         self._idle_threshold = idle_threshold
         self._cluster_state_log: Dict[ClusterState, float] = {}
+
+    def _cleanup(self) -> None:
+        if self._dask_client is not None and self._dask_client.status == "running":
+            self._dask_client.unregister_scheduler_plugin(name="failure-monitor")
 
     def check(self) -> ClusterState:
         """

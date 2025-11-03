@@ -89,9 +89,8 @@ freeze-environment:
   image: python:3.11.7-bullseye
   before_script:
     # Install required tools
-    - pip install --upgrade pip
     - pip install --upgrade flit-core # Build backend
-    - pip install pip-tools==7.4.1
+    - pip install pip-tools==7.5.1 pip==25.2 # Issue with latest pip 25.3
   script:
     # Generate pinned dependency list
     # Generate to plain file to ease the use of the artifact by
@@ -356,8 +355,8 @@ install-asgard-legacy:
     - pip install --upgrade pip
     - pip install .
     - pip install asgard-eopf==1.3.0
-    - pip install sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - pip install asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - pip install sxgeo --index-url https://__token__:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - pip install asgard-legacy --index-url https://__token__:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
     - pip check
 
 
@@ -661,21 +660,6 @@ sonar-quality-gate:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
   allow_failure: true
 
-# Triggers
-#
-# When a new version of the CPM is created,
-# some dependent CPM projects should be built.
-#
-# Please see the following resources for more information:
-# - https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html?tab=Multi-project+pipeline#trigger-a-downstream-pipeline-from-a-job-in-the-gitlab-ciyml-file
-# - https://docs.gitlab.com/ee/ci/yaml/#trigger
-trigger-cpm-build-env-pipeline:
-  stage: trigger
-  trigger:
-    project: cpm/cpm-build-environment
-    branch: main
-  rules:
-    - if: $CI_COMMIT_TAG
 
 # Convert all legacy products to zarr/cog/nc and upload them to cpm-output/eopf_temp_public/
 # when a new version of CPM is tagged

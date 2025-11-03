@@ -89,7 +89,7 @@ freeze-environment:
   image: python:3.11.7-bullseye
   before_script:
     # Install required tools
-    - pip install --upgrade pip
+    - pip install pip==25.2
     - pip install --upgrade flit-core # Build backend
     - pip install pip-tools==7.4.1
   script:

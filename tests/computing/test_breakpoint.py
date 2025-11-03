@@ -19,7 +19,10 @@ import pytest
 from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath
 from eopf.computing import eopf_breakpoint_decorator
-from eopf.computing.breakpoint import declare_as_breakpoint, get_breakpoints_config
+from eopf.computing.breakpoint import (
+    declare_as_breakpoint,
+    get_breakpoints_config,
+)
 from eopf.product.conveniences import init_product
 from tests.data_retrieval import (
     S3_OUTPUT_CONFIG_REAL,

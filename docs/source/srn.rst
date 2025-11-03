@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.6.1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.1>`_,
+`2.6.2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.2>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.6.1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.1>`_,
+eopf-cpm last release: `2.6.2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.6.2>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,72 +35,45 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-This version focuses on releasing more mature mappings for conversion:
-- S01 L1 (GRD/SLC) and L2 products (OCN)
-- S02 L1C and L2A products
-- S03 majority of products.
+This version focuses on corrective updates for version 2.6.X
+
+Moreover, new mappings were introduced:
+
+- S03 SRAL L1 and L2 products: S03ALTL1A, S03ALTL1R, S03ALTL2H, S03ALTL2L, S03ALTL2S;
+- S03 MWR L1 products: S03MWRL1\_;
 
 For a more detailed status see `supported formats <./eoproduct-user-guide/supported_formats.rst>`_
-
-Note, further corrections are still possible. Nevertheless, we expect them to be minor corrections or evolutions related
-to the structure and not to the conversion functionality.
 
 Evolution since previous version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Content of the release:**
 
-Evolutions of 2.6.1
+Evolutions of 2.6.2
+
+- upgrade of Xarray to 2025.9.0
+- upgrade to EOPF-asgard 1.3.0
+- CLI QualityControl handles EOContainers
+- fix missing "short_name" attribute when converting Xarray.DataTree to EOProduct
+- update of product-type pydantic models
 
 Product related:
-
+- set meteo variables optional
 - S01:
-    - merge GRDM and GRDH product types under one generic GRD product
-    - multiple other corrections for Level-1 and Level-2 products
-- S02
-    - fix eo:cloud_covert and eo:snow_cover retrieval
-- S03
-    - rename product type S03SRCRL0 to S03SRAL0C
-    - rename product type S03SYNVG1 to S03SYNV01
-- make EOProduct CRC in hexadecimal
-- reduce conversion time
-- allow direct streaming of S01 and S03 from s3 storage
-- EOProduct processing history revamped
+    - correct zero doppler time decoding for S01 L2 OCN products
+    - add support for old Level-1 and Level-2 products
+- S03:
+    - new SRAL L1 and L2 products: S03ALTL1A, S03ALTL1R, S03ALTL2H, S03ALTL2L, S03ALTL2S;
+    - new MWR L1 products: S03MWRL1\_;
+- STAC related:
+    - fix STAC instruments attribute
+    - fix STAC processing:software
+    - replace of STAC processing:expression with processing:lineage
+
 
 Dask iprovements:
 
-- better management of Dask worker memory on local cluster
-- gateway small improvements
-- on using Dask config with convert function
-
-Increased overall maintainability due to:
-
-- code refactoring
-- pylint integration
-- incresed tests' code coverage
-- additional checks on SonarQube
-
-Ddocs updated on:
-
-- kafka user info
-- correct supported product type table
-- processing history
-
-Other:
-
-- add Polygon EOProduct STAC check
-- ensure EOPF-ASGARD compatibility via CI job
-- implement additional QC checks
-- remember execution parameters for a Processing Unit
-- fix python logger
-
-Breaking changes:
-
-- id in EOQC checklist and inspection becomes identifier as id in Python has a special meaning
-- some function parameters are now named only to improve readability
-- remove non-working COGStore and NetCDFStore
-- AnyPath.get now returns a new AnyPath
-- processing_history is now a separate part of the top metadata and the specifications are documented
+- fix dask_gateway dependecy
 
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.

@@ -1135,7 +1135,7 @@ def test_existence_mandatory_attr_in_mappings_properties():
     ]
 
     # these mappings are not mature enough to be tested
-    excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json", "S02MSIL1A.json", "S02MSIL1B.json"}
+    excluded_mappings = {"S02MSIL1A.json", "S02MSIL1B.json"}
 
     mapping_folder = EOConfiguration().get("mapping__folder")
     mapping_path = AnyPath.cast(EOPF_CPM_PATH) / mapping_folder
@@ -1212,3 +1212,17 @@ def test_sort_processing_history(product):
 def test_product_equal(product, product_bis, product_deepcopy):
     assert product.__eq__(product_bis)
     assert product.__ne__(product_deepcopy)
+
+
+@pytest.mark.unit
+def test_from_datatree():
+    import xarray as xr
+
+    A = xr.DataArray(
+        np.zeros((10, 10)),
+        dims=["y", "x"],
+        attrs=({"long_name": "test_long", "short_name": "test_short"}),
+    ).to_dataset(name="A")
+    datatree = xr.DataTree.from_dict({"measurements": A})
+    eo_product = EOProduct.from_datatree(datatree)
+    assert "short_name" in eo_product["measurements/A"].attrs

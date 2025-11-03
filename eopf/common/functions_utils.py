@@ -22,14 +22,13 @@ Utility functions iteration, dict search etc
 
 import ast
 import json
-import multiprocessing
 import os.path
 import re
-import traceback
+import threading
 import zlib
 from enum import Flag
+from queue import Queue
 from typing import (
-    TYPE_CHECKING,
     Any,
     Callable,
     Generator,
@@ -46,9 +45,6 @@ from typing import (
 import cloudpickle
 
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
-
-if TYPE_CHECKING:
-    from multiprocessing.queues import Queue
 
 T = TypeVar("T")
 
@@ -476,33 +472,33 @@ def snake_to_camel(input_str: str) -> str:
 
 def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwargs: Any) -> Any:
     """
-    Runs `func(*args, **kwargs)` in a subprocess and enforces timeout.
-
+    Runs `func(*args, **kwargs)` in a thread and enforces timeout.
+    If timeout == 0, executes the function directly.
     Returns:
         The result of the function if it completes in time.
 
     Raises:
-        FunctionTimeoutError: If timeout is exceeded.
-        Exception: If the function raises any exception.
+        TimeOutError: If timeout is exceeded.
+        ExceptionWithExitCode: If the function raises any exception.
     """
+
+    if timeout == 0:
+        return func(*args, **kwargs)
 
     def wrapper(queue_in: "Queue[Any]", *args_in: Any, **kwargs_in: Any) -> None:
         try:
             result = func(*args_in, **kwargs_in)
             queue_in.put(("result", result))
-        # Catching all exceptions so they can be sent back through the queue.
         except Exception as e:  # pylint: disable=broad-except
-            tb_in = traceback.format_exc()
-            queue_in.put(("exception", (e, tb_in)))
+            queue_in.put(("exception", e))
 
-    queue: "Queue[Any]" = multiprocessing.Queue()
-    proc = multiprocessing.Process(target=wrapper, args=(queue, *args), kwargs=kwargs)
-    proc.start()
-    proc.join(timeout)
+    queue: "Queue[Any]" = Queue()
+    thread = threading.Thread(target=wrapper, args=(queue, *args), kwargs=kwargs)
+    thread.daemon = True  # ensures it won't block program exit
+    thread.start()
+    thread.join(timeout)
 
-    if proc.is_alive():
-        proc.terminate()
-        proc.join()
+    if thread.is_alive():
         raise TimeOutError(f"Function '{func.__name__}' timed out after {timeout} seconds.")
 
     if queue.empty():
@@ -512,8 +508,8 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
     if kind == "result":
         return payload
     if kind == "exception":
-        exc, tb = payload
-        raise ExceptionWithExitCode(f"Function raised exception:\n{tb}") from exc
+        raise payload
+
     raise ExceptionWithExitCode("Unexpected behaviour")
 
 
@@ -548,7 +544,7 @@ def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int)
     if multiplicity == "exactly_one":
         if len(in_list) != 1:
             raise ValueError(
-                "List should have exactly one element",
+                f"List should have exactly one element, found : {len(in_list)}",
             )
         return
     elif multiplicity == "at_least_one":

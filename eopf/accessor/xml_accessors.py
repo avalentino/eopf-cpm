@@ -40,7 +40,6 @@ from weakref import WeakValueDictionary
 import lxml
 import lxml.etree
 import numpy as np
-import pandas as pd
 import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
@@ -73,7 +72,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
 
-class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):
+class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):  # pragma: no cover
     """Abstract XML Accessor"""
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -81,7 +80,7 @@ class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):
         self._root: Optional[lxml.etree._ElementTree] = None
 
 
-class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):
+class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):  # pragma: no cover
     """Abstract XML Accessor with namespaces for XPath request"""
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -107,7 +106,7 @@ class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):
         return xml_utils.get_xpath_results(self._root, _path, self._namespaces)
 
 
-class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):
+class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):  # pragma: no cover
     """Abstract XML Accessor with namespaces and common open method"""
 
     def open(
@@ -147,6 +146,296 @@ class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):
         return self
 
 
+@EOAccessorFactory.register_accessor("xmlmultifiles")
+class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
+    """Store representation to access multiple XML files and convert their fields in N-dimensional variables
+
+    Inherits from EOAccessor
+
+    Parameters
+    ----------
+    url: str
+        path url or the target accessor
+
+    Attributes
+    ----------
+    url: str
+        url to the target accessor
+    """
+
+    _dynamic_params: list[str] = ["target_type", "source_order"]
+
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
+        self._root: List[lxml.etree._ElementTree] = []
+        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
+        if len(self.urls) == 0:
+            raise FileNotFoundError(f"No files found in {url}")
+        self._source_order: List[str] = []
+        self._target_type: Dict[str, Any] = {}
+        self._is_array = False
+
+    def open(
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        """Open the store in the given mode
+
+        Parameters
+        ----------
+        mode: str, optional
+            mode to open the store
+        **kwargs: Any
+            extra kwargs of open on library used
+        """
+
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
+
+        try:
+            self._source_order = kwargs["source_order"]
+            self._target_type = kwargs["target_type"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}") from e
+
+        self._sort_source_urls()
+        self._root = []
+        for url in self.urls:
+            with url.open() as xml_fobj:
+                self._root.append(xml_utils.parse_xml(xml_fobj))
+        return self
+
+    def _sort_source_urls(self) -> None:
+        """
+        Sort the URLS contained in self.urls according to the priority given in self._source_order
+        """
+        sorted_urls = []
+        for src_id in self._source_order:
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
+        self.urls = sorted_urls
+
+    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
+        """
+        This method is used to map a decode function to each target type
+
+        Return
+        ----------
+        function
+        """
+        if "enumeration" in self._target_type:
+
+            def to_ret(x: lxml.etree._Element) -> Any:
+                return self._target_type["enumeration"][x.text]
+
+            return to_ret
+            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
+
+        if self._target_type["name"] == "datetime64[us]":
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
+
+        if self._target_type["name"] == "float32":
+            return lambda x: np.float32(x.text)
+
+        if self._target_type["name"] == "float64":
+            return lambda x: np.float64(x.text)
+
+        if self._target_type["name"] == "int32":
+            return lambda x: np.int32(x.text)  # type: ignore
+
+        if self._target_type["name"] == "bool":
+            return lambda x: x.text in ("true", "True")
+
+        if self._target_type["name"] == "complex64":
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
+
+        if self._target_type["name"] == "|S128":
+            return lambda x: x.text
+        raise NotImplementedError
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        """
+        This method is used to return eo_variables if parameters value match
+
+        Parameters
+        ----------
+        key: str
+            String containing multiple xpath expressions separated by the '#' character.
+            For each source file in self._root, all the xpath expressions are executed sequentially to create
+            different dimensions of the output variable.
+            corresponds to a different
+
+        Return
+        ----------
+        EOVariable
+        """
+
+        self._target_type = kwargs.get("target_type", self._target_type)
+        self._source_order = kwargs.get("source_order", self._source_order)
+        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
+        decode_function = self._decode_function_from_target_type()
+        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        if len(ndarray.shape) == 0:
+            raise KeyError(f"No values found for {key} in {self.urls}")
+        return EOVariable(data=ndarray)
+
+    # docstr-coverage: inherited
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    def is_variable(self, path: str) -> bool:
+        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
+        if not nd_xml_elem:
+            return False
+        return True
+
+
+@EOAccessorFactory.register_accessor("xmlsinglefile")
+class XMLSingleFileAccessor(EOReadOnlyAccessor):
+    """
+    Single XML file accessor
+
+    """
+
+    _dynamic_params: list[str] = ["target_type"]
+
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
+        self._root: List[lxml.etree._ElementTree] = []
+        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
+        if len(self.urls) == 0:
+            raise FileNotFoundError(f"No files found in {url}")
+        self._target_type: Dict[str, Any] = {}
+        self._is_array = False
+
+        self._dimension_index = None
+        self._dimension_mask = None
+
+    def open(
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
+
+        try:
+            # mandatory
+            self._target_type = kwargs["target_type"]
+            # optional
+            self._dimension_index = kwargs.get("dimension_index")
+            self._dimension_mask = kwargs.get("dimension_mask")
+
+        except KeyError as e:
+            raise MissingConfigurationParameterError(e) from e
+
+        self._root = []
+        for url in self.urls:
+            with url.open() as xml_fobj:
+                self._root.append(xml_utils.parse_xml(xml_fobj))
+
+        # TODO add check
+        return self
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        """
+        This method is used to return eo_variables if parameters value match.
+        If both ``dimension_index`` and ``dimension_mask`` parameters are specified for the accessor,
+        the variable will also be filtered along the dimension indicated by ``dimension_index``
+        based on the ``dimension_mask`` criteria.
+
+        Parameters
+        ----------
+        key: str
+            String containing an xpath expression separated by the '#' character.
+
+        Return
+        ----------
+        EOVariable
+        """
+        self._target_type = kwargs.get("target_type", self._target_type)
+        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
+        decode_function = self._decode_function_from_target_type()
+        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        if len(ndarray.shape) == 0:
+            raise KeyError(f"No values found for {key} in {self.urls}")
+        ndarray = ndarray[0]
+
+        if self._dimension_mask:
+
+            # filter based on local path (idx:loc), where idx represents the
+            # dimension index and loc the index of the value on that dimension
+            dim_idx, dim_loc = map(int, [self._dimension_index, self._dimension_mask])
+
+            # overwrite outside filter selection with default value
+            array_idx = [slice(None)] * len(ndarray.shape)
+            array_idx[dim_idx] = list(range(0, dim_loc)) + list(range(dim_loc + 1, ndarray.shape[dim_idx]))
+            if self._target_type["default_value"] == "NaN":
+                ndarray[*array_idx] = np.nan
+            else:
+                ndarray[*array_idx] = self._target_type["default_value"]
+
+        return EOVariable(data=ndarray)
+
+    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
+        """
+        This method is used to map a decode function to each target type
+
+        Return
+        ----------
+        function
+        """
+        if "enumeration" in self._target_type:
+
+            def to_ret(x: lxml.etree._Element) -> Any:
+                return self._target_type["enumeration"][x.text]
+
+            return to_ret
+            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
+
+        if self._target_type["name"].startswith("datetime64"):
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
+
+        if self._target_type["name"] == "float32":
+            return lambda x: np.float32(x.text)
+
+        if self._target_type["name"] == "float64":
+            return lambda x: np.float64(x.text)
+
+        if self._target_type["name"] == "int32":
+            return lambda x: np.int32(x.text)  # type: ignore
+
+        if self._target_type["name"] == "bool":
+            return lambda x: x.text in ("true", "True")
+
+        if self._target_type["name"] == "complex64":
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
+
+        if self._target_type["name"] == "|S128":
+            return lambda x: x.text
+
+        raise NotImplementedError
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
+
+    # docstr-coverage: inherited
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    def is_variable(self, path: str) -> bool:
+        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
+        if not nd_xml_elem:
+            return False
+        return True
+
+
 @EOAccessorFactory.register_accessor("xml_mean_incidence_angles_s02")
 class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     """
@@ -182,20 +471,6 @@ class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             return EOVariable(data=formatter.format(data))
         return EOVariable(data=data)
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -205,14 +480,6 @@ class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xml_mean_sun_angles_s02")
@@ -245,20 +512,6 @@ class XMLMeanSunAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             return EOVariable(data=formatter.format(data))
         return EOVariable(data=data)
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -268,14 +521,6 @@ class XMLMeanSunAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xml_angle_names_s02")
@@ -307,20 +552,6 @@ class XMLAngleNamesAccessorS02(AbstractXMLCommonOpenAccessor):
             return EOVariable(data=formatter.format(data))
         return EOVariable(data=data)
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -330,14 +561,6 @@ class XMLAngleNamesAccessorS02(AbstractXMLCommonOpenAccessor):
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xml_angles_s02")
@@ -390,20 +613,6 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         return np.array(array)
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -413,14 +622,6 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xml_incidence_angles_s02")
@@ -477,7 +678,8 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             return EOVariable(data=formatter.format(data))
         return EOVariable(data=data)
 
-    def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
+    @staticmethod
+    def _xml_values_list_to_numpy_list(values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
 
         array = []
         try:
@@ -489,20 +691,6 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         return np.array(array)
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -512,14 +700,6 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xmlangles")
@@ -604,20 +784,6 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
             zs[row][detectors.index(column)] = data
         return xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()  # kept for test_xml_angles_accessor
@@ -641,14 +807,6 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
         if nodes_matched is not None:
             return len(nodes_matched) == 1
         return False
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xmltp")
@@ -750,18 +908,6 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
 
         return EOVariable(name=key, data=self._get_tie_points_data(key))
 
-    def __iter__(self) -> Iterator[str]:
-        raise NotImplementedError()
-
-    def __len__(self) -> int:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        # do nothing
-
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
         # xmlTP accessor only returns variables
@@ -775,14 +921,6 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         if filtered is not None:
             return len(filtered) == 1
         return False
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
 
 @EOAccessorFactory.register_accessor("xmlmetadata")
@@ -1024,7 +1162,6 @@ class XMLManifestAccessor(EOAccessor):
         internal_dict = dict()
         if self._parsed_xml is None:
             raise AttributeError("Document should be parsed")
-
         if isinstance(attributes_dict, str):
             # introduced for ToProcessingHistoryS03 and ToProcessingHistoryS01
             internal_dict = self.stac_mapper(attributes_dict)
@@ -1032,60 +1169,6 @@ class XMLManifestAccessor(EOAccessor):
             internal_dict = self._translate_dict_attributes(attributes_dict)
 
         return internal_dict
-
-    def _translate_attributes_default(self, value: Any, stac_mapper_only: bool = False) -> Any:
-        if self._parsed_xml is None:
-            raise AttributeError("Document should be parsed")
-
-        rex = r".*\((.*)\)"
-        match = re.match(rex, value)
-        if stac_mapper_only or match:
-            # the xpath is iside a formatter function
-            stac_conversion = self.stac_mapper(value)
-            if stac_conversion is not None:
-                return stac_conversion
-            # the xpath is not valid, a warning may be raised
-            # however, to allow reading fields from various xmls, as in the case of S2
-            # we do not raise any warning or error
-            self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
-            raise XmlXpathError(f"Invalid xpath/command : {value} on file {self.url}")
-
-        xpath_result = xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
-        if xpath_result is None:
-            raise XmlXpathError(f"No result for {value} in {self.url}")
-        if isinstance(xpath_result, list) and len(xpath_result) == 0:
-            raise XmlXpathError(f"No result for {value} in {self.url}")
-        if isinstance(xpath_result, list):
-            str_list = xml_utils.element_to_str_list(xpath_result)
-            # if a single element return it directly
-            return str_list[0] if len(str_list) == 1 else str_list
-        return None
-
-    def _translate_id_attribute(self, key: Any, value: Any) -> None:
-        try:
-            if self._parsed_xml is not None:
-                xpath_result: List[lxml.etree._Element] = xml_utils.get_xpath_results(
-                    self._parsed_xml,
-                    value,
-                    self._namespaces,
-                )
-
-                if xpath_result is None:
-                    raise XmlXpathError()
-                if (
-                    isinstance(xpath_result, list)
-                    and len(xpath_result) == 1
-                    and xpath_result[0] is not None
-                    and xpath_result[0].text is not None
-                ):
-                    self._product_name = xpath_result[0].text
-                else:
-                    raise XmlXpathError("id element should be a single value")
-        except XmlXpathError:
-            # the xpath is not valid, a warning may be raised
-            # however, to allow reading fields from various xmls, as in the case of S2
-            # we do not raise any warning or error
-            self.LOGGER.debug(f"Invalid xpath/command : {key}:{value} on file {self.url}")
 
     def _translate_list_attributes(
         self,
@@ -1264,17 +1347,6 @@ class XMLManifestAccessor(EOAccessor):
             self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
             return None
 
-    def __iter__(self) -> Iterator[str]:
-        """Iterator over the dict containing the CF and OM_EOP attributes of the EOProduct
-
-        Returns
-        ----------
-        Iterator[str]:
-            An iterator over self.KEYS
-        """
-        self.check_is_opened()
-        return iter([])
-
     def _parse_xml(self) -> None:
         """Parses the manifest xml and saves it in _parsed_xml
 
@@ -1293,10 +1365,6 @@ class XMLManifestAccessor(EOAccessor):
             except Exception as e:
                 raise XmlParsingError(f"Exception while computing xfdu dom: {e}") from e
 
-    def __len__(self) -> int:
-        """Has no functionality within this store"""
-        return 0
-
     def __setitem__(self, key: str, value: "EOObject") -> None:
         self.write_attrs(key, value.attrs)
 
@@ -1307,11 +1375,6 @@ class XMLManifestAccessor(EOAccessor):
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return False
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        self.check_is_opened()
-        yield from ()
 
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         self.check_is_opened()
@@ -1575,474 +1638,3 @@ class NDimensionalXPath:
             array_index = np.pad(index, (0, len(shape) - len(index)))
             array[tuple(array_index)] = decode_function(value)  # type: ignore
         return array
-
-
-@EOAccessorFactory.register_accessor("xmlmultifiles")
-class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
-    """Store representation to access multiple XML files and convert their fields in N-dimensional variables
-
-    Inherits from EOAccessor
-
-    Parameters
-    ----------
-    url: str
-        path url or the target accessor
-
-    Attributes
-    ----------
-    url: str
-        url to the target accessor
-    """
-
-    _dynamic_params: list[str] = ["target_type", "source_order"]
-
-    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url, **kwargs)
-        self._root: List[lxml.etree._ElementTree] = []
-        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
-        if len(self.urls) == 0:
-            raise FileNotFoundError(f"No files found in {url}")
-        self._source_order: List[str] = []
-        self._target_type: Dict[str, Any] = {}
-        self._is_array = False
-
-    def open(
-        self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
-        chunk_sizes: Optional[Chunk] = None,
-        **kwargs: Any,
-    ) -> "EOAccessor":
-        """Open the store in the given mode
-
-        Parameters
-        ----------
-        mode: str, optional
-            mode to open the store
-        **kwargs: Any
-            extra kwargs of open on library used
-        """
-
-        super().open(chunk_sizes=chunk_sizes, mode=mode)
-
-        try:
-            self._source_order = kwargs["source_order"]
-            self._target_type = kwargs["target_type"]
-        except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}") from e
-
-        self._sort_source_urls()
-        self._root = []
-        for url in self.urls:
-            with url.open() as xml_fobj:
-                self._root.append(xml_utils.parse_xml(xml_fobj))
-        return self
-
-    def _sort_source_urls(self) -> None:
-        """
-        Sort the URLS contained in self.urls according to the priority given in self._source_order
-        """
-        sorted_urls = []
-        for src_id in self._source_order:
-            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
-        self.urls = sorted_urls
-
-    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
-        """
-        This method is used to map a decode function to each target type
-
-        Return
-        ----------
-        function
-        """
-        if "enumeration" in self._target_type:
-
-            def to_ret(x: lxml.etree._Element) -> Any:
-                return self._target_type["enumeration"][x.text]
-
-            return to_ret
-            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
-
-        if self._target_type["name"] == "datetime64[us]":
-            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
-
-        if self._target_type["name"] == "float32":
-            return lambda x: np.float32(x.text)
-
-        if self._target_type["name"] == "float64":
-            return lambda x: np.float64(x.text)
-
-        if self._target_type["name"] == "int32":
-            return lambda x: np.int32(x.text)  # type: ignore
-
-        if self._target_type["name"] == "bool":
-            return lambda x: x.text in ("true", "True")
-
-        if self._target_type["name"] == "complex64":
-            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
-
-        if self._target_type["name"] == "|S128":
-            return lambda x: x.text
-        raise NotImplementedError
-
-    def __getitem__(self, key: str) -> "EOObject":
-        return self.get_data(key, target_type=self._target_type)
-
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
-        """
-        This method is used to return eo_variables if parameters value match
-
-        Parameters
-        ----------
-        key: str
-            String containing multiple xpath expressions separated by the '#' character.
-            For each source file in self._root, all the xpath expressions are executed sequentially to create
-            different dimensions of the output variable.
-            corresponds to a different
-
-        Return
-        ----------
-        EOVariable
-        """
-
-        self._target_type = kwargs.get("target_type", self._target_type)
-        self._source_order = kwargs.get("source_order", self._source_order)
-        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
-        decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
-        if len(ndarray.shape) == 0:
-            raise KeyError(f"No values found for {key} in {self.urls}")
-        return EOVariable(data=ndarray)
-
-    def __delitem__(self, key: str) -> None:
-        raise NotImplementedError()
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
-        if not nd_xml_elem:
-            return False
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        if not self.is_variable(path):
-            raise KeyError(f"{path} is not iterable")
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
-
-
-@EOAccessorFactory.register_accessor("xmlsinglefile")
-class XMLSingleFileAccessor(EOReadOnlyAccessor):
-    """
-    Single XML file accessor
-
-    """
-
-    _dynamic_params: list[str] = ["target_type"]
-
-    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url, **kwargs)
-        self._root: List[lxml.etree._ElementTree] = []
-        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
-        if len(self.urls) == 0:
-            raise FileNotFoundError(f"No files found in {url}")
-        self._target_type: Dict[str, Any] = {}
-        self._is_array = False
-
-        self._dimension_index = None
-        self._dimension_mask = None
-
-    def open(
-        self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
-        chunk_sizes: Optional[Chunk] = None,
-        **kwargs: Any,
-    ) -> "EOAccessor":
-
-        super().open(chunk_sizes=chunk_sizes, mode=mode)
-
-        try:
-            # mandatory
-            self._target_type = kwargs["target_type"]
-            # optional
-            self._dimension_index = kwargs.get("dimension_index")
-            self._dimension_mask = kwargs.get("dimension_mask")
-
-        except KeyError as e:
-            raise MissingConfigurationParameterError(e) from e
-
-        self._root = []
-        for url in self.urls:
-            with url.open() as xml_fobj:
-                self._root.append(xml_utils.parse_xml(xml_fobj))
-
-        # TODO add check
-        return self
-
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
-        """
-        This method is used to return eo_variables if parameters value match.
-        If both ``dimension_index`` and ``dimension_mask`` parameters are specified for the accessor,
-        the variable will also be filtered along the dimension indicated by ``dimension_index``
-        based on the ``dimension_mask`` criteria.
-
-        Parameters
-        ----------
-        key: str
-            String containing an xpath expression separated by the '#' character.
-
-        Return
-        ----------
-        EOVariable
-        """
-        self._target_type = kwargs.get("target_type", self._target_type)
-        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
-        decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
-        if len(ndarray.shape) == 0:
-            raise KeyError(f"No values found for {key} in {self.urls}")
-        ndarray = ndarray[0]
-
-        if self._dimension_mask:
-
-            # filter based on local path (idx:loc), where idx represents the
-            # dimension index and loc the index of the value on that dimension
-            dim_idx, dim_loc = map(int, [self._dimension_index, self._dimension_mask])
-
-            # overwrite outside filter selection with default value
-            array_idx = [slice(None)] * len(ndarray.shape)
-            array_idx[dim_idx] = list(range(0, dim_loc)) + list(range(dim_loc + 1, ndarray.shape[dim_idx]))
-            if self._target_type["default_value"] == "NaN":
-                ndarray[*array_idx] = np.nan
-            else:
-                ndarray[*array_idx] = self._target_type["default_value"]
-
-        return EOVariable(data=ndarray)
-
-    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
-        """
-        This method is used to map a decode function to each target type
-
-        Return
-        ----------
-        function
-        """
-        if "enumeration" in self._target_type:
-
-            def to_ret(x: lxml.etree._Element) -> Any:
-                return self._target_type["enumeration"][x.text]
-
-            return to_ret
-            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
-
-        if self._target_type["name"].startswith("datetime64"):
-            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
-
-        if self._target_type["name"] == "float32":
-            return lambda x: np.float32(x.text)
-
-        if self._target_type["name"] == "float64":
-            return lambda x: np.float64(x.text)
-
-        if self._target_type["name"] == "int32":
-            return lambda x: np.int32(x.text)  # type: ignore
-
-        if self._target_type["name"] == "bool":
-            return lambda x: x.text in ("true", "True")
-
-        if self._target_type["name"] == "complex64":
-            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
-
-        if self._target_type["name"] == "|S128":
-            return lambda x: x.text
-
-        raise NotImplementedError
-
-    def __getitem__(self, key: str) -> "EOObject":
-        return self.get_data(key, target_type=self._target_type)
-
-    def __delitem__(self, key: str) -> None:
-        raise NotImplementedError()
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
-        if not nd_xml_elem:
-            return False
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        if not self.is_variable(path):
-            raise KeyError(f"{path} is not iterable")
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
-
-
-# TODO remove this accessor and use MR #675
-@EOAccessorFactory.register_accessor("xmlsinglefile_builder")
-class XMLSingleFileBuilderAccessor(EOReadOnlyAccessor):
-    """
-    XML single file builder accerssor
-
-    deprecated use the one in MR 675
-
-    """
-
-    _dynamic_params: list[str] = ["builder", "burst_idx"]
-
-    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url, **kwargs)
-        self._root: List[lxml.etree._ElementTree] = []
-        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
-        if len(self.urls) == 0:
-            raise FileNotFoundError(f"No files found in {url}")
-
-        self._builder: List[str] = []
-        self._is_array = False
-
-    def open(
-        self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
-        chunk_sizes: Optional[Chunk] = None,
-        **kwargs: Any,
-    ) -> "EOAccessor":
-
-        try:
-            self._builder = kwargs["builder"]
-        except KeyError as e:
-            raise MissingConfigurationParameterError(e) from e
-
-        super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)
-
-        self._root = []
-        for url in self.urls:
-            with url.open() as xml_fobj:
-                self._root.append(xml_utils.parse_xml(xml_fobj))
-        return self
-
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
-        """
-        This method is used to return eo_variables that allow to build coordinates
-        depending on multiple variables.
-
-        Parameters
-        ----------
-        key: str
-            String containing a xpath expression separated by the '#' character.
-
-        Return
-        ----------
-        EOVariable
-        """
-
-        if self._builder == "azimuth_time":
-            tree = self._root[0]
-
-            number_of_lines = int(tree.xpath(f".//{key}/numberOfLines")[0].text)  # type: ignore
-            product_first_line_utc_time = tree.xpath(f".//{key}/productFirstLineUtcTime")[0].text  # type: ignore
-            product_last_line_utc_time = tree.xpath(f".//{key}/productLastLineUtcTime")[0].text  # type: ignore
-
-            azimuth_time = pd.date_range(
-                start=product_first_line_utc_time,
-                end=product_last_line_utc_time,
-                periods=number_of_lines,
-            )
-
-            ndarray = azimuth_time.values
-
-            return EOVariable(data=ndarray)
-
-        if self._builder == "azimuth_time_burst":
-            tree = self._root[0]
-            burst_index = int(kwargs["burst_idx"]) + 1
-
-            first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[
-                0
-            ].text  # type: ignore
-            lines_per_burst = int(tree.xpath("//swathTiming/linesPerBurst")[0].text)  # type: ignore
-            azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)  # type: ignore
-            azimuth_time_burst = pd.date_range(
-                start=first_azimuth_time_burst,
-                periods=lines_per_burst,
-                freq=pd.Timedelta(azimuth_time_interval * 10**9, unit="ns"),
-            )
-            ndarray = azimuth_time_burst.values
-
-            return EOVariable(data=ndarray)
-
-        raise NotImplementedError()
-
-    def __getitem__(self, key: str) -> "EOObject":
-        return self.get_data(key)
-
-    def __delitem__(self, key: str) -> None:
-        raise NotImplementedError()
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
-        if not nd_xml_elem:
-            return False
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        if not self.is_variable(path):
-            raise KeyError(f"{path} is not iterable")
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()

@@ -22,6 +22,7 @@ parser for the breakpoint section of triggering file
 
 from typing import Any, Optional
 
+from eopf.common.file_utils import AnyPath
 from eopf.triggering.general_utils import (
     EOTriggeringKeyParser,
     parse_store_params,
@@ -57,11 +58,13 @@ class EOBreakPointParser(EOTriggeringKeyParser):
         if not isinstance(ids, list):
             return {}, [f"breakpoints misconfigured, ids should be a list, but is {type(ids)}"]
 
+        brk_folder = data_to_parse.get("folder", None)
+
         return (
             EOBreakPointParserResult(
                 ids=ids,
                 all=data_to_parse.get("all", False),
-                folder=data_to_parse.get("folder", None),
+                folder=AnyPath(brk_folder) if brk_folder is not None else None,
                 store_params=parse_store_params(data_to_parse.get("store_params", {}))["storage_options"],
             ),
             errors,

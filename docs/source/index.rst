@@ -33,12 +33,20 @@ Table of contents
    How to configure eopf-cpm <configuration>
    Available Configuration Parameters <conf-params>
    How to configure logging with eopf-cpm <logging>
-   API Reference <api/eopf>
    Product Structure and Format Definition <PSFD/index>
    Troubleshooting and Exceptions/Warnings <troubleshooting>
    Design Justification File <djf>
    Software Reuse File <srf>
    Software Release Note <srn>
+
+
+.. only:: html
+
+   .. toctree::
+      :maxdepth: 2
+      :caption: API
+
+      API Reference <api/eopf>
 
 .. toctree::
    :maxdepth: 2

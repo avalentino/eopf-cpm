@@ -23,7 +23,8 @@ parser for the IO section of triggering file
 from abc import ABC
 from typing import Any, Optional, Type
 
-from eopf import OpeningMode
+from eopf import EOConfiguration, EOZarrStore, OpeningMode
+from eopf.common.dtree_utils import datatree_write_accepted_mode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.store.abstract import EOProductStore
@@ -97,26 +98,31 @@ class EOOutputProductStoreParser(ProductStoreParser):
                 f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
             )
             return None, errors
-        # Check the opening mode, Open is not valid
-        opening_mode = OpeningMode[data_to_parse.get("opening_mode", "CREATE")]
-        if opening_mode not in (
-            OpeningMode.CREATE,
-            OpeningMode.CREATE_OVERWRITE,
-            OpeningMode.CREATE_NO_OVERWRITE,
-            OpeningMode.UPDATE,
-        ):
-            errors.append(
-                f"{opening_mode} not allowed, should be one of "
-                f"{(OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE)}.",
-            )
-            return None, errors
+
         store_params = parse_store_params(data_to_parse.get("store_params", {}))
+        store_class = self.get_store_driver_cls(**data_to_parse)
+        # Check the opening mode, Open is not valid
+        opening_mode = OpeningMode.cast(data_to_parse.get("opening_mode", OpeningMode.CREATE))
+        # if datatree mode
+        if store_class == EOZarrStore and bool(EOConfiguration().triggering__use_datatree):
+            if opening_mode not in datatree_write_accepted_mode():
+                errors.append(
+                    f"{repr(opening_mode)} not allowed by datatree, should be one of {datatree_write_accepted_mode()}.",
+                )
+                return None, errors
+        else:
+            # standard mode
+            if opening_mode not in store_class.allowed_mode():
+                errors.append(
+                    f"{repr(opening_mode)} not allowed by store, should be one of {store_class.allowed_mode()}.",
+                )
+                return None, errors
         data_parsed = EOOutputProductParserResult(
             id=data_to_parse.get("id"),
-            store_class=self.get_store_driver_cls(**data_to_parse),
+            store_class=store_class,
             path=AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
             type=PathType(data_to_parse.get("type", "filename")),
-            opening_mode=OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
+            opening_mode=opening_mode,
             store_type=data_to_parse.get("store_type"),
             store_params=store_params,
             apply_eoqc=bool(data_to_parse.get("apply_eoqc", False)),
@@ -148,9 +154,10 @@ class EOInputProductParser(ProductStoreParser):
             return None, errors
 
         store_params = parse_store_params(data_to_parse.get("store_params", {}))
+        store_class = self.get_store_driver_cls(**data_to_parse)
         data_parsed = EOInputProductParserResult(
             id=data_to_parse.get("id"),
-            store_class=self.get_store_driver_cls(**data_to_parse),
+            store_class=store_class,
             path=AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
             type=PathType(data_to_parse.get("type", "filename")),
             store_type=data_to_parse.get("store_type"),

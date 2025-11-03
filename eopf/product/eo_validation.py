@@ -80,6 +80,7 @@ class ValidationMode(Flag):
     STRUCTURE = auto()
     STAC = auto()
     MODEL = auto()
+    FULL = STRUCTURE | STAC | MODEL
 
 
 @dataclass

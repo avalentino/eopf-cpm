@@ -19,12 +19,13 @@ datatree utils
 
 """
 
-from typing import Any, Dict, cast
+from typing import Any, Dict, Sequence, cast
 
 import xarray as xr
 import zarr
 from xarray.core.datatree import DataTree
 
+from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import get_default_file_name_no_extension
 
@@ -150,3 +151,18 @@ def get_default_file_name_datatree(eo_data: DataTree) -> str:
         )
         + ".zarr"
     )
+
+
+def datatree_write_accepted_mode() -> Sequence[OpeningMode]:
+    """
+    Get the list of allowed mode for opening a datatree
+    Returns
+    -------
+    Sequence[OpeningMode]
+    """
+    return [
+        OpeningMode.CREATE,
+        OpeningMode.CREATE_NO_OVERWRITE,
+        OpeningMode.UPDATE,
+        OpeningMode.APPEND,
+    ]

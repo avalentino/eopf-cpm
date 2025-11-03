@@ -22,6 +22,7 @@ parser for the eoqc section of triggering file
 
 from typing import Any, Optional
 
+from eopf.common.file_utils import AnyPath
 from eopf.triggering.general_utils import EOTriggeringKeyParser
 from eopf.triggering.interfaces import EOQCTriggeringConf
 
@@ -44,12 +45,15 @@ class EOQualityControlParser(EOTriggeringKeyParser):
         if errors:
             return None, errors
 
+        report_path = data_to_parse.get("report_path", None)
+        config_folders = data_to_parse.get("config_folders", None)
+
         return (
             EOQCTriggeringConf(
-                config_folders=data_to_parse.get("config_folders", None),
+                config_folders=[AnyPath(a) for a in config_folders] if config_folders is not None else None,
                 parameters=data_to_parse.get("parameters", None),
                 update_attrs=bool(data_to_parse.get("update_attrs", True)),
-                report_path=data_to_parse.get("report_path", None),
+                report_path=AnyPath(report_path) if report_path is not None else report_path,
             ),
             errors,
         )

@@ -92,6 +92,8 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                 NameError,
             ) as e:
                 return None, [f"Error while importing module {module_name} : {type(e)} {e}"]
+            # Get the mode
+            mode = data_to_parse.get("mode", unit.get_default_mode())
             # verify that the input list contains the mandatory elements
             if not all(i in inputs.keys() for i in unit.get_mandatory_input_list(**parameters)):
                 raise TriggerInvalidWorkflow(
@@ -106,7 +108,18 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                 )
         else:
             unit = None
-        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, adfs, outputs, parameters, step, validate)
+            mode = "default"
+        processing_unit_descr = WorkFlowUnitDescription(
+            active,
+            mode,
+            unit,
+            inputs,
+            adfs,
+            outputs,
+            parameters,
+            step,
+            validate,
+        )
 
         return processing_unit_descr, errors
 

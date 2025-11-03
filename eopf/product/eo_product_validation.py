@@ -28,7 +28,7 @@ import numpy as np
 from pydantic import BaseModel, field_validator
 
 from eopf import EOConfiguration, EOLogging
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import EOPF_CPM_PATH, PROCESSING_HISTORY_ATTR
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.eo_group import EOGroup
@@ -666,7 +666,11 @@ def product_to_model(product: EOProduct) -> EOProductModel:
         product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
         variables={
-            p.path: EOVariableModel(dims=list(p.dims), dtype=(str(p.dtype) if p.dtype is not None else "float64"))
+            p.path: EOVariableModel(
+                dims=list(p.dims),
+                dtype=(str(p.dtype) if p.dtype is not None else "float64"),
+                attrs={a: AttributeModel() for a in get_all_paths_in_dict(p.attrs)},
+            )
             for p in product.walk()
             if isinstance(p, EOVariable)
         },
@@ -697,8 +701,8 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
         if "stac_discovery/properties/processing:software" in p:
             continue
         new_attrs[p] = v
-    new_attrs["processing_history"] = AttributeModel(required=False)
-    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False)
+    new_attrs["processing_history"] = AttributeModel(required=False, dont_look_under=True)
+    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
     model.attrs = new_attrs
 
     return model
@@ -734,16 +738,36 @@ def model_to_product(model: EOProductModel) -> EOProduct:
 
     """
     attrs_to_use = {} if model.attrs is None else model.attrs
-    result = EOProduct(
-        product_type=model.product_type_regex,
-        name="TOBEDEFINED",
-        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
-    )
+    attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
+    _post_process_product_attrs(attrs)
+
+    result = EOProduct(product_type=model.product_type_regex, name="TOBEDEFINED", attrs=attrs)
     if model.variables is not None:
         for var_path, constraint in model.variables.items():
             _model_to_variable(constraint, var_path, result)
-
     return result
+
+
+def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
+    """
+    Post process attrs after generation from a model
+
+    Parameters
+    ----------
+    attrs : attrs as per the model
+
+    Returns
+    -------
+
+    """
+    if PROCESSING_HISTORY_ATTR in attrs and not isinstance(attrs[PROCESSING_HISTORY_ATTR], dict):
+        attrs[PROCESSING_HISTORY_ATTR] = {}
+    props = attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
+    software = props.setdefault("processing:software", {})
+
+    if not isinstance(software, dict):
+        props["processing:software"] = {}
+    return attrs
 
 
 def _model_to_variable(constraint: EOVariableModel, var_path: str, result: EOProduct) -> None:
@@ -751,9 +775,11 @@ def _model_to_variable(constraint: EOVariableModel, var_path: str, result: EOPro
     size_to_use = [50] * (len(constraint.dims)) if constraint.dims is not None else [50]
     chunks_to_use = [10] * (len(constraint.dims)) if constraint.dims is not None else [10]
     dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
+    attrs_to_use = {} if constraint.attrs is None else constraint.attrs
     result[var_path] = EOVariable(
         dims=dims_to_use,
         data=da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use),
+        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
     )
     var = result[var_path]
     var_parent = var.parent

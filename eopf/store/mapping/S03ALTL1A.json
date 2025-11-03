@@ -1697,7 +1697,7 @@
         {
             "target_path": "coords:measurements_echo_plrm:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_plrm",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1718,7 +1718,7 @@
         {
             "target_path": "coords:conditions_echo_sar_ku:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1739,7 +1739,7 @@
         {
             "target_path": "coords:conditions_echo_sar_ku_orbit:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1760,7 +1760,7 @@
         {
             "target_path": "coords:conditions_echo_sar_ku_attitude:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1781,7 +1781,7 @@
         {
             "target_path": "coords:measurements_echo_sar_ku:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [

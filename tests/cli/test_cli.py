@@ -15,11 +15,12 @@
 import pytest
 from click.testing import CliRunner
 
+from eopf import __version__
 from eopf.cli.cli import eopf_cli
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("opts", [[], ("--help",)])
+@pytest.mark.parametrize("opts", [("--help",)])
 def test_cli(opts):
     runner = CliRunner()
     r = runner.invoke(eopf_cli, args=opts)
@@ -27,10 +28,15 @@ def test_cli(opts):
     print(r.output)
     assert (
         r.output
-        == """Usage: eopf [OPTIONS] COMMAND [ARGS]...
+        == f"""Usage: eopf [OPTIONS] COMMAND [ARGS]...
+
+  CPM Command line tools
+
+  CPM Version {__version__}
 
 Options:
-  --help  Show this message and exit.
+  --version  Show the version and exit.
+  --help     Show this message and exit.
 
 Commands:
   convert         Convert a product to an other format
@@ -39,6 +45,7 @@ Commands:
   model           CLI commands for pydantic model handlings
   qualitycontrol  CLI commands to run EOQC processor
   trigger         CLI commands to trigger EOProcessingUnit
+  validate        Validate a product
   web-server      Run web services to run EOTrigger with post payload
 """
     )

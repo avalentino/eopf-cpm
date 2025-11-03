@@ -18,6 +18,7 @@ netcdf_accessors.py
 NetCDF EOAccessor implementation
 
 """
+
 import itertools
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
@@ -324,7 +325,6 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         super().open(mode, chunk_sizes)
 
         # open the netCDF dataset contained in the file
@@ -862,7 +862,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
-
         self.nc_attrs = {}
         local_path = self.url.get()
         try:
@@ -943,7 +942,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         # the mapping kwarg identifies the dictionary of attrs to be parsed
         if "mapping" in kwargs:
             self._attrs_mapping = kwargs["mapping"]
@@ -954,21 +952,12 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         return self
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def is_group(self, path: str) -> bool:
         return True
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def is_variable(self, path: str) -> bool:
         return False
-
-    # docstr-coverage: inherited
-    @unformatable_method()
-    def iter(self, path: str) -> Iterator[str]:
-        if not self.status == AccessorStatus.OPEN:
-            raise AccessorNotOpenError("Accessor must be open before access ")
-        return iter([])
 
     # docstr-coverage: inherited
     @staticmethod
@@ -984,13 +973,3 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         Boolean
         """
         return False  # We don't want this store to be our default netcdf store.
-
-    # docstr-coverage: inherited
-    @reverse_formatable_method()
-    def __setitem__(self, key: str, value: "EOObject") -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return

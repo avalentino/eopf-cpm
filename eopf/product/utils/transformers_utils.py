@@ -18,6 +18,7 @@ transformers_utils.py
 transformers utility functions
 
 """
+
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -32,6 +33,7 @@ from typing import (
 from warnings import warn
 
 import dask.array as da
+import dask.dataframe as dd
 import lxml
 import numpy as np
 from lxml import etree
@@ -171,6 +173,46 @@ def transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tup
         **eo_obj.kwargs,
     )
 
+    return eov
+
+
+def transformation_dopplerTime(eo_obj: "EOObject", parameter: Union[List[int], Tuple[int]]) -> EOVariable:
+    """Transpose EOVariables data such that raster dims are the last one in the list of dims
+
+    Parameters
+    ----------
+    eo_obj: EOVariable
+
+    parameter: Union[List[int], Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+
+    input_data = eo_obj.data.data
+    if len(input_data.shape) == 4:
+        input_data = input_data.transpose(0, 1, 3, 2)
+
+    new_shape = input_data.shape[:-1]
+
+    # Flatten all dates and convert to dask dataframe
+    x = input_data.ravel().reshape(-1, 26)
+    df = x.to_dask_dataframe()
+
+    # Each row consists of 26 columns each with one character of the date => join these characters
+    df = df.astype(str).map_partitions(lambda pdf: pdf.apply("".join, axis=1), meta=(None, str))
+    df = df.map(lambda s: None if set(s) == {"-"} else s, meta=(None, str))
+    df = dd.to_datetime(df, format="%Y-%m-%d %H:%M:%S.%f", errors="coerce")
+
+    new_data = df.to_dask_array(lengths=True).reshape(new_shape)
+
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=new_data,
+        attrs=eo_obj.attrs,
+        parent=eo_obj.parent,
+        **eo_obj.kwargs,
+    )
     return eov
 
 

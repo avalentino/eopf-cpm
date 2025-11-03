@@ -23,11 +23,15 @@ from eopf.accessor.netcdf_accessors import (
     EONetCDFAccessorNCpy,
     EONetCDFDAttrAccessor,
     EONetCDFDimensionAccessor,
+    EONetCDFMetadataAccessor,
 )
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    MissingArgumentError,
+)
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from tests.data_retrieval import (
@@ -448,3 +452,46 @@ def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
     del netcdf_accessor["x_an"]
     with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor["x_an"] = ""
+
+
+@pytest.mark.unit
+def test_netcdfMetadataAccessor(EMBEDED_TEST_DATA_FOLDER):
+    netcdf_accessor = EONetCDFMetadataAccessor(
+        os.path.join(
+            EMBEDED_TEST_DATA_FOLDER,
+            "s1a-wv2-ocn-vv-20240926t080654-20240926t080657-055833-06d2b0-040.nc",
+        ),
+    )
+    mapping = {
+        "title": "Text('Sentinel-1 OCN OSW Product')",
+        "mission_phase": "missionPhase",
+        "polarisation": "polarisation",
+        "algorithm_version": "oswAlgorithmVersion",
+        "gmf": "gmf",
+        "polarisation_ratio": "polarisationRatio",
+        "processing_start_time": "processingStartTime",
+        "processing_center": "processingCenter",
+        "clm_source": "clmSource",
+        "bathymetry_source": "bathySource",
+        "wind_source": "windSource",
+        "statevector_utc": "statevectorUtc",
+        "statevector_pos": "statevectorPos",
+        "statevector_vel": "statevectorVel",
+        "statevector_acc": "statevectorAcc",
+        "ground_velocity": "groundVelocity",
+        "prf": "prf",
+        "radar_frequency": "radarFrequency",
+        "radar_sampling_freq": "raSamplingFreq",
+        "azimuth_sampling_freq": "azSamplingFreq",
+        "noise_correction": "oswNoiseCorrection",
+        "l2rp_version": "Text(Product prototype)",
+        "osw_status": "oswStatus",
+        "eopf_category": "Text(eoproduct)",
+    }
+
+    netcdf_accessor.open(mapping=mapping)
+    data = netcdf_accessor[""]
+    assert data is not None
+    assert data.attrs
+    assert data.attrs["processing_start_time"] == "2024-09-26T09:23:53.977516Z"
+    assert data.attrs["prf"] == 1650.168040094962

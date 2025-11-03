@@ -1,76 +1,108 @@
 import copy
 import glob
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
+from xml.etree import ElementTree
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
-from overrides import overrides
+import xmlschema
+from pydantic import alias_generators
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
-from eopf.store.safe import EOSafeFinalize, EOSafeInit
+from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
 
+ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
 
-class S01NoiseRangeTag(EOSafeInit):
-    """Set the proper noise range tag for different versions of S01"""
 
-    def _sanitise_mapping(self, mapping: Optional[dict[str, Any]], url: AnyPath) -> Optional[dict[str, Any]]:
-        new_mapping = copy.deepcopy(mapping)
-        noise_path = glob.glob(f"{url}/annotation/calibration/noise*.xml")[0]
-        with open(noise_path, "r") as f:
-            is_tag_noise_range = "noiseRange" in f.read()
-        if not is_tag_noise_range:
-            new_data_mapping = []
-            for d in mapping.get("data_mapping", []):
-                elem = copy.deepcopy(d)
-                if "noiseRange" in d["source_path"]:
-                    elem["source_path"] = d["source_path"].replace("noiseRange", "noise")
-                new_data_mapping.append(elem)
-            new_mapping["data_mapping"] = new_data_mapping  # type: ignore
-            self._mapping = new_mapping
-        return new_mapping
+def to_snake_recursive(
+    struct: dict[str, Any] | list[Any],
+) -> dict[str, Any] | list[Any]:
+    if isinstance(struct, dict):
+        struct = {alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
+    elif isinstance(struct, list):
+        struct = [to_snake_recursive(v) for v in struct]
+    return struct
 
-    def init_container(
-        self,
-        url: AnyPath,
-        name: str,
-        attrs: Dict[str, Any],
-        product_type: str,
-        processing_version: str,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> EOContainer:
-        self._mapping = self._sanitise_mapping(mapping, url)
-        return EOContainer(
-            url=url,
-            name=name,
-            attrs=attrs,
-            product_type=product_type,
-            processing_version=processing_version,
-            mapping=self._mapping,
-            mapping_manager=mapping_manager,
-            **eop_kwargs,
+
+def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    fixed = {}
+    if isinstance(struct, dict):
+        for k, v in struct.items():
+            if k == "@count":
+                continue
+            if k[-5:] == "_list":
+                try:
+                    fixed[k] = fix_lists(struct[k][k[:-5]])
+                except Exception:
+                    fixed[k] = fix_lists(fix_lists(struct[k]))
+            else:
+                fixed[k] = fix_lists(struct[k])
+
+    elif isinstance(struct, list):
+        fixed = [fix_lists(v) for v in struct]  # type: ignore
+    else:
+        fixed = struct
+    return fixed
+
+
+def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    image_information = to_snake_recursive(image_information)
+    image_information = fix_lists(image_information)
+    return image_information
+
+
+def parse_tag(
+    xml_fp: TextIO,
+    schema_path: str,
+    query: str,
+    validation: str = "skip",
+) -> dict[str, Any]:
+    schema = xmlschema.XMLSchema(schema_path)
+    if hasattr(xml_fp, "seek"):
+        xml_fp.seek(0)
+    xml_tree = ElementTree.parse(xml_fp)
+    tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
+    return tag_dict
+
+
+def parse_annotations(safe_path: str) -> Dict[str, Any]:
+    schema = f"{safe_path}/{ANNOTATION_SCHEMA}"
+    annotations = glob.glob(f"{safe_path}/annotation/*.xml")
+    annotations_metadata = {}
+    for annotation in annotations:
+        with open(annotation, "r") as fp:
+            quality_information = parse_tag(fp, schema, "qualityInformation")
+            general_annotation = parse_tag(fp, schema, "generalAnnotation")
+            image_information = parse_tag(fp, schema, "imageAnnotation")
+            swath_merging = parse_tag(fp, schema, "swathMerging")
+            swath_timing = parse_tag(fp, schema, "swathTiming")
+
+        annotations_metadata.update(
+            {
+                annotation: {
+                    "quality_information": filter_metadata_dict(quality_information),
+                    "general_annotation": filter_metadata_dict(general_annotation),
+                    "image_annotation": filter_metadata_dict(image_information),
+                    "swath_timing": filter_metadata_dict(swath_timing),
+                    "swath_merging": filter_metadata_dict(swath_merging),
+                },
+            },
         )
+    return annotations_metadata
 
-    @overrides
-    def init_product(
-        self,
-        url: AnyPath,
-        name: str,
-        attrs: Dict[str, Any],
-        product_type: str,
-        processing_version: str,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        metadata_only: bool = False,
-        **eop_kwargs: Any,
-    ) -> EOProduct:
-        raise NotImplementedError("Product mode not implement in this init class")
+
+def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]) -> Dict[str, Any]:
+    image_number = other_metadata["image_number"]
+    for a in annotations_metadata:
+        if a.endswith(f"-{image_number}.xml"):
+            for meta in annotations_metadata[a]:
+                other_metadata[meta] = annotations_metadata[a][meta]
+    return other_metadata
 
 
 def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
@@ -286,10 +318,11 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
+        annotations_metadata = parse_annotations(url.path)
+
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
-
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -298,13 +331,11 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
-            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
-                "range_pixel_spacing"
-            ]
-            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_azimuth"] = additional_info[
-                "azimuth_pixel_spacing"
-            ]
-            product.attrs = product_attrs
+            product.attrs.update(product_attrs)
+            product.attrs["other_metadata"] = reformat_other_metadata(
+                product_attrs["other_metadata"],
+                annotations_metadata,
+            )
 
             # build coordinates
             azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
@@ -360,7 +391,6 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -381,7 +411,7 @@ class S01OCNSafeFinalize(EOSafeFinalize):
                     "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "processing_history": processing_history,
                 }
-                product.attrs = product_attrs
+                product.attrs.update(product_attrs)
 
 
 class S01SLCSafeFinalize(EOSafeFinalize):
@@ -401,7 +431,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -412,10 +441,11 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
+        annotations_metadata = parse_annotations(url.path)
+
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
-
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -424,7 +454,11 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
-            product.attrs = product_attrs
+            product.attrs.update(product_attrs)
+            product.attrs["other_metadata"] = reformat_other_metadata(
+                product_attrs["other_metadata"],
+                annotations_metadata,
+            )
 
             # build coordinates
             azimuth_time, pixel, line, _, slant_range_time = build_coordinates(additional_info)
@@ -475,7 +509,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -486,7 +519,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         super().finalize_container(
             container=container,
             url=url,
@@ -532,7 +564,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
         container_data = {}
         for product_name, product in container.items():
-
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
@@ -540,7 +571,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
-
                 product_burst_name = f"{product_name}_{burst_id}"
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
@@ -599,4 +629,5 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
+
         return container_data

@@ -277,7 +277,6 @@ def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
         return int(date.timestamp() * 1000000)  # microseconds
 
     if isinstance(date, str):
-
         start = pd.to_datetime(datetime.datetime.fromtimestamp(0, tz=pytz.UTC))
         try:
             end = pd.to_datetime(date)

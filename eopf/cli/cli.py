@@ -22,6 +22,8 @@ from typing import Any, Callable, Coroutine, Optional
 
 import click
 
+from eopf import __version__
+
 
 class EOPFPluginCommandCLI(ABC, click.Command):
     """Abstract class used to extend eopf cli and provide other commands
@@ -39,8 +41,8 @@ class EOPFPluginCommandCLI(ABC, click.Command):
     name: str
     cli_params: list[click.Parameter] = []
     """all argument and option associated to this command"""
-    help: str = ""
-    """text use to specified to the user what this command is made for"""
+    help: str = f"CPM Command line tools\n\nCPM Version {__version__}"
+    """text used to specify to the user what this command is made for"""
     short_help: str = ""
     """shorter version of the help part"""
     epilog: str = ""
@@ -98,7 +100,7 @@ class EOPFPluginGroupCLI(click.Group):
     name: str
     cli_commands: list[click.Command] = []
     """Sequence of command aggregate here"""
-    help: str = ""
+    help: str = f"CPM Command line tools\n\nCPM Version {__version__}"
     """text used to specify to the user what this command is made for"""
     short_help: str = ""
     """shorter version of the help part"""
@@ -125,7 +127,7 @@ class EOPFPluginGroupCLI(click.Group):
         )
 
 
-class EOPFCLI(click.MultiCommand):
+class EOPFCLI(click.Group):
     """Command provided by the eopf cli and aggregate all sub command
 
     Sub Command are defined in the entry point 'eopf.cli' section.
@@ -146,7 +148,17 @@ class EOPFCLI(click.MultiCommand):
         return cmd
 
 
-@click.command(name="eopf", cls=EOPFCLI, add_help_option=True)
+@click.command(
+    name="eopf",
+    cls=EOPFCLI,
+    add_help_option=True,
+    help=f"CPM Command line tools\n\nCPM Version {__version__}\n\n",
+)
+@click.version_option(
+    version=__version__,  # will print your eopf.__version__
+    prog_name="eopf-cpm",  # optional: defaults to command name
+    message="%(prog)s %(version)s",  # optional custom format
+)
 def eopf_cli() -> None:  # pragma: no cover
     ...
 

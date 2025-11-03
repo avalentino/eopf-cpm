@@ -62,7 +62,7 @@ A processor can have an other configuration file installed in it
 
   This parameter files only set values, they should still be declared using EOConfiguration().register_requested_params
 
-The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_to_snake(PROCESSOR_NAME)_><mode>.toml`
+The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_to_snake(PROCESSOR_NAME)>_<mode>.toml`
 
 
 Parameters in the run function call

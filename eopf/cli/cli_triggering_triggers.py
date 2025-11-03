@@ -19,6 +19,7 @@ Triggering CLI command implementation
 
 
 """
+
 import importlib
 import json
 import sys
@@ -109,6 +110,7 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
     ]
     help = (
         "Request the tasktable description from module_name/pu_name\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  module_name = python module to load the ProcessingUnit from\n\n"
         "  pu_name = python ProcessingUnit\n\n"
@@ -206,13 +208,12 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
         click.Argument(
             ["yaml-data-file"],
             type=click.Path(exists=True, file_okay=True, dir_okay=False),
-            callback=load_yaml_file,
         ),
     ]
     help = "Trigger a specific EOProcessingUnit locally from the given json data"
 
     @staticmethod
-    def callback_function(yaml_data_file: dict[str, Any], *args: Any, **kwargs: Any) -> Any:
+    def callback_function(yaml_data_file: str, *args: Any, **kwargs: Any) -> Any:
         """Run the EOTrigger.run with the json data
 
         Parameters
@@ -227,7 +228,7 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
         exit_code = 0
         runner = EORunner()
         try:
-            runner.run(yaml_data_file)
+            runner.run_from_file(yaml_data_file)
         except ExceptionWithExitCode as err:
             logger.error(f"Error running {yaml_data_file} : {err}")
             exit_code = err.exit_code
@@ -364,4 +365,4 @@ class EOCLITriggeringTrigger(EOPFPluginGroupCLI):
         EORequestCLITrigger(),
         EOKafkaCLITrigger(),
     ]
-    help = "CLI commands to trigger EOProcessingUnit"
+    help = f"CLI commands to trigger EOProcessingUnit\n\n\nCPM Version {__version__}\n\n"

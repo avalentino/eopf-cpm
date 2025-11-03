@@ -19,6 +19,7 @@ geometry xml data formatter : coordinates/footprint etc
 
 
 """
+
 import ast
 from typing import Any, Dict, List, Union
 
@@ -113,6 +114,9 @@ class ToGeoJson(EOAbstractSingleValueFormatter):
         try:
             poly_coords_str = xpath_input
             poly_coords = poly_coords_parsing(poly_coords_str)
+            # as per geoJson, the first and last coords must match to close the Polygon
+            if poly_coords[0] != poly_coords[-1]:
+                poly_coords.append(poly_coords[0])
             # If polygon coordinates crosses any pole or antemeridian, split the polygon in a multipolygon
             if detect_pole_or_antemeridian(poly_coords):
                 return {"type": "MultiPolygon", "coordinates": split_poly(poly_coords)}

@@ -795,7 +795,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "horizontal_wind"
+            "short_name": "horizontal_wind",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/humidity",
@@ -827,7 +828,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "humidity"
+            "short_name": "humidity",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/sea_level_pressure",
@@ -859,7 +861,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "sea_level_pressure"
+            "short_name": "sea_level_pressure",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_columnar_water_vapour",
@@ -891,7 +894,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_columnar_water_vapour"
+            "short_name": "total_columnar_water_vapour",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/total_ozone",
@@ -923,7 +927,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "total_ozone"
+            "short_name": "total_ozone",
+            "is_optional": true
         },
         {
             "target_path": "coords:image:bands",
@@ -1125,7 +1130,9 @@
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instruments": "Text(olci)",
+            "instruments": [
+                "olci"
+            ],
             "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
             "providers": [
@@ -1204,8 +1211,8 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
-            "processing:expression": "Text(systematic)",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+            "processing:lineage": "Text(systematic)",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:level": "Text(L2)",
             "mission": "Text(copernicus)"

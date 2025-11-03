@@ -21,11 +21,13 @@ stages:
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   BRANCH_NAME: $CI_COMMIT_REF_NAME
+  # V2 version is still maintained
+  V2_DEFAULT_BRANCH: "v2.X.Y"
   SOURCES: eopf
   TESTS: tests
   REPORTS: .reports
   # SonarQube
-  SQ_PROJECTKEY: eopf-cpm
+  SQ_PROJECTKEY: 'cpm_eopf-cpm_91b18fca-8f3c-4e22-948e-b1094333e6da'
   SQ_PROJECTNAME: 'EOPF CPM'
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
@@ -40,6 +42,9 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       variables:
         BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+    - if: $CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH
+      variables:
+        BRANCH_NAME: $CI_COMMIT_BRANCH
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       variables:
         BRANCH_NAME: $CI_COMMIT_BRANCH
@@ -54,10 +59,10 @@ linter:
   stage: test
   before_script:
     # Make sure all dependencies are installed
-    - pip install .[linter]
+    - pip install uv
   script:
-    - python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
-    - python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
+    - uv run --extra linter --frozen python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
+    - uv run --extra linter --frozen --link-mode=copy ruff check ${SOURCES}
   artifacts:
     # The flake8 command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -70,43 +75,23 @@ linter:
 formater:
   stage: test
   before_script:
-    - pip install .[formatter]
+    - pip install uv
   script:
-    - python -m black --check --diff .
-    - python -m isort ${SOURCES} ${TESTS} --check --diff
+    - uv run --extra formatter --frozen --link-mode=copy ruff format --check ${SOURCES}
 
 typing:
   stage: test
   before_script:
-    - pip install .[typing]
+    - pip install uv
   script:
-    - python -m mypy ${SOURCES}
-
-# Generate dependency management information with pipdeptree
-freeze-environment:
-  stage: test
-  # Keep the image synchronized with the EOPF CPM Python target version
-  image: python:3.11.7-bullseye
-  before_script:
-    # Install required tools
-    - pip install --upgrade pip
-    - pip install --upgrade flit-core # Build backend
-    - pip install pip-tools==7.4.1
-  script:
-    # Generate pinned dependency list
-    # Generate to plain file to ease the use of the artifact by
-    # dependent projects, e.g. the EOPF CPM build environment project.
-    - pip-compile --verbose --strip-extras --no-build-isolation --annotate --output-file requirements.txt pyproject.toml
-  artifacts:
-    paths:
-      - requirements.txt
+    - uv run --extra typing --frozen --link-mode=copy python -m mypy ${SOURCES}
 
 unit-tests:
   stage: test
   # Empty to force the start of the job at the start of the pipeline.
   needs: [ ]
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   script:
     - >-
       export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
@@ -117,8 +102,10 @@ unit-tests:
     - >-
       echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --junit-xml=${REPORTS}/TEST-pytests.xml
@@ -145,15 +132,17 @@ integration-tests-s1:
   only:
     - schedules
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py S1
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -171,15 +160,17 @@ integration-tests-s2:
   only:
     - schedules
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py S2
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -197,15 +188,17 @@ integration-tests-s3:
   only:
     - schedules
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py S3
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -221,24 +214,33 @@ integration-tests-s3:
 security:
   stage: test
   before_script:
-    - pip install .[security]
+    - pip install uv
   script:
     # Create JSON report
     # Do not make the job fail in case of errors. The second run will do that.
-    - pip freeze > requirements.txt
-    - python -m bandit --configfile bandit.yml --exit-zero --format json --output vulnerability.json --recursive ${SOURCES}
+    - >-
+      uv run --extra security --link-mode=copy --frozen
+      python -m bandit
+      --configfile bandit.yml
+      --exit-zero
+      --format json
+      --output vulnerability.json
+      --recursive ${SOURCES}
 
     # Produce a human readable report.
     # This run will fail if any problems are reported.
     # Running bandit is quick (under 1 min), so running it twice is not penalizing.
-    - python -m bandit --configfile bandit.yml --recursive src
+    - >-
+      uv run --extra security --link-mode=copy --frozen
+      python -m bandit
+      --configfile bandit.yml
+      --recursive src
   artifacts:
     # The bandit command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
     when: always
     expire_in: 1h
     paths:
-      - requirements.txt
       - vulnerability.json
 
 deps-sec-safety:
@@ -247,10 +249,9 @@ deps-sec-safety:
     # Use the latest version of pip to avoid security warnings
     # on pip itslef
     - pip install --upgrade pip
-    - pip install .[security]
+    - pip install uv
   script:
-    - pip install . .[dev]
-    - safety check --full-report
+    - uv run --extra security --link-mode=copy --frozen pip-audit
   allow_failure: true
 
 # Data processor projects rely on trivy to detect security
@@ -274,39 +275,44 @@ deps-sec-trivy:
 docs-cov:
   stage: test
   before_script:
-    - pip install .[doc-cov]
+    - pip install uv
   script:
-    - docstr-coverage -f -P -m -F 30 ${SOURCES} -b docstrcov.svg
+    - >-
+      uv run --extra doc-cov --link-mode=copy --frozen
+      docstr-coverage -f -P -m -F 30 ${SOURCES} -b docstrcov.svg
   artifacts:
     paths:
       - docstrcov.svg
   allow_failure: true
 
-docs-check:
+doc-check:
   stage: test
   before_script:
-    - pip install .[doc-check]
+    - pip install uv
   script:
-    - rstcheck -r docs/source/PSFD/
+    - uv run --extra doc --link-mode=copy rstcheck -r docs/source/
   allow_failure: false
 
 complexity:
   stage: test
   before_script:
-    - pip install .[complexity]
+    - pip install uv
   script:
-    - python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
+    - >-
+      uv run --extra complexity --link-mode=copy --frozen
+      python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
   allow_failure: false
 
 # This job checks the documentation for spelling warnings.
 spell-check:
   stage: test
+  before_script:
+    - pip install uv
   script:
-    # Make sure to install the up-to-date dependencies
-    - pip install .[doc]
-
     # Check for spelling warnings.
-    - sphinx-build -b spelling -d /tmp/eopf-cpm/doctrees docs/source docs/build/spelling
+    - >-
+      uv run --extra doc --link-mode=copy --frozen
+      sphinx-build -b spelling -d /tmp/eopf-cpm/doctrees docs/source docs/build/spelling
 
     # Is there any spell warnings?
     - SPELL_WARNINGS=`find docs/build/spelling -type f -name "*.spelling" -exec cat {} \; | wc -l`
@@ -342,21 +348,33 @@ spell-check:
 
 install-asgard:
   stage: asgard
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install uv
+    - uv venv --clear
+    - source .venv/bin/activate
   script:
     # Make sure to install the up-to-date dependencies
-    - pip install .
-    - pip install asgard-eopf
-    - pip check
+    - pip install --upgrade pip
+    - uv pip install --link-mode=copy .
+    - uv pip install --link-mode=copy asgard-eopf
+    - uv pip check
 
-install-asgard-legacy:
-  stage: asgard
-  script:
-    # Make sure to install the up-to-date dependencies
-    - pip install .
-    - pip install asgard-eopf
-    - pip install sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - pip install asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
-    - pip check
+#install-asgard-legacy:
+#  stage: asgard
+#  before_script:
+#    - python -m pip install --upgrade pip
+#    - pip install uv
+#    - uv venv --clear
+#    - source .venv/bin/activate
+#  script:
+#    # Make sure to install the up-to-date dependencies
+#    - pip install --upgrade pip
+#    - uv pip install --link-mode=copy .
+#    - uv pip install --link-mode=copy asgard-eopf
+#    - uv pip install --link-mode=copy sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+#    - uv pip install --link-mode=copy asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+#    - uv pip check
 
 
 
@@ -373,8 +391,10 @@ install-asgard-legacy:
 build-package:
   stage: build
   needs: [ "deps-sec-safety" ]
+  before_script:
+    - pip install uv
   script:
-    - pip wheel --wheel-dir dist --no-deps .
+    - uv build
   artifacts:
     paths:
       - dist/
@@ -387,7 +407,7 @@ build-doc:
   needs: [ "spell-check" ]
   script:
     # Make sure to install the up-to-date dependencies
-    - pip install .[doc]
+    - pip install uv
 
     # Patch the sphinx configuration file to update the release value.
     # This value is used by the version selector.
@@ -395,8 +415,9 @@ build-doc:
     # with multiple levels, so the value must be patched before the generation.
     - sed -i s+'release = __version__'+"release = \"${BRANCH_NAME}\""+ docs/source/conf.py
     - grep 'release =' docs/source/conf.py
-
-    - sphinx-build -d /tmp/eopf-cpm/doctrees docs/source docs/build/html
+    - >-
+      uv run --extra doc --link-mode=copy --frozen
+      sphinx-build -d /tmp/eopf-cpm/doctrees docs/source docs/build/html
   artifacts:
     name: 'eopf-cpm-docs'
     expose_as: 'Documentation'
@@ -412,12 +433,14 @@ deploy-package:
   needs: [ build-package ]
   dependencies:
     - build-package
+  before_script:
+    - pip install uv
   script:
-    - pip install twine
     - >-
-      TWINE_PASSWORD=${CI_REGISTRY_PASSWORD}
-      TWINE_USERNAME=${CI_REGISTRY_USER}
-      python -m twine upload --repository-url ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi dist/*
+      export UV_PUBLISH_USERNAME=${CI_REGISTRY_USER}
+      export UV_PUBLISH_PASSWORD=${CI_REGISTRY_PASSWORD}
+      export UV_PUBLISH_URL=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi
+      uv publish --check-url
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -426,14 +449,13 @@ deploy-package-pypi:
   needs: [ build-package ]
   dependencies:
     - build-package
+  before_script:
+    - pip install uv
   script:
-    - pip install twine
     - |
       ls dist/*
-      export TWINE_PASSWORD=${PYPI_TOKEN}
-      export TWINE_USERNAME=__token__
-      echo python -m twine upload --verbose --repository-url "${PYPI_URL}" dist/*
-      python -m twine upload --verbose --repository-url "${PYPI_URL}" dist/*
+      export UV_PUBLISH_TOKEN=${PYPI_TOKEN}
+      uv publish
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -452,6 +474,9 @@ deliver-image:
       if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
         tag=""
         echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
+      elif [[ "${CI_COMMIT_BRANCH}" == "${V2_DEFAULT_BRANCH}" ]]; then
+        tag="2"
+        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = '2'"
       else
         tag="${CI_COMMIT_REF_SLUG}"
         echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"
@@ -466,7 +491,7 @@ deliver-image:
       --destination "${CI_REGISTRY_IMAGE}:${tag}"
   rules:
     # The job is only run for the "main" branch and for tags
-    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG
+    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 upload-documentation:
   # This job uploads the generation documentation for tags and
@@ -513,6 +538,7 @@ upload-documentation:
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --request PUT --upload-file ${PACKAGE_FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${BRANCH_NAME}/${PACKAGE_FILENAME}"'
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
 
 pages:
@@ -564,7 +590,7 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 #############################################
 ############### SONARQUBE ###################
@@ -588,7 +614,7 @@ sonar-job:
       sonar-scanner -X
       -Dsonar.qualitygate.wait=true
       -Dsonar.host.url=${SQ_URL}
-      -Dsonar.login=${SQ_LOGIN}
+      -Dsonar.token=${SQ_TOKEN}
       -Dsonar.projectKey=${SQ_PROJECTKEY}
       -Dsonar.projectName="${SQ_PROJECTNAME}"
       -Dsonar.links.homepage=${CI_PROJECT_URL}
@@ -599,7 +625,7 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.10
+      -Dsonar.python.version=3.11
       -Dsonar.python.pylint.reportPaths="pylint-report.txt"
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"
@@ -610,7 +636,7 @@ sonar-job:
       - .scannerwork/report-task.txt
     expire_in: 1 hour
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
   allow_failure: true
 
 sonar-quality-gate:
@@ -656,24 +682,9 @@ sonar-quality-gate:
         exit 1
       fi
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
   allow_failure: true
 
-# Triggers
-#
-# When a new version of the CPM is created,
-# some dependent CPM projects should be built.
-#
-# Please see the following resources for more information:
-# - https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html?tab=Multi-project+pipeline#trigger-a-downstream-pipeline-from-a-job-in-the-gitlab-ciyml-file
-# - https://docs.gitlab.com/ee/ci/yaml/#trigger
-trigger-cpm-build-env-pipeline:
-  stage: trigger
-  trigger:
-    project: cpm/cpm-build-environment
-    branch: main
-  rules:
-    - if: $CI_COMMIT_TAG
 
 # Convert all legacy products to zarr/cog/nc and upload them to cpm-output/eopf_temp_public/
 # when a new version of CPM is tagged
@@ -683,8 +694,8 @@ trigger-cpm-build-env-pipeline:
 update-eopf-public-zarr:
   stage: test
   before_script:
-    - pip install .
+    - pip install uv
   script:
-    python scripts/update_eopf_public.py zarr
+    - uv run --frozen python -m scripts/update_eopf_public.py zarr
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"

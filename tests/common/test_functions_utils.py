@@ -12,8 +12,10 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import multiprocessing
 import os
 import time
+import weakref
 from enum import Flag, auto
 from typing import Any, Sized
 
@@ -154,8 +156,28 @@ def test_crc():
 def slow_func(cluster_name: str, **kwargs: Any):
     if cluster_name is None:
         raise RuntimeError("cluster name can't be None")
-    time.sleep(10)
+    time.sleep(5)
     return "OK"
+
+
+class ClassWithWeakRef:
+
+    def __init__(self):
+        self.closed = False
+        self._finalizer = weakref.finalize(self, self.close)
+        ws = weakref.WeakSet()
+        # This is the problematic closure
+        self.func = ws._remove
+
+    def close(self):
+        self.closed = True
+
+    def timit(self, cluster_name: str, **kwargs: Any):
+        self.func(None)
+        return slow_func(cluster_name, **kwargs)
+
+    def timit_exc(self, cluster_name: str, **kwargs: Any):
+        raise ValueError("cake is a lie")
 
 
 @pytest.mark.unit
@@ -168,10 +190,18 @@ def test_run_with_timeout():
         "n_workers": 8,
         "connect_timeout": 60,
     }
-    with pytest.raises(TimeOutError):
-        functions_utils.run_with_timeout(slow_func, 3, "doudidou", **cluster_config)
+    # multiprocessing.set_start_method("spawn", force=True)
+    classwithweak = ClassWithWeakRef()
 
-    functions_utils.run_with_timeout(slow_func, 11, "doudidou", **cluster_config)
+    with pytest.raises(TimeOutError):
+        functions_utils.run_with_timeout(classwithweak.timit, 3, "doudidou", **cluster_config)
+
+    functions_utils.run_with_timeout(classwithweak.timit, 6, "doudidou", **cluster_config)
+
+    with pytest.raises(ValueError):
+        functions_utils.run_with_timeout(classwithweak.timit_exc, 6, "doudidou", **cluster_config)
+
+    print("Start method:", multiprocessing.get_start_method())
 
 
 @pytest.mark.unit

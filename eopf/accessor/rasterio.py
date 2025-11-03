@@ -18,6 +18,7 @@ rasterio.py
 EOAccessor implementation for rasterio data access
 
 """
+
 import logging
 import os
 import pathlib
@@ -39,7 +40,10 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    MissingArgumentError,
+)
 from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -442,6 +446,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
+        warnings.warn("Deprecated, use EOMultiSourceRasterIOAccessor instead", DeprecationWarning)
         super().__init__(url, **kwargs)
         self._folded_dimension_size_xpath: str = ""
         self._dimension_to_fold: int = 0

@@ -18,6 +18,7 @@ eo_container_validation.py
 EOContainer validation implementation
 
 """
+
 import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -26,7 +27,10 @@ from pydantic import BaseModel
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import (
+    get_all_paths_in_dict,
+    nested_dict_from_paths,
+)
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
     EOProductModel,
@@ -45,8 +49,8 @@ from eopf.product.eo_validation import (
     append_to_anomalies,
     check_attributes_top_category,
     check_stac_validity,
-    validate_attrs_list,
-    validate_attrs_schema,
+    validate_attrs_against_jsonschema,
+    validate_attrs_against_model,
 )
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
@@ -175,6 +179,7 @@ def validate_container_against_model(
     -------
 
     """
+    logger.info(f"Validating {container.name}")
     _validate_container_type(container, model, out_anomalies, logger)
     product_regex_matched, container_regex_matched = _validate_container_elements(
         container,
@@ -192,8 +197,8 @@ def validate_container_against_model(
         container_regex_matched,
         product_regex_matched,
     )
-    validate_attrs_schema(container, model.attrs_schema, mode, out_anomalies, logger)
-    validate_attrs_list(container, model.attrs, mode, out_anomalies, logger)
+    validate_attrs_against_jsonschema(container, model.attrs_schema, mode, out_anomalies, logger)
+    validate_attrs_against_model(container, model.attrs, mode, out_anomalies, logger)
 
 
 def _validate_mandatory_container_elements(
@@ -229,8 +234,7 @@ def _validate_mandatory_container_elements(
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
-                        f"Sub-product regex '{name_regex}' not found in container "
-                        f"'{container.name}' while required",
+                        f"Sub-product regex '{name_regex}' not found in container '{container.name}' while required",
                         logger,
                     )
         if model.sub_containers is not None:
@@ -316,6 +320,7 @@ def _validate_sub_container(
     -------
 
     """
+    logger.info(f"Validating sub container {container.name}")
     found = False
     if model.sub_containers is not None:
         for name_regex, container_model in model.sub_containers.items():
@@ -352,6 +357,7 @@ def _validate_sub_product(
     -------
 
     """
+    logger.info(f"Validating sub product {product.name}")
     found = False
     if model.sub_products is not None:
         for name_regex, product_model in model.sub_products.items():
@@ -382,7 +388,7 @@ def _validate_container_type(
     -------
 
     """
-    if model.container_type_regex != ".*":
+    if model.container_type_regex == ".*":
         return
     if container.container_type is None:
         append_to_anomalies(
@@ -413,6 +419,9 @@ def check_container_model_validity(
 
     Parameters
     ----------
+        logger
+        out_anomalies
+        check_submodels : check sub products and sub containers against their own models
         container: input EOContainer
 
     """

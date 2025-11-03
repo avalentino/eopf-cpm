@@ -1873,7 +1873,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "tcwv"
+            "local_path": "tcwv",
+            "is_optional": true
         },
         {
             "short_name": "msl",
@@ -1893,7 +1894,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "msl"
+            "local_path": "msl",
+            "is_optional": true
         },
         {
             "short_name": "tco3",
@@ -1913,7 +1915,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "tco3"
+            "local_path": "tco3",
+            "is_optional": true
         },
         {
             "short_name": "u10",
@@ -1932,7 +1935,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "u10"
+            "local_path": "u10",
+            "is_optional": true
         },
         {
             "short_name": "v10",
@@ -1951,7 +1955,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "v10"
+            "local_path": "v10",
+            "is_optional": true
         },
         {
             "short_name": "r",
@@ -1970,7 +1975,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "r"
+            "local_path": "r",
+            "is_optional": true
         },
         {
             "short_name": "z",
@@ -1989,7 +1995,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "z"
+            "local_path": "z",
+            "is_optional": true
         },
         {
             "short_name": "aod469",
@@ -2007,7 +2014,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "aod469"
+            "local_path": "aod469",
+            "is_optional": true
         },
         {
             "short_name": "aod550",
@@ -2025,7 +2033,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "aod550"
+            "local_path": "aod550",
+            "is_optional": true
         },
         {
             "short_name": "aod670",
@@ -2043,7 +2052,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "aod670"
+            "local_path": "aod670",
+            "is_optional": true
         },
         {
             "short_name": "aod865",
@@ -2061,7 +2071,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "aod865"
+            "local_path": "aod865",
+            "is_optional": true
         },
         {
             "short_name": "aod1240",
@@ -2079,7 +2090,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "aod1240"
+            "local_path": "aod1240",
+            "is_optional": true
         },
         {
             "short_name": "bcaod550",
@@ -2097,7 +2109,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "bcaod550"
+            "local_path": "bcaod550",
+            "is_optional": true
         },
         {
             "short_name": "duaod550",
@@ -2115,7 +2128,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "duaod550"
+            "local_path": "duaod550",
+            "is_optional": true
         },
         {
             "short_name": "omaod550",
@@ -2133,7 +2147,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "omaod550"
+            "local_path": "omaod550",
+            "is_optional": true
         },
         {
             "short_name": "ssaod550",
@@ -2151,7 +2166,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "ssaod550"
+            "local_path": "ssaod550",
+            "is_optional": true
         },
         {
             "short_name": "suaod550",
@@ -2169,7 +2185,8 @@
                     "longitude"
                 ]
             },
-            "local_path": "suaod550"
+            "local_path": "suaod550",
+            "is_optional": true
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
@@ -2284,7 +2301,9 @@
             "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
             "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
-            "instruments": "Text(msi)",
+            "instruments": [
+                "msi"
+            ],
             "constellation": "Text(sentinel-2)",
             "gsd": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
             "providers": [
@@ -2313,8 +2332,7 @@
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",
             "sat:platform_international_designator": "Text(2015-028A)",
             "sci:doi": "to_sci_doi(n1:General_Info/Product_Info/PRODUCT_DOI)",
-            "processing:expression": "Text(systematic)",
-            "processing:lineage": "Text(IPF L1C processor)",
+            "processing:lineage": "Text(systematic)",
             "processing:facility": "Text(ESA)",
             "processing:software": "sentinel-2 level-1 processor",
             "processing:level": "Text(L1C)",

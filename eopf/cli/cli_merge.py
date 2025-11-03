@@ -19,6 +19,7 @@ Merging CLI command implementation
 
 
 """
+
 from typing import Any
 
 import click
@@ -54,6 +55,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
     ]
     help = (
         "Merge multiples S2 L1C or S2 L2A products into a single one\n\n\n"
+        f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  products_path = Directory to the zarrs eoproducts\n\n"
         "  output_product = Product to write the result to\n\n"

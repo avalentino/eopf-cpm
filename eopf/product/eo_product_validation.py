@@ -18,6 +18,7 @@ eo_product_validation.py
 EOProduct validation implementation
 
 """
+
 import os
 import re
 from logging import Logger
@@ -30,7 +31,10 @@ from pydantic import BaseModel, field_validator
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import (
+    get_all_paths_in_dict,
+    nested_dict_from_paths,
+)
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_validation import (
@@ -41,8 +45,8 @@ from eopf.product.eo_validation import (
     append_to_anomalies,
     check_attributes_top_category,
     check_stac_validity,
-    validate_attrs_list,
-    validate_attrs_schema,
+    validate_attrs_against_jsonschema,
+    validate_attrs_against_model,
 )
 from eopf.product.eo_variable import EOVariable
 
@@ -242,7 +246,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name])} cannot be empty",
                 logger,
             )
     # Check sub groups and sub variable validity
@@ -353,7 +357,6 @@ def check_coherent_dimension_product(
 
     def check_group(group: EOGroup) -> None:
         for variable_name, variable in group.variables:
-
             # Check repeated dims in a variable (should not happen in xarray)
             if len(set(variable.dims)) != len(variable.dims):
                 append_to_anomalies(
@@ -491,13 +494,13 @@ def validate_product_against_model(
                 f"doesn't match {model.product_type_regex} on product {product.name}",
                 logger,
             )
-    var_list: list[str] = validate_product_variables(product, model, mode, out_anomalies, logger)
-    check_model_required_variables(product, var_list, model, mode, out_anomalies, logger)
-    validate_attrs_schema(product, model.attrs_schema, mode, out_anomalies, logger)
-    validate_attrs_list(product, model.attrs, mode, out_anomalies, logger)
+    var_list: list[str] = validate_product_variables_against_model(product, model, mode, out_anomalies, logger)
+    validate_required_variables_against_model(product, var_list, model, mode, out_anomalies, logger)
+    validate_attrs_against_jsonschema(product, model.attrs_schema, mode, out_anomalies, logger)
+    validate_attrs_against_model(product, model.attrs, mode, out_anomalies, logger)
 
 
-def validate_product_variables(
+def validate_product_variables_against_model(
     product: EOProduct,
     model: EOProductModel,
     mode: ModelValidationMode,
@@ -536,7 +539,7 @@ def validate_product_variables(
     return var_list
 
 
-def check_model_required_variables(
+def validate_required_variables_against_model(
     product: EOProduct,
     var_list: list[str],
     model: EOProductModel,
@@ -606,8 +609,8 @@ def validate_variable(
             f"Wrong dims detected on variable {variable.name} : {list(variable.dims)} != {model.dims}",
             logger,
         )
-    validate_attrs_schema(variable, model.attrs_schema, mode, out_anomalies, logger)
-    validate_attrs_list(variable, model.attrs, mode, out_anomalies, logger)
+    validate_attrs_against_jsonschema(variable, model.attrs_schema, mode, out_anomalies, logger)
+    validate_attrs_against_model(variable, model.attrs, mode, out_anomalies, logger)
 
 
 def check_product_model_validity(
@@ -638,6 +641,8 @@ def check_product_model_validity(
             logger,
         )
         return
+    if logger is not None:
+        logger.debug(f"Found model file : {model_local.path}")
     data = load_json_file(model_local)
     loaded = EOProductModel(**data)
     validate_product_against_model(product, loaded, "EXACT", out_anomalies, logger)
@@ -660,7 +665,7 @@ def product_to_model(product: EOProduct) -> EOProductModel:
     -------
 
     """
-    return EOProductModel(
+    model: EOProductModel = EOProductModel(
         product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
         variables={
@@ -669,6 +674,37 @@ def product_to_model(product: EOProduct) -> EOProductModel:
             if isinstance(p, EOVariable)
         },
     )
+    return _post_process_model(model)
+
+
+def _post_process_model(model: EOProductModel) -> EOProductModel:
+    """
+    Post process function after model generation to modify some point that we know are not
+    generic when generated from a specific product ( exemple: Processing_History
+
+    Parameters
+    ----------
+    model
+
+    Returns
+    -------
+    model updated
+
+    """
+    new_attrs = {}
+    if model.attrs is None:
+        return model
+    for p, v in model.attrs.items():
+        if "processing_history" in p:
+            continue
+        if "stac_discovery/properties/processing:software" in p:
+            continue
+        new_attrs[p] = v
+    new_attrs["processing_history"] = AttributeModel(required=False)
+    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False)
+    model.attrs = new_attrs
+
+    return model
 
 
 def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:

@@ -18,40 +18,36 @@ dask_context_manager.py
 Dask context manager implementation
 
 """
+
 import importlib
 import math
 import warnings
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
-import cloudpickle
 import dask.config
+import distributed
 import psutil
 from dask.distributed import Client
 from dask.system import CPU_COUNT
 from dask.utils import parse_bytes
-from dask_gateway import GatewayCluster
-from dask_gateway.client import ClusterStatus
 from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
-from eopf.dask_utils import auto_gc_plugin, failure_monitor_plugin
 from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
-from eopf.dask_utils.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
+from eopf.exceptions.errors import (
+    DaskClusterNotFound,
+    DaskClusterTimeout,
+    TimeOutError,
+)
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
     pass
-
-# https://github.com/dask/distributed/issues/8695
-
-cloudpickle.register_pickle_by_value(auto_gc_plugin)
-cloudpickle.register_pickle_by_value(failure_monitor_plugin)
 
 
 class DaskContext:
@@ -113,6 +109,9 @@ class DaskContext:
 
         self._client_config: dict[str, Any] = client_config if client_config else {}
         self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
+        self._wait_workers: bool = self._cluster_config.pop("wait_for_workers", False)
+        self._wait_timeout: int = self._cluster_config.pop("wait_timeout", 120)
+        self._wait_raises: bool = self._cluster_config.pop("wait_raises", True)
         self._dask_config: dict[str, Any] = dask_config if dask_config else {}
         self._dask_config_set: Optional[dask.config.set] = None
         self._minimum_workers: int = 0
@@ -298,6 +297,8 @@ class DaskContext:
             memory_limit_gb = parse_bytes(self._cluster_config["memory_limit"]) / (1024**3)
             nb_possible_workers = min(math.floor(available_memory / memory_limit_gb), CPU_COUNT)
             n_workers = min(nb_possible_workers, self._cluster_config.get("n_workers", CPU_COUNT))
+            # Minimum one worker
+            n_workers = max(n_workers, 1)
             self._cluster_config["n_workers"] = n_workers
 
     def _setup_custom_cluster(self) -> None:
@@ -319,6 +320,9 @@ class DaskContext:
             from dask_gateway import Gateway  # pylint: disable=import-outside-toplevel
             from dask_gateway.auth import (
                 get_auth,  # pylint: disable=import-outside-toplevel
+            )
+            from dask_gateway.client import (
+                ClusterStatus,  # pylint: disable=import-outside-toplevel
             )
 
             # setup gateway Auth
@@ -374,7 +378,7 @@ class DaskContext:
                     )
                 except TimeOutError as exc:
                     raise DaskClusterTimeout(
-                        f"Creating a new cluster " f"timed out after {wait_timeout} seconds.",
+                        f"Creating a new cluster timed out after {wait_timeout} seconds.",
                     ) from exc
             # scale the cluster
             if n_workers is not None:
@@ -385,7 +389,7 @@ class DaskContext:
 
     def _scale_gateway_cluster(
         self,
-        cluster: GatewayCluster,
+        cluster: distributed.SpecCluster,
         n_workers: int | dict[str, Any],
     ) -> None:
         """
@@ -450,21 +454,17 @@ class DaskContext:
         # Initiate client
         self._logger.info(f"Dask Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
-        self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
         self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
         self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         # Wait for the minimum workers to be available:
-        wait_workers: bool = self._cluster_config.pop("wait_for_workers", True)
-        wait_timeout: int = self._cluster_config.pop("wait_timeout", 999)
-        wait_raises: bool = self._cluster_config.pop("wait_raises", True)
-        if wait_workers:
+        if self._wait_workers:
             self._logger.info(f"Waiting for {self._minimum_workers} workers to be ready")
             try:
-                wait_for_workers(self._minimum_workers, timeout=wait_timeout)
+                wait_for_workers(self._minimum_workers, timeout=self._wait_timeout)
             except DaskClusterTimeout:
                 self._logger.warning("Minimum number of worker not reached !")
-                if wait_raises:
+                if self._wait_raises:
                     raise
 
         if self._performance_report:
@@ -496,6 +496,7 @@ class DaskContext:
         if self._client is not None:
             self._logger.debug(f"Stopping dask client : {id(self._client)}")
             self._logger.debug(f"processing : {self._client.processing()}")
+            self._client.unregister_worker_plugin(name="auto-gc")
             self._client.__exit__(*args, **kwargs)
 
         if self._cluster is not None:

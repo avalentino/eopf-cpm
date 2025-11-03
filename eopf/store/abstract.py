@@ -18,11 +18,12 @@ abstract.py
 EOStore abstract classes
 
 """
+
 import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type, Union
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence, Type, Union
 
 from eopf import EOConfiguration, EOProduct
 from eopf.common.constants import OpeningMode
@@ -74,26 +75,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     sep: str = "/"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
-
-    @classmethod
-    def create_product(
-        cls,
-        url: str | AnyPath,
-        name: str,
-        attrs: Optional[MutableMapping[str, Any]] = None,
-        product_type: str = "",
-        strict: bool = False,
-        **kwargs: Any,
-    ) -> "EOProduct":
-        return EOProduct(
-            name=name,
-            storage_driver=cls,
-            url=url,
-            product_type=product_type,
-            strict=strict,
-            attrs=attrs,
-            **kwargs,
-        )
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
@@ -217,6 +198,16 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         The opening mode register_requested_parameter by the open call
         """
         return self._mode
+
+    @classmethod
+    @abstractmethod
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        """
+        Get the list of allowed mode for opening
+        Returns
+        -------
+        Sequence[OpeningMode]
+        """
 
     @abstractmethod
     def is_group(self, path: str) -> bool:

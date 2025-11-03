@@ -18,6 +18,7 @@ xml_formatters.py
 WML data formatters
 
 """
+
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -314,7 +315,6 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         return self._processing_history
 
     def _retrieve_facility(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> None:
-
         facility = self._get_attr(node, f"{self._safe_namespace}:facility/@name")
         organisation = self._get_attr(node, f"{self._safe_namespace}:facility/@organisation")
         if facility is not None and organisation is not None:
@@ -325,7 +325,6 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             node_data[PROCESSING_HISTORY_FACILITY_FIELD] = f"{organisation}"
 
     def _retrieve_adfs_and_inputs(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> None:
-
         for child_node in node.getchildren():  # type: ignore
             if "role" in child_node.keys():
                 if self._auxiliary_data_marker in child_node.attrib["name"]:
@@ -338,7 +337,6 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                     node_data[PROCESSING_HISTORY_INPUTS_FIELD].append(child_node.attrib["name"])
 
     def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
-
         node_data: Dict[str, Any] = history_utils.init_history_entry()
         try:
             # processor
@@ -398,7 +396,6 @@ class ToProcessingHistoryS01(ToProcessingHistory):
     _auxiliary_data_marker = "AUX"
 
     def _determine_output_level_based_on_outputs(self, node_data: Dict[str, Any]) -> Optional[str]:
-
         s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
         level_pattern = r".*[Ll]evel.?(\d).*"
         if len(node_data[PROCESSING_HISTORY_OUTPUTS_FIELD]) > 0:
@@ -412,7 +409,6 @@ class ToProcessingHistoryS01(ToProcessingHistory):
         return None
 
     def _determine_output_level_based_on_inputs(self, node_data: Dict[str, Any]) -> Optional[str]:
-
         s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
         level_pattern = r".*[Ll]evel.?(\d).*"
         if len(node_data[PROCESSING_HISTORY_INPUTS_FIELD]) > 0:
@@ -426,7 +422,6 @@ class ToProcessingHistoryS01(ToProcessingHistory):
         return None
 
     def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
-
         # the product level is the first entry in the xml history
         # this entry does not have outputs or much information from where we can deduce the output level
         # hence we retrieve this level from the root node of the manifest
@@ -464,7 +459,6 @@ class ToProcessingHistoryS03(ToProcessingHistory):
     _auxiliary_data_marker = "AX"
 
     def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
-
         # the product level is the first entry in the xml history
         # this entry does not have outputs or much information from where we can deduce the output level
         # hence we retrieve this level from the root node of the manifest
@@ -616,6 +610,39 @@ class ToSarPolarizations(EOAbstractListValuesFormatter):
         if isinstance(xpath_input, list):
             return xpath_input
         raise FormattingError("The xml path for sar:polarizations is wrong or it doesn't exist!")
+
+
+class TomissingElements(EOAbstractXMLFormatter):
+    """Formatter for data_information:missing_elements attribute"""
+
+    # docstr-coverage: inherited
+    name = "to_missing_elements"
+
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> list[dict[str, str]]:
+        if not isinstance(xpath_input, list):
+            raise FormattingError(
+                "The xml path for other_metadata/data_information/missing_elements is wrong or it doesn't exist!",
+            )
+        ret_value = []
+        for child in xpath_input:
+            start_time = child.get("startTime")
+            stop_time = child.get("stopTime")
+            if start_time and stop_time:
+                item = {"start_time": start_time, "stop_time": stop_time}
+                ret_value.append(item)
+        return ret_value
+
+
+class ToDegradationFlags(EOAbstractSingleValueFormatter):
+    """Formatter for the degradation_flags attribute"""
+
+    # docstr-coverage: inherited
+    name = "to_degradation_flags"
+
+    def _format(self, xpath_input: str) -> Any:
+        if isinstance(xpath_input, str) and xpath_input is not None:
+            return str(xpath_input).lower().split()
+        raise FormattingError("No data about other_metadata/data_information/degradation_flags")
 
 
 class ToS02Adfs(EOAbstractGenericXMLFormatter):

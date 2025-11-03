@@ -69,19 +69,24 @@ class EOFormatterFactory:
                 ToNumber,
                 ToStr,
             )
-            from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
+            from eopf.formatting.date_formatters import (
+                ToISO8601,
+                ToUNIXTimeSLSTRL1,
+            )
             from eopf.formatting.geometry_formatters import ToBbox, ToGeoJson
             from eopf.formatting.misc_formatters import Text, ToImageSize
             from eopf.formatting.xml_formatters import (
                 ToBands,
                 ToBoolInt,
                 ToDatetime,
+                ToDegradationFlags,
                 ToDetectors,
                 ToList,
                 ToListFloat,
                 ToListInt,
                 ToListStr,
                 ToMean,
+                TomissingElements,
                 ToPlatform,
                 ToPosList,
                 ToProcessingHistoryS01,
@@ -132,6 +137,8 @@ class EOFormatterFactory:
             self.register_formatter(ToSarPolarizations)
             self.register_formatter(ToUTMZone)
             self.register_formatter(ToPosList)
+            self.register_formatter(TomissingElements)
+            self.register_formatter(ToDegradationFlags)
             self.register_formatter(ToS02Adfs)
         else:
             # to implement another logic of importing formatters

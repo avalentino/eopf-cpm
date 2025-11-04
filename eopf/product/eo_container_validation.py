@@ -480,8 +480,9 @@ def container_to_model(container: EOContainer) -> EOContainerModel:
 
 def _post_process_model(model: EOContainerModel) -> EOContainerModel:
     """
-    Post process function after model generation to modify some point that we know are not
-    generic when generated from a specific product ( exemple: Processing_History
+    Post process function after automatic constrained model generation to modify some points that we know are not
+    fixed from one product to another but the product is still valid (exemple: Processing_History might differ
+    between two products, but they still valid)
 
     Parameters
     ----------

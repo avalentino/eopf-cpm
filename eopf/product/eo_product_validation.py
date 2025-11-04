@@ -680,8 +680,9 @@ def product_to_model(product: EOProduct) -> EOProductModel:
 
 def _post_process_model(model: EOProductModel) -> EOProductModel:
     """
-    Post process function after model generation to modify some point that we know are not
-    generic when generated from a specific product ( exemple: Processing_History
+    Post process function after automatic constrained model generation to modify some points that we know are not
+    fixed from one product to another but the product is still valid (exemple: Processing_History might differ
+    between two products, but they still valid)
 
     Parameters
     ----------
@@ -704,6 +705,19 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     new_attrs["processing_history"] = AttributeModel(required=False, dont_look_under=True)
     new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
     model.attrs = new_attrs
+
+    if model.variables is not None:
+        for k, vv in model.variables.items():
+            new_attrs = {}
+            if vv.attrs is None:
+                return model
+            for pp, a in vv.attrs.items():
+                # Make optional the attr declared as optional in PDFS
+                if pp in OPTIONAL_VARIABLE_ATTRS:
+                    new_attrs[pp] = AttributeModel(required=False, dont_look_under=a.dont_look_under)
+                    continue
+                new_attrs[pp] = a
+            vv.attrs = new_attrs
 
     return model
 
@@ -750,7 +764,7 @@ def model_to_product(model: EOProductModel) -> EOProduct:
 
 def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
     """
-    Post process attrs after generation from a model
+    Post process attrs after generation from a model to correct some automatic mechanism not working in all cases
 
     Parameters
     ----------

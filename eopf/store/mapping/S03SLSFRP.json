@@ -2732,29 +2732,6 @@
             }
         },
         {
-            "target_path": "/measurements/anadir/frp_mwir",
-            "source_path": "FRP_an.nc:FRP_MWIR",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "fires"
-                    ],
-                    "safe": [
-                        "fires"
-                    ]
-                },
-                "attributes": {
-                    "long_name": "fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
-                    "dtype": "<f8",
-                    "units": "MW"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "an",
-            "short_name": "frp_mwir"
-        },
-        {
             "target_path": "/measurements/anadir/frp_swir",
             "source_path": "FRP_an.nc:FRP_SWIR",
             "accessor_id": "netcdf",
@@ -2959,31 +2936,6 @@
             },
             "coords_namespace": "an",
             "short_name": "s5_fire_pixel_radiance"
-        },
-        {
-            "target_path": "/measurements/anadir/used_channel",
-            "source_path": "FRP_an.nc:used_channel",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "fires"
-                    ],
-                    "safe": [
-                        "fires"
-                    ]
-                },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<u1"
-                },
-                "attributes": {
-                    "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
-                    "dtype": "<u1"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
-            },
-            "coords_namespace": "an",
-            "short_name": "used_channel"
         },
         {
             "target_path": "/measurements/anadir/radiance_window_s6",
@@ -3230,29 +3182,6 @@
             }
         },
         {
-            "target_path": "/measurements/bnadir/frp_mwir",
-            "source_path": "FRP_bn.nc:FRP_MWIR",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "fires"
-                    ],
-                    "safe": [
-                        "fires"
-                    ]
-                },
-                "attributes": {
-                    "long_name": "fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
-                    "dtype": "<f8",
-                    "units": "MW"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "bn",
-            "short_name": "frp_mwir_bnadir"
-        },
-        {
             "target_path": "/measurements/bnadir/frp_swir",
             "source_path": "FRP_bn.nc:FRP_SWIR",
             "accessor_id": "netcdf",
@@ -3457,31 +3386,6 @@
             },
             "coords_namespace": "bn",
             "short_name": "s5_fire_pixel_radiance_bnadir"
-        },
-        {
-            "target_path": "/measurements/bnadir/used_channel",
-            "source_path": "FRP_bn.nc:used_channel",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "fires"
-                    ],
-                    "safe": [
-                        "fires"
-                    ]
-                },
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<u1"
-                },
-                "attributes": {
-                    "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
-                    "dtype": "<u1"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
-            },
-            "coords_namespace": "bn",
-            "short_name": "used_channel_bnadir"
         },
         {
             "target_path": "/measurements/bnadir/radiance_window_s6",

@@ -485,12 +485,6 @@
                 "fires"
             ]
         },
-        "/measurements/anadir/frp_mwir": {
-            "dtype": "float64",
-            "dims": [
-                "fires"
-            ]
-        },
         "/measurements/anadir/frp_swir": {
             "dtype": "float64",
             "dims": [
@@ -539,12 +533,6 @@
                 "fires"
             ]
         },
-        "/measurements/anadir/used_channel": {
-            "dtype": "uint8",
-            "dims": [
-                "fires"
-            ]
-        },
         "/measurements/anadir/radiance_window_s6": {
             "dtype": "float64",
             "dims": [
@@ -584,12 +572,6 @@
         },
         "/measurements/bnadir/time": {
             "dtype": "datetime64[ns]",
-            "dims": [
-                "fires"
-            ]
-        },
-        "/measurements/bnadir/frp_mwir": {
-            "dtype": "float64",
             "dims": [
                 "fires"
             ]
@@ -638,12 +620,6 @@
         },
         "/measurements/bnadir/s5_fire_pixel_radiance": {
             "dtype": "float64",
-            "dims": [
-                "fires"
-            ]
-        },
-        "/measurements/bnadir/used_channel": {
-            "dtype": "uint8",
             "dims": [
                 "fires"
             ]
@@ -998,8 +974,6 @@
         "stac_discovery/assets/j/title": {},
         "stac_discovery/assets/time/href": {},
         "stac_discovery/assets/time/title": {},
-        "stac_discovery/assets/frp_mwir/href": {},
-        "stac_discovery/assets/frp_mwir/title": {},
         "stac_discovery/assets/frp_swir/href": {},
         "stac_discovery/assets/frp_swir/title": {},
         "stac_discovery/assets/frp_uncertainty_swir/href": {},
@@ -1016,8 +990,6 @@
         "stac_discovery/assets/s6_fire_pixel_radiance/title": {},
         "stac_discovery/assets/s5_fire_pixel_radiance/href": {},
         "stac_discovery/assets/s5_fire_pixel_radiance/title": {},
-        "stac_discovery/assets/used_channel/href": {},
-        "stac_discovery/assets/used_channel/title": {},
         "stac_discovery/assets/radiance_window_s6/href": {},
         "stac_discovery/assets/radiance_window_s6/title": {},
         "stac_discovery/assets/ifov_area/href": {},
@@ -1032,8 +1004,6 @@
         "stac_discovery/assets/j_bnadir/title": {},
         "stac_discovery/assets/time_bnadir/href": {},
         "stac_discovery/assets/time_bnadir/title": {},
-        "stac_discovery/assets/frp_mwir_bnadir/href": {},
-        "stac_discovery/assets/frp_mwir_bnadir/title": {},
         "stac_discovery/assets/frp_swir_bnadir/href": {},
         "stac_discovery/assets/frp_swir_bnadir/title": {},
         "stac_discovery/assets/frp_uncertainty_swir_bnadir/href": {},
@@ -1050,8 +1020,6 @@
         "stac_discovery/assets/s6_fire_pixel_radiance_bnadir/title": {},
         "stac_discovery/assets/s5_fire_pixel_radiance_bnadir/href": {},
         "stac_discovery/assets/s5_fire_pixel_radiance_bnadir/title": {},
-        "stac_discovery/assets/used_channel_bnadir/href": {},
-        "stac_discovery/assets/used_channel_bnadir/title": {},
         "stac_discovery/assets/radiance_window_s6_bnadir/href": {},
         "stac_discovery/assets/radiance_window_s6_bnadir/title": {},
         "stac_discovery/assets/ifov_area_bnadir/href": {},

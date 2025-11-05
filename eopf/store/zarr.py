@@ -64,7 +64,10 @@ from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.store_factory import EOStoreFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"

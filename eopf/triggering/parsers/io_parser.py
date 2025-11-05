@@ -28,7 +28,10 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
-from eopf.triggering.general_utils import EOTriggeringKeyParser, parse_store_params
+from eopf.triggering.general_utils import (
+    EOTriggeringKeyParser,
+    parse_store_params,
+)
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOInputProductParserResult,

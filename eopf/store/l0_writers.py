@@ -21,6 +21,8 @@ Dedicated module to manually write L0 products
 
 
 """
+
+import os.path as osp
 import re
 from pathlib import Path
 from typing import cast
@@ -30,7 +32,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf import EOProduct
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap
-from eopf.common.file_utils import AnyPath
+from eopf.common.file_utils import AnyPath, file_md5
 from eopf.exceptions.errors import EOProductError
 from eopf.product.eo_variable import EOVariable
 
@@ -80,23 +82,13 @@ class L0Writers:
             raise EOProductError("missing coordinate for l0 writer")
 
         ispdat.build_buffer(np.asarray(packet_data_length.data))
-
-        ispdat.write_key(0, 3, np.asarray([source.attrs["other_metadata"]["packet_version"]]), "s_uint8")
-        ispdat.write_key(3, 1, np.asarray([source.attrs["other_metadata"]["packet_type"]]), "s_uint8")
-        ispdat.write_key(4, 1, np.asarray([source.attrs["other_metadata"]["header_flag"]]), "s_bool")
-        ispdat.write_key(16, 2, np.asarray([source.attrs["other_metadata"]["sequence_flag"]]), "s_uint8")
-
-        ispdat.write_key(32, 16, np.asarray(packet_data_length.data), "uint8")
-        ispdat.write_key(49, 7, np.asarray([source.attrs["other_metadata"]["packet_category"]]), "s_uint8")
-
-        ispdat.write_key(144, -1, np.asarray(isp.data), "var_bytearray")
+        ispdat.write_key(0, -1, np.asarray(isp.data), "var_bytearray")
 
         ispdat.save_buffer()
         ispdat.reset()
 
         ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length_bytes=30)
         ispann.build_buffer(np.asarray(packet_data_length.data).size)
-
         ispann.write_key(0, 32, np.asarray(isp.coords["gps_time_days"].data), "uint32")
         ispann.write_key(
             32,
@@ -118,8 +110,17 @@ class L0Writers:
         templates_folder_path = cur_file_path.parent.joinpath("templates")
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS3L0 = env.get_template("S03_L0_manifest.xml")
+
+        # compute MD5
+        ISPData_path = AnyPath.cast(url) / "ISPData.dat"
+        source.attrs["other_metadata"]["ISPDataMD5"] = file_md5(ISPData_path)
+        ISPData_size = osp.getsize(str(AnyPath.cast(ISPData_path)))
+        ISPAnnotation_path = AnyPath.cast(url) / "ISPAnnotation.dat"
+        ISPAnnotation_size = osp.getsize(str(AnyPath.cast(ISPAnnotation_path)))
+        source.attrs["other_metadata"]["ISPAnnotationMD5"] = file_md5(ISPAnnotation_path)
+
         attrs = {"PRODUCT": source.attrs}
-        output = templateS3L0.render(attrs)
+        output = templateS3L0.render(attrs, ISPData_size=ISPData_size, ISPAnnotation_size=ISPAnnotation_size)
 
         with (filename / "xfdumanifest.xml").open("w") as f:
             f.write(output)

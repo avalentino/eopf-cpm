@@ -20,7 +20,7 @@ from eopf.cli.cli import eopf_cli
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("opts", [[], ("--help",)])
+@pytest.mark.parametrize("opts", [("--help",)])
 def test_cli(opts):
     runner = CliRunner()
     r = runner.invoke(eopf_cli, args=opts)

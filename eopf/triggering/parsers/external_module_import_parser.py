@@ -19,6 +19,7 @@ parser for the external_module section of triggering file
 
 
 """
+
 from typing import Any
 
 from eopf.common.file_utils import AnyPath

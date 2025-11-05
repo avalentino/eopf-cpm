@@ -18,6 +18,7 @@ eo_container_validation.py
 EOContainer validation implementation
 
 """
+
 import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -26,7 +27,10 @@ from pydantic import BaseModel
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import (
+    get_all_paths_in_dict,
+    nested_dict_from_paths,
+)
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
     EOProductModel,
@@ -230,8 +234,7 @@ def _validate_mandatory_container_elements(
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
-                        f"Sub-product regex '{name_regex}' not found in container "
-                        f"'{container.name}' while required",
+                        f"Sub-product regex '{name_regex}' not found in container '{container.name}' while required",
                         logger,
                     )
         if model.sub_containers is not None:

@@ -18,6 +18,7 @@ dask_context_manager.py
 Dask context manager implementation
 
 """
+
 import importlib
 import math
 import warnings
@@ -38,7 +39,11 @@ from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
+from eopf.exceptions.errors import (
+    DaskClusterNotFound,
+    DaskClusterTimeout,
+    TimeOutError,
+)
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
@@ -373,7 +378,7 @@ class DaskContext:
                     )
                 except TimeOutError as exc:
                     raise DaskClusterTimeout(
-                        f"Creating a new cluster " f"timed out after {wait_timeout} seconds.",
+                        f"Creating a new cluster timed out after {wait_timeout} seconds.",
                     ) from exc
             # scale the cluster
             if n_workers is not None:

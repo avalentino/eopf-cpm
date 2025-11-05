@@ -19,6 +19,7 @@ xml_accessors.py
 XML acessors implementations
 
 """
+
 import re
 from abc import ABC
 from datetime import datetime
@@ -321,7 +322,6 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         try:
@@ -367,7 +367,6 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         ndarray = ndarray[0]
 
         if self._dimension_mask:
-
             # filter based on local path (idx:loc), where idx represents the
             # dimension index and loc the index of the value on that dimension
             dim_idx, dim_loc = map(int, [self._dimension_index, self._dimension_mask])
@@ -602,7 +601,6 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
         return EOVariable(data=np.array(data))
 
     def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
-
         array = []
         try:
             for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
@@ -680,7 +678,6 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
     @staticmethod
     def _xml_values_list_to_numpy_list(values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
-
         array = []
         try:
             for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
@@ -1115,7 +1112,6 @@ class XMLManifestAccessor(EOAccessor):
             self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
     def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
-
         internal_dict = dict()
         for key, value in attributes_dict.items():
             if key == "id":

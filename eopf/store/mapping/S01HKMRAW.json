@@ -197,9 +197,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "transfer frames"
-                    ]
+                    "long_name": "transfer frames"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -217,9 +215,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "transfer frame version number"
-                    ]
+                    "long_name": "transfer frame version number"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -236,9 +232,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "spacecraft id"
-                    ]
+                    "long_name": "spacecraft id"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -255,9 +249,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "virtual channel id"
-                    ]
+                    "long_name": "virtual channel id"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -274,9 +266,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "virtual channel frame count"
-                    ]
+                    "long_name": "virtual channel frame count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -293,9 +283,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "replay flag"
-                    ]
+                    "long_name": "replay flag"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -312,9 +300,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "reserved spare flag"
-                    ]
+                    "long_name": "reserved spare flag"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -331,9 +317,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "frame header error control"
-                    ]
+                    "long_name": "frame header error control"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -350,9 +334,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "mpdu header"
-                    ]
+                    "long_name": "mpdu header"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [

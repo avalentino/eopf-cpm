@@ -25,6 +25,10 @@
             "bytearray": "bytearray"
         },
         "accessor_config": {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
             "product_type": "S01AISRAW"
         }
     },
@@ -179,9 +183,7 @@
             "accessor_config": "@#copy_and_extend{'map':'<SELF[l0_mapping/accessor_config]>', 'pattern':'s1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "sensing_time"
-                    ]
+                    "long_name": "sensing_time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -198,9 +200,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "user data packet"
-                    ]
+                    "long_name": "user data packet"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -218,9 +218,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": [
-                        "packet data length"
-                    ]
+                    "long_name": "packet data length"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [

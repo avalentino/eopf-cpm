@@ -25,18 +25,10 @@
             "bytearray": "bytearray"
         },
         "accessor_config": {
-            "signalType": {
-                "echo": 0,
-                "noise": 1,
-                "calibration": [
-                    9,
-                    8,
-                    10,
-                    11,
-                    12,
-                    15
-                ]
-            },
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
             "product_type": "S01SS6RAW"
         },
         "accessor_config_annot": {
@@ -73,7 +65,7 @@
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:number))",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:instrument/s0:extension/s1sar:instrumentMode/s1sar:mode",
+            "eopf:instrument_mode": "Text(s6)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@site)",
@@ -118,414 +110,146 @@
         "packet_version": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8",
         "legacy_equivalence": {
             "packetVersionNumber:(0,3)": [
-                "attrs:other_metadata:packet_version"
+                "attrs:other_metadata:packet_version",
+                "{{product_name}}/conditions/packet_version"
             ],
             "packetType:(3,4)": [
-                "attrs:other_metadata:packet_type"
+                "attrs:other_metadata:packet_type",
+                "{{product_name}}/conditions/packet_type"
             ],
             "secondaryHeaderFlag:(4,5)": [
-                "attrs:other_metadata:header_flag"
+                "attrs:other_metadata:header_flag",
+                "{{product_name}}/conditions/header_flag"
             ],
             "PCAT:(12,16)": [
-                "attrs:other_metadata:packet_category"
+                "attrs:other_metadata:packet_category",
+                "{{product_name}}/conditions/packet_category"
             ],
             "PID+PCAT:(5,16)": [
-                "attrs:other_metadata:application_process_identifier"
+                "attrs:other_metadata:application_process_identifier",
+                "{{product_name}}/conditions/application_process_identifier"
             ],
             "sequenceFlag:(16,18)": [
-                "attrs:other_metadata:sequence_flag"
+                "attrs:other_metadata:sequence_flag",
+                "{{product_name}}/conditions/sequence_flag"
             ],
             "syncMarker:(96,128)": [
-                "attrs:other_metadata:synchronisation_marker"
+                "attrs:other_metadata:synchronisation_marker",
+                "{{product_name}}/conditions/synchronisation_marker"
             ],
             "ECCNumber:(160,168)": [
-                "attrs:other_metadata:event_control_code"
+                "attrs:other_metadata:event_control_code",
+                "{{product_name}}/conditions/ecc_number"
             ],
             "testMode:(169,172)": [
-                "attrs:other_metadata:test_mode"
+                "attrs:other_metadata:test_mode",
+                "{{product_name}}/conditions/test_mode"
             ],
             "instrumentConfigurationID:(176,208)": [
-                "attrs:other_metadata:instrument_configuration_id"
+                "attrs:other_metadata:instrument_configuration_id",
+                "{{product_name}}/conditions/instrument_configuration_id"
             ],
-            "userData/signalType=noise": [
-                "{{subproduct_anc_name}}/measurements/noise/noise"
+            "packetSequenceCount:(18,32)": [
+                "{{product_name}}/conditions/packet_sequence_count"
             ],
-            "userData/signalType=calibration": [
-                "{{subproduct_anc_name}}/measurements/calibration/calibration"
+            "packetDataLength:(32,48)": [
+                "{{product_name}}/conditions/packet_data_length"
             ],
-            "userData/signalType=echo": [
-                "{{subproduct_raw_name}}/measurements/echo"
+            "coarseTime:(48,80)": [
+                "{{product_name}}/conditions/coarse_time"
             ],
-            "packetDataLength/signalType=echo:(32,48)": [
-                "{{subproduct_raw_name}}/conditions/packet_data_length",
-                "{{subproduct_anc_name}}/conditions/echo/packet_data_length"
+            "fineTime:(80,96)": [
+                "{{product_name}}/conditions/fine_time"
             ],
-            "numberOfQuads/signalType=echo:(520,536)": [
-                "{{subproduct_raw_name}}/conditions/radar_sample_count_service",
-                "{{subproduct_anc_name}}/conditions/echo/radar_sample_count_service"
+            "dataTakeID:(128,160)": [
+                "{{product_name}}/conditions/datatake_id"
             ],
-            "packetVersionNumber/signalType=noise:(0,3)": [
-                "{{subproduct_anc_name}}/conditions/noise/packet_version"
+            "RXChannelID:(172,176)": [
+                "{{product_name}}/conditions/rx_channel_id"
             ],
-            "packetType/signalType=noise:(3,4)": [
-                "{{subproduct_anc_name}}/conditions/noise/packet_type"
+            "dataWordIndex:(208,216)": [
+                "{{product_name}}/conditions/sub_commutated_ancillary_data_word_index"
             ],
-            "secondaryHeaderFlag/signalType=noise:(4,5)": [
-                "{{subproduct_anc_name}}/conditions/noise/header_flag"
+            "dataWord:(216,232)": [
+                "{{product_name}}/conditions/sub_commutated_ancillary_data_word"
             ],
-            "PCAT/signalType=noise:(12,16)": [
-                "{{subproduct_anc_name}}/conditions/noise/packet_category"
+            "spacePacketCount:(232,264)": [
+                "{{product_name}}/conditions/space_packet_count"
             ],
-            "PID+PCAT/signalType=noise:(5,16)": [
-                "{{subproduct_anc_name}}/conditions/noise/application_process_identifier"
+            "priCount:(264,296)": [
+                "{{product_name}}/conditions/mode_pri_count"
             ],
-            "sequenceFlag/signalType=noise:(16,18)": [
-                "{{subproduct_anc_name}}/conditions/noise/sequence_flag"
+            "error_flag:(296,297)": [
+                "{{product_name}}/conditions/error_flag"
             ],
-            "packetSequenceCount/signalType=noise:(18,32)": [
-                "{{subproduct_anc_name}}/conditions/noise/packet_sequence_count"
+            "BAQMode:(299,304)": [
+                "{{product_name}}/conditions/baq_mode"
             ],
-            "packetDataLength/signalType=noise:(32,48)": [
-                "{{subproduct_anc_name}}/conditions/noise/packet_data_length"
+            "BAQBlockLength:(304,312)": [
+                "{{product_name}}/conditions/baq_block_length"
             ],
-            "coarseTime/signalType=noise:(48,80)": [
-                "{{subproduct_anc_name}}/conditions/noise/coarse_time"
+            "rangeDecimation:(320,328)": [
+                "{{product_name}}/conditions/range_decimation"
             ],
-            "fineTime/signalType=noise:(80,96)": [
-                "{{subproduct_anc_name}}/conditions/noise/fine_time"
+            "RXGain:(328,336)": [
+                "{{product_name}}/conditions/rx_gain"
             ],
-            "syncMarker/signalType=noise:(96,128)": [
-                "{{subproduct_anc_name}}/conditions/noise/synchronisation_marker"
+            "TXRampRate:(336,352)": [
+                "{{product_name}}/conditions/tx_pulse_ramp_rate"
             ],
-            "dataTakeID/signalType=noise:(128,160)": [
-                "{{subproduct_anc_name}}/conditions/noise/datatake_id"
+            "TXPulseStartFrequency:(352,368)": [
+                "{{product_name}}/conditions/tx_pulse_start_frequency"
             ],
-            "ECCNumber/signalType=noise:(160,168)": [
-                "{{subproduct_anc_name}}/conditions/noise/ecc_number"
+            "TXPulseLength:(368,392)": [
+                "{{product_name}}/conditions/tx_pulse_length"
             ],
-            "testMode/signalType=noise:(169,172)": [
-                "{{subproduct_anc_name}}/conditions/noise/test_mode"
+            "rank:(395,400)": [
+                "{{product_name}}/conditions/rank"
             ],
-            "RXChannelID/signalType=noise:(172,176)": [
-                "{{subproduct_anc_name}}/conditions/noise/rx_channel_id"
+            "PRI:(400,424)": [
+                "{{product_name}}/conditions/pulse_repetition_interval"
             ],
-            "instrumentConfigurationID/signalType=noise:(176,208)": [
-                "{{subproduct_anc_name}}/conditions/noise/instrument_configuration_id"
+            "SWST:(424,448)": [
+                "{{product_name}}/conditions/sampling_window_start_time"
             ],
-            "spacePacketCount/signalType=noise:(232,264)": [
-                "{{subproduct_anc_name}}/conditions/noise/space_packet_count"
+            "SWL:(448,472)": [
+                "{{product_name}}/conditions/sampling_window_length"
             ],
-            "priCount/signalType=noise:(264,296)": [
-                "{{subproduct_anc_name}}/conditions/noise/mode_pri_count"
+            "ssbFlag:(472,473)": [
+                "{{product_name}}/conditions/ssbflag"
             ],
-            "error_flag/signalType=noise:(296,297)": [
-                "{{subproduct_anc_name}}/conditions/noise/error_flag"
+            "polarisation:(473,476)": [
+                "{{product_name}}/conditions/polarisation"
             ],
-            "BAQMode/signalType=noise:(299,304)": [
-                "{{subproduct_anc_name}}/conditions/noise/baq_mode"
+            "temperatureCompensation:(476,478)": [
+                "{{product_name}}/conditions/temperature_compensation"
             ],
-            "BAQBlockLength/signalType=noise:(304,312)": [
-                "{{subproduct_anc_name}}/conditions/noise/baq_block_length"
+            "elevationBeamAddress:(480,484)": [
+                "{{product_name}}/conditions/elevation_and_cal_beam_address"
             ],
-            "rangeDecimation/signalType=noise:(320,328)": [
-                "{{subproduct_anc_name}}/conditions/noise/range_decimation"
+            "beamAddress:(486,496)": [
+                "{{product_name}}/conditions/beam_address"
             ],
-            "RXGain/signalType=noise:(328,336)": [
-                "{{subproduct_anc_name}}/conditions/noise/rx_gain"
+            "calMode:(496,498)": [
+                "{{product_name}}/conditions/calibration_mode"
             ],
-            "TXRampRate/signalType=noise:(336,352)": [
-                "{{subproduct_anc_name}}/conditions/noise/tx_pulse_ramp_rate"
+            "TXPulseNumber:(499,504)": [
+                "{{product_name}}/conditions/tx_pulse_number"
             ],
-            "TXPulseStartFrequency/signalType=noise:(352,368)": [
-                "{{subproduct_anc_name}}/conditions/noise/tx_pulse_start_frequency"
+            "signalType:(504,508)": [
+                "{{product_name}}/conditions/signal_type"
             ],
-            "TXPulseLength/signalType=noise:(368,392)": [
-                "{{subproduct_anc_name}}/conditions/noise/tx_pulse_length"
+            "swap:(511,512)": [
+                "{{product_name}}/conditions/swap_flag"
             ],
-            "rank/signalType=noise:(395,400)": [
-                "{{subproduct_anc_name}}/conditions/noise/rank"
+            "swathNumber:(512,520)": [
+                "{{product_name}}/conditions/swath_number"
             ],
-            "PRI/signalType=noise:(400,424)": [
-                "{{subproduct_anc_name}}/conditions/noise/pulse_repetition_interval"
+            "numberOfQuads:(520,536)": [
+                "{{product_name}}/conditions/radar_sample_count_service"
             ],
-            "SWST/signalType=noise:(424,448)": [
-                "{{subproduct_anc_name}}/conditions/noise/sampling_window_start_time"
-            ],
-            "SWL/signalType=noise:(448,472)": [
-                "{{subproduct_anc_name}}/conditions/noise/sampling_window_length"
-            ],
-            "ssbFlag/signalType=noise:(472,473)": [
-                "{{subproduct_anc_name}}/conditions/noise/sas_ssb_data_field"
-            ],
-            "polarisation/signalType=noise:(473,476)": [
-                "{{subproduct_anc_name}}/conditions/noise/polarisation"
-            ],
-            "temperatureCompensation/signalType=noise:(476,478)": [
-                "{{subproduct_anc_name}}/conditions/noise/temperature_compensation"
-            ],
-            "elevationBeamAddress/signalType=noise:(480,484)": [
-                "{{subproduct_anc_name}}/conditions/noise/elevation_beam_address"
-            ],
-            "beamAddress/signalType=noise:(486,496)": [
-                "{{subproduct_anc_name}}/conditions/noise/azimuth_beam_address"
-            ],
-            "calMode/signalType=noise:(496,498)": [
-                "{{subproduct_anc_name}}/conditions/noise/calibration_mode"
-            ],
-            "TXPulseNumber/signalType=noise:(499,504)": [
-                "{{subproduct_anc_name}}/conditions/noise/tx_pulse_number"
-            ],
-            "signalType/signalType=noise:(504,508)": [
-                "{{subproduct_anc_name}}/conditions/noise/signal_type"
-            ],
-            "swap/signalType=noise:(511,512)": [
-                "{{subproduct_anc_name}}/conditions/noise/swap_flag"
-            ],
-            "swathNumber/signalType=noise:(512,520)": [
-                "{{subproduct_anc_name}}/conditions/noise/swath_number"
-            ],
-            "numberOfQuads/signalType=noise:(520,536)": [
-                "{{subproduct_anc_name}}/conditions/noise/radar_sample_count_service"
-            ],
-            "packetVersionNumber/signalType=calibration:(0,3)": [
-                "{{subproduct_anc_name}}/conditions/calibration/packet_version"
-            ],
-            "packetType/signalType=calibration:(3,4)": [
-                "{{subproduct_anc_name}}/conditions/calibration/packet_type"
-            ],
-            "secondaryHeaderFlag/signalType=calibration:(4,5)": [
-                "{{subproduct_anc_name}}/conditions/calibration/header_flag"
-            ],
-            "PCAT/signalType=calibration:(12,16)": [
-                "{{subproduct_anc_name}}/conditions/calibration/packet_category"
-            ],
-            "PID+PCAT/signalType=calibration:(5,16)": [
-                "{{subproduct_anc_name}}/conditions/calibration/application_process_identifier"
-            ],
-            "sequenceFlag/signalType=calibration:(16,18)": [
-                "{{subproduct_anc_name}}/conditions/calibration/sequence_flag"
-            ],
-            "packetSequenceCount/signalType=calibration:(18,32)": [
-                "{{subproduct_anc_name}}/conditions/calibration/packet_sequence_count"
-            ],
-            "packetDataLength/signalType=calibration:(32,48)": [
-                "{{subproduct_anc_name}}/conditions/calibration/packet_data_length"
-            ],
-            "coarseTime/signalType=calibration:(48,80)": [
-                "{{subproduct_anc_name}}/conditions/calibration/coarse_time"
-            ],
-            "fineTime/signalType=calibration:(80,96)": [
-                "{{subproduct_anc_name}}/conditions/calibration/fine_time"
-            ],
-            "syncMarker/signalType=calibration:(96,128)": [
-                "{{subproduct_anc_name}}/conditions/calibration/synchronisation_marker"
-            ],
-            "dataTakeID/signalType=calibration:(128,160)": [
-                "{{subproduct_anc_name}}/conditions/calibration/datatake_id"
-            ],
-            "ECCNumber/signalType=calibration:(160,168)": [
-                "{{subproduct_anc_name}}/conditions/calibration/ecc_number"
-            ],
-            "testMode/signalType=calibration:(169,172)": [
-                "{{subproduct_anc_name}}/conditions/calibration/test_mode"
-            ],
-            "RXChannelID/signalType=calibration:(172,176)": [
-                "{{subproduct_anc_name}}/conditions/calibration/rx_channel_id"
-            ],
-            "instrumentConfigurationID/signalType=calibration:(176,208)": [
-                "{{subproduct_anc_name}}/conditions/calibration/instrument_configuration_id"
-            ],
-            "spacePacketCount/signalType=calibration:(232,264)": [
-                "{{subproduct_anc_name}}/conditions/calibration/space_packet_count"
-            ],
-            "priCount/signalType=calibration:(264,296)": [
-                "{{subproduct_anc_name}}/conditions/calibration/mode_pri_count"
-            ],
-            "error_flag/signalType=calibration:(296,297)": [
-                "{{subproduct_anc_name}}/conditions/calibration/error_flag"
-            ],
-            "BAQMode/signalType=calibration:(299,304)": [
-                "{{subproduct_anc_name}}/conditions/calibration/baq_mode"
-            ],
-            "BAQBlockLength/signalType=calibration:(304,312)": [
-                "{{subproduct_anc_name}}/conditions/calibration/baq_block_length"
-            ],
-            "rangeDecimation/signalType=calibration:(320,328)": [
-                "{{subproduct_anc_name}}/conditions/calibration/range_decimation"
-            ],
-            "RXGain/signalType=calibration:(328,336)": [
-                "{{subproduct_anc_name}}/conditions/calibration/rx_gain"
-            ],
-            "TXRampRate/signalType=calibration:(336,352)": [
-                "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_ramp_rate"
-            ],
-            "TXPulseStartFrequency/signalType=calibration:(352,368)": [
-                "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_start_frequency"
-            ],
-            "TXPulseLength/signalType=calibration:(368,392)": [
-                "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_length"
-            ],
-            "rank/signalType=calibration:(395,400)": [
-                "{{subproduct_anc_name}}/conditions/calibration/rank"
-            ],
-            "PRI/signalType=calibration:(400,424)": [
-                "{{subproduct_anc_name}}/conditions/calibration/pulse_repetition_interval"
-            ],
-            "SWST/signalType=calibration:(424,448)": [
-                "{{subproduct_anc_name}}/conditions/calibration/sampling_window_start_time"
-            ],
-            "SWL/signalType=calibration:(448,472)": [
-                "{{subproduct_anc_name}}/conditions/calibration/sampling_window_length"
-            ],
-            "ssbFlag/signalType=calibration:(472,473)": [
-                "{{subproduct_anc_name}}/conditions/calibration/sas_ssb_data_field"
-            ],
-            "polarisation/signalType=calibration:(473,476)": [
-                "{{subproduct_anc_name}}/conditions/calibration/polarisation"
-            ],
-            "temperatureCompensation/signalType=calibration:(476,478)": [
-                "{{subproduct_anc_name}}/conditions/calibration/temperature_compensation"
-            ],
-            "elevationBeamAddress/signalType=calibration:(480,484)": [
-                "{{subproduct_anc_name}}/conditions/calibration/elevation_beam_address"
-            ],
-            "beamAddress/signalType=calibration:(486,496)": [
-                "{{subproduct_anc_name}}/conditions/calibration/azimuth_beam_address"
-            ],
-            "calMode/signalType=calibration:(496,498)": [
-                "{{subproduct_anc_name}}/conditions/calibration/calibration_mode"
-            ],
-            "TXPulseNumber/signalType=calibration:(499,504)": [
-                "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_number"
-            ],
-            "signalType/signalType=calibration:(504,508)": [
-                "{{subproduct_anc_name}}/conditions/calibration/signal_type"
-            ],
-            "swap/signalType=calibration:(511,512)": [
-                "{{subproduct_anc_name}}/conditions/calibration/swap_flag"
-            ],
-            "swathNumber/signalType=calibration:(512,520)": [
-                "{{subproduct_anc_name}}/conditions/calibration/swath_number"
-            ],
-            "numberOfQuads/signalType=calibration:(520,536)": [
-                "{{subproduct_anc_name}}/conditions/calibration/radar_sample_count_service"
-            ],
-            "packetVersionNumber/signalType=echo:(0,3)": [
-                "{{subproduct_anc_name}}/conditions/echo/packet_version"
-            ],
-            "packetType/signalType=echo:(3,4)": [
-                "{{subproduct_anc_name}}/conditions/echo/packet_type"
-            ],
-            "secondaryHeaderFlag/signalType=echo:(4,5)": [
-                "{{subproduct_anc_name}}/conditions/echo/header_flag"
-            ],
-            "PCAT/signalType=echo:(12,16)": [
-                "{{subproduct_anc_name}}/conditions/echo/packet_category"
-            ],
-            "PID+PCAT/signalType=echo:(5,16)": [
-                "{{subproduct_anc_name}}/conditions/echo/application_process_identifier"
-            ],
-            "sequenceFlag/signalType=echo:(16,18)": [
-                "{{subproduct_anc_name}}/conditions/echo/sequence_flag"
-            ],
-            "packetSequenceCount/signalType=echo:(18,32)": [
-                "{{subproduct_anc_name}}/conditions/echo/packet_sequence_count"
-            ],
-            "coarseTime/signalType=echo:(48,80)": [
-                "{{subproduct_anc_name}}/conditions/echo/coarse_time"
-            ],
-            "fineTime/signalType=echo:(80,96)": [
-                "{{subproduct_anc_name}}/conditions/echo/fine_time"
-            ],
-            "syncMarker/signalType=echo:(96,128)": [
-                "{{subproduct_anc_name}}/conditions/echo/synchronisation_marker"
-            ],
-            "dataTakeID/signalType=echo:(128,160)": [
-                "{{subproduct_anc_name}}/conditions/echo/datatake_id"
-            ],
-            "ECCNumber/signalType=echo:(160,168)": [
-                "{{subproduct_anc_name}}/conditions/echo/ecc_number"
-            ],
-            "testMode/signalType=echo:(169,172)": [
-                "{{subproduct_anc_name}}/conditions/echo/test_mode"
-            ],
-            "RXChannelID/signalType=echo:(172,176)": [
-                "{{subproduct_anc_name}}/conditions/echo/rx_channel_id"
-            ],
-            "instrumentConfigurationID/signalType=echo:(176,208)": [
-                "{{subproduct_anc_name}}/conditions/echo/instrument_configuration_id"
-            ],
-            "spacePacketCount/signalType=echo:(232,264)": [
-                "{{subproduct_anc_name}}/conditions/echo/space_packet_count"
-            ],
-            "priCount/signalType=echo:(264,296)": [
-                "{{subproduct_anc_name}}/conditions/echo/mode_pri_count"
-            ],
-            "error_flag/signalType=echo:(296,297)": [
-                "{{subproduct_anc_name}}/conditions/echo/error_flag"
-            ],
-            "BAQMode/signalType=echo:(299,304)": [
-                "{{subproduct_anc_name}}/conditions/echo/baq_mode"
-            ],
-            "BAQBlockLength/signalType=echo:(304,312)": [
-                "{{subproduct_anc_name}}/conditions/echo/baq_block_length"
-            ],
-            "rangeDecimation/signalType=echo:(320,328)": [
-                "{{subproduct_anc_name}}/conditions/echo/range_decimation"
-            ],
-            "RXGain/signalType=echo:(328,336)": [
-                "{{subproduct_anc_name}}/conditions/echo/rx_gain"
-            ],
-            "TXRampRate/signalType=echo:(336,352)": [
-                "{{subproduct_anc_name}}/conditions/echo/tx_pulse_ramp_rate"
-            ],
-            "TXPulseStartFrequency/signalType=echo:(352,368)": [
-                "{{subproduct_anc_name}}/conditions/echo/tx_pulse_start_frequency"
-            ],
-            "TXPulseLength/signalType=echo:(368,392)": [
-                "{{subproduct_anc_name}}/conditions/echo/tx_pulse_length"
-            ],
-            "rank/signalType=echo:(395,400)": [
-                "{{subproduct_anc_name}}/conditions/echo/rank"
-            ],
-            "PRI/signalType=echo:(400,424)": [
-                "{{subproduct_anc_name}}/conditions/echo/pulse_repetition_interval"
-            ],
-            "SWST/signalType=echo:(424,448)": [
-                "{{subproduct_anc_name}}/conditions/echo/sampling_window_start_time"
-            ],
-            "SWL/signalType=echo:(448,472)": [
-                "{{subproduct_anc_name}}/conditions/echo/sampling_window_length"
-            ],
-            "ssbFlag/signalType=echo:(472,473)": [
-                "{{subproduct_anc_name}}/conditions/echo/sas_ssb_data_field"
-            ],
-            "polarisation/signalType=echo:(473,476)": [
-                "{{subproduct_anc_name}}/conditions/echo/polarisation"
-            ],
-            "temperatureCompensation/signalType=echo:(476,478)": [
-                "{{subproduct_anc_name}}/conditions/echo/temperature_compensation"
-            ],
-            "elevationBeamAddress/signalType=echo:(480,484)": [
-                "{{subproduct_anc_name}}/conditions/echo/elevation_beam_address"
-            ],
-            "beamAddress/signalType=echo:(486,496)": [
-                "{{subproduct_anc_name}}/conditions/echo/azimuth_beam_address"
-            ],
-            "calMode/signalType=echo:(496,498)": [
-                "{{subproduct_anc_name}}/conditions/echo/calibration_mode"
-            ],
-            "TXPulseNumber/signalType=echo:(499,504)": [
-                "{{subproduct_anc_name}}/conditions/echo/tx_pulse_number"
-            ],
-            "signalType/signalType=echo:(504,508)": [
-                "{{subproduct_anc_name}}/conditions/echo/signal_type"
-            ],
-            "swap/signalType=echo:(511,512)": [
-                "{{subproduct_anc_name}}/conditions/echo/swap_flag"
-            ],
-            "swathNumber/signalType=echo:(512,520)": [
-                "{{subproduct_anc_name}}/conditions/echo/swath_number"
+            "annot.CRCFlag:(176,184)": [
+                "{{product_name}}/conditions/crc_flag"
             ]
         },
         "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
@@ -633,58 +357,6 @@
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                     "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@",
                     "mapping": {
-                        "eopf_category": "Text(eocontainer)"
-                    }
-                }
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "target_path": "attrs:{{subproduct_raw_name}}:stac_discovery",
-                "source_path": "manifest.safe",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
-                    "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@",
-                    "mapping": {}
-                }
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "target_path": "attrs:{{subproduct_raw_name}}:other_metadata",
-                "source_path": "manifest.safe",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
-                    "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@",
-                    "mapping": {
-                        "eopf_category": "Text(eoproduct)"
-                    }
-                }
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "target_path": "attrs:{{subproduct_anc_name}}:stac_discovery",
-                "source_path": "manifest.safe",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
-                    "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@",
-                    "mapping": {}
-                }
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "target_path": "attrs:{{subproduct_anc_name}}:other_metadata",
-                "source_path": "manifest.safe",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
-                    "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@",
-                    "mapping": {
                         "eopf_category": "Text(eoproduct)"
                     }
                 }
@@ -694,77 +366,31 @@
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sensing_time",
                 "source_path": "{{product_path}}",
-                "target_path": "coords:{{polarization}}_noise:sensing_time",
+                "target_path": "coords:{{polarization}}:sensing_time",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sensing time"
-                        ]
+                        "long_name": "sensing time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "sensing_time/signalType=noise"
+                "local_path": "sensing_time"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sensing_time",
+                "short_name": "isp",
                 "source_path": "{{product_path}}",
-                "target_path": "coords:{{polarization}}_calibration:sensing_time",
+                "target_path": "{{product_name}}/measurements/isp",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sensing time"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "sensing_time/signalType=calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sensing_time",
-                "source_path": "{{product_path}}",
-                "target_path": "coords:{{polarization}}_echo:sensing_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sensing time"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "sensing_time/signalType=echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "user_data",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/measurements/noise/noise",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "user data packet"
-                        ]
+                        "long_name": "isp"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -772,2810 +398,894 @@
                         "packet_length"
                     ]
                 },
-                "local_path": "userData/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "user_data",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/measurements/calibration/calibration",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "user data packet"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number",
-                        "packet_length"
-                    ]
-                },
-                "local_path": "userData/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "user_data",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_raw_name}}/measurements/echo",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "user data packet"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number",
-                        "packet_length"
-                    ]
-                },
-                "local_path": "userData/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_data_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_raw_name}}/conditions/packet_data_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet data length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetDataLength/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "radar_sample_count_service",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_raw_name}}/conditions/radar_sample_count_service",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "number of quads"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "numberOfQuads/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
+                "local_path": "userData",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_version",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/packet_version",
+                "target_path": "{{product_name}}/conditions/packet_version",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet version"
-                        ]
+                        "long_name": "Packet Number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "packetVersionNumber/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "packetVersionNumber",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_type",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/packet_type",
+                "target_path": "{{product_name}}/conditions/packet_type",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet type"
-                        ]
+                        "long_name": "packet type"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "packetType/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "packetType",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "header_flag",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/header_flag",
+                "target_path": "{{product_name}}/conditions/header_flag",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "header flag"
-                        ]
+                        "long_name": "header flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "secondaryHeaderFlag/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "secondaryHeaderFlag",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_category",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/packet_category",
+                "target_path": "{{product_name}}/conditions/packet_category",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet category"
-                        ]
+                        "long_name": "packet category"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "PCAT/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "PCAT",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "application_process_identifier",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/application_process_identifier",
+                "target_path": "{{product_name}}/conditions/application_process_identifier",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "application process identifier"
-                        ]
+                        "long_name": "application process identifier"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "PID+PCAT/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "PID+PCAT",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sequence_flag",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/sequence_flag",
+                "target_path": "{{product_name}}/conditions/sequence_flag",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sequence flag"
-                        ]
+                        "long_name": "sequence flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "sequenceFlag/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "sequenceFlag",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_sequence_count",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/packet_sequence_count",
+                "target_path": "{{product_name}}/conditions/packet_sequence_count",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet sequence count"
-                        ]
+                        "long_name": "packet sequence count"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "packetSequenceCount/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "packetSequenceCount",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_data_length",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/packet_data_length",
+                "target_path": "{{product_name}}/conditions/packet_data_length",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet data length"
-                        ]
+                        "long_name": "packet data length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "packetDataLength/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "packetDataLength",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "coarse_time",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/coarse_time",
+                "target_path": "{{product_name}}/conditions/coarse_time",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
-                        ]
+                        "long_name": "Coarse Time. Time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "coarseTime/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "coarseTime",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "fine_time",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/fine_time",
+                "target_path": "{{product_name}}/conditions/fine_time",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "The Fine Time represents the subsecond time stamp of the Space Packet."
-                        ]
+                        "long_name": "Fine Time. The subsecond time stamp of the Space Packet."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "fineTime/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "fineTime",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "synchronisation_marker",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/synchronisation_marker",
+                "target_path": "{{product_name}}/conditions/synchronisation_marker",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
-                        ]
+                        "long_name": "Sync Marker. Bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "syncMarker/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "syncMarker",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "datatake_id",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/datatake_id",
+                "target_path": "{{product_name}}/conditions/datatake_id",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
-                        ]
+                        "long_name": "datatake_id. size in bytes of the packet pointed by the current index"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "dataTakeID/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "dataTakeID",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "ecc_number",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/ecc_number",
+                "target_path": "{{product_name}}/conditions/ecc_number",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "ecc number"
-                        ]
+                        "long_name": "ecc number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "ECCNumber/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "ECCNumber",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "test_mode",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/test_mode",
+                "target_path": "{{product_name}}/conditions/test_mode",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "test mode"
-                        ]
+                        "long_name": "test mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "testMode/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "testMode",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rx_channel_id",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/rx_channel_id",
+                "target_path": "{{product_name}}/conditions/rx_channel_id",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "rx channel id"
-                        ]
+                        "long_name": "rx channel id"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "RXChannelID/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "RXChannelID",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "instrument_configuration_id",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/instrument_configuration_id",
+                "target_path": "{{product_name}}/conditions/instrument_configuration_id",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "instrument configuration id"
-                        ]
+                        "long_name": "instrument configuration id"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "instrumentConfigurationID/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "instrumentConfigurationID",
+                "coords_namespace": "{{polarization}}"
+            }
+        },
+        {
+            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
+                "short_name": "sub_commutated_ancillary_data_word_index",
+                "source_path": "{{product_path}}",
+                "target_path": "{{product_name}}/conditions/sub_commutated_ancillary_data_word_index",
+                "accessor_id": "L0Accessor",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
+                "transform": {
+                    "attributes": {
+                        "long_name": "data word index"
+                    },
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                    "dimensions": [
+                        "packet_number"
+                    ]
+                },
+                "local_path": "dataWordIndex",
+                "coords_namespace": "{{polarization}}"
+            }
+        },
+        {
+            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
+                "short_name": "sub_commutated_ancillary_data_word",
+                "source_path": "{{product_path}}",
+                "target_path": "{{product_name}}/conditions/sub_commutated_ancillary_data_word",
+                "accessor_id": "L0Accessor",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
+                "transform": {
+                    "attributes": {
+                        "long_name": "data word"
+                    },
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                    "dimensions": [
+                        "packet_number"
+                    ]
+                },
+                "local_path": "dataWord",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "space_packet_count",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/space_packet_count",
+                "target_path": "{{product_name}}/conditions/space_packet_count",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "source packet count"
-                        ]
+                        "long_name": "source packet count"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "spacePacketCount/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "spacePacketCount",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "mode_pri_count",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/mode_pri_count",
+                "target_path": "{{product_name}}/conditions/mode_pri_count",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "pulse repetition interval count"
-                        ]
+                        "long_name": "pulse repetition interval count"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "priCount/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "priCount",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "error_flag",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/error_flag",
+                "target_path": "{{product_name}}/conditions/error_flag",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "error flag"
-                        ]
+                        "long_name": "error flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "error_flag/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "error_flag",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "baq_mode",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/baq_mode",
+                "target_path": "{{product_name}}/conditions/baq_mode",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "block adaptive quantization mode"
-                        ]
+                        "long_name": "block adaptive quantization mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "BAQMode/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "BAQMode",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "baq_block_length",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/baq_block_length",
+                "target_path": "{{product_name}}/conditions/baq_block_length",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "block adaptive quantization length"
-                        ]
+                        "long_name": "block adaptive quantization length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "BAQBlockLength/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "BAQBlockLength",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "range_decimation",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/range_decimation",
+                "target_path": "{{product_name}}/conditions/range_decimation",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "range decimation"
-                        ]
+                        "long_name": "range decimation"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "rangeDecimation/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "rangeDecimation",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rx_gain",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/rx_gain",
+                "target_path": "{{product_name}}/conditions/rx_gain",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "receive gain"
-                        ]
+                        "long_name": "receive gain"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "RXGain/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "RXGain",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "tx_pulse_ramp_rate",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/tx_pulse_ramp_rate",
+                "target_path": "{{product_name}}/conditions/tx_pulse_ramp_rate",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "transmit ramp rate"
-                        ]
+                        "long_name": "transmit ramp rate"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "TXRampRate/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "TXRampRate",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "tx_pulse_start_frequency",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/tx_pulse_start_frequency",
+                "target_path": "{{product_name}}/conditions/tx_pulse_start_frequency",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "transmit pulse start frequency"
-                        ]
+                        "long_name": "transmit pulse start frequency"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "TXPulseStartFrequency/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "TXPulseStartFrequency",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "tx_pulse_length",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/tx_pulse_length",
+                "target_path": "{{product_name}}/conditions/tx_pulse_length",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "transmit pulse length"
-                        ]
+                        "long_name": "transmit pulse length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "TXPulseLength/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "TXPulseLength",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rank",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/rank",
+                "target_path": "{{product_name}}/conditions/rank",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "rank"
-                        ]
+                        "long_name": "rank"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "rank/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "rank",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "pulse_repetition_interval",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/pulse_repetition_interval",
+                "target_path": "{{product_name}}/conditions/pulse_repetition_interval",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "pulse repetition interval"
-                        ]
+                        "long_name": "pulse repetition interval"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "PRI/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "PRI",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sampling_window_start_time",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/sampling_window_start_time",
+                "target_path": "{{product_name}}/conditions/sampling_window_start_time",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sampling window start time"
-                        ]
+                        "long_name": "sampling window start time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "SWST/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "SWST",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sampling_window_length",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/sampling_window_length",
+                "target_path": "{{product_name}}/conditions/sampling_window_length",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sampling window length"
-                        ]
+                        "long_name": "sampling window length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "SWL/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
+                "local_path": "SWL",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sas_ssb_data_field",
+                "short_name": "ssbflag",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/sas_ssb_data_field",
+                "target_path": "{{product_name}}/conditions/ssbflag",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "SAR antenna subsystem setting selector bus data field"
-                        ]
+                        "long_name": "SAR antenna subsystem setting selector bus data field"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "ssbFlag/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "polarisation",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/polarisation",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "polarisation"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "polarisation/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "temperature_compensation",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/temperature_compensation",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "temperature compensation"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "temperatureCompensation/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "elevation_beam_address",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/elevation_beam_address",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "elevation beam address"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "elevationBeamAddress/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "azimuth_beam_address",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/azimuth_beam_address",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "azimuth beam address"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "beamAddress/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "calibration_mode",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/calibration_mode",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "calibration mode"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "calMode/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_number",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/tx_pulse_number",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "tx pulse number"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXPulseNumber/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "signal_type",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/signal_type",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "signal type"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "signalType/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "swap_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/swap_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "swap flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "swap/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "swath_number",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/swath_number",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "swath number"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "swathNumber/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "radar_sample_count_service",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/noise/radar_sample_count_service",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "number of quads"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "numberOfQuads/signalType=noise",
-                "coords_namespace": "{{polarization}}_noise"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_version",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/packet_version",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet version"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetVersionNumber/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_type",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/packet_type",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet type"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetType/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "header_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/header_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "header flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "secondaryHeaderFlag/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_category",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/packet_category",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet category"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "PCAT/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "application_process_identifier",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/application_process_identifier",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "application process identifier"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "PID+PCAT/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sequence_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sequence_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sequence flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "sequenceFlag/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_sequence_count",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/packet_sequence_count",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet sequence count"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetSequenceCount/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_data_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/packet_data_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet data length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetDataLength/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coarse_time",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/coarse_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "coarseTime/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "fine_time",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/fine_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "The Fine Time represents the subsecond time stamp of the Space Packet."
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "fineTime/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "synchronisation_marker",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/synchronisation_marker",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "syncMarker/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "datatake_id",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/datatake_id",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataTakeID/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "ecc_number",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/ecc_number",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "ecc number"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "ECCNumber/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "test_mode",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/test_mode",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "test mode"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "testMode/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "rx_channel_id",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/rx_channel_id",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "rx channel id"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "RXChannelID/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "instrument_configuration_id",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/instrument_configuration_id",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "instrument configuration id"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "instrumentConfigurationID/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "space_packet_count",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/space_packet_count",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "source packet count"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "spacePacketCount/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "mode_pri_count",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/mode_pri_count",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "pulse repetition interval count"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "priCount/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "error_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/error_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "error flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "error_flag/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "baq_mode",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/baq_mode",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "block adaptive quantization mode"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "BAQMode/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "baq_block_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/baq_block_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "block adaptive quantization length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "BAQBlockLength/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "range_decimation",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/range_decimation",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "range decimation"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "rangeDecimation/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "rx_gain",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/rx_gain",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "receive gain"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "RXGain/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_ramp_rate",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_ramp_rate",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "transmit ramp rate"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXRampRate/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_start_frequency",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_start_frequency",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "transmit pulse start frequency"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXPulseStartFrequency/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "transmit pulse length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXPulseLength/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "rank",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/rank",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "rank"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "rank/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "pulse_repetition_interval",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/pulse_repetition_interval",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "pulse repetition interval"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "PRI/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sampling_window_start_time",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sampling_window_start_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sampling window start time"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "SWST/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sampling_window_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sampling_window_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sampling window length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "SWL/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sas_ssb_data_field",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/sas_ssb_data_field",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "SAR antenna subsystem setting selector bus data field"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "ssbFlag/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "ssbFlag",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "polarisation",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/polarisation",
+                "target_path": "{{product_name}}/conditions/polarisation",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "polarisation"
-                        ]
+                        "long_name": "polarisation"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "polarisation/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "polarisation",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "temperature_compensation",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/temperature_compensation",
+                "target_path": "{{product_name}}/conditions/temperature_compensation",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "temperature compensation"
-                        ]
+                        "long_name": "temperature compensation"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "temperatureCompensation/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "temperatureCompensation",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "elevation_beam_address",
+                "short_name": "elevation_and_cal_beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/elevation_beam_address",
+                "target_path": "{{product_name}}/conditions/elevation_and_cal_beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "elevation beam address"
-                        ]
+                        "long_name": "elevation and cal beam address"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "elevationBeamAddress/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "elevationBeamAddress",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "azimuth_beam_address",
+                "short_name": "beam_address",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/azimuth_beam_address",
+                "target_path": "{{product_name}}/conditions/beam_address",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "azimuth beam address"
-                        ]
+                        "long_name": "beam address"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "beamAddress/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "beamAddress",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "calibration_mode",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/calibration_mode",
+                "target_path": "{{product_name}}/conditions/calibration_mode",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "calibration mode"
-                        ]
+                        "long_name": "calibration mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "calMode/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "calMode",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "tx_pulse_number",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/tx_pulse_number",
+                "target_path": "{{product_name}}/conditions/tx_pulse_number",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "tx pulse number"
-                        ]
+                        "long_name": "tx pulse number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "TXPulseNumber/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "TXPulseNumber",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "signal_type",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/signal_type",
+                "target_path": "{{product_name}}/conditions/signal_type",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "signal type"
-                        ]
+                        "long_name": "signal type"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "signalType/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "signalType",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "swap_flag",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/swap_flag",
+                "target_path": "{{product_name}}/conditions/swap_flag",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "swap flag"
-                        ]
+                        "long_name": "swap flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "swap/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "swap",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "swath_number",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/swath_number",
+                "target_path": "{{product_name}}/conditions/swath_number",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "swath number"
-                        ]
+                        "long_name": "swath number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "swathNumber/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "swathNumber",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
             "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "radar_sample_count_service",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/calibration/radar_sample_count_service",
+                "target_path": "{{product_name}}/conditions/radar_sample_count_service",
                 "accessor_id": "L0Accessor",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "number of quads"
-                        ]
+                        "long_name": "number of quads"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
                         "packet_number"
                     ]
                 },
-                "local_path": "numberOfQuads/signalType=calibration",
-                "coords_namespace": "{{polarization}}_calibration"
+                "local_path": "numberOfQuads",
+                "coords_namespace": "{{polarization}}"
             }
         },
         {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_version",
+            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*-annot\\.dat', 'json_data_in':'<VALUE>'}#@": {
+                "short_name": "crc_flag",
                 "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/packet_version",
+                "target_path": "{{product_name}}/conditions/crc_flag",
                 "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
+                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_annot]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet version"
-                        ]
+                        "long_name": "crc error flag indicating detection of crc error in packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
-                        "packet_number"
+                        "unknown"
                     ]
                 },
-                "local_path": "packetVersionNumber/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_type",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/packet_type",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet type"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetType/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "header_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/header_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "header flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "secondaryHeaderFlag/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_category",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/packet_category",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet category"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "PCAT/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "application_process_identifier",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/application_process_identifier",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "application process identifier"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "PID+PCAT/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sequence_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/sequence_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sequence flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "sequenceFlag/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_sequence_count",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/packet_sequence_count",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet sequence count"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetSequenceCount/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "packet_data_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/packet_data_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "packet data length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "packetDataLength/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coarse_time",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/coarse_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "coarseTime/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "fine_time",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/fine_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "The Fine Time represents the subsecond time stamp of the Space Packet."
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "fineTime/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "synchronisation_marker",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/synchronisation_marker",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "syncMarker/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "datatake_id",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/datatake_id",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "dataTakeID/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "ecc_number",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/ecc_number",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "ecc number"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "ECCNumber/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "test_mode",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/test_mode",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "test mode"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "testMode/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "rx_channel_id",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/rx_channel_id",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "rx channel id"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "RXChannelID/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "instrument_configuration_id",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/instrument_configuration_id",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "instrument configuration id"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "instrumentConfigurationID/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "space_packet_count",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/space_packet_count",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "source packet count"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "spacePacketCount/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "mode_pri_count",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/mode_pri_count",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "pulse repetition interval count"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "priCount/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "error_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/error_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "error flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "error_flag/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "baq_mode",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/baq_mode",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "block adaptive quantization mode"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "BAQMode/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "baq_block_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/baq_block_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "block adaptive quantization length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "BAQBlockLength/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "range_decimation",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/range_decimation",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "range decimation"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "rangeDecimation/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "rx_gain",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/rx_gain",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "receive gain"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "RXGain/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_ramp_rate",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/tx_pulse_ramp_rate",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "transmit ramp rate"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXRampRate/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_start_frequency",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/tx_pulse_start_frequency",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "transmit pulse start frequency"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXPulseStartFrequency/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/tx_pulse_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "transmit pulse length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXPulseLength/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "rank",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/rank",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "rank"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "rank/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "pulse_repetition_interval",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/pulse_repetition_interval",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "pulse repetition interval"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "PRI/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sampling_window_start_time",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/sampling_window_start_time",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sampling window start time"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "SWST/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sampling_window_length",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/sampling_window_length",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "sampling window length"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "SWL/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "sas_ssb_data_field",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/sas_ssb_data_field",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "SAR antenna subsystem setting selector bus data field"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "ssbFlag/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "polarisation",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/polarisation",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "polarisation"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "polarisation/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "temperature_compensation",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/temperature_compensation",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "temperature compensation"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "temperatureCompensation/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "elevation_beam_address",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/elevation_beam_address",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "elevation beam address"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "elevationBeamAddress/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "azimuth_beam_address",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/azimuth_beam_address",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "azimuth beam address"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "beamAddress/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "calibration_mode",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/calibration_mode",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "calibration mode"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "calMode/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "tx_pulse_number",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/tx_pulse_number",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "tx pulse number"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "TXPulseNumber/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "signal_type",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/signal_type",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "signal type"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "signalType/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "swap_flag",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/swap_flag",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "swap flag"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "swap/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "swath_number",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/swath_number",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "swath number"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "swathNumber/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
-            }
-        },
-        {
-            "@#find_unroll_l0{'product_url': '<URL>', 'pattern': 's1.*-??-.*(?<!annot)(?<!index)\\.dat', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "radar_sample_count_service",
-                "source_path": "{{product_path}}",
-                "target_path": "{{subproduct_anc_name}}/conditions/echo/radar_sample_count_service",
-                "accessor_id": "L0Accessor",
-                "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
-                "transform": {
-                    "attributes": {
-                        "long_name": [
-                            "number of quads"
-                        ]
-                    },
-                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                    "dimensions": [
-                        "packet_number"
-                    ]
-                },
-                "local_path": "numberOfQuads/signalType=echo",
-                "coords_namespace": "{{polarization}}_echo"
+                "local_path": "annot.CRCFlag",
+                "coords_namespace": "{{polarization}}"
             }
         }
     ],
     "finalize_function": {
         "module": "l0.common.eopf_converters.S01L0",
-        "class": "ExtractNoiseFromEcho"
+        "class": "L0SarSafeFinalize"
     },
     "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)"
 }

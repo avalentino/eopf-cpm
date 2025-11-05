@@ -25,18 +25,10 @@
             "bytearray": "bytearray"
         },
         "accessor_config": {
-            "signalType": {
-                "echo": 0,
-                "noise": 1,
-                "calibration": [
-                    9,
-                    8,
-                    10,
-                    11,
-                    12,
-                    15
-                ]
-            },
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
             "product_type": "S01SIWRAW"
         },
         "accessor_config_annot": {
@@ -73,7 +65,7 @@
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:number))",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:instrument/s0:extension/s1sar:instrumentMode/s1sar:mode",
+            "eopf:instrument_mode": "Text(iw)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@site)",
@@ -153,10 +145,6 @@
                 "attrs:other_metadata:test_mode",
                 "{{product_name}}/conditions/test_mode"
             ],
-            "RXChannelID:(172,176)": [
-                "attrs:other_metadata:receive_channel_id",
-                "{{product_name}}/conditions/rx_channel_id"
-            ],
             "instrumentConfigurationID:(176,208)": [
                 "attrs:other_metadata:instrument_configuration_id",
                 "{{product_name}}/conditions/instrument_configuration_id"
@@ -175,6 +163,9 @@
             ],
             "dataTakeID:(128,160)": [
                 "{{product_name}}/conditions/datatake_id"
+            ],
+            "RXChannelID:(172,176)": [
+                "{{product_name}}/conditions/rx_channel_id"
             ],
             "dataWordIndex:(208,216)": [
                 "{{product_name}}/conditions/sub_commutated_ancillary_data_word_index"
@@ -269,7 +260,6 @@
         "synchronisation_marker": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(96,128):scalar_uint32",
         "event_control_code": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(160,168):scalar_uint8",
         "test_mode": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(169,172):scalar_uint8",
-        "receive_channel_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(172,176):scalar_uint8",
         "instrument_configuration_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(176,208):scalar_uint32",
         "cal_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calISPPresent",
         "noise_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseISPPresent",
@@ -382,9 +372,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sensing time"
-                        ]
+                        "long_name": "sensing time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -403,9 +391,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "isp"
-                        ]
+                        "long_name": "isp"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -426,9 +412,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet version"
-                        ]
+                        "long_name": "Packet Number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -448,9 +432,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet type"
-                        ]
+                        "long_name": "packet type"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -470,9 +452,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "header flag"
-                        ]
+                        "long_name": "header flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -492,9 +472,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet category"
-                        ]
+                        "long_name": "packet category"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -514,9 +492,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "application process identifier"
-                        ]
+                        "long_name": "application process identifier"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -536,9 +512,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sequence flag"
-                        ]
+                        "long_name": "sequence flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -558,9 +532,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet sequence count"
-                        ]
+                        "long_name": "packet sequence count"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -580,9 +552,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "packet data length"
-                        ]
+                        "long_name": "packet data length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -602,9 +572,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "The Coarse Time represents the time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
-                        ]
+                        "long_name": "Coarse Time. Time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -624,9 +592,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "The Fine Time represents the subsecond time stamp of the Space Packet."
-                        ]
+                        "long_name": "Fine Time. The subsecond time stamp of the Space Packet."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -646,9 +612,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "The Sync Marker represents a bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
-                        ]
+                        "long_name": "Sync Marker. Bit pattern to support (re-)synchronisation of packet data on Space Packet layer level"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -668,9 +632,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "size in bytes of the packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
-                        ]
+                        "long_name": "datatake_id. size in bytes of the packet pointed by the current index"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -690,9 +652,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "ecc number"
-                        ]
+                        "long_name": "ecc number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -712,9 +672,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "test mode"
-                        ]
+                        "long_name": "test mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -734,9 +692,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "rx channel id"
-                        ]
+                        "long_name": "rx channel id"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -756,9 +712,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "instrument configuration id"
-                        ]
+                        "long_name": "instrument configuration id"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -778,9 +732,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "data word index"
-                        ]
+                        "long_name": "data word index"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -800,9 +752,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "data word"
-                        ]
+                        "long_name": "data word"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -822,9 +772,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "source packet count"
-                        ]
+                        "long_name": "source packet count"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -844,9 +792,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "pulse repetition interval count"
-                        ]
+                        "long_name": "pulse repetition interval count"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -866,9 +812,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "error flag"
-                        ]
+                        "long_name": "error flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -888,9 +832,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "block adaptive quantization mode"
-                        ]
+                        "long_name": "block adaptive quantization mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -910,9 +852,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "block adaptive quantization length"
-                        ]
+                        "long_name": "block adaptive quantization length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -932,9 +872,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "range decimation"
-                        ]
+                        "long_name": "range decimation"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -954,9 +892,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "receive gain"
-                        ]
+                        "long_name": "receive gain"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -976,9 +912,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "transmit ramp rate"
-                        ]
+                        "long_name": "transmit ramp rate"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -998,9 +932,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "transmit pulse start frequency"
-                        ]
+                        "long_name": "transmit pulse start frequency"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1020,9 +952,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "transmit pulse length"
-                        ]
+                        "long_name": "transmit pulse length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1042,9 +972,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "rank"
-                        ]
+                        "long_name": "rank"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1064,9 +992,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "pulse repetition interval"
-                        ]
+                        "long_name": "pulse repetition interval"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1086,9 +1012,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sampling window start time"
-                        ]
+                        "long_name": "sampling window start time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1108,9 +1032,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "sampling window length"
-                        ]
+                        "long_name": "sampling window length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1130,9 +1052,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "SAR antenna subsystem setting selector bus data field"
-                        ]
+                        "long_name": "SAR antenna subsystem setting selector bus data field"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1152,9 +1072,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "polarisation"
-                        ]
+                        "long_name": "polarisation"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1174,9 +1092,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "temperature compensation"
-                        ]
+                        "long_name": "temperature compensation"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1196,9 +1112,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "elevation and cal beam address"
-                        ]
+                        "long_name": "elevation and cal beam address"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1218,9 +1132,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "beam address"
-                        ]
+                        "long_name": "beam address"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1240,9 +1152,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "calibration mode"
-                        ]
+                        "long_name": "calibration mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1262,9 +1172,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "tx pulse number"
-                        ]
+                        "long_name": "tx pulse number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1284,9 +1192,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "signal type"
-                        ]
+                        "long_name": "signal type"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1306,9 +1212,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "swap flag"
-                        ]
+                        "long_name": "swap flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1328,9 +1232,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "swath number"
-                        ]
+                        "long_name": "swath number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1350,9 +1252,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "number of quads"
-                        ]
+                        "long_name": "number of quads"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1372,9 +1272,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_annot]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": [
-                            "crc error flag indicating detection of crc error in packet"
-                        ]
+                        "long_name": "crc error flag indicating detection of crc error in packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1388,7 +1286,7 @@
     ],
     "finalize_function": {
         "module": "l0.common.eopf_converters.S01L0",
-        "class": "SplitByBurstAndSwath"
+        "class": "L0SarSafeFinalize"
     },
     "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)"
 }

@@ -20,7 +20,7 @@ temp_utils
 Temporary files utilities
 
 """
-
+import asyncio
 import tempfile
 import uuid
 import warnings
@@ -74,8 +74,8 @@ class S3TemporaryDirectory:
         self._base_dir = directory
         if not self._base_dir.isdir():
             raise ValueError(f"S3 Temporary base folder {self._base_dir} doesn't point to a folder")
-        self._temp_dir = self._base_dir / f"{prefix}{uuid.uuid4()}"
-        # Create a marker file to ensure the "folder" exists
+        self._temp_dir = self._base_dir / f"{prefix or ''}{uuid.uuid4()}"
+        # Create a marker file to ensure the "folder" exists on S3 filesystem
         self._keep_file = self._temp_dir / ".keep"
         self._keep_file.touch()
         # Register finalizer to ensure cleanup
@@ -107,8 +107,38 @@ class S3TemporaryDirectory:
         -------
 
         """
-        temp_dir.rm(recursive=True)
-        warnings.warn(warn_message, ResourceWarning)
+        try:
+            cls._rm(temp_dir)
+            warnings.warn(warn_message, ResourceWarning)
+        except Exception:
+            warnings.warn(f"Failed to cleanup {temp_dir}", ResourceWarning)
+
+    @staticmethod
+    def _rm(temp_dir: AnyPath) -> None:
+        """
+        Try to remove it
+        Parameters
+        ----------
+        temp_dir : dir to remove
+
+        Returns
+        -------
+
+        """
+        try:
+            temp_dir.rm(recursive=True)
+        except RuntimeError as e:
+            # In this case the async loop might have been killed
+            if "shutdown" in str(e).lower():
+                try:
+                    loop = asyncio.new_event_loop()
+                    asyncio.set_event_loop(loop)
+                    loop.run_until_complete(temp_dir._fs.rm(temp_dir.path, recursive=True))
+                    loop.close()
+                except Exception:
+                    warnings.warn(f"Secondary cleanup try failed for {temp_dir}")
+            else:
+                raise
 
     def __enter__(self) -> AnyPath:
         """
@@ -143,7 +173,7 @@ class S3TemporaryDirectory:
 
         """
         if self._finalizer.detach() or self._temp_dir.exists():
-            self._temp_dir.rm(recursive=True)
+            self._rm(self._temp_dir)
 
 
 class EOTemporaryFolder(metaclass=Singleton):
@@ -175,7 +205,7 @@ class EOTemporaryFolder(metaclass=Singleton):
                 dir=self._base_anypath.path,
                 prefix=prefix,
             )
-            self._user_anypath = AnyPath.cast(self._tmp_dir.name)
+            self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
         else:
             self._logger.debug(f"Creating S3 temporary folder in {self._base_anypath}")
             self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix="eotmp-")
@@ -189,9 +219,13 @@ class EOTemporaryFolder(metaclass=Singleton):
         )
 
     def get(self) -> AnyPath:
+        if self._user_anypath is None:
+            raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
         return self._user_anypath
 
     def get_uuid_subfolder(self) -> AnyPath:
+        if self._user_anypath is None:
+            raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
         return (self._user_anypath / str(uuid.uuid4())).mkdir()
 
     @classmethod
@@ -200,8 +234,9 @@ class EOTemporaryFolder(metaclass=Singleton):
         warnings.warn(warn_message, ResourceWarning)
 
     def cleanup(self) -> None:
-        if self._finalizer.detach() or self._user_anypath.exists():
+        if self._finalizer.detach() or (self._user_anypath is not None and self._user_anypath.exists()):
             self._tmp_dir.cleanup()
+            self._user_anypath = None
 
 
 class EOLocalTemporaryFolder(metaclass=Singleton):
@@ -227,7 +262,7 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
                 dir=self._base_anypath.path,
                 prefix=prefix,
             )
-            self._user_anypath = AnyPath.cast(self._tmp_dir.name)
+            self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
         else:
             raise ValueError("Only local folder accepted")
         self._logger.debug(f"Temporary local folder is {self._user_anypath}")
@@ -239,9 +274,13 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
         )
 
     def get(self) -> AnyPath:
+        if self._user_anypath is None:
+            raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
         return self._user_anypath
 
     def get_uuid_subfolder(self) -> AnyPath:
+        if self._user_anypath is None:
+            raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
         return (self._user_anypath / str(uuid.uuid4())).mkdir()
 
     @classmethod
@@ -250,5 +289,6 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
         warnings.warn(warn_message, ResourceWarning)
 
     def cleanup(self) -> None:
-        if self._finalizer.detach() or self._user_anypath.exists():
+        if self._finalizer.detach() or (self._user_anypath is not None and self._user_anypath.exists()):
             self._tmp_dir.cleanup()
+            self._user_anypath = None

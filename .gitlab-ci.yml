@@ -94,9 +94,8 @@ freeze-environment:
   image: python:3.11.7-bullseye
   before_script:
     # Install required tools
-    - pip install --upgrade pip
     - pip install --upgrade flit-core # Build backend
-    - pip install pip-tools==7.4.1
+    - pip install pip-tools==7.5.1 pip==25.2 # Issue with latest pip 25.3
   script:
     # Generate pinned dependency list
     # Generate to plain file to ease the use of the artifact by

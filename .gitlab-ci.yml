@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:latest
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:python3.11
 
 stages:
   - test
@@ -404,6 +404,39 @@ build-doc:
     expire_in: 1h
     paths:
       - docs/build/html
+
+# Start the build doc job before the end of the unit test job,
+# as that job is quite slow. Hopefully all other jobs could run in
+# parallel.
+build-doc-pdf:
+  stage: build
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:6-cpm-fixes-python3.11-latex
+  needs: [ "spell-check" ]
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .[doc]
+    - |
+      if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
+        tag=""
+        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
+      else
+        tag="${CI_COMMIT_REF_SLUG}"
+        echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"
+      fi
+    # Patch the sphinx configuration file to update the release value.
+    # This value is used by the version selector.
+    # Sphinx does not seem to support overriding theme configuration parameters
+    # with multiple levels, so the value must be patched before the generation.
+    - sed -i s+'release = __version__'+"release = \"${tag}\""+ docs/source/conf.py
+    - grep 'release =' docs/source/conf.py
+    - sphinx-build -b latex -d /tmp/eopf-cpm/doctrees docs/source docs/build/latex
+    - cd docs/build/latex
+    - make all-pdf
+  artifacts:
+    name: 'eopf-cpm-docs-pdf'
+    expire_in: 8h
+    paths:
+      - docs/build/latex/eopf-cpm*.pdf
 
 #############################################
 ############# DEPLOY SECTION ################

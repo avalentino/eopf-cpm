@@ -219,11 +219,11 @@ def S03MWRL0__MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S03ALTL0__MAPPING(MAPPING_FOLDER: str):
+def S03SRAL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
-    print("\nS3_L0_ALT_MAPPING = ")
+    print("\nS3_L0_RAL_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S03ALTL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03SRAL0_.json")
 
 
 @pytest.fixture(scope="session")

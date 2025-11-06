@@ -1,5 +1,5 @@
 {
-    "product_type_regex": "S03ALTL0_",
+    "product_type_regex": "S03SRAL0_",
     "variables": {
         "/conditions/packet_data_length": {
             "dtype": "uint16",

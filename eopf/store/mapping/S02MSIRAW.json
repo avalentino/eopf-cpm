@@ -365,7 +365,8 @@
                 ]
             },
             "local_path": "measurementData",
-            "coords_namespace": "S11121_origin"
+            "coords_namespace": "S11121_origin",
+            "is_optional": true
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
@@ -385,7 +386,8 @@
                     ]
                 },
                 "local_path": "measurementData",
-                "coords_namespace": "s{{SAD}}"
+                "coords_namespace": "s{{SAD}}",
+                "is_optional": true
             }
         },
         {
@@ -404,7 +406,8 @@
                 ]
             },
             "local_path": "packetDataLength",
-            "coords_namespace": "S11121_origin"
+            "coords_namespace": "S11121_origin",
+            "is_optional": true
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
@@ -423,7 +426,8 @@
                     ]
                 },
                 "local_path": "packetDataLength",
-                "coords_namespace": "s{{SAD}}"
+                "coords_namespace": "s{{SAD}}",
+                "is_optional": true
             }
         },
         {
@@ -441,7 +445,8 @@
                     "packet_number_origin"
                 ]
             },
-            "local_path": "sensing_time"
+            "local_path": "sensing_time",
+            "is_optional": true
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
@@ -459,7 +464,8 @@
                         "packet_number"
                     ]
                 },
-                "local_path": "sensing_time"
+                "local_path": "sensing_time",
+                "is_optional": true
             }
         },
         {
@@ -1093,17 +1099,68 @@
     "unroll_vars_SAD": {
         "{{SAD}}": [
             "09123",
-            "11121"
+            "11105",
+            "11106",
+            "11107",
+            "11108",
+            "11109",
+            "11110",
+            "11111",
+            "11112",
+            "11113",
+            "11114",
+            "11115",
+            "11116",
+            "11117",
+            "11118",
+            "11119",
+            "11120",
+            "11121",
+            "11122",
+            "11123",
+            "11124",
+            "11125",
+            "11126",
+            "37105",
+            "38105",
+            "39105",
+            "48218",
+            "48223",
+            "48224",
+            "48225",
+            "48226",
+            "48227"
         ]
     },
     "unroll_vars_DET_BAND": {
         "{{DET}}": [
             "01",
-            "02"
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12"
         ],
         "{{BAND}}": [
             "01",
-            "8A"
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "8A",
+            "09",
+            "10",
+            "11",
+            "12"
         ]
     }
 }

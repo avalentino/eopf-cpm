@@ -18,6 +18,7 @@ basic_formatters.py
 basic formatter : float etc
 
 """
+
 from ast import literal_eval
 from typing import Any, List, Union
 
@@ -299,7 +300,6 @@ class ToNumber(EOAbstractSingleValueFormatter):
 
     @staticmethod
     def _try_type(tested_type: Any, xpath_input: str) -> Any:
-
         try:
             # check the current dtype that is floating or not
             if numpy.issubdtype(tested_type, numpy.floating):

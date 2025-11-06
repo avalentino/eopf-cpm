@@ -18,6 +18,7 @@ runner.py
 Workflow runner
 
 """
+
 import importlib
 import os
 import sys
@@ -398,7 +399,6 @@ class EORunner(ABC):
             try:
                 # add folder to sys.path if provided
                 if module.folder is not None:
-
                     # Convert to absolute string path
                     import_path = AnyPath.cast(module.folder).absolute
 

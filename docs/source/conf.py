@@ -29,7 +29,10 @@ test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").abso
 conf = EOConfiguration()
 conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
 conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
-conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
+conf.register_requested_parameter(
+    "qualitycontrol_folder",
+    str(test_data_folder / "qualitycontrol"),
+)
 
 # -- Path setup --------------------------------------------------------------
 # If extensions (or modules to document with autodoc) are in another directory,
@@ -212,7 +215,7 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # Sphinx variables for .rst files
 
 version = __version__  # eop-cpm version
-release = "2.6.2"
+release = "3.0.0"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

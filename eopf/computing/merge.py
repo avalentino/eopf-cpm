@@ -20,6 +20,7 @@ Merging tool to merge multiple xarray zarr datasets
 For example S2 L1C tiles
 
 """
+
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypedDict

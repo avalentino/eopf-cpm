@@ -22,7 +22,7 @@ def recursive_complete_dict(
             if key in ("other_metadata", "stac_discovery", "properties", "processing_history"):
                 recursive_complete_dict(d1[key], copy.copy(value))
             elif d1[key] != value:
-                logger.warning(f"attrs value differ between top EOContainer ({d1[key]!r}) and EOProduct {value!r}")
+                logger.debug(f"attrs value differ between top EOContainer ({d1[key]!r}) and EOProduct {value!r}")
         else:
             d1[key] = copy.deepcopy(value)  # Add new keys from d2
 

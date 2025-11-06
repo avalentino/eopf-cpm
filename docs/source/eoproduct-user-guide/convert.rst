@@ -50,7 +50,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
     # Apply conversion
-    convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
+    result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
 .. note::
 
@@ -159,7 +159,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
-   convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
+   result = convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
 
 .. note::
 
@@ -186,7 +186,7 @@ Aside from connection credentials, you can define custom parameters for stores t
         )
 
     # Apply conversion
-    convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
+    result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
 By default, eopf-cpm use the following configurations for writing stores:
 
@@ -228,8 +228,8 @@ Please consult `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_
 for each parameter.
 
 .. The parameters in the below tables need some special attention
-   to not be considered misspellings. They are therefore excluded
-   from the checks.
+to not be considered misspellings. They are therefore excluded
+from the checks.
 
 .. spelling:word-list::
 

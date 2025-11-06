@@ -365,7 +365,22 @@
                         "stac_discovery/geometry/type": {},
                         "stac_discovery/geometry/coordinates": {},
                         "stac_discovery/bbox": {},
+                        "stac_discovery/properties/datetime": {},
+                        "stac_discovery/properties/start_datetime": {},
+                        "stac_discovery/properties/end_datetime": {},
+                        "stac_discovery/properties/created": {},
+                        "stac_discovery/properties/platform": {},
+                        "stac_discovery/properties/instruments": {},
+                        "stac_discovery/properties/constellation": {},
                         "stac_discovery/properties/product:type": {},
+                        "stac_discovery/properties/product:timeliness_category": {},
+                        "stac_discovery/properties/product:timeliness": {},
+                        "stac_discovery/properties/processing:lineage": {},
+                        "stac_discovery/properties/eopf:datatake_id": {},
+                        "stac_discovery/properties/eopf:instrument_mode": {},
+                        "stac_discovery/properties/sat:absolute_orbit": {},
+                        "stac_discovery/properties/sat:relative_orbit": {},
+                        "stac_discovery/properties/sat:orbit_state": {},
                         "stac_discovery/properties/processing:version": {},
                         "stac_discovery/links": {},
                         "stac_discovery/assets/osw_hs/href": {},
@@ -484,7 +499,9 @@
                         "other_metadata/noise_correction": {},
                         "other_metadata/l2rp_version": {},
                         "other_metadata/osw_status": {},
-                        "processing_history": {}
+                        "stac_discovery/properties/processing:software": {
+                            "required": false
+                        }
                     }
                 }
             },
@@ -624,7 +641,22 @@
                         "stac_discovery/geometry/type": {},
                         "stac_discovery/geometry/coordinates": {},
                         "stac_discovery/bbox": {},
+                        "stac_discovery/properties/datetime": {},
+                        "stac_discovery/properties/start_datetime": {},
+                        "stac_discovery/properties/end_datetime": {},
+                        "stac_discovery/properties/created": {},
+                        "stac_discovery/properties/platform": {},
+                        "stac_discovery/properties/instruments": {},
+                        "stac_discovery/properties/constellation": {},
                         "stac_discovery/properties/product:type": {},
+                        "stac_discovery/properties/product:timeliness_category": {},
+                        "stac_discovery/properties/product:timeliness": {},
+                        "stac_discovery/properties/processing:lineage": {},
+                        "stac_discovery/properties/eopf:datatake_id": {},
+                        "stac_discovery/properties/eopf:instrument_mode": {},
+                        "stac_discovery/properties/sat:absolute_orbit": {},
+                        "stac_discovery/properties/sat:relative_orbit": {},
+                        "stac_discovery/properties/sat:orbit_state": {},
                         "stac_discovery/properties/processing:version": {},
                         "stac_discovery/links": {},
                         "stac_discovery/assets/owi_wind_speed/href": {},
@@ -683,7 +715,9 @@
                         "other_metadata/noise_correction": {},
                         "other_metadata/l2rp_version": {},
                         "other_metadata/owi_status": {},
-                        "processing_history": {}
+                        "stac_discovery/properties/processing:software": {
+                            "required": false
+                        }
                     }
                 }
             },
@@ -834,11 +868,10 @@
                             ]
                         },
                         "/conditions/zero_doppler_time": {
-                            "dtype": "|S1",
+                            "dtype": "datetime64[ns]",
                             "dims": [
                                 "azimuth",
-                                "range",
-                                "length"
+                                "range"
                             ]
                         },
                         "/quality/dc_obs_confidence": {
@@ -871,7 +904,22 @@
                         "stac_discovery/geometry/type": {},
                         "stac_discovery/geometry/coordinates": {},
                         "stac_discovery/bbox": {},
+                        "stac_discovery/properties/datetime": {},
+                        "stac_discovery/properties/start_datetime": {},
+                        "stac_discovery/properties/end_datetime": {},
+                        "stac_discovery/properties/created": {},
+                        "stac_discovery/properties/platform": {},
+                        "stac_discovery/properties/instruments": {},
+                        "stac_discovery/properties/constellation": {},
                         "stac_discovery/properties/product:type": {},
+                        "stac_discovery/properties/product:timeliness_category": {},
+                        "stac_discovery/properties/product:timeliness": {},
+                        "stac_discovery/properties/processing:lineage": {},
+                        "stac_discovery/properties/eopf:datatake_id": {},
+                        "stac_discovery/properties/eopf:instrument_mode": {},
+                        "stac_discovery/properties/sat:absolute_orbit": {},
+                        "stac_discovery/properties/sat:relative_orbit": {},
+                        "stac_discovery/properties/sat:orbit_state": {},
                         "stac_discovery/properties/processing:version": {},
                         "stac_discovery/links": {},
                         "stac_discovery/assets/radial_velocity/href": {},
@@ -939,7 +987,9 @@
                         "other_metadata/radar_sampling_freq": {},
                         "other_metadata/azimuth_sampling_freq": {},
                         "other_metadata/rvl_status": {},
-                        "processing_history": {}
+                        "stac_discovery/properties/processing:software": {
+                            "required": false
+                        }
                     }
                 }
             },
@@ -969,8 +1019,8 @@
         "stac_discovery/properties/product:type": {},
         "stac_discovery/properties/product:timeliness_category": {},
         "stac_discovery/properties/product:timeliness": {},
-        "stac_discovery/properties/processing:expression": {},
-        "stac_discovery/properties/processing:software": {},
+        "stac_discovery/properties/processing:lineage": {},
+        "stac_discovery/properties/processing:software/Sentinel-1 IPF": {},
         "stac_discovery/properties/eopf:datatake_id": {},
         "stac_discovery/properties/eopf:instrument_mode": {},
         "stac_discovery/properties/sat:absolute_orbit": {},

@@ -443,7 +443,6 @@
         "stac_discovery/properties/product:timeliness": {},
         "stac_discovery/properties/product:type": {},
         "stac_discovery/properties/sat:platform_international_designator": {},
-        "stac_discovery/properties/processing:expression": {},
         "stac_discovery/properties/processing:lineage": {},
         "stac_discovery/properties/processing:facility": {},
         "stac_discovery/properties/processing:level": {},

@@ -200,13 +200,17 @@ def build_gcp_variables(
 
     for ggp in geolocation_grid_points:
         if ggp["line"] not in line_set:
-            if ggp["line"] < len(azimuth_time):
-                azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
-            else:
-                delta = azimuth_time.diff().mean()
+            delta = azimuth_time.diff().mean()
+            if ggp["line"] >= len(azimuth_time):
                 azimuth_time_sel.append(
                     np.datetime64(azimuth_time[-1] + ((ggp["line"] - len(azimuth_time)) * delta), "ns")
                 )
+            elif ggp["line"] < 0:
+                azimuth_time_sel.append(
+                    np.datetime64(azimuth_time[0] - ((ggp["line"] * delta)), "ns")
+                )
+            else:  # 0 <= ggp["line"] < len(azimuth_time)
+                azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
             line_set.add(ggp["line"])
         if ggp["pixel"] not in pixel_set:
             if "slant" in range_coord_name:

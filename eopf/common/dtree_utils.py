@@ -87,12 +87,12 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
     return create_tree_from_group(zarr_group, root_node_path, **kwargs)
 
 
-def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree:
+def open_eop_datatree(product_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree:
     """Open and decode a EOPF-like Zarr product
 
     Parameters
     ----------
-    produt_anypath: AnyPath
+    product_anypath: AnyPath
         Path to directory in file system or name of zip file (as an AnyPath object)
     product_id: str
         Id of the product as passed in the payload
@@ -103,14 +103,47 @@ def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> Da
     -------
         DataTree
     """
-
-    zarr_store = produt_anypath.filesystem.get_mapper(produt_anypath.path)
+    # Storage options are not for xarray
+    used_kwargs = kwargs.copy()
+    used_kwargs.setdefault("consolidated", True)
+    used_kwargs.setdefault("mode", "r")
+    # remove storage options if any provided
+    used_kwargs.pop("storage_options", None)
+    zarr_store = product_anypath.filesystem.get_mapper(product_anypath.path)
     # Open the Zarr root group
     root_group = zarr.open_group(zarr_store, mode="r")
 
     # Create the DataTree from the Zarr root group
-    data_tree = create_dtree_from_zarr_group(root_group, product_id, **kwargs)
+    data_tree = create_dtree_from_zarr_group(root_group, product_id, **used_kwargs)
 
+    return data_tree
+
+
+def open_datatree(product_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree:
+    """Open and decode a EOPF-like Zarr product
+
+    Parameters
+    ----------
+    product_anypath: AnyPath
+        Path to directory in file system or name of zip file (as an AnyPath object)
+    product_id: str
+        Id of the product as passed in the payload
+    kwargs:
+        any parameters passed to xarray dtree
+
+    Returns
+    -------
+        DataTree
+    """
+    # Storage options are not for xarray
+    used_kwargs = kwargs.copy()
+    used_kwargs.setdefault("consolidated", True)
+    used_kwargs.setdefault("mode", "r")
+    # remove storage options if any provided
+    used_kwargs.pop("storage_options", None)
+    zarr_store = product_anypath.filesystem.get_mapper(product_anypath.path)
+    data_tree = xr.open_datatree(zarr_store, engine="zarr", **used_kwargs)
+    data_tree.name = product_id
     return data_tree
 
 

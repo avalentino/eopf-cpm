@@ -4,7 +4,6 @@ from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
 from xml.etree import ElementTree
 
 import numpy as np
-import numpy.typing as nptyping
 import pandas as pd
 import xmlschema
 from pydantic import alias_generators
@@ -129,40 +128,58 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     return azimuth_time, pixel, line, ground_range, slant_range_time
 
 
-def prepare_quality_noise(
-    product: Union[EOProduct, EOContainer],
-    range_coord: nptyping.NDArray[Any],
-    range_coord_name: str,
+def sanitize_quality_ground_range_coord(
+    group: EOContainer,
+    var_name: str,
+    additional_info: Dict[Any, Any],
 ) -> None:
-    # quality/noise_azimuth
-    if "noise_azimuth" in product.quality:
-        noise_azimuth = product.quality.noise_azimuth.data.compute()
-        noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
-            first_azimuth_time=noise_azimuth.first_azimuth_line,
-            last_azimuth_time=noise_azimuth.last_azimuth_line,
-            first_range_sample=noise_azimuth.first_range_sample,
-            last_range_sample=noise_azimuth.last_range_sample,
-        )
-        product.quality["noise_azimuth"] = EOGroup(
-            variables=dict(
-                noise_azimuth_lut=EOVariable(
-                    data=noise_azimuth_lut_with_coords,
-                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
-                ),
-            ),
-            attrs=noise_azimuth.attrs,
-        )
-
-    # quality/noise_range
-    idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
-    noise_range_ground_range_time = np.where(idx_mask >= 0, range_coord[idx_mask], -1)
+    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
+    range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
     coords = {
-        range_coord_name: (("azimuth_time", range_coord_name), noise_range_ground_range_time),
-        "pixel": (("azimuth_time", range_coord_name), idx_mask),
+        "ground_range": ("ground_range", range_values),
+        "pixel": ("ground_range", pixel_indexes),
     }
-    product.quality.noise_range["noise_range_lut"] = EOVariable(
-        data=product.quality.noise_range.noise_range_lut.data.assign_coords(coords=coords),
-        attrs=product.quality.noise_range.noise_range_lut.attrs,
+    group[var_name] = EOVariable(
+        data=group[var_name].data.assign_coords(coords=coords),
+        attrs=group[var_name].attrs,
+    )
+
+
+def sanitize_quality_slant_range_coord(
+    group: EOContainer,
+    var_name: str,
+    additional_info: Dict[Any, Any],
+) -> None:
+    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
+    range_values = np.array(
+        [additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"] for n in pixel_indexes],
+    )
+    coords = {
+        "slant_range_time": ("slant_range_time", range_values),
+        "pixel": ("slant_range_time", pixel_indexes),
+    }
+    group[var_name] = EOVariable(
+        data=group[var_name].data.assign_coords(coords=coords),
+        attrs=group[var_name].attrs,
+    )
+
+
+def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
+    noise_azimuth = product.quality.noise_azimuth.data.compute()
+    noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
+        first_azimuth_time=noise_azimuth.first_azimuth_line,
+        last_azimuth_time=noise_azimuth.last_azimuth_line,
+        first_range_sample=noise_azimuth.first_range_sample,
+        last_range_sample=noise_azimuth.last_range_sample,
+    )
+    product.quality["noise_azimuth"] = EOGroup(
+        variables=dict(
+            noise_azimuth_lut=EOVariable(
+                data=noise_azimuth_lut_with_coords,
+                attrs=noise_azimuth.noise_azimuth_lut.attrs,
+            ),
+        ),
+        attrs=noise_azimuth.attrs,
     )
 
 
@@ -359,7 +376,17 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.grd.attrs,
             )
 
-            prepare_quality_noise(product, ground_range, "ground_range")
+            # quality/noise_azimuth
+            if "noise_azimuth" in product.quality:
+                prepare_noise_azimuth(product)
+            # quality/noise_range
+            if "noise_range" in product.quality:
+                sanitize_quality_ground_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
+            # quality/calibration
+            if "calibration" in product.quality:
+                for var in product.quality.calibration:
+                    sanitize_quality_ground_range_coord(product.quality.calibration, var, additional_info)
+
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
             assign_range_coord_to_antena_pattern_vars(product)
@@ -482,7 +509,18 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.slc.attrs,
             )
 
-            prepare_quality_noise(product, slant_range_time, "slant_range_time")
+            # quality/noise_azimuth
+            if "noise_azimuth" in product.quality:
+                prepare_noise_azimuth(product)
+            # quality/noise_range
+            if "noise_range" in product.quality:
+                sanitize_quality_slant_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
+
+            # quality/calibration
+            if "calibration" in product.quality:
+                for var in product.quality.calibration:
+                    sanitize_quality_slant_range_coord(product.quality.calibration, var, additional_info)
+
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
             assign_range_coord_to_antena_pattern_vars(product)

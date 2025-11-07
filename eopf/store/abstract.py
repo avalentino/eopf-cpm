@@ -77,7 +77,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     _reconversion_attrs: Any = None
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {})).make_absolute()
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         self._logger = EOLogging().get_logger("eopf.store.safe")

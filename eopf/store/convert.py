@@ -21,6 +21,7 @@ EOProduct format conversion function
 """
 
 import contextlib
+import logging
 import time
 from shutil import rmtree
 from tempfile import mkdtemp
@@ -37,7 +38,11 @@ from eopf.exceptions.errors import (
     ProductRetrievalError,
 )
 from eopf.logging import EOLogging
-from eopf.product import EOContainer, EOProduct
+from eopf.product import (
+    EOContainer,
+    EOProduct,
+)
+from eopf.product.eo_validation import ValidationMode, is_valid
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -132,6 +137,7 @@ def convert(
         source_store.open()
         eop: EOProduct | EOContainer = source_store.load()
         source_store.close()
+        _validate_converted(eop, LOGGER)
 
         # determine the target store
         output_dir, product_name, target_store_class = _resolve_target(eop, target_format, target_fspath)
@@ -168,6 +174,18 @@ def convert(
             rmtree(tmp_unzip_dir)
 
         return eop, product_name
+
+
+def _validate_converted(eop: EOProduct | EOContainer, logger: logging.Logger) -> None:
+    validation_mode = ValidationMode.STAC | ValidationMode.STRUCTURE
+    flag, anomalies = is_valid(eop, validation_mode=validation_mode)
+
+    if len(anomalies) != 0:
+        logger.error(f"Product {eop.name} is not valid !!!")
+    else:
+        logger.info(f"Product {eop.name} is valid")
+    for anom in anomalies:
+        logger.error(f"** {anom.description}")
 
 
 def _resolve_target(

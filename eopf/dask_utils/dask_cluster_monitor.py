@@ -81,7 +81,7 @@ class DaskClusterMonitor:
         self._cluster_state_log: Dict[ClusterState, float] = {}
 
     def _cleanup(self) -> None:
-        if self._dask_client is not None and self._dask_client.status == "running":
+        if self._dask_client is not None:
             self._dask_client.unregister_scheduler_plugin(name="failure-monitor")
 
     def check(self) -> ClusterState:

@@ -212,7 +212,7 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # Sphinx variables for .rst files
 
 version = __version__  # eop-cpm version
-release = "2.6.2"
+release = "2.6.4"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

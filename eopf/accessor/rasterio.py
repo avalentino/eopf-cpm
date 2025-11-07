@@ -18,6 +18,7 @@ rasterio.py
 EOAccessor implementation for rasterio data access
 
 """
+
 import logging
 import os
 import pathlib
@@ -39,7 +40,10 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    MissingArgumentError,
+)
 from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover

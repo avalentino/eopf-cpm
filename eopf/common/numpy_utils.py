@@ -18,6 +18,7 @@ numpy_utils.py
 numpy utilities
 
 """
+
 from typing import Any
 
 import numpy as np

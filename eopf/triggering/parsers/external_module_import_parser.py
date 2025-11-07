@@ -19,8 +19,10 @@ parser for the external_module section of triggering file
 
 
 """
+
 from typing import Any
 
+from eopf.common.file_utils import AnyPath
 from eopf.triggering.general_utils import EOTriggeringKeyParser
 from eopf.triggering.interfaces import EOExternalModuleImportParserResult
 
@@ -42,10 +44,12 @@ class EOExternalModuleImportParser(EOTriggeringKeyParser):
         if errors:
             return None, errors
 
+        mod_folder = data_to_parse.get("folder", None)
+
         data_parsed = EOExternalModuleImportParserResult(
             name=data_to_parse.get("name"),
             alias=data_to_parse.get("alias", None),
             nested=bool(data_to_parse.get("nested", False)),
-            folder=data_to_parse.get("folder", None),
+            folder=AnyPath(mod_folder) if mod_folder is not None else None,
         )
         return data_parsed, errors

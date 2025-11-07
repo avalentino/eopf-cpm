@@ -18,6 +18,7 @@ eo_product_validation.py
 EOProduct validation implementation
 
 """
+
 import os
 import re
 from logging import Logger
@@ -30,7 +31,10 @@ from pydantic import BaseModel, field_validator
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import (
+    get_all_paths_in_dict,
+    nested_dict_from_paths,
+)
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_validation import (
@@ -242,7 +246,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name])} cannot be empty",
                 logger,
             )
     # Check sub groups and sub variable validity
@@ -353,7 +357,6 @@ def check_coherent_dimension_product(
 
     def check_group(group: EOGroup) -> None:
         for variable_name, variable in group.variables:
-
             # Check repeated dims in a variable (should not happen in xarray)
             if len(set(variable.dims)) != len(variable.dims):
                 append_to_anomalies(

@@ -96,7 +96,7 @@ The next code snippet loads the legacy product shown above.
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE")
+    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE").make_absolute()
     safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE10_S2A_MSIL1C") # Create and return the EOProduct
     eop

@@ -18,10 +18,11 @@ zarr.py
 EOZarrStore implementation
 
 """
+
 import copy
 import os
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Sequence, Tuple
 
 import numpy as np
 from dask.delayed import Delayed
@@ -64,7 +65,10 @@ from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.store_factory import EOStoreFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"
@@ -165,7 +169,7 @@ class EOZarrStore(EOProductStore):
             if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
                 xds = decode_cf(Dataset({"aux": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 # for some reason decode_cf removes coordinates atrribute
-                # which we need to correctly assign secondary coords
+                # which we need to correctly assign coords
                 if "coordinates" in cur_var.attrs:
                     xds["aux"].attrs["coordinates"] = cur_var.attrs["coordinates"]
                 dataset[var_name] = xds["aux"]
@@ -184,7 +188,7 @@ class EOZarrStore(EOProductStore):
         # eov data should already have coords attached there is no need to keep coordinates attr
         # this is also done to keep eov representation harmonized over different data types
         if "coordinates" in dataset[var_name].attrs:
-            # retrieve secondary coords and assign them to the data
+            # retrieve coords and assign them to the data
             coords_list = dataset[var_name].attrs.pop("coordinates", "").split(" ")
             coords_dict = {}
             for coord_name in coords_list:
@@ -271,6 +275,23 @@ class EOZarrStore(EOProductStore):
             raise EOVariableReadError(f"{var_name} retrieve error: {err}") from err
 
         return eo_obj
+
+    @classmethod
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        """
+        Get the list of allowed mode for opening
+        Returns
+        -------
+        Sequence[OpeningMode]
+        """
+        return [
+            OpeningMode.OPEN,
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]
 
     def open(
         self,
@@ -535,7 +556,7 @@ class EOZarrStore(EOProductStore):
                 **self._read_zarr_kwargs,
             )
             # coordinates which are not index coordinates
-            secondary_coords: list[str] = self.__extract_secondary_coords(ds)
+            coords: list[str] = self.__extract_coords(ds)
 
             # create current eo_obj based on type
             is_group = False
@@ -562,8 +583,8 @@ class EOZarrStore(EOProductStore):
                 self._decode_xarray_dataset(dataset=ds)
 
                 for var_name in ds:
-                    if var_name not in secondary_coords:
-                        # secondary coordinates are assigned to EOVariables
+                    if var_name not in coords:
+                        # coordinates are assigned to EOVariables
                         # hence, they should not be added directly under the EOProduct
                         eo_var = self._get_eov(var_name=var_name, dataset=ds)
 
@@ -575,15 +596,15 @@ class EOZarrStore(EOProductStore):
             ds.close()
 
     @staticmethod
-    def __extract_secondary_coords(ds: Dataset) -> list[str]:
-        secondary_coords: list[str] = []
+    def __extract_coords(ds: Dataset) -> list[str]:
+        coords: list[str] = []
         for var_name in ds:
             if "coordinates" in ds[var_name].attrs:
-                var_secondary_coords = ds[var_name].attrs["coordinates"].split(" ")
-                for secondary_coord in var_secondary_coords:
-                    if secondary_coord not in secondary_coords:
-                        secondary_coords.append(secondary_coord)
-        return secondary_coords
+                var_coords = ds[var_name].attrs["coordinates"].split(" ")
+                for coord in var_coords:
+                    if coord not in coords:
+                        coords.append(coord)
+        return coords
 
     def _iter_sub_dirs(self, url: AnyPath) -> list[AnyPath]:
         """

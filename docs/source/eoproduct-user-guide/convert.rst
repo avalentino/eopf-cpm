@@ -141,7 +141,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
     s3_key = os.environ.get('S3_KEY')
     s3_secret = os.environ.get('S3_SECRET')
     if s3_key is None or s3_secret is None:
-        raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket cpm-input-ro) is not set. Please set these variables")
+        raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket dpr-cpm-input) is not set. Please set these variables")
 
 .. jupyter-execute::
 

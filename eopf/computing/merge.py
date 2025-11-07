@@ -20,6 +20,7 @@ Merging tool to merge multiple xarray zarr datasets
 For example S2 L1C tiles
 
 """
+
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypedDict
@@ -29,7 +30,10 @@ import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
-from eopf.computing.merge_attributes import fun_combine_attrs, recompute_attributes
+from eopf.computing.merge_attributes import (
+    fun_combine_attrs,
+    recompute_attributes,
+)
 from eopf.exceptions.errors import MergingError
 
 if TYPE_CHECKING:

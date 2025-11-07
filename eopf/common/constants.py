@@ -85,7 +85,10 @@ class OpeningMode(Enum):
         if isinstance(value, OpeningMode):
             return value
         if isinstance(value, str):
-            return OpeningMode.from_standard_str_mode(value)
+            try:
+                return OpeningMode[value]
+            except KeyError:
+                return OpeningMode.from_standard_str_mode(value)
         raise NotImplementedError(f"Construction of OpeningMode from {type(value)} is not implemented")
 
     @classmethod

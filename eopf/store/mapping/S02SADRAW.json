@@ -46,6 +46,7 @@
         "geometry": "to_geoJson(//n1im:Geographic_Localization/n1im:List_Of_Geo_Pnt/p14_im:Geo_Pnt)",
         "bbox": "to_bbox(//n1im:Geographic_Localization/n1im:List_Of_Geo_Pnt/n1im:Geo_Pnt)",
         "properties": {
+            "platform": "//n1im:Satellite_Code",
             "processing:level": "Text(L0)",
             "product:type": "Text(S02SADRAW)",
             "instruments": [
@@ -99,8 +100,7 @@
         "gml": "http://www.opengis.net/gml",
         "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-0_Datastrip_Metadata.xsd",
-        "n1im": "https://psd-14.sentinel2.eo.esa.int/PSD/Inventory_Metadata.xsd"
+        "n1im": "http://pdgs.s2.esa.int/PSD/Inventory_Metadata.xsd"
     },
     "data_mapping": [
         {
@@ -187,6 +187,10 @@
             }
         }
     ],
+    "finalize_function": {
+        "module": "l0.common.eopf_converters.S01L0",
+        "class": "L0SadSafeFinalize"
+    },
     "unroll_vars_SAD": {
         "{{SAD}}": [
             "09123",

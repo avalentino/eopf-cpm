@@ -36,8 +36,7 @@
         "stac_discovery/properties/product:timeliness_category": {},
         "stac_discovery/properties/product:timeliness": {},
         "stac_discovery/properties/eopf:instrument_mode": {},
-        "stac_discovery/properties/processing:expression": {},
-        "stac_discovery/properties/processing:software": {},
+        "stac_discovery/properties/processing:lineage": {},
         "stac_discovery/properties/sat:absolute_orbit": {},
         "stac_discovery/properties/sat:relative_orbit": {},
         "stac_discovery/properties/sat:orbit_state": {},
@@ -85,6 +84,11 @@
         "other_metadata/ephemeris/stop/velocity/z": {},
         "other_metadata/product_unit/type": {},
         "other_metadata/product_unit/duration": {},
-        "processing_history": {}
+        "processing_history": {
+            "required": false
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false
+        }
     }
 }

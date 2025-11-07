@@ -79,6 +79,7 @@ class ValidationMode(Flag):
     STRUCTURE = auto()
     STAC = auto()
     MODEL = auto()
+    FULL = STRUCTURE | STAC | MODEL
 
 
 @dataclass
@@ -115,6 +116,22 @@ def append_to_anomalies(
     )
     if logger is not None:
         logger.debug(reason)
+
+
+def is_valid(
+    eop: Union["EOProduct", "EOContainer"],
+    validation_mode: Optional[ValidationMode] = None,
+) -> tuple[bool, List[AnomalyDescriptor]]:
+    from eopf.product import EOProduct
+
+    if isinstance(eop, EOProduct):
+        from eopf.product.eo_product_validation import is_valid_product
+
+        return is_valid_product(eop, validation_mode=validation_mode)
+
+    from eopf.product.eo_container_validation import is_valid_container
+
+    return is_valid_container(eop, validation_mode=validation_mode)
 
 
 ############################################

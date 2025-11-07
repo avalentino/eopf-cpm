@@ -22,7 +22,14 @@ Accessor to transform the filename to an attribute
 
 import datetime
 import re
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Optional
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Iterator,
+    MutableMapping,
+    NamedTuple,
+    Optional,
+)
 
 from eopf import EOGroup
 from eopf.accessor import EOAccessor, EOAccessorFactory

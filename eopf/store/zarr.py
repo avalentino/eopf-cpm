@@ -21,7 +21,7 @@ EOZarrStore implementation
 import copy
 import os
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Sequence, Tuple
 
 import numpy as np
 from dask.delayed import Delayed
@@ -64,7 +64,10 @@ from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.store_factory import EOStoreFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"
@@ -271,6 +274,23 @@ class EOZarrStore(EOProductStore):
             raise EOVariableReadError(f"{var_name} retrieve error: {err}") from err
 
         return eo_obj
+
+    @classmethod
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        """
+        Get the list of allowed mode for opening
+        Returns
+        -------
+        Sequence[OpeningMode]
+        """
+        return [
+            OpeningMode.OPEN,
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]
 
     def open(
         self,

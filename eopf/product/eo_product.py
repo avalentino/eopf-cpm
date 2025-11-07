@@ -63,7 +63,10 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
-from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
+from eopf.product.utils.eopath_utils import (
+    is_absolute_eo_path,
+    product_relative_path,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_validation import ValidationMode

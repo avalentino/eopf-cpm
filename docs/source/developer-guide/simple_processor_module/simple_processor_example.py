@@ -22,7 +22,12 @@ import numpy as np
 from xarray.core.datatree import DataTree
 
 import eopf.common.constants
-from eopf.computing.abstract import AuxiliaryDataFile, EOProcessingUnit
+from eopf.computing.abstract import (
+    AuxiliaryDataFile,
+    EOProcessingUnit,
+    MappingAuxiliary,
+    MappingDataType,
+)
 from eopf.logging import EOLogging
 
 # EOPF libraries
@@ -207,10 +212,11 @@ class MyNewProcessor(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:
+    ) -> MappingDataType:
         try:
             new_eoproduct = inputs["l1"]  # noqa
             chunks = kwargs.get("chunks", None)

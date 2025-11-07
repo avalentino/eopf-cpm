@@ -128,17 +128,17 @@
         "legacy_equivalence": {
             "measurementData": [
                 "/measurements/{{DET}}/{{BAND}}/isp",
-                "/conditions/ancillary_data/s11121/isp_origin",
-                "/conditions/ancillary_data/s{{SAD}}/isp"
+                "/conditions/ancillary_data/s{{SAD}}/isp",
+                "/conditions/ancillary_data/s11121/isp_origin"
             ],
             "sensing_time": [
                 "coords:d{{DET}}_b{{BAND}}:sensing_time",
-                "coords:S11121_origin:sensing_time_origin",
-                "coords:s{{SAD}}:sensing_time"
+                "coords:s{{SAD}}:sensing_time",
+                "coords:S11121_origin:sensing_time_origin"
             ],
             "packetDataLength": [
-                "/conditions/ancillary_data/s11121/packet_data_length_origin",
                 "/conditions/ancillary_data/s{{SAD}}/packet_data_length",
+                "/conditions/ancillary_data/s11121/packet_data_length_origin",
                 "/conditions/d{{DET}}/b{{BAND}}/packet_data_length"
             ],
             "packetVersionNumber": [
@@ -349,26 +349,6 @@
             }
         },
         {
-            "short_name": "isp_origin",
-            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121*.bin.original",
-            "target_path": "/conditions/ancillary_data/s11121/isp_origin",
-            "accessor_id": "L0AccessorMultiFiles",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
-            "transform": {
-                "attributes": {
-                    "long_name": "isp_origin"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "packet_number_origin",
-                    "packet_data_length_origin"
-                ]
-            },
-            "local_path": "measurementData",
-            "coords_namespace": "S11121_origin",
-            "is_optional": true
-        },
-        {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "isp",
                 "source_path": "DATASTRIP/**/ANC_DATA/S2*_S{{SAD}}*.bin",
@@ -389,25 +369,6 @@
                 "coords_namespace": "s{{SAD}}",
                 "is_optional": true
             }
-        },
-        {
-            "short_name": "packet_data_length_origin",
-            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121*.bin.original",
-            "target_path": "/conditions/ancillary_data/s11121/packet_data_length_origin",
-            "accessor_id": "L0AccessorMultiFiles",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
-            "transform": {
-                "attributes": {
-                    "long_name": "packet_data_length_origin"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "packet_number_origin"
-                ]
-            },
-            "local_path": "packetDataLength",
-            "coords_namespace": "S11121_origin",
-            "is_optional": true
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
@@ -431,24 +392,6 @@
             }
         },
         {
-            "short_name": "coords:S11121_origin:sensing_time_origin",
-            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121*.bin.original",
-            "target_path": "coords:S11121_origin:sensing_time_origin",
-            "accessor_id": "L0AccessorMultiFiles",
-            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
-            "transform": {
-                "attributes": {
-                    "long_name": "coords:S11121_origin:sensing_time_origin"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "packet_number_origin"
-                ]
-            },
-            "local_path": "sensing_time",
-            "is_optional": true
-        },
-        {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "coords:s{{SAD}}:sensing_time",
                 "source_path": "DATASTRIP/**/ANC_DATA/S2*_S{{SAD}}*.bin",
@@ -467,6 +410,63 @@
                 "local_path": "sensing_time",
                 "is_optional": true
             }
+        },
+        {
+            "short_name": "isp_origin",
+            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
+            "target_path": "/conditions/ancillary_data/s11121/isp_origin",
+            "accessor_id": "L0AccessorMultiFiles",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
+            "transform": {
+                "attributes": {
+                    "long_name": "isp_origin"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "dimensions": [
+                    "packet_number_origin",
+                    "packet_data_length_origin"
+                ]
+            },
+            "local_path": "measurementData",
+            "coords_namespace": "S11121_origin",
+            "is_optional": true
+        },
+        {
+            "short_name": "packet_data_length_origin",
+            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
+            "target_path": "/conditions/ancillary_data/s11121/packet_data_length_origin",
+            "accessor_id": "L0AccessorMultiFiles",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
+            "transform": {
+                "attributes": {
+                    "long_name": "packet_data_length_origin"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "dimensions": [
+                    "packet_number_origin"
+                ]
+            },
+            "local_path": "packetDataLength",
+            "coords_namespace": "S11121_origin",
+            "is_optional": true
+        },
+        {
+            "short_name": "coords:S11121_origin:sensing_time_origin",
+            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
+            "target_path": "coords:S11121_origin:sensing_time_origin",
+            "accessor_id": "L0AccessorMultiFiles",
+            "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
+            "transform": {
+                "attributes": {
+                    "long_name": "coords:S11121_origin:sensing_time_origin"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "dimensions": [
+                    "packet_number_origin"
+                ]
+            },
+            "local_path": "sensing_time",
+            "is_optional": true
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {

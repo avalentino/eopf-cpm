@@ -1647,29 +1647,6 @@
             }
         },
         {
-            "target_path": "/conditions/auxiliary/validation",
-            "source_path": "LST_ancillary_ds.nc:validation",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": [
-                    "nval"
-                ],
-                "attributes": {
-                    "flag_meanings": "not_recognised not_validated limited_validation fully_validated",
-                    "flag_values": [
-                        -1,
-                        0,
-                        1,
-                        2
-                    ],
-                    "long_name": "LST validation status flag for biome class",
-                    "dtype": "<i1"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "validation"
-        },
-        {
             "target_path": "/conditions/auxiliary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
             "accessor_id": "netcdf",

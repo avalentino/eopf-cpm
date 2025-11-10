@@ -25,7 +25,11 @@ from hypothesis import HealthCheck, settings
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils import (
+    ClusterType,
+    DaskContext,
+    init_from_eo_configuration,
+)
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
 
@@ -220,11 +224,11 @@ def S03MWRL0__MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S03ALTL0__MAPPING(MAPPING_FOLDER: str):
+def S03SRAL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
-    print("\nS3_L0_ALT_MAPPING = ")
+    print("\nS3_L0_RAL_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S03ALTL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03SRAL0_.json")
 
 
 @pytest.fixture(scope="session")

@@ -1697,7 +1697,7 @@
         {
             "target_path": "coords:measurements_echo_plrm:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_plrm",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1718,7 +1718,7 @@
         {
             "target_path": "coords:conditions_echo_sar_ku:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1739,7 +1739,7 @@
         {
             "target_path": "coords:conditions_echo_sar_ku_orbit:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1760,7 +1760,7 @@
         {
             "target_path": "coords:conditions_echo_sar_ku_attitude:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -1781,7 +1781,7 @@
         {
             "target_path": "coords:measurements_echo_sar_ku:time_l1a",
             "source_path": "measurement_l1a.nc:time_l1a_echo_sar_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -2345,8 +2345,10 @@
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
+            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
             "processing:level": "Text(L1)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:version": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@version[1]",
@@ -2378,6 +2380,7 @@
             "number_of_gaps": "to_int(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:missingElements/sral:numberOfGaps)",
             "missing_elements": "to_missing_elements(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:missingElements/sral:elementMissing)"
         },
+        "disposition_mode": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:dispositionMode",
         "orbit_ephemeris_start": {
             "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
             "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",

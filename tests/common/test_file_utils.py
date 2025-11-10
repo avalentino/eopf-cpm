@@ -26,6 +26,7 @@ import zarr
 from eopf.common.file_utils import (
     AnyPath,
     check_for_substring,
+    file_md5,
     load_json_file,
     load_yaml_file,
     replace_text_in_json,
@@ -845,3 +846,10 @@ def test_replace_text_in_json():
     json_obj = {"key": f"contain{text}"}
     res = replace_text_in_json(json_obj, text, replacement)
     assert replacement in res["key"]
+
+
+@pytest.mark.unit
+def test_file_md5(EMBEDED_TEST_DATA_FOLDER):
+    expected_output = "351f7f1e0dd24a485e8642cb1f476ced"
+    file_path = AnyPath.cast(EMBEDED_TEST_DATA_FOLDER) / "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc"
+    assert file_md5(file_path) == expected_output

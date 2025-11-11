@@ -26,7 +26,7 @@ from xarray.core.datatree import DataTree
 
 from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.product.conveniences import get_default_file_name_no_extension
+from eopf.product.conveniences import get_product_id
 
 
 def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree:
@@ -176,7 +176,7 @@ def get_default_file_name_datatree(eo_data: DataTree) -> str:
     mission_specific = None
     product_type = eo_data.attrs["stac_discovery"]["properties"]["product:type"]
     return (
-        get_default_file_name_no_extension(
+        get_product_id(
             product_type,
             cast(Dict[str, Any], eo_data.attrs),
             mission_specific=mission_specific,

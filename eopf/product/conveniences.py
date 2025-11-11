@@ -104,13 +104,13 @@ FilenameProperties = namedtuple(
 )
 
 
-def get_default_file_name_no_extension(
+def get_product_id(
     product_type: str,
     attributes_dict: dict[str, Any],
     mission_specific: Optional[str] = None,
 ) -> str:
     """
-    get the default filename using the convention :
+    get the product id using the convention :
     - Take product:type or internal product_type (9 characters, see #97)
     - Add "_"
     - Take start_datetime as YYYYMMDDTHHMMSS
@@ -126,7 +126,10 @@ def get_default_file_name_no_extension(
     - Add "_"
     - Add <mission_specific>
     """
-
+    attributes_dict = attributes_dict.copy()
+    attributes_dict["stac_discovery"] = attributes_dict["stac_discovery"].copy()
+    # We remove id as it is the default file name no extension
+    attributes_dict["stac_discovery"].pop("id", None)
     properties = _get_properties_for_file_name(attributes_dict)
 
     # get the product type
@@ -163,12 +166,23 @@ def get_default_file_name_no_extension(
         mission_specific = f"_{mission_specific}"
     else:
         mission_specific = ""
-    filename = (
+    product_id = (
         f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_"
         f"{properties.platform_unit}{properties.relative_orbit:03d}_"
         f"{timeline_tag}{crc}{mission_specific}"
     )
-    return filename
+    return product_id
+
+
+def get_default_file_name_no_extension(
+    product_type: str,
+    attributes_dict: dict[str, Any],
+    mission_specific: Optional[str] = None,
+) -> str:
+    """
+    default filename == product_id
+    """
+    return get_product_id(product_type, attributes_dict, mission_specific)
 
 
 def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenameProperties:

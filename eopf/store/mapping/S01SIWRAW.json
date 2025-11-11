@@ -1288,5 +1288,9 @@
         "module": "l0.common.eopf_converters.S01L0",
         "class": "L0SarSafeFinalize"
     },
+    "preprocess_function": {
+        "module": "eopf.store.mapping.S01",
+        "class": "S01SL0_SafePreprocess"
+    },
     "processing_history": "to_processing_history_s01l0(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing)"
 }

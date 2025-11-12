@@ -89,7 +89,7 @@
             "sat:platform_international_designator": "//xfdu:XFDU/metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "processing:facility": "//n1im:Processing_Station",
             "processing:software": "//n1im:Source_Sw_Version",
-            "processing:level": "Text(L0)",
+            "processing:level": "Text(l0)",
             "eo:cloud_cover": "to_int(//n1im:CloudPercentage)",
             "additional_fields": {
                 "file_version": "//n1im:File_Version",

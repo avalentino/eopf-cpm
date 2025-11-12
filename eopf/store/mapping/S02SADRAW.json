@@ -47,7 +47,25 @@
         "bbox": "to_bbox(//n1im:Geographic_Localization/n1im:List_Of_Geo_Pnt/n1im:Geo_Pnt)",
         "properties": {
             "platform": "//n1im:Satellite_Code",
-            "processing:level": "Text(L0)",
+            "providers": [
+                {
+                    "name": "Text(ESA)",
+                    "roles": [
+                        "Text(producer)"
+                    ]
+                },
+                {
+                    "name": "//n1im:Processing_Station",
+                    "roles": [
+                        "Text(processor)"
+                    ]
+                }
+            ],
+            "datetime": "Text(null)",
+            "start_datetime": "//n1im:Validity_Start",
+            "end_datetime": "//n1im:Validity_Stop",
+            "created": "//n1im:Generation_Time",
+            "processing:level": "Text(l0)",
             "product:type": "Text(S02SADRAW)",
             "instruments": [
                 "Text(msi)"

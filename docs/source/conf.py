@@ -42,7 +42,7 @@ conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder 
 
 
 project = "EOPF Core Python Modules"
-copyright = "2023, ESA"
+copyright = "2025, ESA"
 author = "CS GROUP"
 
 # The full version, including alpha/beta/rc tags
@@ -51,6 +51,7 @@ author = "CS GROUP"
 # The 'release' value is used by the version selector.
 # Sphinx does not seem to support overriding theme configuration parameters
 # with multiple levels, so the value must be patched before the generation.
+version = __version__  # eop-cpm version
 release = __version__
 
 # -- General configuration ---------------------------------------------------
@@ -58,25 +59,30 @@ release = __version__
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
+
+
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("jupyter_sphinx.execute")
+logger.setLevel(logging.DEBUG)
+
 extensions = [
     "sphinxcontrib.apidoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
     "sphinx.ext.autodoc",
-    "myst_nb",
     "sphinxcontrib.spelling",
     "sphinxcontrib.plantuml",
-    "sphinx_copybutton",
+    "jupyter_sphinx",
+    "nbsphinx",
 ]
 
-if not tags.has("latex"):  # noqa: F821
-    extensions += [
-        "sphinx_togglebutton",
-        "sphinx_inline_tabs",
-        "sphinx_panels",
-        "jupyter_sphinx",
-        "nbsphinx",
-    ]
+extensions += [
+    "sphinx_copybutton",
+    "sphinx_togglebutton",
+    "sphinx_inline_tabs",
+]
 highlight_language = "bash"
 pygments_style = "friendly"
 
@@ -92,7 +98,7 @@ latex_elements = {
 }
 
 latex_documents = [
-    ("index", "eopf-cpm.tex", "CPM Documentation", "ESA", "manual"),
+    ("index", f"eopf-cpm-{release}.tex", "CPM Documentation", "ESA", "manual"),
 ]
 
 
@@ -211,8 +217,6 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # CAUTION - You need to update these variables if EOPF-CPM is updated
 # Sphinx variables for .rst files
 
-version = __version__  # eop-cpm version
-release = "2.6.2"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

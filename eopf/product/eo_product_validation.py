@@ -53,6 +53,12 @@ EOConfiguration().register_requested_parameter(
     description="path to the folder where pydantic models are stored",
 )
 
+EOConfiguration().register_requested_parameter(
+    name="model__alt_folder",
+    param_is_optional=True,
+    description="Alternative path to the folder where pydantic models are stored",
+)
+
 # Definition of mandatory and optional elements
 MANDATORY_GROUPS = ("measurements",)
 OPTIONAL_GROUPS = ("quality", "conditions")
@@ -631,12 +637,25 @@ def check_product_model_validity(
         return
     model_local = AnyPath.cast(models_folder) / f"{product.product_type}.json"
     if not model_local.exists():
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"No product type model {model_local.path} found in folder {models_folder}",
-            logger,
-        )
+        # try alternative model folder:
+        if EOConfiguration().has_value("model__alt_folder"):
+            models_alt_folder = EOConfiguration().get("model__alt_folder")
+            model_local = AnyPath.cast(models_alt_folder) / f"{product.product_type}.json"
+            if not model_local.exists():
+                append_to_anomalies(
+                    out_anomalies,
+                    "MODEL",
+                    f"No product type model {model_local.path} found in folder {models_alt_folder} "
+                    f"of in {models_folder}",
+                    logger,
+                )
+        else:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"No product type model {model_local.path} found in folder {models_folder}",
+                logger,
+            )
         return
     if logger is not None:
         logger.debug(f"Found model file : {model_local.path}")

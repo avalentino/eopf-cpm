@@ -130,7 +130,13 @@ EOConfiguration().register_requested_parameter(
 EOConfiguration().register_requested_parameter(
     "triggering__create_temporary",
     True,
-    description="Create a temporary folder at startup available in EOTemporaryFolder singleton",
+    description="Create a temporary folder if not already setup as EOTemporaryFolder singleton",
+)
+
+EOConfiguration().register_requested_parameter(
+    "triggering__clean_temporary",
+    default_value=True,
+    description="Clean the temporary folder created by triggering",
 )
 
 EOConfiguration().register_requested_parameter(
@@ -180,6 +186,7 @@ class EORunner(ABC):
 
     def __init__(self) -> None:
         self.logger = EOLogging().get_logger("eopf.triggering.runner")
+        self.eotemp_trigger_created: bool = False
 
     def run_from_file(
         self,
@@ -218,12 +225,8 @@ class EORunner(ABC):
         self.logger.debug(f" >> {EORunner.run.__qualname__}")
         self.logger.info(f"CPM Version {__version__}")
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
-        # Temporary dictionary ?
-        if EOConfiguration().get("triggering__create_temporary", True):
-            temp_dir = EOTemporaryFolder().get()
-            if EOConfiguration().get("triggering__temporary_shared", False):
-                if not is_worker_reachable(temp_dir):
-                    raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
+        # Create the temporary folder if needed
+        self._create_temporary()
 
         # Dask/Null context manager instance
         dask_context = parsers_results.dask_context
@@ -246,6 +249,31 @@ class EORunner(ABC):
             if isinstance(dask_context, DaskContext) and dask_context.client is not None:
                 self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
             time.sleep(EOConfiguration().triggering__wait_before_exit)
+            # cleanup temp dir if any and has been created by triggering
+            self._clean_temporary()
+
+    def _clean_temporary(self) -> None:
+        if (
+            EOTemporaryFolder.is_instantiated()
+            and self.eotemp_trigger_created
+            and EOConfiguration().get("triggering__clean_temporary", True)
+        ):
+            self.logger.info(f"Cleaning up temporary folder in : {EOTemporaryFolder().get()}")
+            EOTemporaryFolder().cleanup()
+            EOTemporaryFolder.clear()
+
+    def _create_temporary(self) -> None:
+        # Temporary dictionary ?
+        if EOConfiguration().get("triggering__create_temporary", True):
+            self.eotemp_trigger_created = False
+            if not EOTemporaryFolder.is_instantiated():
+                self.eotemp_trigger_created = True
+            temp_dir = EOTemporaryFolder(
+                dont_clean=bool(EOConfiguration().get("triggering__clean_temporary", True)),
+            ).get()
+            if EOConfiguration().get("triggering__temporary_shared", False):
+                if not is_worker_reachable(temp_dir):
+                    raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
 
     def extract_from_payload_and_init_conf_logging(self, payload: dict[str, Any]) -> ParsersResults:
         """Retrieve all the information from the given payload

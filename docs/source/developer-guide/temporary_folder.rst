@@ -44,6 +44,9 @@ It will uses the following EOConfiguration parameters:
     new_dir.mkdir()
     # Request a sub uuid4 folder
     new_uuid_temp = EOTemporaryFolder().get_uuid_subfolder()
+    # Cleanup will delete the temporary folder content, after this the EOTemporaryFolder can't be reuse
+    # and has to be cleared and recreated
+    EOTemporaryFolder().cleanup()
     # Manually clear the Temporary folder if needed, a garbage call might be needed
     # Else it will be automatically done
     EOTemporaryFolder.clear()

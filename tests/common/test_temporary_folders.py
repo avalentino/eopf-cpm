@@ -18,7 +18,7 @@ import time
 
 import pytest
 
-from eopf import EOConfiguration
+from eopf import AnyPath, EOConfiguration
 from eopf.common.temp_utils import EOTemporaryFolder
 from tests.data_retrieval import S3_OUTPUT_TEST_DATA_PATH, S3_OUTPUT_TEST_DATA_PROTOCOL
 
@@ -35,6 +35,23 @@ def test_local_temp_dir(OUTPUT_DIR):
     new_dir.mkdir()
     assert len(temp_dir.ls()) != 0
     EOTemporaryFolder.clear()
+    assert not temp_dir.exists()
+
+
+@pytest.mark.unit
+def test_local_temp_dir_no_clean(OUTPUT_DIR):
+    EOConfiguration()["temporary__folder"] = OUTPUT_DIR
+    temp_dir: AnyPath = EOTemporaryFolder(dont_clean=True).get().copy()
+    assert temp_dir.exists()
+    new_file = temp_dir / "testfile.txt"
+    new_file.touch()
+    assert new_file.exists() and new_file.isfile()
+    new_dir = temp_dir / "testfolder"
+    new_dir.mkdir()
+    assert len(temp_dir.ls()) != 0
+    EOTemporaryFolder.clear()
+    assert temp_dir.exists()
+    temp_dir.rm(recursive=True)
     assert not temp_dir.exists()
 
 
@@ -75,5 +92,32 @@ def test_s3_temp_dir(OUTPUT_DIR, TEST_DATA_SECRET):
     EOTemporaryFolder.clear()
     time.sleep(10)
     gc.collect()
+
+    assert not temp_dir.exists()
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_s3_temp_dir_cleanup_bis(OUTPUT_DIR, TEST_DATA_SECRET):
+
+    EOConfiguration()[
+        "temporary__folder"
+    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
+
+    EOConfiguration()["temporary__folder_s3_secret"] = "test_data"
+    # test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
+    # with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
+    #    json.dump(test_data_secret, f)
+    # EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    temp_dir = EOTemporaryFolder().get()
+    assert temp_dir.exists()
+    new_file = temp_dir / "testfile.txt"
+    new_file.touch()
+    assert new_file.exists() and new_file.isfile()
+    new_dir = temp_dir / "testfolder"
+    new_dir.mkdir()
+    assert len(temp_dir.ls()) != 0
+
+    EOTemporaryFolder().cleanup()
 
     assert not temp_dir.exists()

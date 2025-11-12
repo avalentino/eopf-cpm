@@ -246,7 +246,7 @@ Having the flag as False, it will not apply the masking and scaling when convert
     url_zarr =  os.path.join(os.getcwd(),"docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_new.zarr/")
 
     # convert from a legacy product to zarr format with passing the parameter for mask and scale
-    convert(url, url_zarr)
+    result = convert(url, url_zarr)
 
 Example for EOZarrStore:
 

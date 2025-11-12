@@ -135,11 +135,13 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
 
 @pytest.mark.unit
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
+    EOTemporaryFolder.clear(gc_collect=True)
     with open(TRIGGER_YAML_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data = run_runner_data(data)
-    assert EOTemporaryFolder in EOTemporaryFolder._instances
+    # Temporary should be cleared at the end
+    assert EOTemporaryFolder not in EOTemporaryFolder._instances
     temp_dir = EOTemporaryFolder().get().copy()
     assert temp_dir.exists()
 

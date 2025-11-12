@@ -24,7 +24,7 @@ import importlib
 from dataclasses import dataclass
 from datetime import datetime
 from re import match
-from typing import Any, Tuple
+from typing import Any, Tuple, cast
 
 from eopf import EOContainer
 from eopf.common import date_utils
@@ -478,6 +478,6 @@ class EOQCProductProcessingHistory(EOQC):
         if isinstance(eo_object, EOContainer):
             result = EOQCPartialCheckResult()
             for child_eoobj in eo_object:
-                result += self._check(eo_object[child_eoobj])
+                result += self._check(cast(EOProduct | EOContainer, eo_object[child_eoobj]))
             return result
         raise ValueError("Only EOProduct or EOContainer allowed")

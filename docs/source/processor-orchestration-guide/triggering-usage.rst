@@ -283,6 +283,7 @@ general_configuration:
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
+    * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3

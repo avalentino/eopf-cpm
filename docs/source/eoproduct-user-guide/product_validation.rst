@@ -143,7 +143,23 @@ Three modes are available for model validation:
 
 Official product type models used in `product.is_valid()` are located by default in ``<eopf_cpm_install_folder>/product/models``.
 The default search method is ``<eopf_cpm_install_folder>/product/models/<product_type>.json``
-This model folder can be overloaded using the EOConfiguration parameter ``model__folder``.
+In case you want to add an additional model folder you can set the EOConfiguration parameter ``model__alt_folder``.
+In case you want to overload an existing model in the CPM installation you can overload the EOConfiguration parameter ``model__folder``
+so that the CPM wont look at installed models but only yours.
+
+These json models can be created by either using the cli command line:
+
+.. code-block::bash
+
+    eopf model create <product_path>
+
+or using the python function:
+
+.. jupyter-execute::
+
+    from eopf.product.eo_product_validation import product_to_model
+
+    product_to_model(product)
 
 Here is an example of product model :
 

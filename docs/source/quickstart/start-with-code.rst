@@ -301,8 +301,9 @@ Write your new product in an EOContainer
     new_eocontainer = EOContainer.create_from_products("dummy_name",[new_eoproduct])
     # change the name of the container
     new_eocontainer.name = "new_zarr_container"
-    # Container will copy the product attributes
-    print(new_eocontainer.attrs)
+    # Access container elements
+    print(new_eocontainer["new_product"])
+    print(new_eocontainer["new_product/measurements"])
 
      # Edit the following path
     DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))

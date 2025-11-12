@@ -182,7 +182,7 @@ class EOTemporaryFolder(metaclass=Singleton):
 
     """
 
-    def __init__(self, prefix: str = "eoptmp-") -> None:
+    def __init__(self, prefix: str = "eoptmp-", dont_clean: bool = False) -> None:
         self._logger = EOLogging().get_logger("eopf.temporary_folder")
         self._s3_secret = (
             EOConfiguration().temporary__folder_s3_secret
@@ -201,22 +201,31 @@ class EOTemporaryFolder(metaclass=Singleton):
             self._base_anypath.mkdir()
         if self._base_anypath.islocal():
             self._logger.debug(f"Creating local temporary folder in {self._base_anypath}")
-            self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory = TemporaryDirectory(
-                dir=self._base_anypath.path,
-                prefix=prefix,
-            )
-            self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
+            if not dont_clean:
+                self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory | AnyPath = TemporaryDirectory(
+                    dir=self._base_anypath.path,
+                    prefix=prefix,
+                )
+                self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
+            else:
+                self._tmp_dir = self._base_anypath / f"{prefix or ''}{uuid.uuid4()}"
+                self._user_anypath = self._tmp_dir
+                self._user_anypath.mkdir()
         else:
             self._logger.debug(f"Creating S3 temporary folder in {self._base_anypath}")
-            self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix="eotmp-")
+            self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix=prefix)
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
         self._logger.debug(f"Temporary folder is {self._user_anypath}")
-        self._finalizer = weakref.finalize(
-            self,
-            self._cleanup,
-            self._tmp_dir,
-            warn_message=f"Implicitly cleaning up {self}",
-        )
+        self._dont_clean = dont_clean
+        if not self._dont_clean and not isinstance(self._tmp_dir, AnyPath):
+            self._finalizer: Optional[Any] = weakref.finalize(
+                self,
+                self._cleanup,
+                self._tmp_dir,
+                warn_message=f"Implicitly cleaning up {self}",
+            )
+        else:
+            self._finalizer = None
 
     def get(self) -> AnyPath:
         if self._user_anypath is None:
@@ -234,7 +243,12 @@ class EOTemporaryFolder(metaclass=Singleton):
         warnings.warn(warn_message, ResourceWarning)
 
     def cleanup(self) -> None:
-        if self._finalizer.detach() or (self._user_anypath is not None and self._user_anypath.exists()):
+        if self._dont_clean or isinstance(self._tmp_dir, AnyPath):
+            # It has been explicitly created with dontclean
+            return
+        if (self._finalizer is not None and self._finalizer.detach()) or (
+            self._user_anypath is not None and self._user_anypath.exists()
+        ):
             self._tmp_dir.cleanup()
             self._user_anypath = None
 
@@ -258,7 +272,7 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
             self._base_anypath.mkdir()
         if self._base_anypath.islocal():
             self._logger.debug(f"Creating local temporary folder in {self._base_anypath}")
-            self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory = TemporaryDirectory(
+            self._tmp_dir: TemporaryDirectory[str] = TemporaryDirectory(
                 dir=self._base_anypath.path,
                 prefix=prefix,
             )
@@ -284,7 +298,7 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
         return (self._user_anypath / str(uuid.uuid4())).mkdir()
 
     @classmethod
-    def _cleanup(cls, tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory, warn_message: str) -> None:
+    def _cleanup(cls, tmp_dir: TemporaryDirectory[str], warn_message: str) -> None:
         tmp_dir.cleanup()
         warnings.warn(warn_message, ResourceWarning)
 

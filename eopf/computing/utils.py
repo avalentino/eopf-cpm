@@ -142,7 +142,9 @@ class EORechunkingUnit(EOProcessingUnit):
         """
         if isinstance(prod, EOContainer):
             for prod_keys in prod.keys():
-                self.rechunk_product(prod[prod_keys], chunks)
+                prod_used = prod[prod_keys]
+                if isinstance(prod_used, (EOProduct, EOContainer)):
+                    self.rechunk_product(prod_used, chunks)
         elif isinstance(prod, EOProduct):
             self.rechunk_all_variables(prod, chunks)
 

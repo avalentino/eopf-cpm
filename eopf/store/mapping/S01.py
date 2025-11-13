@@ -13,8 +13,8 @@ from pydantic import alias_generators
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOLocalTemporaryFolder
-from eopf.store.mapping_manager import EOPFAbstractMappingManager
-from eopf.store.safe import EOSafeFinalize, EOSafePreprocess
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPreprocess
+from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
 
@@ -643,9 +643,26 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         return container_data
 
 
-class S01SL0_SafePreprocess(EOSafePreprocess):
+class S01SL0_SafePreprocess(EOPreprocess):
 
-    from defusedxml.ElementTree import fromstring, tostring
+    def __init__(self) -> None:
+
+        XML_NAMESPACES = {
+            "sdf": "http://www.gael.fr/2004/12/drb/sdf",
+            "xs": "http://www.w3.org/2001/XMLSchema",
+            "safe": "http://www.esa.int/safe/sentinel/1.1",
+            "s0": "http://www.esa.int/safe/sentinel-1.0",
+            "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
+            "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
+            "xfdu": "urn:ccsds:schema:xfdu:1",
+            "gml": "http://www.opengis.net/gml",
+            "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
+            "xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        }
+        # update namespaces
+        self._ET = ET
+        for ns, path in XML_NAMESPACES.items():
+            self._ET.register_namespace(ns, path)
 
     def _merge_data(self, merged_root: ET.Element, source_root: ET.Element) -> None:
         """Duplicate the entire xmlData block for general product information.
@@ -709,11 +726,11 @@ class S01SL0_SafePreprocess(EOSafePreprocess):
         if not manifests:
             raise ValueError("At least one manifest must be provided")
 
-        if len(manifests) == 1:
-            return manifests[0]
+        # if len(manifests) == 1:
+        #     return manifests[0]
 
         # Create a deep copy of the first manifest as the base
-        merged = ET.ElementTree(fromstring(tostring(manifests[0].getroot())))
+        merged = self._ET.ElementTree(fromstring(tostring(manifests[0].getroot())))
         merged_root = merged.getroot()
 
         # Process each additional manifest
@@ -762,7 +779,7 @@ class S01SL0_SafePreprocess(EOSafePreprocess):
         manifest_paths: List[AnyPath] = list()
         self._tmp_dir = EOLocalTemporaryFolder().get()
         logger.info(f"Creating local copy of {url.path} to {self._tmp_dir.path}")
-        for elem_path in self._tmp_download_dir.glob("/*"):
+        for elem_path in self._tmp_download_dir.glob("/**/*"):
             # iterate over all downloaded products
             if elem_path.path.endswith("manifest.safe"):
                 # manifest will not be moved directly
@@ -775,27 +792,11 @@ class S01SL0_SafePreprocess(EOSafePreprocess):
         logger.info("Manifest merging")
         # run the manifest merge
         # even if we have one manifest file, as the mapping xml paths use namespaces added by merge script
-        XML_NAMESPACES = {
-            "sdf": "http://www.gael.fr/2004/12/drb/sdf",
-            "xs": "http://www.w3.org/2001/XMLSchema",
-            "safe": "http://www.esa.int/safe/sentinel/1.1",
-            "s0": "http://www.esa.int/safe/sentinel-1.0",
-            "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
-            "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
-            "xfdu": "urn:ccsds:schema:xfdu:1",
-            "gml": "http://www.opengis.net/gml",
-            "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
-            "xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        }
-        # update namespaces
-        for ns, path in XML_NAMESPACES.items():
-            ET.register_namespace(ns, path)
-
         # retrieve the contents of all manifests
         parsed_manifests: List[ET.ElementTree] = list()
         for manifest_path in manifest_paths:
             with manifest_path.open(mode="r") as manifest_fobj:
-                parsed_manifest = ET.parse(manifest_fobj)
+                parsed_manifest = self._ET.parse(manifest_fobj)
                 parsed_manifests.append(parsed_manifest)  # type: ignore
 
         # merge the manifests

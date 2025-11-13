@@ -96,52 +96,6 @@ ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
 DICT_PATH_DELIMITER = "/"
 
 
-class EOSafePreprocess(ABC):
-    """
-    Preprcess class to run before any initialisation of the mappings
-
-    .. code-block:: JSON
-      :emphasize-lines: 6,7,8
-
-        {
-                "recognition": {
-                    "filename_pattern": "test_product.SEN3",
-                    "product_type": "new_product_type"
-                },
-                "preprocess_function": {
-                    "module" : "tests.store.fake_init_function",
-                    "class" : "default_init_function",
-                    "kwargs": {}
-                },
-                "data_mapping": [
-                    ...
-                ]
-        }
-
-    """
-
-    @abstractmethod
-    def run(
-        self,
-        url: AnyPath,
-        **kwargs: Any,
-    ) -> AnyPath:
-        """
-        Runs preprocessing steps, and returns the new working directory as url
-        The preprocessing might need to change the input data somehow, thus to avoid changing the input
-        a new working directory can be returned
-
-        Parameters
-        ----------
-        url : AnyPath, path to the product on disc
-        kwargs : kwargs to be passed to the preprocess class
-
-        Returns
-        -------
-        AnyPath
-        """
-
-
 class EOSafeInit(ABC):
     """
     Init class abstract to fill the init_function section in the mappings
@@ -1023,10 +977,13 @@ class EOSafeStore(EOProductStore):
             raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
         # in order read the product we need the mapping
-        self._mapping, _ = self._mapping_manager.parse_mapping(self.url)
+        self._mapping, _, new_url = self._mapping_manager.parse_mapping(self.url)
 
-        # detect if any preprocess is necessary
-        preprocess_class, preprocess_kwargs = self._detect_preprocess()
+        if new_url is not None:
+            # mapping might require some pre-processing to be done on the input products
+            # to avoid modifying the input pre-processing operations will carry the necessary changes
+            # in a temporary directory, constructed from the original input
+            self._url = new_url
 
         if self._mapping is None:
             raise MappingMissingError(f"No mapping found for url : {self.url}")
@@ -1036,16 +993,6 @@ class EOSafeStore(EOProductStore):
             self._eov_kwargs = kwargs.pop("eov_kwargs", {})
 
         try:
-            # run any necessary preprocessing steps, if specified in the mapping
-            if preprocess_class is not None:
-                # preprocessing might need to change the contents of the input
-                # to avoid changing the input the preprocessing should create a temporary folder
-                # copy the input and do the operations in the temporary folder
-                # folder which will now be considered the self._url
-                new_url = preprocess_class().run(self._url, **preprocess_kwargs)
-                self._original_url = self._url
-                self._url = new_url
-
             # handle special cases where you need to do additional stuff such as s3 files handling etc
             self._handle_special_cases(mode)
 
@@ -1082,41 +1029,6 @@ class EOSafeStore(EOProductStore):
                     self.url
                 )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
                 self._url = AnyPath.cast(self.url.get(recursive=True))
-
-    def _detect_preprocess(self) -> Tuple[Any, Any]:
-        # detect preprocessing function and run it
-        if self._mapping is not None and "preprocess_function" in self._mapping:
-            module_name: str = self._mapping["preprocess_function"]["module"]
-            # python function to import from the module
-            class_name: str = self._mapping["preprocess_function"]["class"]
-            preprocess_kwargs = self._mapping["preprocess_function"].get("kwargs", {})
-            try:
-                module = importlib.import_module(module_name)
-                try:
-                    preprocess_class = getattr(module, class_name)
-                except AttributeError as exc:
-                    raise StoreOpenFailure(
-                        f"Class {class_name} not found in module {module_name} for preprocess function",
-                    ) from exc
-            except (
-                ImportError,
-                ModuleNotFoundError,
-                SyntaxError,
-                AttributeError,
-                PermissionError,
-                ValueError,
-                TypeError,
-                OSError,
-                NameError,
-            ) as e:
-                raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
-
-            if not issubclass(preprocess_class, EOSafePreprocess):
-                raise StoreOpenFailure(f"{preprocess_class} is not implementing EOSafePreprocess")
-
-            return preprocess_class, preprocess_kwargs
-
-        return None, None
 
     def _detect_init_function(self) -> None:
         # detect eo init function

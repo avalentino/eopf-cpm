@@ -25,8 +25,8 @@
             "bytearray": "bytearray"
         },
         "accessor_config": {
-            "product_type": "S01HKMRAW",
-            "packet_fixed_length": 1912
+            "packet_fixed_length": 1912,
+            "product_type": "S01HKMRAW"
         }
     },
     "stac_discovery": {
@@ -73,7 +73,7 @@
                     ]
                 }
             ],
-            "processing:level": "Text(L0)",
+            "processing:level": "Text(l0)",
             "product:type": "Text(S01HKMRAW)",
             "instruments": [
                 "Text(hktm)"

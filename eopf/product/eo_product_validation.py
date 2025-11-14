@@ -28,7 +28,31 @@ import numpy as np
 from pydantic import BaseModel, field_validator
 
 from eopf import EOConfiguration, EOLogging
-from eopf.common.constants import EOPF_CPM_PATH, PROCESSING_HISTORY_ATTR
+from eopf.common.constants import (
+    ADD_OFFSET,
+    COORDINATES,
+    DIMENSIONS,
+    DIMENSIONS_NAME,
+    DTYPE,
+    EOPF_CPM_PATH,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
+    FILL_VALUE,
+    FLAG_MASKS,
+    FLAG_MEANINGS,
+    FLAG_VALUES,
+    LONG_NAME,
+    PROCESSING_HISTORY_ATTR,
+    SCALE_FACTOR,
+    SHORT_NAME,
+    STANDARD_NAME,
+    TARGET_DTYPE,
+    UNITS,
+    VALID_MAX,
+    VALID_MIN,
+    XARRAY_FILL_VALUE,
+    ZARR_EOV_ATTRS,
+)
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.eo_group import EOGroup
@@ -77,6 +101,27 @@ OPTIONAL_VARIABLE_ATTRS = (
     "fill_value",
     "coordinates",
     "dimensions",
+    VALID_MIN,
+    VALID_MAX,
+    FILL_VALUE,
+    ADD_OFFSET,
+    SCALE_FACTOR,
+    DTYPE,
+    LONG_NAME,
+    STANDARD_NAME,
+    SHORT_NAME,
+    COORDINATES,
+    UNITS,
+    FLAG_VALUES,
+    FLAG_MASKS,
+    FLAG_MEANINGS,
+    DIMENSIONS,
+    DIMENSIONS_NAME,
+    XARRAY_FILL_VALUE,
+    TARGET_DTYPE,
+    EOV_IS_SCALED,
+    EOV_IS_MASKED,
+    ZARR_EOV_ATTRS,
 )
 
 

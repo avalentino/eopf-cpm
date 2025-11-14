@@ -81,7 +81,7 @@
                     ]
                 }
             ],
-            "processing:level": "Text(L0)",
+            "processing:level": "Text(l0)",
             "product:type": "Text(S01SS5RAW)",
             "instruments": [
                 "Text(sar)"

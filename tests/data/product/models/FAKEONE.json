@@ -15,7 +15,7 @@
         "dim_1"
       ]
     },
-    "/measurements/empty": {
+    "/measurements/empty_group/empty": {
       "dtype": "float64",
       "dims": [
         "dim_0",

@@ -177,7 +177,6 @@ Convert to datatree:
    dtree = product.to_datatree()
    dtree
 
-
 Additionally, EOProduct support things that are not allowed in DataTree. Such as different dimensions for data variables that share a common path.
 
 
@@ -192,7 +191,7 @@ Additionally, EOProduct support things that are not allowed in DataTree. Such as
        dtree = product.to_datatree()
    except ValueError as e:
        print(e)
-
+   del product["measurements/emptytwo"]
 
 
 
@@ -413,6 +412,21 @@ And the datatree counterpart:
    # Remove the history as it is really really long ...
    product_load_dtree.attrs["other_metadata"].pop("history",None)
    product_load_dtree
+
+
+Datatree -> EOProduct Validity
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+If the datatree follows the EOProduct rules the converted EOProduct will be valid according to the PSDS rules :ref:`psdf`
+
+.. jupyter-execute::
+
+   from eopf.product.eo_validation import ValidationMode
+   from eopf.product.eo_product_validation import is_valid_product
+
+   assert product_converted.is_valid(ValidationMode.STRUCTURE)
+
 
 
 

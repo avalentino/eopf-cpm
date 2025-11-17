@@ -183,6 +183,25 @@ def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
     )
 
 
+def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
+    delta = azimuth_time.diff().mean()
+    if line >= len(azimuth_time):
+        azimuth_time_val = np.datetime64(azimuth_time[-1] + ((line - len(azimuth_time)) * delta), "ns")
+    elif line < 0:
+        azimuth_time_val = np.datetime64(azimuth_time[0] - ((line * delta)), "ns")
+    else:  # 0 <= ggp["line"] < len(azimuth_time)
+        azimuth_time_val = np.datetime64(azimuth_time[line], "ns")
+    return azimuth_time_val
+
+
+def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_coord_name: str) -> Any:
+    if "slant" in range_coord_name:
+        range_coord_val = additional_info["image_slant_range_time"] + (pixel / additional_info["range_sampling_rate"])
+    else:  # "ground" in range_coord_name
+        range_coord_val = pixel * additional_info["range_pixel_spacing"]
+    return range_coord_val
+
+
 def build_gcp_variables(
     gcp: EOGroup, azimuth_time: Any, range_coord_name: str, additional_info: Dict[Any, Any]
 ) -> Iterable[Tuple[str, EOVariable]]:
@@ -200,23 +219,10 @@ def build_gcp_variables(
 
     for ggp in geolocation_grid_points:
         if ggp["line"] not in line_set:
-            delta = azimuth_time.diff().mean()
-            if ggp["line"] >= len(azimuth_time):
-                azimuth_time_sel.append(
-                    np.datetime64(azimuth_time[-1] + ((ggp["line"] - len(azimuth_time)) * delta), "ns")
-                )
-            elif ggp["line"] < 0:
-                azimuth_time_sel.append(np.datetime64(azimuth_time[0] - ((ggp["line"] * delta)), "ns"))
-            else:  # 0 <= ggp["line"] < len(azimuth_time)
-                azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
+            azimuth_time_sel.append(compute_gcp_azimuth_time(azimuth_time, ggp["line"]))
             line_set.add(ggp["line"])
         if ggp["pixel"] not in pixel_set:
-            if "slant" in range_coord_name:
-                range_coord_sel.append(
-                    additional_info["image_slant_range_time"] + (ggp["pixel"] / additional_info["range_sampling_rate"])
-                )
-            else:  # "ground" in range_coord_name
-                range_coord_sel.append(ggp["pixel"] * additional_info["range_pixel_spacing"])
+            range_coord_sel.append(compute_gcp_range_coord(additional_info, ggp["pixel"], range_coord_name))
             pixel_set.add(ggp["pixel"])
     shape = (len(azimuth_time_sel), len(range_coord_sel))
     dims = ("azimuth_time", range_coord_name)

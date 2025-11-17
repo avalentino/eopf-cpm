@@ -29,7 +29,6 @@ from eopf.common.xml_utils import parse_xml
 from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
-
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH,
     MAPPING_PATH,
@@ -1436,6 +1435,7 @@ def fake_quality_product():
     product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
     product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
     product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
+    # need to set it to data to make the exact comparison
     product["measurements/radiance/oa01_radiance"].data.attrs["long_name"] = "truc"
     product["measurements/radiance/oa01_radiance"].data.attrs["short_name"] = "oa01_radiance"
     product["measurements/radiance/oa01_radiance"].data.attrs["dtype"] = "truc"

@@ -307,7 +307,7 @@ class AnyPath:
     @property
     def absolute(self) -> Self:
         """
-        Return the path resolved
+        Return the path resolved using current working dir
         """
         out = self.copy()
         return out.make_absolute()

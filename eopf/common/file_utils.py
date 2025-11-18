@@ -526,6 +526,14 @@ class AnyPath:
             self._fs.open(self._path, mode="w", create=True)
         return self
 
+    def _normalize_path(self, path: str) -> str:
+        # Only resolve if local filesystem
+        if isinstance(self._fs, fsspec.implementations.local.LocalFileSystem):
+            return str(Path(path).resolve())
+        else:
+            # Keep as-is for zip, s3, etc.
+            return path.replace("\\", "/")  # normalize slashes for cross-platform
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
         Find all files under me
@@ -535,9 +543,14 @@ class AnyPath:
         """
         output = []
         all_files = self._fs.find(self._path)
+        all_files = [self._normalize_path(f) for f in all_files]
         path_regex = None
         if isinstance(regex, str):
-            p = (PurePosixPath(self._path) / regex).as_posix()
+            if self.islocal() and not self.iscompressed():
+                abs_path = Path(self._path).resolve()
+            else:
+                abs_path = Path(self._path)
+            p = (PurePosixPath(abs_path) / regex).as_posix()
             try:
                 path_regex = re.compile(p)
             except re.error:

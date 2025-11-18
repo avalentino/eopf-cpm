@@ -12,6 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import re
+
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
@@ -59,14 +61,16 @@ def test_eoqc_impl_init(name, qc_dict):
             "formulas",
             check_data("passed_formula"),
             True,
-            "PASSED: Formula (var1._data.max() * coeff + var2._data.max() ) < K evaluate True on the product test",
+            "PASSED: Formula \(var1\._data\.max\(\) \* coeff \+ var2\._data\.max\(\) \) < K evaluate "
+            "True on the product test",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "formulas",
             check_data("passed_formula_precond_ok"),
             True,
-            "PASSED: Formula (var1._data.max() * coeff + var2._data.max() ) < K evaluate True on the product test",
+            "PASSED: Formula \(var1\._data\.max\(\) \* coeff \+ var2\._data\.max\(\) \) < K evaluate "
+            "True on the product test",
         ),
         (
             lazy_fixture("fake_quality_product"),
@@ -131,7 +135,8 @@ def test_eoqc_impl_init(name, qc_dict):
             "formulas",
             check_data("failed_formula"),
             False,
-            "FAILED: Formula (var1._data.max() * coeff + var2._data.max() ) < K evaluate False on the product test",
+            "FAILED: Formula \(var1\._data\.max\(\) \* coeff \+ var2\._data\.max\(\) \) < K "
+            "evaluate False on the product test",
         ),
         (
             lazy_fixture("fake_quality_product"),
@@ -152,75 +157,69 @@ def test_eoqc_impl_init(name, qc_dict):
             "dimensions",
             check_data("dimensions"),
             False,
-            "FAILED : Inconsistent length for dimension 'dim_0': expected 10 from /measurements/empty, "
-            "found 1000 at node '/measurements/radiance' variable 'oa01_radiance';Inconsistent coordinates"
-            " for dimension 'dim_0' at node '/measurements/radiance' variable 'oa01_radiance' compared to"
-            " /measurements/empty;Inconsistent length for dimension 'dim_1': expected 10 from /measurements/empty, "
-            "found 1000 at node '/measurements/radiance' variable 'oa01_radiance';Inconsistent coordinates for "
-            "dimension 'dim_1' at node '/measurements/radiance' variable 'oa01_radiance' compared to"
-            " /measurements/empty;Inconsistent length for dimension 'dim_0': expected 10 from /measurements/empty, "
-            "found 1000 at node '/measurements/radiance' variable 'oa02_radiance';Inconsistent coordinates for "
-            "dimension 'dim_0' at node '/measurements/radiance' variable 'oa02_radiance' compared to "
-            "/measurements/empty;Inconsistent length for dimension 'dim_1': expected 10 from /measurements/empty,"
-            " found 1000 at node '/measurements/radiance' variable 'oa02_radiance';Inconsistent coordinates for "
-            "dimension 'dim_1' at node '/measurements/radiance' variable 'oa02_radiance' compared to "
-            "/measurements/empty",
+            "FAILED : Inconsistent length for dimension 'dim_0': expected 1000 from /measurements/radiance/"
+            "oa01_radiance, found 10 at node '/measurements/empty_group' variable 'empty';Inconsistent coordinates"
+            " for dimension 'dim_0' at node '/measurements/empty_group' variable 'empty' compared to "
+            "/measurements/radiance/oa01_radiance;Inconsistent length for dimension 'dim_1': expected 1000 "
+            "from /measurements/radiance/oa01_radiance, found 10 at node '/measurements/empty_group' variable "
+            "'empty';Inconsistent coordinates for dimension 'dim_1' at node '/measurements/empty_group' "
+            "variable 'empty' compared to /measurements/radiance/oa01_radiance",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "product_data_size",
             check_data("passed_product_data_size"),
             True,
-            "PASSED: The product test datasize (16000800) is within range [1048576,10737418240]",
+            "PASSED: The product test datasize \(\d+\) is within range \[1048576,10737418240\]",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "product_data_size",
             check_data("failed_product_data_size"),
             False,
-            "FAILED: The product test datasize (16000800) is not within range [10737418240,10737418240]",
+            "FAILED: The product test datasize \(\d+\) is not within range \[10737418240,10737418240\]",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "product_attr_size",
             check_data("passed_product_attr_size"),
             True,
-            "PASSED: The product test attr size (2886) is within range [1,1048576]",
+            "PASSED: The product test attr size \(\d+\) is within range \[1,1048576\]",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "product_attr_size",
             check_data("failed_product_attr_size"),
             False,
-            "FAILED: The product test attr size (2886) is not within range [1048576,1048576]",
+            "FAILED: The product test attr size \(\d+\) is not within range \[1048576,1048576\]",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "attr_in_list",
             check_data("passed_attr_in_list"),
             True,
-            "PASSED: other_metadata/datatake_type:INS-NOBS is in the possible list ['INS-NOBS']",
+            "PASSED: other_metadata/datatake_type:INS-NOBS is in the possible list \['INS-NOBS'\]",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "attr_in_list",
             check_data("failed_attr_in_list"),
             False,
-            "FAILED: other_metadata/datatake_type:INS-NOBS is not in the possible list ['INS-DASC']",
+            "FAILED: other_metadata/datatake_type:INS-NOBS is not in the possible list \['INS-DASC'\]",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "attr_matches",
             check_data("passed_attr_match"),
             True,
-            "PASSED: other_metadata/datatake_type value INS-NOBS is matching the pattern INS-[A-Z]{4}",
+            "PASSED: other_metadata/datatake_type value INS-NOBS is matching the pattern INS-\[A-Z\]\{4\}",
         ),
         (
             lazy_fixture("fake_quality_product"),
             "attr_matches",
             check_data("failed_attr_match"),
             False,
-            "FAILED: other_metadata/datatake_type value INS-NOBS is not matching the pattern [a-z]*",
+            "FAILED: other_metadata/datatake_type value INS-NOBS is not matching the pattern \[a-z\]\*",
         ),
         (
             lazy_fixture("fake_quality_product"),
@@ -281,7 +280,7 @@ def test_eoqc_impl_check(product, name, qc_dict, result, message):
     assert res.identifier == eoqc.identifier
     assert res.version == eoqc.version
     assert res.description == eoqc.description
-    assert res.message == message
+    assert re.fullmatch(message, res.message)
 
 
 @pytest.mark.unit

@@ -203,7 +203,10 @@ def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_c
 
 
 def build_gcp_variables(
-    gcp: EOGroup, azimuth_time: Any, range_coord_name: str, additional_info: Dict[Any, Any]
+    gcp: EOGroup,
+    azimuth_time: Any,
+    range_coord_name: str,
+    additional_info: Dict[Any, Any],
 ) -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
@@ -410,7 +413,10 @@ class S01GRHSafeFinalize(EOSafeFinalize):
 
             # gcp
             for var_name, eovar in build_gcp_variables(
-                product.conditions.gcp, azimuth_time, "ground_range", additional_info
+                product.conditions.gcp,
+                azimuth_time,
+                "ground_range",
+                additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
 
@@ -544,7 +550,10 @@ class S01SLCSafeFinalize(EOSafeFinalize):
 
             # gcp
             for var_name, eovar in build_gcp_variables(
-                product.conditions.gcp, azimuth_time, "slant_range_time", additional_info
+                product.conditions.gcp,
+                azimuth_time,
+                "slant_range_time",
+                additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
 

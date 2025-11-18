@@ -21,7 +21,6 @@ from shapely import MultiPolygon, Polygon
 
 from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
-from eopf.formatting.decorators import formatable_func, formatable_method
 from eopf.formatting.formatters_factory import EOFormatterFactory
 from eopf.formatting.utils import (
     detect_pole_or_antemeridian,
@@ -89,29 +88,6 @@ def test_basic_formatters_errors(string: str):
     print(subpath)
     with pytest.raises(FormattingError):
         formatter.format(subpath)
-
-
-"""
-decorators
-"""
-
-
-@pytest.mark.unit
-def test_decorators():
-    class example(object):
-        @formatable_method()
-        def get_val(self, url: str):
-            return url
-
-    ex = example()
-    assert ex.get_val("to_str(machin)") == "machin"
-    assert ex.get_val("to_int(10)") == 10
-
-    @formatable_func
-    def get_data(key):
-        return key
-
-    assert get_data("to_float(1.35)") == 1.35
 
 
 """

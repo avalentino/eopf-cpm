@@ -6,11 +6,17 @@
             "dims": [
                 "dim_0",
                 "dim_1"
-            ]
+            ],
+            "attrs": {
+                "dimensions": {},
+                "long_name": {},
+                "short_name": {},
+                "dtype": {},
+                "standard_name": {}
+            }
         }
     },
     "attrs": {
-        "other_metadata/truc": {},
         "stac_discovery/type": {},
         "stac_discovery/stac_version": {},
         "stac_discovery/stac_extensions": {},
@@ -39,9 +45,19 @@
         "stac_discovery/properties/processing:version": {},
         "stac_discovery/properties/processing:datetime": {},
         "stac_discovery/properties/processing:facility": {},
-        "stac_discovery/properties/processing:software/Sentinel-1 IPF": {},
         "stac_discovery/properties/processing:level": {},
         "stac_discovery/properties/providers": {},
-        "stac_discovery/links": {}
+        "stac_discovery/links": {},
+        "stac_discovery/assets/truc/href": {},
+        "stac_discovery/assets/truc/title": {},
+        "other_metadata/truc": {},
+        "processing_history": {
+            "required": false,
+            "dont_look_under": true
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
     }
 }

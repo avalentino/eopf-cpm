@@ -183,11 +183,30 @@ def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
     )
 
 
+def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
+    delta = azimuth_time.diff().mean()
+    if line >= len(azimuth_time):
+        azimuth_time_val = np.datetime64(azimuth_time[-1] + ((line - len(azimuth_time)) * delta), "ns")
+    elif line < 0:
+        azimuth_time_val = np.datetime64(azimuth_time[0] - (line * delta), "ns")
+    else:  # 0 <= ggp["line"] < len(azimuth_time)
+        azimuth_time_val = np.datetime64(azimuth_time[line], "ns")
+    return azimuth_time_val
+
+
+def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_coord_name: str) -> Any:
+    if "slant" in range_coord_name:
+        range_coord_val = additional_info["image_slant_range_time"] + (pixel / additional_info["range_sampling_rate"])
+    else:  # "ground" in range_coord_name
+        range_coord_val = pixel * additional_info["range_pixel_spacing"]
+    return range_coord_val
+
+
 def build_gcp_variables(
     gcp: EOGroup,
     azimuth_time: Any,
-    range_coord: Any,
-    range_coord_name: str = "slant_range_time",
+    range_coord_name: str,
+    additional_info: Dict[Any, Any],
 ) -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
@@ -200,14 +219,14 @@ def build_gcp_variables(
     range_coord_sel = []
     line_set = set()
     pixel_set = set()
+
     for ggp in geolocation_grid_points:
         if ggp["line"] not in line_set:
-            azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
+            azimuth_time_sel.append(compute_gcp_azimuth_time(azimuth_time, ggp["line"]))
             line_set.add(ggp["line"])
         if ggp["pixel"] not in pixel_set:
-            range_coord_sel.append(range_coord[ggp["pixel"]])
+            range_coord_sel.append(compute_gcp_range_coord(additional_info, ggp["pixel"], range_coord_name))
             pixel_set.add(ggp["pixel"])
-
     shape = (len(azimuth_time_sel), len(range_coord_sel))
     dims = ("azimuth_time", range_coord_name)
     data_vars = {
@@ -395,8 +414,8 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             for var_name, eovar in build_gcp_variables(
                 product.conditions.gcp,
                 azimuth_time,
-                ground_range,
                 "ground_range",
+                additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
 
@@ -526,7 +545,12 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):
+            for var_name, eovar in build_gcp_variables(
+                product.conditions.gcp,
+                azimuth_time,
+                "slant_range_time",
+                additional_info,
+            ):
                 product.conditions.gcp[var_name] = eovar
 
 
@@ -605,7 +629,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
-            burst_ids = burst_info["burst_id"]
+            burst_ids = burst_info.get("burst_id", list(range(len(burst_info))))
             burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):

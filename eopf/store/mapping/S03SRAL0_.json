@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SR_0_SRA_.*SEN3|S03ALTL0_.*",
-        "product_type": "S03ALTL0_",
+        "filename_pattern": "S3._SR_0_SRA_.*SEN3|S03SRAL0_.*",
+        "product_type": "S03SRAL0_",
         "processing_version": "TODO"
     },
     "data_mapping": [
@@ -30,7 +30,7 @@
         },
         {
             "short_name": "isp",
-            "source_path": "ISPData.dat:(144,None,-1)",
+            "source_path": "ISPData.dat:(0,None,-1)",
             "target_path": "/measurements/isp",
             "accessor_id": "MemMap",
             "accessor_config": {
@@ -217,7 +217,7 @@
                     ]
                 }
             ],
-            "product:type": "Text(S03ALTL0_)",
+            "product:type": "Text(S03SRAL0_)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",

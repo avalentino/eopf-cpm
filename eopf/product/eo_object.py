@@ -15,7 +15,16 @@
 from abc import ABC, abstractmethod
 from os import linesep
 from pathlib import PurePosixPath
-from typing import TYPE_CHECKING, Any, Hashable, Iterable, List, Optional, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Hashable,
+    Iterable,
+    List,
+    Optional,
+    Tuple,
+    Union,
+)
 
 from eopf.common.constants import DIMENSIONS_NAME, Style
 from eopf.config.config import EOConfiguration

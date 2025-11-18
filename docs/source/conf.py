@@ -59,14 +59,6 @@ release = __version__
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-
-
-import logging
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("jupyter_sphinx.execute")
-logger.setLevel(logging.DEBUG)
-
 extensions = [
     "sphinxcontrib.apidoc",
     "sphinx.ext.napoleon",

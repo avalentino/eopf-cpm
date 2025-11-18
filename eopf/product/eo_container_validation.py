@@ -26,7 +26,10 @@ from pydantic import BaseModel
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import (
+    get_all_paths_in_dict,
+    nested_dict_from_paths,
+)
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
     EOProductModel,

@@ -101,62 +101,160 @@ Table 3‑1: EOPF Sentinel Product Types
      - SAR
      - SM
      - RAW
-     - SM_RAW__0S
+     - S[1..6]_RAW__0S
    * - S01SWVRAW
      - SAR
      - WV
      - RAW
      - WV_RAW__0S
    * - S01SIWANC
-     - Annot.+Noise+Calib.
+     - SAR Annot.+Noise+Calib.
      - IW
      - ANC
      - IW_RAW__0A
+       IW_RAW__0N
+       IW_RAW__0C
    * - S01SEWANC
-     - Annot.+Noise+Calib.
+     - SAR Annot.+Noise+Calib.
      - EW
      - ANC
-     - EW_RAW__0C
+     - EW_RAW__0A
+       EW_RAW__0N
+       EW_RAW__0C
+   * - S01SSMANC
+     - SAR Annot.+Noise+Calib.
+     - SM
+     - ANC
+     - S[1..6]_RAW__0A
+       S[1..6]_RAW__0N
+       S[1..6]_RAW__0C
    * - S01SWVANC
-     - Annot.+Noise+Calib.
+     - SAR Annot.+Noise+Calib.
      - WV
      - ANC
-     - WV_RAW__0N
+     - WV_RAW__0A
+       WV_RAW__0N
+       WV_RAW__0C
    * - S01SEWGRD
-     - SAR
+     - SAR + Annot.
      - EW
      - GRD
      - EW_GRDH_1S
+       EW_GRDH_1A
+       EW_GRDM_1S
+       EW_GRDM_1A
    * - S01SIWGRD
-     - SAR
+     - SAR + Annot.
      - IW
      - GRD
      - IW_GRDH_1S
+       IW_GRDH_1A
+       IW_GRDM_1S
+       IW_GRDM_1A
+   * - S01SSMGRD
+     - SAR + Annot.
+     - SM
+     - GRD
+     - S[1..6]_GRDF_1S
+       S[1..6]_GRDF_1A
+       S[1..6]_GRDH_1S
+       S[1..6]_GRDH_1A
+       S[1..6]_GRDM_1S
+       S[1..6]_GRDM_1A
+   * - S01SWVGRD
+     - SAR + Annot.
+     - WV
+     - GRD
+     - WV_GRDM_1S
+       WV_GRDM_1A
+   * - S01SEWOCN
+     - SAR + Annot.
+     - EW
+     - OCN
+     - EW_OCN__2S
+       EW_OCN__2A
    * - S01SIWOCN
-     - SAR
+     - SAR + Annot.
      - IW
      - OCN
      - IW_OCN__2S
+       IW_OCN__2A
    * - S01SSMOCN
-     - SAR
+     - SAR + Annot.
      - SM
      - OCN
-     - SM_OCN__2S
-   * - S01SEWSLC
-     - SAR
-     - EW
-     - SLC
-     - EW_SLC__1S
-   * - S01SIWSLC
-     - SAR
-     - IW
-     - SLC
-     - IW_SLC__1S
+     - S[1..6]_OCN__2S
+       S[1..6]_OCN__2A
    * - S01SWVOCN
-     - SAR
+     - SAR + Annot.
      - WV
      - OCN
      - WV_OCN__2S
+       WV_OCN__2A
+   * - S01SEWSLC
+     - SAR + Annot.
+     - EW
+     - SLC
+     - EW_SLC__1S
+       EW_SLC__1A
+   * - S01SIWSLC
+     - SAR + Annot.
+     - IW
+     - SLC
+     - IW_SLC__1S
+       IW_SLC__1A
+   * - S01SSMSLC
+     - SAR + Annot.
+     - SM
+     - SLC
+     - S[1..6]_SLC__1S
+       S[1..6]_SLC__1A
+   * - S01SWVSLC
+     - SAR + Annot.
+     - WV
+     - SLC
+     - WV_SLC__1S
+       WV_SLC__1A
+   * - S01SRFRAW
+     - SAR
+     - RF
+     - RAW
+     - RF_RAW__0S
+   * - S01SENRAW
+     - SAR
+     - EN
+     - RAW
+     - EN_RAW__0S
+   * - S01SANRAW
+     - SAR
+     - AN
+     - RAW
+     - N[1..6]_RAW__0S
+   * - S01SZMRAW
+     - SAR
+     - ZM
+     - RAW
+     - Z[1..6]_RAW__0S
+   * - S01SZIRAW
+     - SAR
+     - ZI
+     - RAW
+     - ZI_RAW__0S
+   * - S01SZERAW
+     - SAR
+     - ZE
+     - RAW
+     - ZE_RAW__0S
+   * - S01SZWRAW
+     - SAR
+     - ZW
+     - RAW
+     - ZW_RAW__0S
+   * - S01S__OBS
+     - SAR
+     -
+     - OBS
+     - ___OBS__SS
    * - S01GPSRAW
      - GPS
      -
@@ -171,32 +269,39 @@ Table 3‑1: EOPF Sentinel Product Types
      - AIS
      -
      - RAW
-     -
+     - AI_RAW__0\_
    * - S02MSIL0\_
      - MSI
      -
      - L0
      - MSI_L0__DS
+       MSI_L0__GR
    * - S02MSIL1A
      - MSI
      -
      - L1A
      - MSI_L1A_DS
+       MSI_L1A_GR
    * - S02MSIL1B
      - MSI
      -
      - L1B
      - MSI_L1B_DS
+       MSI_L1B_GR
    * - S02MSIL1C
      - MSI
      -
      - L1C
      - MSI_L1C_DS
+       MSI_L1C_TL
+       MSI_L1C_TC
    * - S02MSIL2A
      - MSI
      -
      - L2A
      - MSI_L2A_DS
+       MSI_L2A_TL
+       MSI_L2A_TC
    * - S02MSISCA
      - MSI
      - ABSR
@@ -207,141 +312,225 @@ Table 3‑1: EOPF Sentinel Product Types
      - DASC
      - Dark Calibration
      -
-   * - S03SRAL0\_
+   * - S02HKMRAW
+     - HKTM
+     -
+     - RAW
+     - PRD\_HKTM\_\_
+   * - S02SADL0\_
+     - SAD
+     -
+     - L0
+     - AUX\_SADATA
+   * - S03DORDOP
+     - DOR
+     -
+     - DOP
+     - DO\_0_DOP__G
+       DO\_0_DOP__\_
+   * - S03DORNAV
+     - DOR
+     -
+     - NAV
+     - DO\_0_NAV\_\_G
+       DO\_0_NAV\_\_\_
+   * - S03GNSL0\_
+     - GNSS
+     -
+     - L0
+     - GN\_0\_GNS\_\_G
+       GN_0_GNS\_\_\_
+   * - S03ALTL0\_
      - SRAL
      -
      - L0 observation
-     - SR_0_SRA___
+     - SR\_0\_SRA_\_\_
+       SR\_0\_SRA\_\_G
    * - S03SRAL0C
      - SRAL
      -
      - L0 calibration
-     - SR_0_CAL___
+     - SR\_0_CAL\_\_\_
+       SR\_0\_CAL\_\_G
    * - S03ALTL1A
      - SRAL
-     - HR
+     -
      - L1A
-     - SR_1_SRA_A\_
+     - SR\_1_SRA\_A\_
    * - S03ALTL1B
      - SRAL
-     - HR
+     -
      - L1B
-     - SR_1_SRA_BS
+     - SR\_1\_SRA\_BS
+   * - S03ALTL1R
+     - SRAL
+     -
+     - Echos parameters
+     - SR\_1\_LAN\_RD
    * - S03ALTL2H
      - SRAL
-     - HR
+     -
      - Hydrology
-     - SR_2_LAN_HY
+     - SR\_2\_LAN\_HY
+   * - S03ALTL2L
+     - SRAL
+     -
+     - Land Ice
+     - SR\_2\_LAN\_LI
+   * - S03ALTL2S
+     - SRAL
+     -
+     - Sea Ice
+     - SR\_2\_LAN\_SI
    * - S03ALTCAL
      - SRAL
      -
      - CAL1/CAL2
-     - SR_1_CAL
+     - SR\_1\_CAL\_\_\_
    * - S03MWRL0\_
      - MWR
      -
      - L0
-     - MW_0_MWR
+     - MW_0_MWR\_\_\_
+       MW\_0\_MWR\_\_G
    * - S03MWRL1\_
      - MWR
      -
      - L1
-     - MW_1_MWR
+     - MW\_1_MWR\_\_\_
    * - S03MWRCAL
      - MWR
      -
      - CAL
-     - MW_1_CAL
+     - MW\_1_CAL__\_
+   * - S03OLCCR0
+     - OLCI
+     -
+     - L0 CR0 calibration
+     - OL\_0\_CR0\_\_G
+       OL\_0\_CR0\_\_\_
+   * - S03OLCCR1
+     - OLCI
+     -
+     - L0 CR1 calibration
+     - OL\_0\_CR1\_\_G
+       OL\_0\_CR1\_\_\_
    * - S03OLCL0\_
      - OLCI
      -
-     - L0
-     - OL_0_EFR
+     - L0 observation
+     - OL\_0\_EFR\_\_\_
+       OL\_0\_EFR\_\_G
    * - S03OLCEFR
      - OLCI
      -
      - EFR
-     - OL_1_EFR
+     - OL\_1\_EFR_\_\_
    * - S03OLCERR
      - OLCI
      -
      - ERR
-     - OL_1_ERR
+     - OL\_1\_ERR\_\_\_
    * - S03OLCRAC
      - OLCI
      -
      - RAC
-     - OL_1_RAC
+     - OL\_1\_RAC__\_
    * - S03OLCSPC
      - OLCI
      -
      - SPC
-     - OL_1_SPC
+     - OL\_1\_SPC\_\_\_
    * - S03OLCLFR
      - OLCI
      -
      - LFR
-     - OL_2_LFR
+     - OL\_2\_LFR\_\_\_
    * - S03OLCLRR
      - OLCI
      -
      - LRR
-     - OL_2_LRR
+     - OL\_2\_LRR\_\_\_
    * - S03SLSL0\_
      - SLSTR
      -
      - L0
-     - SL_0_SLT
+     - SL\_0\_SLT\_\_\_
+       SL_0_SLT__G
    * - S03SLSRBT
      - SLSTR
      -
      - RBT
-     - SL_1_RBT
+     - SL\_1\_RBT\_\_\_
    * - S03SLSLST
      - SLSTR
      -
      - LST
-     - SL_2_LST
+     - SL\_2\_LST\_\_\_
    * - S03SLSFRP
      - SLSTR
      -
      - FRP
-     - SL_2_FRP
+     - SL\_2\_FRP\_\_\_
    * - S03SYNSDR
      - SYNERGY
      -
      - L2
-     - SY_2_SYN
+     - SY\_2\_SYN\_\_\_
    * - S03SYNMIS
      - SYNERGY
      -
      - L1
-     - SY_1_MISR
+     - SY\_1\_MISR\_\_
    * - S03SYNAOD
      - SYNERGY
      -
      - L2
-     - SY_2_AOD
+     - SY\_2\_AOD\_\_\_
    * - S03SYNVGT
      - SYNERGY
      -
      - L2
-     - SY_2_VGT
+     - SY\_2\_VGP\_\_\_
    * - S03SYNVGK
      - SYNERGY
      -
      - L2
-     - SY_2_VGK
+     - SY\_2\_VGK\_\_\_
    * - S03SYNV01
      - SYNERGY
      -
      - L2
-     - SY_2_VG1
+     - SY\_2\_VG1\_\_\_
    * - S03SYNV10
      - SYNERGY
      -
      - L2
-     - SY_2_V10
+     - SY\_2\_V10\_\_\_
+   * - S03HKML0\_
+     - HKTM
+     -
+     - L0
+     - TM\_0\_HKM\_\_\_
+       TM\_0\_HKM\_\_G
+   * - S03HKMRAW
+     - HKTM
+     -
+     - RAW
+     - TM\_0\_HKM\_\_\_
+       TM\_0\_HKM\_\_G
+   * - S03HKM2L0
+     - HKTM
+     -
+     - 2L0
+     - TM\_0\_HKM2\_\_
+       TM\_0\_HKM2\_G
+   * - S03NATL0\_
+     - NAVATT
+     -
+     - L0
+     - TM\_0\_NAT\_\_\_
+       TM\_0\_NAT\_\_G
    * - SXXACQREP
      - XX = 01,02,03,etc
      -
@@ -459,16 +648,27 @@ Details of these formats are defined in section 4.
 Examples of product names:
 
 - ``S01SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV``
-- ``S01SEWGRM_20210926T090903_0064_B175_S4A9_5464B_DH``
+- ``S01SEWGRD_20210926T090903_0064_B175_S4A9_5464B_DH``
 - ``S02MSIL1C_20190313T123122_0028_A015_T7F0_35VPH``
-- ``S03AHRL1A_20230121T070448_3029_B075_T1EC_004``
+- ``S03ALTL2H_20230121T070448_3029_B075_T1EC_004``
 - ``S03OLCEFR_20220119T092920_0180_B061_S34C``
 - ``S03SLSRBT_20220512T023357_0180_A085_S852``
 
 Examples of EOPF products are available on
-\ https://common.s3.sbg.perf.cloud.ovh.net/index.html\
+\ https://dpr-common.s3.sbg.io.cloud.ovh.net/index.html\
 
 Intermediate products are products optionally generated during the processing chain, but not officially distributed.
 The naming convention of these products is the same as for the user products.
-Sentinel-1 Level-1 intermediate types are, for example, S01SEWGR2 and S01SIWSL2.
-Sentinel-2 Level-0 intermediate types are, for example, S02MSIISP and S02HKMISP.
+
+- Sentinel-1 SAR Level-1 intermediate types are : S01SEWGR2 and S01SIWSL2.
+- Sentinel-1 SAR Level-0 intermediate types are : S01SARISP and S01HKMISP.
+- Sentinel-1 AIS Level-0 intermediate type is : S01AISISP
+- Sentinel-1 GPS Level-0 intermediate type is : S01GPSISP
+- Sentinel-2 MSI Level-0 intermediate types are : S02MSIISP, S02HKMISP, S02SADISP.
+- Sentinel-3 OLCI Level-0 intermediate type is : S03OLCISP
+- Sentinel-3 SLSTR Level-0 intermediate type is : S03SLSISP
+- Sentinel-3 SRAL Level-0 intermediate type is : S03SRAISP
+- Sentinel-3 MWR Level-0 intermediate type is : S03MWRISP
+- Sentinel-3 DORIS Level-0 intermediate type is : S03DORISP
+- Sentinel-3 GNSS Level-0 intermediate type is : S03GNSISP
+- Sentinel-3 NAVATT Level-0 intermediate type is : S03NATISP

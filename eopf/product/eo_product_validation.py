@@ -54,7 +54,10 @@ from eopf.common.constants import (
     ZARR_EOV_ATTRS,
 )
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import (
+    get_all_paths_in_dict,
+    nested_dict_from_paths,
+)
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_validation import (

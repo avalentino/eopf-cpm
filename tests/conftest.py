@@ -29,6 +29,7 @@ from eopf.common.xml_utils import parse_xml
 from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
+
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH,
     MAPPING_PATH,

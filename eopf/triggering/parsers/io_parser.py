@@ -19,6 +19,7 @@ parser for the IO section of triggering file
 
 
 """
+
 from abc import ABC
 from typing import Any, Optional, Type
 
@@ -106,15 +107,14 @@ class EOOutputProductStoreParser(ProductStoreParser):
         if store_class == EOZarrStore and bool(EOConfiguration().triggering__use_datatree):
             if opening_mode not in datatree_write_accepted_mode():
                 errors.append(
-                    f"{repr(opening_mode)} not allowed by datatree, should be one of "
-                    f"{datatree_write_accepted_mode()}.",
+                    f"{repr(opening_mode)} not allowed by datatree, should be one of {datatree_write_accepted_mode()}.",
                 )
                 return None, errors
         else:
             # standard mode
             if opening_mode not in store_class.allowed_mode():
                 errors.append(
-                    f"{repr(opening_mode)} not allowed by store, should be one of " f"{store_class.allowed_mode()}.",
+                    f"{repr(opening_mode)} not allowed by store, should be one of {store_class.allowed_mode()}.",
                 )
                 return None, errors
         data_parsed = EOOutputProductParserResult(

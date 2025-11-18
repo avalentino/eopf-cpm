@@ -19,6 +19,7 @@ parser for the breakpoint section of triggering file
 
 
 """
+
 from typing import Any, Optional
 
 from eopf.common.file_utils import AnyPath

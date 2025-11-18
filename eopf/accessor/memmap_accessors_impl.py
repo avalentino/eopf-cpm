@@ -19,6 +19,7 @@ memmap_accessors_impl.py
 Actual data access implementation for the memmap_accessors
 
 """
+
 import ctypes
 from typing import Any, List, Optional, Sequence
 

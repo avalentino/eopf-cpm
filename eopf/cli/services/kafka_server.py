@@ -18,6 +18,7 @@ kafka_server.py
 Kafka consumer service implementation
 
 """
+
 import logging
 import warnings
 from typing import Any

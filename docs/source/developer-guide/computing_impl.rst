@@ -600,7 +600,7 @@ Processing units can be setup to automatically add an history event at the end o
 
 This will generate a new history event of level "PROCESSOR_LEVEL" containing:
 
-.. code-block::
+.. code-block:: text
 
     new_history_entry = {
             "processor": PROCESSOR_NAME,

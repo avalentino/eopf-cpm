@@ -1699,9 +1699,8 @@
             "sar:frequency_band": "Text(C)",
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
             "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
-            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
             "sar:observation_direction": "",
-            "sar:bean_ids": ""
+            "sar:bean_ids": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath"
         },
         "links": [
             {
@@ -1719,12 +1718,13 @@
             "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
             "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
             "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
-            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)"
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+            "sar:polarization": "adsHeader/polarisation"
         }
     },
     "stac_discovery_annotation_manifest": {
         "properties": {
-            "datetime": "Text(None)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
@@ -1732,18 +1732,38 @@
             "instruments": [
                 "sar"
             ],
+            "provider": [
+                {
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
+                    "roles": [
+                        "Text(processor)"
+                    ]
+                },
+                {
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation)",
+                    "roles": [
+                        "Text(producer)"
+                    ]
+                }
+            ],
             "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SIWSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
+            "processing:lineage": "Text(systematic)",
+            "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
+            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass)",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-            "sar:frequency_band": "Text(C)"
+            "sar:frequency_band": "Text(C)",
+            "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
+            "sar:observation_direction": "",
+            "sar:bean_ids": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath"
         }
     },
     "other_metadata_manifest": {

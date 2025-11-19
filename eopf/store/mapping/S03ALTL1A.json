@@ -2420,12 +2420,12 @@
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
         "band_description": {
             "C": {
-                "unit": "Hz",
+                "unit": "Text(Hz)",
                 "central_frequency": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:bandwidth)"
             },
             "Ku": {
-                "unit": "Hz",
+                "unit": "Text(Hz)",
                 "central_frequency": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:bandwidth)"
             }

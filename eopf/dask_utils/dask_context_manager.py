@@ -38,7 +38,11 @@ from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
+from eopf.exceptions.errors import (
+    DaskClusterNotFound,
+    DaskClusterTimeout,
+    TimeOutError,
+)
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:

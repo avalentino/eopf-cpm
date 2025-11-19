@@ -31,7 +31,7 @@ def test_s3_l0_writers(OUTPUT_DIR):
             return EOVariable(data=numpy.full(1, fill_value=30, dtype=uint32))
         if key == "/measurements/isp":
 
-            data = numpy.full((10, 20), fill_value=1, dtype=numpy.uint8)
+            data = numpy.full((39477, 58), fill_value=1, dtype=numpy.uint8)
             isp = EOVariable(
                 data=data,
                 dims=("packet_number", "max_data_length"),
@@ -43,9 +43,9 @@ def test_s3_l0_writers(OUTPUT_DIR):
                 },
             )
 
-            gps_time_days = numpy.random.randint(0, 5, size=10, dtype=uint8)
-            gps_time_seconds = numpy.random.randint(0, 5, size=10, dtype=uint8)
-            gps_time_microseconds = numpy.random.randint(0, 5, size=10, dtype=uint8)
+            gps_time_days = numpy.random.randint(0, 5, size=39477, dtype=uint8)
+            gps_time_seconds = numpy.random.randint(0, 5, size=39477, dtype=uint8)
+            gps_time_microseconds = numpy.random.randint(0, 5, size=39477, dtype=uint8)
             isp.assign_coords(
                 {
                     "gps_time_days": ("packet_number", gps_time_days),

@@ -20,7 +20,10 @@ import pytest
 
 from eopf import AnyPath, EOConfiguration
 from eopf.common.temp_utils import EOTemporaryFolder
-from tests.data_retrieval import S3_OUTPUT_TEST_DATA_PATH, S3_OUTPUT_TEST_DATA_PROTOCOL
+from tests.data_retrieval import (
+    S3_OUTPUT_TEST_DATA_PATH,
+    S3_OUTPUT_TEST_DATA_PROTOCOL,
+)
 
 
 @pytest.mark.unit

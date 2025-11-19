@@ -19,3 +19,4 @@ examples that describe many common tasks that you can accomplish when using EOPr
    Supported product formats <supported_formats>
    Converting products <convert>
    Scaling and masking EOVariables <scale_mask>
+   DataTree compatibility <datatree_compatibility>

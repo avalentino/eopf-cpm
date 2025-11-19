@@ -18,6 +18,7 @@ netcdf_accessors.py
 NetCDF EOAccessor implementation
 
 """
+
 import itertools
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
@@ -304,7 +305,6 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         super().open(mode, chunk_sizes)
 
         # open the netCDF dataset contained in the file
@@ -835,7 +835,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
-
         self.nc_attrs = {}
         local_path = self.url.get()
         try:
@@ -916,7 +915,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         # the mapping kwarg identifies the dictionary of attrs to be parsed
         if "mapping" in kwargs:
             self._attrs_mapping = kwargs["mapping"]

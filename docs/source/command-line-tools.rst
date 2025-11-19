@@ -11,7 +11,7 @@ List of available command line tools
 
 All the command line tools are available using the 'eopf' command :
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf [OPTIONS] COMMAND [ARGS]...
 
@@ -38,7 +38,7 @@ All the command line tools are available using the 'eopf' command :
 convert
 ~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf convert [OPTIONS] SOURCE_PATH TARGET_PATH
     Convert a product to an other format
@@ -62,7 +62,7 @@ kafka-consumer
 
   Deprecated. No guarantee provided on this code.
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf kafka-consumer [OPTIONS]
 
@@ -77,7 +77,7 @@ kafka-consumer
 merge
 ~~~~~~~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf merge [OPTIONS] PRODUCTS_PATH OUTPUT_PRODUCT
 
@@ -157,7 +157,7 @@ model
 qualitycontrol
 ~~~~~~~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf qualitycontrol check [OPTIONS] PRODUCT_PATH
 
@@ -186,7 +186,7 @@ trigger
   Kafka mode is deprecated. No guarantee provided on this mode.
 
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf trigger [OPTIONS] COMMAND [ARGS]...
 
@@ -201,7 +201,7 @@ trigger
         request    Trigger a specific EOProcessingUnit on the target web server...
         tasktable  Request the tasktable description from module_name/pu_name
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf trigger local [OPTIONS] YAML_DATA_FILE
 
@@ -238,7 +238,7 @@ validate
 web-server
 ~~~~~~~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf web-server [OPTIONS]
 

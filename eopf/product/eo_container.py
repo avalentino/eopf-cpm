@@ -18,6 +18,7 @@ eo_container.py
 EOContainer implementation
 
 """
+
 import copy
 import warnings
 from pathlib import PurePosixPath
@@ -134,7 +135,6 @@ class EOContainer(EOObject):
 
     @property
     def attrs(self) -> dict[str, Any]:
-
         for prod in self.keys():
             self._add_product_to_assets(prod)
         return self._attrs

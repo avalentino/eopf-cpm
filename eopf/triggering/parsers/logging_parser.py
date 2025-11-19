@@ -19,6 +19,7 @@ parser for the logging section of triggering file
 
 
 """
+
 import os.path
 from typing import Any
 

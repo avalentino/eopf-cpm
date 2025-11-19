@@ -26,7 +26,7 @@ Here is an example of a JSON mapping file with rechunk option for "otci" variabl
                 "short_name": "otci",
                 "target_path": "/measurements/otci",
                 "source_path": "otci.nc:OTCI",
-                "accessor_id": "netcdf"
+                "accessor_id": "netcdf",
                 "transform": {
                     "dimensions": [
                         "rows",

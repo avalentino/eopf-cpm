@@ -20,6 +20,7 @@ Provide an hiogher level error handler to allow errors not to stop the processin
 Mostly used in triggering
 
 """
+
 from abc import ABC, abstractmethod
 from typing import Optional, Type
 

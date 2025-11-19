@@ -18,6 +18,7 @@ json_utils.py
 json format utilities to centralize calls
 
 """
+
 from json import JSONDecodeError, dumps, loads
 from numbers import Number
 from typing import Any, Mapping

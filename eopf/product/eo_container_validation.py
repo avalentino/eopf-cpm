@@ -18,6 +18,7 @@ eo_container_validation.py
 EOContainer validation implementation
 
 """
+
 import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -233,8 +234,7 @@ def _validate_mandatory_container_elements(
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
-                        f"Sub-product regex '{name_regex}' not found in container "
-                        f"'{container.name}' while required",
+                        f"Sub-product regex '{name_regex}' not found in container '{container.name}' while required",
                         logger,
                     )
         if model.sub_containers is not None:

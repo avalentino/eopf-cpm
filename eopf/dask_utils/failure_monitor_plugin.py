@@ -19,6 +19,7 @@ Dask worker plugin to detect failures in task
 
 
 """
+
 from typing import TYPE_CHECKING, Any, Tuple
 
 from dask.typing import Key

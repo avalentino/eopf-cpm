@@ -145,7 +145,7 @@ class EOQCPathAvailable(EOQCVarBase):
         if value is not None:
             return EOQCPartialCheckResult(
                 status=True,
-                message=f"PASSED : Variable/Group {var_path} is available in " f"product",
+                message=f"PASSED : Variable/Group {var_path} is available in product",
             )
         return EOQCPartialCheckResult(
             status=False,

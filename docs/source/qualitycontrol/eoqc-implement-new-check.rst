@@ -65,5 +65,5 @@ It can then be used in an inspection file:
             "description": "Check that ...",
             "type": "new_check",
             "precondition": {},
-            "some_threshold": "1.255894",
+            "some_threshold": "1.255894"
     }

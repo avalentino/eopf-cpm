@@ -434,7 +434,7 @@ build-doc-pdf:
   needs: [ "spell-check" ]
   script:
     # Make sure to install the up-to-date dependencies
-    - pip install .[doc]
+    - pip install uv
     - |
       if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
         tag=""
@@ -449,7 +449,9 @@ build-doc-pdf:
     # with multiple levels, so the value must be patched before the generation.
     - sed -i s+'release = __version__'+"release = \"${tag}\""+ docs/source/conf.py
     - grep 'release =' docs/source/conf.py
-    - sphinx-build -b latex -d /tmp/eopf-cpm/doctrees docs/source docs/build/latex
+    - >-
+      uv run --extra doc --link-mode=copy --frozen
+      sphinx-build -b latex -d /tmp/eopf-cpm/doctrees docs/source docs/build/latex
     - cd docs/build/latex
     - make all-pdf
   artifacts:

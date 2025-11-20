@@ -43,11 +43,6 @@ from eopf.exceptions.errors import (
     NetcdfIncompatibilityError,
 )
 from eopf.formatting import EOFormatterFactory
-from eopf.formatting.decorators import (
-    formatable_method,
-    reverse_formatable_method,
-    unformatable_method,
-)
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -92,14 +87,10 @@ class EONetCDFAccessor(EOAccessor):
         self._sub_accessor: Optional[EOAccessor] = None
         self._logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
-    # docstr-coverage: inherited
-    @unformatable_method()
     def __delitem__(self, key: str) -> None:
         if self._sub_accessor is not None:
             del self._sub_accessor[key]
 
-    # docstr-coverage: inherited
-    @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
         """
         Get the netcdf data at [key]
@@ -119,7 +110,6 @@ class EONetCDFAccessor(EOAccessor):
         return item
 
     # docstr-coverage: inherited
-    @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         """
 
@@ -171,22 +161,16 @@ class EONetCDFAccessor(EOAccessor):
         super().open(mode, chunk_sizes=chunk_sizes)
         return self
 
-    # docstr-coverage: inherited
-    @unformatable_method()
     def is_group(self, path: str) -> bool:
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         return self._sub_accessor.is_group(path)
 
-    # docstr-coverage: inherited
-    @unformatable_method()
     def is_variable(self, path: str) -> bool:
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         return self._sub_accessor.is_variable(path)
 
-    # docstr-coverage: inherited
-    @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
@@ -285,8 +269,6 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         super().__init__(url, **kwargs)
         self._ds: Optional[Dataset] = None
 
-    # docstr-coverage: inherited
-    @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
@@ -298,8 +280,6 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
             return eov_dim
         raise KeyError(f"{key} not found in {self.url.path}")
 
-    # docstr-coverage: inherited
-    @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
@@ -333,21 +313,18 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         return self
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def is_group(self, path: str) -> bool:
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         return False
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def is_variable(self, path: str) -> bool:
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         return True
 
     # docstr-coverage: inherited
-    @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
@@ -472,7 +449,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
             ds.close()
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def __getitem__(self, key: str) -> "EOObject":
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
@@ -516,17 +493,17 @@ class EONetCDFDAttrAccessor(EOAccessor):
         return self
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def is_group(self, path: str) -> bool:
         return True
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def is_variable(self, path: str) -> bool:
         return False
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def iter(self, path: str) -> Iterator[str]:
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
@@ -547,8 +524,6 @@ class EONetCDFDAttrAccessor(EOAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    # docstr-coverage: inherited
-    @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
@@ -595,7 +570,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel: int = 4
         self.shuffle: bool = True
 
-    @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -622,7 +596,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         return len(self._root.groups) + len(self._root.variables)
 
-    @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -701,7 +674,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return False  # We don't want this store to be our default netcdf store.
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def is_group(self, path: str) -> bool:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -709,7 +682,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return isinstance(current_node, (Group, Dataset))
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def is_variable(self, path: str) -> bool:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -717,7 +690,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return isinstance(current_node, Variable)
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def iter(self, path: str) -> Iterator[str]:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -914,7 +887,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
             raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def __getitem__(self, key: str) -> "EOObject":
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")

@@ -148,8 +148,15 @@ class Singleton(type):
             cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
         return cls._instances[cls]
 
-    def clear(cls) -> None:
+    def clear(cls, *, gc_collect: bool = False) -> None:
         cls._instances.pop(cls, None)
+        if gc_collect:
+            import gc
+
+            gc.collect()
+
+    def is_instantiated(cls) -> bool:
+        return cls in cls._instances
 
 
 def format_bytes(nbytes: int) -> str:

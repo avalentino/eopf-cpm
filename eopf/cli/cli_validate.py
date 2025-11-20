@@ -57,7 +57,8 @@ class EOCLIValidate(EOPFPluginCommandCLI):
         f"CPM Version {__version__}\n\n"
         "Args:\n\n"
         "  source_path = Source product to validate (SAFE/ZARR) \n\n"
-        "  [--mode] = mode to use to validate\n\n"
+        "  [--mode] = mode to use to validate python Flags : STRUCTURE | STAC, NONE, MODEL | STAC, FULL"
+        " ( full validation)\n\n"
     )
 
     @staticmethod
@@ -80,7 +81,7 @@ class EOCLIValidate(EOPFPluginCommandCLI):
         if mode is not None:
             validation_mode = parse_flag_expr(mode, ValidationMode)
         else:
-            validation_mode = ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL
+            validation_mode = ValidationMode.FULL
 
         logger.info(f"Using mode : {validation_mode}")
         source_fspath: AnyPath = AnyPath.cast(url=source_path)

@@ -21,6 +21,7 @@ import dask.config
 import pytest
 import yaml
 from hypothesis import HealthCheck, settings
+from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
@@ -1434,28 +1435,176 @@ def dask_gateway_context(
 @pytest.fixture
 def fake_quality_product():
     product = init_product("test")
-    product.product_type = "FAKEONE"
-    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = "FAKEONE"
+    product["measurements/radiance/oa01_radiance"] = dask.array.ones((1000, 1000), (250, 250)) * 2048
     product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
     product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
-    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    # need to set it to data to make the exact comparison
+    product["measurements/radiance/oa01_radiance"].data.attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].data.attrs["short_name"] = "oa01_radiance"
+    product["measurements/radiance/oa01_radiance"].data.attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"] = dask.array.ones((1000, 1000), (250, 250)) * 2048
     product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
     product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
-    product["measurements/empty"] = dask.array.random.random((10, 10), (10, 10)) * 2048
-    product["measurements/empty"].attrs["long_name"] = "truc"
-    product["measurements/empty"].attrs["short_name"] = "truc"
-    product["measurements/empty"].attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"].data.attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].data.attrs["short_name"] = "oa02_radiance"
+    product["measurements/radiance/oa02_radiance"].data.attrs["dtype"] = "truc"
+    product["measurements/empty_group/empty"] = dask.array.ones((10, 10), (10, 10)) * 2048
+    product["measurements/empty_group/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["dtype"] = "truc"
+    product["measurements/empty_group/empty"].data.attrs["long_name"] = "truc"
+    product["measurements/empty_group/empty"].data.attrs["short_name"] = "truc"
+    product["measurements/empty_group/empty"].data.attrs["dtype"] = "truc"
 
     product.short_names = {
         "oa01_radiance": "measurements/radiance/oa01_radiance",
         "oa02_radiance": "measurements/radiance/oa02_radiance",
     }
+    product.attrs["other_metadata"].update(
+        {
+            "radiance_coeff": 2.03,
+            "absolute_orbit_number": 12,
+            "datatake_type": "INS-NOBS",
+        },
+    )
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
+            "mission": "copernicus",
+            "platform": "sentinel-3A",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKEONE",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
+    product.attrs["other_metadata"]["integration_time"] = {}
+    for b in (
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+    ):
+        product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
+    print("in fixture !!!")
+    print(repr(product))
+    return product
+
+
+@pytest.fixture
+def fake_quality_datatree():
+    product = DataTree(name="test")
+    product.product_type = "FAKEONE"
+    product["measurements"] = DataTree(name="measurements")
+    product["measurements/radiance"] = DataTree(name="radiance")
+    product["measurements/radiance/oa01_radiance"] = DataArray(dask.array.ones((1000, 1000), (250, 250)) * 2048)
+    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
+    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"] = DataArray(dask.array.ones((1000, 1000), (250, 250)) * 2048)
+    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
+    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
+    product["measurements/empty_group/empty"] = DataArray(dask.array.ones((10, 10), (10, 10)) * 2048)
+    product["measurements/empty_group/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["dtype"] = "truc"
+
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
         "absolute_orbit_number": 12,
         "datatake_type": "INS-NOBS",
+        "eopf_category": "eoproduct",
     }
     product.attrs["stac_discovery"] = {
         "type": "Feature",
@@ -1533,21 +1682,21 @@ def fake_quality_product():
     product.attrs["processing_history"] = {
         "Level-1 Product": [
             {
-                "processor": "L1.2 processor",
-                "version": "2.2",
-                "facility": "ESA-ESRIN",
-                "time": "2022-06-14T13:15:43.459284Z",
-                "inputs": ["SXX_L1-1.SAFE"],
-                "outputs": ["SXX_L1-2.SAFE"],
-                "adfs": ["ADF_L1.SAFE"],
-            },
-            {
                 "processor": "L1.1 processor",
                 "version": "2.2",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:10:43.459284Z",
                 "inputs": ["SXX_L0.SAFE"],
                 "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
                 "adfs": ["ADF_L1.SAFE"],
             },
         ],
@@ -1563,7 +1712,7 @@ def fake_quality_product():
             },
         ],
     }
-    print("in fixture !!!")
+    print("in fixture datatree !!!")
     print(repr(product))
     return product
 

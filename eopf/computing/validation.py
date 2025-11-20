@@ -268,12 +268,12 @@ def validate_input_keys(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
+                f"Missing inputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
+                f"Too many inputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
             )
 
 
@@ -341,12 +341,12 @@ def validate_adf_keys(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing adf matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
+                f"Missing adf matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many adfs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
+                f"Too many adfs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
             )
 
 
@@ -375,7 +375,7 @@ def _validate_adfs(adfs_model: Dict[str, AdfRegexSpec], adfs: "MappingAuxiliary"
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing adfs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
+                f"Missing adfs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
             )
 
 
@@ -524,11 +524,11 @@ def _validate_missing_inputs(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing inputs matching pattern '{pattern}' — " f"found {count}, requires at least {spec.min_occurs}",
+                f"Missing inputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
             )
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many inputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
+                f"Too many inputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
             )
 
 
@@ -606,12 +606,11 @@ def _validate_missing_outputs(
 
         if count < spec.min_occurs:
             raise ValueError(
-                f"Missing outputs matching pattern '{pattern}' — "
-                f"found {count}, requires at least {spec.min_occurs}",
+                f"Missing outputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
             )
         if spec.max_occurs is not None and count > spec.max_occurs:
             raise ValueError(
-                f"Too many outputs matching pattern '{pattern}' — " f"found {count}, max allowed is {spec.max_occurs}",
+                f"Too many outputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
             )
 
 

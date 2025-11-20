@@ -129,39 +129,50 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def sanitize_quality_ground_range_coord(
-    group: EOContainer,
-    var_name: str,
+    eoc: EOContainer,
+    var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
-    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
-    range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
-    coords = {
-        "ground_range": ("ground_range", range_values),
-        "pixel": ("ground_range", pixel_indexes),
-    }
-    group[var_name] = EOVariable(
-        data=group[var_name].data.assign_coords(coords=coords),
-        attrs=group[var_name].attrs,
-    )
+    var = eoc[var_path]
+    if not isinstance(var, EOVariable):
+        raise TypeError(f"There is no EOVariable at path {var_path}")
+    else:
+        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+        range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
+        coords = {
+            "ground_range": ("ground_range", range_values),
+            "pixel": ("ground_range", pixel_indexes),
+        }
+        eoc[var_path] = EOVariable(
+            data=var.data.assign_coords(coords=coords),
+            attrs=var.attrs,
+        )
 
 
 def sanitize_quality_slant_range_coord(
-    group: EOContainer,
-    var_name: str,
+    eoc: EOContainer,
+    var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
-    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
-    range_values = np.array(
-        [additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"] for n in pixel_indexes],
-    )
-    coords = {
-        "slant_range_time": ("slant_range_time", range_values),
-        "pixel": ("slant_range_time", pixel_indexes),
-    }
-    group[var_name] = EOVariable(
-        data=group[var_name].data.assign_coords(coords=coords),
-        attrs=group[var_name].attrs,
-    )
+    var = eoc[var_path]
+    if not isinstance(var, EOVariable):
+        raise TypeError(f"There is no EOVariable at path {var_path}")
+    else:
+        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+        range_values = np.array(
+            [
+                additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"]
+                for n in pixel_indexes
+            ],
+        )
+        coords = {
+            "slant_range_time": ("slant_range_time", range_values),
+            "pixel": ("slant_range_time", pixel_indexes),
+        }
+        eoc[var_path] = EOVariable(
+            data=var.data.assign_coords(coords=coords),
+            attrs=var.attrs,
+        )
 
 
 def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
@@ -183,11 +194,30 @@ def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
     )
 
 
+def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
+    delta = azimuth_time.diff().mean()
+    if line >= len(azimuth_time):
+        azimuth_time_val = np.datetime64(azimuth_time[-1] + ((line - len(azimuth_time)) * delta), "ns")
+    elif line < 0:
+        azimuth_time_val = np.datetime64(azimuth_time[0] - (line * delta), "ns")
+    else:  # 0 <= ggp["line"] < len(azimuth_time)
+        azimuth_time_val = np.datetime64(azimuth_time[line], "ns")
+    return azimuth_time_val
+
+
+def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_coord_name: str) -> Any:
+    if "slant" in range_coord_name:
+        range_coord_val = additional_info["image_slant_range_time"] + (pixel / additional_info["range_sampling_rate"])
+    else:  # "ground" in range_coord_name
+        range_coord_val = pixel * additional_info["range_pixel_spacing"]
+    return range_coord_val
+
+
 def build_gcp_variables(
     gcp: EOGroup,
     azimuth_time: Any,
-    range_coord: Any,
-    range_coord_name: str = "slant_range_time",
+    range_coord_name: str,
+    additional_info: Dict[Any, Any],
 ) -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
@@ -200,14 +230,14 @@ def build_gcp_variables(
     range_coord_sel = []
     line_set = set()
     pixel_set = set()
+
     for ggp in geolocation_grid_points:
         if ggp["line"] not in line_set:
-            azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
+            azimuth_time_sel.append(compute_gcp_azimuth_time(azimuth_time, ggp["line"]))
             line_set.add(ggp["line"])
         if ggp["pixel"] not in pixel_set:
-            range_coord_sel.append(range_coord[ggp["pixel"]])
+            range_coord_sel.append(compute_gcp_range_coord(additional_info, ggp["pixel"], range_coord_name))
             pixel_set.add(ggp["pixel"])
-
     shape = (len(azimuth_time_sel), len(range_coord_sel))
     dims = ("azimuth_time", range_coord_name)
     data_vars = {
@@ -340,7 +370,6 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
-
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -396,8 +425,8 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             for var_name, eovar in build_gcp_variables(
                 product.conditions.gcp,
                 azimuth_time,
-                ground_range,
                 "ground_range",
+                additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
 
@@ -419,7 +448,6 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -460,7 +488,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -476,7 +503,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
-
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -530,7 +556,12 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):
+            for var_name, eovar in build_gcp_variables(
+                product.conditions.gcp,
+                azimuth_time,
+                "slant_range_time",
+                additional_info,
+            ):
                 product.conditions.gcp[var_name] = eovar
 
 
@@ -551,7 +582,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -562,7 +592,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         super().finalize_container(
             container=container,
             url=url,
@@ -608,15 +637,13 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
         container_data = {}
         for product_name, product in container.items():
-
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
-            burst_ids = burst_info["burst_id"]
+            burst_ids = burst_info.get("burst_id", list(range(len(burst_info))))
             burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
-
                 product_burst_name = f"{product_name}_{burst_id}"
 
                 product_burst_attrs = copy.deepcopy(product.attrs)

@@ -152,7 +152,6 @@ class EOQCAttrInRange(EOQCAttrBase):
     strict: bool = False
 
     def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         if self.strict:
             if self.min < np.float64(value) < self.max:
                 return EOQCPartialCheckResult(
@@ -280,7 +279,6 @@ class EOQCCountAttr(EOQCAttrBase):
     expected: int
 
     def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         if not isinstance(value, (dict, list, set, tuple)):
             return EOQCPartialCheckResult(
                 status=False,

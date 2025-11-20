@@ -20,7 +20,6 @@ Accessor to transform attributes to eovariables
 
 """
 
-
 import importlib
 import numbers
 from collections.abc import MutableMapping
@@ -35,7 +34,6 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.formatting.decorators import formatable_method, unformatable_method
 from eopf.product import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
@@ -125,7 +123,6 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.store = None
         super().close()
 
-    @formatable_method()
     def __getitem__(self, key: str) -> EOObject:
         """
 
@@ -141,7 +138,6 @@ class FromAttributesToVariableAccessor(EOAccessor):
         data = self._extract_data(key)
         return EOVariable(data=data)
 
-    @unformatable_method()
     def __setitem__(self, key: str, value: EOObject) -> None:
         """
 
@@ -191,14 +187,14 @@ class FromAttributesToVariableAccessor(EOAccessor):
         return iter(not_none(self.store))
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def is_group(self, path: str) -> bool:
         # to have an harmonized behavior with is_variable
         self.check_is_opened()
         return False
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
         return path in not_none(self.store)
@@ -208,7 +204,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         raise NotImplementedError
 
     # docstr-coverage: inherited
-    @unformatable_method()
+
     def iter(self, path: str) -> Iterator[str]:
         self.check_is_opened()
         return not_none(self.store).iter(path)
@@ -310,8 +306,6 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
             self.flag_values = flag_values
         return self
 
-    # docstr-coverage: inherited
-    @formatable_method()
     def __getitem__(self, key: str) -> EOObject:
         """
 

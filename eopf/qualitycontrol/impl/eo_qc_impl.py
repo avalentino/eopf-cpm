@@ -120,7 +120,6 @@ class EOQCFormula(EOQC):
 
     # docstr-coverage: inherited
     def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         # Applying the formula
         result = bool(self.evaluator.evaluate(eo_object))
         if result:
@@ -348,8 +347,7 @@ class EOQCProductDataSize(EOQC):
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eo_object.name} datasize ({datasize}) "
-                f"is within range [{self.min},{self.max}]"
+                f"PASSED: The product {eo_object.name} datasize ({datasize}) is within range [{self.min},{self.max}]"
             )
         else:
             message = (
@@ -392,8 +390,7 @@ class EOQCProductAttrSize(EOQC):
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eo_object.name} attr size ({datasize}) "
-                f"is within range [{self.min},{self.max}]"
+                f"PASSED: The product {eo_object.name} attr size ({datasize}) is within range [{self.min},{self.max}]"
             )
         else:
             message = (
@@ -426,7 +423,6 @@ class EOQCProductProcessingHistory(EOQC):
 
     @staticmethod
     def _check_product_processing_history(eo_object: EOProduct) -> EOQCPartialCheckResult:
-
         product_status = EOQCPartialCheckResult()
         if PROCESSING_HISTORY_ATTR not in eo_object.attrs:
             message = f"FAILED : {PROCESSING_HISTORY_ATTR} is missing from EOProduct attributes: {eo_object.name}"
@@ -466,7 +462,7 @@ class EOQCProductProcessingHistory(EOQC):
                 if prev_entry_time > cur_entry_time:
                     message = (
                         f"FAILED : Not ascending time between current entry {entry[PROCESSING_HISTORY_TIME_FIELD]}"
-                        f" and previous entry {history_entries[index-1][PROCESSING_HISTORY_TIME_FIELD]}"
+                        f" and previous entry {history_entries[index - 1][PROCESSING_HISTORY_TIME_FIELD]}"
                         f"in {eo_object.name} history"
                     )
                     product_status += EOQCPartialCheckResult(status=False, message=message)
@@ -482,6 +478,8 @@ class EOQCProductProcessingHistory(EOQC):
         if isinstance(eo_object, EOContainer):
             result = EOQCPartialCheckResult()
             for child_eoobj in eo_object:
-                result += self._check(eo_object[child_eoobj])
+                next_item = eo_object[child_eoobj]
+                if isinstance(next_item, (EOContainer, EOProduct)):
+                    result += self._check(next_item)
             return result
         raise ValueError("Only EOProduct or EOContainer allowed")

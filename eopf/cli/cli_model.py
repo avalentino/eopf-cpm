@@ -19,6 +19,7 @@ CLI command to request/validate pydantic models
 
 
 """
+
 from logging import Logger
 from typing import Any, Optional
 

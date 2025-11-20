@@ -18,6 +18,7 @@ eo_container_validation.py
 EOContainer validation implementation
 
 """
+
 import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -233,8 +234,7 @@ def _validate_mandatory_container_elements(
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
-                        f"Sub-product regex '{name_regex}' not found in container "
-                        f"'{container.name}' while required",
+                        f"Sub-product regex '{name_regex}' not found in container '{container.name}' while required",
                         logger,
                     )
         if model.sub_containers is not None:
@@ -439,6 +439,8 @@ def check_container_model_validity(
             logger,
         )
         return
+    else:
+        logger.info(f"Using model file {model_local}")
     data = load_json_file(model_local)
     loaded_cont = EOContainerModel(**data)
     validate_container_against_model(container, loaded_cont, "EXACT", out_anomalies, logger)
@@ -469,12 +471,44 @@ def container_to_model(container: EOContainer) -> EOContainerModel:
     -------
 
     """
-    return EOContainerModel(
+    model = EOContainerModel(
         container_type_regex=container.container_type if container.container_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(container.attrs)},
         sub_products={n: product_to_model(product=p) for n, p in container.items() if isinstance(p, EOProduct)},
         sub_containers={n: container_to_model(container=c) for n, c in container.items() if isinstance(c, EOContainer)},
     )
+
+    return _post_process_model(model)
+
+
+def _post_process_model(model: EOContainerModel) -> EOContainerModel:
+    """
+    Post process function after automatic constrained model generation to modify some points that we know are not
+    fixed from one product to another but the product is still valid (exemple: Processing_History might differ
+    between two products, but they still valid)
+
+    Parameters
+    ----------
+    model
+
+    Returns
+    -------
+    model updated
+
+    """
+    new_attrs = {}
+    if model.attrs is None:
+        return model
+    for p, v in model.attrs.items():
+        if "processing_history" in p:
+            continue
+        if "stac_discovery/properties/processing:software" in p:
+            continue
+        new_attrs[p] = v
+    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
+    model.attrs = new_attrs
+
+    return model
 
 
 def container_to_model_json_file(container: EOContainer, filepath: AnyPath) -> None:

@@ -1420,13 +1420,13 @@
         "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
         "band_description": {
-            "band 1": {
-                "unit": "Hz",
+            "band_1": {
+                "unit": "Text(Hz)",
                 "central_frequency": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 1'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 1'][1]/sentinel3:bandwidth)"
             },
-            "band 2": {
-                "unit": "Hz",
+            "band_2": {
+                "unit": "Text(Hz)",
                 "central_frequency": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 2'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='mwrProductInformation']/metadataWrap/xmlData/mwr:mwrProductInformation/mwr:bandDescriptions/sentinel3:band[@name='band 2'][1]/sentinel3:bandwidth)"
             }

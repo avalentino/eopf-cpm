@@ -316,7 +316,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set line to which this geolocation grid point applies",
-                        "dtype": "<u4",
+                        "dtype": "<i4",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -336,7 +336,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
-                        "dtype": "<u4",
+                        "dtype": "<i4",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -1040,6 +1040,27 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
+                "target_path": "coords:noise_range_{{product_name}}:line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "dtype": "<i4",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
                 "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
                 "accessor_id": "xmlsinglefile",
@@ -1246,7 +1267,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "image line at which the calibration vector applies",
-                        "dtype": "<u4",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1266,7 +1287,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
-                        "dtype": "<u4",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [

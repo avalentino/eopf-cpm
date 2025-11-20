@@ -372,7 +372,6 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         super().open(mode, chunk_sizes, **kwargs)
         if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             raise NotImplementedError("Read only accessor, only ")

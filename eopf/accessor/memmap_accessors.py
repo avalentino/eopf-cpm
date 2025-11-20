@@ -19,6 +19,7 @@ Accessors for all the binary data stuff with packet like format
 
 
 """
+
 import errno
 import os
 from ast import literal_eval
@@ -670,7 +671,6 @@ class DatAttr:
         types_mapping: Dict[str, Any],
         product_path: AnyPath,
     ) -> None:
-
         self._formatters: list[EOAbstractFormatter] = []
         self._file_regex: str
         self._file_path: AnyPath

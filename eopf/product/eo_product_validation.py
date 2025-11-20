@@ -18,6 +18,7 @@ eo_product_validation.py
 EOProduct validation implementation
 
 """
+
 import os
 import re
 from logging import Logger
@@ -28,7 +29,31 @@ import numpy as np
 from pydantic import BaseModel, field_validator
 
 from eopf import EOConfiguration, EOLogging
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import (
+    ADD_OFFSET,
+    COORDINATES,
+    DIMENSIONS,
+    DIMENSIONS_NAME,
+    DTYPE,
+    EOPF_CPM_PATH,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
+    FILL_VALUE,
+    FLAG_MASKS,
+    FLAG_MEANINGS,
+    FLAG_VALUES,
+    LONG_NAME,
+    PROCESSING_HISTORY_ATTR,
+    SCALE_FACTOR,
+    SHORT_NAME,
+    STANDARD_NAME,
+    TARGET_DTYPE,
+    UNITS,
+    VALID_MAX,
+    VALID_MIN,
+    XARRAY_FILL_VALUE,
+    ZARR_EOV_ATTRS,
+)
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import (
     get_all_paths_in_dict,
@@ -56,6 +81,12 @@ EOConfiguration().register_requested_parameter(
     description="path to the folder where pydantic models are stored",
 )
 
+EOConfiguration().register_requested_parameter(
+    name="model__alt_folder",
+    param_is_optional=True,
+    description="Alternative path to the folder where pydantic models are stored",
+)
+
 # Definition of mandatory and optional elements
 MANDATORY_GROUPS = ("measurements",)
 OPTIONAL_GROUPS = ("quality", "conditions")
@@ -74,6 +105,27 @@ OPTIONAL_VARIABLE_ATTRS = (
     "fill_value",
     "coordinates",
     "dimensions",
+    VALID_MIN,
+    VALID_MAX,
+    FILL_VALUE,
+    ADD_OFFSET,
+    SCALE_FACTOR,
+    DTYPE,
+    LONG_NAME,
+    STANDARD_NAME,
+    SHORT_NAME,
+    COORDINATES,
+    UNITS,
+    FLAG_VALUES,
+    FLAG_MASKS,
+    FLAG_MEANINGS,
+    DIMENSIONS,
+    DIMENSIONS_NAME,
+    XARRAY_FILL_VALUE,
+    TARGET_DTYPE,
+    EOV_IS_SCALED,
+    EOV_IS_MASKED,
+    ZARR_EOV_ATTRS,
 )
 
 
@@ -245,7 +297,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name])} cannot be empty",
                 logger,
             )
     # Check sub groups and sub variable validity
@@ -356,7 +408,6 @@ def check_coherent_dimension_product(
 
     def check_group(group: EOGroup) -> None:
         for variable_name, variable in group.variables:
-
             # Check repeated dims in a variable (should not happen in xarray)
             if len(set(variable.dims)) != len(variable.dims):
                 append_to_anomalies(
@@ -634,12 +685,25 @@ def check_product_model_validity(
         return
     model_local = AnyPath.cast(models_folder) / f"{product.product_type}.json"
     if not model_local.exists():
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"No product type model {model_local.path} found in folder {models_folder}",
-            logger,
-        )
+        # try alternative model folder:
+        if EOConfiguration().has_value("model__alt_folder"):
+            models_alt_folder = EOConfiguration().get("model__alt_folder")
+            model_local = AnyPath.cast(models_alt_folder) / f"{product.product_type}.json"
+            if not model_local.exists():
+                append_to_anomalies(
+                    out_anomalies,
+                    "MODEL",
+                    f"No product type model {model_local.path} found in folder {models_alt_folder} "
+                    f"of in {models_folder}",
+                    logger,
+                )
+        else:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"No product type model {model_local.path} found in folder {models_folder}",
+                logger,
+            )
         return
     if logger is not None:
         logger.debug(f"Found model file : {model_local.path}")
@@ -669,7 +733,11 @@ def product_to_model(product: EOProduct) -> EOProductModel:
         product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
         variables={
-            p.path: EOVariableModel(dims=list(p.dims), dtype=(str(p.dtype) if p.dtype is not None else "float64"))
+            p.path: EOVariableModel(
+                dims=list(p.dims),
+                dtype=(str(p.dtype) if p.dtype is not None else "float64"),
+                attrs={a: AttributeModel() for a in get_all_paths_in_dict(p.attrs)},
+            )
             for p in product.walk()
             if isinstance(p, EOVariable)
         },
@@ -679,8 +747,9 @@ def product_to_model(product: EOProduct) -> EOProductModel:
 
 def _post_process_model(model: EOProductModel) -> EOProductModel:
     """
-    Post process function after model generation to modify some point that we know are not
-    generic when generated from a specific product ( exemple: Processing_History
+    Post process function after automatic constrained model generation to modify some points that we know are not
+    fixed from one product to another but the product is still valid (exemple: Processing_History might differ
+    between two products, but they still valid)
 
     Parameters
     ----------
@@ -700,9 +769,22 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
         if "stac_discovery/properties/processing:software" in p:
             continue
         new_attrs[p] = v
-    new_attrs["processing_history"] = AttributeModel(required=False)
-    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False)
+    new_attrs["processing_history"] = AttributeModel(required=False, dont_look_under=True)
+    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
     model.attrs = new_attrs
+
+    if model.variables is not None:
+        for k, vv in model.variables.items():
+            new_attrs = {}
+            if vv.attrs is None:
+                return model
+            for pp, a in vv.attrs.items():
+                # Make optional the attr declared as optional in PDFS
+                if pp in OPTIONAL_VARIABLE_ATTRS:
+                    new_attrs[pp] = AttributeModel(required=False, dont_look_under=a.dont_look_under)
+                    continue
+                new_attrs[pp] = a
+            vv.attrs = new_attrs
 
     return model
 
@@ -737,16 +819,36 @@ def model_to_product(model: EOProductModel) -> EOProduct:
 
     """
     attrs_to_use = {} if model.attrs is None else model.attrs
-    result = EOProduct(
-        product_type=model.product_type_regex,
-        name="TOBEDEFINED",
-        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
-    )
+    attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
+    _post_process_product_attrs(attrs)
+
+    result = EOProduct(product_type=model.product_type_regex, name="TOBEDEFINED", attrs=attrs)
     if model.variables is not None:
         for var_path, constraint in model.variables.items():
             _model_to_variable(constraint, var_path, result)
-
     return result
+
+
+def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
+    """
+    Post process attrs after generation from a model to correct some automatic mechanism not working in all cases
+
+    Parameters
+    ----------
+    attrs : attrs as per the model
+
+    Returns
+    -------
+
+    """
+    if PROCESSING_HISTORY_ATTR in attrs and not isinstance(attrs[PROCESSING_HISTORY_ATTR], dict):
+        attrs[PROCESSING_HISTORY_ATTR] = {}
+    props = attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
+    software = props.setdefault("processing:software", {})
+
+    if not isinstance(software, dict):
+        props["processing:software"] = {}
+    return attrs
 
 
 def _model_to_variable(constraint: EOVariableModel, var_path: str, result: EOProduct) -> None:
@@ -754,9 +856,11 @@ def _model_to_variable(constraint: EOVariableModel, var_path: str, result: EOPro
     size_to_use = [50] * (len(constraint.dims)) if constraint.dims is not None else [50]
     chunks_to_use = [10] * (len(constraint.dims)) if constraint.dims is not None else [10]
     dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
+    attrs_to_use = {} if constraint.attrs is None else constraint.attrs
     result[var_path] = EOVariable(
         dims=dims_to_use,
         data=da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use),
+        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
     )
     var = result[var_path]
     var_parent = var.parent

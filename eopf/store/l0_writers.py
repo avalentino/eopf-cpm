@@ -21,7 +21,8 @@ Dedicated module to manually write L0 products
 
 
 """
-import os.path
+
+import os.path as osp
 import re
 from pathlib import Path
 from typing import cast
@@ -113,9 +114,9 @@ class L0Writers:
         # compute MD5
         ISPData_path = AnyPath.cast(url) / "ISPData.dat"
         source.attrs["other_metadata"]["ISPDataMD5"] = file_md5(ISPData_path)
-        ISPData_size = os.path.getsize(str(AnyPath.cast(ISPData_path)))
+        ISPData_size = osp.getsize(str(AnyPath.cast(ISPData_path)))
         ISPAnnotation_path = AnyPath.cast(url) / "ISPAnnotation.dat"
-        ISPAnnotation_size = os.path.getsize(str(AnyPath.cast(ISPAnnotation_path)))
+        ISPAnnotation_size = osp.getsize(str(AnyPath.cast(ISPAnnotation_path)))
         source.attrs["other_metadata"]["ISPAnnotationMD5"] = file_md5(ISPAnnotation_path)
 
         attrs = {"PRODUCT": source.attrs}

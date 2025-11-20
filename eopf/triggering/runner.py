@@ -18,6 +18,7 @@ runner.py
 Workflow runner
 
 """
+
 import importlib
 import os
 import sys
@@ -130,7 +131,13 @@ EOConfiguration().register_requested_parameter(
 EOConfiguration().register_requested_parameter(
     "triggering__create_temporary",
     True,
-    description="Create a temporary folder at startup available in EOTemporaryFolder singleton",
+    description="Create a temporary folder if not already setup as EOTemporaryFolder singleton",
+)
+
+EOConfiguration().register_requested_parameter(
+    "triggering__clean_temporary",
+    default_value=True,
+    description="Clean the temporary folder created by triggering",
 )
 
 EOConfiguration().register_requested_parameter(
@@ -247,7 +254,11 @@ class EORunner(ABC):
             self._clean_temporary()
 
     def _clean_temporary(self) -> None:
-        if EOTemporaryFolder.is_instantiated() and self.eotemp_trigger_created:
+        if (
+            EOTemporaryFolder.is_instantiated()
+            and self.eotemp_trigger_created
+            and EOConfiguration().get("triggering__clean_temporary", True)
+        ):
             self.logger.info(f"Cleaning up temporary folder in : {EOTemporaryFolder().get()}")
             EOTemporaryFolder().cleanup()
             EOTemporaryFolder.clear()
@@ -258,7 +269,9 @@ class EORunner(ABC):
             self.eotemp_trigger_created = False
             if not EOTemporaryFolder.is_instantiated():
                 self.eotemp_trigger_created = True
-            temp_dir = EOTemporaryFolder().get()
+            temp_dir = EOTemporaryFolder(
+                dont_clean=bool(EOConfiguration().get("triggering__clean_temporary", True)),
+            ).get()
             if EOConfiguration().get("triggering__temporary_shared", False):
                 if not is_worker_reachable(temp_dir):
                     raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
@@ -421,7 +434,6 @@ class EORunner(ABC):
             try:
                 # add folder to sys.path if provided
                 if module.folder is not None:
-
                     # Convert to absolute string path
                     import_path = AnyPath.cast(module.folder).absolute
 

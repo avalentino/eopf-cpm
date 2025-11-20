@@ -27,7 +27,7 @@ We need to add this new command:
     class MyNewCliCommand(EOPFPluginCommandCLI):
         name = "mynewclicommand"
         cli_params = [
-            click.Option(["--my-opt"], default=False)
+            click.Option(["--my-opt"], default=False),
             click.Argument(["my-arg"])
         ]
         help = "provide simple cli to something"

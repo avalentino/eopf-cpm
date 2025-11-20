@@ -28,11 +28,6 @@ Before starting , let's define all necessary imports and input paths:
     from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.accessor import EOAccessor, EOAccessorFactory
     from eopf.common.constants import OpeningMode
-    from eopf.formatting.decorators import (
-        formatable_method,
-        reverse_formatable_method,
-        unformatable_method,
-    )
     from eopf.accessor.abstract import EOReadOnlyAccessor
     from eopf.exceptions import AccessorNotOpenError
 
@@ -279,7 +274,6 @@ Let's first create the structure of your new accessor:
             self._ds = Dataset(self.url, mode="r")
 
         # docstr-coverage: inherited
-        @formatable_method()
         def __getitem__(self, key: str) -> "EOObject":
             """
             Get a specific item from the input file (here we want to extract a variable
@@ -305,7 +299,6 @@ Let's first create the structure of your new accessor:
             pass
 
         # docstr-coverage: inherited
-        @unformatable_method()
         def is_group(self, path: str) -> bool:
             """
             Check if the given path under root corresponding to a group representation
@@ -313,7 +306,6 @@ Let's first create the structure of your new accessor:
             pass
 
         # docstr-coverage: inherited
-        @unformatable_method()
         def is_variable(self, path: str) -> bool:
             """
             Check if the given path under root corresponding to a variable representation
@@ -321,7 +313,6 @@ Let's first create the structure of your new accessor:
             pass
 
         # docstr-coverage: inherited
-        @unformatable_method()
         def iter(self, path: str) -> Iterator[str]:
             """
             Iterate over the given path
@@ -346,6 +337,8 @@ Once your accessor is implemented, you need to register it in eopf-cpm. There ar
    .. code-block:: python
 
       @EOAccessorFactory.register_accessor("your_accessor_identifier")
+      class simple_netcdf_accessor(EOReadOnlyAccessor):
+        ...
 
    This identifier will be used in the ``item_format`` attribute of the mapping file to be able to identify which
    accessor the EOSafeStore will use in order to retrieve the current variable.

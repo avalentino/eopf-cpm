@@ -18,6 +18,7 @@ xml_utils.py
 xml utils to access data in xml to centralize all the xml calls
 
 """
+
 from io import TextIOWrapper
 from typing import Any, Dict, List, Optional, TextIO, Union, overload
 

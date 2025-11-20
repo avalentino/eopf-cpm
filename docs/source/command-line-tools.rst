@@ -11,26 +11,34 @@ List of available command line tools
 
 All the command line tools are available using the 'eopf' command :
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf [OPTIONS] COMMAND [ARGS]...
 
+      CPM Command line tools
+
+      CPM Version 2.6.2
+
     Options:
-    --help  Show this message and exit.
+    --version  Show the version and exit.
+    --help     Show this message and exit.
 
     Commands:
-        convert         Convert a product to an other format
-        kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
-        merge           Merge multiples S2 L1C or S2 L2A products into a single...
-        qualitycontrol  CLI commands to run EOQC processor
-        trigger         CLI commands to trigger EOProcessingUnit
-        web-server      Run web services to run EOTrigger with post payload
+    convert         Convert a product to an other format
+    kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
+    merge           Merge multiples S2 L1C or S2 L2A products into a single...
+    model           CLI commands for pydantic model handlings
+    qualitycontrol  CLI commands to run EOQC processor
+    trigger         CLI commands to trigger EOProcessingUnit
+    validate        Validate a product
+    web-server      Run web services to run EOTrigger with post payload
+
 
 
 convert
 ~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf convert [OPTIONS] SOURCE_PATH TARGET_PATH
     Convert a product to an other format
@@ -54,7 +62,7 @@ kafka-consumer
 
   Deprecated. No guarantee provided on this code.
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf kafka-consumer [OPTIONS]
 
@@ -69,7 +77,7 @@ kafka-consumer
 merge
 ~~~~~~~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf merge [OPTIONS] PRODUCTS_PATH OUTPUT_PRODUCT
 
@@ -88,11 +96,68 @@ merge
         --overwrite
         --help  Show this message and exit.
 
+model
+~~~~~~~~
+
+
+.. code-block::
+
+    Usage: eopf model [OPTIONS] COMMAND [ARGS]...
+
+    CLI commands for pydantic model handlings
+
+    CPM Version 2.6.2
+
+    Options:
+        --help  Show this message and exit.
+
+    Commands:
+        create    Generate the json model of a product
+        validate  Validate a product against its model
+
+.. code-block::
+
+    Usage: eopf model create [OPTIONS] SOURCE_PATH
+
+    Generate the json model of a product
+
+    CPM Version 2.6.2
+
+    Args:
+
+        source_path = Source product
+
+        [target_path] = json file to write to, if not provided will take the
+        product_type.json along the product
+
+    Options:
+        --target_path PATH
+        --help              Show this message and exit.
+
+.. code-block::
+
+    Usage: eopf model validate [OPTIONS] SOURCE_PATH
+
+    Validate a product against its model
+
+    CPM Version 2.6.2
+
+    Args:
+
+        source_path = Source product
+
+        [model_path] = json file to read model from, if not provided takes the
+        official ones
+
+    Options:
+        --model_path PATH
+        --help             Show this message and exit.
+
 
 qualitycontrol
 ~~~~~~~~~~~~~~
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf qualitycontrol check [OPTIONS] PRODUCT_PATH
 
@@ -121,7 +186,7 @@ trigger
   Kafka mode is deprecated. No guarantee provided on this mode.
 
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf trigger [OPTIONS] COMMAND [ARGS]...
 
@@ -136,7 +201,7 @@ trigger
         request    Trigger a specific EOProcessingUnit on the target web server...
         tasktable  Request the tasktable description from module_name/pu_name
 
-.. code-block::
+.. code-block:: text
 
     Usage: eopf trigger local [OPTIONS] YAML_DATA_FILE
 
@@ -146,10 +211,34 @@ trigger
         --help  Show this message and exit.
 
 
-web-server
+validate
 ~~~~~~~~~~~~~~
 
 .. code-block::
+
+    Usage: eopf validate [OPTIONS] SOURCE_PATH
+
+    Validate a product
+
+    CPM Version 2.6.2
+
+    Args:
+
+        source_path = Source product to validate (SAFE/ZARR)
+
+        [--mode] = mode to use to validate python Flags : STRUCTURE | STAC, NONE,
+        MODEL | STAC, FULL ( full validation)
+
+    Options:
+        --mode TEXT
+        --help       Show this message and exit.
+
+
+
+web-server
+~~~~~~~~~~~~~~
+
+.. code-block:: text
 
     Usage: eopf web-server [OPTIONS]
 

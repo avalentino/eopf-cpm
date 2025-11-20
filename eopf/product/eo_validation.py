@@ -22,6 +22,7 @@ import os
 from dataclasses import dataclass
 from enum import Flag, auto
 from logging import Logger
+from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
 from urllib.parse import urlparse
 
@@ -33,7 +34,7 @@ from eopf import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.common import file_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
-from eopf.common.functions_utils import resolve_path_in_dict
+from eopf.common.functions_utils import get_all_paths_in_dict, resolve_path_in_dict
 
 MANDATORY_TOP_ATTR_CATEGORY = ("stac_discovery", "other_metadata")
 
@@ -79,6 +80,7 @@ class ValidationMode(Flag):
     STRUCTURE = auto()
     STAC = auto()
     MODEL = auto()
+    FULL = STRUCTURE | STAC | MODEL
 
 
 @dataclass
@@ -117,6 +119,22 @@ def append_to_anomalies(
         logger.debug(reason)
 
 
+def is_valid(
+    eop: Union["EOProduct", "EOContainer"],
+    validation_mode: Optional[ValidationMode] = None,
+) -> tuple[bool, List[AnomalyDescriptor]]:
+    from eopf.product import EOProduct
+
+    if isinstance(eop, EOProduct):
+        from eopf.product.eo_product_validation import is_valid_product
+
+        return is_valid_product(eop, validation_mode=validation_mode)
+
+    from eopf.product.eo_container_validation import is_valid_container
+
+    return is_valid_container(eop, validation_mode=validation_mode)
+
+
 ############################################
 #   Contract validation part
 ############################################
@@ -133,6 +151,7 @@ ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
 
 class AttributeModel(BaseModel):
     required: bool = True  # attribute must be present
+    dont_look_under: bool = False  # Don't look for sub node as they are instance dependent (creation date etc)
 
 
 def validate_attrs_against_jsonschema(
@@ -186,18 +205,66 @@ def validate_attrs_against_model(
     -------
 
     """
+    available_in_products = []
     if attrs_constraints is not None:
+        # Validate the attrs constraints
         for attr_name, constraint in attrs_constraints.items():
             try:
                 resolve_path_in_dict(eo_object.attrs, attr_name)
+                available_in_products.append(attr_name)
             except KeyError:
                 if constraint.required and mode in ("EXACT", "AT_LEAST"):
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
-                        f"Attribute {attr_name} not available in {eo_object.name}",
+                        f"Attribute {attr_name} not available in {eo_object.name} but is in model",
                         logger,
                     )
+    # Validate the attrs content has exactly what is needed in the constraints
+    if mode == "EXACT":
+        _validate_unwanted_attrs_against_model(attrs_constraints, eo_object, logger, out_anomalies)
+
+
+def _validate_unwanted_attrs_against_model(
+    attrs_constraints: dict[str, AttributeModel] | None,
+    eo_object: EOGroup | EOVariable | EOContainer,
+    logger: Logger | None,
+    out_anomalies: list[AnomalyDescriptor],
+) -> None:
+    for p in get_all_paths_in_dict(eo_object.attrs):
+        if attrs_constraints is not None:
+            # it is in constraints nothing to report
+            if p in attrs_constraints:
+                continue
+            # One of the ancestor is in the constraints and ask not to check underneath
+            if _has_oblivion_ancestors(p, attrs_constraints):
+                continue
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"Attribute {p} not found in model but is in {type(eo_object).__name__} : {eo_object.name}",
+            logger,
+        )
+
+
+def _has_oblivion_ancestors(path: str, attrs_constraints: Dict[str, "AttributeModel"]) -> bool:
+    """
+    Find an ancestor to this path that says not to look under it
+    Parameters
+    ----------
+    path
+    attrs_constraints
+
+    Returns
+    -------
+
+    """
+    r_path = Path(path)
+    for ancestor in [r_path, *r_path.parents]:
+        str_anc = str(ancestor)
+        if str_anc in attrs_constraints and attrs_constraints[str_anc].dont_look_under:
+            return True
+    return False
 
 
 ############################################

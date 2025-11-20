@@ -1647,29 +1647,6 @@
             }
         },
         {
-            "target_path": "/conditions/auxiliary/validation",
-            "source_path": "LST_ancillary_ds.nc:validation",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": [
-                    "nval"
-                ],
-                "attributes": {
-                    "flag_meanings": "not_recognised not_validated limited_validation fully_validated",
-                    "flag_values": [
-                        -1,
-                        0,
-                        1,
-                        2
-                    ],
-                    "long_name": "LST validation status flag for biome class",
-                    "dtype": "<i1"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "validation"
-        },
-        {
             "target_path": "/conditions/auxiliary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
             "accessor_id": "netcdf",
@@ -3223,6 +3200,7 @@
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "product:type": "Text(S03SLSLST)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
@@ -3309,7 +3287,6 @@
         },
         "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
         "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
         "ephemeris": {
             "start": {

@@ -6,189 +6,523 @@
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r60m/b09": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r60m/b10": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r10m/b02": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r10m/b03": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r10m/b04": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r10m/b08": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r20m/b05": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r20m/b06": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r20m/b07": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r20m/b8a": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r20m/b11": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/measurements/reflectance/r20m/b12": {
             "dtype": "float64",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "fill_value": {},
+                "valid_min": {},
+                "valid_max": {},
+                "eopf_is_masked": {},
+                "scale_factor": {},
+                "add_offset": {},
+                "eopf_target_dtype": {},
+                "eopf_is_scaled": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/l1c_classification/r60m/b00": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r60m/b01": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r60m/b09": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r60m/b10": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r10m/b02": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r10m/b03": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r10m/b04": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r10m/b08": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r20m/b05": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r20m/b06": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r20m/b07": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r20m/b8a": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r20m/b11": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/mask/detector_footprint/r20m/b12": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_values": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/geometry/sun_angles": {
             "dtype": "float64",
@@ -196,7 +530,15 @@
                 "angle",
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/geometry/viewing_incidence_angles": {
             "dtype": "float64",
@@ -206,230 +548,500 @@
                 "angle",
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/geometry/mean_viewing_incidence_angles": {
             "dtype": "float64",
             "dims": [
                 "band",
                 "angle"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/geometry/mean_sun_angles": {
             "dtype": "float64",
             "dims": [
                 "angle"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/ecmwf/tcwv": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "standard_name": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/ecmwf/msl": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "standard_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/ecmwf/tco3": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "standard_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/ecmwf/u10": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "units": {},
+                "dtype": {},
+                "long_name": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/ecmwf/v10": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/ecmwf/r": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/z": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "units": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/aod469": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/aod550": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/aod670": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/aod865": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/aod1240": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/bcaod550": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/duaod550": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/omaod550": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/ssaod550": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/conditions/meteorology/cams/suaod550": {
             "dtype": "float32",
             "dims": [
                 "latitude",
                 "longitude"
-            ]
+            ],
+            "attrs": {
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r60m/b01": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r60m/b09": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r60m/b10": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r10m/b02": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r10m/b03": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r10m/b04": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r10m/b08": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r20m/b05": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r20m/b06": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r20m/b07": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r20m/b8a": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r20m/b11": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         },
         "/quality/mask/r20m/b12": {
             "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
-            ]
+            ],
+            "attrs": {
+                "flag_masks": {},
+                "flag_meanings": {},
+                "long_name": {},
+                "dtype": {},
+                "short_name": {},
+                "dimensions": {},
+                "coordinates": {}
+            }
         }
     },
     "attrs": {
@@ -443,7 +1055,6 @@
         "stac_discovery/properties/product:timeliness": {},
         "stac_discovery/properties/product:type": {},
         "stac_discovery/properties/sat:platform_international_designator": {},
-        "stac_discovery/properties/processing:expression": {},
         "stac_discovery/properties/processing:lineage": {},
         "stac_discovery/properties/processing:facility": {},
         "stac_discovery/properties/processing:level": {},
@@ -754,6 +1365,11 @@
         "other_metadata/reflectance_correction_factor_from_the_Sun_Earth_distance_variation_computed_using_the_acquisition_date": {},
         "other_metadata/percentage_of_degraded_MSI_data": {},
         "other_metadata/product_quality_status": {},
-        "processing_history": {}
+        "processing_history": {
+            "required": false
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false
+        }
     }
 }

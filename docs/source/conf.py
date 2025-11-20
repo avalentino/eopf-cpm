@@ -42,7 +42,7 @@ conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder 
 
 
 project = "EOPF Core Python Modules"
-copyright = "2023, ESA"
+copyright = "2025, ESA"
 author = "CS GROUP"
 
 # The full version, including alpha/beta/rc tags
@@ -51,6 +51,7 @@ author = "CS GROUP"
 # The 'release' value is used by the version selector.
 # Sphinx does not seem to support overriding theme configuration parameters
 # with multiple levels, so the value must be patched before the generation.
+version = __version__  # eop-cpm version
 release = __version__
 
 # -- General configuration ---------------------------------------------------
@@ -63,17 +64,21 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
     "sphinx.ext.autodoc",
-    "sphinx_togglebutton",
-    "sphinx_inline_tabs",
-    "sphinx_panels",
-    "jupyter_sphinx",
-    "nbsphinx",
     "sphinxcontrib.spelling",
     "sphinxcontrib.plantuml",
-    "sphinx_copybutton",
+    "jupyter_sphinx",
+    "nbsphinx",
 ]
 
-latex_engine = "xelatex"
+extensions += [
+    "sphinx_copybutton",
+    "sphinx_togglebutton",
+    "sphinx_inline_tabs",
+]
+highlight_language = "bash"
+pygments_style = "friendly"
+
+latex_engine = "xelatex"  # or "lualatex"
 
 latex_elements = {
     "preamble": r"""
@@ -83,6 +88,26 @@ latex_elements = {
 \setmonofont{DejaVu Sans Mono}
 """,
 }
+
+latex_documents = [
+    ("index", f"eopf-cpm-{release}.tex", "CPM Documentation", "ESA", "manual"),
+]
+
+
+# Jupyter notebooks options
+# MyST markdown features
+myst_enable_extensions = ["colon_fence", "dollarmath", "amsmath", "deflist"]
+
+# Execute notebooks automatically during build
+nb_execution_mode = "auto"
+
+# Safe output for LaTeX
+nb_mime_priority_overrides = [
+    ("latex", "application/vnd.jupyter.stderr", 0),
+    ("latex", "text/plain", 10),
+]
+
+
 source_suffix = [".rst", ".md"]
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]
@@ -92,6 +117,8 @@ templates_path = ["_templates"]
 # This pattern also affects html_static_path and html_extra_path.
 # exclude_patterns = []
 exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates"]
+if tags.has("latex"):  # noqa: F821
+    exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates", "api/*"]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -182,8 +209,6 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # CAUTION - You need to update these variables if EOPF-CPM is updated
 # Sphinx variables for .rst files
 
-version = __version__  # eop-cpm version
-release = "2.6.3"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

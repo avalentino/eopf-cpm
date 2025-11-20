@@ -84,7 +84,7 @@ def init_history_entry(
     entry[PROCESSING_HISTORY_PROCESSOR_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
     entry[PROCESSING_HISTORY_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
     entry[PROCESSING_HISTORY_FACILITY_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
-    entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
+    entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
     entry[PROCESSING_HISTORY_INPUTS_FIELD] = list()
     entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = list()
 
@@ -268,7 +268,9 @@ def _extend_history(
         _extend_eop_history(root_eoobj, new_entry, new_level)
     elif isinstance(root_eoobj, EOContainer):
         for child_eoobj in root_eoobj:
-            _extend_history(root_eoobj[child_eoobj], new_entry, new_level)
+            next_item = root_eoobj[child_eoobj]
+            if isinstance(next_item, (EOContainer, EOProduct)):
+                _extend_history(next_item, new_entry, new_level)
     else:
         # do not explore lower that EOProducts
         pass
@@ -353,7 +355,9 @@ def _update_safe_history(root_eoobj: EOProduct | EOContainer, safe_output: str) 
                 ]
     if isinstance(root_eoobj, EOContainer):
         for child_path in root_eoobj:
-            _update_safe_history(root_eoobj[child_path], safe_output)
+            next_item = root_eoobj[child_path]
+            if isinstance(next_item, (EOContainer, EOProduct)):
+                _update_safe_history(next_item, safe_output)
 
 
 def add_eopf_cpm_entry_to_history(
@@ -561,11 +565,13 @@ def get_history(
             result = {root_eoobj.name: eop_res}
         else:
             for child_path in root_eoobj:
-                eoc_res = get_history(root_eoobj[child_path], level_id, entry_id)
-                if eoc_res is not None:
-                    for k, v in eoc_res.items():
-                        abs_path = root_eoobj.name + "/" + k
-                        result[abs_path] = v
+                next_item = root_eoobj[child_path]
+                if isinstance(next_item, (EOContainer, EOProduct)):
+                    eoc_res = get_history(next_item, level_id, entry_id)
+                    if eoc_res is not None:
+                        for k, v in eoc_res.items():
+                            abs_path = root_eoobj.name + "/" + k
+                            result[abs_path] = v
 
         product_filtered_result = _filter_history_result(result, eop_id)
 

@@ -14,12 +14,14 @@
 # limitations under the License.
 import json
 import os
+import shutil
 from datetime import timedelta
 
 import dask.config
 import pytest
 import yaml
 from hypothesis import HealthCheck, settings
+from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
@@ -223,11 +225,11 @@ def S03MWRL0__MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S03ALTL0__MAPPING(MAPPING_FOLDER: str):
+def S03SRAL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
-    print("\nS3_L0_ALT_MAPPING = ")
+    print("\nS3_L0_RAL_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S03ALTL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03SRAL0_.json")
 
 
 @pytest.fixture(scope="session")
@@ -931,7 +933,7 @@ def TRIGGER_YAML_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -939,7 +941,7 @@ def TRIGGER_YAML_FILE_FILLED(
         S2_MSIL2A,
         trigger_filename,
     )
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
     return output_name
@@ -954,7 +956,7 @@ def TRIGGER_YAML_ERROR_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger_error.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -962,10 +964,103 @@ def TRIGGER_YAML_ERROR_FILE_FILLED(
         S2_MSIL2A,
         trigger_filename,
     )
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
     return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_BAD_OPEN_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger_bad_open.yaml"
+    data, used_output_dir = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+    )
+    output_name = os.path.join(used_output_dir, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger_not_accepted_open.yaml"
+    data, used_output_dir = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+    )
+    output_name = os.path.join(used_output_dir, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger_not_accepted_open_dtree.yaml"
+    data, used_output_dir = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+    )
+    output_name = os.path.join(used_output_dir, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_RELATIVE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger.yaml"
+    data, used_output_dir = FILL_YAML(
+        EMBEDED_TEST_DATA_FOLDER,
+        FOLDER_WITH_CONFIGS,
+        FOLDER_WITH_LOGGING_CONFIGS,
+        OUTPUT_DIR,
+        S2_MSIL2A,
+        trigger_filename,
+        relative=True,
+    )
+    output_name = os.path.join(used_output_dir, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+    return output_name, used_output_dir
 
 
 def FILL_YAML(
@@ -975,27 +1070,53 @@ def FILL_YAML(
     OUTPUT_DIR,
     S2_MSIL2A,
     trigger_filename,
+    relative=False,
 ):
+    used_output_dir = os.path.join(OUTPUT_DIR, os.path.splitext(os.path.basename(trigger_filename))[0])
+    os.makedirs(used_output_dir, exist_ok=True)
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
-    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
-    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
-    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
-    data["breakpoints"]["folder"] = os.path.join(
-        OUTPUT_DIR,
-        data["breakpoints"]["folder"],
-    )
+    if not relative:
+        data["general_configuration"]["dask__export_graphs"] = os.path.join(used_output_dir, "graphs")
+        data["I/O"]["output_products"][0]["path"] = os.path.join(
+            used_output_dir,
+            data["I/O"]["output_products"][0]["path"],
+        )
+        data["I/O"]["output_products"][1]["path"] = os.path.join(
+            used_output_dir,
+            data["I/O"]["output_products"][1]["path"],
+        )
+        data["breakpoints"]["folder"] = os.path.join(
+            used_output_dir,
+            data["breakpoints"]["folder"],
+        )
+    else:
+        data["general_configuration"]["dask__export_graphs"] = os.path.join(".", "graphs")
+        data["I/O"]["output_products"][0]["path"] = os.path.join(".", data["I/O"]["output_products"][0]["path"])
+        data["I/O"]["output_products"][1]["path"] = os.path.join(".", data["I/O"]["output_products"][1]["path"])
+        data["breakpoints"]["folder"] = os.path.join(
+            ".",
+            data["breakpoints"]["folder"],
+        )
+
     # data["dask_context"] = {
     #    "cluster_type": "local",
     #    "cluster_config": {"processes": True},
     #    "client_config": {},
     # }
-    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
-    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    if relative:
+        data["config"][0] = "./eopf.toml"
+        data["logging"][0] = "./eopf.json"
+        shutil.copy(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"), used_output_dir)
+        shutil.copy(os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json"), used_output_dir)
+    else:
+        data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+        data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
-    return data
+    return data, used_output_dir
 
 
 @pytest.fixture
@@ -1007,7 +1128,7 @@ def TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger_error.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -1016,7 +1137,7 @@ def TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED(
         trigger_filename,
     )
     data["general_configuration"]["triggering__error_policy"] = "BEST_EFFORT"
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
     return output_name
@@ -1031,7 +1152,7 @@ def TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger_error.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -1040,7 +1161,7 @@ def TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED(
         trigger_filename,
     )
     data["general_configuration"]["triggering__error_policy"] = "FAIL_ON_CRITICAL"
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
 
@@ -1056,7 +1177,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -1068,7 +1189,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     data["I/O"]["input_products"][0]["store_params"] = {"regex": "S2*_MSIL2A*.SAFE", "multiplicity": "exactly_one"}
     data["I/O"]["input_products"][0]["store_type"] = "safe"
     data["I/O"]["input_products"][0]["type"] = "regex"
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
 
@@ -1084,7 +1205,7 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -1094,18 +1215,18 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     )
     data["general_configuration"]["triggering__use_datatree"] = True
     data["general_configuration"]["triggering__validate_run"] = True
-    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(used_output_dir, "graphs")
     data["general_configuration"]["triggering__use_default_filename"] = True
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
-    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][0]["path"] = os.path.join(used_output_dir, data["I/O"]["output_products"][0]["path"])
     data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
-    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(used_output_dir, data["I/O"]["output_products"][1]["path"])
     data["I/O"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["breakpoints"]["folder"] = os.path.join(
-        OUTPUT_DIR,
+        used_output_dir,
         data["breakpoints"]["folder"] + "_datatree",
     )
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
     return output_name
@@ -1120,7 +1241,7 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
     S2_MSIL2A,
 ):
     trigger_filename = "trigger_container.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -1129,10 +1250,10 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
         trigger_filename,
     )
     data["breakpoints"]["folder"] = os.path.join(
-        OUTPUT_DIR,
+        used_output_dir,
         data["breakpoints"]["folder"] + "_container",
     )
-    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
 
@@ -1147,7 +1268,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     OUTPUT_DIR,
 ):
     trigger_filename = "trigger.yaml"
-    data = FILL_YAML(
+    data, used_output_dir = FILL_YAML(
         EMBEDED_TEST_DATA_FOLDER,
         FOLDER_WITH_CONFIGS,
         FOLDER_WITH_LOGGING_CONFIGS,
@@ -1162,12 +1283,12 @@ def TRIGGER_YAML_S3_FILE_FILLED(
         "path"
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
     data["breakpoints"]["folder"] = os.path.join(
-        OUTPUT_DIR,
+        used_output_dir,
         data["breakpoints"]["folder"],
     )
     data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
     data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
-    output_name = os.path.join(OUTPUT_DIR, "triggers3.yaml")
+    output_name = os.path.join(used_output_dir, "triggers3.yaml")
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
 
@@ -1314,28 +1435,176 @@ def dask_gateway_context(
 @pytest.fixture
 def fake_quality_product():
     product = init_product("test")
-    product.product_type = "FAKEONE"
-    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = "FAKEONE"
+    product["measurements/radiance/oa01_radiance"] = dask.array.ones((1000, 1000), (250, 250)) * 2048
     product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
     product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
-    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    # need to set it to data to make the exact comparison
+    product["measurements/radiance/oa01_radiance"].data.attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].data.attrs["short_name"] = "oa01_radiance"
+    product["measurements/radiance/oa01_radiance"].data.attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"] = dask.array.ones((1000, 1000), (250, 250)) * 2048
     product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
     product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
-    product["measurements/empty"] = dask.array.random.random((10, 10), (10, 10)) * 2048
-    product["measurements/empty"].attrs["long_name"] = "truc"
-    product["measurements/empty"].attrs["short_name"] = "truc"
-    product["measurements/empty"].attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"].data.attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].data.attrs["short_name"] = "oa02_radiance"
+    product["measurements/radiance/oa02_radiance"].data.attrs["dtype"] = "truc"
+    product["measurements/empty_group/empty"] = dask.array.ones((10, 10), (10, 10)) * 2048
+    product["measurements/empty_group/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["dtype"] = "truc"
+    product["measurements/empty_group/empty"].data.attrs["long_name"] = "truc"
+    product["measurements/empty_group/empty"].data.attrs["short_name"] = "truc"
+    product["measurements/empty_group/empty"].data.attrs["dtype"] = "truc"
 
     product.short_names = {
         "oa01_radiance": "measurements/radiance/oa01_radiance",
         "oa02_radiance": "measurements/radiance/oa02_radiance",
     }
+    product.attrs["other_metadata"].update(
+        {
+            "radiance_coeff": 2.03,
+            "absolute_orbit_number": 12,
+            "datatake_type": "INS-NOBS",
+        },
+    )
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
+            "mission": "copernicus",
+            "platform": "sentinel-3A",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKEONE",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
+    product.attrs["other_metadata"]["integration_time"] = {}
+    for b in (
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+    ):
+        product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
+    print("in fixture !!!")
+    print(repr(product))
+    return product
+
+
+@pytest.fixture
+def fake_quality_datatree():
+    product = DataTree(name="test")
+    product.product_type = "FAKEONE"
+    product["measurements"] = DataTree(name="measurements")
+    product["measurements/radiance"] = DataTree(name="radiance")
+    product["measurements/radiance/oa01_radiance"] = DataArray(dask.array.ones((1000, 1000), (250, 250)) * 2048)
+    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
+    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
+    product["measurements/radiance/oa02_radiance"] = DataArray(dask.array.ones((1000, 1000), (250, 250)) * 2048)
+    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
+    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
+    product["measurements/empty_group/empty"] = DataArray(dask.array.ones((10, 10), (10, 10)) * 2048)
+    product["measurements/empty_group/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty_group/empty"].attrs["dtype"] = "truc"
+
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
         "absolute_orbit_number": 12,
         "datatake_type": "INS-NOBS",
+        "eopf_category": "eoproduct",
     }
     product.attrs["stac_discovery"] = {
         "type": "Feature",
@@ -1413,21 +1682,21 @@ def fake_quality_product():
     product.attrs["processing_history"] = {
         "Level-1 Product": [
             {
-                "processor": "L1.2 processor",
-                "version": "2.2",
-                "facility": "ESA-ESRIN",
-                "time": "2022-06-14T13:15:43.459284Z",
-                "inputs": ["SXX_L1-1.SAFE"],
-                "outputs": ["SXX_L1-2.SAFE"],
-                "adfs": ["ADF_L1.SAFE"],
-            },
-            {
                 "processor": "L1.1 processor",
                 "version": "2.2",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:10:43.459284Z",
                 "inputs": ["SXX_L0.SAFE"],
                 "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
                 "adfs": ["ADF_L1.SAFE"],
             },
         ],
@@ -1443,7 +1712,8 @@ def fake_quality_product():
             },
         ],
     }
-
+    print("in fixture datatree !!!")
+    print(repr(product))
     return product
 
 

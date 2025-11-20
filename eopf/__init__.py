@@ -14,18 +14,19 @@
 # limitations under the License.
 """Earth Observation Platform Core Python Modules"""
 
-__version__ = "2.6.3"
+__version__ = "2.6.4"
 
-from .common import OpeningMode
-from .config import EOConfiguration
-from .logging import EOLogging
-from .product.eo_container import EOContainer
-from .product.eo_group import EOGroup
-from .product.eo_product import EOProduct
-from .product.eo_variable import EOVariable
-from .store.convert import convert
-from .store.safe import EOSafeStore
-from .store.zarr import EOZarrStore
+from eopf.common import OpeningMode
+from eopf.common.file_utils import AnyPath
+from eopf.config import EOConfiguration
+from eopf.logging import EOLogging
+from eopf.product.eo_container import EOContainer
+from eopf.product.eo_group import EOGroup
+from eopf.product.eo_product import EOProduct
+from eopf.product.eo_variable import EOVariable
+from eopf.store.convert import convert
+from eopf.store.safe import EOSafeStore
+from eopf.store.zarr import EOZarrStore
 
 # More features to be imported and listed here
 __all__ = [
@@ -40,4 +41,5 @@ __all__ = [
     "EOConfiguration",
     "EOLogging",
     "OpeningMode",
+    "AnyPath",
 ]

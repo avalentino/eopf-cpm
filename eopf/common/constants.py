@@ -85,7 +85,10 @@ class OpeningMode(Enum):
         if isinstance(value, OpeningMode):
             return value
         if isinstance(value, str):
-            return OpeningMode.from_standard_str_mode(value)
+            try:
+                return OpeningMode[value]
+            except KeyError:
+                return OpeningMode.from_standard_str_mode(value)
         raise NotImplementedError(f"Construction of OpeningMode from {type(value)} is not implemented")
 
     @classmethod
@@ -130,7 +133,7 @@ class ProductType(Enum):
     S02MSIL2A = "S02MSIL2A"
     S03AHRL1B = "S03AHRL1B"
     S03AHRL2H = "S03AHRL2H"
-    S03ALTL0_ = "S03ALTL0_"
+    S03SRAL0_ = "S03SRAL0_"
     S03MWRL0_ = "S03MWRL0_"
     S03OLCEFR = "S03OLCEFR"
     S03OLCERR = "S03OLCERR"
@@ -170,6 +173,7 @@ class Style:
             )
 
 
+# EO Variables attributes
 VALID_MIN = "valid_min"
 VALID_MAX = "valid_max"
 FILL_VALUE = "fill_value"
@@ -193,12 +197,15 @@ TARGET_DTYPE = "eopf_target_dtype"
 EOV_IS_SCALED = "eopf_is_scaled"
 EOV_IS_MASKED = "eopf_is_masked"
 ZARR_EOV_ATTRS = "_eopf_attrs"
+
+# EOProduct/EOContainer
 EOPF_CATEGORY_ATTR = "eopf_category"
 EOPRODUCT_CATEGORY = "eoproduct"
 EOCONTAINER_CATEGORY = "eocontainer"
 UNKNOWN_CATEGORY = "unknown"
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
+# Path constants
 EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
 EOPF_CPM_DEFAULT_CONFIG_FILE = EOPF_CPM_PATH / "config" / "default" / "eopf.toml"
 EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"

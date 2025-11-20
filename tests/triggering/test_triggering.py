@@ -14,12 +14,15 @@
 # limitations under the License.
 import json
 import os
+import traceback
 from unittest import mock
 
 import pytest
 import yaml
+from click.testing import CliRunner
 
 from eopf import EOZarrStore
+from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -132,11 +135,13 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
 
 @pytest.mark.unit
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
+    EOTemporaryFolder.clear(gc_collect=True)
     with open(TRIGGER_YAML_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data = run_runner_data(data)
-    assert EOTemporaryFolder in EOTemporaryFolder._instances
+    # Temporary should be cleared at the end
+    assert EOTemporaryFolder not in EOTemporaryFolder._instances
     temp_dir = EOTemporaryFolder().get().copy()
     assert temp_dir.exists()
 
@@ -275,3 +280,38 @@ def run_runner_data(yaml_data):
     outputs_product.rm(recursive=True)
 
     return yaml_data
+
+
+@pytest.mark.unit
+def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_BAD_OPEN_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert r.exit_code == 1
+
+
+@pytest.mark.unit
+def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert "not allowed by store" in r.output
+    assert r.exit_code == 1
+
+
+@pytest.mark.unit
+def test_trigger_not_accepted_dtree_mode(TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert "not allowed by datatree" in r.output
+    assert r.exit_code == 1

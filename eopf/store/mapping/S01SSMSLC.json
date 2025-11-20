@@ -316,7 +316,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set line to which this geolocation grid point applies",
-                        "dtype": "<u4",
+                        "dtype": "<i4",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -336,7 +336,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
-                        "dtype": "<u4",
+                        "dtype": "<i4",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -991,27 +991,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
-                "target_path": "coords:noise_range_{{product_name}}:azimuth_time",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[ns]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
                 "target_path": "coords:noise_range_{{product_name}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
@@ -1033,28 +1012,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
-                "target_path": "coords:noise_range_{{product_name}}:pixel",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                        "dtype": "<i4",
-                        "dimensions": "azimuth_time slant_range_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
                 "target_path": "coords:noise_range_{{product_name}}:pixel",
                 "accessor_id": "xmlsinglefile",
@@ -1077,8 +1034,8 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
-                "target_path": "coords:noise_range_{{product_name}}:pixel",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
+                "target_path": "coords:noise_range_{{product_name}}:line",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1088,56 +1045,10 @@
                     "attributes": {
                         "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
                         "dtype": "<i4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
-                "target_path": "coords:noise_range_{{product_name}}:pixel",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                        "dtype": "<i4",
-                        "dimensions": "azimuth_time slant_range_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseLut",
-                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-                },
-                "coords_namespace": "noise_range_{{product_name}}",
-                "transform": {
-                    "attributes": {
-                        "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
-                        "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
+                        "azimuth_time"
                     ]
                 }
             }
@@ -1320,96 +1231,64 @@
             }
         },
         {
-            "source_path": "annotation/calibration/calibration-s1*001.xml:calibrationVectorList/calibrationVector#azimuthTime",
-            "target_path": "coords:calibration:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time at which calibration vector applies",
-                    "dtype": "<M8[ns]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#azimuthTime",
+                "target_path": "coords:calibration_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/calibration-s1*001.xml:calibrationVectorList/calibrationVector#line",
-            "target_path": "coords:calibration:line",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "image line at which the calibration vector applies",
-                    "dtype": "<u4",
-                    "dimensions": "azimuth_time"
-                },
-                "dimensions": [
-                    "azimuth_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/calibration-s1*001.xml:calibrationVectorList/calibrationVector[1]#pixel",
-            "target_path": "coords:calibration:pixel",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time at which calibration vector applies",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
+                    },
                     "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#line",
+                "target_path": "coords:calibration_{{product_name}}:line",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image line at which the calibration vector applies",
+                        "dtype": "<i4",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#pixel",
+                "target_path": "coords:calibration_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
+                        "dtype": "<i4",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
                         "slant_range_time"
                     ]
-                },
-                "attributes": {
-                    "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
-                    "dtype": "<u4",
-                    "dimensions": "slant_range_time"
-                },
-                "dimensions": [
-                    "slant_range_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/calibration-s1*001.xml:calibrationVectorList/calibrationVector[1]#pixel",
-            "target_path": "coords:calibration:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
-                    "dimensions": [
-                        "slant_range_time"
-                    ]
-                },
-                "scale": {
-                    "basepath": "@#copy{'map':'<URL>'}#@",
-                    "relpath": "@#find{'product_url': '<URL>','pattern':'annotation/s1.*001\\.xml'}#@",
-                    "spacing": "imageInformation/rangePixelSpacing",
-                    "n_lines": "imageInformation/numberOfLines"
-                },
-                "attributes": {
-                    "dtype": "<f8",
-                    "dimensions": "slant_range_time"
-                },
-                "dimensions": [
-                    "slant_range_time"
-                ]
+                }
             }
         },
         {
@@ -1420,7 +1299,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "calibration",
+                "coords_namespace": "calibration_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "digital number calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
@@ -1442,7 +1321,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "calibration",
+                "coords_namespace": "calibration_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "gamma calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
@@ -1464,7 +1343,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "calibration",
+                "coords_namespace": "calibration_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "sigma nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
@@ -1486,7 +1365,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "calibration",
+                "coords_namespace": "calibration_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "beta nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",

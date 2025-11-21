@@ -93,4 +93,4 @@ class L0GenericSafeFinalize(EOSafeFinalize):
             metadata mappings
         :param eop_kwargs: Additional keyword arguments
         """
-        pass
+        return None

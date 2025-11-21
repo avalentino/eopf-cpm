@@ -21,6 +21,7 @@ import dask.config
 import pytest
 import yaml
 from hypothesis import HealthCheck, settings
+from numcodecs import Blosc
 from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration, EOContainer, EOLogging
@@ -33,6 +34,7 @@ from eopf.dask_utils import (
 )
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
+from eopf.store.zarr import compressor_cstr, compressor_repr
 
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH,
@@ -55,6 +57,7 @@ TRIGGER_TEMPLATE_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "triggering", "ex
 
 os.environ["EOPF_ROOT"] = os.path.join(PARENT_DATA_PATH, "eopf")
 os.environ["EOPF_CONFIG"] = os.path.join(EMBEDED_TEST_DATA_PATH, "config")
+yaml.add_constructor("!ZarrCompressor", compressor_cstr)
 
 
 def pytest_addoption(parser):
@@ -1072,6 +1075,9 @@ def FILL_YAML(
     trigger_filename,
     relative=False,
 ):
+    yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
+    yaml.Dumper.add_representer(Blosc, compressor_repr)
+    yaml.SafeDumper.add_representer(Blosc, compressor_repr)
     used_output_dir = os.path.join(OUTPUT_DIR, os.path.splitext(os.path.basename(trigger_filename))[0])
     os.makedirs(used_output_dir, exist_ok=True)
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)

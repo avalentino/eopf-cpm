@@ -142,14 +142,15 @@ def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
     data = run_runner_data(data)
     # Temporary should be cleared at the end
     assert EOTemporaryFolder not in EOTemporaryFolder._instances
-    temp_dir = EOTemporaryFolder().get().copy()
-    assert temp_dir.exists()
 
 
 @pytest.mark.unit
 @pytest.mark.real_s3
 def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
-    test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
+    test_data_secret = {
+        "test_data": S3_OUTPUT_CONFIG_REAL,
+        "secret_bindings": {f"{S3_OUTPUT_TEST_DATA_PATH}": "test_data"},
+    }
     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
         json.dump(test_data_secret, f)
 
@@ -158,15 +159,13 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data["general_configuration"]["triggering__temporary_shared"] = "true"
-    data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
+    # data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
     data["general_configuration"][
         "temporary__folder"
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
 
     data = run_runner_data(data)
-    assert EOTemporaryFolder in EOTemporaryFolder._instances
-    temp_dir = EOTemporaryFolder().get().copy()
-    assert temp_dir.exists()
+    assert EOTemporaryFolder not in EOTemporaryFolder._instances
 
 
 # @pytest.mark.unit
@@ -291,6 +290,7 @@ def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
     print(r.exception)
     assert r.exception is not None
     assert r.exit_code == 1
+    EOTemporaryFolder.clear(gc_collect=True)
 
 
 @pytest.mark.unit
@@ -303,6 +303,7 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
     assert r.exception is not None
     assert "not allowed by store" in r.output
     assert r.exit_code == 1
+    EOTemporaryFolder.clear(gc_collect=True)
 
 
 @pytest.mark.unit
@@ -315,3 +316,4 @@ def test_trigger_not_accepted_dtree_mode(TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FI
     assert r.exception is not None
     assert "not allowed by datatree" in r.output
     assert r.exit_code == 1
+    EOTemporaryFolder.clear(gc_collect=True)

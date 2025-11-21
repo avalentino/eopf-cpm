@@ -139,6 +139,16 @@ class AnyPath:
         **kwargs: dict[str, Any],
     ) -> None:
         if protocol == "s3":
+            if "key" not in kwargs:
+                # Try to get credentials from bindings
+                from eopf import EOConfiguration
+
+                if (new_secret := EOConfiguration().resolve_secret(path)) is not None:
+                    credentials: dict[str, Any] = EOConfiguration().secrets(new_secret)
+                else:
+                    credentials = {}
+                # Merge credentials into kwargs
+                kwargs.update(credentials)
             self._fs = s3fs.S3FileSystem(**kwargs)
 
         elif protocol == "reference":

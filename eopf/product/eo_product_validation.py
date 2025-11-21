@@ -75,7 +75,7 @@ from eopf.product.eo_variable import EOVariable
 
 EOConfiguration().register_requested_parameter(
     name="model__folder",
-    default_value=os.path.join(EOPF_CPM_PATH.path, "product", "models"),
+    default_value=os.path.join(EOPF_CPM_PATH, "product", "models"),
     param_is_optional=True,
     description="path to the folder where pydantic models are stored",
 )

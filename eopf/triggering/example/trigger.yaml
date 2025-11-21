@@ -173,7 +173,11 @@ I/O:
       opening_mode: "CREATE_OVERWRITE"
       type: folder
       store_type: zarr
-      store_params: { }
+      store_params:
+        compressor: !ZarrCompressor
+          cname: "zstd"
+          clevel: 3
+          shuffle: 2
 # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
 dask_context: # Optional
   # on of ClusterType

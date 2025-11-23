@@ -61,7 +61,7 @@ workflow:
         - "/measurements/image/oa09_radiance"
         - "/measurements/image/oa10_radiance"
       dest_path: "/measurements/variable"
-I/O:
+io:
   input_products:
     - id: OLCI
       path: input.SAFE

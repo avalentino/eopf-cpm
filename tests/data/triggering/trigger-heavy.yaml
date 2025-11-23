@@ -39,7 +39,7 @@ workflow:
       in: output
     outputs:
       out: outputs
-I/O:
+io:
   output_products:
     - id: output
       path: output.zarr

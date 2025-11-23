@@ -159,7 +159,7 @@ def convert(
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)
-        mode: str = target_store_kwargs.get("mode", "w+")
+        mode: str = target_store_kwargs.get("mode", "w")
         target_store.open(mode=mode)
         target_store[product_name] = eop
         target_store.close()

@@ -62,7 +62,7 @@ class OpeningMode(Enum):
     """
 
     CREATE = OpeningInfo("w")
-    CREATE_OVERWRITE = OpeningInfo("w+")
+    CREATE_OVERWRITE = OpeningInfo("w")
     CREATE_NO_OVERWRITE = OpeningInfo("w-")
     OPEN = OpeningInfo("r")
     UPDATE = OpeningInfo("r+")

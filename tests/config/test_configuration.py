@@ -123,6 +123,7 @@ def test_load_secrets(clean_conf, SECRET_CONF_FILE):
             "endpoint_url": "<URL>",
             "region_name": "<REGION>",
         },
+        "s3_additional_kwargs": {"StorageClass": "EXPRESS_ONEZONE"},
     }
     assert config.resolve_secret("s3://common/somestuff") == "common"
     assert config.resolve_secret("s3://somestuff") is None

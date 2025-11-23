@@ -26,6 +26,7 @@ from abc import ABC
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from typing import Any, Generator, List, Optional, Union
+from warnings import warn
 
 import dask.config
 from dotenv import load_dotenv
@@ -39,28 +40,26 @@ from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_helpers import is_worker_reachable
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
-from eopf.triggering.general_utils import EOProcessParser
 from eopf.triggering.interfaces import (
     EOBreakPointParserResult,
     EOExternalModuleImportParserResult,
     EOIOParserResult,
     EOQCTriggeringConf,
 )
-from eopf.triggering.parsers.breakpoint_parser import EOBreakPointParser
-from eopf.triggering.parsers.config_parser import EOConfigConfParser
-from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
-from eopf.triggering.parsers.env_vars_parser import EOEnvVarsParser
-from eopf.triggering.parsers.external_module_import_parser import (
-    EOExternalModuleImportParser,
+from eopf.triggering.parsers import (
+    BreakPointSection,
+    ConfigFilesSection,
+    DaskContextSection,
+    EnvVarsSection,
+    EOIOSection,
+    ExternalModulesSection,
+    GeneralConfigurationSection,
+    LoggingFilesSection,
+    QualityControlSection,
+    SecretSection,
+    WorkflowSection,
+    load_section,
 )
-from eopf.triggering.parsers.general_configuration_parser import (
-    EOGeneralConfigurationParser,
-)
-from eopf.triggering.parsers.io_parser import EOIOParser
-from eopf.triggering.parsers.logging_parser import EOLoggingConfParser
-from eopf.triggering.parsers.qualitycontrol_parser import EOQualityControlParser
-from eopf.triggering.parsers.secrets_parser import EOSecretConfParser
-from eopf.triggering.parsers.workflow_parser import EOTriggerWorkflowParser
 from eopf.triggering.workflow import EOProcessorWorkFlow
 
 EOConfiguration().register_requested_parameter(
@@ -298,10 +297,13 @@ class EORunner(ABC):
         tuple:
             All component corresponding to the metadata
         """
+        # Path the I/O
+        if "I/O" in payload:
+            warn("Use io instead of I/O", DeprecationWarning)
+            payload["io"] = payload.pop("I/O")
 
         # First search for dotenv in payload
-        result = EOProcessParser(EOEnvVarsParser).parse(payload)
-        dotenvs = result["dotenv"]
+        dotenvs = load_section(payload, EnvVarsSection).dotenv
         for a in dotenvs:
             a.make_absolute()
         self._load_dotenvs(dotenvs)
@@ -312,30 +314,24 @@ class EORunner(ABC):
         EOConfiguration().clear_loaded_configurations()
 
         # load the config
-        result = EOProcessParser(EOConfigConfParser).parse(payload)
-        config = result["config"]
+        config = load_section(payload, ConfigFilesSection).config
         # register the provided configuration files
         for conf in config:
             EOConfiguration().load_file(conf.make_absolute().path)
         # secrets
-        result = EOProcessParser(EOSecretConfParser).parse(payload)
-        secret_files = result["secret"]
+        secret_files = load_section(payload, SecretSection).secret
         # register the provided secret files
         for sec in secret_files:
             EOConfiguration().load_secret_file(sec.make_absolute().path)
         # load the general config
-        result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
-        general_config = result["general_configuration"]
-        for d in general_config:
-            # register the dict
-            EOConfiguration().load_dict(d)
+        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
+        EOConfiguration().load_dict(general_config)
 
         # basic config ?
         if EOConfiguration().get("triggering__use_basic_logging", False):
             EOLogging.setup_basic_config()
         # then load the logging
-        result = EOProcessParser(EOLoggingConfParser).parse(payload)
-        logging_config = result["logging"]
+        logging_config = load_section(payload, LoggingFilesSection).logging
         if EOConfiguration().get("triggering__load_default_logging", default=False):
             EOLogging().enable_default_conf()
         # register the provided logging_config
@@ -345,28 +341,22 @@ class EORunner(ABC):
                 log_conf.make_absolute().path,
             )
         # Additional imports
-        additional_imported_modules: List[EOExternalModuleImportParserResult] = EOProcessParser(
-            EOExternalModuleImportParser,
-        ).parse(payload)["external_modules"]
+        additional_imported_modules: List[EOExternalModuleImportParserResult] = load_section(
+            payload,
+            ExternalModulesSection,
+        ).external_modules
         self.import_external_modules([a.make_absolute() for a in additional_imported_modules])
         # Breakpoint activation
-        result = EOProcessParser(EOBreakPointParser).parse(payload)
-        breakpoints = result["breakpoints"]
+        breakpoints = load_section(payload, BreakPointSection).breakpoints
         EORunner.activate_breakpoints(breakpoints)
         # Load the other elements ( breakpoints, workflow, I/O)
-        parsers = (
-            EOTriggerWorkflowParser,
-            EOIOParser,
-            EODaskContextParser,
-            EOQualityControlParser,
-        )
-        result = EOProcessParser(*parsers).parse(payload)
-        # Worflow stuff
-        dask_context = result["dask_context"]
-        io_config = result["I/O"].make_absolute()
 
-        processing_workflow = result["workflow"]
-        eoqc_config = result["eoqc"]
+        # Worflow stuff
+        dask_context = load_section(payload, DaskContextSection).dask_context
+        io_config = load_section(payload, EOIOSection).io
+
+        processing_workflow = load_section(payload, WorkflowSection).workflow
+        eoqc_config = load_section(payload, QualityControlSection).eoqc
 
         return ParsersResults(
             breakpoints=breakpoints,

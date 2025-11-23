@@ -122,8 +122,8 @@ workflow:
       shape:
         - 500
         - 400
-# > I/O section describe all I/O parameters
-I/O:
+# > io section describe all I/O parameters, I/O kept for compatibility
+io:
   # input products descriptions and access parameters
   input_products:
     - id: OLCI

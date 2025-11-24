@@ -180,9 +180,7 @@ def _init_args(
     eopf_config = EOConfiguration()
 
     if mask_and_scale is None:
-        mask_and_scale = eopf_config.get("product__mask_and_scale")
-        if mask_and_scale is None:
-            mask_and_scale = False
+        mask_and_scale = bool(eopf_config.get("product__mask_and_scale"))
 
     if source_store_kwargs is None:
         source_store_kwargs = {}

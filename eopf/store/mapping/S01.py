@@ -1,16 +1,18 @@
 import copy
 import glob
+import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
-from xml.etree import ElementTree
 
 import numpy as np
 import pandas as pd
 import xmlschema
+from defusedxml.ElementTree import fromstring, tostring
 from pydantic import alias_generators
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
-from eopf.store.mapping_manager import EOPFAbstractMappingManager
+from eopf.common.temp_utils import EOLocalTemporaryFolder
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPreprocess
 from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
@@ -64,7 +66,7 @@ def parse_tag(
     schema = xmlschema.XMLSchema(schema_path)
     if hasattr(xml_fp, "seek"):
         xml_fp.seek(0)
-    xml_tree = ElementTree.parse(xml_fp)
+    xml_tree = ET.parse(xml_fp)
     tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
     return tag_dict
 
@@ -712,3 +714,172 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
 
         return container_data
+
+
+class S01SL0_SafePreprocess(EOPreprocess):
+
+    def __init__(self) -> None:
+
+        XML_NAMESPACES = {
+            "sdf": "http://www.gael.fr/2004/12/drb/sdf",
+            "xs": "http://www.w3.org/2001/XMLSchema",
+            "safe": "http://www.esa.int/safe/sentinel/1.1",
+            "s0": "http://www.esa.int/safe/sentinel-1.0",
+            "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
+            "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
+            "xfdu": "urn:ccsds:schema:xfdu:1",
+            "gml": "http://www.opengis.net/gml",
+            "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
+            "xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        }
+        # update namespaces
+        self._ET = ET
+        for ns, path in XML_NAMESPACES.items():
+            self._ET.register_namespace(ns, path)
+
+    def _merge_data(self, merged_root: ET.Element, source_root: ET.Element) -> None:
+        """Duplicate the entire xmlData block for general product information.
+
+        This function creates a complete copy of the xmlData block from the source
+        manifest and appends it to the generalProductInformation metadataWrap.
+
+        Args:
+            merged_root: Root element of the merged manifest
+            source_root: Root element of the source manifest
+
+        Note:
+            Modifies merged_root in place by adding complete xmlData blocks
+
+        <xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1">
+        <metadataSection>
+            <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+                <metadataWrap mimeType="text/xml" vocabularyName="SAFE">
+                    <xmlData>
+        """
+
+        for bloc_path, children_name in [
+            (".//metadataObject[@ID='generalProductInformation']/metadataWrap", "xmlData"),
+            (".//metadataObject[@ID='processing']/metadataWrap", "xmlData"),
+            (".//metadataObject[@ID='measurementQualityInformation']/metadataWrap", "xmlData"),
+            ("./dataObjectSection", "dataObject"),
+        ]:
+            # Find the metadataWrap for generalProductInformation in merged manifest
+            merged_bloc = merged_root.find(bloc_path)
+            # Find the xmlData in source manifest
+            source_bloc_children = source_root.findall(f"{bloc_path}/{children_name}")
+
+            if merged_bloc and source_bloc_children:
+                for source_bloc_child in source_bloc_children:
+                    merged_bloc.append(source_bloc_child)
+
+    def _merge_manifests(self, manifests: List[ET.ElementTree]) -> ET.ElementTree:
+        """Merge multiple Sentinel-1 IW manifest files into a single one.
+
+        This function combines multiple Sentinel-1 IW (Interferometric Wide swath) manifest files,
+        typically representing different polarizations (e.g., HH, HV, VH, VV), into a unified
+        manifest by duplicating entire xmlData blocks for each polarization.
+
+        The merging strategy:
+        - Uses the first manifest as the base structure
+        - Duplicates complete xmlData blocks from additional manifests
+        - Combines data objects from all manifests into shared sections
+        - Preserves original IDs by working with complete xmlData duplications
+
+        Args:
+            *manifests: Variable number of manifest files as ElementTree objects.
+                       First manifest is used as base, others are merged into it.
+
+        Returns:
+            ET.ElementTree: Merged manifest file as ElementTree containing
+                           all elements from all input manifests
+
+        Raises:
+            ValueError: If no manifests provided or manifests have incompatible structure
+        """
+        if not manifests:
+            raise ValueError("At least one manifest must be provided")
+
+        # if len(manifests) == 1:
+        #     return manifests[0]
+
+        # Create a deep copy of the first manifest as the base
+        merged = self._ET.ElementTree(fromstring(tostring(manifests[0].getroot())))
+        merged_root = merged.getroot()
+
+        # Process each additional manifest
+        for manifest in manifests[1:]:
+            manifest_root = manifest.getroot()
+
+            # Duplicate entire xmlData blocks for different metadata objects
+            if merged_root is None or manifest_root is None:
+                pass
+            else:
+                self._merge_data(merged_root, manifest_root)
+
+        return merged
+
+    def run(
+        self,
+        url: AnyPath,
+        **kwargs: Any,
+    ) -> AnyPath:
+        """
+
+        Parameters
+        ----------
+        url : AnyPath, path to the product on disc
+        kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        None
+        """
+        logger = EOLogging().get_logger("eopf.s01.l0.preprocessing")
+        logger.info(f"Pre-processing START of S01 L0 product {url.path}")
+
+        # make sure we have the product locally
+        self._tmp_download_dir = url.get()
+        if not url.islocal():
+            logger.info(f"Downloading {url.path} to {self._tmp_download_dir.path}")
+            # download the product locally if stored remote
+            self._tmp_download_dir = url.get(recursive=True)
+            logger.info("Downloading finished")
+        else:
+            self._tmp_download_dir = url
+
+        # copy the contents of the inputs in a temporary folder
+        # manifest are not copied since they need to be merged
+        manifest_paths: List[AnyPath] = list()
+        self._tmp_dir = EOLocalTemporaryFolder().get()
+        logger.info(f"Creating local copy of {url.path} to {self._tmp_dir.path}")
+        for elem_path in self._tmp_download_dir.glob("/**/*"):
+            # iterate over all downloaded products
+            if elem_path.path.endswith("manifest.safe"):
+                # manifest will not be moved directly
+                # they will be merged
+                manifest_paths.append(elem_path)
+            else:
+                # not manifest elements will be moved
+                elem_path._fs.copy(elem_path.path, self._tmp_dir.path, recursive=True)
+
+        logger.info("Manifest merging")
+        # run the manifest merge
+        # even if we have one manifest file, as the mapping xml paths use namespaces added by merge script
+        # retrieve the contents of all manifests
+        parsed_manifests: List[ET.ElementTree] = list()
+        for manifest_path in manifest_paths:
+            with manifest_path.open(mode="r") as manifest_fobj:
+                parsed_manifest = self._ET.parse(manifest_fobj)
+                parsed_manifests.append(parsed_manifest)  # type: ignore
+
+        # merge the manifests
+        merged_manifest = self._merge_manifests(parsed_manifests)
+
+        # write the merged manifest on disk
+        merged_manifest_path = self._tmp_dir / "manifest.safe"
+        with merged_manifest_path.open(mode="wb") as manifest_fobj:
+            merged_manifest.write(manifest_fobj)
+
+        # return the new working directory
+        logger.info(f"Pre-processing END of S01 L0 product {url.path}")
+        return self._tmp_dir

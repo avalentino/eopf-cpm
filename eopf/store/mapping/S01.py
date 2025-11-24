@@ -1,4 +1,5 @@
 import copy
+import datetime
 import glob
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
 from xml.etree import ElementTree
@@ -657,10 +658,13 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     burst_info["lines_per_burst"] * burst_idx,
                     burst_info["lines_per_burst"] * (burst_idx + 1),
                 )
+                stop = datetime.datetime.strptime(
+                    first_azimuth_time_burst, "%Y-%m-%dT%H:%M:%S.%f"
+                ) + datetime.timedelta(seconds=burst_info["lines_per_burst"] * burst_info["azimuth_time_interval"])
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,
+                    end=stop.isoformat(),
                     periods=burst_info["lines_per_burst"],
-                    freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
                 )
 
                 for var_name, var in product.measurements.items():

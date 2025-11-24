@@ -543,32 +543,43 @@ AllowedMultiplicity = Literal["exactly_one", "at_least_one", "more_than_one"]
 
 
 def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int) -> None:
+    """
+    Verify the multiplicity
+    Parameters
+    ----------
+    in_list
+    multiplicity
+
+    Returns
+    -------
+
+    """
     if multiplicity == "exactly_one":
         if len(in_list) != 1:
             raise ValueError(
                 f"List should have exactly one element, found : {len(in_list)}",
             )
         return
-    elif multiplicity == "at_least_one":
+    if multiplicity == "at_least_one":
         if len(in_list) == 0:
             raise ValueError("List should have at least one element, found 0")
         return
-    elif multiplicity == "more_than_one":
+    if multiplicity == "more_than_one":
         if len(in_list) < 2:
             raise ValueError(
                 "List should have more than one element",
             )
         return
-    elif isinstance(multiplicity, int):
+    if isinstance(multiplicity, int):
         number_of_res = int(multiplicity)
         if len(in_list) < number_of_res:
             raise ValueError(
                 f"List should at least {number_of_res} while only {len(in_list)}",
             )
-    else:
-        raise ValueError(
-            "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
-        )
+        return
+    raise ValueError(
+        "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
+    )
 
 
 def is_serializable(obj: object, method: str = "pickle") -> bool:

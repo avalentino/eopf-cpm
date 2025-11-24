@@ -96,7 +96,7 @@ def test_EOSafeStore_mask_and_scale(
     legacy_prod_path = AnyPath(legacy_product_url, **s3_config)
     assert legacy_prod_path.exists() is True
 
-    mf = EOPFMappingFactory(mapping_path=EOPF_CPM_PATH / "store/legacy_mapping")
+    mf = EOPFMappingFactory(mapping_path=AnyPath(EOPF_CPM_PATH) / "store/legacy_mapping")
     mm = EOPFMappingManager(mapping_factory=mf)
     ss = EOSafeStore(legacy_prod_path, mapping_manager=mm, mask_and_scale=mask_and_scale)
     eop = ss.load()
@@ -206,7 +206,7 @@ def test_EOZarrStore_mask_and_scale(
     tmp_dir_path = tmp_dir.name
     zarr_path = AnyPath.cast(tmp_dir_path) / "eopf.zarr"
 
-    mf = EOPFMappingFactory(mapping_path=EOPF_CPM_PATH / "store/legacy_mapping")
+    mf = EOPFMappingFactory(mapping_path=AnyPath(EOPF_CPM_PATH) / "store/legacy_mapping")
     mm = EOPFMappingManager(mapping_factory=mf)
     convert(legacy_prod_path, zarr_path, mask_and_scale=mask_and_scale, source_store_kwargs={"mapping_manager": mm})
 

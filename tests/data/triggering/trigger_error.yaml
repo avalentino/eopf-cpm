@@ -60,7 +60,7 @@ workflow:
       multi*: outputs
     parameters:
       exit_code: 1796
-I/O:
+io:
   input_products:
     - id: burst_1796
       path: 1796.zarr

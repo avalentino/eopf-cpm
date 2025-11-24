@@ -133,7 +133,7 @@ class S3TemporaryDirectory:
                 try:
                     loop = asyncio.new_event_loop()
                     asyncio.set_event_loop(loop)
-                    loop.run_until_complete(temp_dir._fs.rm(temp_dir.path, recursive=True))
+                    loop.run_until_complete(temp_dir.fs.rm(temp_dir.path, recursive=True))
                     loop.close()
                 except Exception:
                     warnings.warn(f"Secondary cleanup try failed for {temp_dir}")

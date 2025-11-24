@@ -15,12 +15,13 @@
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
+from eopf import AnyPath
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 
-TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/store/mapping_factory"
+TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
 
 
 @pytest.mark.unit

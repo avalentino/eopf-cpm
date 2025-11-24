@@ -23,9 +23,9 @@ import os
 import sys
 import time
 from abc import ABC
-from contextlib import contextmanager, nullcontext
+from contextlib import nullcontext
 from dataclasses import dataclass
-from typing import Any, Generator, List, Optional, Union
+from typing import Any, List, Optional, Union
 
 import dask.config
 from dotenv import load_dotenv
@@ -34,6 +34,7 @@ from eopf import EOConfiguration, __version__
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_helpers import is_worker_reachable
@@ -163,24 +164,6 @@ class ParsersResults:
     eoqc_config: Optional[EOQCTriggeringConf]
 
 
-@contextmanager
-def change_dir(destination: AnyPath) -> Generator[None, Any, None]:
-    """
-    Temporarily change the working directory if destination is local.
-    Automatically returns to the previous directory afterwards.
-    """
-    if destination.islocal():
-        prev_dir = os.getcwd()
-        try:
-            os.chdir(destination.path)
-            yield
-        finally:
-            os.chdir(prev_dir)
-    else:
-        # Remote path or no-op scenario
-        yield
-
-
 class EORunner(ABC):
     """EORunner class implement workflow execution from a given payload"""
 
@@ -208,7 +191,7 @@ class EORunner(ABC):
         payload_dir = AnyPath.cast(payload_file).dirname()
         working_dir = AnyPath.cast(working_dir) if working_dir is not None else payload_dir
         payload = file_utils.load_yaml_file(payload_file)
-        with change_dir(working_dir):
+        with change_working_dir(working_dir):
             self.run(payload)
 
     def run(self, payload: dict[str, Any]) -> None:

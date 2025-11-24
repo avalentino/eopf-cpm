@@ -1,6 +1,6 @@
 import copy
 import glob
-from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union, cast
+from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
 from xml.etree import ElementTree
 
 import numpy as np
@@ -129,41 +129,50 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def sanitize_quality_ground_range_coord(
-    group: EOContainer,
-    var_name: str,
+    eoc: EOContainer,
+    var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
-    var_name_group = cast(EOGroup, group[var_name])
-    pixel_indexes = var_name_group.data.coords["pixel"].isel(azimuth_time=0).values
-    range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
-    coords = {
-        "ground_range": ("ground_range", range_values),
-        "pixel": ("ground_range", pixel_indexes),
-    }
-    group[var_name] = EOVariable(
-        data=var_name_group.data.assign_coords(coords=coords),
-        attrs=var_name_group.attrs,
-    )
+    var = eoc[var_path]
+    if not isinstance(var, EOVariable):
+        raise TypeError(f"There is no EOVariable at path {var_path}")
+    else:
+        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+        range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
+        coords = {
+            "ground_range": ("ground_range", range_values),
+            "pixel": ("ground_range", pixel_indexes),
+        }
+        eoc[var_path] = EOVariable(
+            data=var.data.assign_coords(coords=coords),
+            attrs=var.attrs,
+        )
 
 
 def sanitize_quality_slant_range_coord(
-    group: EOContainer,
-    var_name: str,
+    eoc: EOContainer,
+    var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
-    var_name_group = cast(EOGroup, group[var_name])
-    pixel_indexes = var_name_group.data.coords["pixel"].isel(azimuth_time=0).values
-    range_values = np.array(
-        [additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"] for n in pixel_indexes],
-    )
-    coords = {
-        "slant_range_time": ("slant_range_time", range_values),
-        "pixel": ("slant_range_time", pixel_indexes),
-    }
-    group[var_name] = EOVariable(
-        data=var_name_group.data.assign_coords(coords=coords),
-        attrs=var_name_group.attrs,
-    )
+    var = eoc[var_path]
+    if not isinstance(var, EOVariable):
+        raise TypeError(f"There is no EOVariable at path {var_path}")
+    else:
+        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+        range_values = np.array(
+            [
+                additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"]
+                for n in pixel_indexes
+            ],
+        )
+        coords = {
+            "slant_range_time": ("slant_range_time", range_values),
+            "pixel": ("slant_range_time", pixel_indexes),
+        }
+        eoc[var_path] = EOVariable(
+            data=var.data.assign_coords(coords=coords),
+            attrs=var.attrs,
+        )
 
 
 def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:

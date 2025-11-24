@@ -26,6 +26,7 @@ import os.path
 import re
 import threading
 import zlib
+from contextlib import contextmanager
 from enum import Flag
 from queue import Queue
 from typing import (
@@ -44,6 +45,7 @@ from typing import (
 
 import cloudpickle
 
+from eopf import AnyPath
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
 
 T = TypeVar("T")
@@ -615,3 +617,22 @@ def is_serializable(obj: object, method: str = "pickle") -> bool:
 
     # Compare objects
     return obj == obj2
+
+
+@contextmanager
+def change_working_dir(destination: AnyPath | str) -> Generator[None, Any, None]:
+    """
+    Temporarily change the working directory if destination is local.
+    Automatically returns to the previous directory afterward.
+    """
+    destination = AnyPath.cast(destination)
+    if destination.islocal():
+        prev_dir = os.getcwd()
+        try:
+            os.chdir(destination.path)
+            yield
+        finally:
+            os.chdir(prev_dir)
+    else:
+        # Remote path or no-op scenario
+        yield

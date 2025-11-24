@@ -576,6 +576,7 @@ def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int)
             raise ValueError(
                 f"List should at least {number_of_res} while only {len(in_list)}",
             )
+        return
     raise ValueError(
         "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
     )

@@ -1,6 +1,6 @@
 import copy
 import glob
-from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union, cast
 from xml.etree import ElementTree
 
 import numpy as np
@@ -133,15 +133,16 @@ def sanitize_quality_ground_range_coord(
     var_name: str,
     additional_info: Dict[Any, Any],
 ) -> None:
-    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
+    var_name_group = cast(EOGroup, group[var_name])
+    pixel_indexes = var_name_group.data.coords["pixel"].isel(azimuth_time=0).values
     range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
     coords = {
         "ground_range": ("ground_range", range_values),
         "pixel": ("ground_range", pixel_indexes),
     }
     group[var_name] = EOVariable(
-        data=group[var_name].data.assign_coords(coords=coords),
-        attrs=group[var_name].attrs,
+        data=var_name_group.data.assign_coords(coords=coords),
+        attrs=var_name_group.attrs,
     )
 
 
@@ -150,7 +151,8 @@ def sanitize_quality_slant_range_coord(
     var_name: str,
     additional_info: Dict[Any, Any],
 ) -> None:
-    pixel_indexes = group[var_name].data.coords["pixel"].isel(azimuth_time=0).values
+    var_name_group = cast(EOGroup, group[var_name])
+    pixel_indexes = var_name_group.data.coords["pixel"].isel(azimuth_time=0).values
     range_values = np.array(
         [additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"] for n in pixel_indexes],
     )
@@ -159,8 +161,8 @@ def sanitize_quality_slant_range_coord(
         "pixel": ("slant_range_time", pixel_indexes),
     }
     group[var_name] = EOVariable(
-        data=group[var_name].data.assign_coords(coords=coords),
-        attrs=group[var_name].attrs,
+        data=var_name_group.data.assign_coords(coords=coords),
+        attrs=var_name_group.attrs,
     )
 
 

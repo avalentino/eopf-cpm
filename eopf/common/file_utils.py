@@ -288,6 +288,10 @@ class AnyPath:
         )
 
     @property
+    def fs(self) -> Any:
+        return self._fs
+
+    @property
     def original_url(self) -> str:
         """
         Get the original url this anyPath was created with
@@ -740,7 +744,7 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
 def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
     """Check if text is present in file at product/pattern location"""
     path = glob.glob(f"{product_path}/{pattern}")[0]
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf8") as f:
         return text in f.read()
 
 

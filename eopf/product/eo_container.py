@@ -380,6 +380,9 @@ class EOContainer(EOObject):
             other.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            ignore_string_type_changes=True,
+            ignore_numeric_type_changes=True,
+            exclude_paths=["root['processing_history']"],
         ):  # True when DeepDiff returns not empty dict
             return False
 

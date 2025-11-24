@@ -21,16 +21,20 @@ Utility functions iteration, dict search etc
 """
 
 import ast
+import copy
 import json
 import os.path
 import re
 import threading
 import zlib
 from enum import Flag
+from hashlib import md5
+from json import dumps
 from queue import Queue
 from typing import (
     Any,
     Callable,
+    Dict,
     Generator,
     Iterable,
     Iterator,
@@ -226,6 +230,13 @@ def compute_crc(data: Any, digits: int = 8) -> str:
     all_values = "".join(flatten_values(data))
     crc_value = zlib.crc32(all_values.encode("utf-8"))
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
+
+
+def compute_dict_crc(attrs_dict: Dict[str, Any], nb_digits: int = 3) -> str:
+    attrs = copy.deepcopy(attrs_dict)
+    # processing history is removed as it changes during conversion
+    _ = attrs.pop("processing_history", None)
+    return md5(dumps(attrs, sort_keys=True).encode(), usedforsecurity=False).hexdigest()[0:nb_digits].upper()
 
 
 class SafeAstEvaluator(ast.NodeVisitor):

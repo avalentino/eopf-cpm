@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 from typing import Any, Optional, Union
@@ -229,6 +230,32 @@ def zarr_temp_directory():
     shutil.rmtree(ZARR_TMP_DIR.path, ignore_errors=True)
 
 
+def compare_zarr_size(product_name: str, zarr_product: AnyPath) -> bool | None:
+    """
+    Check if the newly created zarr has a file size comparable to the previous one.
+    """
+    zarr_size = zarr_product.get_size()
+
+    ref_json_path = INTEGRATION_DIR / "ref_performances.json"
+    with open(ref_json_path, "r") as ref_file:
+        ref_sizes_dict = json.load(ref_file)
+        ref_size = ref_sizes_dict.get(product_name)["zarr_size"]
+
+    # Check if product had a ref size
+    if ref_size is None:
+        raise ValueError(
+            "Missing product size in sizes reference json (located here: "
+            "eopf-cpm/tests/data/integration/ref_performances.json)",
+        )
+
+    # Check if new product size if between 90% and 110% of original size
+    if ref_size * 0.9 < zarr_size < ref_size * 1.1:
+        raise ValueError(
+            f"File sized changed too much. Previous file size was {ref_size/1e6} MB, new size "
+            f"is {zarr_size/1e6}MB.",
+        )
+
+
 @pytest.mark.integration
 @pytest.mark.need_files
 @pytest.mark.parametrize(
@@ -290,6 +317,9 @@ def test_SAFE_load_to_eop_to_zarr(
 
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct
+
+    # Make sure the file size doesn't change
+    assert compare_zarr_size(product_type, zarr_product)
 
     # Delete the zarr product
     zarr_product.rm(recursive=True)

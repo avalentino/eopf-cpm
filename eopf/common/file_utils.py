@@ -741,6 +741,12 @@ class AnyPath:
             return out
         return NotImplemented
 
+    def get_size(self) -> float:
+        if self.isfile():
+            return self.info()["size"]
+        else:
+            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
+
 
 def load_json_file(json_path: Union[str, AnyPath]) -> Any:
     """

@@ -26,6 +26,10 @@ from pydantic import BaseModel, Field, model_validator
 
 # --- Shared base class for regex specs ---
 class BaseRegexSpec(BaseModel):
+    """
+    Base regaex model to allow min/max occurs
+    """
+
     min_occurs: Annotated[int, Field(ge=0, description="Minimum number of matches required")] = 1
     max_occurs: Annotated[
         Optional[int],
@@ -34,6 +38,16 @@ class BaseRegexSpec(BaseModel):
 
     @model_validator(mode="before")
     def normalize_unbounded(cls, values: dict[str, Any]) -> dict[str, Any]:
+        """
+        Normalize min/max
+        Parameters
+        ----------
+        values
+
+        Returns
+        -------
+
+        """
         max_occurs = values.get("max_occurs")
         if isinstance(max_occurs, str) and max_occurs.lower() in {"inf", "infinite", "unbounded"}:
             values["max_occurs"] = None

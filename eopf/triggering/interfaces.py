@@ -51,12 +51,12 @@ class EOBreakPointParserResult:
 @dataclass
 class EOExternalModuleImportParserResult:
     """
-    External module datatclass
+    External module dataclass
     """
 
     name: str
-    alias: Optional[str]
-    nested: bool
+    nested: bool = False
+    alias: Optional[str] = None
     folder: Optional[AnyPath] = None
 
     def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
@@ -132,10 +132,10 @@ class EOIOParserResult:
 
 @dataclass
 class EOQCTriggeringConf:
-    config_folders: List[AnyPath] | None
-    parameters: dict[str, Any] | None
-    update_attrs: bool
-    report_path: AnyPath | None
+    config_folders: List[AnyPath] | None = None
+    parameters: dict[str, Any] | None = None
+    update_attrs: bool = True
+    report_path: AnyPath | None = None
 
     def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
         if self.report_path is not None:

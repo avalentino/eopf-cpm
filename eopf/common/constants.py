@@ -18,7 +18,7 @@ constants.py
 
 hold the constants and enums of the project
 """
-
+import os.path
 from enum import Enum
 from typing import Any
 
@@ -26,7 +26,6 @@ import numpy as np
 from xarray.backends import zarr
 
 import eopf
-from eopf.common.file_utils import AnyPath
 
 
 class OpeningInfo:
@@ -63,7 +62,7 @@ class OpeningMode(Enum):
     """
 
     CREATE = OpeningInfo("w")
-    CREATE_OVERWRITE = OpeningInfo("w+")
+    CREATE_OVERWRITE = OpeningInfo("w")
     CREATE_NO_OVERWRITE = OpeningInfo("w-")
     OPEN = OpeningInfo("r")
     UPDATE = OpeningInfo("r+")
@@ -206,9 +205,9 @@ UNKNOWN_CATEGORY = "unknown"
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 # Path constants
-EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
-EOPF_CPM_DEFAULT_CONFIG_FILE = EOPF_CPM_PATH / "config" / "default" / "eopf.toml"
-EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
+EOPF_CPM_PATH = eopf.__path__[0]
+EOPF_CPM_DEFAULT_CONFIG_FILE = os.path.join(EOPF_CPM_PATH, "config", "default", "eopf.toml")
+EOPF_CPM_TESTS_PATH = os.path.join(os.path.dirname(EOPF_CPM_PATH), "tests")
 
 ROOT_PATH_DATATREE = "/"
 

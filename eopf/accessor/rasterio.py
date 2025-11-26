@@ -230,7 +230,6 @@ class EORasterIOAccessor(EOAccessor):
 
     def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
         self._raster_is_ok()
-
         if isinstance(self._raster, xarray.Variable) or isinstance(self._raster, xarray.DataArray):
             if path in ["", "/"]:
                 return self._raster

@@ -17,6 +17,7 @@ from typing import Any
 from unittest.mock import patch
 
 import numpy as np
+import pyproj
 import pytest
 import xarray
 from rioxarray.crs import crs_from_user_input
@@ -283,9 +284,10 @@ def test_rasterio_to_attr_accessor():
         data_val,
         coords={"band": [0], "x": coord_x, "y": coord_y, "spatial_ref": 1},
         dims=["band", "x", "y"],
-        attrs={"crs": "EPSG:32633"},
     )
-    array["spatial_ref"].attrs = {"crs_wkt": "WKT", "spatial_ref": 32633}
+    crs = pyproj.CRS.from_epsg(4326)
+    attrs = crs.to_cf()
+    array = array.assign_coords(dict(spatial_ref=xarray.DataArray(0, attrs=attrs)))
 
     with patch("rioxarray.open_rasterio") as mock_function:
 
@@ -300,8 +302,8 @@ def test_rasterio_to_attr_accessor():
                 "p1": (0.5, 1.5, 3.5, 4.5),
                 "p2": 32633,
                 "p3": [1.0, 0.0, 0.5, 0.0, 1.0, 1.5, 0.0, 0.0, 1.0],
-                "p4": [3, 3],
-                "p5": "WKT",
+                "p4": (3, 3),
+                "p5": attrs["crs_wkt"],
             },
         }
 

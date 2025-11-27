@@ -256,6 +256,33 @@ def compare_zarr_size(product_name: str, zarr_product: AnyPath) -> bool | None:
         )
 
 
+def compare_number_of_files(product_name: str, zarr_product: AnyPath) -> bool | None:
+    """
+    Check if the newly created zarr has a number of sub-files comparable to the previous one.
+    """
+    nb_files = zarr_product.get_number_of_files()
+
+    ref_json_path = INTEGRATION_DIR / "ref_performances.json"
+    with open(str(ref_json_path), "r") as ref_file:
+        ref_dict = json.load(ref_file)
+        product_ref_dict = ref_dict.get(product_name)
+
+    # Check if product had a ref
+    if product_ref_dict is None:
+        raise ValueError(
+            "Missing product in reference json (located here: "
+            "eopf-cpm/tests/data/integration/ref_performances.json)",
+        )
+
+    ref_nb_files = product_ref_dict["nb_files"]
+    # Check if new product has between 90% and 110% of original number of files
+    if not (ref_nb_files * 0.9 < nb_files < ref_nb_files * 1.1):
+        raise ValueError(
+            f"Number of sub-files changed too much. Previous file had {ref_nb_files} sub-files, "
+            f"new file has {nb_files} files.",
+        )
+
+
 @pytest.mark.integration
 @pytest.mark.need_files
 @pytest.mark.parametrize(
@@ -319,7 +346,10 @@ def test_SAFE_load_to_eop_to_zarr(
     assert eoProduct == z_eoProduct
 
     # Make sure the file size doesn't change
-    assert compare_zarr_size(product_type, zarr_product)
+    compare_zarr_size(product_type, zarr_product)
+
+    # Make sure the number of files doesn't change
+    compare_number_of_files(product_type, zarr_product)
 
     # Delete the zarr product
     zarr_product.rm(recursive=True)

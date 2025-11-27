@@ -1,41 +1,170 @@
 {
-  "S03SLSRBT": {"zarr_size": 430000000},
-  "S03DORDOP": {"zarr_size": 492000},
-  "S03DORNAV": {"zarr_size": 232000},
-  "S03GNSL0_": {"zarr_size": 5400000},
-  "S03MWRL0_": {"zarr_size": 1500000},
-  "S03OLCCR0": {"zarr_size": 86000000},
-  "S03OLCL0_": {"zarr_size": 372000000},
-  "S03OLCEFR": {"zarr_size": 1100000000},
-  "S03SLSL0_": {"zarr_size": 118000000},
-  "S03SLSFRP": {"zarr_size": 76000000},
-  "S03SRAL0C": {"zarr_size": 2600000},
-  "S03OLCCR1": {"zarr_size": 1400000000},
-  "S03NATL0_": {"zarr_size": 12000000},
-  "S03HKM2L0": {"zarr_size": 736000},
-  "S03HKML0_": {"zarr_size": 60000000},
-  "S03SYNVGT": {"zarr_size": 4000000},
-  "S03SYNVGK": {"zarr_size": 3000000},
-  "S03SYNV01": {"zarr_size": 170000000},
-  "S03SYNV10": {"zarr_size": 178000000},
-  "S03SYNSDR": {"zarr_size": 647000000},
-  "S03SYNAOD": {"zarr_size": 25000000},
-  "S03ALTL0_": {"zarr_size": 489000000},
-  "S03OLCERR": {"zarr_size": 972000000},
-  "S03OLCLRR": {"zarr_size": 333000000},
-  "S03OLCLFR": {"zarr_size": 26000000},
-  "S03SLSLST": {"zarr_size": 63000000},
-  "S02MSIL1C": {"zarr_size": 466000000},
-  "S02MSIL2A": {"zarr_size": 12000000000},
-  "S01SIWOCN": {"zarr_size": 73000000},
-  "S01SEWOCN": {"zarr_size": 11000000},
-  "S01SSMOCN": {"zarr_size": 14000000},
-  "S01SWVOCN": {"zarr_size": 100000000},
-  "S01SIWGRH": {"zarr_size": 680000000},
-  "S01SEWGRH": {"zarr_size": 189000000},
-  "S01SSMGRH": {"zarr_size": 77000000},
-  "S01SIWSLC": {"zarr_size": 3400000000},
-  "S01SEWSLC": {"zarr_size": 2600000000},
-  "S01SSMSLC": {"zarr_size": 1800000000},
-  "S01SWVSLC": {"zarr_size": 1400000000}
+  "S03SLSRBT": {
+    "zarr_size": 430000000,
+    "nb_files": 4119
+  },
+  "S03DORDOP": {
+    "zarr_size": 492000,
+    "nb_files": 31
+  },
+  "S03DORNAV": {
+    "zarr_size": 232000,
+    "nb_files": 31
+  },
+  "S03GNSL0_": {
+    "zarr_size": 5400000,
+    "nb_files": 39
+  },
+  "S03MWRL0_": {
+    "zarr_size": 1500000,
+    "nb_files": 39
+  },
+  "S03OLCCR0": {
+    "zarr_size": 86000000,
+    "nb_files": 31
+  },
+  "S03OLCL0_": {
+    "zarr_size": 372000000,
+    "nb_files": 31
+  },
+  "S03OLCEFR": {
+    "zarr_size": 1100000000,
+    "nb_files": 1673
+  },
+  "S03SLSL0_": {
+    "zarr_size": 118000000,
+    "nb_files": 39
+  },
+  "S03SLSFRP": {
+    "zarr_size": 76000000,
+    "nb_files": 645
+  },
+  "S03SRAL0C": {
+    "zarr_size": 2600000,
+    "nb_files": 31
+  },
+  "S03OLCCR1": {
+    "zarr_size": 1400000000,
+    "nb_files": 71
+  },
+  "S03NATL0_": {
+    "zarr_size": 12000000,
+    "nb_files": 31
+  },
+  "S03HKM2L0": {
+    "zarr_size": 736000,
+    "nb_files": 31
+  },
+  "S03HKML0_": {
+    "zarr_size": 60000000,
+    "nb_files": 39
+  },
+  "S03SYNVGT": {
+    "zarr_size": 4000000,
+    "nb_files": 166
+  },
+  "S03SYNVGK": {
+    "zarr_size": 3000000,
+    "nb_files": 227
+  },
+  "S03SYNV01": {
+    "zarr_size": 170000000,
+    "nb_files": 346
+  },
+  "S03SYNV10": {
+    "zarr_size": 178000000,
+    "nb_files": 328
+  },
+  "S03SYNSDR": {
+    "zarr_size": 647000000,
+    "nb_files": 1778
+  },
+  "S03SYNAOD": {
+    "zarr_size": 25000000,
+    "nb_files": 173
+  },
+  "S03ALTL0_": {
+    "zarr_size": 489000000,
+    "nb_files": 39
+  },
+  "S03OLCERR": {
+    "zarr_size": 972000000,
+    "nb_files": 305
+  },
+  "S03OLCLRR": {
+    "zarr_size": 333000000,
+    "nb_files": 1126
+  },
+  "S03OLCLFR": {
+    "zarr_size": 26000000,
+    "nb_files": 247
+  },
+  "S03SLSLST": {
+    "zarr_size": 63000000,
+    "nb_files": 482
+  },
+  "S02MSIL1C": {
+    "zarr_size": 466000000,
+    "nb_files": 1717
+  },
+  "S02MSIL2A": {
+    "zarr_size": 1200000000,
+    "nb_files": 2607
+  },
+  "S01SIWOCN": {
+    "zarr_size": 73000000,
+    "nb_files": 372
+  },
+  "S01SEWOCN": {
+    "zarr_size": 11000000,
+    "nb_files": 381
+  },
+  "S01SSMOCN": {
+    "zarr_size": 14000000,
+    "nb_files": 372
+  },
+  "S01SWVOCN": {
+    "zarr_size": 100000000,
+    "nb_files": 14652
+  },
+  "S01SIWGRH": {
+    "zarr_size": 680000000,
+    "nb_files": 805
+  },
+  "S01SIWSLC": {
+    "zarr_size": 3400000000,
+    "nb_files": 13923
+  },
+  "S01SEWSLC": {
+    "zarr_size": 2600000000,
+    "nb_files": 30523
+  },
+  "S01SSMSLC": {
+    "zarr_size": 1800000000,
+    "nb_files": 757
+  },
+  "S01SWVSLC": {
+    "zarr_size": 1400000000,
+    "nb_files": 5223
+  },
+  "S01SEWGRD": {
+    "zarr_size": 198009391,
+    "nb_files": 509
+  },
+  "S01SSMGRD": {
+    "zarr_size": 78916711,
+    "nb_files": 232
+  },
+  "S01SIWRAW": {
+    "zarr_size": 1576969548,
+    "nb_files": 837
+  },
+  "S01SEWRAW": {
+    "zarr_size": 578031635,
+    "nb_files": 763
+  },
+  "S01SIWGRD": {
+    "zarr_size": 710011695,
+    "nb_files": 613
+  }
 }

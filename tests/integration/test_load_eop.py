@@ -237,21 +237,21 @@ def compare_zarr_size(product_name: str, zarr_product: AnyPath) -> bool | None:
     zarr_size = zarr_product.get_size()
 
     ref_json_path = INTEGRATION_DIR / "ref_performances.json"
-    with open(ref_json_path, "r") as ref_file:
+    with open(str(ref_json_path), "r") as ref_file:
         ref_sizes_dict = json.load(ref_file)
-        ref_size = ref_sizes_dict.get(product_name)["zarr_size"]
+        product_ref_dict = ref_sizes_dict.get(product_name)
 
     # Check if product had a ref size
-    if ref_size is None:
+    if product_ref_dict is None:
         raise ValueError(
             "Missing product size in sizes reference json (located here: "
             "eopf-cpm/tests/data/integration/ref_performances.json)",
         )
-
+    ref_size = product_ref_dict["zarr_size"]
     # Check if new product size if between 90% and 110% of original size
-    if ref_size * 0.9 < zarr_size < ref_size * 1.1:
+    if not (ref_size * 0.9 < zarr_size < ref_size * 1.1):
         raise ValueError(
-            f"File sized changed too much. Previous file size was {ref_size/1e6} MB, new size "
+            f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size "
             f"is {zarr_size/1e6}MB.",
         )
 

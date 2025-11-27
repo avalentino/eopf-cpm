@@ -25,6 +25,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, MutableMapping, Optional, Sequence, Tuple
 
 import numpy as np
+import yaml
 from dask.delayed import Delayed
 from distributed import Future
 from numcodecs import Blosc
@@ -74,6 +75,45 @@ from eopf.store.store_factory import EOStoreFactory
 ZARR_PRODUCT_FORMAT = "zarr"
 
 
+DEFAULT_COMPRESSION_ALGORITHM = "zstd"
+DEFAULT_COMPRESSION_LEVEL = 3
+DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
+DEFAULT_COMPRESSOR = Blosc(
+    cname=DEFAULT_COMPRESSION_ALGORITHM,
+    clevel=DEFAULT_COMPRESSION_LEVEL,
+    shuffle=DEFAULT_SHUFFLE,
+)
+
+
+def compressor_cstr(loader: Any, node: Any) -> Blosc:
+    # extract YAML mapping into Python dict
+    data = loader.construct_mapping(node, deep=True)
+
+    # now construct a Blosc from the YAML data
+    return Blosc(
+        cname=data.get("cname", DEFAULT_COMPRESSION_ALGORITHM),
+        clevel=data.get("clevel", DEFAULT_COMPRESSION_LEVEL),
+        shuffle=data.get("shuffle", DEFAULT_SHUFFLE),
+    )
+
+
+def compressor_repr(dumper: Any, obj: Any) -> Any:
+    # convert back to YAML as a mapping
+    return dumper.represent_mapping(
+        "!ZarrCompressor",
+        {
+            "cname": obj.cname,
+            "clevel": obj.clevel,
+            "shuffle": obj.shuffle,
+            "blocksize": obj.blocksize,
+        },
+    )
+
+
+yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
+yaml.Dumper.add_representer(Blosc, compressor_repr)
+
+
 # Warning : do not remove this is the factory registry mecanism
 @EOStoreFactory.register_store(ZARR_PRODUCT_FORMAT)
 class EOZarrStore(EOProductStore):
@@ -81,14 +121,6 @@ class EOZarrStore(EOProductStore):
     EOZarrStore class
     """
 
-    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
-    DEFAULT_COMPRESSION_LEVEL = 3
-    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
-    DEFAULT_COMPRESSOR = Blosc(
-        cname=DEFAULT_COMPRESSION_ALGORITHM,
-        clevel=DEFAULT_COMPRESSION_LEVEL,
-        shuffle=DEFAULT_SHUFFLE,
-    )
     EXTENSION = ".zarr"
 
     def __init__(

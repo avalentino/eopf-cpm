@@ -31,7 +31,7 @@ from eopf.common.file_utils import (
     load_yaml_file,
     replace_text_in_json,
 )
-from eopf.common.functions_utils import is_serializable
+from eopf.common.functions_utils import change_working_dir, is_serializable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -290,6 +290,15 @@ def test_any_path_find_dot_in_path(EMBEDED_TEST_DATA_FOLDER):
     path_obj = AnyPath(full_path)
 
     assert len(path_obj.find(".*.nc")) != 0
+
+
+@pytest.mark.unit
+def test_any_path_find_relative(EMBEDED_TEST_DATA_FOLDER):
+    with change_working_dir(EMBEDED_TEST_DATA_FOLDER):
+        # Directory
+        full_path = "./" + "OLCI_COG_light"
+        path_obj = AnyPath(full_path)
+        assert len(path_obj.find(".*.nc")) != 0
 
 
 @pytest.mark.unit

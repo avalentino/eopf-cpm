@@ -114,7 +114,7 @@ class EOConfiguration(metaclass=Singleton):
                     f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
                 ) from e
         else:
-            self.load_file(EOPF_CPM_DEFAULT_CONFIG_FILE.path)
+            self.load_file(EOPF_CPM_DEFAULT_CONFIG_FILE)
 
     def __getattr__(self, item: str) -> Any:
         try:
@@ -199,6 +199,34 @@ class EOConfiguration(metaclass=Singleton):
                 )
             return self._secrets[secret_name]
         return self._secrets
+
+    def resolve_secret(self, path: str) -> Optional[str]:
+        """
+        If secret file has bindings :
+
+        {
+        "secret_bindings" :
+        {
+            "s3://dpr-cpm-input" : "dpr-cpm-input"
+        }
+        ... nominal secrets containing dpr-cpm-input one
+        }
+
+        Parameters
+        ----------
+        path : path to match
+
+        Returns
+        -------
+        alias name or None if none matched
+
+        """
+        if "secret_bindings" not in self._secrets:
+            return None
+        for k, v in self._secrets["secret_bindings"].items():
+            if path.startswith(k):
+                return v
+        return None
 
     @property
     def param_list_available(self) -> Set[str]:

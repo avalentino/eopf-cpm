@@ -141,7 +141,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
 
 @pytest.mark.unit
 def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED_TEST_DATA_FOLDER):
-    EOConfiguration().qualitycontrol__folder = AnyPath.cast(EOPF_CPM_PATH) / "qualitycontrol/config/"
+    EOConfiguration().qualitycontrol__folder = AnyPath(EOPF_CPM_PATH) / "qualitycontrol/config/"
     print(EOConfiguration().qualitycontrol__folder)
     report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
@@ -232,7 +232,7 @@ def test_EOQCProcessor_container_check(fake_quality_container, OUTPUT_DIR, EMBED
     qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
     assert qc_processor is not None
     res_product = qc_processor.check(fake_quality_container)
-    EOConfiguration().qualitycontrol__folder = AnyPath.cast(EOPF_CPM_PATH) / "qualitycontrol/config/"
+    EOConfiguration().qualitycontrol__folder = AnyPath(EOPF_CPM_PATH) / "qualitycontrol/config/"
     assert res_product is not None
     # Should have container, subcontainer and the product report
     assert len(report_folder.glob("*json")) == 3

@@ -140,6 +140,16 @@ class AnyPath:
         **kwargs: dict[str, Any],
     ) -> None:
         if protocol == "s3":
+            if "key" not in kwargs:
+                # Try to get credentials from bindings
+                from eopf import EOConfiguration
+
+                if (new_secret := EOConfiguration().resolve_secret(path)) is not None:
+                    credentials: dict[str, Any] = EOConfiguration().secrets(new_secret)
+                else:
+                    credentials = {}
+                # Merge credentials into kwargs
+                kwargs.update(credentials)
             self._fs = s3fs.S3FileSystem(**kwargs)
 
         elif protocol == "reference":
@@ -277,6 +287,10 @@ class AnyPath:
             f"(fs={type(self._fs)}:{str(self._fs)}, "
             f"protocols={self.protocol_list()},path={self.path})"
         )
+
+    @property
+    def fs(self) -> Any:
+        return self._fs
 
     @property
     def original_url(self) -> str:
@@ -528,6 +542,14 @@ class AnyPath:
             self._fs.open(self._path, mode="w", create=True)
         return self
 
+    def _normalize_path(self, path: str) -> str:
+        # Only resolve if local filesystem
+        if isinstance(self._fs, fsspec.implementations.local.LocalFileSystem):
+            return str(Path(path).resolve())
+        else:
+            # Keep as-is for zip, s3, etc.
+            return path.replace("\\", "/")  # normalize slashes for cross-platform
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
         Find all files under me
@@ -537,9 +559,14 @@ class AnyPath:
         """
         output = []
         all_files = self._fs.find(self._path)
+        all_files = [self._normalize_path(f) for f in all_files]
         path_regex = None
         if isinstance(regex, str):
-            p = (PurePosixPath(self._path) / regex).as_posix()
+            if self.islocal() and not self.iscompressed():
+                abs_path = Path(self._path).resolve()
+            else:
+                abs_path = Path(self._path)
+            p = (PurePosixPath(abs_path) / regex).as_posix()
             try:
                 path_regex = re.compile(p)
             except re.error:
@@ -731,7 +758,7 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
 def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
     """Check if text is present in file at product/pattern location"""
     path = gl.glob(f"{product_path}/{pattern}")[0]
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf8") as f:
         return text in f.read()
 
 

@@ -20,9 +20,9 @@ from tests.integration.utils import (
     get_test_products_list,
 )
 
-LOCAL_PRODUCST_DIR = EOPF_CPM_PATH / "../../../CPM/"
+LOCAL_PRODUCST_DIR = AnyPath(EOPF_CPM_PATH) / "../../../CPM/"
 # Path to integration test data directory
-INTEGRATION_DIR = EOPF_CPM_PATH / "../tests/data/integration/"
+INTEGRATION_DIR = AnyPath(EOPF_CPM_PATH) / "../tests/data/integration/"
 ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
 
 # Initialize the Test logger
@@ -54,6 +54,11 @@ SUPPORTED_PRODUCT_TYPES = [
     if set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS))
 ]
 
+marked_products = []
+for pdt in SUPPORTED_PRODUCT_TYPES:
+    mission = pdt[0][:3]
+    mark = getattr(pytest.mark, mission)
+    marked_products.append(pytest.param(*pdt, marks=mark))
 
 def check_tested_mapping(
     product_type: str,
@@ -287,7 +292,7 @@ def compare_number_of_files(product_name: str, zarr_product: AnyPath) -> bool | 
 @pytest.mark.need_files
 @pytest.mark.parametrize(
     "product_type, processing_version",
-    SUPPORTED_PRODUCT_TYPES,
+    marked_products,
 )
 def test_SAFE_load_to_eop_to_zarr(
     zarr_temp_directory,

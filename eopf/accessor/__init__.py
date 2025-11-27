@@ -42,6 +42,7 @@ from eopf.accessor.rasterio import (
     EOFoldedMultiSourceRasterIOAccessor,
     EOMultiSourceRasterIOAccessor,
     EORasterIOAccessor,
+    EORasterIOAccessorToAttr,
 )
 from eopf.accessor.xml_accessors import (
     XMLAnglesAccessor,

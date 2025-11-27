@@ -18,6 +18,14 @@
     },
     "data_mapping": [
         {
+            "target_path": "attrs:/:stac_discovery",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B01_60m.jp2'}#@",
+            "accessor_id": "jp2metadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+            }
+        },
+        {
             "target_path": "coords:geometry:angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
@@ -3083,7 +3091,8 @@
                     "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION"
                 }
             ],
-            "proj:code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE"
+            "proj:code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
+            "proj:bbox": "jp2metadata:bounds"
         },
         "links": [
             {

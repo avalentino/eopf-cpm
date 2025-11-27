@@ -399,7 +399,7 @@ def _get_eop_history_entry(
             # we suppose the processors are unique, thus we retrieve only the first occurrence
             if entry[PROCESSING_HISTORY_PROCESSOR_FIELD] == entry_id:
                 return entry
-        msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name}" f" processing history level: {level_id}"
+        msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name} processing history level: {level_id}"
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
         return None

@@ -80,7 +80,7 @@
                     ]
                 }
             ],
-            "processing:level": "Text(l0)",
+            "processing:level": "Text(L0)",
             "product:type": "Text(S01SN6RAW)",
             "instruments": [
                 "Text(sar)"
@@ -103,7 +103,7 @@
         "eopf_category": "Text(eocontainer)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
+        "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
@@ -247,7 +247,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "isp"
+                        "long_name": "instrument source packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -268,7 +268,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Packet Number"
+                        "long_name": "packet version"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -428,7 +428,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Coarse Time. Time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
+                        "long_name": "coarse time; time stamp of the space packet in units of integer seconds in GPS timeNominal time base is GPS time."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -448,7 +448,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Fine Time. The subsecond time stamp of the Space Packet."
+                        "long_name": "fine time; subsecond time stamp of the space packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

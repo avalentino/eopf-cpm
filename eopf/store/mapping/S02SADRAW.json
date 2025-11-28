@@ -65,7 +65,7 @@
             "start_datetime": "//n1im:Validity_Start",
             "end_datetime": "//n1im:Validity_Stop",
             "created": "//n1im:Generation_Time",
-            "processing:level": "Text(l0)",
+            "processing:level": "Text(L0)",
             "product:type": "Text(S02SADRAW)",
             "instruments": [
                 "Text(msi)"
@@ -143,7 +143,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "isp"
+                        "long_name": "instrument source packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -165,7 +165,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "packet_data_length"
+                        "long_name": "packet data length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -186,7 +186,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "coords:s{{SAD}}:sensing_time"
+                        "long_name": "sensing time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

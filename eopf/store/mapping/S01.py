@@ -35,11 +35,13 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
         for k, v in struct.items():
             if k == "@count":
                 continue
-            if k[-5:] == "_list":
+            elif k[-5:] == "_list":
                 try:
                     fixed[k] = fix_lists(struct[k][k[:-5]])
                 except Exception:
                     fixed[k] = fix_lists(fix_lists(struct[k]))
+            elif k == "$":
+                fixed = list(map(np.float64, v.split(" ")))  # type: ignore
             else:
                 fixed[k] = fix_lists(struct[k])
 

@@ -774,7 +774,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     model.attrs = new_attrs
 
     if model.variables is not None:
-        for k, vv in model.variables.items():
+        for _, vv in model.variables.items():
             new_attrs = {}
             if vv.attrs is None:
                 return model

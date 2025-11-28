@@ -170,8 +170,8 @@ def _load_processing_model(cls: Type[Any], processor_name: str, processor_versio
     if model_file_path.exists():
         data = load_json_file(model_file_path)
         return EOProcessingModel(**data)
-    else:
-        raise KeyError(f"No computing model file found under {model_file_path}")
+
+    raise KeyError(f"No computing model file found under {model_file_path}")
 
 
 class EOProcessingUnit(EOProcessingBase):

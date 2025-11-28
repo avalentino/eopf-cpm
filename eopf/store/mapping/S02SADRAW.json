@@ -142,6 +142,16 @@
             }
         },
         {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "Inventory_Metadata.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "isp",
                 "source_path": "S2*_OPER_AUX_S{{SAD}}*",
@@ -274,6 +284,18 @@
             "10",
             "11",
             "12"
+        ]
+    },
+    "processing_history": {
+        "Level-0 Product": [
+            {
+                "processor": "//n1im:Source",
+                "version": "//n1im:Source_Sw_Version",
+                "facility": "//n1im:System",
+                "inputs": "Text(Downlinked Data)",
+                "outputs": "Text(S02SADRAW)",
+                "time": "substring(//n1im:Validity_Stop, 5,26)"
+            }
         ]
     }
 }

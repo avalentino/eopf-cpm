@@ -27,14 +27,9 @@ from typing import Any, Callable, Optional, Type
 import xarray
 from xarray.core.datatree import DataTree
 
-from eopf import EOConfiguration, EOContainer
-from eopf.common.constants import OpeningMode
+from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidConfigurationError
-from eopf.product import EOProduct
-from eopf.product.eo_group import EOGroup
-from eopf.product.eo_variable import EOVariable
-from eopf.store.zarr import EOZarrStore
 
 EOConfiguration().register_requested_parameter(
     name="breakpoints__activate_all",
@@ -57,120 +52,6 @@ EOConfiguration().register_requested_parameter(
 ##########################
 # Data writing functions
 ##########################
-
-
-def write_product(
-    product: EOProduct,
-    path: AnyPath,
-    filename_prefix: Optional[str] = None,
-) -> None:
-    """Write a product in zarr.
-
-    Parameters
-    ----------
-    filename_prefix: Optional[str] filename prefix
-    product: EOProduct
-        product to write
-    path: str
-        uri to the zarr object
-    store_params: Any
-        parameters to access to the zarr
-
-    Returns
-    -------
-    None
-    """
-    store_driver = EOZarrStore
-    logger = logging.getLogger("eopf.breakpoint.write_product")
-    with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        out_name = f"{filename_prefix}{product.name}" if filename_prefix is not None else product.name
-        logger.info(f"Writing EOProduct breakpoint {path.basename} in {path}")
-        st[out_name] = product
-
-
-def write_container(
-    container: EOContainer,
-    path: AnyPath,
-    filename_prefix: Optional[str] = None,
-) -> None:
-    """Write a product in zarr.
-
-    Parameters
-    ----------
-    filename_prefix: Optional[str] filename prefix
-    container: EOContainer
-        container to write
-    path: str
-        uri to the zarr object
-    store_params: Any
-        parameters to access to the zarr
-
-    Returns
-    -------
-    None
-    """
-    store_driver = EOZarrStore
-    logger = logging.getLogger("eopf.breakpoint.write_product")
-    with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        out_name = f"{filename_prefix}{container.name}" if filename_prefix is not None else container.name
-        logger.info(f"Writing breakpoint EOContainer {path.basename} in {path}")
-        st[out_name] = container
-
-
-def write_eogroup(
-    eogroup: EOGroup,
-    path: AnyPath,
-    filename_prefix: Optional[str] = None,
-) -> None:
-    """Write a group in zarr.
-
-    Parameters
-    ----------
-    filename_prefix: Optional[str] filename prefix
-    eogroup: EOGroup
-        group to write
-    path: AnyPath
-        uri to the zarr object
-
-
-    Returns
-    -------
-    None
-    """
-    store_driver = EOZarrStore
-    logger = logging.getLogger("eopf.breakpoint.write_group")
-    with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        out_name = f"{filename_prefix}{eogroup.name}" if filename_prefix is not None else eogroup.name
-        logger.info(f"Writing breakpoint EOGroup {out_name} in {path}")
-        st[out_name] = eogroup
-
-
-def write_eovar(
-    eovar: EOVariable,
-    path: AnyPath,
-    filename_prefix: Optional[str] = None,
-) -> None:
-    """
-    Write a eovar in netcdf.
-
-    Parameters
-    ----------
-    filename_prefix: Optional[str] filename prefix
-    eovar: EOVariable
-        group to write
-    path: AnyPath
-        uri to the zarr object
-
-
-    Returns
-    -------
-    None
-    """
-    logger = logging.getLogger("eopf.breakpoint.write_group")
-    logger.info(f"Writing EOVariable breakpoint {path / eovar.name}")
-    out_name = f"{filename_prefix}{eovar.name}" if filename_prefix is not None else eovar.name
-    eovar.data.to_zarr((path / out_name).to_zarr_store())
-
 
 def write_xarray_dataarray(
     da: xarray.DataArray,
@@ -238,10 +119,6 @@ class TypeFunctionWritersDispatcher:
     """
 
     _type_function_map: dict[Type[Any], Callable[..., Any]] = {
-        EOContainer: write_container,
-        EOProduct: write_product,
-        EOGroup: write_eogroup,
-        EOVariable: write_eovar,
         xarray.DataArray: write_xarray_dataarray,
         DataTree: write_xarray_datatree,
     }

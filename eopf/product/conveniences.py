@@ -21,21 +21,22 @@ convenience functions for product module
 
 import warnings
 from collections import namedtuple
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import TYPE_CHECKING, Any, Hashable, Optional
+
+from xarray import DataTree
 
 from eopf.common import date_utils
 from eopf.common.functions_utils import compute_crc
 from eopf.exceptions import StoreMissingAttr
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_container import EOContainer
-    from eopf.product.eo_product import EOProduct
+    from xarray import DataTree
 
 
 def init_product(
     product_name: str,
     **kwargs: Any,
-) -> "EOProduct":
+) -> "DataTree":
     """Convenience function to create a valid EOProduct base.
 
     Parameters
@@ -55,14 +56,15 @@ def init_product(
     eopf.product.EOProduct
     eopf.product.EOProduct.is_valid
     """
-    # lazy import for circular deps
-    from eopf.product.eo_product import EOProduct
+    dt = DataTree(name=product_name)
+    dt.cpm.declare_as_product()
+    dt.cpm.product_type = None  # will be set later
+    # ensure stac_discovery exists
+    dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
+    return dt
 
-    warnings.warn("Deprecated, use EOProduct.init_product instead")
-    return EOProduct.init_product(product_name=product_name, **kwargs)
 
-
-def get_product_type(eo_obj: Union["EOProduct", "EOContainer"]) -> Optional[str]:
+def get_product_type(eo_obj: DataTree) -> Optional[str]:
     """Convenience function to retrieve product:type from EOProduct/EOContainer
 
     Parameters
@@ -83,7 +85,7 @@ def get_product_type(eo_obj: Union["EOProduct", "EOContainer"]) -> Optional[str]
         return None
 
 
-def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], intype: Optional[str]) -> None:
+def set_product_type(eo_obj: DataTree, intype: Optional[str]) -> None:
     """Convenience function to retrieve product:type from EOProduct/EOContainer
 
     Parameters
@@ -106,7 +108,7 @@ FilenameProperties = namedtuple(
 
 def get_product_id(
     product_type: str,
-    attributes_dict: dict[str, Any],
+    attributes_dict: dict[Hashable, Any],
     mission_specific: Optional[str] = None,
 ) -> str:
     """
@@ -176,7 +178,7 @@ def get_product_id(
 
 def get_default_file_name_no_extension(
     product_type: str,
-    attributes_dict: dict[str, Any],
+    attributes_dict: dict[Hashable, Any],
     mission_specific: Optional[str] = None,
 ) -> str:
     """
@@ -185,7 +187,7 @@ def get_default_file_name_no_extension(
     return get_product_id(product_type, attributes_dict, mission_specific)
 
 
-def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenameProperties:
+def _get_properties_for_file_name(attributes_dict: dict[Hashable, Any]) -> FilenameProperties:
     try:
         props = attributes_dict["stac_discovery"]["properties"]
         timeliness_category = props.get("product:timeliness_category")

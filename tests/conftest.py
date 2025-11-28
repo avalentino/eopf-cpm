@@ -17,12 +17,14 @@ import os
 import shutil
 from datetime import timedelta
 
+import dask.array as da
 import dask.config
 import pytest
+import xarray as xr
 import yaml
 from hypothesis import HealthCheck, settings
 from numcodecs import Blosc
-from xarray import DataArray, DataTree
+from xarray import DataTree
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
@@ -1389,7 +1391,7 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_context_processes(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,
@@ -1399,6 +1401,24 @@ def dask_context_processes(
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
         cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        print_dask_client_cluster_info(ctx.client)
+        yield ctx
+
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+@pytest.fixture(scope="function")
+def dask_context_threads(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 1, "threads_per_worker": 2},
     ) as ctx:
         print(f"DASK Context : {ctx}")
         print_dask_client_cluster_info(ctx.client)
@@ -1591,20 +1611,57 @@ def fake_quality_product():
 def fake_quality_datatree():
     product = DataTree(name="test")
     product.product_type = "FAKEONE"
+    # Create groups
     product["measurements"] = DataTree(name="measurements")
     product["measurements/radiance"] = DataTree(name="radiance")
-    product["measurements/radiance/oa01_radiance"] = DataArray(dask.array.ones((1000, 1000), (250, 250)) * 2048)
-    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
-    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
-    product["measurements/radiance/oa02_radiance"] = DataArray(dask.array.ones((1000, 1000), (250, 250)) * 2048)
-    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
-    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
-    product["measurements/empty_group/empty"] = DataArray(dask.array.ones((10, 10), (10, 10)) * 2048)
-    product["measurements/empty_group/empty"].attrs["long_name"] = "truc"
-    product["measurements/empty_group/empty"].attrs["short_name"] = "truc"
-    product["measurements/empty_group/empty"].attrs["dtype"] = "truc"
+    product["measurements/empty_group"] = DataTree(name="empty_group")
+    
+    # --- OA01 ---
+    oa01 = xr.DataArray(
+        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        name="oa01_radiance",
+    )
+    oa01.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "oa01_radiance",
+            "dtype": "truc",
+        }
+    )
+
+
+
+    # --- OA02 ---
+    oa02 = xr.DataArray(
+        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        name="oa02_radiance",
+    )
+    oa02.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "oa02_radiance",
+            "dtype": "truc",
+        }
+    )
+
+
+    # --- Empty group variable ---
+    empty = xr.DataArray(
+        da.ones((10, 10), chunks=(10, 10)) * 2048,
+        name="empty",
+    )
+    empty.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "truc",
+            "dtype": "truc",
+        }
+    )
+
+
+    product["measurements/radiance/oa01_radiance"] = oa01
+    product["measurements/radiance/oa02_radiance"] = oa02
+    product["measurements/empty_group/empty"] = empty
 
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
@@ -1719,7 +1776,7 @@ def fake_quality_datatree():
         ],
     }
     print("in fixture datatree !!!")
-    print(repr(product))
+    print(product)
     return product
 
 

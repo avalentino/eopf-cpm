@@ -22,11 +22,13 @@ EOProduct validation implementation
 import os
 import re
 from logging import Logger
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, Hashable, List, Optional
 
 import dask.array as da
 import numpy as np
+import xarray
 from pydantic import BaseModel, field_validator
+from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import (
@@ -59,8 +61,6 @@ from eopf.common.functions_utils import (
     get_all_paths_in_dict,
     nested_dict_from_paths,
 )
-from eopf.product.eo_group import EOGroup
-from eopf.product.eo_product import EOProduct
 from eopf.product.eo_validation import (
     AnomalyDescriptor,
     AttributeModel,
@@ -72,7 +72,6 @@ from eopf.product.eo_validation import (
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
-from eopf.product.eo_variable import EOVariable
 
 EOConfiguration().register_requested_parameter(
     name="model__folder",
@@ -140,17 +139,15 @@ OPTIONAL_VARIABLE_ATTRS = (
 #     - A metadata validation (to validate STAC metadata + other metadata)
 
 
-# ---------- Validation rules for EOGroup:
+# ---------- Validation rules for Tree Node:
 
-#   - An EOGroup cannot be empty (must contain at least one sub group or variable)
-#   - An EOGroup cannot contain other elements than EOGroups, EOVariables and attributes
-#   (this rule is already verified through the setitem method of the EOProduct)
-#   - Mandatory groups: measurements
+#   - A DataSet can not be empty on the tree leafs
+#   - Mandatory node: measurements
 #   - Possible groups: quality and conditions
 #   - It is possible to have two groups
 #   - Group attributes can be empty
 
-# ---------- Validation rules for EOVariables:
+# ---------- Validation rules for DataArrays:
 
 #   - No scalar variables (= no scalar with empty dimensions + no scalar with dimensions “one”)
 #   - Variable attributes cannot be empty (mandatory variables required)
@@ -174,7 +171,7 @@ OPTIONAL_VARIABLE_ATTRS = (
 
 
 def is_valid_product(
-    product: EOProduct,
+    product: DataTree,
     validation_mode: Optional[ValidationMode] = None,
 ) -> tuple[bool, List[AnomalyDescriptor]]:
     """
@@ -183,7 +180,7 @@ def is_valid_product(
 
     Parameters
     ----------
-        product (EOProduct): input EOProduct
+        product (DataTree): input DataTree
         validation_mode (str): selected validation mode: possible values:
             - STRUCTURE : only verify structure
             - STAC : STAC attr validation
@@ -218,21 +215,21 @@ def is_valid_product(
 
 
 def check_eoproduct_validity(
-    product: EOProduct,
+    product: DataTree,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product has a valid format.
-    A generic EOProduct validation is applied for all products.
+    A generic DataTree validation is applied for all products.
     What's more, if the product type is defined, a product validation based on the templates data structure
     is also applied.
 
     Parameters
     ----------
-        product (EOProduct): input EOProduct
-        out_anomalies ; list of anomalies to fill
-        logger: logger to use
+    product: input DataTree
+    out_anomalies: list of anomalies to fill
+    logger: logger to use
 
     """
     # ----------------- Generic checks
@@ -241,16 +238,16 @@ def check_eoproduct_validity(
     # Check that the top categories are allowed
     check_attributes_top_category(product, out_anomalies, logger)
     # Check that top-level groups are not empty
-    for _, group in product.groups:
-        if len(list(group)) == 0:
+    for group in product.children.values():
+        if len(group.children) == 0:
             append_to_anomalies(out_anomalies, "STRUCTURE", f"Group {group.path} cannot be empty", logger)
     # Generic check of the product structure
-    for group in [group_data[1] for group_data in list(product.groups)]:
-        check_group_validity(group, out_anomalies, logger)
+    for _, child in product.children.items():
+        check_group_validity(child, out_anomalies, logger)
 
 
 def check_eoproduct_groups(
-    product: EOProduct,
+    product: DataTree,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -266,54 +263,78 @@ def check_eoproduct_groups(
     -------
 
     """
-    if any(key not in product for key in MANDATORY_GROUPS):
+    # Top-level group names in the DataTree
+    present_groups = set(product.children.keys())
+    print(list(present_groups))
+    # -- 1. Check mandatory groups are present --
+    missing = [g for g in MANDATORY_GROUPS if g not in present_groups]
+    if missing:
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Mandatory groups {MANDATORY_GROUPS} not present in the current product",
+            f"Missing mandatory groups: {missing} in {product.name}:{product.path}",
             logger,
         )
-    if any(key not in OPTIONAL_GROUPS for key in [opt_key for opt_key in product if opt_key not in MANDATORY_GROUPS]):
+    # -- 2. Check OPTIONAL groups correctness --
+    # optional groups appearing in the product
+    optionals_present = present_groups - set(MANDATORY_GROUPS)
+    # groups that are NOT in the allowed optional list
+    invalid_optionals = [g for g in optionals_present if g not in OPTIONAL_GROUPS]
+    if invalid_optionals:
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Optional groups must be in the list: {OPTIONAL_GROUPS}",
+            f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {OPTIONAL_GROUPS}",
             logger,
         )
 
 
-def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor], logger: Optional[Logger]) -> None:
+def check_group_validity(
+    tree: DataTree,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
     """
-    Check if the input group has a valid format. Only a generic validation is done
-    (the structure and the rules are verified).
-    Parameters
-    ----------
-        group (EOGroup): input EOGroup
+    Validate all nodes (groups) and variables in a DataTree.
+    Uses subtree_with_keys for full traversal.
     """
-    for sub_group in [group_data[1] for group_data in list(group.groups)]:
-        # Check that subgroups are not empty
-        if len(list(sub_group)) == 0:
-            delimiter = "/"
-            append_to_anomalies(
-                out_anomalies,
-                "STRUCTURE",
-                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name])} cannot be empty",
-                logger,
+
+    for rel_path, node in tree.subtree_with_keys:
+        # ----------------------------------------------------
+        # Skip root for "empty group" checks (optional)
+        # ----------------------------------------------------
+        if rel_path != "":
+            is_empty = (
+                (node.ds is None or len(node.ds.data_vars) == 0)
+                and len(node.children) == 0
             )
-    # Check sub groups and sub variable validity
-    eoproduct_elem_list = [group[0] for group in list(group.groups)] + [var[0] for var in list(group.variables)]
-    for elem_name in eoproduct_elem_list:
-        # Check variable format validity
-        if isinstance(group[elem_name], EOGroup):
-            check_group_validity(group[elem_name], out_anomalies, logger)  # type: ignore
 
-        # Check subgroup format validity
-        elif isinstance(group[elem_name], EOVariable):
-            check_variable_validity(group[elem_name], out_anomalies, logger)  # type: ignore
+            if is_empty:
+                append_to_anomalies(
+                    out_anomalies,
+                    "STRUCTURE",
+                    f"Group at '{rel_path}' (name='{node.name}') cannot be empty  in {tree.name}:{tree.path}",
+                    logger,
+                )
+
+        # ----------------------------------------------------
+        # Validate variables in this node's dataset
+        # ----------------------------------------------------
+        if node.ds is not None:
+            for var_name, da in node.ds.data_vars.items():
+                check_variable_validity(
+                    da,
+                    rel_path=rel_path,
+                    var_name=var_name,
+                    out_anomalies=out_anomalies,
+                    logger=logger,
+                )
 
 
 def check_variable_validity(
-    variable: EOVariable,
+    variable: DataArray,
+    rel_path: str,
+    var_name: str,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -325,14 +346,35 @@ def check_variable_validity(
         variable (EOVariable): input EOVariable
     """
 
-    # ---------- Generic checks
-    if variable.data.size == 0:
-        append_to_anomalies(out_anomalies, "STRUCTURE", f"Data of EOVariable {variable.path} cannot be a empty", logger)
-    if variable.data.size == 1:
+    # ---- Reject true scalars (0D)
+    if variable.ndim == 0:
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Data of EOVariable {variable.path} cannot be a scalar",
+            f"Variable '{var_name}' in '{rel_path}' is a scalar (0D array).",
+            logger,
+        )
+        return
+
+    # ---- Reject empty arrays (lazy-safe!)
+    if any(dim_size == 0 for dim_size in variable.sizes.values()):
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"Variable '{var_name}' in '{rel_path}' has an empty dimension: {dict(variable.sizes)}",
+            logger,
+        )
+        return
+
+    # ---- Reject single-value arrays (size == 1)
+    if variable.size == 1:
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            (
+                f"Variable '{var_name}' in '{rel_path}' contains only one value "
+                f"(size == 1), invalid for EO measurements."
+            ),
             logger,
         )
     # Check the variable attributes
@@ -340,7 +382,7 @@ def check_variable_validity(
 
 
 def check_variable_attributes(
-    variable: EOVariable,
+    variable: DataArray,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -388,7 +430,7 @@ def check_variable_attributes(
 
 
 def check_coherent_dimension_product(
-    product: EOProduct,
+    product: DataTree,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -403,73 +445,97 @@ def check_coherent_dimension_product(
     Returns
     -------
 
-    """
-    dim_info = {}
+    
+    Enforce strict dimension coherence across the entire DataTree:
+        - If two variables use the same dimension *name*, they must
+          have identical:
+                * lengths
+                * coordinate presence
+                * coordinate values
 
-    def check_group(group: EOGroup) -> None:
-        for variable_name, variable in group.variables:
-            # Check repeated dims in a variable (should not happen in xarray)
-            if len(set(variable.dims)) != len(variable.dims):
+        - If a product needs multiple spatial resolutions, it must
+          use different dimension names (e.g. x_10m, x_20m).
+    """
+
+    dim_info: dict[Hashable, dict[str, Any]] = {}
+
+    # One complete traversal
+    for rel_path, node in product.subtree_with_keys:
+        if node.ds is None:
+            continue
+
+        for var_name, dar in node.ds.data_vars.items():
+            # --- 1. No duplicated dimension names inside the variable
+            if len(set(dar.dims)) != len(dar.dims):
                 append_to_anomalies(
                     out_anomalies,
                     "STRUCTURE",
-                    f"Repeated dimension names in variable '{variable.name}' at node '{group.path}'",
+                    (
+                        f"Variable '{var_name}' at '{rel_path}' reuses the same "
+                        f"dimension name more than once: dims={dar.dims}"
+                    ),
                     logger,
                 )
 
-            for dim in variable.dims:
-                length = variable.sizes[dim]
-                coords = variable.coords.get(dim, None)
+            # --- 2. Process each dimension individually
+            for dim in dar.dims:
+                length = dar.sizes[dim]
+                coords = dar.coords.get(dim)
 
                 if dim not in dim_info:
+                    # first appearance -> store reference
                     dim_info[dim] = {
                         "length": length,
                         "coords": coords,
-                        "coord_attrs": coords.attrs if coords is not None else None,
-                        "group_path": group.path,
-                        "variable": variable_name,
+                        "path": rel_path,
+                        "variable": var_name,
                     }
-                else:
-                    ref = dim_info[dim]
+                    continue
 
-                    if length != ref["length"]:
+                # Retrieve reference
+                ref = dim_info[dim]
+
+                # --- Check length consistency
+                if length != ref["length"]:
+                    append_to_anomalies(
+                        out_anomalies,
+                        "STRUCTURE",
+                        (
+                            f"Dimension '{dim}' has inconsistent lengths: "
+                            f"{length} at {rel_path}/{var_name}, but "
+                            f"{ref['length']} at {ref['path']}/{ref['variable']}. "
+                            "If resolutions differ, use dimension names x_10m, x_20m, etc."
+                        ),
+                        logger,
+                    )
+
+                # --- Check coordinate existence consistency
+                if (coords is None) != (ref["coords"] is None):
+                    append_to_anomalies(
+                        out_anomalies,
+                        "STRUCTURE",
+                        (
+                            f"Dimension '{dim}' coordinate presence mismatch: "
+                            f"{'missing' if coords is None else 'present'} at {rel_path}/{var_name}, "
+                            f"but {'missing' if ref['coords'] is None else 'present'} "
+                            f"at {ref['path']}/{ref['variable']}."
+                        ),
+                        logger,
+                    )
+
+                # --- Check coordinate value consistency
+                if coords is not None and ref["coords"] is not None:
+                    if not coords.equals(ref["coords"]):
                         append_to_anomalies(
                             out_anomalies,
                             "STRUCTURE",
-                            f"Inconsistent length for dimension '{dim}': "
-                            f"expected {ref['length']} from {ref['group_path']}/{ref['variable']}, "
-                            f"found {length} at node '{group.path}' variable '{variable_name}'",
+                            (
+                                f"Dimension '{dim}' has inconsistent coordinate values between "
+                                f"{rel_path}/{var_name} and {ref['path']}/{ref['variable']}. "
+                                "If grids differ, use different dimension names."
+                            ),
                             logger,
                         )
-
-                    # Check presence of coordinates
-                    if (coords is None) != (ref["coords"] is None):
-                        append_to_anomalies(
-                            out_anomalies,
-                            "STRUCTURE",
-                            f"Inconsistent presence of coordinates for dimension '{dim}' "
-                            f"at node '{group.path}' variable '{variable_name}' compared "
-                            f"to {ref['group_path']}/{ref['variable']}",
-                            logger,
-                        )
-
-                    # Check coordinate equality
-                    if coords is not None and ref["coords"] is not None:
-                        if not coords.equals(ref["coords"]):
-                            append_to_anomalies(
-                                out_anomalies,
-                                "STRUCTURE",
-                                f"Inconsistent coordinates for dimension '{dim}' "
-                                f"at node '{group.path}' variable '{variable_name}' compared "
-                                f"to {ref['group_path']}/{ref['variable']}",
-                                logger,
-                            )
-
-        # Recurse into children
-        for _, group_value in group.groups:
-            check_group(group_value)
-
-    check_group(product)
 
 
 ############################################
@@ -496,7 +562,7 @@ class EOVariableModel(BaseModel):
 
 class EOProductModel(BaseModel):
     """
-    EOProduct pydantic model for validation
+    DataTree pydantic model for validation the EOProduct constraints
     """
 
     product_type_regex: str = ".*"
@@ -508,7 +574,7 @@ class EOProductModel(BaseModel):
 
 
 def validate_product_against_model(
-    product: EOProduct,
+    product: DataTree,
     model: EOProductModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
@@ -530,18 +596,18 @@ def validate_product_against_model(
 
     """
     if model.product_type_regex != ".*":
-        if product.product_type is None:
+        if product.cpm.product_type is None:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
                 "Input product type is None",
                 logger,
             )
-        elif not re.fullmatch(model.product_type_regex, product.product_type):
+        elif not re.fullmatch(model.product_type_regex, product.cpm.product_type):
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"Wrong product type detected on product {product.product_type} "
+                f"Wrong product type detected on product {product.cpm.product_type} "
                 f"doesn't match {model.product_type_regex} on product {product.name}",
                 logger,
             )
@@ -552,7 +618,7 @@ def validate_product_against_model(
 
 
 def validate_product_variables_against_model(
-    product: EOProduct,
+    product: DataTree,
     model: EOProductModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
@@ -573,25 +639,56 @@ def validate_product_variables_against_model(
 
     """
 
-    var_list = []
-    for var in product.walk():
-        if not isinstance(var, EOVariable):
+    var_paths: list[str] = []
+
+    # Normalize model variables mapping
+    model_vars: dict[str, Any] = model.variables or {}
+
+    exact_mode = mode == "EXACT"
+
+    # Traverse the whole tree once
+    for rel_path, node in product.subtree_with_keys:
+        print(f"rel_path : {rel_path} : {node}")
+        ds = node.ds
+        if ds is None:
             continue
-        var_list.append(var.path)
-        if model.variables is not None and var.path in model.variables:
-            validate_variable(var, model.variables[var.path], mode, out_anomalies, logger)
-        elif mode == "EXACT":
-            append_to_anomalies(
-                out_anomalies,
-                "MODEL",
-                f"Variable {var.path} not found in model but is in {product.name}",
-                logger,
-            )
-    return var_list
+
+        # rel_path is "" at root, "measurements/image", etc.
+        base_path = "" if rel_path == "" else f"/{rel_path}"
+
+        for var_name, dar in ds.data_vars.items():  # dar = DataArray, avoid clashing with dask.array "da"
+            # Build a full path similar to old EOVariable.path (e.g. "/measurements/image/b01")
+            full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
+
+            var_paths.append(full_path)
+
+            model_spec = model_vars.get(full_path)
+
+            if model_spec is not None:
+                # Variable exists in the model → validate it
+                validate_variable(
+                    variable=dar,
+                    model=model_spec,
+                    mode=mode,
+                    out_anomalies=out_anomalies,
+                    logger=logger,
+                )
+            elif exact_mode:
+                # In EXACT mode, extra variables (present in product but not in model) are not allowed
+                append_to_anomalies(
+                    out_anomalies,
+                    "MODEL",
+                    (f"Variable '{full_path}' is present in product '{product.name}' but is not defined in the model."),
+                    logger,
+                )
+    print("var list")
+    print(var_paths)
+    print(product)
+    return var_paths
 
 
 def validate_required_variables_against_model(
-    product: EOProduct,
+    product: DataTree,
     var_list: list[str],
     model: EOProductModel,
     mode: ModelValidationMode,
@@ -625,7 +722,7 @@ def validate_required_variables_against_model(
 
 
 def validate_variable(
-    variable: EOVariable,
+    variable: DataArray,
     model: EOVariableModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
@@ -646,26 +743,41 @@ def validate_variable(
     -------
 
     """
-    if model.dtype is not None and str(variable.dtype) != model.dtype:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"Wrong dtype detected on variable {variable.name}: {variable.dtype} != {model.dtype}",
-            logger,
-        )
-    if model.dims is not None and list(variable.dims) != model.dims:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"Wrong dims detected on variable {variable.name} : {list(variable.dims)} != {model.dims}",
-            logger,
-        )
+    var_name = variable.name or "<unnamed>"
+
+    # --- dtype check ---
+    if model.dtype is not None:
+        # Normalize to string for comparison, but allow numpy dtypes / aliases
+        actual_dtype = str(variable.dtype)
+        expected_dtype = str(model.dtype)
+        if actual_dtype != expected_dtype:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong dtype detected on variable '{var_name}': "
+                f"{actual_dtype} != {expected_dtype}",
+                logger,
+            )
+
+    # --- dims check (order-sensitive, like xarray) ---
+    if model.dims is not None:
+        actual_dims = list(variable.dims)
+        expected_dims = list(model.dims)
+        if actual_dims != expected_dims:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong dims detected on variable '{var_name}': "
+                f"{actual_dims} != {expected_dims}",
+                logger,
+            )
+
     validate_attrs_against_jsonschema(variable, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_against_model(variable, model.attrs, mode, out_anomalies, logger)
 
 
 def check_product_model_validity(
-    product: EOProduct,
+    product: DataTree,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -675,7 +787,7 @@ def check_product_model_validity(
 
     Parameters
     ----------
-        product (EOProduct|EOContainer): input EOProduct|EOContainer
+        product (DataTree): input product as DataTree
         validation_mode (str): selected validation mode: possible values
     """
 
@@ -717,31 +829,59 @@ def check_product_model_validity(
 ################################################
 
 
-def product_to_model(product: EOProduct) -> EOProductModel:
+def product_to_model(product: DataTree) -> EOProductModel:
     """
-    Generate a model from a product
-    Migh need some manual cleaning
-    Parameters
-    ----------
-    product
-
-    Returns
-    -------
-
+    Generate a model from a DataTree-based product.
+    Might need some manual cleaning afterwards.
     """
-    model: EOProductModel = EOProductModel(
-        product_type_regex=product.product_type if product.product_type is not None else ".*",
-        attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
-        variables={
-            p.path: EOVariableModel(
-                dims=list(p.dims),
-                dtype=(str(p.dtype) if p.dtype is not None else "float64"),
-                attrs={a: AttributeModel() for a in get_all_paths_in_dict(p.attrs)},
+
+    # ---- product_type_regex from STAC metadata ----
+    product_type: str | None = None
+    stac = product.attrs.get("stac_discovery", {})
+    if isinstance(stac, dict):
+        props = stac.get("properties", {})
+        if isinstance(props, dict):
+            # support old eopf:type as fallback
+            product_type = props.get("product:type") or props.get("eopf:type")
+
+    product_type_regex = product_type if product_type is not None else ".*"
+
+    # ---- product-level attrs model ----
+    product_attrs_model = {
+        path: AttributeModel()
+        for path in get_all_paths_in_dict(dict(product.attrs))
+    }
+
+    # ---- variable-level models ----
+    variables_model: dict[str, EOVariableModel] = {}
+
+    # Walk whole tree and collect DataArrays
+    for rel_path, node in product.subtree_with_keys:
+        ds = node.ds
+        if ds is None:
+            continue
+
+        base_path = "" if rel_path == "" else f"/{rel_path}"
+
+        for var_name, dar in ds.data_vars.items():  # dar = DataArray
+            # Build EO-style full path: "/measurements/image/b01"
+            full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
+
+            variables_model[full_path] = EOVariableModel(
+                dims=[str(d) for d in dar.dims],
+                dtype=str(dar.dtype) if dar.dtype is not None else "float64",
+                attrs={
+                    p: AttributeModel()
+                    for p in get_all_paths_in_dict(dict(dar.attrs))
+                },
             )
-            for p in product.walk()
-            if isinstance(p, EOVariable)
-        },
+
+    model = EOProductModel(
+        product_type_regex=product_type_regex,
+        attrs=product_attrs_model,
+        variables=variables_model,
     )
+
     return _post_process_model(model)
 
 
@@ -789,7 +929,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     return model
 
 
-def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
+def product_to_model_json_file(product: DataTree, filepath: AnyPath) -> None:
     """
     Convert a product to a json model
 
@@ -806,7 +946,7 @@ def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
         f.write(product_to_model(product).model_dump_json(indent=4, exclude_unset=True))
 
 
-def model_to_product(model: EOProductModel) -> EOProduct:
+def model_to_product(model: EOProductModel) -> DataTree:
     """
     Generate a fake product from model
 
@@ -822,7 +962,9 @@ def model_to_product(model: EOProductModel) -> EOProduct:
     attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
     _post_process_product_attrs(attrs)
 
-    result = EOProduct(product_type=model.product_type_regex, name="TOBEDEFINED", attrs=attrs)
+    result = DataTree(name="TOBEDEFINED")
+    result.attrs =attrs
+    result.cpm.product_type=model.product_type_regex
     if model.variables is not None:
         for var_path, constraint in model.variables.items():
             _model_to_variable(constraint, var_path, result)
@@ -850,24 +992,89 @@ def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
         props["processing:software"] = {}
     return attrs
 
+def _ensure_node(root: DataTree, path: str) -> DataTree:
+    """
+    Ensure that a DataTree node exists at the given path.
+    Returns the node.
+    """
+    if path in ("", "/"):
+        return root
 
-def _model_to_variable(constraint: EOVariableModel, var_path: str, result: EOProduct) -> None:
-    dims_to_use = tuple(constraint.dims) if constraint.dims is not None else tuple()
-    size_to_use = [50] * (len(constraint.dims)) if constraint.dims is not None else [50]
-    chunks_to_use = [10] * (len(constraint.dims)) if constraint.dims is not None else [10]
+    node = root
+    parts = [p for p in path.strip("/").split("/") if p]
+    for part in parts:
+        if part in node.children:
+            node = node.children[part]
+        else:
+            child = DataTree(name=part)
+            node[part] = child
+            node = child
+    return node
+
+def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataTree) -> None:
+    """
+    Insert a dummy variable (and, if dims are defined, its coordinates)
+    into a DataTree at var_path, based on the EOVariableModel.
+    """
+
+    # -------------------------------
+    # 1. Build dims / shape / chunks
+    # -------------------------------
+    if constraint.dims is not None and len(constraint.dims) > 0:
+        dims_to_use: tuple[str, ...] | None= tuple(constraint.dims)
+        ndim = len(dims_to_use) if dims_to_use is not None else 1
+    else:
+        # No dims in model → single dimension of length 50, no named dims
+        dims_to_use = None
+        ndim = 1
+
+    size_to_use = [50] * ndim
+    chunks_to_use = [10] * ndim
+
     dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
     attrs_to_use = {} if constraint.attrs is None else constraint.attrs
-    result[var_path] = EOVariable(
-        dims=dims_to_use,
-        data=da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use),
-        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
-    )
-    var = result[var_path]
-    var_parent = var.parent
-    if isinstance(var, EOVariable) and isinstance(var_parent, EOGroup):
-        for dim in dims_to_use:
-            var_parent[dim] = EOVariable(
-                dims=(dim,),
-                data=da.arange(50, dtype="int16", chunks=(10,)),
-            )
-        var.assign_coords({dim: var_parent[dim] for dim in dims_to_use})
+    nested_attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
+
+    # -------------------------------
+    # 2. Resolve parent node & var name
+    # -------------------------------
+    parent_path, _, var_name = var_path.strip("/").rpartition("/")
+    node = _ensure_node(result, parent_path)
+
+    # -------------------------------
+    # 3. Create dummy DataArray
+    # -------------------------------
+    data = da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use)
+
+    if dims_to_use is not None:
+        # Use model dims explicitly
+        dar = xarray.DataArray(
+            data,
+            dims=dims_to_use,
+            name=var_name,
+            attrs=nested_attrs,
+        )
+    else:
+        # Let xarray create dim_0, dim_1, ...
+        dar = xarray.DataArray(
+            data,
+            name=var_name,
+            attrs=nested_attrs,
+        )
+
+    # -------------------------------
+    # 4. Ensure dataset & (optionally) coords
+    # -------------------------------
+    ds = node.ds if node.ds is not None else xarray.Dataset()
+
+    # Only create coordinates if the model has explicit dims
+    if dims_to_use is not None:
+        for dim, length in zip(dims_to_use, size_to_use):
+            if dim not in ds.coords:
+                coord_data = da.arange(length, dtype="int16", chunks=(chunks_to_use[0],))
+                coord_da = xarray.DataArray(coord_data, dims=(dim,), name=dim)
+                ds = ds.assign_coords({dim: coord_da})
+
+    # Assign variable into dataset
+    ds = ds.assign({var_name: dar})
+    node.ds = ds

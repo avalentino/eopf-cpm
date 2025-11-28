@@ -20,22 +20,24 @@ EO validation implementation
 """
 
 import os
+from collections.abc import Hashable
 from dataclasses import dataclass
 from enum import Flag, auto
 from logging import Logger
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Tuple, Union
+from typing import Any, Dict, List, Literal, Optional, Tuple
 from urllib.parse import urlparse
 
 import jsonschema
 from jsonschema import ValidationError
 from pydantic import BaseModel
+from xarray import DataArray, Dataset, DataTree
 
-from eopf import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.common import file_utils
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPF_CPM_PATH, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import get_all_paths_in_dict, resolve_path_in_dict
+from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
 
 MANDATORY_TOP_ATTR_CATEGORY = ("stac_discovery", "other_metadata")
 
@@ -121,19 +123,19 @@ def append_to_anomalies(
 
 
 def is_valid(
-    eop: Union["EOProduct", "EOContainer"],
+    eop: DataTree,
     validation_mode: Optional[ValidationMode] = None,
 ) -> tuple[bool, List[AnomalyDescriptor]]:
-    from eopf.product import EOProduct
 
-    if isinstance(eop, EOProduct):
+    if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
         from eopf.product.eo_product_validation import is_valid_product
 
         return is_valid_product(eop, validation_mode=validation_mode)
+    if eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+        from eopf.product.eo_container_validation import is_valid_container
+        return is_valid_container(eop, validation_mode=validation_mode)
 
-    from eopf.product.eo_container_validation import is_valid_container
-
-    return is_valid_container(eop, validation_mode=validation_mode)
+    raise ValueError("Unknown product kind")
 
 
 ############################################
@@ -156,7 +158,7 @@ class AttributeModel(BaseModel):
 
 
 def validate_attrs_against_jsonschema(
-    eo_object: Union[EOGroup, EOVariable, EOContainer],
+    eo_object: DataTree | Dataset | DataArray,
     attrs_jsonschema: Optional[Dict[str, Any]],
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
@@ -167,7 +169,7 @@ def validate_attrs_against_jsonschema(
 
     Parameters
     ----------
-    eo_object
+    eo_object : DataTree | Dataset | DataArray,
     attrs_jsonschema
     mode
     out_anomalies
@@ -185,7 +187,7 @@ def validate_attrs_against_jsonschema(
 
 
 def validate_attrs_against_model(
-    eo_object: Union[EOGroup, EOVariable, EOContainer],
+    eo_object: DataTree | Dataset | DataArray,
     attrs_constraints: Optional[Dict[str, "AttributeModel"]],
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
@@ -196,7 +198,7 @@ def validate_attrs_against_model(
 
     Parameters
     ----------
-    eo_object
+    eo_object : DataTree | Dataset | DataArray,
     attrs_constraints
     mode
     out_anomalies
@@ -228,7 +230,7 @@ def validate_attrs_against_model(
 
 def _validate_unwanted_attrs_against_model(
     attrs_constraints: dict[str, AttributeModel] | None,
-    eo_object: EOGroup | EOVariable | EOContainer,
+    eo_object: DataTree | Dataset | DataArray,
     logger: Logger | None,
     out_anomalies: list[AnomalyDescriptor],
 ) -> None:
@@ -274,7 +276,7 @@ def _has_oblivion_ancestors(path: str, attrs_constraints: Dict[str, "AttributeMo
 
 
 def check_stac_validity(
-    product: EOProduct | EOContainer,
+    product: DataTree,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -286,7 +288,7 @@ def check_stac_validity(
 
     Parameters
     ----------
-        product (EOProduct): input EOProduct
+        product (DataTree): input DataTree
         validation_mode (str): selected validation mode: possible values
     """
     # STAC metadata check
@@ -350,7 +352,7 @@ def extract_stac_extensions(
 
 
 def check_stac_mandatory_list(
-    product_stac_dict: dict[str, Any],
+    product_stac_dict: dict[Hashable, Any],
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -560,7 +562,7 @@ def validate_against_jsonschema_file(
 
 
 def check_attributes_top_category(
-    product: EOProduct | EOContainer,
+    product: DataTree,
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
@@ -569,6 +571,6 @@ def check_attributes_top_category(
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Missing top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
+            f"Missing top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY} found {list(product.attrs.keys())} in {product.name}:{product.path}",
             logger,
         )

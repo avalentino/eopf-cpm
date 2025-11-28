@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import lxml.etree
 import numpy
 
-from eopf.common import date_utils, history_utils, xml_utils
+from eopf.common import date_utils, xml_utils
 from eopf.common.constants import (
     PROCESSING_HISTORY_ADFS_FIELD,
     PROCESSING_HISTORY_FACILITY_FIELD,
@@ -41,6 +41,7 @@ from eopf.common.constants import (
 )
 from eopf.exceptions import FormattingError
 
+from ..product import history_utils
 from .abstract import (
     EOAbstractGenericXMLFormatter,
     EOAbstractListValuesFormatter,

@@ -1201,7 +1201,7 @@ def test_sort_processing_history(product):
     }
     prod_name = "test"
     eop = EOProduct(prod_name, attrs=attrs_with_unsorted_history)
-    from eopf.common.history_utils import get_history
+    from eopf.product.history_utils import get_history
 
     assert get_history(eop, 0, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L0 processor"
     assert get_history(eop, 1, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.1 processor"

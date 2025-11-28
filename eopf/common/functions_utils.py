@@ -26,6 +26,7 @@ import os.path
 import re
 import threading
 import zlib
+from collections.abc import Hashable
 from contextlib import contextmanager
 from enum import Flag
 from queue import Queue
@@ -128,7 +129,7 @@ def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
             item = nextitem
 
 
-def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") -> Any:
+def resolve_path_in_dict(data: dict[Hashable, Any], path: str, separator: str = "/") -> Any:
     """Access a nested dictionary element using a POSIX-style path.
     Ex "/truc/machin/subff"
 
@@ -142,7 +143,7 @@ def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") 
     return next(iter(result.items()))[1]
 
 
-def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator: str = "/") -> dict[str, Any]:
+def resolve_paths_in_dict_with_regex(data: dict[Hashable, Any], path: str, separator: str = "/") -> dict[str, Any]:
     """Access a nested dictionary element using a POSIX-style path with regex possible patterns.
     Ex "/.*/.*/subff"
 
@@ -150,14 +151,14 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
     """
     if not isinstance(data, dict):
         raise TypeError("Only dict allowed, check path/data")
-    result = {}
+    result: dict[str, Any] = {}
     # ensure starts with the separator
     path = path if path.startswith(separator) else f"{separator}{path}"
     keys = path.strip(separator).split(separator)
 
     key = keys[0]
     for t in data.keys():
-        if re.fullmatch(key, t):
+        if re.fullmatch(key, str(t)):
             # Not the last part
             if len(keys) > 1:
                 if isinstance(data[t], dict):  # only look in sub dict as the path is not finished
@@ -167,13 +168,13 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
                         separator=separator,
                     )
                     for k, v in sub_result.items():
-                        result[t + separator + k] = v
+                        result[str(t) + separator + str(k)] = v
             else:
-                result[t] = data[t]
+                result[str(t)] = data[t]
     return result
 
 
-def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
+def get_all_paths_in_dict(indict: dict[Hashable, Any]) -> list[str]:
     """
     Get all possible posix path in dict
 
@@ -181,9 +182,9 @@ def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
     result = []
     for p, val in indict.items():
         if isinstance(val, dict):
-            result.extend([os.path.join(p, r) for r in get_all_paths_in_dict(val)])
+            result.extend([os.path.join(str(p), r) for r in get_all_paths_in_dict(val)])
         else:
-            result.append(p)
+            result.append(str(p))
     return result
 
 

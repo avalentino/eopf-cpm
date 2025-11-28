@@ -15,7 +15,6 @@
 import pytest
 
 from eopf import EOContainer, EOProduct, __version__
-from eopf.common import history_utils
 from eopf.common.constants import (
     PROCESSING_HISTORY_FACILITY_FIELD,
     PROCESSING_HISTORY_INPUTS_FIELD,
@@ -27,6 +26,7 @@ from eopf.common.constants import (
 )
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import ProcessingHistoryError
+from eopf.product import history_utils
 
 TEST_ATTRS = {
     "stac_discovery": {},
@@ -80,20 +80,20 @@ def test_get_history():
     # test retrieve a level
     assert history_utils.get_history(eop, level_id=-1)[prod_name] == TEST_ATTRS["processing_history"]["Level-1 Product"]
     assert (
-        history_utils.get_history(eop, level_id="Level-1 Product")[prod_name]
-        == TEST_ATTRS["processing_history"]["Level-1 Product"]
+            history_utils.get_history(eop, level_id="Level-1 Product")[prod_name]
+            == TEST_ATTRS["processing_history"]["Level-1 Product"]
     )
     assert history_utils.get_history(eop, level_id="Level-4 Product") is None
     assert history_utils.get_history(eop, level_id=8) is None
 
     # test retrieve an entry
     assert (
-        history_utils.get_history(eop, level_id=-1, entry_id=-1)[prod_name]
-        == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
+            history_utils.get_history(eop, level_id=-1, entry_id=-1)[prod_name]
+            == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
     )
     assert (
-        history_utils.get_history(eop, level_id=-1, entry_id="L1.2 processor")[prod_name]
-        == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
+            history_utils.get_history(eop, level_id=-1, entry_id="L1.2 processor")[prod_name]
+            == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
     )
     assert history_utils.get_history(eop, level_id=-1, entry_id=-3) is None
     assert history_utils.get_history(eop, level_id=-1, entry_id="L1.7 processor") is None

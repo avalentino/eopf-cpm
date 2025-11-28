@@ -21,7 +21,7 @@ hold the constants and enums of the project
 
 import os.path
 from enum import Enum
-from typing import Any
+from typing import Any, Final, Literal
 
 import numpy as np
 from xarray.backends import zarr
@@ -199,10 +199,17 @@ EOV_IS_MASKED = "eopf_is_masked"
 ZARR_EOV_ATTRS = "_eopf_attrs"
 
 # EOProduct/EOContainer
-EOPF_CATEGORY_ATTR = "eopf_category"
+EOPF_CATEGORY_ATTR: Final = "eopf_category"
+# Runtime constants
 EOPRODUCT_CATEGORY = "eoproduct"
 EOCONTAINER_CATEGORY = "eocontainer"
 UNKNOWN_CATEGORY = "unknown"
+
+# Static type
+ProductKind = Literal["eoproduct", "eocontainer"]
+
+
+
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 # Path constants

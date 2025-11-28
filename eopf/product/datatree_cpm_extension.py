@@ -1,0 +1,471 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+datatree_cpm_extension.py
+
+Extension for supporting CPM operation on xarray datatree
+
+"""
+# ruff: noqa: F401
+from types import MappingProxyType
+from typing import TYPE_CHECKING, Any, Dict, Hashable, Iterator, List, Mapping, Optional, Tuple
+from warnings import warn
+
+import xarray as xr
+from xarray import DataArray, Dataset, DataTree
+
+from eopf import EOConfiguration
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPF_CPM_PATH,
+    EOPRODUCT_CATEGORY,
+    PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
+    UNKNOWN_CATEGORY,
+    ProductKind,
+)
+from eopf.common.date_utils import force_utc_iso8601
+
+# For HTML repr
+from eopf.common.file_utils import AnyPath
+from eopf.exceptions.errors import (
+    InvalidProductError,
+)
+from eopf.exceptions.warnings import (
+    NoMappingFile,
+    ProcessingHistoryWarning,
+)
+from eopf.product.conveniences import get_default_file_name_no_extension
+from eopf.product.rendering import renderer
+
+# CPM imports
+from eopf.store.mapping_manager import EOPFMappingManager
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_validation import ValidationMode
+
+@xr.register_datatree_accessor("cpm")
+class CPMProductAccessor:
+    """
+    Unified CPM accessor for DataTree-based EO products.
+    Combines:
+     - EOProduct product-level logic
+     - EOGroup hierarchical logic
+     - CPM-specific metadata logic
+     - DataTree integration
+
+    Usage:
+        tree.cpm.product_type = "S2-L2A"
+        tree.cpm.walk()
+        tree.cpm.subset((0,1000,0,1000))
+        tree.cpm.short_names
+        tree.cpm.validate()
+    """
+
+    # ======================================================================
+    # INIT
+    # ======================================================================
+    def __init__(self, tree: DataTree):
+        self.tree = tree
+        self._mapping_manager = EOPFMappingManager()
+        self._short_names: Mapping[str, str] = MappingProxyType({})
+        self._mission_specific: Optional[str] = None
+
+    # ======================================================================
+    # PRODUCT METADATA (product type, version, STAC...)
+    # ======================================================================
+    @property
+    def product_type(self) -> Optional[str]:
+        try:
+            return self.tree.attrs["stac_discovery"]["properties"]["product:type"]
+        except KeyError:
+            return None
+
+    @product_type.setter
+    def product_type(self, v: str) -> None:
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = v
+
+    @property
+    def product_kind(self) -> str:
+        """
+        Returns one of:
+            - "eoproduct"
+            - "eocontainer"
+            - "unknown"
+
+        The default is "eoproduct" unless explicitly set otherwise.
+        """
+
+        other = self.tree.attrs.get("other_metadata", {})
+        kind = other.get(EOPF_CATEGORY_ATTR)
+
+        if kind == EOPRODUCT_CATEGORY:
+            return EOPRODUCT_CATEGORY
+        if kind == EOCONTAINER_CATEGORY:
+            return EOCONTAINER_CATEGORY
+
+        # No category stored → assume single product
+        if kind is None:
+            return EOPRODUCT_CATEGORY
+
+        # Something else stored (corrupted metadata)
+        return UNKNOWN_CATEGORY
+
+    @product_kind.setter
+    def product_kind(self, v: ProductKind) -> None:
+        self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = v
+
+    @property
+    def processing_version(self) -> Optional[str]:
+        try:
+            return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
+        except KeyError:
+            return None
+
+    @processing_version.setter
+    def processing_version(self, v: str) -> None:
+        self.tree.attrs \
+            .setdefault("stac_discovery", {}) \
+            .setdefault("properties", {})["processing:version"] = v
+
+    def set_type_and_version(self, product_type: str, version: str) -> None:
+        self.product_type = product_type
+        self.processing_version = version
+
+        if not self._short_names:
+            sn = self._get_short_names_from_mapping(product_type, version)
+            self._short_names = MappingProxyType(sn)
+            self._populate_assets_with_shortnames()
+
+    @property
+    def mission_specific(self) -> Optional[str]:
+        return self._mission_specific
+
+    @mission_specific.setter
+    def mission_specific(self, amission_specific: str) -> None:
+        self._mission_specific = amission_specific
+
+    def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
+        """
+        See eopf.product.conveniences.get_default_file_name_no_extension
+        """
+        if mission_specific is None and self.mission_specific is not None:
+            mission_specific = self.mission_specific
+
+        if self.product_type is None:
+            raise InvalidProductError("Product Type is mandatory to request the default filename")
+        return get_default_file_name_no_extension(self.product_type, self.tree.attrs, mission_specific=mission_specific)
+
+    # ======================================================================
+    # STAC + ATTR ORDERING
+    # ======================================================================
+    def declare_as_product(self) -> None:
+        self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = EOPRODUCT_CATEGORY
+
+    def sort_attributes(self) -> None:
+        a = self.tree.attrs
+        out: dict[Hashable, Any] = {}
+
+        if "stac_discovery" in a:
+            out["stac_discovery"] = a["stac_discovery"]
+        if "other_metadata" in a:
+            out["other_metadata"] = a["other_metadata"]
+        if PROCESSING_HISTORY_ATTR in a:
+            out[PROCESSING_HISTORY_ATTR] = a[PROCESSING_HISTORY_ATTR]
+
+        for key in a:
+            if key not in out:
+                out[key] = a[key]
+
+        self.tree.attrs = out
+
+    # ======================================================================
+    # SHORTNAMES
+    # ======================================================================
+    @property
+    def short_names(self) -> Mapping[str, str]:
+        return MappingProxyType(dict(self._short_names))
+
+    @short_names.setter
+    def short_names(self, mapping: Mapping[str, str]) -> None:
+        self._short_names = MappingProxyType(dict(mapping))
+        self._populate_assets_with_shortnames()
+
+    def _get_short_names_from_mapping(self, product_type: str, version: str) -> Dict[str, str]:
+        sn: Dict[str, str] = {}
+        mapping_sn = self._mapping_manager.parse_shortnames(product_type, version)
+        if mapping_sn is None:
+            warn(NoMappingFile(f"No mapping for {product_type} / {version}"))
+            return sn
+
+        for short, abs_path in mapping_sn:
+            sn[short] = abs_path
+
+        return sn
+
+    def update_short_names_from_tree(self) -> None:
+        collected = dict(self._short_names)
+
+        for node in self.tree.subtree:
+            for var_name, var in node.data_vars.items():
+                if "short_name" in var.attrs:
+                    collected[var.attrs["short_name"]] = node.path
+
+        self._short_names = MappingProxyType(collected)
+        self._populate_assets_with_shortnames()
+
+    def _populate_assets_with_shortnames(self) -> None:
+        stac = self.tree.attrs.setdefault("stac_discovery", {})
+        assets = stac.setdefault("assets", {})
+
+        # remove invalid
+        for k in list(assets.keys()):
+            if k not in self._short_names:
+                del assets[k]
+
+        # add/update
+        for short, path in self._short_names.items():
+            assets[short] = {"href": path, "title": short}
+
+    # ======================================================================
+    # PROCESSING HISTORY
+    # ======================================================================
+    def add_processing_event(self, level: str, entry: Dict[str, Any]) -> None:
+        ph = self.tree.attrs.setdefault(PROCESSING_HISTORY_ATTR, {})
+        ph.setdefault(level, []).append(entry)
+
+    def sort_processing_history(self) -> None:
+        ph = self.tree.attrs.get(PROCESSING_HISTORY_ATTR, {})
+        if not ph:
+            return
+
+        # sort entries
+        for level in list(ph):
+            entries = ph[level]
+            for e in entries:
+                e.setdefault(PROCESSING_HISTORY_TIME_FIELD, PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
+            ph[level] = sorted(
+                entries,
+                key=lambda e: force_utc_iso8601(e[PROCESSING_HISTORY_TIME_FIELD]),
+            )
+
+        # bubble-sort levels
+        levels = list(ph.keys())
+        swapped = True
+        loops = 0
+
+        while swapped and loops < 100:
+            swapped = False
+            for i in range(1, len(levels)):
+                prev, cur = levels[i - 1], levels[i]
+                prev_end = ph[prev][-1][PROCESSING_HISTORY_TIME_FIELD]
+                cur_start = ph[cur][0][PROCESSING_HISTORY_TIME_FIELD]
+                if force_utc_iso8601(cur_start) < force_utc_iso8601(prev_end):
+                    levels[i - 1], levels[i] = cur, prev
+                    swapped = True
+            loops += 1
+
+        if loops == 100:
+            warn("Processing history may have overlapping levels", ProcessingHistoryWarning)
+
+        ordered = {lvl: ph[lvl] for lvl in levels}
+        self.tree.attrs[PROCESSING_HISTORY_ATTR] = ordered
+
+    # ======================================================================
+    # VALIDATION
+    # ======================================================================
+    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
+        if self.product_kind == EOPRODUCT_CATEGORY:
+            from eopf.product import eo_product_validation
+            flag, _ = eo_product_validation.is_valid_product(self.tree, validation_mode=validation_mode)
+            return flag
+        if self.product_kind == EOCONTAINER_CATEGORY:
+            from eopf.product import eo_container_validation
+            flag, _ = eo_container_validation.is_valid_container(self.tree, validation_mode=validation_mode)
+            return flag
+        raise ValueError(f"Unknown product kind : {self.product_kind}")
+
+    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
+        if not self.is_valid(validation_mode=validation_mode):
+            raise InvalidProductError(f"Invalid product {self.tree.name}")
+
+    # ======================================================================
+    # EOGroup FEATURES — TREE WALKING
+    # ======================================================================
+    def walk(self) -> Iterator[DataTree]:
+        """DFS over datatree nodes."""
+        for node in self.tree.subtree:
+            yield node
+
+    def walk_vars(self) -> Iterator[Tuple[str, xr.DataArray]]:
+        """Yield (full_path, variable) pairs."""
+        for node in self.tree.subtree:
+            for var_name, var in node.data_vars.items():
+                full = f"{node.path}/{var_name}".rstrip("/")
+                yield full, var
+
+    # ======================================================================
+    # VARIABLE FILTERING
+    # ======================================================================
+    def filter_variables(self, vars_to_keep: List[str]) -> DataTree:
+        """Return a new datatree keeping only selected variable paths or shortnames."""
+        new = self.tree.copy()
+
+        # Resolve shortnames → full paths
+        full = set()
+        for v in vars_to_keep:
+            if v in self._short_names:
+                full.add(self._short_names[v])
+            else:
+                full.add(v)
+
+        # Remove variables not in full
+        for node in list(new.subtree):
+            for var in list(node.data_vars):
+                full_path = f"{node.path}/{var}".rstrip("/")
+                if full_path not in full:
+                    node.ds = node.ds.drop_vars(var)
+
+        return new
+
+    # ======================================================================
+    # SUBSET (SPATIAL)
+    # ======================================================================
+    def subset(self, region: Tuple[int, int, int, int], reference: Optional[str] = None) -> DataTree:
+        """Subset all datasets by window region = (y1, y2, x1, x2)."""
+
+        y1, y2, x1, x2 = region
+
+        def _subset(ds: Dataset) -> Dataset:
+            out = {}
+            for name, var in ds.data_vars.items():
+                if {"y", "x"}.issubset(var.dims):
+                    out[name] = var.isel(y=slice(y1, y2), x=slice(x1, x2))
+                else:
+                    out[name] = var
+            return ds.assign(out)
+
+        return self.tree.map_over_datasets(_subset)
+
+    # ======================================================================
+    # COMPUTE / PERSIST
+    # ======================================================================
+    def compute(self)->None:
+        for node in self.tree.subtree:
+            if node.ds is not None:
+                node.ds = node.ds.compute()
+
+    def persist(self)->None:
+        for node in self.tree.subtree:
+            if node.ds is not None:
+                node.ds = node.ds.persist()
+
+    def export_dask_graph(self, folder: Optional[str] = None) -> None:
+        """
+        Export Dask graphs of ALL variables in the entire DataTree.
+
+        Produces filenames like:
+            <productname>__measurement__B02_B02.svg
+
+        Where:
+            - productname = root name of the DataTree
+            - full path is converted "/" -> "__"
+            - last part is the variable name
+        """
+
+        # --- Determine output folder -------------------------------
+        if folder is None:
+            from eopf import EOConfiguration
+
+            cfg = EOConfiguration()
+            if not cfg.has_value("dask__export_graphs"):
+                return
+            folder_out = cfg.dask__export_graphs
+        else:
+            folder_out = str(folder)
+
+        folder_path = AnyPath(folder_out)
+        folder_path.mkdir(exist_ok=True)
+
+        product_name = self.tree.name or "product"
+
+        # --- Walk the whole tree -----------------------------------
+        for node in self.tree.subtree:
+            if node.ds is None:
+                continue
+
+            for var_name, xda in node.ds.data_vars.items():
+                # Skip non-dask arrays
+                if not hasattr(xda.data, "visualize"):
+                    continue
+
+                # Build full CPM variable path
+                full_path = f"{node.path}/{var_name}".strip("/")
+                safe_path = full_path.replace("/", "__")
+
+                # Final filename
+                filename = f"{product_name}__{safe_path}_{var_name}.svg"
+                outfile = folder_path / filename
+
+                # Visualize
+                try:
+                    xda.data.visualize(outfile.path)
+                except Exception as e:
+                    # optional: log but keep going
+                    print(f"WARNING: Could not export graph for {full_path}: {e}")
+
+    # ======================================================================
+    # PATH RESOLUTION
+    # ======================================================================
+    def resolve(self, path: str) -> xr.DataArray | xr.Dataset | DataTree:
+        """
+        Resolve a product-relative path to a node or variable.
+        Accepts:
+            /a/b/c
+            a/b/c
+            a/b/c/var
+        """
+        path = path.strip("/")
+        if path == "":
+            return self.tree
+
+        parts = path.split("/")
+        node: DataArray | DataTree = self.tree
+
+        # Traverse nodes
+        for p in parts[:-1]:
+            node = node[p]  # DataTree path indexing
+
+        # Check variable
+        last = parts[-1]
+        if last in node.data_vars:
+            return node[last]
+
+        return node[last]  # may still be group node
+
+    # ======================================================================
+    # DATASIZE
+    # ======================================================================
+    def datasize(self) -> int:
+        """Sum of bytes of all variables."""
+        total = 0
+        for _, var in self.walk_vars():
+            try:
+                total += var.nbytes
+            except Exception:
+                pass
+        return total

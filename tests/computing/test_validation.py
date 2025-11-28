@@ -1,12 +1,15 @@
+import copy
 import os.path
 from pathlib import Path
 from typing import Any, Optional
 
-import dask
+import dask.array as da
 import numpy as np
 import pytest
+import xarray as xr
+from xarray import DataTree
 
-from eopf import EOContainer, EOProduct
+from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.computing import MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
@@ -20,6 +23,7 @@ from eopf.computing.validation import (
     get_model_from_params,
     validate_run_parameters,
 )
+from eopf.product.conveniences import init_product
 from eopf.product.eo_container_validation import EOContainerModel
 from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
 from eopf.product.eo_validation import AttributeModel, ValidationMode
@@ -76,10 +80,10 @@ def test_computing_validation_create(OUTPUT_DIR, computing_model):
 
 
 @pytest.mark.unit
-def test_computing_validation_validate(computing_model, fake_quality_product):
+def test_computing_validation_validate(computing_model, fake_quality_datatree):
     validate_run_parameters(
         computing_model,
-        {"in1": fake_quality_product},
+        {"in1": fake_quality_datatree},
         mode="fast",
         adfs={"machin1": "expo"},
         validate_model=True,
@@ -88,11 +92,11 @@ def test_computing_validation_validate(computing_model, fake_quality_product):
 
 
 @pytest.mark.unit
-def test_computing_validation_invalid(computing_model, fake_quality_product):
+def test_computing_validation_invalid(computing_model, fake_quality_datatree):
     with pytest.raises(ValueError):
         validate_run_parameters(
             computing_model,
-            {"in3": fake_quality_product},
+            {"in3": fake_quality_datatree},
             mode="fast",
             adfs={"machin1": "expo"},
             validate_model=True,
@@ -123,7 +127,7 @@ class ValidationProcessor(EOProcessingUnit):
 
 @pytest.fixture
 def valid_product():
-    product = EOProduct.init_product("test")
+    product = init_product("test")
     product.attrs["stac_discovery"] = {
         "type": "Feature",
         "stac_version": "1.1.0",
@@ -150,21 +154,51 @@ def valid_product():
         "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
         "properties": {"collection": "004.06.00"},
     }
-    product["measurements/radiance/oa01_radiance"] = (
-        dask.array.random.random((1000, 1000), (250, 250)).astype(np.float32) * 2048
-    ).astype(np.float32)
-    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
+    # ----------------------------------------------------------
+    # Create path: /measurements/radiance/oa01_radiance
+    # ----------------------------------------------------------
+    # Guarantee parent nodes exist
+    product["measurements"] = DataTree(name="measurements")
+
+    # Generate variable data
+    arr = da.random.random((1000, 1000), chunks=(250, 250)).astype(np.float32) * 2048
+    arr = arr.astype(np.float32)
+
+    xda = xr.DataArray(
+        arr,
+        dims=("x", "y"),
+        name="oa01_radiance",
+        attrs={
+            "long_name": "truc",
+            "short_name": "truc",
+            "dtype": "truc",
+        },
+    )
+
+    # Put the variable inside a Dataset inside a DataTree node
+    product["measurements/radiance"] = DataTree(
+        dataset=xr.Dataset({"oa01_radiance": xda}),
+        name="oa01_radiance",
+    )
+
     return product
+
+@pytest.fixture
+def valid_container(valid_product):
+    new_prod = copy.deepcopy(valid_product)
+    new_prod.cpm.product_kind = EOCONTAINER_CATEGORY
+    new_prod.cpm.product_type = "S011S12131"
+    new_prod.name = "testC"
+    return new_prod
+
 
 
 @pytest.mark.unit
-def test_computing_validation_processor(valid_product):
+def test_computing_validation_processor(valid_product, valid_container):
     proc = ValidationProcessor()
 
     output = proc.run_validating(
-        inputs={"in1": [valid_product for p in range(0, 5)], "in2": EOContainer(type="S011S12131", name="testC")},
+        inputs={"in1": [valid_product for p in range(0, 5)], "in2": valid_container},
         adfs={"machin_S2B": "test"},
         mode="definitus",
         chunk=124,
@@ -199,9 +233,9 @@ def test_computing_validation_processor_failed(valid_product):
 
 
 @pytest.mark.unit
-def test_model_from_param(valid_product, OUTPUT_DIR):
+def test_model_from_param(valid_product, valid_container,OUTPUT_DIR):
     computing_model = get_model_from_params(
-        inputs={"in1": [valid_product for p in range(0, 5)], "in2": EOContainer(type="S011S12131", name="testC")},
+        inputs={"in1": [valid_product for p in range(0, 5)], "in2": valid_container},
         adfs={"machin_S2B": "test"},
         mode="definitus",
         chunk=124,

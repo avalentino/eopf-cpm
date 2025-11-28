@@ -36,7 +36,6 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
-from eopf.common.history_utils import check_history_entry
 from eopf.product import EOProduct
 from eopf.product.eo_container_validation import (
     check_coherent_dimension_container,
@@ -47,6 +46,7 @@ from eopf.product.eo_product_validation import (
     is_valid_product,
 )
 from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
+from eopf.product.history_utils import check_history_entry
 from eopf.qualitycontrol.eo_qc import (
     EOQC,
     EOQCCheckResult,

@@ -30,7 +30,6 @@ from typing import Any, Optional, Tuple, Type, Union
 from distributed import get_client
 
 from eopf.common.file_utils import AnyPath
-from eopf.common.history_utils import add_eopf_cpm_entry_to_history
 from eopf.config import EOConfiguration
 from eopf.dask_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
@@ -43,6 +42,7 @@ from eopf.product import (
     EOProduct,
 )
 from eopf.product.eo_validation import ValidationMode, is_valid
+from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT

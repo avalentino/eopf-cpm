@@ -18,7 +18,8 @@ from eopf.computing.utils import EORechunkingUnit
 
 
 @pytest.mark.unit
-def test_rechunk_unit(fake_quality_product):
+def test_rechunk_unit(fake_quality_datatree):
     rechunk_unit = EORechunkingUnit()
-    output = rechunk_unit.run(inputs={"in": fake_quality_product}, chunks={"dim_0": 125, "dim_1": 125})
+    output = rechunk_unit.run(inputs={"in": fake_quality_datatree}, chunks={"dim_0": 125, "dim_1": 125})
     print(output["in"]["measurements/radiance/oa01_radiance"])
+    

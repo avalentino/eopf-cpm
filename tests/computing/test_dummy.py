@@ -14,16 +14,13 @@
 # limitations under the License.
 from typing import Any
 
-from xarray.core.datatree import DataTree
-
-from eopf.computing import EOProcessingUnit
-from eopf.product import EOProduct
+from eopf.computing import EOProcessingUnit, MappingDataType
 
 
 class TestDummyProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]:
+    def run(self, inputs: MappingDataType, **kwargs: Any) ->MappingDataType:
         return inputs
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:

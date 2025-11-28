@@ -56,7 +56,6 @@
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/@stop)",
-            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:nssdcIdentifier",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:extension/s1:orbitProperties/s1:ascendingNodeTime",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:relativeOrbitNumber[@type='stop'])",
@@ -104,6 +103,7 @@
         "eopf_category": "Text(eocontainer)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
+        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
@@ -130,7 +130,8 @@
         "corrupted_packets": "to_int(metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/s0:qualityInformation/s0:extension/s1:qualityProperties/s1:numOfCorruptedElements)",
         "byte_order": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:byteOrder",
         "average_bit_rate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:averageBitRate)",
-        "packet_store_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:packetStoreID)"
+        "packet_store_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:packetStoreID)",
+        "ids": "metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/s0:qualityInformation/s0:extension/s1:qualityProperties/s1:dataObjectID"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",

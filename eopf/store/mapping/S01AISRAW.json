@@ -102,18 +102,7 @@
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "packet_type": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_uint8",
-        "legacy_equivalence": {
-            "packetType:(3,4)": [
-                "attrs:other_metadata:packet_type"
-            ],
-            "userData": [
-                "measurements/isp"
-            ],
-            "packetDataLength:(32,48)": [
-                "conditions/packet_data_length"
-            ]
-        }
+        "packet_type": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_uint8)"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",

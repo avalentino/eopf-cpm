@@ -98,36 +98,7 @@
         "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
-        "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "legacy_equivalence": {
-            "mpduPacketZone": [
-                "measurements/transfer_frames"
-            ],
-            "transferFrameVersionNumber:(0,2)": [
-                "conditions/transfer_frame_version_number"
-            ],
-            "spacecraftId:(2,10)": [
-                "conditions/spacecraft_id"
-            ],
-            "virtualChannelId:(10,16)": [
-                "conditions/virtual_channel_id"
-            ],
-            "virtualChannelFrameCount:(16,40)": [
-                "conditions/virtual_channel_frame_count"
-            ],
-            "replayFlag:(40,41)": [
-                "conditions/replay_flag"
-            ],
-            "reservedSpareFlag:(41,48)": [
-                "conditions/reserved_spare_flags"
-            ],
-            "frameHeaderErrorControl:(48,64)": [
-                "conditions/frame_header_error_control"
-            ],
-            "mpduHeader:(64,80)": [
-                "conditions/m_pdu_headers"
-            ]
-        }
+        "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",

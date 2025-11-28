@@ -102,21 +102,7 @@
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "packet_type": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_uint8",
-        "legacy_equivalence": {
-            "packetType:(3,4)": [
-                "attrs:other_metadata:packet_type"
-            ],
-            "measurementData": [
-                "measurements/sid-{{product_id}}/isp"
-            ],
-            "packetSequenceCount": [
-                "measurements/sid-{{product_id}}/packet_sequence_count"
-            ],
-            "packetDataLength:(32,48)": [
-                "conditions/sid-{{product_id}}/packet_data_length"
-            ]
-        },
+        "packet_type": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_uint8)",
         "quality": {
             "ids": "metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/s0:qualityInformation/s0:extension/s1:qualityProperties/s1:dataObjectID",
             "packet_count": "to_int(metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/s0:qualityInformation/s0:extension/s1:qualityProperties/s1:numOfElements)",

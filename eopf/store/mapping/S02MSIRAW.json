@@ -118,126 +118,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eoproduct)",
-        "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
-        "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
-        "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
-        "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "legacy_equivalence": {
-            "measurementData": [
-                "/measurements/{{DET}}/{{BAND}}/isp",
-                "/conditions/ancillary_data/s{{SAD}}/isp",
-                "/conditions/ancillary_data/s11121/isp_origin"
-            ],
-            "sensing_time": [
-                "coords:d{{DET}}_b{{BAND}}:sensing_time",
-                "coords:s{{SAD}}:sensing_time",
-                "coords:S11121_origin:sensing_time_origin"
-            ],
-            "packetDataLength": [
-                "/conditions/ancillary_data/s{{SAD}}/packet_data_length",
-                "/conditions/ancillary_data/s11121/packet_data_length_origin",
-                "/conditions/d{{DET}}/b{{BAND}}/packet_data_length"
-            ],
-            "packetVersionNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/packet_version"
-            ],
-            "packetType": [
-                "/conditions/d{{DET}}/b{{BAND}}/packet_type"
-            ],
-            "secondaryHeaderFlag": [
-                "/conditions/d{{DET}}/b{{BAND}}/secondary_header_flag"
-            ],
-            "PID+PCAT": [
-                "/conditions/d{{DET}}/b{{BAND}}/application_process_identifier"
-            ],
-            "vcmBoardNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/vcm_board_number"
-            ],
-            "wicomNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/wicom_number"
-            ],
-            "detectorNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/detector_number"
-            ],
-            "bandNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/band_number"
-            ],
-            "sequenceFlag": [
-                "/conditions/d{{DET}}/b{{BAND}}/sequence_flag"
-            ],
-            "packetSequenceCount": [
-                "/conditions/d{{DET}}/b{{BAND}}/packet_sequence_count"
-            ],
-            "coarseTime": [
-                "/conditions/d{{DET}}/b{{BAND}}/coarse_time"
-            ],
-            "fineTime": [
-                "/conditions/d{{DET}}/b{{BAND}}/fine_time"
-            ],
-            "timeCorrectionValue": [
-                "/conditions/d{{DET}}/b{{BAND}}/time_correction_value"
-            ],
-            "timeStatusFlagClkAsync": [
-                "/conditions/d{{DET}}/b{{BAND}}/time_status_flag_clk_async"
-            ],
-            "timeStatusFlagPps": [
-                "/conditions/d{{DET}}/b{{BAND}}/time_status_flag_pps"
-            ],
-            "systemOperation": [
-                "/conditions/d{{DET}}/b{{BAND}}/system_operation"
-            ],
-            "MODOP": [
-                "/conditions/d{{DET}}/b{{BAND}}/modop"
-            ],
-            "BYPNUC": [
-                "/conditions/d{{DET}}/b{{BAND}}/bypnuc"
-            ],
-            "SSE": [
-                "/conditions/d{{DET}}/b{{BAND}}/sse"
-            ],
-            "GPI": [
-                "/conditions/d{{DET}}/b{{BAND}}/gpi"
-            ],
-            "WMODE": [
-                "/conditions/d{{DET}}/b{{BAND}}/wmode"
-            ],
-            "INTTIME": [
-                "/conditions/d{{DET}}/b{{BAND}}/inttime"
-            ],
-            "feeHealthStatus": [
-                "/conditions/d{{DET}}/b{{BAND}}/fee_health_status"
-            ],
-            "FPATM": [
-                "/conditions/d{{DET}}/b{{BAND}}/fpatm"
-            ],
-            "FPATR": [
-                "/conditions/d{{DET}}/b{{BAND}}/fpatr"
-            ],
-            "spares": [
-                "/conditions/d{{DET}}/b{{BAND}}/spares"
-            ],
-            "CRATIO": [
-                "/conditions/d{{DET}}/b{{BAND}}/cratio"
-            ],
-            "NUCTID": [
-                "/conditions/d{{DET}}/b{{BAND}}/nuctid"
-            ],
-            "TMODE": [
-                "/conditions/d{{DET}}/b{{BAND}}/tmode"
-            ],
-            "SYNC": [
-                "/conditions/d{{DET}}/b{{BAND}}/sync"
-            ],
-            "NOISE": [
-                "/conditions/d{{DET}}/b{{BAND}}/noise"
-            ],
-            "TDI": [
-                "/conditions/d{{DET}}/b{{BAND}}/tdi_a_b"
-            ]
-        }
+        "eopf_category": "Text(eoproduct)"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",
@@ -762,7 +643,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "lsb of coarse time of last time synchronisation message"
+                        "long_name": "pps time status flag from lsb of coarse time of last synchronisation message"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

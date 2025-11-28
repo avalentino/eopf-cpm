@@ -126,8 +126,8 @@
         },
         {
             "target_path": "coords:tie_point:pressure_level",
-            "source_path": "tie_meteo.nc:tie_pressure_levels",
-            "accessor_id": "netcdf-dimension",
+            "source_path": "tie_meteo.nc:reference_pressure_level",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "pressure_level"
@@ -750,7 +750,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_profile"
+            "short_name": "temperature_profile",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/horizontal_wind",

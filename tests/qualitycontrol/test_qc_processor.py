@@ -15,12 +15,12 @@
 import os
 
 import pytest
+from xarray import DataTree
 
 from eopf import EOConfiguration
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import EOQCConfigMissing, InvalidProductError
-from eopf.product.eo_product import EOProduct
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
 
@@ -46,7 +46,7 @@ def test_EOQCProcessor_init():
 
 @pytest.mark.unit
 def test_EOQCProcessor_noproducttype(eoqcProcessorFakeConfig):
-    product = EOProduct("my_product")
+    product = DataTree(name="my_product")
     product.product_type = ""
     with pytest.raises(InvalidProductError):
         eoqcProcessorFakeConfig.check(product)
@@ -54,8 +54,8 @@ def test_EOQCProcessor_noproducttype(eoqcProcessorFakeConfig):
 
 @pytest.mark.unit
 def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
-    product = EOProduct("my_product")
-    product.product_type = "machinbidule"
+    product = DataTree(name="my_product")
+    product.cpm.product_type = "machinbidule"
     with pytest.raises(EOQCConfigMissing):
         eoqcProcessorFakeConfig.check(product)
 
@@ -81,7 +81,7 @@ def test_EOQCProcessor_with_replaced_error(fake_quality_repla_product, EMBEDED_T
 
 
 @pytest.mark.unit
-def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
+def test_EOQCProcessor_check(fake_quality_datatree, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
     report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(
@@ -90,7 +90,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
         update_attrs=True,
     )
     # assert qc_processor is not None
-    res_product = qc_processor.check(fake_quality_product)
+    res_product = qc_processor.check(fake_quality_datatree)
     assert res_product is not None
     assert "quality" in res_product
     print(res_product.quality.attrs)
@@ -178,7 +178,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (2244) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (2002) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "identifier": "validate_product",

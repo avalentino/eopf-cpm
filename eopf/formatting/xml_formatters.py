@@ -40,14 +40,13 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_VERSION_FIELD,
 )
 from eopf.exceptions import FormattingError
-
-from ..product import history_utils
-from .abstract import (
+from eopf.formatting.abstract import (
     EOAbstractGenericXMLFormatter,
     EOAbstractListValuesFormatter,
     EOAbstractSingleValueFormatter,
     EOAbstractXMLFormatter,
 )
+from eopf.product import history_utils
 
 
 class ToDatetime(EOAbstractXMLFormatter):

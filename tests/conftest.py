@@ -26,7 +26,8 @@ from hypothesis import HealthCheck, settings
 from numcodecs import Blosc
 from xarray import DataTree
 
-from eopf import EOConfiguration, EOContainer, EOLogging
+from eopf import EOConfiguration, EOLogging
+from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.dask_utils import (
@@ -1748,7 +1749,7 @@ def fake_quality_datatree():
                 "processor": "L1.1 processor",
                 "version": "2.2",
                 "facility": "ESA-ESRIN",
-                "time": "2022-06-14T13:10:43.459284Z",
+                "time": "2022-06-14T13:15:43.459284Z",
                 "inputs": ["SXX_L0.SAFE"],
                 "outputs": ["SXX_L1-1.SAFE"],
                 "adfs": ["ADF_L1.SAFE"],
@@ -1757,7 +1758,7 @@ def fake_quality_datatree():
                 "processor": "L1.2 processor",
                 "version": "2.2",
                 "facility": "ESA-ESRIN",
-                "time": "2022-06-14T13:15:43.459284Z",
+                "time": "2022-06-14T13:10:43.459284Z",
                 "inputs": ["SXX_L1-1.SAFE"],
                 "outputs": ["SXX_L1-2.SAFE"],
                 "adfs": ["ADF_L1.SAFE"],
@@ -1775,23 +1776,24 @@ def fake_quality_datatree():
             },
         ],
     }
-    print("in fixture datatree !!!")
-    print(product)
+    product.cpm.update_short_names_from_tree()
+    product.cpm.sort_processing_history()
     return product
 
 
 @pytest.fixture
-def fake_quality_repla_product(fake_quality_product):
+def fake_quality_repla_product(fake_quality_datatree):
     product = init_product("test")
-    product.attrs = fake_quality_product.attrs.copy()
-    product.product_type = "FAKEONEREPLA"
+    product.attrs = fake_quality_datatree.attrs.copy()
+    product.cpm.product_type = "FAKEONEREPLA"
     return product
 
 
 @pytest.fixture
-def fake_quality_container(fake_quality_product):
-    container = EOContainer("testcont")
-    container["subproduct"] = fake_quality_product
+def fake_quality_container(fake_quality_datatree):
+    container = DataTree(name="testcont")
+    container.cpm.product_kind == EOCONTAINER_CATEGORY
+    container["subproduct"] = fake_quality_datatree
     container.attrs["stac_discovery"] = {
         "type": "Feature",
         "stac_version": "1.1.0",
@@ -1840,10 +1842,12 @@ def fake_quality_container(fake_quality_product):
         "assets": {},
     }
 
-    container.container_type = "FAKECONT"
+    container.cpm.product_kind = EOCONTAINER_CATEGORY
+    container.cpm.product_type =  "FAKECONT"
 
-    container["subcont"] = EOContainer("subconty")
-    container["subcont"].container_type = "FAKECTONY"
+    container["subcont"] = DataTree(name="subconty")
+    container["subcont"].cpm.product_type = "FAKECTONY"
+    container["subcont"].cpm.product_kind = EOCONTAINER_CATEGORY
     container["subcont"].attrs["stac_discovery"] = {
         "type": "Feature",
         "stac_version": "1.1.0",
@@ -1899,20 +1903,54 @@ def fake_quality_container(fake_quality_product):
 def fake_template_product():
     product = init_product("test")
     product.product_type = "TEMPLATE_PRODUCT_TYPE"
-    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
-    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
-    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
-    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
-    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
-    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
+    # Create groups
+    product["measurements"] = DataTree(name="measurements")
+    product["measurements/radiance"] = DataTree(name="radiance")
+    product["measurements/empty_group"] = DataTree(name="empty_group")
 
-    product["measurements/empty"] = dask.array.random.random((10, 10), (10, 10)) * 2048
-    product["measurements/empty"].attrs["long_name"] = "truc"
-    product["measurements/empty"].attrs["short_name"] = "truc"
-    product["measurements/empty"].attrs["dtype"] = "truc"
-    product.short_names = {
+    # --- OA01 ---
+    oa01 = xr.DataArray(
+        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        name="oa01_radiance",
+    )
+    oa01.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "oa01_radiance",
+            "dtype": "truc",
+        }
+    )
+
+    # --- OA02 ---
+    oa02 = xr.DataArray(
+        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        name="oa02_radiance",
+    )
+    oa02.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "oa02_radiance",
+            "dtype": "truc",
+        }
+    )
+
+    # --- Empty group variable ---
+    empty = xr.DataArray(
+        da.ones((10, 10), chunks=(10, 10)) * 2048,
+        name="empty",
+    )
+    empty.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "truc",
+            "dtype": "truc",
+        }
+    )
+
+    product["measurements/radiance/oa01_radiance"] = oa01
+    product["measurements/radiance/oa02_radiance"] = oa02
+    product["measurements/empty_group/empty"] = empty
+    product.cpm.short_names = {
         "oa01_radiance": "measurements/radiance/oa01_radiance",
         "oa02_radiance": "measurements/radiance/oa02_radiance",
     }

@@ -23,6 +23,7 @@ import glob as gl
 import json
 import os
 import re
+from collections.abc import Hashable
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
 from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast
@@ -768,7 +769,7 @@ def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, 
     return json.loads(obj_str)
 
 
-def compute_json_size(adict: MutableMapping[str, Any]) -> int:
+def compute_json_size(adict: MutableMapping[Hashable, Any]) -> int:
     """
     Compute the octet size of an exported dict to json
 

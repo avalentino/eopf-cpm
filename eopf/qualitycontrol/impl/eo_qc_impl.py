@@ -26,9 +26,12 @@ from datetime import datetime
 from re import match
 from typing import Any, Tuple
 
-from eopf import EOContainer
+from xarray import DataTree
+
 from eopf.common import date_utils
 from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPRODUCT_CATEGORY,
     PROCESSING_HISTORY_ATTR,
     PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN,
     PROCESSING_HISTORY_TIME_FIELD,
@@ -36,7 +39,6 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
-from eopf.product import EOProduct
 from eopf.product.eo_container_validation import (
     check_coherent_dimension_container,
     is_valid_container,
@@ -119,7 +121,7 @@ class EOQCFormula(EOQC):
     evaluator: EOQCFormulaEvaluator
 
     # docstr-coverage: inherited
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         # Applying the formula
         result = bool(self.evaluator.evaluate(eo_object))
         if result:
@@ -152,13 +154,13 @@ class EOQCValid(EOQC):
 
     validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE
 
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-        if isinstance(eo_object, EOProduct):
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
+        if eo_object.cpm.product_kind == EOPRODUCT_CATEGORY:
             result_valid, anomalies = is_valid_product(eo_object, validation_mode=self.validation_mode)
-        elif isinstance(eo_object, EOContainer):
+        elif eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
             result_valid, anomalies = is_valid_container(eo_object, validation_mode=self.validation_mode)
         else:
-            raise ValueError("Unhandled object type")
+            raise ValueError(f"Unhandled object type {eo_object.cpm.product_kind}")
 
         message_sensing, result_sensing_time = self._check_datetime(eo_object)
         if result_valid:
@@ -174,7 +176,7 @@ class EOQCValid(EOQC):
         return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
 
     @staticmethod
-    def _check_datetime(eo_object: EOProduct | EOContainer) -> Tuple[str, bool]:
+    def _check_datetime(eo_object: DataTree) -> Tuple[str, bool]:
         """
         Check the validity of the datetime
         Parameters
@@ -217,7 +219,7 @@ class EOQCCoherentDimensions(EOQC):
     """
     Validate a product dimension coherency
 
-    the same dimension name for different dimensions (in the same EOProduct) is well defined and aligned.
+    the same dimension name for different dimensions (in the same DataTree) is well defined and aligned.
 
     Parameters
     ----------
@@ -234,12 +236,14 @@ class EOQCCoherentDimensions(EOQC):
 
     """
 
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         anomalies: list[AnomalyDescriptor] = []
-        if isinstance(eo_object, EOProduct):
+        if eo_object.cpm.product_kind == EOPRODUCT_CATEGORY:
             check_coherent_dimension_product(eo_object, anomalies, None)
-        else:
+        elif eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
             check_coherent_dimension_container(eo_object, anomalies, None)
+        else:
+            raise TypeError(f"Only container and product autorized; found {eo_object.cpm.product_kind}")
         if len(anomalies) == 0:
             return EOQCPartialCheckResult(True, "PASSED : No anomaly found in dimensions")
         return EOQCPartialCheckResult(False, "FAILED : " + ";".join([a.description for a in anomalies]))
@@ -278,7 +282,7 @@ class EOQCRunner(EOQC):
     parameters: dict[str, Any]
 
     # docstr-coverage: inherited
-    def check(self, eo_object: EOProduct | EOContainer) -> EOQCCheckResult:
+    def check(self, eo_object: DataTree) -> EOQCCheckResult:
         module = importlib.import_module(self.module)
         eoqc_class = getattr(module, self.eoqc_class)
 
@@ -297,12 +301,12 @@ class EOQCRunner(EOQC):
 
         return eoqc.check(eo_object)
 
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         """Check method for a quality check.
 
         Parameters
         ----------
-         eo_object: EOProduct | EOContainer
+         eo_object: DataTree
             The product to check.
 
         Returns
@@ -342,8 +346,8 @@ class EOQCProductDataSize(EOQC):
     min: int
     max: int
 
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-        datasize: int = eo_object.datasize
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
+        datasize: int = eo_object.cpm.datasize()
         result = self.min < datasize < self.max
         if result:
             message = (
@@ -385,7 +389,7 @@ class EOQCProductAttrSize(EOQC):
     min: int
     max: int
 
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         datasize: int = compute_json_size(eo_object.attrs)
         result = self.min < datasize < self.max
         if result:
@@ -422,14 +426,14 @@ class EOQCProductProcessingHistory(EOQC):
     """
 
     @staticmethod
-    def _check_product_processing_history(eo_object: EOProduct) -> EOQCPartialCheckResult:
+    def _check_product_processing_history(eo_object: DataTree) -> EOQCPartialCheckResult:
         product_status = EOQCPartialCheckResult()
         if PROCESSING_HISTORY_ATTR not in eo_object.attrs:
-            message = f"FAILED : {PROCESSING_HISTORY_ATTR} is missing from EOProduct attributes: {eo_object.name}"
+            message = f"FAILED : {PROCESSING_HISTORY_ATTR} is missing from DataTree attributes: {eo_object.name}"
             return EOQCPartialCheckResult(status=False, message=message)
 
         if len(eo_object.attrs[PROCESSING_HISTORY_ATTR].keys()) == 0:
-            message = f"FAILED : No processing history event is present in EOProduct attributes: {eo_object.name}"
+            message = f"FAILED : No processing history event is present in DataTree attributes: {eo_object.name}"
             return EOQCPartialCheckResult(status=False, message=message)
 
         # check level names
@@ -468,18 +472,16 @@ class EOQCProductProcessingHistory(EOQC):
                     product_status += EOQCPartialCheckResult(status=False, message=message)
 
         if product_status.status:
-            message = f"PASSED : Processing history is valid for EOProduct: {eo_object.name}"
+            message = f"PASSED : Processing history is valid for DataTree: {eo_object.name}"
             return EOQCPartialCheckResult(status=True, message=message)
         return product_status
 
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-        if isinstance(eo_object, EOProduct):
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
+        if eo_object.cpm.product_kind == EOPRODUCT_CATEGORY:
             return self._check_product_processing_history(eo_object)
-        if isinstance(eo_object, EOContainer):
+        if eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
             result = EOQCPartialCheckResult()
-            for child_eoobj in eo_object:
-                next_item = eo_object[child_eoobj]
-                if isinstance(next_item, (EOContainer, EOProduct)):
-                    result += self._check(next_item)
+            for child_eoobj in eo_object.children.values():
+                result += self._check(child_eoobj)
             return result
-        raise ValueError("Only EOProduct or EOContainer allowed")
+        raise ValueError(f"Only container or product kind allowed, found {eo_object.cpm.product_kind}")

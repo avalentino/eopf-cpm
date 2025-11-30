@@ -16,8 +16,8 @@ import os
 from dataclasses import dataclass
 
 import pytest
+from xarray import DataTree
 
-from eopf import EOProduct
 from eopf.computing import AuxiliaryDataFile
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 
@@ -30,7 +30,7 @@ class QC01(EOQC):
 
     def _check(
         self,
-        eoproduct: EOProduct,
+        eoproduct: DataTree,
     ) -> EOQCPartialCheckResult:
         return EOQCPartialCheckResult(message="OK", status=True)
 
@@ -62,7 +62,7 @@ def check_data(id):
                     {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
-                "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
+                "formula": "(var1.max() * coeff + var2.max() ) < K",
             },
         },
         "failed_formula": {
@@ -78,7 +78,7 @@ def check_data(id):
                     {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
-                "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
+                "formula": "(var1.max() * coeff + var2.max() ) < K",
             },
         },
         "passed_formula_precond_ok": {
@@ -103,7 +103,7 @@ def check_data(id):
                     {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
-                "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
+                "formula": "(var1.max() * coeff + var2.max() ) < K",
             },
         },
         "passed_formula_precond_nok": {
@@ -128,7 +128,7 @@ def check_data(id):
                     {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
-                "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
+                "formula": "(var1.max() * coeff + var2.max() ) < K",
             },
         },
         "security_issue_formula": {

@@ -93,10 +93,16 @@ XARRAY_TO_EOV_ATTRS = [
 ]
 
 # Conversion from xarray names to eovar names
-XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
+XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {
+    DIMENSIONS_NAME: DIMENSIONS,
+    XARRAY_FILL_VALUE: FILL_VALUE,
+}
 
 # Conversion from xarray names to eovar names
-EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
+EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {
+    FILL_VALUE: XARRAY_FILL_VALUE,
+    DIMENSIONS: DIMENSIONS_NAME,
+}
 
 
 class EOVariable(
@@ -150,7 +156,9 @@ class EOVariable(
         xarray_attrs = self._init_data(xarray_attrs, name, data, **kwargs)
 
         if not dims:
-            external_dims = xarray_attrs.pop(DIMENSIONS, None)  # ignore data.attrs to give priority to data.dims
+            external_dims = xarray_attrs.pop(
+                DIMENSIONS, None
+            )  # ignore data.attrs to give priority to data.dims
             dims = external_dims or self._data.dims  # type: ignore[assignment]
         if isinstance(dims, str):
             # in some cases, the dims can be a string
@@ -207,7 +215,9 @@ class EOVariable(
                 # Some types of data don't support a method used by dask
                 # when it ask the data size in order to choose the optimal chunk size.
                 lazy_data = da.asarray(data, chunks=2000)
-            xda_data = xarray.DataArray(data=lazy_data, name=name, attrs=xarray_attrs, **kwargs)
+            xda_data = xarray.DataArray(
+                data=lazy_data, name=name, attrs=xarray_attrs, **kwargs
+            )
             if hasattr(data, "dtype"):
                 xda_data = xda_data.astype(data.dtype)
         self._data: xarray.DataArray = xda_data
@@ -357,11 +367,18 @@ class EOVariable(
         if folder is None and not EOConfiguration().has_value("dask__export_graphs"):
             # nothing to do
             return
-        folder_out: str = EOConfiguration().dask__export_graphs if folder is None else folder.path
+        folder_out: str = (
+            EOConfiguration().dask__export_graphs if folder is None else folder.path
+        )
         da.asarray(self._data.data).visualize(
             filename=os.path.join(
                 folder_out,
-                self.product.name + "_" + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
+                self.product.name
+                + "_"
+                + self.path.replace(os.sep, "__")
+                + "_"
+                + self.name
+                + ".svg",
             ),
         )
 
@@ -377,7 +394,9 @@ class EOVariable(
         """
         # CF attributes coming from the xarray attributes are converted to EOVar attributes
         for xarray_attr_name in self._data.attrs.keys():
-            eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION.get(xarray_attr_name, xarray_attr_name)
+            eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION.get(
+                xarray_attr_name, xarray_attr_name
+            )
             if eovar_attr_name in XARRAY_TO_EOV_ATTRS:
                 self._attrs[eovar_attr_name] = self._data.attrs[xarray_attr_name]
 
@@ -431,13 +450,17 @@ class EOVariable(
         if chunks is None:
             chunks = {}
         if not isinstance(chunks, dict):
-            self._data = self._data.chunk(chunks, name_prefix=name_prefix, token=token, lock=lock)
+            self._data = self._data.chunk(
+                chunks, name_prefix=name_prefix, token=token, lock=lock
+            )
         else:
             chunk_size_by_dim: dict[Hashable, int] = {}
             for dim, _ in self.sizes.items():
                 if dim in chunks:
                     chunk_size_by_dim[dim] = chunks[str(dim)]
-            self._data = self._data.chunk(chunk_size_by_dim, name_prefix=name_prefix, token=token, lock=lock)
+            self._data = self._data.chunk(
+                chunk_size_by_dim, name_prefix=name_prefix, token=token, lock=lock
+            )
         return self
 
     @property
@@ -691,13 +714,19 @@ class EOVariable(
         if dimension <= 4:
             data = self._data.data[tuple([*[slice(None)] * dimension, subset])]
         else:
-            raise EOVariableSubSetError(f"too many dimensions in variable {self.name} for subset")
+            raise EOVariableSubSetError(
+                f"too many dimensions in variable {self.name} for subset"
+            )
         return data
 
-    def _subset_variable_x_and_y(self, region: tuple[int, int, int, int]) -> "EOVariable":
+    def _subset_variable_x_and_y(
+        self, region: tuple[int, int, int, int]
+    ) -> "EOVariable":
         x, y, width, height = region
         return self._init_similar(
-            self._data.data[slice(x, x + width), slice(y, y + height)].rechunk(self._data.data.chunksize),
+            self._data.data[slice(x, x + width), slice(y, y + height)].rechunk(
+                self._data.data.chunksize
+            ),
         )
 
     def _subset_variable_x_or_y(
@@ -712,7 +741,9 @@ class EOVariable(
             try:
                 data = self._subset_one_dim(dim_names_y_x[0], slice(x, x + width))
             except ValueError as exc:
-                raise EOVariableSubSetError(f"cannot find dimension {dim_names_y_x} in variable {self.name}") from exc
+                raise EOVariableSubSetError(
+                    f"cannot find dimension {dim_names_y_x} in variable {self.name}"
+                ) from exc
         return self._init_similar(data.data.data.rechunk(self._data.data.chunksize))
 
     def subset(
@@ -796,7 +827,12 @@ class EOVariable(
         if detailed:
             buffer.append(f"{fill}{style.cont}Attributes:")
             pretty_attrs = pprint.pformat(variable.attrs)
-            buffer.extend([f"{fill}{style.vertical}{style.empty}{line}" for line in pretty_attrs.splitlines()])
+            buffer.extend(
+                [
+                    f"{fill}{style.vertical}{style.empty}{line}"
+                    for line in pretty_attrs.splitlines()
+                ]
+            )
             # for name, value in variable.attrs.items():
             #    buffer.append(f"{fill}{style.vertical}{style.empty}{name}:{value}")
             buffer.append(f"{fill}{style.end}Data:")
@@ -826,7 +862,9 @@ class EOVariable(
 
         return renderer("variable.html", variable=self)
 
-    def _parse_attrs(self, attrs: Optional[MutableMapping[str, Any]]) -> Tuple[dict[str, Any], dict[str, Any]]:
+    def _parse_attrs(
+        self, attrs: Optional[MutableMapping[str, Any]]
+    ) -> Tuple[dict[str, Any], dict[str, Any]]:
         """Parse attrs to keep only valid ones and allow attrs operations"""
 
         # attrs coming from zarr are read-only hence they are converted to dict to be  managed easily
@@ -835,7 +873,9 @@ class EOVariable(
         xarray_attrs = {}
         for attr_name, attr_value in attrs.items():
             if attr_name in XARRAY_TO_EOV_ATTRS:
-                xarry_attr_name = EOV_TO_XARRAY_NAME_CONVERSION.get(attr_name, attr_name)
+                xarry_attr_name = EOV_TO_XARRAY_NAME_CONVERSION.get(
+                    attr_name, attr_name
+                )
                 xarray_attrs[xarry_attr_name] = attr_value
 
         # CF attributes coming from the xarray attributes are converted to EOVar attributes

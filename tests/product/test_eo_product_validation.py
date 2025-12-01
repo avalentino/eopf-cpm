@@ -14,11 +14,13 @@
 # limitations under the License.
 
 import dask
+import dask.array as da
 import pytest
+import xarray as xr
+from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.eo_product_validation import (
     EOProductModel,
     EOVariableModel,
@@ -28,27 +30,26 @@ from eopf.product.eo_product_validation import (
     model_to_product,
     product_to_model,
     validate_product_against_model,
+    MANDATORY_GROUPS,
 )
 from eopf.product.eo_validation import AttributeModel
 
 
 @pytest.fixture
-def product() -> EOProduct:
-    product = EOProduct("product_name")
+def product() -> DataTree:
+    product = DataTree(name="product_name")
 
-    for group in product.MANDATORY_FIELD:
-        product[group] = EOGroup(group)
-        product[group]["image/b01"] = EOVariable(
-            data=dask.array.random.randint(
-                0,
-                100,
-                size=(50, 50),
-            ),
+    for group in MANDATORY_GROUPS:
+        product[group] = DataTree(name=group)
+        product[f"{group}/image"] = DataTree(name="image")
+        product[f"{group}/image/b01"] = xr.DataArray(
+            dask.array.random.randint(0, 100, size=(50, 50)),
+            name="b01",
         )
-        product[group]["image/b01"].attrs["long_name"] = "truc"
-        product[group]["image/b01"].attrs["short_name"] = "truc"
-        product[group]["image/b01"].attrs["dtype"] = "truc"
-        product[group]["image/b01"].attrs["standard_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["long_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["short_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["dtype"] = "truc"
+        product[f"{group}/image/b01"].attrs["standard_name"] = "truc"
     product.attrs["stac_discovery"] = {}
     product.attrs["other_metadata"] = {"truc": 1.0}
 
@@ -100,39 +101,54 @@ def product() -> EOProduct:
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
-            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+            "providers": [
+                {"name": "S3MPC", "roles": ["processor"]},
+                {"name": "ACRI-ST", "roles": ["producer"]},
+            ],
         },
-        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "links": [
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+        ],
         "assets": {},
     }
     return product
 
 
 @pytest.fixture
-def invalid_product() -> EOProduct:
-    product = EOProduct("product_name")
+def invalid_product() -> DataTree:
+    product = DataTree(name="product_name")
 
-    for group in product.MANDATORY_FIELD:
-        product[group] = EOGroup(group)
-        product[group]["image/b01"] = EOVariable(
-            data=dask.array.random.randint(
-                0,
-                100,
-                size=(50, 50),
-            ),
+    for group in MANDATORY_GROUPS:
+        product[group] = DataTree(name=group)
+        product[f"{group}/image"] = DataTree(name="image")
+        product[f"{group}/image/b01"] = xr.DataArray(
+            dask.array.random.randint(0, 100, size=(50, 50)),
+            name="b01",
         )
-        product[group]["image/b01"].attrs["short_name"] = "truc"
-        product[group]["image/b01"].attrs["dtype"] = "truc"
-        product[group]["image/b02"] = EOVariable(
-            data=dask.array.random.randint(
-                0,
-                100,
-                size=(10, 10),
-            ),
+        product[f"{group}/image/b01"].attrs["short_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["dtype"] = "truc"
+        product[f"{group}/image/b02"] = xr.DataArray(
+            dask.array.random.randint(0, 100, size=(50, 50)),
+            name="b02",
         )
         product[group]["image/b02"].attrs["short_name"] = "truc"
         product[group]["image/b02"].attrs["standard_name"] = "unknown"
         product[group]["image/b02"].attrs["dtype"] = "truc"
+
+        # --- Empty group variable ---
+        empty = xr.DataArray(
+            da.ones((10, 10), chunks=(10, 10)) * 2048,
+            name="empty",
+        )
+        empty.attrs.update(
+            {
+                "long_name": "truc",
+                "short_name": "truc",
+                "dtype": "truc",
+            }
+        )
+        product[f"{group}/empty_group"] = DataTree(name="empty_group")
+        product[f"{group}/empty_group/empty"] = empty
 
     product.attrs["stac_discovery"] = {}
     product.attrs["other_metadata"] = {"truc": 1.0}
@@ -149,7 +165,12 @@ def invalid_product() -> EOProduct:
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                ],
             ],
             "type": "Polygon",
         },
@@ -177,9 +198,14 @@ def invalid_product() -> EOProduct:
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
-            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+            "providers": [
+                {"name": "S3MPC", "roles": ["processor"]},
+                {"name": "ACRI-ST", "roles": ["producer"]},
+            ],
         },
-        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "links": [
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+        ],
         "assets": {},
     }
     return product
@@ -221,18 +247,18 @@ def product_model() -> EOProductModel:
             "stac_discovery/properties/processing:level": AttributeModel(),
             "stac_discovery/properties/providers": AttributeModel(),
             "stac_discovery/links": AttributeModel(),
-            "stac_discovery/assets/truc/href": AttributeModel(),
-            "stac_discovery/assets/truc/title": AttributeModel(),
+            "stac_discovery/assets": AttributeModel(dont_look_under=True),
             "other_metadata/truc": AttributeModel(),
             "processing_history": AttributeModel(required=False, dont_look_under=True),
-            "stac_discovery/properties/processing:software": AttributeModel(required=False, dont_look_under=True),
+            "stac_discovery/properties/processing:software": AttributeModel(
+                required=False, dont_look_under=True
+            ),
         },
         variables={
             "/measurements/image/b01": EOVariableModel(
                 dtype="int64",
                 dims=["dim_0", "dim_1"],
                 attrs={
-                    "dimensions": AttributeModel(),
                     "long_name": AttributeModel(),
                     "short_name": AttributeModel(),
                     "dtype": AttributeModel(),
@@ -271,7 +297,10 @@ def test_product_is_invalid(invalid_product, validation_mode):
     assert not flag
     found_standard_error = False
     for anom in anoms:
-        if anom.description.find("standard_name") != -1 and anom.description.find("invalid") != -1:
+        if (
+            anom.description.find("standard_name") != -1
+            and anom.description.find("invalid") != -1
+        ):
             found_standard_error = True
             print(anom)
     assert found_standard_error
@@ -281,7 +310,9 @@ def test_product_is_invalid(invalid_product, validation_mode):
 def test_product_dimensions(product):
     anomalies = []
 
-    check_coherent_dimension_product(out_anomalies=anomalies, product=product, logger=None)
+    check_coherent_dimension_product(
+        out_anomalies=anomalies, product=product, logger=None
+    )
 
     assert len(anomalies) == 0
 
@@ -289,7 +320,9 @@ def test_product_dimensions(product):
 @pytest.mark.unit
 def test_product_invalid_dimensions(invalid_product):
     anomalies = []
-    check_coherent_dimension_product(out_anomalies=anomalies, product=invalid_product, logger=None)
+    check_coherent_dimension_product(
+        out_anomalies=anomalies, product=invalid_product, logger=None
+    )
     assert len(anomalies) != 0
 
 
@@ -325,13 +358,13 @@ def test_product_to_model(product, product_model):
 
 
 @pytest.mark.unit
-def test_fakeproduct_to_model(fake_quality_product):
-    new_model = product_to_model(fake_quality_product)
-    print(fake_quality_product.short_names)
+def test_fakeproduct_to_model(fake_quality_datatree):
+    new_model = product_to_model(fake_quality_datatree)
+    print(fake_quality_datatree.cpm.short_names)
     print(new_model.model_dump_json(indent=4))
     out_anoms = []
     validate_product_against_model(
-        fake_quality_product,
+        fake_quality_datatree,
         model=new_model,
         mode="EXACT",
         out_anomalies=out_anoms,

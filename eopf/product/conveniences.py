@@ -33,7 +33,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from xarray import DataTree
 
 
-def init_product(
+def init_datatree(
     product_name: str,
     **kwargs: Any,
 ) -> "DataTree":
@@ -62,6 +62,36 @@ def init_product(
     # ensure stac_discovery exists
     dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
     return dt
+
+
+def init_product(
+    product_name: str,
+    **kwargs: Any,
+) -> "EOProduct":
+    """Convenience function to create a valid EOProduct base.
+
+    Parameters
+    ----------
+    product_name: str
+        name of the product to create
+    **kwargs: any
+        Any valid named arguments for EOProduct
+
+    Returns
+    -------
+    EOProduct
+        newly created product
+
+    See Also
+    --------
+    eopf.product.EOProduct
+    eopf.product.EOProduct.is_valid
+    """
+    # lazy import for circular deps
+    from eopf.product.eo_product import EOProduct
+
+    warnings.warn("Deprecated, use EOProduct.init_product instead")
+    return EOProduct.init_product(product_name=product_name, **kwargs)
 
 
 def get_product_type(eo_obj: DataTree) -> Optional[str]:
@@ -97,12 +127,20 @@ def set_product_type(eo_obj: DataTree, intype: Optional[str]) -> None:
 
     """
     warnings.warn("Deprecated : use product.product_type instead", DeprecationWarning)
-    eo_obj.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+    eo_obj.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
+        "product:type"
+    ] = intype
 
 
 FilenameProperties = namedtuple(
     "FilenameProperties",
-    ["start_datetime", "end_datetime", "platform_unit", "relative_orbit", "timeliness_category"],
+    [
+        "start_datetime",
+        "end_datetime",
+        "platform_unit",
+        "relative_orbit",
+        "timeliness_category",
+    ],
 )
 
 
@@ -187,7 +225,9 @@ def get_default_file_name_no_extension(
     return get_product_id(product_type, attributes_dict, mission_specific)
 
 
-def _get_properties_for_file_name(attributes_dict: dict[Hashable, Any]) -> FilenameProperties:
+def _get_properties_for_file_name(
+    attributes_dict: dict[Hashable, Any],
+) -> FilenameProperties:
     try:
         props = attributes_dict["stac_discovery"]["properties"]
         timeliness_category = props.get("product:timeliness_category")
@@ -202,7 +242,9 @@ def _get_properties_for_file_name(attributes_dict: dict[Hashable, Any]) -> Filen
             timeliness_category=timeliness_category,
         )
     except KeyError as exc:
-        raise StoreMissingAttr("Missing properties in product to generate default filename") from exc
+        raise StoreMissingAttr(
+            "Missing properties in product to generate default filename"
+        ) from exc
 
 
 # -----------------------------------------------

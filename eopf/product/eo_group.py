@@ -78,12 +78,12 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         parent: Optional["EOObject"] = None,
         *,
         variables: Optional[MutableMapping[str, "EOVariable"]] = None,
-        attrs: Optional[MutableMapping[str, Any]] = None,
+        attrs: Optional[MutableMapping[Hashable, Any]] = None,
         dims: tuple[str, ...] = tuple(),
     ) -> None:
         self._logger = EOLogging().get_logger("eopf.product.eo_group")
         self._groups: dict[str, "EOGroup"] = {}
-        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
+        self._attrs: dict[Hashable, Any] = dict(attrs) if attrs is not None else {}
         # Add variables
         self._variables: dict[str, "EOVariable"] = {}
         variables = {} if variables is None else variables
@@ -91,7 +91,9 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             raise TypeError("dataset parameters must be a MutableMapping")
         for key in variables:
             if not isinstance(key, str):
-                raise TypeError(f"The dataset key {str(key)} is type {type(key)} instead of str")
+                raise TypeError(
+                    f"The dataset key {str(key)} is type {type(key)} instead of str"
+                )
         if parent is not None and not isinstance(parent, EOGroup):
             raise TypeError("Only EOGroup accepted as parent of group")
         # Need to init the EOObjectWithDims after attr sets
@@ -119,7 +121,9 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         # Compare each contained EOGroup or EOVariable
         for item_key in self:
-            if self[item_key].__ne__(other[item_key]):  # compare sub-groups or eovariables
+            if self[item_key].__ne__(
+                other[item_key]
+            ):  # compare sub-groups or eovariables
                 return False
 
         return True
@@ -313,13 +317,19 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         level += 1
 
         for var, last in is_last(group._variables.values()):
-            var._print_tree_structure(buffer, var, continues + (not last,), level, detailed)
+            var._print_tree_structure(
+                buffer, var, continues + (not last,), level, detailed
+            )
 
         for grp, last in is_last(group._groups.values()):
-            self._print_tree_structure(buffer, grp, continues + (not last,), level, detailed)
+            self._print_tree_structure(
+                buffer, grp, continues + (not last,), level, detailed
+            )
 
     @staticmethod
-    def _print_details(buffer: List[str], group: "EOGroup", continues: tuple[bool, ...]) -> None:
+    def _print_details(
+        buffer: List[str], group: "EOGroup", continues: tuple[bool, ...]
+    ) -> None:
         # No attrs -> don't add anything
         if len(group.attrs) == 0:
             return
@@ -332,9 +342,13 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             buffer.append(f"{fill}{style.end}Attributes:")
         pretty_attrs = pprint.pformat(group.attrs)
         if len(group._variables) != 0 or len(group._groups) != 0:
-            buffer.extend([f"{fill}{style.vertical}{line}" for line in pretty_attrs.splitlines()])
+            buffer.extend(
+                [f"{fill}{style.vertical}{line}" for line in pretty_attrs.splitlines()]
+            )
         else:
-            buffer.extend([f"{fill}{style.empty}{line}" for line in pretty_attrs.splitlines()])
+            buffer.extend(
+                [f"{fill}{style.empty}{line}" for line in pretty_attrs.splitlines()]
+            )
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product
@@ -403,7 +417,9 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             raise EOGroupInvalidRequestError("group name can't be empty")
         group._repath(name, self)
 
-    def _add_local_group(self, name: str, group: Optional["EOGroup"] = None, **kwargs: Any) -> "EOGroup":
+    def _add_local_group(
+        self, name: str, group: Optional["EOGroup"] = None, **kwargs: Any
+    ) -> "EOGroup":
         """Add a group local to the EOGroup. Does not support paths and recursively adding subgroups.
 
         Returns
@@ -478,7 +494,14 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             if not isinstance(data, EOVariable):
                 variable = EOVariable(name=name, data=data, parent=self, **kwargs)
             else:
-                variable = EOVariable(name=name, data=data, parent=self, attrs=data.attrs, dims=data.dims, **kwargs)
+                variable = EOVariable(
+                    name=name,
+                    data=data,
+                    parent=self,
+                    attrs=data.attrs,
+                    dims=data.dims,
+                    **kwargs,
+                )
         else:
             if not isinstance(data, EOVariable):
                 variable = EOVariable(name=name, data=data, parent=self, **kwargs)
@@ -533,12 +556,12 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
                 yield from value.walk()
 
     @property
-    def attrs(self) -> dict[str, Any]:
+    def attrs(self) -> dict[Hashable, Any]:
         """dict[str, Any]: Attributes defined by this object"""
         return self._attrs
 
     @attrs.setter
-    def attrs(self, new_attrs: dict[str, Any]) -> None:
+    def attrs(self, new_attrs: dict[Hashable, Any]) -> None:
         self._attrs = new_attrs
 
     @property
@@ -600,7 +623,9 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         return False
 
     @staticmethod
-    def _keep_var(var_path: str, var_short_name: Optional[str], variables_to_be_kept: List[str]) -> bool:
+    def _keep_var(
+        var_path: str, var_short_name: Optional[str], variables_to_be_kept: List[str]
+    ) -> bool:
         """Determine wether a variable should be kept in the subset,
         based on a list of variables to be kept"""
 

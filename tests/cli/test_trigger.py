@@ -35,7 +35,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.dask_utils.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
-from eopf.product.conveniences import init_product
+from eopf.product.conveniences import init_datatree
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering.general_utils import parse_store_params
 from eopf.triggering.runner import EORunner
@@ -127,7 +127,9 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
-    data = run_cli_trigger(TRIGGER_YAML_RELATIVE_FILLED[0], args, TRIGGER_YAML_RELATIVE_FILLED[1])
+    data = run_cli_trigger(
+        TRIGGER_YAML_RELATIVE_FILLED[0], args, TRIGGER_YAML_RELATIVE_FILLED[1]
+    )
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"]).make_absolute(
         AnyPath.cast(TRIGGER_YAML_RELATIVE_FILLED[1]),
     )
@@ -177,7 +179,9 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     print(r.stdout)
     print(r.exception)
     if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+        traceback.print_exception(
+            type(r.exception), r.exception, r.exception.__traceback__
+        )
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
     assert r.exit_code == 0
@@ -187,7 +191,9 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     output_product = AnyPath.cast(data["io"]["output_products"][0]["path"])
     print(output_product)
     if used_output_dir is not None:
-        output_product = AnyPath.cast(data["io"]["output_products"][0]["path"]).make_absolute(
+        output_product = AnyPath.cast(
+            data["io"]["output_products"][0]["path"]
+        ).make_absolute(
             AnyPath.cast(used_output_dir),
         )
         print(output_product)
@@ -198,7 +204,9 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
         assert "measurements" in loaded_prod
     output_product.rm(recursive=True)
     if used_output_dir is not None:
-        outputs_product = AnyPath.cast(data["io"]["output_products"][1]["path"]).make_absolute(
+        outputs_product = AnyPath.cast(
+            data["io"]["output_products"][1]["path"]
+        ).make_absolute(
             AnyPath.cast(used_output_dir),
         )
     else:
@@ -220,16 +228,22 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
         ),
     ],
 )
-def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, match_output):
+def test_cli_trigger_exception_missing_input(
+    TRIGGER_YAML_FILE_FILLED, args, match_output
+):
     runner = CliRunner()
     with mock.patch(
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1", "in2"]
-        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+        r = runner.invoke(
+            EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED])
+        )
 
     if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+        traceback.print_exception(
+            type(r.exception), r.exception, r.exception.__traceback__
+        )
     print(match_output)
     print(r.exception)
     assert re.match(match_output, str(r.exception)) is not None
@@ -244,9 +258,13 @@ def test_cli_trigger_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED):
 
 def cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, args, exit_code):
     runner = CliRunner()
-    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_ERROR_FILE_FILLED]))
+    r = runner.invoke(
+        EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_ERROR_FILE_FILLED])
+    )
     if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+        traceback.print_exception(
+            type(r.exception), r.exception, r.exception.__traceback__
+        )
     print(r.exception)
     assert r.exception is not None
     assert r.exit_code == exit_code
@@ -274,14 +292,19 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
         return_value=["in1"],
     ):
-        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
+        r = runner.invoke(
+            EOCLITriggeringTrigger(),
+            args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]),
+        )
 
     print(r.output)
     print(r.stdout)
     print(r.exception)
     # assert re.match(match_output, r.output) is not None, r.output
     if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+        traceback.print_exception(
+            type(r.exception), r.exception, r.exception.__traceback__
+        )
     assert r.exception is None
     assert r.exit_code == 0
     # We then try to open the output product and breakpoint
@@ -289,7 +312,11 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(
         data["io"]["output_products"][0]["path"],
-        **(parse_store_params(data["io"]["output_products"][0]["store_params"])["storage_options"]),
+        **(
+            parse_store_params(data["io"]["output_products"][0]["store_params"])[
+                "storage_options"
+            ]
+        ),
     )
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
@@ -321,13 +348,18 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         "tests.computing.test_abstract.TestAbstractContainerProcessor.get_mandatory_input_list",
         return_value=["in1"],
     ):
-        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]))
+        r = runner.invoke(
+            EOCLITriggeringTrigger(),
+            args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]),
+        )
 
     print(r.output)
     print(r.stdout)
     print(r.exception)
     if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+        traceback.print_exception(
+            type(r.exception), r.exception, r.exception.__traceback__
+        )
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
     assert r.exit_code == 0
@@ -365,9 +397,14 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
         mock.patch("aiokafka.AIOKafkaProducer.start") as start,
         mock.patch("aiokafka.AIOKafkaProducer.send_and_wait") as send,
         mock.patch("aiokafka.AIOKafkaProducer.stop") as stop,
-        mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}),
+        mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.run",
+            return_value={"out": init_datatree("")},
+        ),
     ):
-        runner.invoke(EOCLITriggeringTrigger(), args=f"kafka {TRIGGER_YAML_FILE_FILLED}")
+        runner.invoke(
+            EOCLITriggeringTrigger(), args=f"kafka {TRIGGER_YAML_FILE_FILLED}"
+        )
     assert start.call_count == 1
     assert send.call_count == 1
     assert stop.call_count == 1
@@ -383,10 +420,15 @@ def test_kafka_consume(fake_kafka_consumer):
     runner = CliRunner()
     with (
         mock.patch("aiokafka.AIOKafkaConsumer.start") as start,
-        mock.patch("aiokafka.AIOKafkaConsumer.__aiter__", return_value=fake_kafka_consumer) as retrieve,
+        mock.patch(
+            "aiokafka.AIOKafkaConsumer.__aiter__", return_value=fake_kafka_consumer
+        ) as retrieve,
         mock.patch("aiokafka.AIOKafkaConsumer.stop") as stop,
         mock.patch("aiokafka.AIOKafkaConsumer._closed", return_value=True),
-        mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}),
+        mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.run",
+            return_value={"out": init_datatree("")},
+        ),
     ):
         r = runner.invoke(EOKafkaServer(), args=())
         assert r.exception is None
@@ -428,10 +470,20 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
             ],
             "io": {
                 "input_products": [
-                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}},
+                    {
+                        "id": "OLCI",
+                        "path": "product_path.SAFE",
+                        "store_type": "safe",
+                        "store_params": {},
+                    },
                 ],
                 "output_products": [
-                    {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
+                    {
+                        "id": "output",
+                        "path": "output.zarr",
+                        "store_type": "zarr",
+                        "store_params": {},
+                    },
                 ],
             },
         },
@@ -446,9 +498,21 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
             ],
             "io": {
                 "input_products": [
-                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
+                    {
+                        "id": "OLCI",
+                        "path": ".product_path.SAFE",
+                        "store_type": "safe",
+                        "store_params": {},
+                    },
                 ],
-                "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}}],
+                "output_products": [
+                    {
+                        "id": "output",
+                        "path": "output.zarr",
+                        "store_type": "zarr",
+                        "store_params": {},
+                    }
+                ],
             },
             "logging": ["$EOPF_ROOT/logging/conf/default.json"],
         },
@@ -471,9 +535,16 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
             ],
             "io": {
                 "input_products": [
-                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
+                    {
+                        "id": "OLCI",
+                        "path": ".product_path.SAFE",
+                        "store_type": "safe",
+                        "store_params": {},
+                    },
                 ],
-                "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                "output_products": [
+                    {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                ],
             },
         },
     ],
@@ -484,26 +555,44 @@ def test_extract_payload(trigger_class, payload):
     )
     if isinstance(payload["workflow"], list):
         units_classes, parameters = zip(
-            *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]],
+            *[
+                (unit["processing_unit"], unit.get("parameters", {}))
+                for unit in payload["workflow"]
+            ],
         )
         assert all(
-            (unit.processing_unit.__class__.__name__ in units_classes and unit.parameters in parameters)
+            (
+                unit.processing_unit.__class__.__name__ in units_classes
+                and unit.parameters in parameters
+            )
             for unit in parsers_results.processing_workflow._workflow
         )
     else:
-        assert parsers_results.processing_workflow._workflow[0].processing_unit.__class__.__name__ == payload[
-            "workflow"
-        ].get(
+        assert parsers_results.processing_workflow._workflow[
+            0
+        ].processing_unit.__class__.__name__ == payload["workflow"].get(
             "processing_unit",
         )
-        assert parsers_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parsers_results.processing_workflow._workflow[0].parameters == payload[
+            "workflow"
+        ].get("parameters", {})
     inputs_products_data = payload["io"].get("input_products")
     inputs_products = parsers_results.io_config.input_products
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         store_class = product.store_class
-        assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
-        assert product.make_absolute().path == AnyPath.cast(input_product_data.get("path")).make_absolute()
-        assert product.store_params == parse_store_params(input_product_data.get("store_params", {}))
+        assert (
+            store_class
+            is EOStoreFactory.get_product_stores_available()[
+                input_product_data.get("store_type")
+            ]
+        )
+        assert (
+            product.make_absolute().path
+            == AnyPath.cast(input_product_data.get("path")).make_absolute()
+        )
+        assert product.store_params == parse_store_params(
+            input_product_data.get("store_params", {})
+        )
 
     output_product_data = payload["io"].get("output_products")
 
@@ -511,9 +600,14 @@ def test_extract_payload(trigger_class, payload):
     output_store_driver = parsers_results.io_config.output_products[0].store_class
 
     assert (
-        output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
+        output_store_driver
+        == EOStoreFactory.get_product_stores_available()[
+            output_product_data[0].get("store_type")
+        ]
     )
-    assert parsers_results.io_config.output_products[0].store_params == parse_store_params(
+    assert parsers_results.io_config.output_products[
+        0
+    ].store_params == parse_store_params(
         payload["io"]
         .get("output_products", {})[0]
         .get(
@@ -540,8 +634,16 @@ def test_extract_payload(trigger_class, payload):
                     },
                 ],
                 "io": {
-                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                    "input_products": [
+                        {
+                            "id": "OLCI",
+                            "path": ".product_path.SAFE",
+                            "store_type": "safe",
+                        }
+                    ],
+                    "output_products": [
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                    ],
                 },
             },
             TriggeringConfigurationError,
@@ -557,8 +659,16 @@ def test_extract_payload(trigger_class, payload):
                     },
                 ],
                 "io": {
-                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                    "input_products": [
+                        {
+                            "id": "OLCI",
+                            "path": ".product_path.SAFE",
+                            "store_type": "safe",
+                        }
+                    ],
+                    "output_products": [
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                    ],
                 },
             },
             TriggeringConfigurationError,
@@ -574,8 +684,16 @@ def test_extract_payload(trigger_class, payload):
                     },
                 ],
                 "io": {
-                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                    "input_products": [
+                        {
+                            "id": "OLCI",
+                            "path": ".product_path.SAFE",
+                            "store_type": "safe",
+                        }
+                    ],
+                    "output_products": [
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                    ],
                 },
             },
             TriggeringConfigurationError,
@@ -592,8 +710,16 @@ def test_extract_payload(trigger_class, payload):
                 ],
                 "io": {
                     "modification_mode": "invalide_mode",
-                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                    "input_products": [
+                        {
+                            "id": "OLCI",
+                            "path": ".product_path.SAFE",
+                            "store_type": "safe",
+                        }
+                    ],
+                    "output_products": [
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                    ],
                 },
             },
             TriggeringConfigurationError,
@@ -610,8 +736,16 @@ def test_extract_payload(trigger_class, payload):
                     },
                 ],
                 "io": {
-                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                    "input_products": [
+                        {
+                            "id": "OLCI",
+                            "path": ".product_path.SAFE",
+                            "store_type": "safe",
+                        }
+                    ],
+                    "output_products": [
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                    ],
                 },
             },
             TriggerInvalidWorkflow,
@@ -674,8 +808,14 @@ def test_configuration_logging(log_conf):
         for logger_name, logger_config in log_conf.get("loggers", {}).items():
             tested_logger = logging.getLogger(logger_name)
             if "level" in logger_config:
-                assert logging.getLevelName(tested_logger.level) == logger_config["level"].upper()
-                assert all(handler.name in logger_config["handlers"] for handler in tested_logger.handlers)
+                assert (
+                    logging.getLevelName(tested_logger.level)
+                    == logger_config["level"].upper()
+                )
+                assert all(
+                    handler.name in logger_config["handlers"]
+                    for handler in tested_logger.handlers
+                )
     else:
         for logger_name, level in log_conf.items():
             tested_logger = logging.getLogger(logger_name)

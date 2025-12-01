@@ -18,8 +18,8 @@ from typing import Any
 import dask
 import pytest
 import yaml
+from xarray import DataTree
 
-from eopf import EOProduct
 from eopf.dask_utils import ClusterType, DaskContext
 
 
@@ -30,7 +30,7 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
 
     class Test:
         def __init__(self) -> None:
-            self.eoproduct = EOProduct("test")
+            self.eoproduct = DataTree(name="test")
 
         def parallel_load(self, urls):
             load = dask.delayed(self.load_yaml_file)

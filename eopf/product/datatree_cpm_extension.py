@@ -18,21 +18,28 @@ datatree_cpm_extension.py
 Extension for supporting CPM operation on xarray datatree
 
 """
-import os
 
 # ruff: noqa: F401
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Dict, Hashable, Iterator, List, Mapping, Optional, Tuple
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Hashable,
+    Iterator,
+    Mapping,
+    Optional,
+    Tuple,
+    cast,
+)
 from warnings import warn
 
 import xarray as xr
 from xarray import DataArray, Dataset, DataTree
 
-from eopf import EOConfiguration
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPF_CATEGORY_ATTR,
-    EOPF_CPM_PATH,
     EOPRODUCT_CATEGORY,
     PROCESSING_HISTORY_ATTR,
     PROCESSING_HISTORY_TIME_FIELD,
@@ -41,24 +48,21 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
-
 # For HTML repr
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     InvalidProductError,
 )
 from eopf.exceptions.warnings import (
-    NoMappingFile,
     ProcessingHistoryWarning,
 )
-from eopf.product.conveniences import get_default_file_name_no_extension, get_product_id
-from eopf.product.rendering import renderer
+from eopf.product.conveniences import get_product_id
 
 # CPM imports
-from eopf.store.mapping_manager import EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_validation import ValidationMode
+
 
 @xr.register_datatree_accessor("cpm")
 class CPMProductAccessor:
@@ -114,7 +118,7 @@ class CPMProductAccessor:
         """
 
         original_key = key
-        key = self._short_names.get(key,key)
+        key = self._short_names.get(key, key)
         print(original_key)
         print(key)
         try:
@@ -127,7 +131,7 @@ class CPMProductAccessor:
                 ) from exc
             raise  # normal xarray error raised
         return result
-    
+
     # ======================================================================
     # Tree level verification
     # ======================================================================
@@ -153,7 +157,10 @@ class CPMProductAccessor:
         -------
 
         """
-        if self.tree.parent is not None and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY:
+        if (
+            self.tree.parent is not None
+            and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY
+        ):
             raise RuntimeError(
                 f"This CPM accessor must be used on products or containers products'{self.tree.path}'"
             )
@@ -172,7 +179,9 @@ class CPMProductAccessor:
     @product_type.setter
     def product_type(self, v: str) -> None:
         self._assert_container_child()
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = v
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
+            "product:type"
+        ] = v
 
     @property
     def product_kind(self) -> str:
@@ -224,9 +233,9 @@ class CPMProductAccessor:
     @processing_version.setter
     def processing_version(self, v: str) -> None:
         self._assert_container_child()
-        self.tree.attrs \
-            .setdefault("stac_discovery", {}) \
-            .setdefault("properties", {})["processing:version"] = v
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
+            "processing:version"
+        ] = v
 
     @property
     def mission_specific(self) -> Optional[str]:
@@ -247,8 +256,12 @@ class CPMProductAccessor:
             mission_specific = self.mission_specific
 
         if self.product_type is None:
-            raise InvalidProductError("Product Type is mandatory to request the product_id")
-        return get_product_id(self.product_type, self.tree.attrs, mission_specific=mission_specific)
+            raise InvalidProductError(
+                "Product Type is mandatory to request the product_id"
+            )
+        return get_product_id(
+            self.product_type, self.tree.attrs, mission_specific=mission_specific
+        )
 
     # ======================================================================
     # STAC + ATTR ORDERING
@@ -312,12 +325,14 @@ class CPMProductAccessor:
             if node.ds is None:
                 continue
 
+            # Cast because xarray's typing is too loose for mypy
+            ds = cast(Dataset, node.ds)
+
             # Must contain the expected variable
-            if var_name not in node.ds.data_vars:
+            if var_name not in ds.data_vars:
                 continue
 
-            # Apply CF attribute
-            node.ds[var_name].attrs["short_name"] = short
+            ds[var_name].attrs["short_name"] = short
 
     def update_short_names_from_tree(self) -> None:
         self._assert_root()
@@ -326,7 +341,9 @@ class CPMProductAccessor:
         for node in self.tree.subtree:
             for var_name, var in node.data_vars.items():
                 if "short_name" in var.attrs:
-                    collected[var.attrs["short_name"]] = (node.path.rstrip("/") + "/" + var_name)
+                    collected[var.attrs["short_name"]] = (
+                        node.path.rstrip("/") + "/" + var_name
+                    )
 
         self._short_names = MappingProxyType(collected)
         self._populate_assets_with_shortnames()
@@ -363,7 +380,10 @@ class CPMProductAccessor:
         for level in list(ph):
             entries = ph[level]
             for e in entries:
-                e.setdefault(PROCESSING_HISTORY_TIME_FIELD, PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
+                e.setdefault(
+                    PROCESSING_HISTORY_TIME_FIELD,
+                    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
+                )
             ph[level] = sorted(
                 entries,
                 key=lambda e: force_utc_iso8601(e[PROCESSING_HISTORY_TIME_FIELD]),
@@ -386,7 +406,10 @@ class CPMProductAccessor:
             loops += 1
 
         if loops == 100:
-            warn("Processing history may have overlapping levels", ProcessingHistoryWarning)
+            warn(
+                "Processing history may have overlapping levels",
+                ProcessingHistoryWarning,
+            )
 
         ordered = {lvl: ph[lvl] for lvl in levels}
         self.tree.attrs[PROCESSING_HISTORY_ATTR] = ordered
@@ -398,11 +421,17 @@ class CPMProductAccessor:
         self._assert_root()
         if self.product_kind == EOPRODUCT_CATEGORY:
             from eopf.product import eo_product_validation
-            flag, _ = eo_product_validation.is_valid_product(self.tree, validation_mode=validation_mode)
+
+            flag, _ = eo_product_validation.is_valid_product(
+                self.tree, validation_mode=validation_mode
+            )
             return flag
         if self.product_kind == EOCONTAINER_CATEGORY:
             from eopf.product import eo_container_validation
-            flag, _ = eo_container_validation.is_valid_container(self.tree, validation_mode=validation_mode)
+
+            flag, _ = eo_container_validation.is_valid_container(
+                self.tree, validation_mode=validation_mode
+            )
             return flag
         raise ValueError(f"Unknown product kind : {self.product_kind}")
 
@@ -429,31 +458,30 @@ class CPMProductAccessor:
     # ======================================================================
     # VARIABLE FILTERING
     # ======================================================================
-    def filter_variables(self, vars_to_keep: List[str]) -> DataTree:
-        """Return a new datatree keeping only selected variable paths or shortnames."""
-        new = self.tree.copy()
+    def filter_variables(self, vars_to_keep: list[str]) -> DataTree:
+        """
+        Return a new datatree containing only the variables selected
+        by full paths or shortnames.
+        """
+        new = DataTree(name=self.tree.name)
 
-        # Resolve shortnames → full paths
-        full = set()
         for v in vars_to_keep:
-            if v in self._short_names:
-                full.add(self._short_names[v])
-            else:
-                full.add(v)
-
-        # Remove variables not in full
-        for node in list(new.subtree):
-            for var in list(node.data_vars):
-                full_path = f"{node.path}/{var}".rstrip("/")
-                if full_path not in full:
-                    node.ds = node.ds.drop_vars(var)
-
+            # Resolve shortnames → full paths
+            full_path = self._short_names.get(v, v)
+            try:
+                da = self.tree[full_path].data  # extract DataArray
+            except KeyError:
+                continue
+            # Assign directly; xarray auto-creates groups
+            new[full_path] = da
         return new
 
     # ======================================================================
     # SUBSET (SPATIAL)
     # ======================================================================
-    def subset(self, region: Tuple[int, int, int, int], reference: Optional[str] = None) -> DataTree:
+    def subset(
+        self, region: Tuple[int, int, int, int], reference: Optional[str] = None
+    ) -> DataTree:
         """Subset all datasets by window region = (y1, y2, x1, x2)."""
 
         y1, y2, x1, x2 = region

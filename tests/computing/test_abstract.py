@@ -44,7 +44,7 @@ from eopf.computing.abstract import (
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import EOProduct, history_utils
-from eopf.product.conveniences import init_product
+from eopf.product.conveniences import init_datatree
 from eopf.product.eo_validation import ValidationMode
 from eopf.product.eo_variable import EOVariable
 
@@ -63,8 +63,9 @@ class TestAbstractProcessStep(EOProcessingStep):
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
-
+    def run(
+        self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any
+    ) -> dict[str, EOProduct | DataTree]: ...
 
 
 def add_variable(tree: DataTree, path: str, data: da.Array, dims, attrs: dict):
@@ -74,6 +75,7 @@ def add_variable(tree: DataTree, path: str, data: da.Array, dims, attrs: dict):
     varname = path.split("/")[-1]
     ds = xr.Dataset({varname: xr.DataArray(data, dims=dims, attrs=dict(attrs))})
     tree[path] = DataTree(dataset=ds, name=varname)
+
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
@@ -94,7 +96,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         # ==========================================================
         # CREATE MAIN OUTPUT PRODUCT
         # ==========================================================
-        output_product = init_product("")
+        output_product = init_datatree("")
         output_product.cpm.product_type = "FAKEONE"
 
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
@@ -157,7 +159,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         # ==========================================================
         # BUILD MULTI1
         # ==========================================================
-        multi1 = init_product("multi1")
+        multi1 = init_datatree("multi1")
         multi1.cpm.product_type = "FAKEONE"
         multi1.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
         multi1.attrs["stac_discovery"]["properties"].update(
@@ -207,7 +209,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         # ==========================================================
         # BUILD MULTI2 (same as MULTI1)
         # ==========================================================
-        multi2 = init_product("multi2")
+        multi2 = init_datatree("multi2")
         multi2.cpm.product_type = "FAKEONE"
         multi2.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
         multi2.attrs["stac_discovery"]["properties"].update(
@@ -277,7 +279,9 @@ class TestAbstractProcessor(EOProcessingUnit):
         return {}
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any
+    ) -> list[str]:
         return []
 
 
@@ -294,7 +298,7 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         # ------------------------------------------------------------
         # INPUT HANDLING
         # ------------------------------------------------------------
-        inp_tree = cast(DataTree,inputs["in"])  # THIS IS A DataTree
+        inp_tree = cast(DataTree, inputs["in"])  # THIS IS A DataTree
         inp = inp_tree  # alias
 
         # Locate input band group
@@ -311,8 +315,8 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         # Copy attrs from input (metadata, STAC, etc.)
         output.attrs = dict(inp.attrs)
 
-        #output["measurements"] = DataTree(name="measurements")
-        #output["measurements"]["image"] = DataTree(name="image")
+        # output["measurements"] = DataTree(name="measurements")
+        # output["measurements"]["image"] = DataTree(name="image")
 
         print(list(band_group.children))
         print(band_group)
@@ -430,29 +434,31 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         return {"out": output}
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any
+    ) -> list[str]:
         return ["in"]
 
 
 @pytest.mark.unit
 def test_abstract_heavy_processor(fake_quality_datatree, dask_context_threads):
 
-    heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(inputs={},
-                                                                         size_x= 5000,
-                                                                         size_y= 5000,
-                                                                         chunk_x= 500,
-                                                                         chunk_y= 500,
-                                                                         min_value= 0,
-                                                                         max_value= 100,
-                                                                         nb_var= 12)
-
+    heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
+        inputs={},
+        size_x=5000,
+        size_y=5000,
+        chunk_x=500,
+        chunk_y=500,
+        min_value=0,
+        max_value=100,
+        nb_var=12,
+    )
 
     processing_unit = TestHeavyProcessingProcessor("identifier")
     p = processing_unit.run_validating({"in": heavy_in_prod["out"]})
     assert p is not None
     result = p["out"].compute()
     assert result is not None
-
 
 
 class TestSleepProcessingProcessor(EOProcessingUnit):
@@ -473,17 +479,21 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
         return inputs
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any
+    ) -> list[str]:
         return ["in"]
 
+
 @pytest.mark.unit
-def test_abstract_sleep_processor(
-   fake_quality_datatree
-):
+def test_abstract_sleep_processor(fake_quality_datatree):
     processing_unit = TestSleepProcessingProcessor("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -492,8 +502,6 @@ def test_abstract_sleep_processor(
     assert processing_unit.identifier == "identifier"
 
     p = processing_unit.run_validating({"in": fake_quality_datatree}, time=1)
-    
-
 
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
@@ -568,9 +576,14 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 "processing:facility": "ESA S3MPC",
                 "processing:software": {"Sentinel-1 IPF": "002.71"},
                 "processing:level": "L2",
-                "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+                "providers": [
+                    {"name": "S3MPC", "roles": ["processor"]},
+                    {"name": "ACRI-ST", "roles": ["producer"]},
+                ],
             },
-            "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+            "links": [
+                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            ],
             "assets": {},
         }
 
@@ -670,32 +683,38 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 "processing:facility": "ESA S3MPC",
                 "processing:software": {"Sentinel-1 IPF": "002.71"},
                 "processing:level": "L2",
-                "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+                "providers": [
+                    {"name": "S3MPC", "roles": ["processor"]},
+                    {"name": "ACRI-ST", "roles": ["producer"]},
+                ],
             },
-            "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+            "links": [
+                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            ],
             "assets": {},
         }
 
         # Optionally attach container metadata:
         container.cpm.product_kind = EOCONTAINER_CATEGORY
 
-
         return {"out": container}
 
-
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any
+    ) -> list[str]:
         return []
 
 
 @pytest.mark.unit
-def test_abstract_container_processor(
-   fake_quality_datatree
-):
+def test_abstract_container_processor(fake_quality_datatree):
     processing_unit = TestAbstractContainerProcessor("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -709,13 +728,17 @@ def test_abstract_container_processor(
 class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+    def apply(
+        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
+    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+    def apply(
+        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
+    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractErrorProcessor(EOProcessingUnit):
@@ -729,6 +752,7 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
+
 
 @pytest.mark.unit
 def test_critical_error_processor():
@@ -747,6 +771,7 @@ class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise CriticalException("test", exit_code=50)
+
 
 @pytest.mark.unit
 def test_critical_error_processor():
@@ -772,7 +797,9 @@ def fake_product(variable_paths):
 
     for path in variable_paths:
         xda = xr.DataArray(np.array([15]), dims=("dummy",))
-        product[path] = DataTree(dataset=xr.Dataset({path.split("/")[-1]: xda}), name=path.split("/")[-1])
+        product[path] = DataTree(
+            dataset=xr.Dataset({path.split("/")[-1]: xda}), name=path.split("/")[-1]
+        )
 
     return product
 
@@ -780,7 +807,9 @@ def fake_product(variable_paths):
 @pytest.fixture
 def output_expected_product(variable_paths):
     product = EOProduct("expected_product")
-    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
+    product["/measurements/variable"] = EOVariable(
+        "variable", np.array([15]) * len(variable_paths)
+    )
     return product
 
 
@@ -846,9 +875,14 @@ def valide_output_expected_product(variable_paths):
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
-            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+            "providers": [
+                {"name": "S3MPC", "roles": ["processor"]},
+                {"name": "ACRI-ST", "roles": ["producer"]},
+            ],
         },
-        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "links": [
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+        ],
         "assets": {},
     }
 
@@ -926,7 +960,9 @@ def test_abstract_processing_step(
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
-    with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_apply:
+    with mock.patch(
+        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply"
+    ) as mock_apply:
         processing_step.apply(*dasks_arrays, **kwargs)
     mock_apply.assert_called_once_with(*dasks_arrays, **kwargs)
     assert all(isinstance(i, da.Array) for i in mock_apply.call_args.args)
@@ -959,7 +995,9 @@ def test_maps_processing_step(
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
-    with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_func:
+    with mock.patch(
+        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply"
+    ) as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
             processing_step.apply,
@@ -995,19 +1033,27 @@ def test_maps_processing_step(
         ),
     ],
 )
-def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id):
+def test_abstract_processing_unit(
+    product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id
+):
     processing_unit = processing_unit_type("identifier")
-    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
     assert processing_unit.identifier == expected_id
-    with mock.patch(f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run") as mock_run:
+    with mock.patch(
+        f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run"
+    ) as mock_run:
         processing_unit.run({"in": product}, **kwargs)
     mock_run.assert_called_once_with({"in": product}, **kwargs)
     assert all(
-        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values()))) for p in mock_run.call_args.args
+        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values())))
+        for p in mock_run.call_args.args
     )
     assert kwargs == mock_run.call_args.kwargs
 
@@ -1045,7 +1091,10 @@ def test_abstract_processor(
     processing_unit = processing_unit_type("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -1062,7 +1111,8 @@ def test_abstract_processor(
     mock_run.assert_called_once_with({"in": product}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(
-        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values()))) for p in mock_run.call_args.args
+        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values())))
+        for p in mock_run.call_args.args
     )
     kwargs.update({"mode": "default"})
     assert kwargs == mock_run.call_args.kwargs
@@ -1095,7 +1145,7 @@ class TestHistoryProcessor(EOProcessingUnit):
         mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
-        output: DataTree = copy.deepcopy(cast(DataTree,inputs["in"]))
+        output: DataTree = copy.deepcopy(cast(DataTree, inputs["in"]))
         output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
         output.attrs["stac_discovery"]["id"] = output.cpm.product_id()
         output.cpm.product_type = "L2FAKEY"
@@ -1114,7 +1164,9 @@ class TestHistoryProcessor(EOProcessingUnit):
         ),
     ],
 )
-def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcessingUnit]):
+def test_processor_history(
+    product, kwargs, processing_unit_type: Type[EOProcessingUnit]
+):
 
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
@@ -1128,8 +1180,13 @@ def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcess
     del EOConfiguration()["processing_facility"]
 
     assert "processing_history" in cast(DataTree, results["out"]).attrs
-    assert processing_unit_type.PROCESSOR_LEVEL in cast(DataTree, results["out"]).attrs["processing_history"]
-    history = history_utils.get_history(cast(DataTree, results["out"]), level_id=-1, entry_id=-1)
+    assert (
+        processing_unit_type.PROCESSOR_LEVEL
+        in cast(DataTree, results["out"]).attrs["processing_history"]
+    )
+    history = history_utils.get_history(
+        cast(DataTree, results["out"]), level_id=-1, entry_id=-1
+    )
     assert history is not None
     history_entry = next(iter(history.values()))
     print(history_entry)

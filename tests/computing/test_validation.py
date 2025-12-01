@@ -23,7 +23,7 @@ from eopf.computing.validation import (
     get_model_from_params,
     validate_run_parameters,
 )
-from eopf.product.conveniences import init_product
+from eopf.product.conveniences import init_datatree
 from eopf.product.eo_container_validation import EOContainerModel
 from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
 from eopf.product.eo_validation import AttributeModel, ValidationMode
@@ -40,7 +40,9 @@ def computing_model():
                     "in1": DataTypeModel(
                         type="product",
                         spec=EOProductModel(
-                            variables={"/measurements/radiance/oa01_radiance": EOVariableModel()},
+                            variables={
+                                "/measurements/radiance/oa01_radiance": EOVariableModel()
+                            },
                             attrs={"stac_discovery/properties": AttributeModel()},
                         ),
                     ),
@@ -49,7 +51,9 @@ def computing_model():
                     "out": DataTypeModel(
                         type="product",
                         spec=EOProductModel(
-                            variables={"/measurements/radiance/oa022_radiance": EOVariableModel()},
+                            variables={
+                                "/measurements/radiance/oa022_radiance": EOVariableModel()
+                            },
                             attrs={"stac_discovery/properties": AttributeModel()},
                         ),
                     ),
@@ -60,7 +64,9 @@ def computing_model():
                 parameters={"chunk": ParameterSpec()},
             ),
             "accurate": ModeConfig(
-                inputs={"in1": DataTypeModel(type="container", spec=EOContainerModel())},
+                inputs={
+                    "in1": DataTypeModel(type="container", spec=EOContainerModel())
+                },
                 outputs={},
                 adfs={},
             ),
@@ -127,7 +133,7 @@ class ValidationProcessor(EOProcessingUnit):
 
 @pytest.fixture
 def valid_product():
-    product = init_product("test")
+    product = init_datatree("test")
     product.attrs["stac_discovery"] = {
         "type": "Feature",
         "stac_version": "1.1.0",
@@ -183,6 +189,7 @@ def valid_product():
 
     return product
 
+
 @pytest.fixture
 def valid_container(valid_product):
     new_prod = copy.deepcopy(valid_product)
@@ -190,7 +197,6 @@ def valid_container(valid_product):
     new_prod.cpm.product_type = "S011S12131"
     new_prod.name = "testC"
     return new_prod
-
 
 
 @pytest.mark.unit
@@ -233,7 +239,7 @@ def test_computing_validation_processor_failed(valid_product):
 
 
 @pytest.mark.unit
-def test_model_from_param(valid_product, valid_container,OUTPUT_DIR):
+def test_model_from_param(valid_product, valid_container, OUTPUT_DIR):
     computing_model = get_model_from_params(
         inputs={"in1": [valid_product for p in range(0, 5)], "in2": valid_container},
         adfs={"machin_S2B": "test"},

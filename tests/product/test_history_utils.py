@@ -13,8 +13,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import pytest
+from xarray import DataTree
 
-from eopf import EOContainer, EOProduct, __version__
+from eopf import __version__
 from eopf.common.constants import (
     PROCESSING_HISTORY_FACILITY_FIELD,
     PROCESSING_HISTORY_INPUTS_FIELD,
@@ -23,6 +24,7 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_OUTPUTS_FIELD,
     PROCESSING_HISTORY_PROCESSOR_FIELD,
     PROCESSING_HISTORY_VERSION_FIELD,
+    EOCONTAINER_CATEGORY,
 )
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import ProcessingHistoryError
@@ -71,39 +73,55 @@ TEST_ATTRS = {
 @pytest.mark.unit
 def test_get_history():
     prod_name = "test"
-    eop = EOProduct(name=prod_name, attrs=TEST_ATTRS)
-
+    eop = DataTree(name=prod_name)
+    eop.attrs = TEST_ATTRS
+    print(eop.attrs)
+    eop.cpm.sort_attributes()
+    # Sort the processing history first
+    eop.cpm.sort_processing_history()
+    print(eop.attrs)
     # EOProduct tests
     # test retrieve entire history
     assert history_utils.get_history(eop)[prod_name] == TEST_ATTRS["processing_history"]
 
     # test retrieve a level
-    assert history_utils.get_history(eop, level_id=-1)[prod_name] == TEST_ATTRS["processing_history"]["Level-1 Product"]
     assert (
-            history_utils.get_history(eop, level_id="Level-1 Product")[prod_name]
-            == TEST_ATTRS["processing_history"]["Level-1 Product"]
+        history_utils.get_history(eop, level_id=-1)[prod_name]
+        == TEST_ATTRS["processing_history"]["Level-1 Product"]
+    )
+    assert (
+        history_utils.get_history(eop, level_id="Level-1 Product")[prod_name]
+        == TEST_ATTRS["processing_history"]["Level-1 Product"]
     )
     assert history_utils.get_history(eop, level_id="Level-4 Product") is None
     assert history_utils.get_history(eop, level_id=8) is None
 
     # test retrieve an entry
     assert (
-            history_utils.get_history(eop, level_id=-1, entry_id=-1)[prod_name]
-            == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
+        history_utils.get_history(eop, level_id=-1, entry_id=-1)[prod_name]
+        == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
     )
     assert (
-            history_utils.get_history(eop, level_id=-1, entry_id="L1.2 processor")[prod_name]
-            == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
+        history_utils.get_history(eop, level_id=-1, entry_id="L1.2 processor")[
+            prod_name
+        ]
+        == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
     )
     assert history_utils.get_history(eop, level_id=-1, entry_id=-3) is None
-    assert history_utils.get_history(eop, level_id=-1, entry_id="L1.7 processor") is None
+    assert (
+        history_utils.get_history(eop, level_id=-1, entry_id="L1.7 processor") is None
+    )
 
     # EOContainer tests
-    eoc = EOContainer("root")
-    eoc["left1"] = EOContainer("left1")
-    eoc["left1"]["left2"] = EOContainer("left2")
+    eoc = DataTree(name="root")
+    eoc.cpm.product_kind = EOCONTAINER_CATEGORY
+    eoc["left1"] = DataTree(name="left1")
+    eoc["left1"].cpm.product_kind = EOCONTAINER_CATEGORY
+    eoc["left1"]["left2"] = DataTree(name="left2")
+    eoc["left1"]["left2"].cpm.product_kind = EOCONTAINER_CATEGORY
     eoc["left1"]["left2"]["test"] = eop
-    eoc["right1"] = EOContainer("right1")
+    eoc["right1"] = DataTree(name="right1")
+    eoc["right1"].cpm.product_kind = EOCONTAINER_CATEGORY
     eoc["right1"]["test"] = eop
     expected_result = {
         "root/left1/left2/test": TEST_ATTRS["processing_history"],
@@ -120,7 +138,8 @@ def test_get_history():
 def test_extend_history():
 
     prod_name = "test"
-    eop = EOProduct(name=prod_name, attrs=TEST_ATTRS)
+    eop = DataTree(name=prod_name)
+    eop.attrs = TEST_ATTRS
 
     # test EOProduct
     # test add entry to latest level
@@ -281,14 +300,25 @@ def test_check_history_entry():
 def test_add_eopf_cpm_entry_to_history():
 
     prod_name = "test"
-    eop = EOProduct(name=prod_name, attrs=TEST_ATTRS)
-    history_utils.add_eopf_cpm_entry_to_history(eop, "SOME_INPUT.SAFE", "SOME_OUTPUT.SAFE")
+    eop = DataTree(name=prod_name)
+    eop.attrs = TEST_ATTRS
+    history_utils.add_eopf_cpm_entry_to_history(
+        eop, "SOME_INPUT.SAFE", "SOME_OUTPUT.SAFE"
+    )
     added_entry = history_utils.get_history(eop, -1, -1)
-    assert added_entry[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == EOConfiguration().get("general__title")
+    assert added_entry[prod_name][
+        PROCESSING_HISTORY_PROCESSOR_FIELD
+    ] == EOConfiguration().get("general__title")
     assert added_entry[prod_name][PROCESSING_HISTORY_VERSION_FIELD] == __version__
-    assert added_entry[prod_name][PROCESSING_HISTORY_FACILITY_FIELD] == EOConfiguration().get("general__facility")
-    assert added_entry[prod_name][PROCESSING_HISTORY_INPUTS_FIELD] == ["SOME_INPUT.SAFE"]
-    assert added_entry[prod_name][PROCESSING_HISTORY_OUTPUTS_FIELD] == ["SOME_OUTPUT.SAFE"]
+    assert added_entry[prod_name][
+        PROCESSING_HISTORY_FACILITY_FIELD
+    ] == EOConfiguration().get("general__facility")
+    assert added_entry[prod_name][PROCESSING_HISTORY_INPUTS_FIELD] == [
+        "SOME_INPUT.SAFE"
+    ]
+    assert added_entry[prod_name][PROCESSING_HISTORY_OUTPUTS_FIELD] == [
+        "SOME_OUTPUT.SAFE"
+    ]
 
 
 @pytest.mark.unit

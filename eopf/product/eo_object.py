@@ -63,7 +63,9 @@ class EOObject(EOAbstract, ABC):
         self._kwargs = kwargs
 
         if "mask_and_scale" not in kwargs:
-            self._kwargs["mask_and_scale"] = EOConfiguration().get("product__mask_and_scale")
+            self._kwargs["mask_and_scale"] = EOConfiguration().get(
+                "product__mask_and_scale"
+            )
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
@@ -102,9 +104,13 @@ class EOObject(EOAbstract, ABC):
         """
         if self._parent is not None:
             if self._name not in ("", name):
-                raise EOObjectMultipleParentError("The EOObject name does not match it's new path")
+                raise EOObjectMultipleParentError(
+                    "The EOObject name does not match it's new path"
+                )
             if self._parent is not parent:
-                raise EOObjectMultipleParentError("The EOObject product does not match it's new parent")
+                raise EOObjectMultipleParentError(
+                    "The EOObject product does not match it's new parent"
+                )
 
         self._name = name
         self._parent = parent
@@ -175,7 +181,7 @@ class EOObject(EOAbstract, ABC):
 
     @property
     @abstractmethod
-    def attrs(self) -> dict[str, Any]:
+    def attrs(self) -> dict[Hashable, Any]:
         """
 
         Returns
@@ -185,7 +191,7 @@ class EOObject(EOAbstract, ABC):
 
     @attrs.setter
     @abstractmethod
-    def attrs(self, new_attrs: dict[str, Any]) -> None:
+    def attrs(self, new_attrs: dict[Hashable, Any]) -> None:
         """
 
         Returns
@@ -218,7 +224,9 @@ class EOObject(EOAbstract, ABC):
 
         # Iterate and print EOObject structure
         buffer: List[str] = []
-        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=detailed)
+        self._print_tree_structure(
+            buffer, self, continues=tuple(), level=0, detailed=detailed
+        )
 
         indent = ""
         tree_str_repr = f"{indent}{linesep}".join(buffer)
@@ -230,14 +238,18 @@ class EOObject(EOAbstract, ABC):
     def __repr__(self) -> str:
         # Iterate and print EOProduct structure otherwise (CLI)
         buffer: List[str] = []
-        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=True)
+        self._print_tree_structure(
+            buffer, self, continues=tuple(), level=0, detailed=True
+        )
         # To print or not to print ?
         return "\n".join(buffer)
 
     def __str__(self) -> str:
         # Iterate and print EOProduct structure otherwise (CLI)
         buffer: List[str] = []
-        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=False)
+        self._print_tree_structure(
+            buffer, self, continues=tuple(), level=0, detailed=False
+        )
         # To print or not to print ?
         return "\n".join(buffer)
 

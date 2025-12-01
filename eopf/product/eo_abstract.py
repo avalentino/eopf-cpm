@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from abc import ABC, abstractmethod
+from collections.abc import Hashable
 from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, TypeVar
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -32,7 +33,7 @@ class EOAbstract(ABC):  # pragma: no cover
 
     @property
     @abstractmethod
-    def attrs(self) -> MutableMapping[str, Any]:
+    def attrs(self) -> MutableMapping[Hashable, Any]:
         """dict[str, Any]: Dictionary of this EOObject attributes."""
 
     @property
@@ -68,4 +69,5 @@ class EOAbstract(ABC):  # pragma: no cover
     @abstractmethod
     def relative_path(self) -> Iterable[str]:
         """Iterable[str]: Relative path of this object.
-        It's the register_requested_parameter of the names of this object parents (Product name as '/')."""
+        It's the register_requested_parameter of the names of this object parents (Product name as '/').
+        """

@@ -63,8 +63,9 @@ CPM test data is managed as ``@pytest.fixture``.
 
 An environment variable ``TEST_DATA_FOLDER`` is used to retrieve them, or in ``/<project-folder>/data`` by default.
 
-Currently, external test data concerns legacy products (S3, S2, S1, etc ...).
-These data are available in the public s3 buckets s3://common/xxxxxxxdataset/, where xxxxxxx indicate the satellite and the instrument.
+Currently, external test data concern legacy products (S3, S2, S1, etc ...).
+These data are available in the public s3 buckets 
+s3://dpr-common/cpm-test-data/unit-test-data and in s3://dpr-common/cpm-test-data/ci-test-data 
 
 The user can setup an output folder, to write data, by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
 If it is not set, a temporary folder is used.

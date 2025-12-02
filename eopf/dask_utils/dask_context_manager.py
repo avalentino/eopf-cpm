@@ -333,12 +333,13 @@ class DaskContext:
                 auth_type = auth_kwargs.pop("type", None)
                 auth = get_auth(auth_type)
             else:
-                auth = None
+                auth = None  # can be omitted if in a dask gateway environment
             # Number of workers
             n_workers: Optional[int | dict[str, Any]] = self._cluster_config.pop("n_workers", None)
             # setup gateway
-            gateway_url = self._cluster_config.pop("address")
+            gateway_url = self._cluster_config.pop("address", None)  # can be omitted if in a dask gateway environment
             gateway = Gateway(address=gateway_url, auth=auth)
+            self._logger.info(f"Available options on gateway: {gateway.cluster_options(use_local_defaults=False)}")
             # reuse existing cluster ?
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
             wait_timeout: int = self._cluster_config.pop("connect_timeout", 60)

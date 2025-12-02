@@ -508,6 +508,22 @@ def test_indexing_and_filtering(
             assert np.array_equal(variable[start_y:end_y], x)
 
 
+
+
+@pytest.mark.unit
+def test_chunk_variable(scaled_mask_eovar):
+    assert scaled_mask_eovar.chunks == ((3, 3, 3, 3, 3, 3, 2), (3, 3, 3, 3, 3, 3, 2))
+    assert scaled_mask_eovar.chunksizes == {"dim_0": (3, 3, 3, 3, 3, 3, 2), "dim_1": (3, 3, 3, 3, 3, 3, 2)}
+    scaled_mask_eovar.chunk((1, 1))
+    assert scaled_mask_eovar.chunks == (
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+    )
+    assert scaled_mask_eovar.chunksizes == {
+        "dim_0": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        "dim_1": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+    }
+
 @pytest.fixture
 def scaled_mask_eovar():
     return (
@@ -531,21 +547,6 @@ def test_scale_unscale_variable(scaled_mask_eovar):
     scaled_mask_eovar.scale()
     assert scaled_mask_eovar.is_scaled is True
     assert np.allclose(original_data, scaled_mask_eovar.data.data, equal_nan=True, rtol=0.01)
-
-
-@pytest.mark.unit
-def test_chunk_variable(scaled_mask_eovar):
-    assert scaled_mask_eovar.chunks == ((3, 3, 3, 3, 3, 3, 2), (3, 3, 3, 3, 3, 3, 2))
-    assert scaled_mask_eovar.chunksizes == {"dim_0": (3, 3, 3, 3, 3, 3, 2), "dim_1": (3, 3, 3, 3, 3, 3, 2)}
-    scaled_mask_eovar.chunk((1, 1))
-    assert scaled_mask_eovar.chunks == (
-        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-    )
-    assert scaled_mask_eovar.chunksizes == {
-        "dim_0": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-        "dim_1": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-    }
 
 
 @pytest.mark.unit

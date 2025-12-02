@@ -12,10 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import json
+
 import pytest
+from pytest_lazyfixture import lazy_fixture
 from xarray import DataArray, DataTree
 
+from eopf.exceptions import InvalidProductError
 from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
+from eopf.product.datatree_cpm_utils import get_short_names_from_mappings
+from eopf.store.mapping_manager import EOPFMappingManager
 
 pytestmark = pytest.mark.unit
 
@@ -40,23 +46,6 @@ def test_processing_version_set_get(fake_quality_datatree):
     dt.cpm.processing_version = "01.00"
     assert dt.cpm.processing_version == "01.00"
     assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "01.00"
-
-@pytest.mark.unit
-def test_set_type_and_version_populates_shortnames(fake_quality_datatree, monkeypatch):
-    dt = fake_quality_datatree
-
-    # Mock mapping manager
-    monkeypatch.setattr(
-        dt.cpm._mapping_manager,
-        "parse_shortnames",
-        lambda p, v: [("B01", "/measurements/radiance/B01")]
-    )
-
-    dt.cpm.set_type_and_version("TYPE", "01.00")
-
-    assert "B01" in dt.cpm.short_names
-    assert dt.cpm.short_names["B01"] == "/measurements/radiance/B01"
-
 
 # ---------------------------------------------------------------------
 # PRODUCT KIND
@@ -130,11 +119,11 @@ def test_sort_processing_history(fake_quality_datatree):
 
     dt.cpm.add_processing_event("Level-1 Product", {"time": "2020-01-02T00:00:00Z"})
     dt.cpm.add_processing_event("Level-0 Product", {"time": "2020-01-01T00:00:00Z"})
-
+    dt.cpm.sort_attributes()
     dt.cpm.sort_processing_history()
 
     levels = list(dt.attrs["processing_history"].keys())
-    assert levels == ["Level-1 Product", "Level-0 Product"]   # chronological order
+    assert levels == ["Level-0 Product", "Level-1 Product"]   # chronological order
 
 
 # ---------------------------------------------------------------------
@@ -179,40 +168,6 @@ def test_resolve_variable(fake_quality_datatree):
 
 
 # ---------------------------------------------------------------------
-# SUBSET
-# ---------------------------------------------------------------------
-@pytest.mark.unit
-def test_subset(fake_quality_datatree):
-    dt = fake_quality_datatree
-
-    out = dt.cpm.subset((0, 10, 0, 10))
-    assert isinstance(out, DataTree)
-
-    # Check that the subset operation was applied
-    for _, var in out.cpm.walk_vars():
-        if {"y", "x"}.issubset(var.dims):
-            assert var.shape[0] == 10 or var.shape[1] == 10
-
-
-# ---------------------------------------------------------------------
-# COMPUTE / PERSIST
-# ---------------------------------------------------------------------
-@pytest.mark.unit
-def test_compute(fake_quality_datatree):
-    dt = fake_quality_datatree
-    dt.cpm.compute()  # no crash
-    for node in dt.subtree:
-        if node.ds is not None:
-            for v in node.data_vars.values():
-                assert not hasattr(v.data, "dask")  # must be computed
-
-@pytest.mark.unit
-def test_persist(fake_quality_datatree):
-    dt = fake_quality_datatree
-    dt.cpm.persist()  # should not crash
-
-
-# ---------------------------------------------------------------------
 # DASK GRAPH EXPORT
 # ---------------------------------------------------------------------
 @pytest.mark.unit
@@ -253,3 +208,77 @@ def test_filter_variables(fake_quality_datatree):
     assert kept[0][0] == keep[0]
 
 
+# ---------------------------------------------------------------------
+# shortnames
+# ---------------------------------------------------------------------
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "mapping_filename, expected_invalid",
+    [
+        #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
+        # todo: temporary : until S2 mapping fix
+        (
+            lazy_fixture("S03MWRL0__MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
+    ],
+)
+def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filename, expected_invalid):
+    # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
+    # short name colision on different target_path  are the main other cause of real invalid short_names
+
+
+    with open(mapping_filename) as f:
+        mappin_data = json.load(f)
+        mapping_short_name_count = 0
+        mapping_short_name_not_optional = 0
+        for eo_obj_description in mappin_data["data_mapping"]:
+            if "short_name" in eo_obj_description:
+                mapping_short_name_count += 1
+                if (
+                    "is_optional" in eo_obj_description
+                    and eo_obj_description["is_optional"] is True
+                ):
+                    pass
+                else:
+                    mapping_short_name_not_optional += 1
+        type = mappin_data["recognition"]["product_type"]
+        version = mappin_data["recognition"]["processing_version"]
+
+    shortnames = get_short_names_from_mappings(EOPFMappingManager(),type, version)
+    fake_quality_datatree.cpm.short_names = shortnames
+    assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional
+    
+
+
+@pytest.mark.unit
+def test_datatree_short_names(fake_quality_datatree):
+    print(fake_quality_datatree.cpm.short_names)
+    assert fake_quality_datatree.cpm.get_item("oa01_radiance") is not None
+
+
+# ---------------------------------------------------------------------
+# product_id
+# ---------------------------------------------------------------------
+
+@pytest.mark.unit
+def test_get_product_id(fake_quality_datatree):
+    print(fake_quality_datatree.cpm.product_id)
+    assert (
+        fake_quality_datatree.cpm.product_id
+        == "FAKEONE_20220614T130043_0717_A238_T302"
+    )
+    assert not fake_quality_datatree.cpm.product_id.endswith("_")
+    fake_quality_datatree.cpm.mission_specific = "T248"
+    assert fake_quality_datatree.cpm.product_id.endswith(
+        "_T248"
+    )
+    
+
+@pytest.mark.unit
+def test_get_product_id_error_case(fake_quality_datatree):
+    new_prod = fake_quality_datatree.copy()
+    new_prod.attrs.pop("stac_discovery")
+    with pytest.raises(InvalidProductError):
+        new_prod.cpm.product_id

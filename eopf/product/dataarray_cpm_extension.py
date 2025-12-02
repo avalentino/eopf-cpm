@@ -36,11 +36,13 @@ from __future__ import annotations
 from typing import Any, Hashable, Mapping, MutableMapping, Optional, Tuple
 
 import dask.array as da
+import numpy as np
 import xarray as xr
 from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import (
     ADD_OFFSET,
     COORDINATES,
@@ -56,35 +58,31 @@ from eopf.common.constants import (
     LONG_NAME,
     SCALE_FACTOR,
     STANDARD_NAME,
+    TARGET_DTYPE,
     UNITS,
     XARRAY_FILL_VALUE,
+    ZARR_EOV_ATTRS,
 )
-from eopf.common.type_utils import Chunk
+from eopf.product.utils.scale_mask_utils import scale_dask_array, scale_numpy_array
 
-# ---------------------------------------------------------------------------
-# Attribute mapping between "EOVariable" style and xarray style
-# ---------------------------------------------------------------------------
 
-# EOVar attrs that are gathered from xarray attrs
-XARRAY_TO_EOV_ATTRS = [
-    FILL_VALUE,
-    ADD_OFFSET,
-    SCALE_FACTOR,
-    UNITS,
-    FLAG_VALUES,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    DIMENSIONS,
-    STANDARD_NAME,
-    LONG_NAME,
-    DTYPE,
-]
+# ---------------------------------------------------------------------
+# Helpers for CPM attrs in a "cpm" namespace
+# ---------------------------------------------------------------------
+def _get_cpm_attrs(data: DataArray) -> dict[str, Any]:
+    cpm = data.attrs.get(ZARR_EOV_ATTRS)
+    return cpm if isinstance(cpm, dict) else {}
 
-# Conversion from xarray names to eovar names
-XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
 
-# Conversion from eovar names to xarray names
-EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
+def _ensure_cpm_attrs(data: DataArray) -> dict[str, Any]:
+    """
+    Ensure da.attrs["cpm"] exists and is a mutable dict, and return it.
+    """
+    cpm = _get_cpm_attrs(data)
+    cpm = dict(cpm)  # always work on our own copy
+    data.attrs[ZARR_EOV_ATTRS] = cpm
+    return cpm
+
 
 
 @xr.register_dataarray_accessor("cpm")
@@ -98,80 +96,163 @@ class CPMVariableAccessor:
 
     def __init__(self, xda: DataArray) -> None:
         self._da = xda
+        self._logger = EOLogging().get_logger(__file__)
 
     # ------------------------------------------------------------------
-    # EOVariable-style dim / coords / attrs helpers
+    # Scaling / masking
     # ------------------------------------------------------------------
-    def assign_dims(self, dims: Tuple[Hashable, ...]) -> DataArray:
+    def scale(
+        self,
+        scale_factor: Optional[np.number[Any]] = None,
+        add_offset: Optional[np.number[Any]] = None,
+        scale_apply: Optional[bool] = None,
+        target_dtype: Optional[np.dtype[Any]] = None,
+    ) -> DataArray:
         """
-        Assign new dimension names and store them in DIMENSIONS_NAME attr,
-        mimicking EOVariable.assign_dims behaviour.
+        Scale the data of this DataArray (and relevant coords).
 
-        Returns a NEW DataArray.
+        Behaviour mirrors EOVariable.scale(), but:
+        - input DA is not modified
+        - returns a new DataArray
+        - CPM/EOV attrs live under new.attrs["cpm"]
         """
-        dims = tuple(dims)
-        if len(dims) != self._da.ndim:
-            raise ValueError(
-                f"Invalid number of dimensions: given {dims} while expected {self._da.ndim}.",
+        # config: apply scaling?
+        if scale_apply is None:
+            cfg = EOConfiguration()
+            scale_apply = cfg.get("product__mask_and_scale")
+
+        if not scale_apply:
+            self._logger.debug(f"{self._da.name!r}. Scaling not applied: scale_apply is False")
+            return self._da
+
+        # already scaled → no-op
+        if self._da.attrs.get(EOV_IS_SCALED, False):
+            self._logger.debug(f"{self._da.name!r}. DataArray is already scaled")
+            return self._da
+
+        # resolve scale params from attrs + cpm
+        add_offset, scale_factor, target_dtype = self._resolve_scale_params(
+            add_offset, scale_factor, target_dtype
+        )
+
+        # work on deep copy
+        new = self._da.copy(deep=True)
+        new_cpm = _ensure_cpm_attrs(new)
+
+        # if marked masked -> re-apply mask on the copy before scaling
+        if new_cpm.get(EOV_IS_MASKED, False):
+            new = new.cpm.mask()
+            new_cpm = _ensure_cpm_attrs(new)
+
+        # scale main data
+        if isinstance(new.data, np.ndarray):
+            new_data, scale_applied = scale_numpy_array(
+                new.data,
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
             )
-
-        # rename dims in the DataArray
-        rename_map = {old: new for old, new in zip(self._da.dims, dims)}
-        out = self._da.rename(rename_map)
-
-        # store EOV-style dimension information in attrs
-        out.attrs[DIMENSIONS_NAME] = dims
-        return out
-
-    @property
-    def dims_from_attrs(self) -> tuple[str, ...]:
-        """
-        Return dims as stored in DIMENSIONS_NAME attrs, or fall back to xarray dims.
-        """
-        dims = self._da.attrs.get(DIMENSIONS_NAME, None)
-        if dims is None:
-            return tuple(str(d) for d in self._da.dims)
-        return tuple(str(d) for d in dims)
-
-    @property
-    def eov_attrs(self) -> dict[str, Any]:
-        """
-        Return an EOVariable-like attrs dict, converting xarray-style keys.
-        """
-        attrs: MutableMapping[str, Any] = dict(self._da.attrs)
-
-        eovar_attrs: dict[str, Any] = {}
-        for attr_name, attr_value in attrs.items():
-            eovar_name = XARRAY_TO_EOV_NAME_CONVERSION.get(attr_name, attr_name)
-            if eovar_name in XARRAY_TO_EOV_ATTRS:
-                eovar_attrs[eovar_name] = attr_value
-
-        # coordinates attr from data if any
-        if self._da.coords:
-            eovar_attrs[COORDINATES] = tuple(self._da.coords)
+            new.data = new_data
         else:
-            eovar_attrs.pop(COORDINATES, None)
+            new_data, scale_applied = scale_dask_array(
+                new.data,
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+            )
+            new.data = new_data
 
-        return eovar_attrs
+        # update CPM/EOV attrs
+        if scale_factor is not None:
+            new_cpm[SCALE_FACTOR] = scale_factor
+        if add_offset is not None:
+            new_cpm[ADD_OFFSET] = add_offset
+        if target_dtype is not None:
+            new_cpm[TARGET_DTYPE] = np.dtype(target_dtype).str
+        new.attrs["cpm"] = new_cpm  # write back
 
-    def update_attrs_from_eov(self, eov_attrs: Mapping[str, Any]) -> DataArray:
+        # remove scale_factor/add_offset from xarray attrs once scaled
+        new.attrs.pop(SCALE_FACTOR, None)
+        new.attrs.pop(ADD_OFFSET, None)
+
+        # scale coordinates (non-index coords only)
+        scale_applied = self._scale_coordinates(new, scale_applied)
+
+        if scale_applied:
+            new_cpm[EOV_IS_SCALED] = True
+            new.attrs["cpm"] = new_cpm
+
+        return new
+
+    def _resolve_scale_params(
+        self,
+        add_offset: Optional[np.number[Any]],
+        scale_factor: Optional[np.number[Any]],
+        target_dtype: Optional[np.dtype[Any]],
+    ) -> Tuple[Optional[np.number[Any]], Optional[np.number[Any]], Optional[np.dtype[Any]]]:
+        # if scale_factor, add_offset and target_dtype are not provided via parameters
+        # retrieve them from the EOV attrs
+        if scale_factor is None:
+            if SCALE_FACTOR in self._da.attrs:
+                scale_factor = self._da.attrs.get(SCALE_FACTOR)
+        if add_offset is None:
+            if ADD_OFFSET in self._da.attrs:
+                add_offset = self._da.attrs.get(ADD_OFFSET)
+        if target_dtype is None:
+            if TARGET_DTYPE in self._da.attrs:
+                target_dtype = np.dtype(self._da.attrs[TARGET_DTYPE])
+            elif scale_factor is not None:
+                target_dtype = np.dtype(type(scale_factor))
+        return add_offset, scale_factor, target_dtype
+
+    def _scale_coordinates(self, da: DataArray, scale_applied: bool) -> Tuple[DataArray,bool]:
         """
-        Given an EOV-style attrs mapping, return a new DataArray with
-        appropriate xarray attrs updated (FillValue, dimensions, etc).
+        Scale non-index coordinates safely, using xarray.assign_coords.
+        Returns a NEW DataArray with updated coordinates.
         """
-        attrs = dict(self._da.attrs)
+        new = da
 
-        for attr_name, attr_value in eov_attrs.items():
-            xarray_name = EOV_TO_XARRAY_NAME_CONVERSION.get(attr_name, attr_name)
-            attrs[xarray_name] = attr_value
+        for coord_name in da.coords:
+            if coord_name not in da.coords.indexes.dims:
+                coord = da.coords[coord_name]
 
-        out = self._da.copy()
-        out.attrs = attrs
-        return out
+                scale_factor = coord.attrs.get(SCALE_FACTOR)
+                add_offset = coord.attrs.get(ADD_OFFSET)
 
-    # ------------------------------------------------------------------
-    # Scaling / masking flags
-    # ------------------------------------------------------------------
+                if scale_factor is None and add_offset is None:
+                    continue
+
+                # determine dtype
+                if TARGET_DTYPE in coord.attrs:
+                    target_dtype = np.dtype(coord.attrs[TARGET_DTYPE])
+                elif scale_factor is not None:
+                    target_dtype = np.dtype(type(scale_factor))
+                else:
+                    target_dtype = None
+
+                # apply scaling (numpy or dask)
+                new_coord_data, coord_scaled = scale_dask_array(
+                    coord.data,
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
+
+                # update attrs
+                new_attrs = dict(coord.attrs)
+                if target_dtype is not None:
+                    new_attrs[TARGET_DTYPE] = np.dtype(target_dtype).str
+                if coord_scaled:
+                    new_attrs[EOV_IS_SCALED] = True
+
+                # update coordinate safely
+                new = new.assign_coords({coord_name: (coord.dims, new_coord_data, new_attrs)})
+
+                if coord_scaled:
+                    scale_applied = True
+
+        return new, scale_applied
+
     @property
     def is_scaled(self) -> bool:
         """
@@ -185,45 +266,6 @@ class CPMVariableAccessor:
         EOV-style: True if EOV_IS_MASKED is True in attrs.
         """
         return bool(self._da.attrs.get(EOV_IS_MASKED, False))
-
-    # ------------------------------------------------------------------
-    # Chunking / dask helpers
-    # ------------------------------------------------------------------
-    @property
-    def chunksizes(self) -> Mapping[Any, tuple[int, ...]] | None:
-        return self._da.chunksizes
-
-    @property
-    def chunks(self) -> tuple[tuple[int, ...], ...] | None:
-        return self._da.chunks
-
-    def chunk(
-        self,
-        chunks: Optional[Chunk] = None,
-        name_prefix: str = "eopf-",
-        token: Optional[str] = None,
-        lock: bool = False,
-    ) -> DataArray:
-        """
-        EOVariable-style chunk helper.
-
-        If chunks is a dict, we map from dimension names to int.
-        If chunks is int/tuple, we pass it directly to xarray.
-        Returns a NEW DataArray.
-        """
-        if chunks is None:
-            chunks = {}
-
-        if not isinstance(chunks, dict):
-            return self._da.chunk(chunks, name_prefix=name_prefix, token=token, lock=lock)
-
-        chunk_size_by_dim: dict[Hashable, int] = {}
-        for dim, _ in self._da.sizes.items():
-            dim_str = str(dim)
-            if dim_str in chunks:
-                chunk_size_by_dim[dim] = chunks[dim_str]
-
-        return self._da.chunk(chunk_size_by_dim, name_prefix=name_prefix, token=token, lock=lock)
 
     # ------------------------------------------------------------------
     # Datasize
@@ -243,32 +285,5 @@ class CPMVariableAccessor:
                 pass
         return base + coords_bytes
 
-    # ------------------------------------------------------------------
-    # Simple spatial subset helper
-    # ------------------------------------------------------------------
-    def subset(
-        self,
-        region: tuple[int, int, int, int],
-        x_dim: str = "x",
-        y_dim: str = "y",
-    ) -> DataArray:
-        """
-        Simple spatial subset assuming (y, x) or (x, y) dims.
 
-        region = (x, y, width, height)
-
-        If the dims are not present, the original DataArray is returned.
-        This is intentionally much simpler than the old EOVariable subset
-        logic, because DataTree now handles most product-level logic.
-        """
-        x, y, width, height = region
-
-        dims = list(self._da.dims)
-        if x_dim in dims and y_dim in dims:
-            return self._da.isel(
-                {y_dim: slice(y, y + height), x_dim: slice(x, x + width)},
-            )
-
-        # Fallback: no spatial subset possible → return unchanged
-        return self._da
 

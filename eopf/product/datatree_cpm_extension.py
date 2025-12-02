@@ -48,6 +48,7 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+
 # For HTML repr
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
@@ -247,20 +248,18 @@ class CPMProductAccessor:
         self._assert_root()
         self._mission_specific = amission_specific
 
-    def product_id(self, mission_specific: Optional[str] = None) -> str:
+    @property
+    def product_id(self) -> str:
         """
         See eopf.product.conveniences.get_product_id
         """
         self._assert_root()
-        if mission_specific is None and self.mission_specific is not None:
-            mission_specific = self.mission_specific
-
         if self.product_type is None:
             raise InvalidProductError(
                 "Product Type is mandatory to request the product_id"
             )
         return get_product_id(
-            self.product_type, self.tree.attrs, mission_specific=mission_specific
+            self.product_type, self.tree.attrs, mission_specific=self.mission_specific
         )
 
     # ======================================================================
@@ -335,6 +334,13 @@ class CPMProductAccessor:
             ds[var_name].attrs["short_name"] = short
 
     def update_short_names_from_tree(self) -> None:
+        """
+        Will get the shortnames attributes from data arrays to populate shortnames
+        
+        Returns
+        -------
+
+        """
         self._assert_root()
         collected = dict(self._short_names)
 
@@ -475,27 +481,6 @@ class CPMProductAccessor:
             # Assign directly; xarray auto-creates groups
             new[full_path] = da
         return new
-
-    # ======================================================================
-    # SUBSET (SPATIAL)
-    # ======================================================================
-    def subset(
-        self, region: Tuple[int, int, int, int], reference: Optional[str] = None
-    ) -> DataTree:
-        """Subset all datasets by window region = (y1, y2, x1, x2)."""
-
-        y1, y2, x1, x2 = region
-
-        def _subset(ds: Dataset) -> Dataset:
-            out = {}
-            for name, var in ds.data_vars.items():
-                if {"y", "x"}.issubset(var.dims):
-                    out[name] = var.isel(y=slice(y1, y2), x=slice(x1, x2))
-                else:
-                    out[name] = var
-            return ds.assign(out)
-
-        return self.tree.map_over_datasets(_subset)
 
     # ======================================================================
     # DASK stuffs

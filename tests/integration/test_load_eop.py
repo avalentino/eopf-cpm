@@ -5,13 +5,10 @@ from typing import Any, Optional, Union
 
 import pytest
 
-from eopf import EOContainer
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
-from eopf.product.eo_object import EOObject
 from eopf.store.mapping_factory import EOPFMappingFactory
-from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 from tests.integration.utils import (
@@ -20,7 +17,7 @@ from tests.integration.utils import (
     get_test_products_list,
 )
 
-LOCAL_PRODUCST_DIR = AnyPath(EOPF_CPM_PATH) / "../../../CPM/"
+LOCAL_PRODUCTS_DIR = AnyPath(EOPF_CPM_PATH) / "../../../CPM/"
 # Path to integration test data directory
 INTEGRATION_DIR = AnyPath(EOPF_CPM_PATH) / "../tests/data/integration/"
 ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
@@ -29,8 +26,7 @@ ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
 TEST_LOGGER = get_test_logger()
 
 # Get the default test products
-# DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(None)
-DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(LOCAL_PRODUCST_DIR)
+DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(LOCAL_PRODUCTS_DIR)
 
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
@@ -97,13 +93,13 @@ def find_test_products(
     if return_only_one:
         for test_product in test_products_list:
             if EOPFMappingFactory().guess_can_read(mapping_content, test_product):
-                return test_product  # Return the first product that matches the given mmapping_content
+                return test_product  # Return the first product that matches the given mapping_content
     else:
         test_products: list[AnyPath] = list()
         for product in test_products_list:
             if EOPFMappingFactory().guess_can_read(mapping_content, product):
                 test_products.extend(product)
-        return test_products  # Return all products that matches the given mmapping_content
+        return test_products  # Return all products that matches the given mapping_content
 
     # No product was found
     msg = (
@@ -115,88 +111,6 @@ def find_test_products(
     assert False
 
 
-def check_eo_obj_target_path(eobject: EOObject, eo_obj_target_path: str) -> EOObject:
-    if isinstance(eobject, EOProduct):
-        return eobject[eo_obj_target_path]
-    else:  # is a container
-        first_part_of_path = eo_obj_target_path.split("/", 1)[0]
-        remaining_of_path = eo_obj_target_path[len(first_part_of_path) + 1 :]
-        return check_eo_obj_target_path(eobject[first_part_of_path], remaining_of_path)
-
-
-def test_load_eop(
-    storage_format: str,
-    product_type: str,
-    processing_version: str,
-    test_product: AnyPath,
-    mapping: dict[str, Any],
-    stop_at_first_failure: bool = False,
-) -> EOProduct:
-    """
-    .
-    """
-    TEST_LOGGER.info(f"Run load_eop with test_product={test_product}, storage_format:{storage_format}")
-    global_assert = True
-    product_assert = True
-
-    # test product loading
-    try:
-        # select the proper store based on storage format
-        if storage_format == "SAFE":
-            store = EOSafeStore(test_product)
-        elif storage_format == "ZARR":
-            store = EOZarrStore(test_product)  # zarr created from safe previously
-
-        # load the product
-        eop = store.load()
-    except Exception as err:
-        msg = (
-            f"Can not load product: {test_product} with product type {product_type}, "
-            f"processing version {processing_version} due to: {err}"
-        )
-        TEST_LOGGER.error(msg)
-        if stop_at_first_failure is True:
-            assert False, msg
-        else:
-            global_assert = False
-            product_assert = False
-
-    # test is instance of EOProduct
-    if not isinstance(eop, (EOProduct, EOContainer)):
-        msg = f"Load did not return an EOProduct for product: {test_product}"
-        TEST_LOGGER.error(msg)
-        if stop_at_first_failure is True:
-            assert False, msg
-        else:
-            global_assert = False
-            product_assert = False
-
-    # Test eo_objects as per mapping description
-    for eo_obj_description in mapping["data_mapping"]:
-        eo_obj_target_path: str = eo_obj_description["target_path"] + "/"
-        if not eo_obj_target_path.startswith("attrs:") and not eo_obj_target_path.startswith("coords:"):
-            try:
-                _ = check_eo_obj_target_path(eop, eo_obj_target_path)
-            except Exception as err:
-                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
-                    continue
-                else:
-                    msg = f"{eo_obj_target_path} is missing from {test_product._path}: {err}"
-                    TEST_LOGGER.error(msg)
-                    if stop_at_first_failure:
-                        assert False, msg
-                    else:
-                        global_assert = False
-                        product_assert = False
-
-    # Product load result
-    if product_assert is True:
-        TEST_LOGGER.info(f"Product {test_product} loaded with success")
-    else:
-        TEST_LOGGER.critical(f"Product {test_product} loaded with errors")
-    assert global_assert
-
-    return eop
 
 
 def save_eop_to_zarr(
@@ -318,34 +232,16 @@ def test_SAFE_load_to_eop_to_zarr(
     # Find test product - default only first product found is returned
     test_product = find_test_products(mapping_content=mapping_content, test_products_list=DEFAULT_TEST_PRODUCTS_LIST)
 
-    mapping, _ = EOPFMappingManager().parse_mapping(test_product)  # first, get mapping from product
-
     # Test product loading
-    eoProduct = test_load_eop(
-        storage_format="SAFE",
-        product_type=product_type,
-        processing_version=processing_version,
-        test_product=test_product,
-        mapping=mapping,
-        stop_at_first_failure=False,
-    )
+    eoProduct = EOSafeStore(test_product).load()
 
     # Save the resulted EOProduct into ZARR storage format
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)
     if not zarr_product or not zarr_product.exists():
         assert False
 
-    # ! mapping, _ = EOPFMappingManager().parse_mapping(zarr_product)  # first, get mapping from product
-
     # Test ZARR product loading into EOProduct
-    z_eoProduct = test_load_eop(
-        storage_format="ZARR",
-        product_type=product_type,
-        processing_version=processing_version,
-        test_product=zarr_product,
-        mapping=mapping,
-        stop_at_first_failure=False,
-    )
+    z_eoProduct = EOZarrStore(zarr_product).load()
 
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct

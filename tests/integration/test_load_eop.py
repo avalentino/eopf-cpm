@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import time
 from typing import Any, Optional, Union
 
 import pytest
@@ -149,56 +150,67 @@ def zarr_temp_directory():
     shutil.rmtree(ZARR_TMP_DIR.path, ignore_errors=True)
 
 
-def compare_zarr_size(product_name: str, zarr_product: AnyPath) -> bool | None:
+def compare_conversion_performance(product_name: str, zarr_product: AnyPath, conversion_time: float) -> bool | None:
     """
-    Check if the newly created zarr has a file size comparable to the previous one.
+    Check if the newly created zarr is comparable to previous zarr product, comparing:
+        - file size (in number of bytes)
+        - number of sub-files in the zarr
+        - conversion time (in seconds)
+
+    Parameters
+    ----------
+    product_name: str
+        Name of the product (used to find reference performances)
+    zarr_product: AnyPath
+        Path to the converted Zarr product
+    conversion_time: float
+        Measured time for the conversion
+
+    Returns
+    -------
+    None
+
+    Raises
+    ------
+        ValueError if
     """
     zarr_size = zarr_product.get_size()
 
     ref_json_path = INTEGRATION_DIR / "ref_performances.json"
     with open(str(ref_json_path), "r") as ref_file:
-        ref_sizes_dict = json.load(ref_file)
-        product_ref_dict = ref_sizes_dict.get(product_name)
+        ref_dict_dict = json.load(ref_file)
+        product_ref_dict = ref_dict_dict.get(product_name)
 
-    # Check if product had a ref size
+    # Check if product has a ref size
     if product_ref_dict is None:
         raise ValueError(
-            "Missing product size in sizes reference json (located here: "
+            "Missing product ref performances json (located here: "
             "eopf-cpm/tests/data/integration/ref_performances.json)",
         )
+
     ref_size = product_ref_dict["zarr_size"]
-    # Check if new product size if between 90% and 110% of original size
-    if not (ref_size * 0.9 < zarr_size < ref_size * 1.1):
+    # Check if new product size is less than 110% of original size
+    if not zarr_size < ref_size * 1.1:
         raise ValueError(
             f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size "
             f"is {zarr_size/1e6}MB.",
         )
 
-
-def compare_number_of_files(product_name: str, zarr_product: AnyPath) -> bool | None:
-    """
-    Check if the newly created zarr has a number of sub-files comparable to the previous one.
-    """
     nb_files = zarr_product.get_number_of_files()
-
-    ref_json_path = INTEGRATION_DIR / "ref_performances.json"
-    with open(str(ref_json_path), "r") as ref_file:
-        ref_dict = json.load(ref_file)
-        product_ref_dict = ref_dict.get(product_name)
-
-    # Check if product had a ref
-    if product_ref_dict is None:
-        raise ValueError(
-            "Missing product in reference json (located here: "
-            "eopf-cpm/tests/data/integration/ref_performances.json)",
-        )
-
     ref_nb_files = product_ref_dict["nb_files"]
-    # Check if new product has between 90% and 110% of original number of files
-    if not (ref_nb_files * 0.9 < nb_files < ref_nb_files * 1.1):
+    # Check if new product has less than 110% of original number of files
+    if not nb_files < ref_nb_files * 1.1:
         raise ValueError(
             f"Number of sub-files changed too much. Previous file had {ref_nb_files} sub-files, "
             f"new file has {nb_files} files.",
+        )
+
+    ref_conversion_time = product_ref_dict["conversion_time"]
+    # Check if new product doesn't take more than 110% of original conversion time
+    if not conversion_time < ref_conversion_time * 1.1:
+        raise ValueError(
+            f"Conversion time is longer than before. It previously took {ref_conversion_time} "
+            f"seconds, it now takes {conversion_time} seconds.",
         )
 
 
@@ -236,9 +248,12 @@ def test_SAFE_load_to_eop_to_zarr(
     eoProduct = EOSafeStore(test_product).load()
 
     # Save the resulted EOProduct into ZARR storage format
+    start_time = time.time()
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)
+    elapsed_time = time.time()
     if not zarr_product or not zarr_product.exists():
         assert False
+    conversion_time = elapsed_time - start_time
 
     # Test ZARR product loading into EOProduct
     z_eoProduct = EOZarrStore(zarr_product).load()
@@ -246,11 +261,8 @@ def test_SAFE_load_to_eop_to_zarr(
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct
 
-    # Make sure the file size doesn't change
-    compare_zarr_size(product_type, zarr_product)
-
-    # Make sure the number of files doesn't change
-    compare_number_of_files(product_type, zarr_product)
+    # Make sure the file size, number of subfiles and conversion didn't change
+    compare_conversion_performance(product_type, zarr_product, conversion_time)
 
     # Delete the zarr product
     zarr_product.rm(recursive=True)

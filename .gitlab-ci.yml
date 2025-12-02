@@ -165,7 +165,7 @@ integration-tests-s1:
       --s3
       --ci
       -v tests/store/test_safe_store_mappings.py
-      -m integration
+      -m "integration and S01"
       -k "S1_ and not S2_ and not S3_" -v
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
@@ -191,7 +191,7 @@ integration-tests-s2:
       --s3
       --ci
       -v tests/store/test_safe_store_mappings.py
-      -m integration
+      -m "integration and S02"
       -k "S2_ and not S1_ and not S3_" -v
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
@@ -217,7 +217,7 @@ integration-tests-s3:
       --s3
       --ci
       -v tests/store/test_safe_store_mappings.py
-      -m integration
+      -m "integration and S03"
       -k "S3_ and not S1_ and not S2_" -v
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'

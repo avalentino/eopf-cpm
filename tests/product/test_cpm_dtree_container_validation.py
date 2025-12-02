@@ -20,21 +20,21 @@ import xarray as xr
 from xarray import DataTree
 
 from eopf import EOLogging
-from eopf.common.constants import EOPRODUCT_CATEGORY, EOCONTAINER_CATEGORY
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.product.eo_container_validation import (
+from eopf.product.datatree_container_validation import (
     EOContainerModel,
     container_to_model,
     is_valid_container,
     model_to_container,
     validate_container_against_model,
 )
-from eopf.product.eo_product_validation import (
+from eopf.product.datatree_product_validation import (
+    MANDATORY_GROUPS,
     EOProductModel,
     EOVariableModel,
-    MANDATORY_GROUPS,
 )
-from eopf.product.eo_validation import AttributeModel, ValidationMode
+from eopf.product.datatree_validation import AttributeModel, ValidationMode
 
 
 @pytest.fixture

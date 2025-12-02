@@ -41,7 +41,7 @@ from eopf.product import (
     EOContainer,
     EOProduct,
 )
-from eopf.product.eo_validation import ValidationMode, is_valid
+from eopf.product.datatree_validation import ValidationMode, is_valid
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory

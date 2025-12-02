@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """
-eo_validation.py
+datatree_validation.py
 
 EO validation implementation
 
@@ -128,11 +128,11 @@ def is_valid(
 ) -> tuple[bool, List[AnomalyDescriptor]]:
 
     if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
-        from eopf.product.eo_product_validation import is_valid_product
+        from eopf.product.datatree_product_validation import is_valid_product
 
         return is_valid_product(eop, validation_mode=validation_mode)
     if eop.cpm.product_kind == EOCONTAINER_CATEGORY:
-        from eopf.product.eo_container_validation import is_valid_container
+        from eopf.product.datatree_container_validation import is_valid_container
         return is_valid_container(eop, validation_mode=validation_mode)
 
     raise ValueError("Unknown product kind")

@@ -30,19 +30,19 @@ from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
-from eopf.product.eo_container_validation import (
+from eopf.product.datatree_container_validation import (
     EOContainerModel,
     check_container_model_validity,
     container_to_model_json_file,
     validate_container_against_model,
 )
-from eopf.product.eo_product_validation import (
+from eopf.product.datatree_product_validation import (
     EOProductModel,
     check_product_model_validity,
     product_to_model_json_file,
     validate_product_against_model,
 )
-from eopf.product.eo_validation import AnomalyDescriptor
+from eopf.product.datatree_validation import AnomalyDescriptor
 from eopf.store.store_factory import EOStoreFactory
 
 

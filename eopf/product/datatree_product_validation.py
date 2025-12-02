@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """
-eo_product_validation.py
+datatree_product_validation.py
 
 EOProduct validation implementation
 
@@ -61,7 +61,7 @@ from eopf.common.functions_utils import (
     get_all_paths_in_dict,
     nested_dict_from_paths,
 )
-from eopf.product.eo_validation import (
+from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,

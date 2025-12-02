@@ -29,8 +29,7 @@ from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.logging import EOLogging
-from eopf.product import eo_container_validation, eo_product_validation
-from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
+from eopf.product.datatree_validation import AnomalyDescriptor, ValidationMode
 from eopf.store.store_factory import EOStoreFactory
 
 

@@ -45,7 +45,7 @@ from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import EOProduct, history_utils
 from eopf.product.conveniences import init_datatree
-from eopf.product.eo_validation import ValidationMode
+from eopf.product.datatree_validation import ValidationMode
 from eopf.product.eo_variable import EOVariable
 
 

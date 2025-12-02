@@ -17,18 +17,18 @@ from unittest.mock import Mock
 import pytest
 from xarray import DataTree
 
-from eopf.product.eo_validation import (
-    ValidationMode,
-    append_to_anomalies,
-    check_stac_validity,
-    check_attributes_top_category,
-    MANDATORY_TOP_ATTR_CATEGORY,
-    check_stac_geometry,
+from eopf.product.datatree_validation import (
     MANDATORY_STAC_ATTR,
-    check_stac_mandatory_list,
-    extract_stac_extensions,
+    MANDATORY_TOP_ATTR_CATEGORY,
     AttributeModel,
+    ValidationMode,
     _has_oblivion_ancestors,
+    append_to_anomalies,
+    check_attributes_top_category,
+    check_stac_geometry,
+    check_stac_mandatory_list,
+    check_stac_validity,
+    extract_stac_extensions,
     validate_attrs_against_model,
 )
 

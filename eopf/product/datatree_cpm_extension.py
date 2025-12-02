@@ -62,7 +62,7 @@ from eopf.product.conveniences import get_product_id
 # CPM imports
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_validation import ValidationMode
+    from eopf.product.datatree_validation import ValidationMode
 
 
 @xr.register_datatree_accessor("cpm")
@@ -426,16 +426,16 @@ class CPMProductAccessor:
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
         self._assert_root()
         if self.product_kind == EOPRODUCT_CATEGORY:
-            from eopf.product import eo_product_validation
+            from eopf.product import datatree_product_validation
 
-            flag, _ = eo_product_validation.is_valid_product(
+            flag, _ = datatree_product_validation.is_valid_product(
                 self.tree, validation_mode=validation_mode
             )
             return flag
         if self.product_kind == EOCONTAINER_CATEGORY:
-            from eopf.product import eo_container_validation
+            from eopf.product import datatree_container_validation
 
-            flag, _ = eo_container_validation.is_valid_container(
+            flag, _ = datatree_container_validation.is_valid_container(
                 self.tree, validation_mode=validation_mode
             )
             return flag

@@ -21,7 +21,8 @@ from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.product.eo_product_validation import (
+from eopf.product.datatree_product_validation import (
+    MANDATORY_GROUPS,
     EOProductModel,
     EOVariableModel,
     ValidationMode,
@@ -30,9 +31,8 @@ from eopf.product.eo_product_validation import (
     model_to_product,
     product_to_model,
     validate_product_against_model,
-    MANDATORY_GROUPS,
 )
-from eopf.product.eo_validation import AttributeModel
+from eopf.product.datatree_validation import AttributeModel
 
 
 @pytest.fixture

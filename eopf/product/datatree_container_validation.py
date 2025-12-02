@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """
-eo_container_validation.py
+datatree_container_validation.py
 
 EOContainer validation implementation
 
@@ -33,7 +33,7 @@ from eopf.common.functions_utils import (
     get_all_paths_in_dict,
     nested_dict_from_paths,
 )
-from eopf.product.eo_product_validation import (
+from eopf.product.datatree_product_validation import (
     EOProductModel,
     check_coherent_dimension_product,
     check_eoproduct_validity,
@@ -42,7 +42,7 @@ from eopf.product.eo_product_validation import (
     product_to_model,
     validate_product_against_model,
 )
-from eopf.product.eo_validation import (
+from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,

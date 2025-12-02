@@ -66,10 +66,6 @@ from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import (
-    EOPFAbstractMappingManager,
-    EOPFMappingManager,
-)
 from eopf.store.store_factory import EOStoreFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"
@@ -127,9 +123,7 @@ class EOZarrStore(EOProductStore):
         self,
         url: str | AnyPath,
         *args: Any,
-        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
-        short_names_map: Optional[dict[str, str]] = None,
         **kwargs: dict[str, Any],
     ) -> None:
         """
@@ -170,10 +164,6 @@ class EOZarrStore(EOProductStore):
         self._read_zarr_kwargs: dict[str, Any] = {}
         self._write_zarr_kwargs: dict[str, Any] = {}
         self._eov_kwargs: dict[str, Any] = {}
-        self._short_names_map: dict[str, str] = short_names_map if short_names_map is not None else {}
-        self._mapping_manager: EOPFAbstractMappingManager = (
-            mapping_manager if mapping_manager is not None else EOPFMappingManager()
-        )
         self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
         if mask_and_scale is None:
             eopf_config = EOConfiguration()
@@ -1014,76 +1004,6 @@ class EOZarrStore(EOProductStore):
         except GroupNotFoundError:
             return False
         return True
-
-    def is_group(self, path: str) -> bool:
-        """
-        Check if it is an EOGroup path
-
-        Parameters
-        ----------
-        path: Path
-            path inside the product
-
-        Returns
-        -------
-        bool
-        """
-        self.check_is_opened()
-
-        if self._mode != OpeningMode.OPEN:
-            self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}."
-                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
-            )
-            return False
-
-        return self._zgroup_exists(self.url / path)
-
-    def is_variable(self, path: str) -> bool:
-        """
-        Check if is an EOVariable path
-
-        Parameters
-        ----------
-        path: Path
-            path inside the product
-
-        Returns
-        -------
-        bool
-        """
-        self.check_is_opened()
-
-        if self._mode != OpeningMode.OPEN:
-            self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}."
-                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
-            )
-            return False
-
-        zarray_fspath: AnyPath = self.url / path
-        return not self._zgroup_exists(zarray_fspath) and self._zarray_exists(zarray_fspath)
-
-    def is_product(self, path: str, has_extension: bool = True) -> bool:
-        """Check if the given path under root corresponding to a product representation
-
-        Parameters
-        ----------
-        path: str
-            path to check, either with the extension or not
-
-        Returns
-        -------
-        bool
-            it is a product representation or not
-
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
-        """
-        # For now we only check that it is a valid zarr
-        return self._is_valid_zarr(path, has_extension)
 
     def is_container(self, path: str, has_extension: bool = True) -> bool:
         """

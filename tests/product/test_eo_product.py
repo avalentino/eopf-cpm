@@ -43,7 +43,7 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
-from eopf.product.eo_product_validation import ValidationMode
+from eopf.product.datatree_product_validation import ValidationMode
 from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore

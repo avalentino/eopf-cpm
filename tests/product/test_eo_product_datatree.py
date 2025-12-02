@@ -1,8 +1,8 @@
 import pytest
 
+from eopf.product.datatree_product_validation import product_to_model
+from eopf.product.datatree_validation import ValidationMode
 from eopf.product.eo_product import EOProduct
-from eopf.product.eo_product_validation import product_to_model
-from eopf.product.eo_validation import ValidationMode
 from tests.common.test_dtree_utils import compare_dtrees
 
 

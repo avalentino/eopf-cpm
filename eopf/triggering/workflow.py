@@ -77,7 +77,7 @@ from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
-from eopf.product.eo_validation import ValidationMode
+from eopf.product.datatree_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store import EOProductStore
 from eopf.triggering.interfaces import (

@@ -26,13 +26,13 @@ from typing import (
     TYPE_CHECKING,
     Any,
     Dict,
+    Hashable,
     Iterable,
     List,
     Mapping,
     MutableMapping,
     Optional,
     cast,
-    Hashable,
 )
 from warnings import warn
 
@@ -71,7 +71,7 @@ from eopf.product.utils.eopath_utils import (
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_validation import ValidationMode
+    from eopf.product.datatree_validation import ValidationMode
     from eopf.store.mapping_manager import EOPFAbstractMappingManager
 
 EOConfiguration().register_requested_parameter(
@@ -316,9 +316,6 @@ class EOProduct(EOGroup):
         EOProduct.validate
         """
         # Mandatory lazy import for circular
-        from eopf.product import (
-            eo_product_validation,  # pylint: disable=import-outside-toplevel
-        )
 
         flag, _ = eo_product_validation.is_valid_product(
             self.to_datatree(), validation_mode=validation_mode

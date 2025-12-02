@@ -47,7 +47,7 @@ from eopf.exceptions.errors import (
     EOComputeBadConfigurationError,
 )
 from eopf.product import history_utils
-from eopf.product.eo_validation import ValidationMode
+from eopf.product.datatree_validation import ValidationMode
 
 DataType: TypeAlias = DataTree
 MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]

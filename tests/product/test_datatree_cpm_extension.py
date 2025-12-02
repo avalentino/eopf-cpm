@@ -20,8 +20,7 @@ from xarray import DataArray, DataTree
 
 from eopf.exceptions import InvalidProductError
 from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
-from eopf.product.datatree_cpm_utils import get_short_names_from_mappings
-from eopf.store.mapping_manager import EOPFMappingManager
+from eopf.store.mapping_manager import EOPFMappingManager, get_short_names_from_mappings
 
 pytestmark = pytest.mark.unit
 

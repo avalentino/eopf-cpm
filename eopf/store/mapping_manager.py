@@ -18,6 +18,7 @@ mapping_manager.py
 mapping manager implementation
 
 """
+from __future__ import annotations
 
 import copy
 import re
@@ -26,6 +27,7 @@ from ast import literal_eval
 from datetime import datetime
 from functools import reduce
 from os.path import basename
+from pathlib import PurePosixPath
 from typing import Any, Callable, Dict, List, Optional, Type, Union
 
 from lxml import etree
@@ -822,4 +824,43 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         return None
 
 
+def get_short_names_from_mappings(
+    mapping_manager: "EOPFAbstractMappingManager" , product_type: str, processing_version: str, relative_path: Optional[str] = None
+) -> dict[str, str]:
+    """
+    Retrieve short_names from mapping based on product_type
 
+    Parameters
+    ----------
+    mapping_manager: the mapping manager to get shortnames from
+    product_type: str
+    processing_version: str
+        version of product_type
+
+    Returns
+    -------
+    short names dictionary dict[str, str]
+    """
+
+    eop_short_names: dict[str, str] = {}
+    if product_type not in ["", " ", "\x00"]:
+        mapping_short_names = mapping_manager.parse_shortnames(
+            product_type=product_type,
+            processing_version=processing_version,
+        )
+        if mapping_short_names is None:
+            return eop_short_names
+
+        if relative_path is None or relative_path == "/":
+            for short_name, abs_path in mapping_short_names:
+                eop_short_names[short_name] = abs_path
+        else:
+            eop_path = PurePosixPath(relative_path)
+            for short_name, abs_path in mapping_short_names:
+                try:
+                    rel_path = PurePosixPath(abs_path).relative_to(eop_path)
+                    eop_short_names[short_name] = str(rel_path)
+                except ValueError:
+                    pass
+
+    return eop_short_names

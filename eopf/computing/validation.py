@@ -42,17 +42,17 @@ from xarray import DataTree
 from eopf import EOContainer, EOLogging, EOProduct
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.pydantic_helpers import BaseRegexSpec
-from eopf.product.eo_container_validation import (
+from eopf.product.datatree_container_validation import (
     EOContainerModel,
     container_to_model,
     validate_container_against_model,
 )
-from eopf.product.eo_product_validation import (
+from eopf.product.datatree_product_validation import (
     EOProductModel,
     product_to_model,
     validate_product_against_model,
 )
-from eopf.product.eo_validation import AnomalyDescriptor
+from eopf.product.datatree_validation import AnomalyDescriptor
 
 DataTypeSpec = Annotated[
     Union[EOProductModel, EOContainerModel],

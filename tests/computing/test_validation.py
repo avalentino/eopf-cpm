@@ -24,9 +24,9 @@ from eopf.computing.validation import (
     validate_run_parameters,
 )
 from eopf.product.conveniences import init_datatree
-from eopf.product.eo_container_validation import EOContainerModel
-from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
-from eopf.product.eo_validation import AttributeModel, ValidationMode
+from eopf.product.datatree_container_validation import EOContainerModel
+from eopf.product.datatree_product_validation import EOProductModel, EOVariableModel
+from eopf.product.datatree_validation import AttributeModel, ValidationMode
 
 
 @pytest.fixture

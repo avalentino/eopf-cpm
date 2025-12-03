@@ -25,7 +25,9 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
+from typing import Any, Iterator, Optional, Type, TYPE_CHECKING, Union
+
+from xarray import DataArray
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -34,8 +36,9 @@ from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.logging import EOLogging
 
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
+if TYPE_CHECKING:
+    from xarray import DataArray
+    from xarray import Dataset
 
 
 class AccessorStatus(enum.Enum):
@@ -77,7 +80,7 @@ class EOAccessor(MutableMapping[str, Any]):
             self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
         self._chunk_sizes: Optional[Chunk] = None
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         return self[key]
 
     def __del__(self) -> None:
@@ -158,7 +161,9 @@ class EOAccessor(MutableMapping[str, Any]):
         return self
 
     @classmethod
-    def trim_params(cls, params: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    def trim_params(
+        cls, params: dict[str, Any]
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
         """
         Trim dynamic parameters from the input dictionary.
 
@@ -299,7 +304,9 @@ class EOAccessor(MutableMapping[str, Any]):
         self._mask_and_scale = newval
 
     @abstractmethod
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         """Update attrs in the store
 
         Parameters
@@ -358,7 +365,7 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
 
     """
 
-    def __setitem__(self, k: str, v: "EOObject") -> None:
+    def __setitem__(self, k: str, v: Union["DataArray", "Dataset"]) -> None:
         raise NotImplementedError()
 
     @property
@@ -377,5 +384,7 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
             raise NotImplementedError("Read only accessor, only ")
         return self
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         raise NotImplementedError()

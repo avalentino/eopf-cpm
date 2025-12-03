@@ -78,7 +78,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     _reconversion_attrs: Any = None
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {})).make_absolute()
+        self._url: AnyPath = AnyPath.cast(
+            url, **kwargs.get("storage_options", {})
+        ).make_absolute()
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         self._logger = EOLogging().get_logger("eopf.store.safe")
@@ -97,7 +99,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(
+        self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any
+    ) -> "EOProductStore":
         """Open the store in the given mode
 
         Parameters
@@ -135,7 +139,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> Union["EOProduct", "EOContainer"]:
+    def load(
+        self, name: str = "", **kwargs: Dict[str, Any]
+    ) -> Union["EOProduct", "EOContainer"]:
         """
         Load an entire hierarchy of EOObj.
         Since all variables are dask lazy loaded elements this should be fast
@@ -170,7 +176,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             # thus we need to check for the _status existence
             self._status = StorageStatus.CLOSE
 
-
     @property
     def url(self) -> AnyPath:
         return self._url
@@ -194,7 +199,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         -------
         Sequence[OpeningMode]
         """
-
 
     @abstractmethod
     def iter(self, path: str) -> Iterator[str]:
@@ -251,7 +255,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         yes or not the path is a valid filename. Default all invalid
 
         """
-        file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
+        file_fspath: AnyPath = AnyPath.cast(
+            file_path, **kwargs.get("storage_options", {})
+        )
         return file_fspath.exists()
 
 
@@ -263,7 +269,9 @@ class EOReadOnlyStore(EOProductStore, ABC):
     def __setitem__(self, k: str, v: "EOObject") -> None:
         raise NotImplementedError()
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(
+        self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any
+    ) -> "EOProductStore":
         super().open(mode, **kwargs)
         if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Read only product store")
@@ -274,7 +282,7 @@ class EOReadOnlyStore(EOProductStore, ABC):
         raise NotImplementedError()
 
 
-class AbstractDataTreeStore(MutableMapping[str, "DataTree"]):
+class EOAbstractDataTreeStore(MutableMapping[str, "DataTree"]):
     """Abstract store representation to access to a files on the given URL
 
     Inherit from MutableMapping to indexes objects with there corresponding
@@ -300,7 +308,9 @@ class AbstractDataTreeStore(MutableMapping[str, "DataTree"]):
     _reconversion_attrs: Any = None
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {})).make_absolute()
+        self._url: AnyPath = AnyPath.cast(
+            url, **kwargs.get("storage_options", {})
+        ).make_absolute()
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         self._logger = EOLogging().get_logger("eopf.store.safe")
@@ -319,7 +329,9 @@ class AbstractDataTreeStore(MutableMapping[str, "DataTree"]):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "AbstractDataTreeStore":
+    def open(
+        self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any
+    ) -> "EOAbstractDataTreeStore":
         """Open the store in the given mode
 
         Parameters
@@ -471,11 +483,13 @@ class AbstractDataTreeStore(MutableMapping[str, "DataTree"]):
         yes or not the path is a valid filename. Default all invalid
 
         """
-        file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
+        file_fspath: AnyPath = AnyPath.cast(
+            file_path, **kwargs.get("storage_options", {})
+        )
         return file_fspath.exists()
 
 
-class AbstractDataTreeReadOnlyStore(AbstractDataTreeStore, ABC):
+class EOAbstractDataTreeReadOnlyStore(EOAbstractDataTreeStore, ABC):
     """
     Read only store
     """
@@ -483,7 +497,9 @@ class AbstractDataTreeReadOnlyStore(AbstractDataTreeStore, ABC):
     def __setitem__(self, k: str, v: "DataTree") -> None:
         raise NotImplementedError()
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "AbstractDataTreeReadOnlyStore":
+    def open(
+        self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any
+    ) -> "EOAbstractDataTreeReadOnlyStore":
         super().open(mode, **kwargs)
         if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Read only product store")

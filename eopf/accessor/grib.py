@@ -31,9 +31,12 @@ from typing import (
     MutableMapping,
     Optional,
     cast,
+    Union,
 )
 
 import xarray as xr
+from xarray import DataArray
+from xarray import Dataset
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
@@ -41,13 +44,10 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
-from eopf.product import EOVariable
-from eopf.product.eo_group import EOGroup
 from eopf.product.utils.eopath_utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor.abstract import EOAccessor
-    from eopf.product.eo_object import EOObject
 
 
 @EOAccessorFactory.register_accessor("grib")
@@ -96,7 +96,9 @@ class EOGribAccessor(EOReadOnlyAccessor):
             kwargs.pop("mask_and_scale")
         local_path: AnyPath = self.url.get()
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
-        self._ds = xr.open_dataset(local_path.path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
+        self._ds = xr.open_dataset(
+            local_path.path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args
+        )
         # Declare it opened when we know all ressources are allocated
         super().open(mode, chunk_sizes, **kwargs)
         return self
@@ -109,7 +111,14 @@ class EOGribAccessor(EOReadOnlyAccessor):
 
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
-        return path in ["", "/", "coordinates", "/coordinates", "coordinates/", "/coordinates/"]
+        return path in [
+            "",
+            "/",
+            "coordinates",
+            "/coordinates",
+            "coordinates/",
+            "/coordinates/",
+        ]
 
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
@@ -129,7 +138,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
             raise KeyError(f"key {path} not exist")
         return iter(keys)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> Union["DataArray", "Dataset"]:
         """
 
         Parameters
@@ -144,7 +153,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         """
         self.check_is_opened()
         if self.is_group(key):
-            return EOGroup()
+            return Dataset()
         if not self.is_variable(key):
             raise KeyError(f"{key} not found in {self.url}")
         group, sub_path = downsplit_eo_path(key)
@@ -152,9 +161,9 @@ class EOGribAccessor(EOReadOnlyAccessor):
             data = not_none(self._ds).coords[sub_path]
         else:
             data = not_none(self._ds)[key]
-        return EOVariable(data=data)
+        return DataArray(data=data)
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         raise NotImplementedError()
 
     def __len__(self) -> int:
@@ -166,5 +175,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def guess_can_read(file_path: str) -> bool:
         return AnyPath(file_path).suffix in [".grib"]
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         raise NotImplementedError()

@@ -30,9 +30,6 @@ class EmptyTestStore(EOProductStore):
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOContainer:
         return init_product(name, **kwargs)
 
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
-        return EOContainer("empty")
-
     def __iter__(self) -> Iterator[Any]:
         return iter()
 
@@ -49,15 +46,6 @@ class EmptyTestStore(EOProductStore):
 
     def __delitem__(self, v: Any) -> None:
         raise KeyError()
-
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return False
-
-    def is_product(self, path: str) -> bool:
-        return False
 
     def iter(self, path: str) -> Iterator[str]:
         return iter([])

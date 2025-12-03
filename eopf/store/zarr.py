@@ -188,8 +188,13 @@ class EOZarrStore(EOProductStore):
             # decode datatime64
             cur_var = dataset[var_name]
             cur_var_dtype = dataset[var_name].attrs.get("dtype", None)
-            if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
-                xds = decode_cf(Dataset({"aux": (cur_var.dims, cur_var.data, cur_var.attrs)}))
+            if (
+                np.issubdtype(cur_var_dtype, np.datetime64)
+                or "calendar" in cur_var.attrs
+            ):
+                xds = decode_cf(
+                    Dataset({"aux": (cur_var.dims, cur_var.data, cur_var.attrs)})
+                )
                 # for some reason decode_cf removes coordinates atrribute
                 # which we need to correctly assign coords
                 if "coordinates" in cur_var.attrs:
@@ -199,7 +204,9 @@ class EOZarrStore(EOProductStore):
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
         """Build and EOVariable from a dataarray"""
 
-        if XARRAY_FILL_VALUE in dataset[var_name].attrs and np.isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE]):
+        if XARRAY_FILL_VALUE in dataset[var_name].attrs and np.isnan(
+            dataset[var_name].attrs[XARRAY_FILL_VALUE]
+        ):
             # open_zarr with decode_cf=False will add a default _FillValue=nan
             # even if there is no fill_value necessary
             del dataset[var_name].attrs[XARRAY_FILL_VALUE]
@@ -464,13 +471,18 @@ class EOZarrStore(EOProductStore):
         """
         if "other_metadata" in attrs:
             if EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
-                if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (
+                    EOCONTAINER_CATEGORY,
+                    EOPRODUCT_CATEGORY,
+                ):
                     return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
                 return UNKNOWN_CATEGORY
             return EOPRODUCT_CATEGORY
         return UNKNOWN_CATEGORY
 
-    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
+    def load(
+        self, name: Optional[str] = None, **kwargs: Any
+    ) -> EOProduct | EOContainer:
         """
         Loads an EOProduct or EOContainer and returns it
 
@@ -543,7 +555,9 @@ class EOZarrStore(EOProductStore):
             self._load_sub_groups(root_eoobj, eoc_kwargs, eop_kwargs)
 
         except Exception as err:
-            raise StoreLoadFailure(f"{self.url} can not be loaded due to: {err}") from err
+            raise StoreLoadFailure(
+                f"{self.url} can not be loaded due to: {err}"
+            ) from err
 
         # update cache
         self._cache[self.url.path] = root_eoobj
@@ -587,7 +601,9 @@ class EOZarrStore(EOProductStore):
             if node_type == EOPRODUCT_CATEGORY:
                 eo_obj = EOProduct(name=sub_dir.basename, attrs=ds.attrs, **eop_kwargs)
             elif node_type == EOCONTAINER_CATEGORY:
-                eo_obj = EOContainer(name=sub_dir.basename, attrs=ds.attrs, **eoc_kwargs)
+                eo_obj = EOContainer(
+                    name=sub_dir.basename, attrs=ds.attrs, **eoc_kwargs
+                )
             else:
                 # this is an EOGroup
                 is_group = True
@@ -667,7 +683,9 @@ class EOZarrStore(EOProductStore):
         -------
         StoreWriteFailure
         """
-        self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
+        self.LOGGER.debug(
+            f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}"
+        )
         zmode: ZarrWriteModes | None = None
         if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
             zmode = "a"
@@ -682,7 +700,9 @@ class EOZarrStore(EOProductStore):
         encoding = {
             var_name: {"compressor": self._compressor}
             for var_name in ds.variables
-            if not self._zarray_exists(group_anypath / (sub_group_prefix or "") / var_name)
+            if not self._zarray_exists(
+                group_anypath / (sub_group_prefix or "") / var_name
+            )
         }
         if self._delayed_writing:
             delayed_zarr = ds.to_zarr(
@@ -695,7 +715,11 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
-            self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=len(self._futures_list) * 10 + 10))
+            self._futures_list.extend(
+                dask_helpers.compute(
+                    delayed_zarr, priority=len(self._futures_list) * 10 + 10
+                )
+            )
         else:
             ds.to_zarr(
                 store=group_fsstore,
@@ -710,7 +734,9 @@ class EOZarrStore(EOProductStore):
         ds.close()
 
         # recursiverly write sub_groups
-        sub_group_prefix_str = sub_group_prefix + "/" if sub_group_prefix is not None else ""
+        sub_group_prefix_str = (
+            sub_group_prefix + "/" if sub_group_prefix is not None else ""
+        )
         for sub_group_name, sub_group in eo_obj.groups:
             self._write_eog(
                 group_anypath,
@@ -725,7 +751,9 @@ class EOZarrStore(EOProductStore):
             if not self._delayed_consolidate:
                 self.dask_flush()
 
-    def _build_dataset(self, group_anypath: AnyPath, eo_obj: EOGroup | EOProduct) -> Tuple[Optional[Any], Dataset]:
+    def _build_dataset(
+        self, group_anypath: AnyPath, eo_obj: EOGroup | EOProduct
+    ) -> Tuple[Optional[Any], Dataset]:
         """
         Build an xarray dataset from the input group
 
@@ -781,7 +809,9 @@ class EOZarrStore(EOProductStore):
         -------
         None
         """
-        self.LOGGER.info(f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}")
+        self.LOGGER.info(
+            f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}"
+        )
         main_dataset = Dataset(attrs=container.attrs)
         main_dataset.to_zarr(
             store=container_fspath.to_zarr_store(),
@@ -857,7 +887,9 @@ class EOZarrStore(EOProductStore):
         elif isinstance(eo_obj, EOVariable):
             self._setitem_variable(__key, eo_obj)
         else:
-            self.LOGGER.warning("Only EOProducts, EOContainer and EOGroup can be written")
+            self.LOGGER.warning(
+                "Only EOProducts, EOContainer and EOGroup can be written"
+            )
 
     def _setitem_variable(self, __key: str, __value: EOVariable) -> None:
         """
@@ -927,7 +959,7 @@ class EOZarrStore(EOProductStore):
             else:
                 product_name_with_extension = __key
             group_fspath = self.url / product_name_with_extension
-        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_NO_OVERWRITE]:
+        if self._mode in [OpeningMode.CREATE_NO_OVERWRITE]:
             if group_fspath.exists():
                 raise EOStoreProductAlreadyExistsError(
                     f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
@@ -999,7 +1031,9 @@ class EOZarrStore(EOProductStore):
         if not zarr_path.exists():
             return False
         try:
-            ds = open_zarr(zarr_path.to_zarr_store(), consolidated=True, **self._read_zarr_kwargs)
+            ds = open_zarr(
+                zarr_path.to_zarr_store(), consolidated=True, **self._read_zarr_kwargs
+            )
             ds.close()
         except GroupNotFoundError:
             return False
@@ -1025,7 +1059,9 @@ class EOZarrStore(EOProductStore):
             else (self.url / path + self.EXTENSION)
         )
         try:
-            ds = open_zarr(zarr_path.to_zarr_store(), consolidated=True, **self._read_zarr_kwargs)
+            ds = open_zarr(
+                zarr_path.to_zarr_store(), consolidated=True, **self._read_zarr_kwargs
+            )
         except GroupNotFoundError:
             return False
         is_container = EOContainer.is_container(ds)
@@ -1059,7 +1095,9 @@ class EOZarrStore(EOProductStore):
         bool
         """
         url: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        return url.path.endswith((EOZarrStore.EXTENSION, EOZarrStore.EXTENSION + ".zip"))
+        return url.path.endswith(
+            (EOZarrStore.EXTENSION, EOZarrStore.EXTENSION + ".zip")
+        )
 
     @staticmethod
     def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
@@ -1085,7 +1123,9 @@ class EOZarrStore(EOProductStore):
 
         return path_obj.exists()
 
-    def _remove_nan_fill_value(self, attrs: Dict[Any, Any], var_name: str, coord_name: Optional[str] = None) -> None:
+    def _remove_nan_fill_value(
+        self, attrs: Dict[Any, Any], var_name: str, coord_name: Optional[str] = None
+    ) -> None:
         """
         Removes the fill value if it is NaN from the attributes.
 
@@ -1102,6 +1142,8 @@ class EOZarrStore(EOProductStore):
             except Exception as e:
                 # Log a warning with coord_name if provided, or just var_name
                 if coord_name:
-                    self.LOGGER.debug(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
+                    self.LOGGER.debug(
+                        f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}"
+                    )
                 else:
                     self.LOGGER.debug(f"isnan failed on var: {var_name} due to: {e}")

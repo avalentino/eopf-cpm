@@ -24,11 +24,11 @@ import errno
 import os
 from ast import literal_eval
 from pathlib import PurePath
-from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
+from typing import Any, Dict, Iterator, MutableMapping, Optional
 
 import numpy as np
+from xarray import DataArray, Dataset
 
-from eopf import EOGroup
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import (
     AccessorStatus,
@@ -53,10 +53,6 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.logging.log import EOLogging
-from eopf.product import EOVariable
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 @EOAccessorFactory.register_accessor("MemMap")
@@ -107,11 +103,19 @@ class MemMapAccessor(EOAccessor):
 
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
-            self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
-            self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
-            self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
+            self._ancillary_header_length_bytes = kwargs[
+                "ancillary_header_length_bytes"
+            ]
+            self._packet_length_start_position_bytes = kwargs[
+                "packet_length_start_position_bytes"
+            ]
+            self._packet_length_stop_position_bytes = kwargs[
+                "packet_length_stop_position_bytes"
+            ]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {self.url}") from e
+            raise MissingArgumentError(
+                f"Missing configuration parameter: {e} in {kwargs} for file {self.url}"
+            ) from e
 
         self._memmap: Any = MemMap(
             self.url,
@@ -195,7 +199,7 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -217,15 +221,19 @@ class MemMapAccessor(EOAccessor):
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
-            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}") from e
+            raise AccessorError(
+                f"Bad syntax on key '{key}', expected tuple in str : {e}"
+            ) from e
         offset_in_bits = sl.start
         length_in_bits = sl.step
-        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(
+            offset_in_bits, length_in_bits, self._target_type
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have '{key}' valid array")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
@@ -253,13 +261,17 @@ class MemMapAccessor(EOAccessor):
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
-            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}") from e
+            raise AccessorError(
+                f"Bad syntax on key '{key}', expected tuple in str : {e}"
+            ) from e
         offset_in_bits = sl.start
         length_in_bits = sl.step
 
         self._memmap.build_buffer(self._reconversion_attrs)
 
-        self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+        self._memmap.write_key(
+            offset_in_bits, length_in_bits, np.asarray(value), self._target_type
+        )
 
     def is_group(self, path: str) -> bool:
         return False
@@ -271,7 +283,9 @@ class MemMapAccessor(EOAccessor):
         """Has no functionality within this store"""
         yield from ()
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         raise NotImplementedError()
 
 
@@ -309,11 +323,19 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
-            self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
-            self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
-            self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
+            self._ancillary_header_length_bytes = kwargs[
+                "ancillary_header_length_bytes"
+            ]
+            self._packet_length_start_position_bytes = kwargs[
+                "packet_length_start_position_bytes"
+            ]
+            self._packet_length_stop_position_bytes = kwargs[
+                "packet_length_stop_position_bytes"
+            ]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for pattern {url}") from e
+            raise MissingArgumentError(
+                f"Missing configuration parameter: {e} in {kwargs} for pattern {url}"
+            ) from e
         if len(self._urls) == 0:
             self._memmap: MultipleFileMemMap = MultipleFileMemMap(
                 [self.url],
@@ -381,7 +403,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variable with an array containing either one array
         or one value for each packet of each file
@@ -405,18 +427,22 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
-            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}") from e
+            raise AccessorError(
+                f"Bad syntax on key '{key}', expected tuple in str : {e}"
+            ) from e
         offset_in_bits = sl.start
         length_in_bits = sl.step
 
         if self._target_type is None:
             raise AccessorError("target type is not set")
-        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(
+            offset_in_bits, length_in_bits, self._target_type
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
@@ -444,12 +470,16 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
-            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}") from e
+            raise AccessorError(
+                f"Bad syntax on key '{key}', expected tuple in str : {e}"
+            ) from e
         offset_in_bits = sl.start
         length_in_bits = sl.step
 
         self._memmap.build_buffer(self._reconversion_attrs)
-        self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+        self._memmap.write_key(
+            offset_in_bits, length_in_bits, np.asarray(value), self._target_type
+        )
 
     def is_group(self, path: str) -> bool:
         return False
@@ -461,7 +491,9 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         """Has no functionality within this store"""
         yield from ()
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         raise NotImplementedError()
 
     @staticmethod
@@ -507,8 +539,12 @@ class FixedMemMapAccessor(EOAccessor):
         try:
             self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for pattern {url}") from e
-        self._memmap: Any = FixedMemMap(self.url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
+            raise MissingArgumentError(
+                f"Missing configuration parameter: {e} in {kwargs} for pattern {url}"
+            ) from e
+        self._memmap: Any = FixedMemMap(
+            self.url, fixed_packet_length_bytes=self._fixed_packet_length_bytes
+        )
         self._target_type = None
 
     def open(
@@ -557,7 +593,7 @@ class FixedMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variable with an array containing either one array or one value for each packet
 
@@ -580,17 +616,21 @@ class FixedMemMapAccessor(EOAccessor):
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
-            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}") from e
+            raise AccessorError(
+                f"Bad syntax on key '{key}', expected tuple in str : {e}"
+            ) from e
 
         offset_in_bits = sl.start
         length_in_bits = sl.stop - offset_in_bits
 
-        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(
+            offset_in_bits, length_in_bits, self._target_type
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have '{key}' valid array")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
@@ -618,7 +658,9 @@ class FixedMemMapAccessor(EOAccessor):
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
-            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}") from e
+            raise AccessorError(
+                f"Bad syntax on key '{key}', expected tuple in str : {e}"
+            ) from e
 
         offset_in_bits = sl.start
         length_in_bits = sl.stop - offset_in_bits
@@ -641,7 +683,9 @@ class FixedMemMapAccessor(EOAccessor):
         """Has no functionality within this store"""
         yield from ()
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         raise NotImplementedError()
 
     @staticmethod
@@ -680,13 +724,19 @@ class DatAttr:
 
         try:
             # recursively determine the possible formatters
-            _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
+            _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(
+                mapping_path
+            )
             while formatter is not None:
                 self._formatters.append(formatter)
-                _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(unformatted_mapping_path)
+                _, formatter, unformatted_mapping_path = (
+                    EOFormatterFactory().get_formatter(unformatted_mapping_path)
+                )
 
             # split initial config
-            self._file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
+            self._file_regex, slice_tuple, dtype = unformatted_mapping_path.split(
+                self.MAPPING_PATH_DELIMITER
+            )
 
             # determine the file matching the regex from the product
             # we only consider the first match, the regex should be specific enough
@@ -697,7 +747,9 @@ class DatAttr:
             self._slice = slice(*literal_eval(slice_tuple))
             self._dtype = types_mapping[dtype]
         except Exception as e:
-            raise AccessorInvalidMappingParameters(f"Mapping parameter due to: {e}") from e
+            raise AccessorInvalidMappingParameters(
+                f"Mapping parameter due to: {e}"
+            ) from e
 
     @property
     def formatters(self) -> list[EOAbstractFormatter]:
@@ -767,7 +819,9 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
             raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
         return self
 
-    def _extract_dat_attrs(self, dict_attrs: Dict[str, Any], attr_path: PurePath) -> list[DatAttr]:
+    def _extract_dat_attrs(
+        self, dict_attrs: Dict[str, Any], attr_path: PurePath
+    ) -> list[DatAttr]:
         """
         This method recursively find dat attrs among the dict of attrs and adds them to a list
 
@@ -789,18 +843,27 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
         for k in dict_attrs:
             if isinstance(dict_attrs[k], dict):
                 # recursively parse sub dictionaries of attrs
-                sub_dict_attrs = self._extract_dat_attrs(dict_attrs[k], attr_path.joinpath(k))
+                sub_dict_attrs = self._extract_dat_attrs(
+                    dict_attrs[k], attr_path.joinpath(k)
+                )
                 if len(sub_dict_attrs) > 0:
                     # add subdicts only when the contain some relevant keys
                     list_dat_attrs.extend(sub_dict_attrs)
-            elif isinstance(dict_attrs[k], str) and self.DAT_FILE_IDENTIFIER in dict_attrs[k]:
+            elif (
+                isinstance(dict_attrs[k], str)
+                and self.DAT_FILE_IDENTIFIER in dict_attrs[k]
+            ):
                 cur_attr_path = attr_path.joinpath(k)
-                dat_attr = DatAttr(dict_attrs[k], cur_attr_path, self.kwargs["types_mapping"], self.url)
+                dat_attr = DatAttr(
+                    dict_attrs[k], cur_attr_path, self.kwargs["types_mapping"], self.url
+                )
                 list_dat_attrs.append(dat_attr)
 
         return list_dat_attrs
 
-    def _dict_update(self, indict: Dict[str, Any], path: PurePath, value: Any) -> Dict[str, Any]:
+    def _dict_update(
+        self, indict: Dict[str, Any], path: PurePath, value: Any
+    ) -> Dict[str, Any]:
         """
         This method recursively add a key value pair in dictionary at a specific path
 
@@ -841,7 +904,9 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return indict
 
-    def _index_by_file(self, list_dat_attrs: list[DatAttr]) -> Dict[AnyPath, list[DatAttr]]:
+    def _index_by_file(
+        self, list_dat_attrs: list[DatAttr]
+    ) -> Dict[AnyPath, list[DatAttr]]:
         """
         This method indexes a list of dat attrs per file and returns a dictionary with
         keys beeing files and values as list of dat attrs
@@ -866,7 +931,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return file_indexed_dat_attrs
 
-    def __getitem__(self, _: Any) -> "EOObject":
+    def __getitem__(self, _: Any) -> "DataArray":
         """
         This method is used to return an EOGroup with attrs retrieved from .dat files
 
@@ -910,7 +975,9 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                         retrieved_value = IsOptional().format(None)
 
                         # add retrieved value to eog attrs at the specific attr_path
-                        self._dict_update(eog_attrs, dat_attr.attr_path, retrieved_value)
+                        self._dict_update(
+                            eog_attrs, dat_attr.attr_path, retrieved_value
+                        )
                     else:
                         raise AccessorRetrieveError(
                             f"No file match for {dat_attr.attr_path} with regex {dat_attr.file_regex} under {self.url}",
@@ -920,10 +987,18 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                 # create a memmap for each file and retrieve all requested data from it
                 memmap = MemMap(
                     url=file_path,
-                    primary_header_length_bytes=self.kwargs["primary_header_length_bytes"],
-                    ancillary_header_length_bytes=self.kwargs["ancillary_header_length_bytes"],
-                    packet_length_start_position_bytes=self.kwargs["packet_length_start_position_bytes"],
-                    packet_length_stop_position_bytes=self.kwargs["packet_length_stop_position_bytes"],
+                    primary_header_length_bytes=self.kwargs[
+                        "primary_header_length_bytes"
+                    ],
+                    ancillary_header_length_bytes=self.kwargs[
+                        "ancillary_header_length_bytes"
+                    ],
+                    packet_length_start_position_bytes=self.kwargs[
+                        "packet_length_start_position_bytes"
+                    ],
+                    packet_length_stop_position_bytes=self.kwargs[
+                        "packet_length_stop_position_bytes"
+                    ],
                 )
                 memmap.load_buffer_infos()
                 for dat_attr in file_indexed_dat_attrs[file_path]:
@@ -949,7 +1024,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                 memmap.reset()
                 del memmap
 
-        eog: EOGroup = EOGroup("product_metadata", attrs=eog_attrs)
+        eog: Dataset = Dataset(name="product_metadata", attrs=eog_attrs)
         return eog
 
     def __iter__(self) -> Iterator[str]:
@@ -975,5 +1050,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
         """Has no functionality within this store"""
         yield from ()
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
+    ) -> None:
         pass

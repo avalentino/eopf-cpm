@@ -26,6 +26,7 @@ from typing import Any, List, Optional, Sequence
 import dask
 import dask.array as da
 import numpy as np
+from dask.array import Array
 from numpy._typing import NDArray
 from s3fs import S3File
 
@@ -85,7 +86,9 @@ def _load_chunk(
         for p in range(nb_packets):
             end_byte = int(packet_length_bytes[p])
             count_byte = end_byte - start_byte
-            parameter[p, 0:count_byte] = buffer[offset_buffer : (offset_buffer + count_byte)]
+            parameter[p, 0:count_byte] = buffer[
+                offset_buffer : (offset_buffer + count_byte)
+            ]
             offset_buffer += int(packet_length_bytes[p])
     elif mask is None:
         for p in range(nb_packets):
@@ -145,7 +148,9 @@ class MultipleFileMemMap:
         self._incr_step: int = 10000
         self._ancillary_header_bytes = ancillary_header_length_bytes
         self._primary_header_bytes = primary_header_length_bytes
-        self._packet_length_start_position_bytes: int = packet_length_start_position_bytes
+        self._packet_length_start_position_bytes: int = (
+            packet_length_start_position_bytes
+        )
         self._packet_length_stop_position_bytes: int = packet_length_stop_position_bytes
 
     def reset(self) -> None:
@@ -191,11 +196,18 @@ class MultipleFileMemMap:
 
         """
         if self._buffer is None:
-            self._packet_length_bytes = packet_len_bytes + self._primary_header_bytes + self._ancillary_header_bytes + 1
+            self._packet_length_bytes = (
+                packet_len_bytes
+                + self._primary_header_bytes
+                + self._ancillary_header_bytes
+                + 1
+            )
             self._n_packets = packet_len_bytes.size
             self._size = np.sum(self._packet_length_bytes)
             # FIXME : how to handle back conversion with multiple files
-            self._packet_offset_bytes = np.insert(np.cumsum(self._packet_length_bytes[0:-1]), 0, 0, axis=0)
+            self._packet_offset_bytes = np.insert(
+                np.cumsum(self._packet_length_bytes[0:-1]), 0, 0, axis=0
+            )
             self._buffer = np.zeros(self._size, dtype="uint8")
             self._to_be_saved = True
 
@@ -221,12 +233,19 @@ class MultipleFileMemMap:
                 raise IOError(f"Error While Opening {url}, {e}!") from e
 
             self._n_packets_per_file[url] = 0
-            self._packet_length_per_file_bytes[url] = np.zeros(self._incr_step, dtype="uint16")
-            self._packet_offset_per_file_bytes[url] = np.zeros(self._incr_step, dtype="uint64")
+            self._packet_length_per_file_bytes[url] = np.zeros(
+                self._incr_step, dtype="uint16"
+            )
+            self._packet_offset_per_file_bytes[url] = np.zeros(
+                self._incr_step, dtype="uint64"
+            )
 
             k = 0
             while k < len(self._buffer):
-                if self._n_packets_per_file[url] == self._packet_length_per_file_bytes[url].shape[0]:
+                if (
+                    self._n_packets_per_file[url]
+                    == self._packet_length_per_file_bytes[url].shape[0]
+                ):
                     self._packet_length_per_file_bytes[url].resize(
                         self._n_packets_per_file[url] + self._incr_step,
                         refcheck=False,
@@ -235,11 +254,17 @@ class MultipleFileMemMap:
                         self._n_packets_per_file[url] + self._incr_step,
                         refcheck=False,
                     )
-                self._packet_offset_per_file_bytes[url][self._n_packets_per_file[url]] = k
-                self._packet_length_per_file_bytes[url][self._n_packets_per_file[url]] = (
+                self._packet_offset_per_file_bytes[url][
+                    self._n_packets_per_file[url]
+                ] = k
+                self._packet_length_per_file_bytes[url][
+                    self._n_packets_per_file[url]
+                ] = (
                     int.from_bytes(
                         self._buffer[
-                            k + self._packet_length_start_position_bytes : k + self._packet_length_stop_position_bytes
+                            k
+                            + self._packet_length_start_position_bytes : k
+                            + self._packet_length_stop_position_bytes
                         ],
                         "big",
                     )  # noqa
@@ -247,7 +272,11 @@ class MultipleFileMemMap:
                     + self._primary_header_bytes
                     + 1  # noqa
                 )
-                k += int(self._packet_length_per_file_bytes[url][self._n_packets_per_file[url]])
+                k += int(
+                    self._packet_length_per_file_bytes[url][
+                        self._n_packets_per_file[url]
+                    ]
+                )
                 self._n_packets_per_file[url] += 1
                 self._n_packets += 1
         # End for each url
@@ -271,7 +300,9 @@ class MultipleFileMemMap:
             except IOError as e:
                 raise IOError(f"Error While Opening {self.urls[0]}, {e}!") from e
 
-    def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def parse_key(
+        self, offset_in_bits: int, length_in_bits: int, output_type: Any
+    ) -> Array:
         """
         Parse a key data packets.
 
@@ -302,12 +333,16 @@ class MultipleFileMemMap:
 
         # Special case when we want a single value, we take the first file
         if output_type[:2] == "s_":
-            return self._parse_single_value(offset_in_bits, length_in_bits, output_type[2:])
+            return self._parse_single_value(
+                offset_in_bits, length_in_bits, output_type[2:]
+            )
 
         # General purpose call
         return self._parse_array(offset_in_bits, length_in_bits, output_type)
 
-    def _parse_array(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def _parse_array(
+        self, offset_in_bits: int, length_in_bits: int, output_type: Any
+    ) -> Array:
         """
         Parse an array in the output type in each packets using the parameters
 
@@ -338,12 +373,18 @@ class MultipleFileMemMap:
             output_packets = int(self._n_packets_per_file[url])
             while k < output_packets:
                 nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                scattered_length = scatter(
+                    self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]
+                )
                 chunk = da.from_delayed(
                     chunk_delayed_loader(
                         url,
                         length_to_load_bytes=int(
-                            np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
+                            np.sum(
+                                self._packet_length_per_file_bytes[url][
+                                    k : k + nb_packet_loaded
+                                ]
+                            ),
                         ),
                         offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
                         start_byte=start_byte,
@@ -364,7 +405,9 @@ class MultipleFileMemMap:
             k_global += self._n_packets_per_file[url]
         return da.concatenate(chunks, axis=0)
 
-    def _parse_single_value(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def _parse_single_value(
+        self, offset_in_bits: int, length_in_bits: int, output_type: Any
+    ) -> Array:
         """
         Parse a single element in the output type in each packet using the parameters
 
@@ -387,13 +430,17 @@ class MultipleFileMemMap:
         count_byte = end_byte - start_byte
         with self.urls[0].open("rb") as f:
             if isinstance(f, S3File):
-                data = froms3file(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
+                data = froms3file(
+                    f, dtype=np.dtype("B"), count=count_byte, offset=offset
+                )
             else:
-                data = np.fromfile(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
+                data = np.fromfile(
+                    f, dtype=np.dtype("B"), count=count_byte, offset=offset
+                )
             parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
         return da.from_array(parameter)
 
-    def _parse_bytearray(self, offset_in_bits: int, length_in_bits: int) -> Any:
+    def _parse_bytearray(self, offset_in_bits: int, length_in_bits: int) -> Array:
         """
         Parse an array in Byte type in each packet using the parameters
 
@@ -421,12 +468,18 @@ class MultipleFileMemMap:
             output_packets = int(self._n_packets_per_file[url])
             while k < output_packets:
                 nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                scattered_length = scatter(
+                    self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]
+                )
                 chunk = da.from_delayed(
                     chunk_delayed_loader(
                         url,
                         length_to_load_bytes=int(
-                            np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
+                            np.sum(
+                                self._packet_length_per_file_bytes[url][
+                                    k : k + nb_packet_loaded
+                                ]
+                            ),
                         ),
                         offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
                         start_byte=start_byte,
@@ -447,7 +500,7 @@ class MultipleFileMemMap:
             k_global += self._n_packets_per_file[url]
         return da.concatenate(chunks, axis=0)
 
-    def _parse_var_bytearray(self, offset_in_bits: int) -> Any:
+    def _parse_var_bytearray(self, offset_in_bits: int) -> Array:
         """
         Parse a bytearray starting at offset to the end of the packet to Byte type
 
@@ -475,12 +528,18 @@ class MultipleFileMemMap:
             output_packets = int(self._n_packets_per_file[url])
             while k < output_packets:
                 nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                scattered_length = scatter(
+                    self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]
+                )
                 chunk = da.from_delayed(
                     chunk_delayed_loader(
                         url,
                         length_to_load_bytes=int(
-                            np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
+                            np.sum(
+                                self._packet_length_per_file_bytes[url][
+                                    k : k + nb_packet_loaded
+                                ]
+                            ),
                         ),
                         offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
                         start_byte=start_byte,
@@ -501,7 +560,13 @@ class MultipleFileMemMap:
             k_global += int(self._n_packets_per_file[url])
         return da.concatenate(chunks)
 
-    def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any], output_type: Any) -> None:
+    def write_key(
+        self,
+        offset_in_bits: int,
+        length_in_bits: int,
+        parameter: NDArray[Any],
+        output_type: Any,
+    ) -> None:
         """
         Write a  data key to the buffer
 
@@ -521,9 +586,13 @@ class MultipleFileMemMap:
 
         if isinstance(parameter, np.ndarray):
             if parameter.size == 0 and length_in_bits != 0:
-                raise AccessorInvalidRequestError("Given data is 0 length while it should not")
+                raise AccessorInvalidRequestError(
+                    "Given data is 0 length while it should not"
+                )
         elif len(parameter) == 0 and length_in_bits != 0:
-            raise AccessorInvalidRequestError("Given data is 0 length while it should not")
+            raise AccessorInvalidRequestError(
+                "Given data is 0 length while it should not"
+            )
 
         if output_type == "var_bytearray":
             self._write_var_bytearray(offset_in_bits, parameter)
@@ -569,12 +638,16 @@ class MultipleFileMemMap:
         shift = end_byte * 8 - (offset_in_bits + length_in_bits)
         count_byte = end_byte - start_byte
         if output_packets == 1:
-            self._write_single_scalar(count_byte, output_type, parameter, shift, start_byte)
+            self._write_single_scalar(
+                count_byte, output_type, parameter, shift, start_byte
+            )
         else:
             for k in range(self._n_packets):
                 offset_byte = int(self._packet_offset_bytes[k]) + start_byte
                 if output_type == "float":
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[
+                        offset_byte : offset_byte + count_byte
+                    ] |= np.frombuffer(  # noqa
                         int(
                             np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift,  # type: ignore # noqa
                         ).to_bytes(
@@ -586,7 +659,9 @@ class MultipleFileMemMap:
                         0,
                     )
                 elif output_type == "double":
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[
+                        offset_byte : offset_byte + count_byte
+                    ] |= np.frombuffer(  # noqa
                         int(
                             np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift,  # type: ignore # noqa
                         ).to_bytes(
@@ -598,7 +673,9 @@ class MultipleFileMemMap:
                         0,
                     )
                 elif output_type == "uint64":
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[
+                        offset_byte : offset_byte + count_byte
+                    ] |= np.frombuffer(  # noqa
                         int(
                             np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift,  # type: ignore # noqa
                         ).to_bytes(
@@ -610,7 +687,9 @@ class MultipleFileMemMap:
                         0,
                     )
                 else:
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[
+                        offset_byte : offset_byte + count_byte
+                    ] |= np.frombuffer(  # noqa
                         int(parameter[k] << shift).to_bytes(count_byte, "big"),
                         "uint8",
                         count_byte,
@@ -645,11 +724,15 @@ class MultipleFileMemMap:
         elif output_type == "double":
             arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")  # type: ignore
             if shift:
-                raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
+                raise AccessorInvalidRequestError(
+                    "Not possible to have shift on a unint64 type !!!"
+                )
         elif output_type == "uint64":
             arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])  # type: ignore
             if shift:
-                raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
+                raise AccessorInvalidRequestError(
+                    "Not possible to have shift on a unint64 type !!!"
+                )
         else:
             arr_to_cast = np.array(parameter[0])
         data_to_cast = arr_to_cast << shift if shift != 0 else arr_to_cast
@@ -665,25 +748,37 @@ class MultipleFileMemMap:
         offset_byte = int(self._packet_offset_bytes[0]) + start_byte
         self._buffer[offset_byte : offset_byte + count_byte] |= param  # noqa
 
-    def _write_bytearray(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any]) -> None:
+    def _write_bytearray(
+        self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any]
+    ) -> None:
         if parameter.ndim != 2:
-            raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
+            raise AccessorInvalidRequestError(
+                f"Data should be of ndim 2 for bytearray, given {parameter.ndim}"
+            )
         start_byte = offset_in_bits // 8
         end_byte = length_in_bits // 8 + start_byte
         count_byte = end_byte - start_byte
         for k in range(self._n_packets):
             offset_byte = int(self._packet_offset_bytes[k]) + start_byte
-            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+            self._buffer[offset_byte : offset_byte + count_byte] = parameter[
+                k, 0:count_byte
+            ]  # noqa
 
-    def _write_var_bytearray(self, offset_in_bits: int, parameter: NDArray[Any]) -> None:
+    def _write_var_bytearray(
+        self, offset_in_bits: int, parameter: NDArray[Any]
+    ) -> None:
         if parameter.ndim != 2:
-            raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
+            raise AccessorInvalidRequestError(
+                f"Data should be of ndim 2 for bytearray, given {parameter.ndim}"
+            )
         start_byte = int(offset_in_bits // 8)
         for k in range(int(self._n_packets)):
             end_byte = int(self._packet_length_bytes[k])
             offset_byte = int(self._packet_offset_bytes[k]) + start_byte
             count_byte = end_byte - start_byte
-            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+            self._buffer[offset_byte : offset_byte + count_byte] = parameter[
+                k, 0:count_byte
+            ]  # noqa
 
 
 class MemMap(MultipleFileMemMap):
@@ -766,7 +861,9 @@ class FixedMemMap(MultipleFileMemMap):
                 f"{self.fixed_packet_length_bytes} != 0 on {self.url}",
             )
 
-        self._n_packets_per_file[self.url] = int(self._size / self.fixed_packet_length_bytes)
+        self._n_packets_per_file[self.url] = int(
+            self._size / self.fixed_packet_length_bytes
+        )
         self._n_packets = self._n_packets_per_file[self.url]
         if self.fixed_packet_length_bytes > np.iinfo("uint16").max:
             self._packet_length_per_file_bytes[self.url] = np.full(
@@ -780,7 +877,9 @@ class FixedMemMap(MultipleFileMemMap):
                 dtype="uint32",
                 fill_value=self.fixed_packet_length_bytes,
             )
-        self._packet_offset_per_file_bytes[self.url] = np.zeros(self._n_packets_per_file[self.url], dtype="uint")
+        self._packet_offset_per_file_bytes[self.url] = np.zeros(
+            self._n_packets_per_file[self.url], dtype="uint"
+        )
         self._packet_offset_per_file_bytes[self.url] = range(
             0,
             self._n_packets * self.fixed_packet_length_bytes,

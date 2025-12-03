@@ -29,6 +29,13 @@ def to_snake_recursive(
     return struct
 
 
+def sanitize_dollar_values(values: Any) -> Any:
+    fixed = values
+    if isinstance(values, str):
+        fixed = list(map(np.float64, values.split(" ")))  # type: ignore
+    return fixed
+
+
 def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
     fixed = {}
     if isinstance(struct, dict):
@@ -41,7 +48,7 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
                 except Exception:
                     fixed[k] = fix_lists(fix_lists(struct[k]))
             elif k == "$":
-                fixed = list(map(np.float64, v.split(" ")))  # type: ignore
+                fixed = sanitize_dollar_values(v)
             else:
                 fixed[k] = fix_lists(struct[k])
 

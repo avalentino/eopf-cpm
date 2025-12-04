@@ -19,6 +19,7 @@ parsers for all
 
 
 """
+
 import importlib
 import os
 from contextlib import nullcontext
@@ -155,7 +156,6 @@ class EnvVarsSection:
 
 @dataclass
 class ExternalModulesSection:
-
     external_modules: Optional[list[EOExternalModuleImportParserResult]] = field(default_factory=list)
 
 
@@ -310,7 +310,6 @@ class EOADFSection(YamlAdapter):
 
 @dataclass
 class EOIOSection(YamlAdapter):
-
     io: EOIOParserResult
 
     KEY = "io"
@@ -336,7 +335,6 @@ class LoggingFilesSection:
 
 @dataclass
 class QualityControlSection:
-
     eoqc: Optional[EOQCTriggeringConf] = None
 
 

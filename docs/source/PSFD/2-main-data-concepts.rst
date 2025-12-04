@@ -2,15 +2,15 @@
 
 
 *************************************
-2 Overview of main EOPF data concepts
+2 Overview of main EOPF data concepts
 *************************************
 
 This section is an overview of the main concepts of the EOPF product
 data representation.
 
- 
 
-2.1 Earth Observation data, product type, and product item
+
+2.1 Earth Observation data, product type, and product item
 ##########################################################
 
 Earth observation satellite sensors generate data streams of sensor
@@ -70,7 +70,7 @@ OL_1_EFR. This shows that sensor mode was not part of the type, nor
 was the platform, but the resolution of OLCI products (EFR, ERR) was
 part of the type.
 
-2.2 Variables and Groups
+2.2 Variables and Groups
 ########################
 
 A variable is a representation of measurements that share common
@@ -100,7 +100,7 @@ the possible data content that can be represented by a product type. It
 is rather a syntactic means to provide structure and to have simpler
 variable names.
 
-2.3 Dimensions and coordinate variables
+2.3 Dimensions and coordinate variables
 #######################################
 
 Dimensions determine the size of variables. Each product type has a set
@@ -139,7 +139,7 @@ with different spatial resolutions that use different dimension names and
 different coordinate variables to represent their grids. So the grids can be
 spatially related by the values of their respective coordinate variables.
 
-2.4 Option of stacking 2-dimensional variables
+2.4 Option of stacking 2-dimensional variables
 ##############################################
 
 There are cases where several 2-dimensional variables of the same shape
@@ -149,13 +149,13 @@ product. They can either be represented as n variables, one for each
 wavelength or polarization, or as a 3-dimensional array with the
 wavelength or polarization as additional dimension.
 
-.. code-block::
+.. code-block:: text
 
    oa01_radiance(rows, columns), oa02_radiance(rows, columns)
 
 or
 
-.. code-block::
+.. code-block:: text
 
    radiance(wavelength, rows, columns)
 
@@ -170,7 +170,7 @@ Note also that a 3D or 4D variable cannot be directly converted to the COG
 format. In such case, the variable is split in 2D arrays and results in
 several 2D TIFF images inside the COG product.
 
-2.5 Stored chunks and in-memory blocks
+2.5 Stored chunks and in-memory blocks
 ######################################
 
 EOPF makes use of Dask, a framework for concurrent computation in Python.
@@ -180,11 +180,11 @@ Dask concurrency. In many cases, all blocks of a Dask array can be
 processed concurrently. Therefore, the choice of block sizes for EO
 product variables is essential for performance.
 
-.. image:: ../_static/figure-2-5-a.png 
+.. image:: ../_static/figure-2-5-a.png
    :width: 500
    :alt: Figure 2-5-a
 
-          
+
 .. image:: ../_static/figure-2-5-b.png
    :width: 500
    :alt: Figure 2-5-b
@@ -238,7 +238,7 @@ EOPF user can select the adequate Dask chunk size.
 Optimal chunk sizes are provided for single PC
 and cloud with predefined configuration.
 
-2.6 Attributes
+2.6 Attributes
 ##############
 
 While variables are able to represent uniform gridded data, attributes
@@ -247,17 +247,17 @@ are means to represent scalar or structured information.
 ::
 
   "measurements/image/oa05_radiance/.zattrs": {
-       "long_name": "TOA radiance for OLCI acquisition band 05",
-       "short_name": "ao05_radiance",
-       "standard_name": "toa_upwelling_spectral_radiance",
-       "units": "mW.m-2.sr-1.nm-1",
-       "scale_factor": 0.010095260106027126,
-       "add_offset": 0.0,
-       "valid_min": 0,
-       "valid_max": 65534,
-       "fill_value": 65535,
-       "coordinates": "latitude longitude",
-       "dimensions": "rows columns"
+       "long_name": "TOA radiance for OLCI acquisition band 05",
+       "short_name": "ao05_radiance",
+       "standard_name": "toa_upwelling_spectral_radiance",
+       "units": "mW.m-2.sr-1.nm-1",
+       "scale_factor": 0.010095260106027126,
+       "add_offset": 0.0,
+       "valid_min": 0,
+       "valid_max": 65534,
+       "fill_value": 65535,
+       "coordinates": "latitude longitude",
+       "dimensions": "rows columns"
   }
 
 Figure 2‑6: Attributes of variable oa05_radiance of OLCI Level-1
@@ -277,7 +277,7 @@ In EOPF, attributes are used in two places:
   The other product type-specific attribute structure is called other_metadata.
   It contains record structures or simple tabular data.
 
-2.7 Storage
+2.7 Storage
 ###########
 
 The default storage for EOPF products is ZARR.

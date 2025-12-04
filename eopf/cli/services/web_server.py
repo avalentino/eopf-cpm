@@ -18,6 +18,7 @@ web_server.py
 HTTP sync service implementation
 
 """
+
 import logging
 import sys
 import traceback

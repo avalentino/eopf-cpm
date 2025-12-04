@@ -18,6 +18,7 @@ eo_group.py
 EOGroup implementation
 
 """
+
 import copy
 import pprint
 from collections.abc import MutableMapping
@@ -294,7 +295,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         level: int,
         detailed: bool,
     ) -> None:
-
         if isinstance(group, tuple):
             group = group[1]
         if not isinstance(group, EOGroup):

@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:latest
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:python3.11
 
 stages:
   - test
@@ -21,6 +21,8 @@ stages:
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   BRANCH_NAME: $CI_COMMIT_REF_NAME
+  # V2 version is still maintained
+  V2_DEFAULT_BRANCH: "v2.X.Y"
   SOURCES: eopf
   TESTS: tests
   REPORTS: .reports
@@ -40,6 +42,9 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       variables:
         BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+    - if: $CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH
+      variables:
+        BRANCH_NAME: $CI_COMMIT_BRANCH
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       variables:
         BRANCH_NAME: $CI_COMMIT_BRANCH
@@ -404,6 +409,39 @@ build-doc:
     paths:
       - docs/build/html
 
+# Start the build doc job before the end of the unit test job,
+# as that job is quite slow. Hopefully all other jobs could run in
+# parallel.
+build-doc-pdf:
+  stage: build
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:6-cpm-fixes-python3.11-latex
+  needs: [ "spell-check" ]
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .[doc]
+    - |
+      if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
+        tag=""
+        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
+      else
+        tag="${CI_COMMIT_REF_SLUG}"
+        echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"
+      fi
+    # Patch the sphinx configuration file to update the release value.
+    # This value is used by the version selector.
+    # Sphinx does not seem to support overriding theme configuration parameters
+    # with multiple levels, so the value must be patched before the generation.
+    - sed -i s+'release = __version__'+"release = \"${tag}\""+ docs/source/conf.py
+    - grep 'release =' docs/source/conf.py
+    - sphinx-build -b latex -d /tmp/eopf-cpm/doctrees docs/source docs/build/latex
+    - cd docs/build/latex
+    - make all-pdf
+  artifacts:
+    name: 'eopf-cpm-docs-pdf'
+    expire_in: 8h
+    paths:
+      - docs/build/latex/eopf-cpm*.pdf
+
 #############################################
 ############# DEPLOY SECTION ################
 #############################################
@@ -452,6 +490,9 @@ deliver-image:
       if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
         tag=""
         echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
+      elif [[ "${CI_COMMIT_BRANCH}" == "${V2_DEFAULT_BRANCH}" ]]; then
+        tag="2"
+        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = '2'"
       else
         tag="${CI_COMMIT_REF_SLUG}"
         echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"
@@ -466,7 +507,7 @@ deliver-image:
       --destination "${CI_REGISTRY_IMAGE}:${tag}"
   rules:
     # The job is only run for the "main" branch and for tags
-    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG
+    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 upload-documentation:
   # This job uploads the generation documentation for tags and
@@ -513,6 +554,7 @@ upload-documentation:
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --request PUT --upload-file ${PACKAGE_FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${BRANCH_NAME}/${PACKAGE_FILENAME}"'
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
 
 pages:
@@ -564,7 +606,7 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 #############################################
 ############### SONARQUBE ###################
@@ -610,7 +652,7 @@ sonar-job:
       - .scannerwork/report-task.txt
     expire_in: 1 hour
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
   allow_failure: true
 
 sonar-quality-gate:
@@ -656,24 +698,9 @@ sonar-quality-gate:
         exit 1
       fi
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
   allow_failure: true
 
-# Triggers
-#
-# When a new version of the CPM is created,
-# some dependent CPM projects should be built.
-#
-# Please see the following resources for more information:
-# - https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html?tab=Multi-project+pipeline#trigger-a-downstream-pipeline-from-a-job-in-the-gitlab-ciyml-file
-# - https://docs.gitlab.com/ee/ci/yaml/#trigger
-trigger-cpm-build-env-pipeline:
-  stage: trigger
-  trigger:
-    project: cpm/cpm-build-environment
-    branch: main
-  rules:
-    - if: $CI_COMMIT_TAG
 
 # Convert all legacy products to zarr/cog/nc and upload them to cpm-output/eopf_temp_public/
 # when a new version of CPM is tagged

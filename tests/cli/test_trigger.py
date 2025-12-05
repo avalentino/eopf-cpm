@@ -19,6 +19,7 @@ import time
 import traceback
 from contextlib import nullcontext
 from multiprocessing import Process
+from typing import Optional
 from unittest import mock
 
 import pytest
@@ -125,6 +126,29 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
+def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
+    data = run_cli_trigger(TRIGGER_YAML_RELATIVE_FILLED[0], args, TRIGGER_YAML_RELATIVE_FILLED[1])
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"]).make_absolute(
+        AnyPath.cast(TRIGGER_YAML_RELATIVE_FILLED[1]),
+    )
+    assert output_breakpoing.exists()
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load("test")
+                    assert "measurements" in loaded_prod
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "args, match_output",
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
+)
 def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args)
 
@@ -142,7 +166,7 @@ def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_out
                     assert "measurements" in loaded_prod
 
 
-def run_cli_trigger(yaml_file, args):
+def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     runner = CliRunner()
     with mock.patch(
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
@@ -160,13 +184,25 @@ def run_cli_trigger(yaml_file, args):
     # We then try to open the output product and breakpoint
     with open(yaml_file) as f:
         data = yaml.safe_load(f)
-    output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
+    output_product = AnyPath.cast(data["io"]["output_products"][0]["path"])
+    print(output_product)
+    if used_output_dir is not None:
+        output_product = AnyPath.cast(data["io"]["output_products"][0]["path"]).make_absolute(
+            AnyPath.cast(used_output_dir),
+        )
+        print(output_product)
+        print(AnyPath.cast(used_output_dir))
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
     output_product.rm(recursive=True)
-    outputs_product = AnyPath.cast(data["I/O"]["output_products"][1]["path"])
+    if used_output_dir is not None:
+        outputs_product = AnyPath.cast(data["io"]["output_products"][1]["path"]).make_absolute(
+            AnyPath.cast(used_output_dir),
+        )
+    else:
+        outputs_product = AnyPath.cast(data["io"]["output_products"][1]["path"])
     assert outputs_product.exists()
     print(outputs_product.glob("*zarr"))
     assert len(outputs_product.glob("*zarr")) == 2
@@ -252,8 +288,8 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     with open(TRIGGER_YAML_S3_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(
-        data["I/O"]["output_products"][0]["path"],
-        **(parse_store_params(data["I/O"]["output_products"][0]["store_params"])["storage_options"]),
+        data["io"]["output_products"][0]["path"],
+        **(parse_store_params(data["io"]["output_products"][0]["store_params"])["storage_options"]),
     )
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
@@ -298,7 +334,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
     # We then try to open the output product and breakpoint
     with open(TRIGGER_YAML_CONTAINER_FILE_FILLED) as f:
         data = yaml.safe_load(f)
-    output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
+    output_product = AnyPath.cast(data["io"]["output_products"][0]["path"])
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
@@ -382,13 +418,15 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     "payload",
     [
         {
-            "workflow": {
-                "module": "tests.computing.test_abstract",
-                "processing_unit": "TestAbstractProcessor",
-                "parameters": {"key": "value"},
-                "name": "unit_1",
-            },
-            "I/O": {
+            "workflow": [
+                {
+                    "module": "tests.computing.test_abstract",
+                    "processing_unit": "TestAbstractProcessor",
+                    "parameters": {"key": "value"},
+                    "name": "unit_1",
+                },
+            ],
+            "io": {
                 "input_products": [
                     {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
@@ -398,19 +436,21 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
             },
         },
         {
-            "workflow": {
-                "module": "tests.computing.test_abstract",
-                "processing_unit": "TestAbstractProcessor",
-                "parameters": {"key": "value"},
-                "name": "unit_1",
-            },
-            "I/O": {
+            "workflow": [
+                {
+                    "module": "tests.computing.test_abstract",
+                    "processing_unit": "TestAbstractProcessor",
+                    "parameters": {"key": "value"},
+                    "name": "unit_1",
+                },
+            ],
+            "io": {
                 "input_products": [
                     {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}}],
             },
-            "logging": "$EOPF_ROOT/logging/conf/default.json",
+            "logging": ["$EOPF_ROOT/logging/conf/default.json"],
         },
         {
             "workflow": [
@@ -429,7 +469,7 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
                     "name": "unit_2",
                 },
             ],
-            "I/O": {
+            "io": {
                 "input_products": [
                     {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
@@ -457,15 +497,15 @@ def test_extract_payload(trigger_class, payload):
             "processing_unit",
         )
         assert parsers_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
-    inputs_products_data = payload["I/O"].get("input_products")
+    inputs_products_data = payload["io"].get("input_products")
     inputs_products = parsers_results.io_config.input_products
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         store_class = product.store_class
         assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
-        assert product.path == input_product_data.get("path")
+        assert product.make_absolute().path == AnyPath.cast(input_product_data.get("path")).make_absolute()
         assert product.store_params == parse_store_params(input_product_data.get("store_params", {}))
 
-    output_product_data = payload["I/O"].get("output_products")
+    output_product_data = payload["io"].get("output_products")
 
     print(parsers_results.io_config.output_products)
     output_store_driver = parsers_results.io_config.output_products[0].store_class
@@ -474,7 +514,7 @@ def test_extract_payload(trigger_class, payload):
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
     )
     assert parsers_results.io_config.output_products[0].store_params == parse_store_params(
-        payload["I/O"]
+        payload["io"]
         .get("output_products", {})[0]
         .get(
             "store_params",
@@ -492,12 +532,14 @@ def test_extract_payload(trigger_class, payload):
     [
         (
             {
-                "workflow": {
-                    "module": "tests.computing.test_abstract",
-                    "processing_unit": "",
-                    "name": "truc",
-                },
-                "I/O": {
+                "workflow": [
+                    {
+                        "module": "tests.computing.test_abstract",
+                        "processing_unit": "",
+                        "name": "truc",
+                    },
+                ],
+                "io": {
                     "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
@@ -507,12 +549,14 @@ def test_extract_payload(trigger_class, payload):
         ),
         (
             {
-                "workflow": {
-                    "module": "",
-                    "processing_unit": "TestAbstractProcessor",
-                    "name": "truc",
-                },
-                "I/O": {
+                "workflow": [
+                    {
+                        "module": "",
+                        "processing_unit": "TestAbstractProcessor",
+                        "name": "truc",
+                    },
+                ],
+                "io": {
                     "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
@@ -522,12 +566,14 @@ def test_extract_payload(trigger_class, payload):
         ),
         (
             {
-                "workflow": {
-                    "module": "aaaa",
-                    "processing_unit": "TestAbstractProcessor",
-                    "name": "truc",
-                },
-                "I/O": {
+                "workflow": [
+                    {
+                        "module": "aaaa",
+                        "processing_unit": "TestAbstractProcessor",
+                        "name": "truc",
+                    },
+                ],
+                "io": {
                     "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
@@ -537,29 +583,33 @@ def test_extract_payload(trigger_class, payload):
         ),
         (
             {
-                "workflow": {
-                    "module": "tests.computing.test_abstract",
-                    "processing_unit": "TestAbstractProcessor",
-                    "parameters": {"key": "value"},
-                },
-                "I/O": {
+                "workflow": [
+                    {
+                        "module": "tests.computing.test_abstract",
+                        "processing_unit": "TestAbstractProcessor",
+                        "parameters": {"key": "value"},
+                    },
+                ],
+                "io": {
                     "modification_mode": "invalide_mode",
                     "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
             TriggeringConfigurationError,
-            "missing .* in .* section",
+            ".*missing value for field .*",
         ),
         (
             {
-                "workflow": {
-                    "name": "truc",
-                    "module": "tests.computing.test_abstract",
-                    "processing_unit": "TestAbstractProcessor",
-                    "parameters": {"key": "value"},
-                },
-                "I/O": {
+                "workflow": [
+                    {
+                        "name": "truc",
+                        "module": "tests.computing.test_abstract",
+                        "processing_unit": "TestAbstractProcessor",
+                        "parameters": {"key": "value"},
+                    },
+                ],
+                "io": {
                     "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },

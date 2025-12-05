@@ -27,7 +27,11 @@ from eopf.qualitycontrol.impl.eo_qc_attr_impl import (
     EOQCAttrRegexMatch,
     EOQCCountAttr,
 )
-from eopf.qualitycontrol.impl.eo_qc_impl import EOQCFormula, EOQCRunner, EOQCValid
+from eopf.qualitycontrol.impl.eo_qc_impl import (
+    EOQCFormula,
+    EOQCRunner,
+    EOQCValid,
+)
 from eopf.qualitycontrol.impl.eo_qc_var_impl import (
     EOQCCountVar,
     EOQCPathAvailable,
@@ -46,5 +50,4 @@ __all__ = [
     "EOQCPathAvailable",
     "EOQCVarInRange",
     "EOQCCountVar",
-    "EOQCProductProcessingHistory",
 ]

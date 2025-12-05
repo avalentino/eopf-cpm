@@ -54,6 +54,7 @@ from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
+from eopf.product.utils.eopath_utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_validation import ValidationMode
@@ -68,7 +69,7 @@ class EOContainer(EOObject):
     @staticmethod
     def create_from_products(
         name: str,
-        products: Iterable["EOProduct" | Self],
+        products: Iterable["EOProduct"],
         container_type: Optional[str] = None,
     ) -> "EOContainer":
         """
@@ -300,42 +301,59 @@ class EOContainer(EOObject):
             eopath_parts = eopath.parts
 
         if isinstance(value, (EOContainer, EOProduct)):
-            if len(eopath_parts) > 1:
-                # recursively add the EOProduct/EOContainer
-                sub_key = "/".join(eopath_parts[1:])
-                sub_obj = self[eopath_parts[0]]
-                sub_obj[sub_key] = value
-                value.parent = self
-            else:
-                # add product/container to current object
-                self._prod_dict[key] = value
-                value.parent = self
-                self._add_product_to_assets(key)
+            self._set_product_item(eopath_parts, key, value)
+        elif isinstance(value, (EOVariable, EOGroup)):
+            self._set_vargroup_item(eopath_parts, value)
 
+    def _set_vargroup_item(self, eopath_parts: tuple[str, ...], value: EOGroup | EOVariable) -> None:
+        # isinstance(value, (EOVariable, EOGroup)):
+        # EOVariables can not be attached to EOContainers
+        # hence, we need to discover a descendant EOProduct and attach the EOV to it
+        i = 0
+        sub_obj: Union[EOProduct, EOContainer] = self
+        while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
+            # recursively search for an EOProduct
+            sub_obj = cast(Union[EOProduct, EOContainer], sub_obj[eopath_parts[i]])
+            i += 1
+
+        if i == len(eopath_parts):
+            # when there is no EOProduct we can not attach the EOV
+            raise EOContainerSetitemError(
+                "EOVariables and EOGroups can only be added to an EOProduct,"
+                "which does not exist in the given path hierarchy {key}",
+            )
+
+        # attach the EOV to the EOP
+        eoproduct_path = "/".join(eopath_parts[i:])
+        sub_obj[eoproduct_path] = value
+
+    def _set_product_item(self, eopath_parts: tuple[str, ...], key: str, value: "EOContainer | EOProduct") -> None:
+        if len(eopath_parts) > 1:
+            # recursively add the EOProduct/EOContainer
+            sub_key = "/".join(eopath_parts[1:])
+            sub_obj = self[eopath_parts[0]]
+            if not isinstance(sub_obj, EOContainer):
+                raise ValueError("Can only attach a Container/Product to a Container")
+            sub_obj[sub_key] = value
+            value.parent = self
         else:
-            # isinstance(value, (EOVariable, EOGroup)):
-            # EOVariables can not be attached to EOContainers
-            # hence, we need to discover a descendant EOProduct and attach the EOV to it
-            i = 0
-            sub_obj = self
-            while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
-                # recursively search for an EOProduct
-                sub_obj = sub_obj[eopath_parts[i]]
-                i += 1
+            # add product/container to current object
+            self._prod_dict[key] = value
+            value.parent = self
+            self._add_product_to_assets(key)
 
-            if i == len(eopath_parts):
-                # when there is no EOProduct we can not attach the EOV
-                raise EOContainerSetitemError(
-                    "EOVariables and EOGroups can only be added to an EOProduct,"
-                    "which does not exist in the given path hierarchy {key}",
-                )
-
-            # attach the EOV to the EOP
-            eoproduct_path = "/".join(eopath_parts[i:])
-            sub_obj[eoproduct_path] = value
-
-    def __getitem__(self, item: str) -> Union["EOProduct", "EOContainer"]:
-        return self._prod_dict[item]
+    def __getitem__(self, key: str) -> "EOObject":
+        key, subkey = downsplit_eo_path(key)
+        # Key is a variable
+        if subkey is None and key in self._prod_dict:
+            return self._prod_dict[key]
+        if key not in self._prod_dict:
+            raise KeyError(f"Invalid container element item name {key}")
+        item = self._prod_dict[key]
+        # Sub product/container
+        if subkey is not None:
+            return item[subkey]
+        return item
 
     def __delitem__(self, key: str) -> None:
         self._remove_product_from_assets(key)
@@ -396,7 +414,7 @@ class EOContainer(EOObject):
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
 
-        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
+        css_file = AnyPath(EOPF_CPM_PATH) / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()
@@ -464,7 +482,9 @@ class EOContainer(EOObject):
 
     def export_dask_graph(self, folder: AnyPath) -> None:
         for v in self:
-            self[v].export_dask_graph(folder)
+            next_item = self[v]
+            if isinstance(next_item, (EOProduct, EOContainer)):
+                next_item.export_dask_graph(folder)
 
     @property
     def is_root(self) -> "bool":

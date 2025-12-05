@@ -18,7 +18,11 @@ import zarr
 import zarr.hierarchy
 from xarray.core.datatree import DataTree
 
-from eopf.common.dtree_utils import create_dtree_from_zarr_group, open_datatree
+from eopf.common.dtree_utils import (
+    create_dtree_from_zarr_group,
+    open_datatree,
+    open_eop_datatree,
+)
 from eopf.common.file_utils import AnyPath
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
@@ -64,6 +68,45 @@ def test_create_dtree_from_zarr_group2(url, config, id, dict_empty_children_expe
         dict_empty_children_from_datatree[node.name] = node.is_empty
     for node_name, is_node_empty in dict_empty_children_expect.items():
         assert dict_empty_children_from_datatree[node_name] == is_node_empty
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "url, config",
+    [
+        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
+    ],
+)
+def test_open_eop_datatree(url, config):
+    path_obj = AnyPath(url, **dict(config))
+    dt = open_eop_datatree(path_obj, "olci_zarr_test")
+
+    # Define the expected structure
+    expected_datatree = DataTree(name="olci_zarr_test")
+    expected_datatree["coordinates"] = DataTree(name="coordinates")
+    expected_datatree["measurements"] = DataTree(name="measurements")
+    expected_datatree["measurements"]["radiances"] = DataTree(name="radiances")
+
+    # Add expected dimensions and data variables
+    radiances = expected_datatree["measurements"]["radiances"]
+    radiances["Oa00"] = np.empty((2, 2), dtype=np.float64)
+    radiances["Oa01"] = np.empty((2, 2), dtype=np.float64)
+    radiances["Oa02"] = np.empty((2, 2), dtype=np.float64)
+    radiances["Oa03"] = np.empty((2, 2), dtype=np.float64)
+    radiances["Oa04"] = np.empty((2, 2), dtype=np.float64)
+
+    # Assert that the resulting DataTree matches the expected structure
+    assert dt.name == expected_datatree.name
+    assert set(dt.keys()) == set(expected_datatree.keys())
+    assert set(dt["measurements"].keys()) == set(expected_datatree["measurements"].keys())
+    assert set(dt["measurements"]["radiances"].data_vars.keys()) == set(
+        expected_datatree["measurements"]["radiances"].data_vars.keys(),
+    )
+
+    for var in dt["measurements"]["radiances"].data_vars:
+        assert dt["measurements"]["radiances"][var].shape == expected_datatree["measurements"]["radiances"][var].shape
+        assert dt["measurements"]["radiances"][var].dtype == expected_datatree["measurements"]["radiances"][var].dtype
 
 
 @pytest.mark.unit

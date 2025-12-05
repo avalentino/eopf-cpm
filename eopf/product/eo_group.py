@@ -21,7 +21,16 @@ EOGroup implementation
 import copy
 import pprint
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Hashable,
+    Iterator,
+    List,
+    Optional,
+    Union,
+    cast,
+)
 
 from deepdiff import DeepDiff
 from xarray import Dataset
@@ -266,7 +275,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
+        css_file = AnyPath(EOPF_CPM_PATH) / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

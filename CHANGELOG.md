@@ -78,7 +78,7 @@ Templates mechanism for mappings
 | 830 | closed | Implement memory_per_worker for localcluster                                                    |
 | 824 | closed | Increase code coverage in unit tests                                                            |
 | 819 | closed | Docs: add kafka user info                                                                       |
-| 818 | closed | rename product type S03SRCRL0 to S03SRAL0C                                                      |
+| 818 | closed | rename product type S03SRAL0C to S03SRAL0C                                                      |
 | 817 | closed | Sentinel-1 hardcoded processing:software 2.5.8 in metadata                                      |
 | 814 | closed | Add Polygon EOProduct STAC check                                                                |
 | 812 | closed | Longer data conversion time in version 2.6.0                                                    |

@@ -20,6 +20,7 @@ EOProduct format conversion function
 
 """
 import contextlib
+import logging
 import time
 from shutil import rmtree
 from tempfile import mkdtemp
@@ -36,7 +37,11 @@ from eopf.exceptions.errors import (
     ProductRetrievalError,
 )
 from eopf.logging import EOLogging
-from eopf.product import EOContainer, EOProduct
+from eopf.product import (
+    EOContainer,
+    EOProduct,
+)
+from eopf.product.eo_validation import ValidationMode, is_valid
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -55,8 +60,8 @@ def convert(
     target_format: str = ZARR_PRODUCT_FORMAT,
     mask_and_scale: Optional[bool] = None,
     direct_read: bool = False,
-    source_store_kwargs: dict[str, Any] = {},
-    target_store_kwargs: dict[str, Any] = {},
+    source_store_kwargs: Optional[dict[str, Any]] = None,
+    target_store_kwargs: Optional[dict[str, Any]] = None,
 ) -> Tuple[EOProduct | EOContainer, str]:
     """
     Converts a product from one format to another
@@ -90,15 +95,11 @@ def convert(
     """
     LOGGER = EOLogging().get_logger("eopf.store.convert")
 
-    eopf_config = EOConfiguration()
-
-    if mask_and_scale is None:
-        mask_and_scale = eopf_config.get("product__mask_and_scale")
-
-    if source_store_kwargs is None:
-        source_store_kwargs = {}
-    if target_store_kwargs is None:
-        target_store_kwargs = {}
+    mask_and_scale, source_store_kwargs, target_store_kwargs = _init_args(
+        mask_and_scale,
+        source_store_kwargs,
+        target_store_kwargs,
+    )
     source_fspath: AnyPath = AnyPath.cast(url=source_path, **source_store_kwargs)
     target_fspath: AnyPath = AnyPath.cast(url=target_path, **target_store_kwargs)
 
@@ -106,7 +107,8 @@ def convert(
     source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
     # Setup dask
     dask_context_manager = _setup_dask()
-
+    tmp_download_dir = None
+    tmp_unzip_dir = None
     with dask_context_manager:
         LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
@@ -131,6 +133,7 @@ def convert(
         source_store.open()
         eop: EOProduct | EOContainer = source_store.load()
         source_store.close()
+        _validate_converted(eop, LOGGER)
 
         # determine the target store
         output_dir, product_name, target_store_class = _resolve_target(eop, target_format, target_fspath)
@@ -153,7 +156,7 @@ def convert(
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)
-        mode: str = target_store_kwargs.get("mode", "w+")
+        mode: str = target_store_kwargs.get("mode", "w")
         target_store.open(mode=mode)
         target_store[product_name] = eop
         target_store.close()
@@ -161,12 +164,41 @@ def convert(
         LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
 
         # remove temporary files if necessary
-        if is_remote is True:
+        if is_remote is True and tmp_download_dir is not None:
             rmtree(tmp_download_dir)
-        if is_zip is True:
+        if is_zip is True and tmp_unzip_dir is not None:
             rmtree(tmp_unzip_dir)
 
         return eop, product_name
+
+
+def _init_args(
+    mask_and_scale: bool | None,
+    source_store_kwargs: dict[str, Any] | None,
+    target_store_kwargs: dict[str, Any] | None,
+) -> tuple[bool, dict[Any, Any], dict[Any, Any]]:
+    eopf_config = EOConfiguration()
+
+    if mask_and_scale is None:
+        mask_and_scale = bool(eopf_config.get("product__mask_and_scale"))
+
+    if source_store_kwargs is None:
+        source_store_kwargs = {}
+    if target_store_kwargs is None:
+        target_store_kwargs = {}
+    return mask_and_scale, source_store_kwargs, target_store_kwargs
+
+
+def _validate_converted(eop: EOProduct | EOContainer, logger: logging.Logger) -> None:
+    validation_mode = ValidationMode.STAC | ValidationMode.STRUCTURE
+    _, anomalies = is_valid(eop, validation_mode=validation_mode)
+
+    if len(anomalies) != 0:
+        logger.error(f"Product {eop.name} is not valid !!!")
+    else:
+        logger.info(f"Product {eop.name} is valid")
+    for anom in anomalies:
+        logger.error(f"** {anom.description}")
 
 
 def _resolve_target(

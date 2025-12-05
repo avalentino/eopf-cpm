@@ -26,6 +26,7 @@ import os.path
 import re
 import threading
 import zlib
+from contextlib import contextmanager
 from enum import Flag
 from queue import Queue
 from typing import (
@@ -44,6 +45,7 @@ from typing import (
 
 import cloudpickle
 
+from eopf import AnyPath
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
 
 T = TypeVar("T")
@@ -541,32 +543,43 @@ AllowedMultiplicity = Literal["exactly_one", "at_least_one", "more_than_one"]
 
 
 def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int) -> None:
+    """
+    Verify the multiplicity
+    Parameters
+    ----------
+    in_list
+    multiplicity
+
+    Returns
+    -------
+
+    """
     if multiplicity == "exactly_one":
         if len(in_list) != 1:
             raise ValueError(
                 f"List should have exactly one element, found : {len(in_list)}",
             )
         return
-    elif multiplicity == "at_least_one":
+    if multiplicity == "at_least_one":
         if len(in_list) == 0:
             raise ValueError("List should have at least one element, found 0")
         return
-    elif multiplicity == "more_than_one":
+    if multiplicity == "more_than_one":
         if len(in_list) < 2:
             raise ValueError(
                 "List should have more than one element",
             )
         return
-    elif isinstance(multiplicity, int):
+    if isinstance(multiplicity, int):
         number_of_res = int(multiplicity)
         if len(in_list) < number_of_res:
             raise ValueError(
                 f"List should at least {number_of_res} while only {len(in_list)}",
             )
-    else:
-        raise ValueError(
-            "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
-        )
+        return
+    raise ValueError(
+        "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
+    )
 
 
 def is_serializable(obj: object, method: str = "pickle") -> bool:
@@ -605,3 +618,22 @@ def is_serializable(obj: object, method: str = "pickle") -> bool:
 
     # Compare objects
     return obj == obj2
+
+
+@contextmanager
+def change_working_dir(destination: AnyPath | str) -> Generator[None, Any, None]:
+    """
+    Temporarily change the working directory if destination is local.
+    Automatically returns to the previous directory afterward.
+    """
+    destination = AnyPath.cast(destination)
+    if destination.islocal():
+        prev_dir = os.getcwd()
+        try:
+            os.chdir(destination.path)
+            yield
+        finally:
+            os.chdir(prev_dir)
+    else:
+        # Remote path or no-op scenario
+        yield

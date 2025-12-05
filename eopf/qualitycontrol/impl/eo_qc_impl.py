@@ -47,7 +47,11 @@ from eopf.product.eo_product_validation import (
     is_valid_product,
 )
 from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
-from eopf.qualitycontrol.eo_qc import EOQC, EOQCCheckResult, EOQCPartialCheckResult
+from eopf.qualitycontrol.eo_qc import (
+    EOQC,
+    EOQCCheckResult,
+    EOQCPartialCheckResult,
+)
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 
@@ -478,6 +482,8 @@ class EOQCProductProcessingHistory(EOQC):
         if isinstance(eo_object, EOContainer):
             result = EOQCPartialCheckResult()
             for child_eoobj in eo_object:
-                result += self._check(eo_object[child_eoobj])
+                next_item = eo_object[child_eoobj]
+                if isinstance(next_item, (EOContainer, EOProduct)):
+                    result += self._check(next_item)
             return result
         raise ValueError("Only EOProduct or EOContainer allowed")

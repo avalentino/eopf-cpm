@@ -33,6 +33,7 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_OUTPUTS_FIELD,
     PROCESSING_HISTORY_PROCESSOR_FIELD,
     PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_TIME_FORMAT,
     PROCESSING_HISTORY_UNKNOWN_MARKER,
     PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     PROCESSING_HISTORY_VERSION_FIELD,
@@ -241,7 +242,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
     """Extract processing history from legacy S01 and S03 products (generic functionality)"""
 
     _product_level = True
-    _processing_history: Dict[str, List[Dict[str, str]]] = dict()
+    _processing_history: Dict[str, List[Dict[str, str]]] = {}
     name = "TBD"
     _safe_namespace = "TBD"
     _auxiliary_data_marker = "TBD"
@@ -251,8 +252,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             children = node.xpath(path, namespaces=self._namespaces)
             if isinstance(children, list) and len(children) > 0:
                 return str(children[0])
-            else:
-                return None
+            return None
         except Exception as err:
             self._logger.error(f"Can not extract xml element from path: {path} due to: {err}")
 
@@ -306,7 +306,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             Returns the input
         """
         xml_node, self._namespaces = packed_data
-        self._processing_history: Dict[str, Any] = dict()
+        self._processing_history: Dict[str, Any] = {}
 
         self._parse_xml_history(xml_node)
         # sort the entries for each level according to the time of processing (ascending)
@@ -331,7 +331,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                     # all adf should have an AX marker in the name
                     if PROCESSING_HISTORY_ADFS_FIELD not in node_data.keys():
                         # adfs field is not mandatory
-                        node_data[PROCESSING_HISTORY_ADFS_FIELD] = list()
+                        node_data[PROCESSING_HISTORY_ADFS_FIELD] = []
                     node_data[PROCESSING_HISTORY_ADFS_FIELD].append(child_node.attrib["name"])
                 else:
                     node_data[PROCESSING_HISTORY_INPUTS_FIELD].append(child_node.attrib["name"])
@@ -362,14 +362,13 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             # time
             if "stop" in node.keys():
                 time = str(node.attrib["stop"])
-                if time == PROCESSING_HISTORY_UNKNOWN_MARKER:
-                    node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
-
-                else:
-                    # make sure the time has the UTC marker
-                    if not time.endswith("Z"):
-                        time += "Z"
+                # make sure the time has the UTC marker
+                if not time.endswith("Z"):
+                    time += "Z"
+                if match(time, PROCESSING_HISTORY_TIME_FORMAT) is not None:
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = time
+                else:
+                    node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
 
             # extract adfs and inputs
             self._retrieve_adfs_and_inputs(node, node_data)
@@ -661,7 +660,7 @@ class ToS02Adfs(EOAbstractGenericXMLFormatter):
         """The input parameter from this function should be a list with all polarizations"""
         from ast import literal_eval
 
-        adf_list = list()
+        adf_list = []
         # should get the AUXILIARY_DATA_INFO xml node from MTD_MSIL1C/L2A
         aux_data_info_node: lxml.etree._Element = xpath_input[0]
         # sub elements of AUXILIARY_DATA_INFO serialised as str of list

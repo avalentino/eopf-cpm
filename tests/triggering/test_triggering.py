@@ -14,12 +14,17 @@
 # limitations under the License.
 import json
 import os
+import traceback
+from pprint import pprint
 from unittest import mock
+from warnings import warn
 
 import pytest
 import yaml
+from click.testing import CliRunner
 
 from eopf import EOZarrStore
+from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -28,6 +33,16 @@ from eopf.dask_utils import DaskContext
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EORunner
 from eopf.triggering.general_utils import parse_store_params
+from eopf.triggering.parsers import (
+    BreakPointSection,
+    ConfigFilesSection,
+    EnvVarsSection,
+    EOIOSection,
+    SecretSection,
+    WorkflowSection,
+    load_section,
+)
+from eopf.triggering.runner import ParsersResults
 from tests.data_retrieval import (
     S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
@@ -77,7 +92,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
         )
         assert parser_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
 
-    inputs_products_data = payload["I/O"].get("input_products")
+    inputs_products_data = payload["io"].get("input_products")
     inputs_products = parser_results.io_config.input_products
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         store_class = product.store_class
@@ -86,7 +101,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
         assert AnyPath.cast(product.path).path == AnyPath.cast(input_product_data.get("path")).path
         assert product.store_params == parse_store_params(input_product_data.get("store_params", {}))
 
-    output_product_data = payload["I/O"].get("output_products")
+    output_product_data = payload["io"].get("output_products")
 
     print(parser_results.io_config.output_products)
     output_store_driver = parser_results.io_config.output_products[0].store_class
@@ -95,7 +110,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
     )
     assert parser_results.io_config.output_products[0].store_params == parse_store_params(
-        payload["I/O"]
+        payload["io"]
         .get("output_products", {})[0]
         .get(
             "store_params",
@@ -132,19 +147,22 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
 
 @pytest.mark.unit
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
+    EOTemporaryFolder.clear(gc_collect=True)
     with open(TRIGGER_YAML_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data = run_runner_data(data)
-    assert EOTemporaryFolder in EOTemporaryFolder._instances
-    temp_dir = EOTemporaryFolder().get().copy()
-    assert temp_dir.exists()
+    # Temporary should be cleared at the end
+    assert EOTemporaryFolder not in EOTemporaryFolder._instances
 
 
 @pytest.mark.unit
 @pytest.mark.real_s3
 def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
-    test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
+    test_data_secret = {
+        "test_data": S3_OUTPUT_CONFIG_REAL,
+        "secret_bindings": {f"{S3_OUTPUT_TEST_DATA_PATH}": "test_data"},
+    }
     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
         json.dump(test_data_secret, f)
 
@@ -153,15 +171,13 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data["general_configuration"]["triggering__temporary_shared"] = "true"
-    data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
+    # data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
     data["general_configuration"][
         "temporary__folder"
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
 
     data = run_runner_data(data)
-    assert EOTemporaryFolder in EOTemporaryFolder._instances
-    temp_dir = EOTemporaryFolder().get().copy()
-    assert temp_dir.exists()
+    assert EOTemporaryFolder not in EOTemporaryFolder._instances
 
 
 # @pytest.mark.unit
@@ -242,7 +258,7 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
     runner = EORunner()
     runner.run(yaml_data)
 
-    output_product = AnyPath.cast(yaml_data["I/O"]["output_products"][0]["path"])
+    output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
@@ -263,15 +279,79 @@ def run_runner_data(yaml_data):
         mmand.return_value = ["in1"]
         runner.run(yaml_data)
 
-    output_product = AnyPath.cast(yaml_data["I/O"]["output_products"][0]["path"])
+    output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
     # output_product.rm(recursive=True)
-    outputs_product = AnyPath.cast(yaml_data["I/O"]["output_products"][1]["path"])
+    outputs_product = AnyPath.cast(yaml_data["io"]["output_products"][1]["path"])
     assert outputs_product.exists()
     assert len(outputs_product.glob("multi*")) == 2
     outputs_product.rm(recursive=True)
 
     return yaml_data
+
+
+@pytest.mark.unit
+def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_BAD_OPEN_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert r.exit_code == 1
+    EOTemporaryFolder.clear(gc_collect=True)
+
+
+@pytest.mark.unit
+def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert "not allowed by store" in r.output
+    assert r.exit_code == 1
+    EOTemporaryFolder.clear(gc_collect=True)
+
+
+@pytest.mark.unit
+def test_trigger_not_accepted_dtree_mode(TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert "not allowed by datatree" in r.output
+    assert r.exit_code == 1
+    EOTemporaryFolder.clear(gc_collect=True)
+
+
+@pytest.mark.unit
+def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
+    payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
+    if "I/O" in payload:
+        warn("Use io instead of I/O", DeprecationWarning)
+        payload["io"] = payload.pop("I/O")
+    pprint(payload)
+    parser_results: ParsersResults = EORunner().extract_from_payload_and_init_conf_logging(
+        payload,
+    )
+    assert parser_results is not None
+    payload = resolve_env_vars(payload)
+    workflow_units = load_section(payload, WorkflowSection)
+    assert workflow_units is not None
+    breakpoints = load_section(payload, BreakPointSection)
+    assert breakpoints is not None
+    config_files = load_section(payload, ConfigFilesSection)
+    assert config_files is not None
+    env_vars = load_section(payload, EnvVarsSection)
+    assert env_vars is not None
+    secrets = load_section(payload, SecretSection)
+    assert secrets is not None
+    io = load_section(payload, EOIOSection).io
+    assert io is not None

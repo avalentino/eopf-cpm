@@ -21,9 +21,10 @@ EOZarrStore implementation
 import copy
 import os
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Sequence, Tuple
 
 import numpy as np
+import yaml
 from dask.delayed import Delayed
 from distributed import Future
 from numcodecs import Blosc
@@ -64,10 +65,52 @@ from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.store_factory import EOStoreFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"
+
+
+DEFAULT_COMPRESSION_ALGORITHM = "zstd"
+DEFAULT_COMPRESSION_LEVEL = 3
+DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
+DEFAULT_COMPRESSOR = Blosc(
+    cname=DEFAULT_COMPRESSION_ALGORITHM,
+    clevel=DEFAULT_COMPRESSION_LEVEL,
+    shuffle=DEFAULT_SHUFFLE,
+)
+
+
+def compressor_cstr(loader: Any, node: Any) -> Blosc:
+    # extract YAML mapping into Python dict
+    data = loader.construct_mapping(node, deep=True)
+
+    # now construct a Blosc from the YAML data
+    return Blosc(
+        cname=data.get("cname", DEFAULT_COMPRESSION_ALGORITHM),
+        clevel=data.get("clevel", DEFAULT_COMPRESSION_LEVEL),
+        shuffle=data.get("shuffle", DEFAULT_SHUFFLE),
+    )
+
+
+def compressor_repr(dumper: Any, obj: Any) -> Any:
+    # convert back to YAML as a mapping
+    return dumper.represent_mapping(
+        "!ZarrCompressor",
+        {
+            "cname": obj.cname,
+            "clevel": obj.clevel,
+            "shuffle": obj.shuffle,
+            "blocksize": obj.blocksize,
+        },
+    )
+
+
+yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
+yaml.Dumper.add_representer(Blosc, compressor_repr)
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -77,14 +120,6 @@ class EOZarrStore(EOProductStore):
     EOZarrStore class
     """
 
-    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
-    DEFAULT_COMPRESSION_LEVEL = 3
-    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
-    DEFAULT_COMPRESSOR = Blosc(
-        cname=DEFAULT_COMPRESSION_ALGORITHM,
-        clevel=DEFAULT_COMPRESSION_LEVEL,
-        shuffle=DEFAULT_SHUFFLE,
-    )
     EXTENSION = ".zarr"
 
     def __init__(
@@ -271,6 +306,23 @@ class EOZarrStore(EOProductStore):
             raise EOVariableReadError(f"{var_name} retrieve error: {err}") from err
 
         return eo_obj
+
+    @classmethod
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        """
+        Get the list of allowed mode for opening
+        Returns
+        -------
+        Sequence[OpeningMode]
+        """
+        return [
+            OpeningMode.OPEN,
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]
 
     def open(
         self,

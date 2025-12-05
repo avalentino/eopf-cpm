@@ -7725,7 +7725,7 @@
         {
             "target_path": "coords:conditions_01:time",
             "source_path": "enhanced_measurement.nc:time_01",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7747,7 +7747,7 @@
         {
             "target_path": "coords:measurements_01:time",
             "source_path": "enhanced_measurement.nc:time_01",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7769,7 +7769,7 @@
         {
             "target_path": "coords:quality_01:time",
             "source_path": "enhanced_measurement.nc:time_01",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7791,7 +7791,7 @@
         {
             "target_path": "coords:conditions_20_c:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7813,7 +7813,7 @@
         {
             "target_path": "coords:conditions_20_plrm_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7835,7 +7835,7 @@
         {
             "target_path": "coords:measurements_20_c:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7857,7 +7857,7 @@
         {
             "target_path": "coords:measurements_20_plrm_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7879,7 +7879,7 @@
         {
             "target_path": "coords:quality_20_c:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7901,7 +7901,7 @@
         {
             "target_path": "coords:quality_20_plrm_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7923,7 +7923,7 @@
         {
             "target_path": "coords:conditions_20_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7945,7 +7945,7 @@
         {
             "target_path": "coords:measurements_20_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -7967,7 +7967,7 @@
         {
             "target_path": "coords:quality_20_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_ku",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
@@ -9301,8 +9301,10 @@
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
+            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
             "processing:level": "Text(L2)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:version": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@version[1]",
@@ -9334,6 +9336,7 @@
             "number_of_gaps": "to_int(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:missingElements/sral:numberOfGaps)",
             "missing_elements": "to_missing_elements(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:missingElements/sral:elementMissing)"
         },
+        "disposition_mode": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:dispositionMode",
         "orbit_ephemeris_start": {
             "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
             "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
@@ -9373,12 +9376,12 @@
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
         "band_description": {
             "C": {
-                "unit": "Hz",
+                "unit": "Text(Hz)",
                 "central_frequency": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:bandwidth)"
             },
             "Ku": {
-                "unit": "Hz",
+                "unit": "Text(Hz)",
                 "central_frequency": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:centralFrequency)",
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:bandwidth)"
             }

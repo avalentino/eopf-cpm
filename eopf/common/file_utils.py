@@ -22,8 +22,9 @@ import glob
 import json
 import os
 import re
+from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
-from typing import Any, MutableMapping, Self, Tuple, Union, cast
+from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast
 
 import fsspec
 import s3fs
@@ -138,6 +139,16 @@ class AnyPath:
         **kwargs: dict[str, Any],
     ) -> None:
         if protocol == "s3":
+            if "key" not in kwargs:
+                # Try to get credentials from bindings
+                from eopf import EOConfiguration
+
+                if (new_secret := EOConfiguration().resolve_secret(path)) is not None:
+                    credentials: dict[str, Any] = EOConfiguration().secrets(new_secret)
+                else:
+                    credentials = {}
+                # Merge credentials into kwargs
+                kwargs.update(credentials)
             self._fs = s3fs.S3FileSystem(**kwargs)
 
         elif protocol == "reference":
@@ -147,7 +158,6 @@ class AnyPath:
             path = self._init_zip_fs(path)
 
         elif protocol == "local":
-            path = make_path_posix(path)
             # remove redundant // or /./
             path = os.path.normpath(path)
 
@@ -278,6 +288,10 @@ class AnyPath:
         )
 
     @property
+    def fs(self) -> Any:
+        return self._fs
+
+    @property
     def original_url(self) -> str:
         """
         Get the original url this anyPath was created with
@@ -306,11 +320,12 @@ class AnyPath:
         return Path(self.path).name
 
     @property
-    def absolute(self) -> str:
+    def absolute(self) -> Self:
         """
-        Return the path basename
+        Return the path resolved using current working dir
         """
-        return str(Path(self.path).resolve())
+        out = self.copy()
+        return out.make_absolute()
 
     def dirname(self) -> Self:
         """
@@ -370,6 +385,36 @@ class AnyPath:
         out._parent = self._parent
         out._tmp_dir = self._tmp_dir
         return out
+
+    def make_absolute(self, reference: Optional["AnyPath"] = None) -> Self:
+        """
+        Make the path absolute to the given reference
+        If reference is file takes the dirname of it
+
+        Warnings
+        ---------
+        For other filesystems than local file the behaviour can be hazardous
+
+
+        Parameters
+        ----------
+        reference : reference folder/file to resolve relative files
+
+        Returns
+        -------
+        Absolute anypath using reference if input is relative
+        """
+        if not self.islocal():
+            return self
+        path_abs = Path(self._path)
+        if not path_abs.is_absolute():
+            if reference is None:
+                path_abs = make_path_posix(path_abs)
+            else:
+                path_abs = Path(reference.path) / path_abs
+
+        self._path = os.path.normpath(str(path_abs))
+        return self
 
     def rm(self, recursive: bool = False) -> None:
         """
@@ -496,6 +541,14 @@ class AnyPath:
             self._fs.open(self._path, mode="w", create=True)
         return self
 
+    def _normalize_path(self, path: str) -> str:
+        # Only resolve if local filesystem
+        if isinstance(self._fs, fsspec.implementations.local.LocalFileSystem):
+            return str(Path(path).resolve())
+        else:
+            # Keep as-is for zip, s3, etc.
+            return path.replace("\\", "/")  # normalize slashes for cross-platform
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
         Find all files under me
@@ -505,9 +558,14 @@ class AnyPath:
         """
         output = []
         all_files = self._fs.find(self._path)
+        all_files = [self._normalize_path(f) for f in all_files]
         path_regex = None
         if isinstance(regex, str):
-            p = (PurePosixPath(self._path) / regex).as_posix()
+            if self.islocal() and not self.iscompressed():
+                abs_path = Path(self._path).resolve()
+            else:
+                abs_path = Path(self._path)
+            p = (PurePosixPath(abs_path) / regex).as_posix()
             try:
                 path_regex = re.compile(p)
             except re.error:
@@ -544,14 +602,14 @@ class AnyPath:
         return output
         # ~ return [AnyPath(item, parent=self) for item in self._fs.glob(self._join(self._path, pattern))]
 
-    def open(self, mode: str = "rb") -> Any:
+    def open(self, mode: str = "rb", **kwargs: Any) -> Any:
         """
         Open the given path
 
         :param mode: Opening mode, like 'rb', 'w', ...
         :return: file-like object, suitable for 'with' block
         """
-        return self._fs.open(self._path, mode=mode)
+        return self._fs.open(self._path, mode=mode, **kwargs)
 
     def cat(self) -> bytes:
         """
@@ -699,7 +757,7 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
 def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
     """Check if text is present in file at product/pattern location"""
     path = glob.glob(f"{product_path}/{pattern}")[0]
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf8") as f:
         return text in f.read()
 
 
@@ -738,3 +796,25 @@ def load_yaml_file(yaml_path: Union[str, AnyPath]) -> Any:
     with yaml_path.open() as yaml_file:
         yaml_data = yaml.safe_load(yaml_file)
         return yaml_data
+
+
+def file_md5(file_path: AnyPath | str) -> str:
+    """
+    Compute MD5 hash of a file
+
+    Parameters
+    ----------
+    file_path : AnyPath
+
+    Returns
+    -------
+    str
+    """
+    path = AnyPath.cast(file_path)
+    md5_hash = md5(usedforsecurity=False)
+    with path.open("rb") as f:
+        # chunk of 64KB to allow large file computation
+        for byte_block in iter(lambda: f.read(65536), b""):
+            md5_hash.update(byte_block)
+
+    return md5_hash.hexdigest()

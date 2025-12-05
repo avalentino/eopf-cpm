@@ -23,7 +23,7 @@ import os
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
-from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 from eopf import EOLogging, OpeningMode
 from eopf.accessor import EOAccessor, EOAccessorFactory
@@ -54,7 +54,10 @@ from eopf.exceptions.errors import (
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
+from eopf.exceptions.warnings import (
+    EOSafeStoreWarning,
+    MappingMissingDimensionsWarning,
+)
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
@@ -73,7 +76,10 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import (
+    EOPFAbstractMappingManager,
+    EOPFMappingManager,
+)
 from eopf.store.store_factory import EOStoreFactory
 
 TARGET_PATH_SEPARATOR = ":"
@@ -937,6 +943,18 @@ class EOSafeStore(EOProductStore):
                 f"attributes' dict_path: {dict_path}; is not defined in the mapping",  # noqa: E501
             )
         return dict_path, eo_path
+
+    @classmethod
+    def allowed_mode(cls) -> Sequence[OpeningMode]:
+        """
+        Get the list of allowed mode for opening
+        Returns
+        -------
+        Sequence[OpeningMode]
+        """
+        return [
+            OpeningMode.OPEN,
+        ]
 
     def open(
         self,

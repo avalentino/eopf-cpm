@@ -20,7 +20,7 @@ import pytest
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
-from eopf import OpeningMode
+from eopf import AnyPath, OpeningMode
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
 from eopf.exceptions.errors import InvalidProductError
 from eopf.product import EOGroup, EOProduct
@@ -32,7 +32,7 @@ from eopf.store.safe import EOSafeStore
 from tests.product.test_eo_product import EmptyTestStore
 from tests.utils import compute_tree_structure
 
-TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/product/eo_container"
+TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/product/eo_container"
 
 
 @pytest.fixture
@@ -331,9 +331,9 @@ def test_nested_container(nested_container):
     assert "twice" in nested_container
     assert isinstance(nested_container["twice"], EOContainer)
     assert "produ" in nested_container["twice"]
-    assert isinstance(nested_container["twice"]["produ"], EOProduct)
+    assert isinstance(nested_container["twice/produ"], EOProduct)
     assert "sub" in nested_container["twice"]
-    assert isinstance(nested_container["twice"]["sub"], EOContainer)
+    assert isinstance(nested_container["twice/sub"], EOContainer)
     print(nested_container.tree())
 
 

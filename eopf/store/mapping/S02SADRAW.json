@@ -196,14 +196,14 @@
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coords:s{{SAD}}:sensing_time",
+                "short_name": "sensing_time",
                 "source_path": "S2*_OPER_AUX_S{{SAD}}*",
                 "target_path": "coords:s{{SAD}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "coords:s{{SAD}}:sensing_time"
+                        "long_name": "sensing time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

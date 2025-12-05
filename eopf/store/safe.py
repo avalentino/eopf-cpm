@@ -414,6 +414,8 @@ class EOSafeStore(EOProductStore):
                 )
                 return eov
 
+            # assign_coords will remove the attrs of the assigned coordinates
+            # hence we have to manually re-update them, see issue #543, #912
             data_with_coord = eov.data.assign_coords(coords_dict)
             # update coordinates attributes when empty - temporary fix for issue #543
             for coord_name, _ in data_with_coord.coords.items():
@@ -466,7 +468,10 @@ class EOSafeStore(EOProductStore):
                 coord = self._get_eo_obj(coord_description)
                 if coord is not NONE_EOObj and isinstance(coord, EOVariable):
                     coords_dict[eov_coord_name] = (coord_dims, coord.data.data)
+                    # copy the eov attrs
                     coords_attrs[eov_coord_name] = coord.attrs
+                    # copy also the data attrs
+                    coords_attrs[eov_coord_name].update(coord.data.attrs)
         return coords_attrs, coords_dict
 
     @staticmethod

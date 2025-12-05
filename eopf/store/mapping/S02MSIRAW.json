@@ -193,7 +193,7 @@
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "isp",
                 "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
-                "target_path": "/measurements/{{DET}}/{{BAND}}/isp",
+                "target_path": "/measurements/d{{DET}}/b{{BAND}}/isp",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
@@ -212,7 +212,7 @@
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coords:d{{DET}}_b{{BAND}}:sensing_time",
+                "short_name": "sensing_time",
                 "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "coords:d{{DET}}_b{{BAND}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",
@@ -274,7 +274,7 @@
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coords:s{{SAD}}:sensing_time",
+                "short_name": "sensing_time",
                 "source_path": "DATASTRIP/**/ANC_DATA/S2*_S{{SAD}}*.bin",
                 "target_path": "coords:s{{SAD}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",
@@ -332,7 +332,7 @@
             "is_optional": true
         },
         {
-            "short_name": "coords:S11121_origin:sensing_time_origin",
+            "short_name": "sensing_time_origin",
             "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
             "target_path": "coords:S11121_origin:sensing_time_origin",
             "accessor_id": "L0AccessorMultiFiles",
@@ -833,7 +833,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "focus plan assembly temperature from monitoring thermistor"
+                        "long_name": "focal plan assembly temperature from monitoring thermistor"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

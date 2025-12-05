@@ -179,7 +179,7 @@
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coords:s{{SAD}}:sensing_time",
+                "short_name": "sensing_time",
                 "source_path": "S2*_OPER_AUX_S{{SAD}}*",
                 "target_path": "coords:s{{SAD}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",

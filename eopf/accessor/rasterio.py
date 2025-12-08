@@ -344,10 +344,10 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
 
         return self
 
-    def _extract_jp2_bounds(self) -> tuple[float, float, float, float]:
+    def _extract_jp2_bounds(self) -> List[float]:
         if self._raster is None:
             raise AccessorNotOpenError("Accessor must be open before access ")
-        return self._raster.rio.bounds()
+        return [k for k in self._raster.rio.bounds()]
 
     def _extract_jp2_epsg(self) -> int | None:
         if self._raster is None:

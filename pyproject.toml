@@ -22,6 +22,7 @@ classifiers = [
 requires-python = "~=3.13.0"
 dependencies = [
         "setuptools >=78.1.1", # deps-sec
+        "urllib3 >= 2.6.0", # deps-sec
         "pydantic >=2, <3",
         "numcodecs ==0.15.1", # asgard
         "Jinja2 >=3, <4",

@@ -337,6 +337,8 @@ Once your accessor is implemented, you need to register it in eopf-cpm. There ar
    .. code-block:: python
 
       @EOAccessorFactory.register_accessor("your_accessor_identifier")
+      class simple_netcdf_accessor(EOReadOnlyAccessor):
+        ...
 
    This identifier will be used in the ``item_format`` attribute of the mapping file to be able to identify which
    accessor the EOSafeStore will use in order to retrieve the current variable.

@@ -18,6 +18,7 @@ mapping_factory.py
 mapping factory pattern for EOSafeStore conversion
 
 """
+
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -83,7 +84,6 @@ class MapDescription:
 
 
 class EOProductRecognition(ABC):
-
     @abstractmethod
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """

@@ -279,7 +279,6 @@ Table 7‑1-1-2: STAC properties and EOPF extension
      - Optional
 
 
-
 A **datetime** field is required to be present by STAC specification. As for
 satellite data, a single time stamp is not sufficient to describe the
 acquisition process, so this field is required to be set to the middle

@@ -388,7 +388,7 @@ def safe_eval(
         return eval(expression, allowed_globals, variables)  # nosec # pylint: disable=eval-used
     except TypeError as e:
         raise TypeError(
-            f"Error while evaluating {expression} with var: {variables} " f"and globals : {allowed_globals}",
+            f"Error while evaluating {expression} with var: {variables} and globals : {allowed_globals}",
         ) from e
 
 
@@ -578,7 +578,7 @@ def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int)
             )
         return
     raise ValueError(
-        "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
+        "Unknown multiplicity value : exactly_one, at_least_one, more_than_one or a digit requested",
     )
 
 

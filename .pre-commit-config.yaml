@@ -1,155 +1,119 @@
 default_language_version:
   python: python3.11
 default_stages:
-- commit
+- pre-commit
 repos:
-- hooks:
-  - id: check-merge-conflict
-  - id: end-of-file-fixer
-  - id: trailing-whitespace
-  - exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
-      \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
-    id: check-toml
-  - exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
-    id: check-json
-  - args:
-    - --no-sort-keys
-    - --indent=4
-    - --autofix
-    exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
-    id: pretty-format-json
-  - exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
-    id: check-yaml
-    args:
-    - --unsafe
-  repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.6.0
-- hooks:
-  - id: commitizen
-    stages:
-    - commit-msg
-  repo: https://github.com/commitizen-tools/commitizen
-  rev: v3.27.0
-- hooks:
-  - args:
-    - --line-length
-    - '120'
-    - --target-version
-    - py310
-    id: black
-  repo: https://github.com/psf/black
-  rev: 24.4.2
-- hooks:
-  - args:
-    - -c
-    - bandit.yml
-    id: bandit
-  repo: https://github.com/PyCQA/bandit
-  rev: 1.7.6
-- hooks:
-  - exclude: "(?x)^(\n  eopf/store/safe2\\.py\n)$\n"
-    id: flake8
-  repo: https://github.com/PyCQA/flake8
-  rev: 7.3.0
-- hooks:
-  - id: isort
-  repo: https://github.com/PyCQA/isort
-  rev: 6.0.1
-- hooks:
-  - id: add-trailing-comma
-  repo: https://github.com/asottile/add-trailing-comma
-  rev: v3.1.0
-- hooks:
-  - args:
-    - --recursive
-    files: docs/source/PSFD/
-    id: rstcheck
-  repo: https://github.com/rstcheck/rstcheck
-  rev: v6.2.5
-- hooks:
-  - args:
-    - --max-average=B
-    - --max-modules=B
-    - --max-absolute=B
-    exclude: '(?x)^(tests/.*|docs/.*|scripts/.*
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    # uv version.
+    rev: 0.9.0
+    hooks:
+      - id: uv-lock
+      - id: uv-export
+        args: ["--frozen", "--output-file=requirements.txt", "--quiet"]
+        name: export mandatory requirements
+      - id: uv-export
+        args: ["--frozen", "--extra=dev", "--output-file=requirements-dev.txt", "--quiet"]
+        name: export dev requirements
 
-      )$
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-toml
+        exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
+          \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
+      - id: check-json
+        exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
+      - id: pretty-format-json
+        args:
+        - --no-sort-keys
+        - --indent=4
+        - --autofix
+        exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
+      - id: check-yaml
+        exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
 
-      '
-    id: xenon
-  repo: https://github.com/yunojuno/pre-commit-xenon
-  rev: cc59b0431a5d072786b59430e9b342b2881064f6
-- hooks:
-  - additional_dependencies:
-    - setuptools >=78.1.1
-    - pydantic >=2.5.0
-    - numcodecs == 0.15.1
-    - Jinja2 ==3.1.6
-    - beautifulsoup4 == 4.12.3
-    - cloudpickle == 3.1.1
-    - future == 1.0.0
-    - dacite == 1.9.2
-    - dask[distributed] ==2024.5.2
-    - dask[array] ==2024.5.2
-    - dask_image ==2024.5.2
-    - distributed ==2024.5.2
-    - xarray ==2025.9.0
-    - netcdf4 ==1.7.2
-    - numpy >= 2.1.0
-    - zarr ==2.18.4
-    - fsspec ==2024.5.0
-    - lxml ==4.9.4
-    - cfgrib ==0.9.15.0
-    - rioxarray ==0.15.5
-    - rasterio ==1.3.10
-    - kerchunk == 0.2.7
-    - h5py ==3.13.0
-    - s3fs ==2024.5.0
-    - click ==8.1.7
-    - starlette[full] ==0.47.2
-    - fastapi ==0.116.1
-    - uvicorn[standard] ==0.34.0
-    - requests ==2.32.4
-    - aiokafka ==0.12.0
-    - pytz ==2024.1
-    - Shapely ==2.0.7
-    - importlib-metadata ==6.8.0
-    - rio-cogeo ==5.4.1
-    - toml ==0.10.2
-    - configparser ==7.0.0
-    - deepdiff == 8.6.1
-    - jsonschema == 4.23.0
-    - shapely
-    - geopandas
-    - overrides == 7.7.0
-    - xmlschema == 4.1.0
-    - types-jsonschema==4.23.0.20241208
-    - types-python-dateutil ==2.8.19.14
-    - types-psutil == 7.0.0.20250822
-    - types-pytz ==2023.3.1.1
-    - types-setuptools ==68.2.0.1
-    - types-toml ==0.10.8.7
-    - lxml-stubs
-    exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
-    id: mypy
-  repo: https://github.com/pre-commit/mirrors-mypy
-  rev: v1.16.1
-- hooks:
-  - entry: ./pre-commit-hook/check-print.sh
-    exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
-    files: \.py$
-    id: check-print
-    language: script
-    name: check print() command
-  - entry: ./pre-commit-hook/check-breakpoints.sh
-    exclude: "(?x)^(\n  eopf/computing/breakpoint.py\n)$\n"
-    files: \.py$
-    id: check-breakpoint
-    language: script
-    name: check breakpoint() command
-  - entry: ./pre-commit-hook/check-relative-import.sh
-    files: \.py$
-    id: check-relative-import
-    language: script
-    name: check relative import() command
-  repo: local
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v3.27.0
+    hooks:
+    - id: commitizen
+      stages:
+      - commit-msg
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.12.11
+    hooks:
+    # Run the linter.
+    - id: ruff-check
+      files: ^eopf/
+      types_or: [ python, pyi ]
+    # Run the formatter.
+    - id: ruff-format
+      files: ^eopf/
+      types_or: [ python, pyi ]
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.6
+    hooks:
+    - id: bandit
+      args:
+      - -c
+      - bandit.yml
+
+  - repo: https://github.com/asottile/add-trailing-comma
+    rev: v3.1.0
+    hooks:
+    - id: add-trailing-comma
+
+  - repo: https://github.com/rstcheck/rstcheck
+    rev: v6.2.5
+    hooks:
+    - id: rstcheck
+      args:
+      - --recursive
+      files: docs/source/
+      additional_dependencies: ['rstcheck[sphinx]']
+
+  - repo: https://github.com/yunojuno/pre-commit-xenon
+    rev: cc59b0431a5d072786b59430e9b342b2881064f6
+    hooks:
+    - id: xenon
+      args:
+      - --max-average=B
+      - --max-modules=B
+      - --max-absolute=B
+      exclude: '(?x)^(tests/.*|docs/.*|scripts/.*
+
+        )$
+
+        '
+
+  - repo: local
+    hooks:
+    - id: check-print
+      entry: ./pre-commit-hook/check-print.sh
+      exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
+      files: \.py$
+      language: script
+      name: check print() command
+
+    - id: check-breakpoint
+      entry: ./pre-commit-hook/check-breakpoints.sh
+      exclude: "(?x)^(\n  eopf/computing/breakpoint.py\n)$\n"
+      files: \.py$
+      language: script
+      name: check breakpoint() command
+
+    - id: check-relative-import
+      entry: ./pre-commit-hook/check-relative-import.sh
+      files: \.py$
+      language: script
+      name: check relative import() command
+
+    - id: mypy
+      entry: ./pre-commit-hook/check-mypy.sh
+      exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
+      language: script
+      name: mypy

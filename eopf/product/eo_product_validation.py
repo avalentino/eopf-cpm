@@ -18,6 +18,7 @@ eo_product_validation.py
 EOProduct validation implementation
 
 """
+
 import os
 import re
 from logging import Logger
@@ -296,7 +297,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name])} cannot be empty",
                 logger,
             )
     # Check sub groups and sub variable validity
@@ -407,7 +408,6 @@ def check_coherent_dimension_product(
 
     def check_group(group: EOGroup) -> None:
         for variable_name, variable in group.variables:
-
             # Check repeated dims in a variable (should not happen in xarray)
             if len(set(variable.dims)) != len(variable.dims):
                 append_to_anomalies(

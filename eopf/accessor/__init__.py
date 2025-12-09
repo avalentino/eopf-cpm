@@ -18,6 +18,7 @@ The accessor package provides accessor that allow reading and writing the data f
 
 All accessor are based on the main abstract EOAccessor class.
 """
+
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.accessor_factory import EOAccessorFactory
 from eopf.accessor.attribute_to_flag_var import (
@@ -42,7 +43,6 @@ from eopf.accessor.rasterio import (
     EOFoldedMultiSourceRasterIOAccessor,
     EOMultiSourceRasterIOAccessor,
     EORasterIOAccessor,
-    EORasterIOAccessorToAttr,
 )
 from eopf.accessor.xml_accessors import (
     XMLAnglesAccessor,

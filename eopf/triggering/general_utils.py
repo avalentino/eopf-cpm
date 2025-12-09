@@ -18,7 +18,9 @@ general_utils.py
 Utilities for triggering parsing
 
 """
+
 from typing import Any, Optional
+
 
 from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.config.config import EOConfiguration

@@ -18,6 +18,7 @@ geometry_utils.py
 geometry utils for bounding box, footprint ...
 
 """
+
 from typing import Any
 
 import numpy as np

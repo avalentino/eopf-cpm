@@ -15,10 +15,12 @@
 import os
 
 import pytest
+from xarray import DataArray
 
-from eopf import EOSafeStore
+from eopf import EODataTreeSafeStore
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
+
 
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
@@ -58,7 +60,7 @@ def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
     product = (
-        EOSafeStore(
+        EODataTreeSafeStore(
             url=custom_sen3_product,
             mapping_manager=my_mapping_manager,
         )
@@ -66,12 +68,12 @@ def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
         .load("test")
     )
     assert product is not None
-
+    print(product)
     # test variable for which legacy attr were retrieved is in the EOProduct
-    assert "conditions/meteo/total_ozone" in product
+    assert product["/conditions/meteo/total_ozone"] is not None
 
     # compare attr between legacy and eopf
-    eop_attr = product["conditions/meteo/total_ozone"].attrs["units"]
+    eop_attr = product["/conditions/meteo/total_ozone"].attrs["units"]
     import netCDF4 as nc
 
     legacy_file = os.path.join(custom_sen3_product, "tie_meteo.nc")
@@ -87,21 +89,19 @@ def test_transfomer_mapping_scaled(custom_transformer_mapping, custom_sen3_produ
     """
     import numpy as np
 
-    from eopf import EOVariable
-
     my_mapping_factory = EOPFMappingFactory(default_mappings=False)
     my_mapping_factory.register_mapping(custom_transformer_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
     product = (
-        EOSafeStore(url=custom_sen3_product, mapping_manager=my_mapping_manager, mask_and_scale=True)
+        EODataTreeSafeStore(url=custom_sen3_product, mapping_manager=my_mapping_manager, mask_and_scale=True)
         .open()
         .load("test_with_mask_and_scale")
     )
     # test EOProduct was created
     assert product is not None
     # test variable total_ozone was created under conditions/meteo/
-    assert isinstance(product["conditions/meteo/total_ozone"], EOVariable)
+    assert isinstance(product["conditions/meteo/total_ozone"], DataArray)
     eov = product["conditions/meteo/total_ozone"]
 
     # dimensions transformer
@@ -150,14 +150,12 @@ def test_transfomer_mapping_unscaled(custom_transformer_mapping, custom_sen3_pro
     """
     import numpy as np
 
-    from eopf import EOVariable
-
     my_mapping_factory = EOPFMappingFactory(default_mappings=False)
     my_mapping_factory.register_mapping(custom_transformer_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
     product = (
-        EOSafeStore(url=custom_sen3_product, mapping_manager=my_mapping_manager, mask_and_scale=False)
+        EODataTreeSafeStore(url=custom_sen3_product, mapping_manager=my_mapping_manager)
         .open()
         .load("test_without_mask_and_scale")
     )
@@ -165,20 +163,18 @@ def test_transfomer_mapping_unscaled(custom_transformer_mapping, custom_sen3_pro
     # test EOProduct was created
     assert product is not None
     # test variable total_ozone was created under conditions/meteo/
-    assert isinstance(product["conditions/meteo/total_ozone"], EOVariable)
+    assert isinstance(product["conditions/meteo/total_ozone"], DataArray)
     eov = product["conditions/meteo/total_ozone"]
+    print(eov)
 
     # masking
     # in case mask is not applied attributes should be also under eov.data.attrs
     # test valid_max is set as an attribute
     assert eov.attrs["valid_max"] == 100.0
-    assert eov.data.attrs["valid_max"] == 100.0
     # test valid_min is set as an attribute
     assert eov.attrs["valid_min"] == 0.0
-    assert eov.data.attrs["valid_min"] == 0.0
-    # test fill_value is set as an attribute
-    assert eov.attrs["fill_value"] == -1.0
-    assert eov.data.attrs["_FillValue"] == -1.0
+    # test _FillValue is set as an attribute ( xarray version )
+    assert eov.attrs["_FillValue"] == -1.0
     # test eopf_is_masked is set to True
     assert "eopf_is_masked" not in eov.attrs
 
@@ -206,7 +202,7 @@ def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
     product = (
-        EOSafeStore(
+        EODataTreeSafeStore(
             url=custom_sen3_product,
             mapping_manager=my_mapping_manager,
         )
@@ -214,12 +210,11 @@ def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
         .load("test")
     )
     assert product is not None
-    product.tree()
     print(product.attrs)
     # Added by init function in tests.store.fake_init_function
-    assert "/measurements/image/b01" in product
+    assert product["/measurements/image/b01"] is not None
     # added by finalize function in tests.store.fake_init_function
-    assert "/measurements/image/b02" in product
+    assert product["/measurements/image/b02"] is not None
 
 
 @pytest.mark.unit
@@ -229,7 +224,7 @@ def test_custom_container_mapping(custom_safe_container_mapping, custom_sen3_pro
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
     container = (
-        EOSafeStore(
+        EODataTreeSafeStore(
             url=custom_sen3_product,
             mapping_manager=my_mapping_manager,
         )
@@ -237,9 +232,9 @@ def test_custom_container_mapping(custom_safe_container_mapping, custom_sen3_pro
         .load("test")
     )
     assert container is not None
-    container.tree()
     print(container.attrs)
     # Added by init function in tests.store.fake_init_function
     assert "p1" in container
     # added by finalize function in tests.store.fake_init_function
-    assert "/measurements/image/b02" in container["p1"]
+    print(container)
+    assert container["/p1/measurements/image/b02"] is not None

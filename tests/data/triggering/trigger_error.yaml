@@ -80,14 +80,14 @@ io:
       type: filename
       store_type: zarr
       store_params: { }
-      opening_mode: "CREATE_OVERWRITE"
+      opening_mode: "CREATE"
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
       type: folder
       store_type: zarr
       store_params: { }
-      opening_mode: "CREATE_OVERWRITE"
+      opening_mode: "CREATE"
   adfs:
     - id: DEM
       path: DEM.zar

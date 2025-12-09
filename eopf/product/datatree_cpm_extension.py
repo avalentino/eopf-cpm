@@ -48,7 +48,6 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
-
 # For HTML repr
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
@@ -159,8 +158,8 @@ class CPMProductAccessor:
 
         """
         if (
-            self.tree.parent is not None
-            and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY
+                self.tree.parent is not None
+                and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY
         ):
             raise RuntimeError(
                 f"This CPM accessor must be used on products or containers products'{self.tree.path}'"
@@ -203,8 +202,8 @@ class CPMProductAccessor:
         if kind == EOCONTAINER_CATEGORY:
             return EOCONTAINER_CATEGORY
 
-        # No category stored → assume single product
-        if kind is None:
+        # No category stored → assume single product if top level tree
+        if kind is None and self.tree.parent is None:
             return EOPRODUCT_CATEGORY
 
         # Something else stored (corrupted metadata)
@@ -240,12 +239,12 @@ class CPMProductAccessor:
 
     @property
     def mission_specific(self) -> Optional[str]:
-        self._assert_root()
+        self._assert_container_child()
         return self._mission_specific
 
     @mission_specific.setter
     def mission_specific(self, amission_specific: str) -> None:
-        self._assert_root()
+        self._assert_container_child()
         self._mission_specific = amission_specific
 
     @property
@@ -253,7 +252,7 @@ class CPMProductAccessor:
         """
         See eopf.product.conveniences.get_product_id
         """
-        self._assert_root()
+        self._assert_container_child()
         if self.product_type is None:
             raise InvalidProductError(
                 "Product Type is mandatory to request the product_id"
@@ -348,7 +347,7 @@ class CPMProductAccessor:
             for var_name, var in node.data_vars.items():
                 if "short_name" in var.attrs:
                     collected[var.attrs["short_name"]] = (
-                        node.path.rstrip("/") + "/" + var_name
+                            node.path.rstrip("/") + "/" + var_name
                     )
 
         self._short_names = MappingProxyType(collected)

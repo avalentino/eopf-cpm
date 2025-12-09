@@ -15,7 +15,7 @@
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
-from eopf import EOSafeStore
+from eopf.store.datatree_safe import EODataTreeSafeStore
 
 
 @pytest.mark.unit
@@ -23,12 +23,13 @@ from eopf import EOSafeStore
     "product_path, product_type",
     [
         (
-            lazy_fixture("S2_MSIL2A"),
-            "S02MSIL2A",
+                lazy_fixture("S2_MSIL2A"),
+                "S02MSIL2A",
         ),
     ],
 )
 def test_safe_load(product_path, product_type):
-    store = EOSafeStore(url=product_path)
+    store = EODataTreeSafeStore(url=product_path)
     product = store.load()
+    print(product)
     assert product is not None

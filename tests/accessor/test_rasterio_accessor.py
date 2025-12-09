@@ -19,6 +19,7 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 import xarray
+from xarray import DataArray, Dataset
 
 from eopf.accessor import EORasterIOAccessor
 from eopf.accessor.conveniences import open_accessor
@@ -30,7 +31,6 @@ from eopf.exceptions.errors import (
     AccessorNotOpenError,
     MissingArgumentError,
 )
-from eopf.product import EOGroup, EOVariable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -61,28 +61,23 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
 
         with open_accessor(raster, mode=OpeningMode.OPEN, **params):
             value = raster[""]
-            assert isinstance(value, EOGroup)
+            print(value)
+            assert isinstance(value, DataArray)
             assert sum([1 for _ in raster]) == len(raster)
+            assert np.array_equal(value, data_val)
 
-            assert isinstance(value["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
-
-            assert isinstance(raster["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
+            assert np.array_equal(value, data_val)
             assert raster.is_variable("value")
             assert not raster.is_group("value")
 
-            assert isinstance(raster["coordinates"], EOGroup)
             assert raster.is_group("coordinates")
             assert not raster.is_variable("coordinates")
 
-            assert isinstance(raster["coordinates"]["a"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
-            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
+            assert np.array_equal(raster["coordinates"]["a"], coord_a)
+            assert np.array_equal(raster["coordinates/a"], coord_a)
 
-            assert isinstance(raster["coordinates"]["b"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
-            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
+            assert np.array_equal(raster["coordinates"]["b"], coord_b)
+            assert np.array_equal(raster["coordinates/b"], coord_b)
 
             assert len([i for i in raster.iter("coordinates")]) == 2
             assert len([i for i in raster.iter("value")]) == 0
@@ -127,10 +122,9 @@ def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, par
     with raster.open(mode=OpeningMode.OPEN, **params):
         value = raster[""]
         assert value.data.shape == shape
-        assert isinstance(value, EOVariable)
         assert len(raster) == 0
         with pytest.raises(NotImplementedError):
-            raster[""] = EOGroup()
+            raster[""] = DataArray()
         with pytest.raises(NotImplementedError):
             raster.write_attrs("", {})
         assert not raster.is_group("")
@@ -164,10 +158,9 @@ def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: 
     with raster.open(mode=OpeningMode.OPEN, **params):
         value = raster[""]
         assert value.data.shape == shape
-        assert isinstance(value, EOVariable)
         assert len(raster) == 0
         with pytest.raises(NotImplementedError):
-            raster[""] = EOGroup()
+            raster[""] = DataArray()
         with pytest.raises(NotImplementedError):
             raster.write_attrs("", {})
         assert not raster.is_group("")
@@ -207,28 +200,25 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
         )
         with raster.open(mode=OpeningMode.OPEN, **params):
             value = raster[""]
-            assert isinstance(value, EOGroup)
             assert sum([1 for _ in raster]) == len(raster)
+            assert np.array_equal(value, data_val)
 
-            assert isinstance(value["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
-
-            assert isinstance(raster["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
+            assert isinstance(raster["value"], DataArray)
+            assert np.array_equal(value, data_val)
             assert raster.is_variable("value")
             assert not raster.is_group("value")
 
-            assert isinstance(raster["coordinates"], EOGroup)
+            assert isinstance(raster["coordinates"], Dataset)
             assert raster.is_group("coordinates")
             assert not raster.is_variable("coordinates")
 
-            assert isinstance(raster["coordinates"]["a"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
-            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
+            assert isinstance(raster["coordinates"]["a"], DataArray)
+            assert np.array_equal(raster["coordinates"]["a"], coord_a)
+            assert np.array_equal(raster["coordinates/a"], coord_a)
 
-            assert isinstance(raster["coordinates"]["b"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
-            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
+            assert isinstance(raster["coordinates"]["b"], DataArray)
+            assert np.array_equal(raster["coordinates"]["b"], coord_b)
+            assert np.array_equal(raster["coordinates/b"], coord_b)
 
             assert len([i for i in raster.iter("coordinates")]) == 2
             assert len([i for i in raster.iter("value")]) == 0

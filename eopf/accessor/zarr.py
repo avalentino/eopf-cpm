@@ -24,13 +24,14 @@ mostly used in kerchunk for netcdf parsing
 """
 
 import pathlib
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
+from typing import Any, Iterator, MutableMapping, Optional
 
 import netCDF4 as nc
 import zarr
 from dask import array as da
 from distributed import Future
 from numcodecs import Blosc
+from xarray import DataArray
 from zarr.storage import Store, contains_array, contains_group
 
 from eopf import EOLogging
@@ -42,10 +43,6 @@ from eopf.common.type_utils import Chunk, convert_to_native_python_type
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product import EOGroup, EOVariable
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 class EOZarrAccessor(EOAccessor):
@@ -214,7 +211,7 @@ class EOZarrAccessor(EOAccessor):
         self._compute()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(root.store)
         super().close()
         self._root = None
@@ -247,7 +244,7 @@ class EOZarrAccessor(EOAccessor):
         self._compute()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(root.store)
 
     # docstr-coverage: inherited
@@ -256,7 +253,7 @@ class EOZarrAccessor(EOAccessor):
         root: zarr.hierarchy.Group = not_none(self._root)
         return iter(root.get(path, []))
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         Get the zarr data at key
         Parameters
@@ -281,23 +278,23 @@ class EOZarrAccessor(EOAccessor):
             if key in ds.variables:
                 data = ds[key][:]
                 ds.close()
-                return EOVariable(data=data)
+                return DataArray(data=data)
             else:
                 ds.close()
                 raise err
 
         if self.is_group(key):
-            return EOGroup(attrs=obj.attrs)
+            return DataArray(attrs=obj.attrs)
         # Use dask instead of zarr to read the object data to :
         # - avoid memory leak/let dask manage lazily close the data file
         # - read in parallel
         z_array = zarr.Array(self._zstore, read_only=True, path=key)
         # ~ var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         var_data = da.from_zarr(z_array)
-        raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
+        raw_variable = DataArray(data=var_data, attrs=obj.attrs)
         return raw_variable
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         """
         Wrtie the value to the zarr
         Parameters
@@ -311,14 +308,13 @@ class EOZarrAccessor(EOAccessor):
         """
 
         self.check_is_opened()
+        if not isinstance(value, DataArray):
+            raise TypeError("Only DataArray accepted")
         root: zarr.hierarchy.Group = not_none(self._root)
-        if isinstance(value, EOGroup):
+        if value.size == 0:
             root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
-        elif isinstance(value, EOVariable):
-            # apply scale and offset, convert masked into filled array
-            if self._scale_apply:
-                value.unscale(remove_scale_attrs=False)
+        else :
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if "fill_value" in value.attrs:
                 fill_value = value.attrs["fill_value"]
@@ -351,8 +347,6 @@ class EOZarrAccessor(EOAccessor):
             else:
                 root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)
-        else:
-            raise TypeError("Only EOGroup and EOVariable can be set")
         if not self._delayed_writing:
             self._compute()
 

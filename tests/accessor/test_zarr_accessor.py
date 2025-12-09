@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 from dask import array as da
+from xarray import DataArray
 
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
-from eopf.product import EOGroup, EOVariable
 
 
 @pytest.mark.unit
@@ -21,13 +21,13 @@ def test_write_group_and_variable(tmp_path):
 
     # Create a group with attributes
     group_attrs = {"description": "test group"}
-    accessor["group1"] = EOGroup(attrs=group_attrs)
+    accessor["group1"] = DataArray(attrs=group_attrs)
 
     # Create a variable (dask array) with attributes
     data = np.arange(6).reshape(2, 3)
     dask_data = da.from_array(data, chunks=(1, 3))
     var_attrs = {"units": "1", "fill_value": -9999}
-    accessor["group1/var1"] = EOVariable(data=dask_data, attrs=var_attrs)
+    accessor["group1/var1"] = DataArray(data=dask_data, attrs=var_attrs)
 
     # Explicit write to flush delayed writes and consolidate metadata
     accessor.write()
@@ -43,12 +43,12 @@ def test_write_group_and_variable(tmp_path):
 
     # Check group attributes
     group_obj = accessor2["group1"]
-    assert isinstance(group_obj, EOGroup)
+    assert isinstance(group_obj, DataArray)
     assert group_obj.attrs["description"] == "test group"
 
     # Check variable data and attributes
     var_obj = accessor2["group1/var1"]
-    assert isinstance(var_obj, EOVariable)
+    assert isinstance(var_obj, DataArray)
     np.testing.assert_array_equal(var_obj.data.compute(), data)
     assert var_obj.attrs["units"] == "1"
     assert var_obj.attrs["fill_value"] == -9999
@@ -86,7 +86,7 @@ def test_write_attrs_then_close(tmp_path):
     acc.open(mode=OpeningMode.CREATE)
 
     # Create a group and add attributes using write_attrs
-    acc["g"] = EOGroup(attrs={})
+    acc["g"] = DataArray(attrs={})
     acc.write_attrs("g", {"note": "extra"})
     acc.close()
 

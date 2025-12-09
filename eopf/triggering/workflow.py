@@ -44,13 +44,9 @@ from zarr.errors import GroupNotFoundError
 
 from eopf import (
     EOConfiguration,
-    EOContainer,
-    EOProduct,
-    EOZarrStore,
+    EODataTreeStore,
     OpeningMode,
 )
-from eopf.common import dtree_utils
-from eopf.common.dtree_utils import open_datatree, open_eop_datatree
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
@@ -79,7 +75,7 @@ from eopf.exceptions.errors import (
 from eopf.logging import EOLogging
 from eopf.product.datatree_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
-from eopf.store import EOProductStore
+from eopf.store import EOAbstractDataTreeStore
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOInputProductParserResult,
@@ -238,9 +234,9 @@ class OutputStoreStatus:
     Dataclass holding an output store status
     """
 
-    store_instance: Optional[EOProductStore]
+    store_instance: Optional[EOAbstractDataTreeStore]
     store_params: dict[str, Any]
-    store_class: Type[EOProductStore]
+    store_class: Type[EOAbstractDataTreeStore]
     dirpath: AnyPath
     product_name: str
 
@@ -666,7 +662,7 @@ class EOProcessorWorkFlow:
         eoqc_processor: EOQCProcessor,
         store_instances: dict[str, List[OutputStoreStatus]],
     ) -> None:
-        if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
+        if not isinstance(current_output, DataTree) and isinstance(
             current_output,
             Iterable,
         ):
@@ -674,7 +670,7 @@ class EOProcessorWorkFlow:
 
             store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
             for eo_data in current_output:
-                if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
+                if isinstance(eo_data, DataTree):
                     store_instance = self._write_single_output(
                         eo_data,
                         eoqc_processor,
@@ -697,7 +693,7 @@ class EOProcessorWorkFlow:
                         f"Output {output_name} contains invalid data : {type(eo_data)} {type(current_output)}",
                     )
             return
-        if isinstance(current_output, (EOProduct, EOContainer, DataTree)):
+        if isinstance(current_output, DataTree):
             store_instance = self._write_single_output(
                 current_output,
                 eoqc_processor,
@@ -738,7 +734,7 @@ class EOProcessorWorkFlow:
             output_payload_id = f"{unit_description.identifier}.{output_name}"
             # special cache mode
             output_io_param = EOOutputProductParserResult(
-                store_class=EOZarrStore,
+                store_class=EODataTreeStore,
                 store_params={},
                 id=output_payload_id,
                 type=PathType.Folder,
@@ -1045,7 +1041,7 @@ class EOProcessorWorkFlow:
     def _open_product(
         self,
         store_params: dict[str, Any],
-        store_class: Type[EOProductStore],
+        store_class: Type[EOAbstractDataTreeStore],
         product_anypath: AnyPath,
         product_id: str,
     ) -> DataType:
@@ -1066,25 +1062,7 @@ class EOProcessorWorkFlow:
         # DataTree prevails in case of zarr store and datatree activated
         self._logger.debug(f"Input read : {product_anypath} with params {store_params}")
         self._logger.debug(f"Datatree flag : {bool(EOConfiguration().triggering__use_datatree)}")
-        if bool(EOConfiguration().triggering__use_datatree):
-            if store_class == EOZarrStore:
-                if bool(EOConfiguration().triggering__use_datatree_xarray):
-                    product: DataType = open_datatree(product_anypath, product_id, chunks="auto", **store_params)
-                else:
-                    product = open_eop_datatree(product_anypath, product_id, chunks="auto", **store_params)
-            else:
-                tmp_product: EOProduct | EOContainer = (
-                    store_class(url=product_anypath)
-                    .open(**store_params)
-                    .load(
-                        product_id,
-                    )
-                )
-                if isinstance(tmp_product, EOContainer):
-                    raise TriggerInvalidWorkflow("EOContainer not supported in datatree conversion")
-                product = tmp_product.to_datatree()
-        else:
-            product = store_class(url=product_anypath).open(**store_params).load(product_id)
+        product = store_class(url=product_anypath).open(**store_params).load(product_id)
         return product
 
     def validate_workflow(
@@ -1143,7 +1121,7 @@ class EOProcessorWorkFlow:
         self,
         eo_data: DataType,
         eoqc_processor: EOQCProcessor,
-        store_class: Type[EOProductStore],
+        store_class: Type[EOAbstractDataTreeStore],
         store_params: dict[str, Any],
         output_id: str,
         output_type: PathType,
@@ -1160,39 +1138,13 @@ class EOProcessorWorkFlow:
             f"with param {store_params}: {eo_data.name}",
         )
 
-        if bool(EOConfiguration().triggering__use_datatree):
-            if isinstance(eo_data, DataTree):
-                if store_class == EOZarrStore:
-                    return self._write_single_datatree(
-                        eo_data,
-                        opening_mode,
-                        output_path,
-                        output_type,
-                        store_class,
-                        store_params,
-                    )
-                eo_product = EOProduct.from_datatree(eo_data)
-            else:
-                self._logger.warning(
-                    "Output product is not a DataTree, product will not be written with xarray.",
-                )
-                self._logger.warning(
-                    f"Product type: {type(eo_data)}",
-                )
-                eo_product = cast(EOProduct, eo_data)
-        else:
-            eo_product = cast(EOProduct, eo_data)
-
         # Resolve the name and path base on parameters
         dirpath_anypath, product_name = EOProcessorWorkFlow._resolve_output_product_name_and_path(
-            eo_product,
+            eo_data,
             output_path,
             output_type,
         )
 
-        if store_class == EOZarrStore:
-            store_params.setdefault("delayed_writing", True)
-            store_params.setdefault("delayed_consolidate", True)
         output_store = store_class(url=dirpath_anypath).open(mode=opening_mode, **store_params)
         # This will write the product
         self._logger.info(
@@ -1203,15 +1155,15 @@ class EOProcessorWorkFlow:
             folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
             self._logger.debug(f"EOVariables Dask graphs export requested in {folder}")
             folder.mkdir(exist_ok=True)
-            eo_product.export_dask_graph(folder)
+            eo_data.cpm.export_dask_graph(folder)
         # Apply qualitycontrol if requested
-        if apply_eoqc and isinstance(eo_product, EOProduct):
+        if apply_eoqc:
             self._logger.info(
-                f"Applying EOQC to EOProduct '{eo_product.name}'",
+                f"Applying EOQC to EOProduct '{eo_data.name}'",
             )
-            eoqc_processor.check(eo_product)
+            eoqc_processor.check(eo_data)
         # Effectively write it down
-        output_store[product_name] = eo_product
+        output_store.write(product_name,eo_data)
 
         return OutputStoreStatus(
             output_store,
@@ -1229,7 +1181,7 @@ class EOProcessorWorkFlow:
     ) -> Tuple[AnyPath, str]:
         if output_type == PathType.Folder:
             if EOConfiguration().triggering__use_default_filename:
-                product_name = eo_product.get_default_file_name_no_extension()
+                product_name = eo_product.cpm.product_id
             else:
                 product_name = eo_product.name if eo_product.name is not None else ""
             dirpath_anypath = output_path
@@ -1239,40 +1191,3 @@ class EOProcessorWorkFlow:
         if not dirpath_anypath.exists():
             dirpath_anypath.mkdir()
         return dirpath_anypath, product_name
-
-    def _write_single_datatree(
-        self,
-        eo_data: DataTree,
-        opening_mode: OpeningMode,
-        output_path: AnyPath,
-        output_type: PathType,
-        store_class: type[EOProductStore],
-        store_params: dict[str, Any],
-    ) -> OutputStoreStatus:
-        if output_type == PathType.Folder:
-            if EOConfiguration().triggering__use_default_filename:
-                product_name = dtree_utils.get_default_file_name_datatree(eo_data)
-            else:
-                product_name = eo_data.name + ".zarr" if eo_data.name is not None else ""
-            dirpath_anypath: AnyPath = output_path
-        else:
-            dirpath_anypath = output_path.dirname()
-            product_name = output_path.basename
-        if not dirpath_anypath.exists():
-            dirpath_anypath.mkdir()
-        self._logger.info(
-            f"Writing Datatree {product_name} to {dirpath_anypath}/{product_name} with params {store_params}",
-        )
-        dtree_utils.write_datatree(
-            eo_data,
-            dirpath_anypath / product_name,
-            mode=opening_mode.value.file_opening_mode,
-            **store_params,
-        )
-        return OutputStoreStatus(
-            None,
-            store_params,
-            store_class,
-            dirpath_anypath / product_name,
-            product_name,
-        )

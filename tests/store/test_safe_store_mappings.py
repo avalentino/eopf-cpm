@@ -18,17 +18,17 @@ from typing import Any
 
 import pytest
 from pytest_lazyfixture import lazy_fixture
+from xarray import DataTree
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.product import EOProduct
-from eopf.store import EOProductStore
+from eopf.store.abstract import EOAbstractDataTreeStore
+from eopf.store.datatree_safe import EODataTreeSafeStore
+from eopf.store.datatree_store import EODataTreeStore
 from eopf.store.mapping_manager import (
     EOPFAbstractMappingManager,
     EOPFMappingManager,
 )
-from eopf.store.safe import EOSafeStore
-from eopf.store.zarr import EOZarrStore
 from tests.utils import assert_eoobject_equal
 
 ##########################################################################################
@@ -88,7 +88,7 @@ Integration tests
 @pytest.mark.parametrize(
     "input_path, product_type, mapping_manager, input_store, output_store, max_optional_miss, source_store_kwargs, target_store_kwargs",  # noqa: E501
     [
-        (lazy_fixture("TEST_PRODUCT"), "S03OLCEFR", EOPFMappingManager, EOSafeStore, EOZarrStore, 70, {}, {}),
+        (lazy_fixture("TEST_PRODUCT"), "S03OLCEFR", EOPFMappingManager, EODataTreeSafeStore, EODataTreeStore, 70, {}, {}),
     ],
 )
 def test_convert_test_mapping(
@@ -96,8 +96,8 @@ def test_convert_test_mapping(
     input_path: str,
     product_type: str,
     mapping_manager: type[EOPFAbstractMappingManager],
-    input_store: type[EOProductStore],
-    output_store: type[EOProductStore],
+    input_store: type[EOAbstractDataTreeStore],
+    output_store: type[EOAbstractDataTreeStore],
     max_optional_miss: int,
     source_store_kwargs: dict[str, Any],
     target_store_kwargs: dict[str, Any],
@@ -112,8 +112,8 @@ def test_convert_test_mapping(
 
         # write source product to using target store
         target_write_store = output_store(OUTPUT_DIR)
-        target_write_store.open(OpeningMode.CREATE_OVERWRITE)
-        target_write_store["test_convert_test_mapping"] = eop_source
+        target_write_store.open(OpeningMode.CREATE)
+        target_write_store.write("test_convert_test_mapping",eop_source)
         target_write_store.close()
 
         # read what was written by the the target store
@@ -441,8 +441,8 @@ def test_convert_test_mapping(
 
 def compare_values_in_stores(
     mappin_data: dict[str, Any],
-    source_product: EOProduct,
-    target_product: EOProduct,
+    source_product: DataTree,
+    target_product: DataTree,
     max_optional_miss: int,
     compare_eop_attrs: bool = True,
     check_history: bool = True,
@@ -469,7 +469,7 @@ def compare_values_in_stores(
             target_object = target_product
         assert type(source_object) is type(target_object)
 
-        if target_product != EOSafeStore or item["accessor_id"] not in read_only_format:
+        if target_product != EODataTreeSafeStore or item["accessor_id"] not in read_only_format:
             # 1.Not testing top level attributes
             if item["accessor_id"] != "xmlmetadata":
                 assert_eoobject_equal(

@@ -20,6 +20,7 @@ import numpy
 import pytest
 from dask import array as da
 from pytest_lazyfixture import lazy_fixture
+from xarray import DataArray
 
 from eopf.accessor import (
     EOAccessor,
@@ -46,7 +47,6 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
     XmlParsingError,
 )
-from eopf.product import EOGroup, EOVariable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -182,8 +182,8 @@ def test_xml_angles_accessor(
             xml_accessor["truc/bidule"]
         # verify data shapes / data name / data type
         result = xml_accessor[xpath]
-        assert result.data.shape == array_size
-        assert isinstance(result, EOVariable)
+        assert result.shape == array_size
+        assert isinstance(result, DataArray)
         if is_group:
             assert xml_accessor.is_group(xpath)
         else:
@@ -197,7 +197,7 @@ def test_xml_angles_accessor(
         # check if all data from an xpath match with user defined xarray
 
         if isinstance(result.data, da.Array):
-            assert numpy.all(xml_accessor[xpath].data.compute() == expected_data)
+            assert numpy.all(xml_accessor[xpath].compute() == expected_data)
         else:
             if numpy.all(xml_accessor[xpath].data == expected_data) is False:
                 breakpoint()
@@ -270,8 +270,8 @@ def test_xml_angles_accessor_s3(
             xml_accessor["truc/bidule"]
         # verify data shapes / data name / data type
         result = xml_accessor[xpath]
-        assert result.data.shape == array_size
-        assert isinstance(result, EOVariable)
+        assert result.shape == array_size
+        assert isinstance(result, DataArray)
         if is_group:
             assert xml_accessor.is_group(xpath)
         else:
@@ -285,7 +285,7 @@ def test_xml_angles_accessor_s3(
         # check if all data from an xpath match with user defined xarray
 
         if isinstance(result.data, da.Array):
-            assert numpy.all(xml_accessor[xpath].data.compute() == expected_data)
+            assert numpy.all(xml_accessor[xpath].compute() == expected_data)
         else:
             assert numpy.all(xml_accessor[xpath].data == expected_data)
 
@@ -391,7 +391,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["stac_discovery"]}
     with open_accessor(manifest_accessor, **config):
         eog = manifest_accessor[""]
-        assert isinstance(eog, EOGroup)
+        assert isinstance(eog, DataArray)
         stac_discovery = eog.attrs
         expected_type = "Feature"
         expected_instrument = ["olci"]
@@ -413,7 +413,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open_accessor(manifest_accessor, **config):
         eog = manifest_accessor[""]
-        assert isinstance(eog, EOGroup)
+        assert isinstance(eog, DataArray)
         conditions_metadata = eog.attrs
         expected_ephemeris = {
             "start": {
@@ -509,7 +509,7 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
                 "template_name": "xml_manifest_template.xml",
             },
         ):
-            manifest[""] = EOGroup(
+            manifest[""] = DataArray(
                 name="test",
                 attrs={
                     "properties": {
@@ -603,8 +603,8 @@ def test_xml_multi_files_accessor(EMBEDED_TEST_DATA_FOLDER, xpath, source_order,
         assert accessor.is_variable(xpath)
         assert not accessor.is_group(xpath)
         print(result)
-        print(accessor[xpath].data.compute())
-        assert numpy.array_equal(accessor[xpath].data.compute(), result)
+        print(accessor[xpath].compute())
+        assert numpy.array_equal(accessor[xpath].compute(), result)
 
 
 @pytest.mark.unit
@@ -694,10 +694,10 @@ def test_xml_angles_s02(mapping, xpath, accessor_type, shape, expected, EMBEDED_
     ):
         data = accessor[xpath]
         assert data is not None
-        assert data.data.shape == shape
+        assert data.shape == shape
         print(repr(data))
         print(data.data)
-        assert data.data.values.flat[0] == expected
+        assert data.values.flat[0] == expected
         assert accessor.is_variable("")
         assert not accessor.is_group("")
 

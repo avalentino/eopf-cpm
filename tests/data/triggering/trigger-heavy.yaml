@@ -46,7 +46,7 @@ io:
       type: filename
       store_type: zarr
       store_params: { }
-      opening_mode: "CREATE_OVERWRITE"
+      opening_mode: "CREATE"
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
@@ -57,7 +57,7 @@ io:
           cname: "zstd"
           clevel: 3
           shuffle: 2
-      opening_mode: "CREATE_OVERWRITE"
+      opening_mode: "CREATE"
 dask_context:
   cluster_type: local
   cluster_config: { }

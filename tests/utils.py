@@ -15,22 +15,18 @@
 import glob
 import logging
 import os
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import Any, Optional, Union
 
 import dask
 import numpy as np
 import pytest
 from hypothesis import strategies as st
+from xarray import DataArray, DataTree
 
-from eopf.product import EOProduct, EOVariable
-from eopf.product.eo_group import EOGroup
 from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
 
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
-
-def assert_has_coords(obj: "EOObject", coords: list[Union[str, "EOObject"]]):
+def assert_has_coords(obj: "DataTree", coords: list[Union[str, DataTree]]):
     """Assert that"""
     assert len(obj.coordinates_dict) == len(coords)
     for c in obj.coordinates_dict:
@@ -111,9 +107,10 @@ def compute_tree_structure(tree) -> dict:
     return _compute_rec(root)
 
 
-def assert_contain(container: EOGroup, path: str, expect_type, path_offset="/") -> None:
+def assert_contain(container: DataTree, path: str, expect_type, path_offset="/") -> None:
     obj = container[path]
-    assert obj.path == path_offset + path
+    if expect_type == DataTree:
+        assert obj.path == path_offset + path
     assert obj.name == path.rpartition("/")[2]
     assert isinstance(obj, expect_type)
 
@@ -150,16 +147,16 @@ def compare_attrs(attrs1: dict, attrs2: dict):
     return True
 
 
-def assert_eogroups_distinct_equal(group1: "EOGroup", group2: "EOGroup"):
+def assert_datatree_distinct_equal(group1: "DataTree", group2: "DataTree"):
     """
     Compare two `EOGroup` objects for equality, without checking names.
 
     Parameters
     ----------
-    group1 : EOGroup
-        The first EOGroup object to compare.
-    group2 : EOGroup
-        The second EOGroup object to compare.
+    group1 : DataTree
+        The first DataTree object to compare.
+    group2 : DataTree
+        The second DataTree object to compare.
 
     Raises
     ------
@@ -169,9 +166,9 @@ def assert_eogroups_distinct_equal(group1: "EOGroup", group2: "EOGroup"):
 
     Examples
     --------
-    >>> group1 = EOGroup(...)
-    >>> group2 = EOGroup(...)
-    >>> assert_eogroups_distinct_equal(group1, group2)
+    >>> group1 = DataTree(...)
+    >>> group2 = DataTree(...)
+    >>> assert_datatree_distinct_equal(group1, group2)
 
     """
     assert group1 is not group2, "groups id are the same"
@@ -179,24 +176,25 @@ def assert_eogroups_distinct_equal(group1: "EOGroup", group2: "EOGroup"):
     assert group1.attrs is not group2.attrs, "attributes id are the same"
     assert compare_attrs(group1.attrs, group2.attrs)
     assert group1.dims == group2.dims, f"dims mismatch : {group1.dims} vs {group2.dims}"
-    for (_, sub_v1), (_, sub_v2) in zip(list(group1.variables), list(group2.variables)):
-        assert_eovariable_equal(sub_v1, sub_v2)
-    for (_, sub_g1), (_, sub_g2) in zip(list(group1.groups), list(group2.groups)):
-        assert_eogroups_distinct_equal(sub_g1, sub_g2)
+    assert set(group1.data_vars) == set(group2.data_vars)
+    for name in group1.data_vars.keys():
+        assert_dataarray_equal(group1[name], group2[name])
+    for sub_g1, sub_g2 in zip(list(group1.children.values()), list(group2.children.values())):
+        assert_datatree_distinct_equal(sub_g1, sub_g2)
 
 
 def assert_eoobject_equal(
-    obj1: "EOObject",
-    obj2: "EOObject",
-    compare_privates_attr=False,
-    compare_eop_attrs=True,
-    check_history=True,
+        obj1: Union["DataTree", "DataArray"],
+        obj2: Union["DataTree", "DataArray"],
+        compare_privates_attr=False,
+        compare_eop_attrs=True,
+        check_history=True,
 ):
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
     """
 
-    if isinstance(obj1, EOVariable):
+    if isinstance(obj1, DataArray):
         if obj1.dtype == np.dtype("complex64"):
             # can be manually checked since NetCDF4 does not support complex64, only related to S1_L1
             assert True
@@ -223,15 +221,15 @@ def assert_eoobject_equal(
             if "history" in attrs2["other_metadata"]:
                 attrs2["other_metadata"].pop("history")
 
-        if isinstance(obj1, EOProduct) and compare_eop_attrs:
+        if isinstance(obj1, DataTree) and compare_eop_attrs:
             np.testing.assert_equal(attrs1, attrs2, verbose=True)
 
-        if isinstance(obj1, EOVariable):
-            assert isinstance(obj1, EOVariable)
-            assert_eovariable_equal(obj1, obj2)
+        if isinstance(obj1, DataArray):
+            assert isinstance(obj1, DataArray)
+            assert_dataarray_equal(obj1, obj2)
 
 
-def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
+def assert_dataarray_equal(variable1: DataArray, variable2: DataArray):
     """Check both variables have the same data."""
     from eopf.common.constants import SCALE_FACTOR
 
@@ -290,8 +288,8 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
 
 def assert_is_subeocontainer(container1, container2):
     assert type(container1) is type(container2)
-    if isinstance(container1, EOVariable):
-        assert_eovariable_equal(container1, container2)
+    if isinstance(container1, DataArray):
+        assert_dataarray_equal(container1, container2)
         return
     for item in container1:
         assert item in container2
@@ -332,11 +330,11 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
 
 
 def glob_fixture(
-    glob_pattern: str,
-    input_dir: str = TEST_DATA_PATH,
-    protocols: Optional[list[str]] = None,
-    with_protocol=True,
-    **kwargs: Any,
+        glob_pattern: str,
+        input_dir: str = TEST_DATA_PATH,
+        protocols: Optional[list[str]] = None,
+        with_protocol=True,
+        **kwargs: Any,
 ):
     params = kwargs.setdefault("params", [])
     params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))

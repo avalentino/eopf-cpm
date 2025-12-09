@@ -39,7 +39,7 @@ from typing import (
 from pydantic import BaseModel, Field, model_validator
 from xarray import DataTree
 
-from eopf import EOContainer, EOLogging, EOProduct
+from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.pydantic_helpers import BaseRegexSpec
 from eopf.product.datatree_container_validation import (
@@ -441,7 +441,7 @@ def _is_iterable_input(value: Any, spec: "DataTypeModel") -> bool:
     return (
         spec.iterable_allowed
         and isinstance(value, Iterable)
-        and not isinstance(value, (EOProduct, EOContainer, DataTree))
+        and not isinstance(value, DataTree)
     )
 
 

@@ -16,13 +16,13 @@ from typing import Any
 from unittest import mock
 
 import pytest
+from xarray import DataArray
 
 from eopf.accessor import (
     FromAttributesToFlagValueAccessor,
     FromAttributesToVariableAccessor,
 )
 from eopf.exceptions.errors import AccessorNotOpenError
-from eopf.product import EOGroup
 from tests.store.empty_test_store import EmptyTestStore
 
 
@@ -43,11 +43,11 @@ def test_fromattributestovar_accessor(
     kwargs: dict,
 ):
     with (
-        mock.patch.object(EmptyTestStore, "__getitem__", return_value=EOGroup(attrs=attrs)),
+        mock.patch.object(EmptyTestStore, "__getitem__", return_value=DataArray(attrs=attrs)),
         mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
         mock.patch.object(EmptyTestStore, "__len__", return_value=2),
     ):
-        store.open(store_cls="tests.product.test_eo_product.EmptyTestStore", attr_name=attr_name, index=index, **kwargs)
+        store.open(store_cls="tests.store.empty_test_store.EmptyTestStore", attr_name=attr_name, index=index, **kwargs)
         assert store._extract_data("value"), [attrs[attr_name][index]]
 
         assert len([i for i in store]) == len(store)
@@ -65,7 +65,7 @@ def test_fromattributestovar_accessor_errors():
     with pytest.raises(AccessorNotOpenError):
         store.close()
     with pytest.raises(AccessorNotOpenError):
-        store[""] = EOGroup()
+        store[""] = DataArray()
     with pytest.raises(AccessorNotOpenError):
         store.is_group("")
     with pytest.raises(AccessorNotOpenError):
@@ -91,12 +91,12 @@ def test_fromattributestovarstore(
     kwargs: dict,
 ):
     with (
-        mock.patch.object(EmptyTestStore, "__getitem__", return_value=EOGroup(attrs=attrs)),
+        mock.patch.object(EmptyTestStore, "__getitem__", return_value=DataArray(attrs=attrs)),
         mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
         mock.patch.object(EmptyTestStore, "__len__", return_value=2),
     ):
-        store.open(store_cls="tests.product.test_eo_product.EmptyTestStore", attr_name=attr_name, index=index, **kwargs)
-        assert store._extract_data("value"), [attrs[attr_name][index]]
+        store.open(store_cls="tests.store.empty_test_store.EmptyTestStore", attr_name=attr_name, index=index, **kwargs)
+        assert store._extract_data("value") == [attrs[attr_name][index]]
 
         assert len([i for i in store]) == len(store)
         assert len([i for i in store]) == len([i for i in store.iter("")])

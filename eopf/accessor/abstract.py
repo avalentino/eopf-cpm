@@ -25,20 +25,18 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import Any, Iterator, Optional, Type, TYPE_CHECKING, Union
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Type, Union
 
 from xarray import DataArray
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
-from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.logging import EOLogging
 
 if TYPE_CHECKING:
-    from xarray import DataArray
-    from xarray import Dataset
+    from xarray import DataArray, Dataset
 
 
 class AccessorStatus(enum.Enum):
@@ -71,13 +69,8 @@ class EOAccessor(MutableMapping[str, Any]):
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = {}
-        self._mask_and_scale = True
         self._kwargs = kwargs
         self._logger = EOLogging().get_logger("eopf.accessor.abstract")
-        eopf_config = EOConfiguration()
-
-        if "mask_and_scale" not in kwargs:
-            self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
         self._chunk_sizes: Optional[Chunk] = None
 
     def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
@@ -293,15 +286,6 @@ class EOAccessor(MutableMapping[str, Any]):
     def is_listable(self) -> bool:
         """bool: this store can be list or not"""
         return True
-
-    @property
-    def scale_and_mask(self) -> bool:
-        """Apply the mask and scale or not"""
-        return self._mask_and_scale
-
-    @scale_and_mask.setter
-    def scale_and_mask(self, newval: bool) -> None:
-        self._mask_and_scale = newval
 
     @abstractmethod
     def write_attrs(

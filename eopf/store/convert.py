@@ -28,6 +28,7 @@ from tempfile import mkdtemp
 from typing import Any, Optional, Tuple, Type, Union
 
 from distributed import get_client
+from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
@@ -37,15 +38,11 @@ from eopf.exceptions.errors import (
     ProductRetrievalError,
 )
 from eopf.logging import EOLogging
-from eopf.product import (
-    EOContainer,
-    EOProduct,
-)
 from eopf.product.datatree_validation import ValidationMode, is_valid
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
-from eopf.store import EOProductStore
+from eopf.store.abstract import EOAbstractDataTreeStore
+from eopf.store.datatree_store import ZARR_PRODUCT_FORMAT
 from eopf.store.store_factory import EOStoreFactory
-from eopf.store.zarr import ZARR_PRODUCT_FORMAT
 
 EOConfiguration().register_requested_parameter(
     "store__convert__use_multithreading",
@@ -59,11 +56,10 @@ def convert(
     source_path: AnyPath | str,
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
-    mask_and_scale: Optional[bool] = None,
     direct_read: bool = False,
     source_store_kwargs: Optional[dict[str, Any]] = None,
     target_store_kwargs: Optional[dict[str, Any]] = None,
-) -> Tuple[EOProduct | EOContainer, str]:
+) -> Tuple[DataTree, str]:
     """
     Converts a product from one format to another
 
@@ -76,8 +72,6 @@ def convert(
         the product will be placed under the dir and named via the default_filename_convention
     target_format: EOProductFormat
         format in which the source product will be converted
-    mask_and_scale: Optional[bool]
-        mask and scale the output product
     direct_read: bool
         read source product directly from s3 and/or zip
     source_store_kwargs: dict[str, Any] = {}
@@ -96,8 +90,7 @@ def convert(
     """
     LOGGER = EOLogging().get_logger("eopf.store.convert")
 
-    mask_and_scale, source_store_kwargs, target_store_kwargs = _init_args(
-        mask_and_scale,
+    source_store_kwargs, target_store_kwargs = _init_args(
         source_store_kwargs,
         target_store_kwargs,
     )
@@ -105,7 +98,7 @@ def convert(
     target_fspath: AnyPath = AnyPath.cast(url=target_path, **target_store_kwargs)
 
     # determine the source store
-    source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
+    source_store_class: Type[EOAbstractDataTreeStore] = EOStoreFactory.get_product_store_by_file(source_fspath)
     # Setup dask
     dask_context_manager = _setup_dask()
     tmp_download_dir = None
@@ -129,14 +122,12 @@ def convert(
             is_zip = False
 
         # when creating the eop the data should be kept as on disk
-        if "mask_and_scale" in source_store_kwargs:
-            mask_and_scale = source_store_kwargs.pop("mask_and_scale")
         # load the EOProduct from source_path
         source_store = source_store_class(
-            source_fspath, mask_and_scale=mask_and_scale, **source_store_kwargs
+            source_fspath, **source_store_kwargs
         )
         source_store.open()
-        eop: EOProduct | EOContainer = source_store.load()
+        eop: DataTree = source_store.load()
         source_store.close()
         _validate_converted(eop, LOGGER)
 
@@ -150,12 +141,6 @@ def convert(
             f"{output_dir}/{product_name}{target_store_class.EXTENSION}",
         )
 
-        # when writing the eop the data should be kept as on disk
-        if "mask_and_scale" in target_store_kwargs:
-            mask_and_scale = target_store_kwargs["mask_and_scale"]
-        else:
-            mask_and_scale = False
-
         # add to processing history cpm entry
         safe_output = source_fspath.basename
         cpm_output = f"{product_name}{target_store_class.EXTENSION}"
@@ -165,11 +150,11 @@ def convert(
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(
-            output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs
+            output_dir, **target_store_kwargs
         )
         mode: str = target_store_kwargs.get("mode", "w")
         target_store.open(mode=mode)
-        target_store[product_name] = eop
+        target_store.write(product_name,eop)
         target_store.close()
         elapsed_time = time.time() - start_time
         LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
@@ -184,23 +169,18 @@ def convert(
 
 
 def _init_args(
-    mask_and_scale: bool | None,
     source_store_kwargs: dict[str, Any] | None,
     target_store_kwargs: dict[str, Any] | None,
-) -> tuple[bool, dict[Any, Any], dict[Any, Any]]:
-    eopf_config = EOConfiguration()
-
-    if mask_and_scale is None:
-        mask_and_scale = bool(eopf_config.get("product__mask_and_scale"))
+) -> tuple[dict[Any, Any], dict[Any, Any]]:
 
     if source_store_kwargs is None:
         source_store_kwargs = {}
     if target_store_kwargs is None:
         target_store_kwargs = {}
-    return mask_and_scale, source_store_kwargs, target_store_kwargs
+    return source_store_kwargs, target_store_kwargs
 
 
-def _validate_converted(eop: EOProduct | EOContainer, logger: logging.Logger) -> None:
+def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
     validation_mode = ValidationMode.STAC | ValidationMode.STRUCTURE
     _, anomalies = is_valid(eop, validation_mode=validation_mode)
 
@@ -213,10 +193,10 @@ def _validate_converted(eop: EOProduct | EOContainer, logger: logging.Logger) ->
 
 
 def _resolve_target(
-    eop: EOProduct | EOContainer,
+    eop: DataTree,
     target_format: str,
     target_fspath: AnyPath,
-) -> Tuple[AnyPath, str, Type[EOProductStore]]:
+) -> Tuple[AnyPath, str, Type[EOAbstractDataTreeStore]]:
     target_store_class = None
 
     try:
@@ -234,6 +214,10 @@ def _resolve_target(
 
         if output_dir.isdir():
             for product_format, store_class in EOStoreFactory.product_formats.items():
+                print("formattgf")
+                print(target_format)
+                print(product_format)
+                print(store_class)
                 # iterate over each registered store and check if the target_format matches
                 if target_format == product_format:
                     target_store_class = store_class
@@ -241,7 +225,7 @@ def _resolve_target(
         # raise EOStoreFactoryNoRegisteredStoreError when no store could be retrieved
         if target_store_class is None:
             raise err
-        product_name = eop.get_default_file_name_no_extension()
+        product_name = eop.cpm.product_id
     return output_dir, product_name, target_store_class
 
 

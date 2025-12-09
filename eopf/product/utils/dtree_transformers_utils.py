@@ -1,0 +1,377 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+dtree_transformers_utils.py
+
+transformers utility functions
+
+"""
+
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    List,
+    Mapping,
+    Tuple,
+    Union,
+    cast,
+)
+from warnings import warn
+
+import dask.array as da
+import dask.dataframe as dd
+import lxml
+import numpy as np
+from lxml import etree
+from xarray import DataArray, Dataset, decode_cf
+from xarray.core.types import ErrorOptionsWithWarn
+
+from eopf.common.constants import (
+    DTYPE, VALID_MIN, VALID_MAX, FILL_VALUE, XARRAY_FILL_VALUE, SCALE_FACTOR, ADD_OFFSET, TARGET_DTYPE,
+)
+
+
+# ---------------------------------------------------------------------------
+# Type change
+# ---------------------------------------------------------------------------
+
+def transformation_astype(da_in: Union[DataArray | Dataset], parameter: str) -> Union[DataArray | Dataset]:
+    """Apply a specific dtype to a scaled variable
+
+    Parameters
+    ----------
+    da_in: DataArray
+
+    parameter: str
+        A string representation of numpy dtype
+    """
+    if not isinstance(da_in, DataArray):
+        return da_in
+
+    try:
+        target_dtype = np.dtype(parameter)
+    except KeyError as e:
+        raise KeyError("Unknown dtype") from e
+
+    if np.issubdtype(parameter, np.datetime64):
+        # xarray by default converts to times to nanosecods, see issue below
+        # https://github.com/pydata/xarray/issues/4427, 15.02.25
+        xds = decode_cf(Dataset({"time": (da_in.dims, da_in.data, da_in.attrs)}))
+        # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
+        # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
+        out = xds["time"]
+        new_attrs = dict(out.attrs)
+        new_attrs[DTYPE] = "<M8[ns]"
+        return out.assign_attrs(new_attrs)
+
+    return da_in.astype(target_dtype).assign_attrs({**da_in.attrs, DTYPE: parameter})
+
+
+# ---------------------------------------------------------------------------
+# dim expand / squeeze / transpose
+# ---------------------------------------------------------------------------
+
+def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+    if not isinstance(da_in, DataArray):
+        raise TypeError("Only DataArray accepted")
+
+    if "axis" not in parameter or "dimensions" not in parameter:
+        raise KeyError("Missing parameters")
+    data = da.expand_dims(da_in.data, axis=tuple(parameter["axis"]))
+    return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
+
+
+def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+    if not isinstance(da_in, DataArray):
+        raise TypeError("Only DataArray accepted")
+    if "axis" not in parameter or "dimensions" not in parameter:
+        raise KeyError("Missing parameters")
+    data = da.squeeze(da_in.data, axis=tuple(parameter["axis"]))
+    return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
+
+
+def transformation_transpose(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
+    if not isinstance(da_in, DataArray):
+        raise TypeError("Only DataArray accepted")
+    data = da.transpose(da_in.data, axes=parameter)
+    return DataArray(name=da_in.name, data=data, dims=da_in.dims, attrs=da_in.attrs)
+
+
+def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
+    """Transpose EOVariables data such that raster dims are the last one in the list of dims
+
+    Parameters
+    ----------
+    da_in: DataArray
+
+    parameter: Union[List[int], Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    if not isinstance(da_in, DataArray):
+        raise TypeError("Only DataArray accepted")
+    input_data = da_in.data
+    if len(input_data.shape) == 4:
+        input_data = input_data.transpose(0, 1, 3, 2)
+
+    new_shape = input_data.shape[:-1]
+
+    # Flatten all dates and convert to dask dataframe
+    x = input_data.ravel().reshape(-1, 26)
+    df = x.to_dask_dataframe()
+
+    # Each row consists of 26 columns each with one character of the date => join these characters
+    df = df.astype(str).map_partitions(lambda pdf: pdf.apply("".join, axis=1), meta=(None, str))
+    df = df.map(lambda s: None if set(s) == {"-"} else s, meta=(None, str))
+    df = dd.to_datetime(df, format="%Y-%m-%d %H:%M:%S.%f", errors="coerce")
+
+    new_data = df.to_dask_array(lengths=True).reshape(new_shape)
+    dims = da_in.dims[:-1]
+    return DataArray(new_data, dims=dims, attrs=da_in.attrs)
+
+
+def transformation_dimensions(da_in: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
+    """
+    Replace the DataArray's dimension names, supporting both reordering and renaming.
+    """
+    if not isinstance(da_in, DataArray):
+        return da_in
+    # allow "x y z" → ["x", "y", "z"]
+    if isinstance(parameter, str):
+        parameter = parameter.split()
+    new_dims = tuple(parameter)
+    old_dims = da_in.dims
+    if len(old_dims) != len(new_dims):
+        raise ValueError(f"Cannot reassign dims: {old_dims} -> {new_dims}")
+    # ---- 1. Reorder dims if needed ----
+    # Build mapping: {"old_dim": "new_dim"} but only for reordering
+    reorder_map = dict(zip(old_dims, new_dims))
+    # swap_dims REORDERS dims, does not rename
+    if old_dims != new_dims:
+        da_tmp = da_in.swap_dims(reorder_map)
+    else:
+        da_tmp = da_in
+    # ---- 2. Rename dims (final names) ----
+    # swap_dims may leave the same names as before; now rename to desired names
+    final_dims = da_tmp.dims  # dims after reordering
+    rename_map = {final_dims[i]: new_dims[i] for i in range(len(new_dims))}
+    da_out = da_tmp.rename(rename_map)
+    return da_out
+
+
+# ---------------------------------------------------------------------------
+# attribute update + dtype cast
+# ---------------------------------------------------------------------------
+
+def transformation_attributes(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> Union[
+    DataArray | Dataset]:
+    if not isinstance(da_in, DataArray):
+        return da_in
+    attrs = dict(da_in.attrs)
+
+    if "dimensions" in parameter:
+        warn("Remove 'dimensions' from attributes mapping", DeprecationWarning)
+        parameter = dict(parameter)
+        parameter.pop("dimensions")
+
+    attrs.update({k: v for k, v in parameter.items() if k not in {DTYPE}})
+    out = da_in.assign_attrs(attrs)
+
+    if DTYPE in parameter:
+        return cast(DataArray, transformation_astype(out, parameter[DTYPE]))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# basic indexing
+# ---------------------------------------------------------------------------
+
+def transformation_sub_array(da_in: Union[DataArray | Dataset], parameter: dict[str, Any]) -> DataArray:
+    if not isinstance(da_in, DataArray):
+        raise TypeError("Only DataArray accepted")
+    indexers: Mapping[Any, Any] = parameter.pop("indexers", {})
+    drop: bool = parameter.pop("drop", False)
+    missing_dims: ErrorOptionsWithWarn = parameter.pop("missing_dims", "raise")
+    return da_in.isel(indexers=indexers, drop=drop, missing_dims=missing_dims, **parameter)
+
+
+# ---------------------------------------------------------------------------
+# bit packing
+# ---------------------------------------------------------------------------
+
+def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> np.ndarray[Any, Any]:
+    result = np.packbits(array, *args, **kwargs)
+    return result.squeeze(axis=kwargs["axis"])
+
+
+def transformation_pack_bits(da_in: Union[DataArray | Dataset], parameter: Any) -> DataArray:
+    """Pack bit the parameter dimension of eo_obj."""
+    if not isinstance(da_in, DataArray):
+        raise TypeError("Only DataArray accepted")
+    if isinstance(parameter, str):
+        axis = da_in.get_axis_num(parameter)
+        dim_to_remove = parameter
+    else:
+        axis = parameter
+        dim_to_remove = da_in.dims[axis]
+
+    new_data = _xarray_to_data_map_block(
+        _block_pack_bit,
+        da_in,
+        axis=axis,
+        drop_axis=axis,
+        bitorder="little",
+    )
+
+    new_dims = tuple(d for d in da_in.dims if d != dim_to_remove)
+    return DataArray(new_data, dims=new_dims, attrs=da_in.attrs)
+
+
+def _xarray_to_data_map_block(
+        func: Callable[[Any], Any],
+        data_array: DataArray,
+        *args: Any,
+        **kwargs: Any,
+) -> da.Array:
+    array = data_array.data
+    if isinstance(array, da.Array):
+        return da.map_blocks(func, array, *args, **kwargs)
+    return func(array, *args, **kwargs)
+
+
+# ---------------------------------------------------------------------------
+# rechunking
+# ---------------------------------------------------------------------------
+
+def transformation_rechunk(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> Union[DataArray | Dataset]:
+    if not isinstance(da_in, DataArray):
+        return da_in
+    chunks = {dim: parameter[str(dim)] for dim in da_in.dims if dim in parameter}
+    return da_in.chunk(chunks)
+
+
+# ---------------------------------------------------------------------------
+# masc and scale (attributes update only)
+# ---------------------------------------------------------------------------
+def transformation_mask_and_scale(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
+    """
+    Mask and scale are applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if parameter is None:
+        return eo_obj
+
+    if not isinstance(eo_obj, DataArray):
+        return eo_obj
+
+    eo_obj = _transformation_mask(eo_obj, parameter)
+    return _transformation_scale(eo_obj, parameter)
+
+
+def _transformation_mask(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
+    """
+    Mask are applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, DataArray):
+        return eo_obj
+
+    # masking
+    # retrieve masking parameters and update EOV attrs
+    valid_min = parameter.get(VALID_MIN, None)
+    valid_max = parameter.get(VALID_MAX, None)
+    fill_value = parameter.get(FILL_VALUE, None)
+
+    # do not apply masking but update EOV._data.attrs
+    if valid_min is not None:
+        eo_obj.attrs[VALID_MIN] = valid_min
+    if valid_max is not None:
+        eo_obj.attrs[VALID_MAX] = valid_max
+    if fill_value is not None:
+        eo_obj.attrs[XARRAY_FILL_VALUE] = fill_value
+
+    return eo_obj
+
+
+def _transformation_scale(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[
+    DataArray | Dataset]:
+    """
+    Scale is applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, DataArray):
+        return eo_obj
+
+    # scaling
+    # retrieve scaling parameters and update EOV attrs
+    scale_factor = parameter.get(SCALE_FACTOR, None)
+    add_offset = parameter.get(ADD_OFFSET, None)
+    target_dtype = parameter.get(TARGET_DTYPE, None)
+
+    # do not apply scalling but update EOV._data.attrs and EOV._attrs to allow future scaling
+    if scale_factor is not None:
+        eo_obj.attrs[SCALE_FACTOR] = scale_factor
+    if add_offset is not None:
+        eo_obj.attrs[ADD_OFFSET] = add_offset
+    if target_dtype is not None:
+        eo_obj.attrs[TARGET_DTYPE] = target_dtype
+
+    return eo_obj
+
+
+def transformation_apply_spacing(eo_obj: Union[DataArray | Dataset], parameter: dict[str, Any]) -> Union[
+    DataArray | Dataset]:
+    """
+    scaling transform
+
+    Parameters
+    ----------
+    eo_obj
+    parameter
+
+    Returns
+    -------
+
+    """
+    if not isinstance(eo_obj, DataArray):
+        raise TypeError("Only DataArray accepted")
+
+    required_keys = ["basepath", "relpath", "spacing", "n_lines"]
+
+    if not all(key in parameter for key in required_keys):
+        raise KeyError("Missing parameters")
+
+    # Open annotation file
+    abspath = parameter["basepath"] / parameter["relpath"]
+    with abspath.open("r") as fin:
+        tree = etree.parse(fin)
+
+    spacing_tag = tree.xpath("//" + parameter["spacing"])
+    n_lines_tag = tree.xpath("//" + parameter["n_lines"])
+    if (
+            isinstance(spacing_tag, list)
+            and isinstance(n_lines_tag, list)
+            and isinstance(spacing_tag[0], lxml.etree._Element)
+            and isinstance(n_lines_tag[0], lxml.etree._Element)
+            and hasattr(spacing_tag[0], "text")
+            and hasattr(n_lines_tag[0], "text")
+    ):
+        # Extract elements matching the XPath expressions
+        spacing = np.float32(str(spacing_tag[0].text))
+        n_lines = np.int16(str(n_lines_tag[0].text))
+        coeff = spacing * (n_lines - 1)
+        # Scale variable
+        return eo_obj * coeff
+    return eo_obj

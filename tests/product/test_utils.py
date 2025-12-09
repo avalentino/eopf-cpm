@@ -24,6 +24,7 @@ import numpy as np
 import pytest
 from hypothesis import assume, given
 from numpy import uint16
+from xarray import DataArray
 
 from eopf.common.geometry_utils import bbox_block
 from eopf.common.json_utils import (
@@ -33,8 +34,7 @@ from eopf.common.json_utils import (
     encode_attr,
 )
 from eopf.common.type_utils import convert_to_native_python_type, reverse_conv
-from eopf.product.eo_variable import EOVariable
-from eopf.product.utils.transformers_utils import (
+from eopf.product.utils.dtree_transformers_utils import (
     transformation_astype,
     transformation_attributes,
     transformation_dimensions,
@@ -275,7 +275,7 @@ def test_bbox_block(testdata_block_x, testdata_block_y):
 @pytest.mark.parametrize(
     "var, axis, dimensions",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), [0], ("x", "y", "z")),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 5)))), [0], ("x", "y", "z")),
     ],
 )
 def test_transformation_expand_dims(var, axis, dimensions):
@@ -288,7 +288,7 @@ def test_transformation_expand_dims(var, axis, dimensions):
 @pytest.mark.parametrize(
     "var, dtypeout",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 1)))), "float64"),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 1)))), "float64"),
     ],
 )
 def test_transformation_dtype(var, dtypeout):
@@ -301,7 +301,7 @@ def test_transformation_dtype(var, dtypeout):
     "var, outchunk, expected",
     [
         (
-            EOVariable("test", data=da.from_array(np.zeros((50, 20)), chunks=(5, 5))),
+            DataArray(name="test", data=da.from_array(np.zeros((50, 20)), chunks=(5, 5))),
             {"dim_0": 1, "dim_1": 1},
             (
                 (
@@ -371,7 +371,7 @@ def test_transformation_rechunk(var, outchunk, expected):
 @pytest.mark.parametrize(
     "var, axis, dimensions",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 1)))), [1], ("x",)),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 1)))), [1], ("x",)),
     ],
 )
 def test_transformation_squeeze(var, axis, dimensions):
@@ -384,7 +384,7 @@ def test_transformation_squeeze(var, axis, dimensions):
 @pytest.mark.parametrize(
     "var, axis, new_shape",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((1, 5)))), None, (5, 1)),
+        (DataArray(name="test", data=da.from_array(np.zeros((1, 5)))), None, (5, 1)),
     ],
 )
 def test_transformation_transpose(var, axis, new_shape):
@@ -396,7 +396,7 @@ def test_transformation_transpose(var, axis, new_shape):
 @pytest.mark.parametrize(
     "var, dimensions",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), ("x", "y")),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 5)))), ("x", "y")),
     ],
 )
 def test_transformation_dimensions(var, dimensions):
@@ -408,7 +408,7 @@ def test_transformation_dimensions(var, dimensions):
 @pytest.mark.parametrize(
     "var, attrs",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), {"units": "meters"}),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 5)))), {"units": "meters"}),
     ],
 )
 def test_transformation_attributes(var, attrs):
@@ -421,7 +421,7 @@ def test_transformation_attributes(var, attrs):
 @pytest.mark.parametrize(
     "var, selector, result",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), {"dim_0": 0}, ("dim_1",)),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 5)))), {"dim_0": 0}, ("dim_1",)),
     ],
 )
 def test_transformation_sub_array(var, selector, result):
@@ -433,7 +433,7 @@ def test_transformation_sub_array(var, selector, result):
 @pytest.mark.parametrize(
     "var, axis",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 5), dtype=bool))), "dim_1"),
+        (DataArray(name="test", data=da.from_array(np.zeros((5, 5), dtype=bool))), "dim_1"),
     ],
 )
 def test_transformation_pack_bits(var, axis):

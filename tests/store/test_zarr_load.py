@@ -18,12 +18,11 @@ from tempfile import TemporaryDirectory
 import dask.array as da
 import pytest
 from numpy import arange
+from xarray import DataArray, DataTree
 
+from eopf import EODataTreeSafeStore, EODataTreeStore
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.product import EOGroup, EOProduct, EOVariable
-from eopf.store.safe import EOSafeStore
-from eopf.store.zarr import EOZarrStore
 
 INPUT_DIR = AnyPath(EOPF_CPM_PATH) / "../docs/source/_data/"
 OUTPUT_DIR = AnyPath(EOPF_CPM_PATH) / "../tests/data/store/"
@@ -49,12 +48,12 @@ def test_zarr_load_scale_unscaled(legacy_product):
     nameprod = legacy_product.split(".")[0]
 
     # load EOSafeStore with mask_and_scale=False
-    safe_store = EOSafeStore(legacy_path, mask_and_scale=False)
+    safe_store = EODataTreeSafeStore(legacy_path).open()
     eop = safe_store.load(name=nameprod)
     # save to ZARR
-    write_store = EOZarrStore(OUTPUT_DIR)
-    write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
-    write_store[nameprod] = eop
+    write_store = EODataTreeStore(OUTPUT_DIR)
+    write_store.open(mode=OpeningMode.CREATE)
+    write_store.write(nameprod, eop)
     write_store.close()
 
     # Load the ZARR product
@@ -62,32 +61,33 @@ def test_zarr_load_scale_unscaled(legacy_product):
     assert zarr_product_path.exists()
 
     # load the zarr with mask_and_scale=True
-    eo_ll = EOZarrStore(zarr_product_path, mask_and_scale=True).load()
+    eo_ll = EODataTreeStore(zarr_product_path).open(xarray_read_kwargs={"decode_cf": True,
+                                                                        "mask_and_scale": True, }).load()
 
     # get each coordinate of each EOVariable in measurements
-    for eovname in eop._groups.get("measurements")._variables.keys():
-        eop_variable = eop._groups.get("measurements")._variables[eovname]
+    for eovname in eop.get("measurements").data_vars.keys():
+        eop_variable = eop.get("measurements").data_vars[eovname]
         scalable_coords = [
             coord_name
-            for coord_name in eop_variable._data.coords
+            for coord_name in eop_variable.coords
             if (
-                "scale_factor" in eop_variable._data.coords[coord_name].attrs
-                or "add_offset" in eop_variable._data.coords[coord_name].attrs
+                    "scale_factor" in eop_variable.coords[coord_name].attrs
+                    or "add_offset" in eop_variable.coords[coord_name].attrs
             )
         ]
         for coord_name in scalable_coords:
             # The coordinates are scaled as per "scale_factor" and "add_offset"
             scale_factor = (
-                eop._groups.get("measurements")._variables[eovname].coords[coord_name].attrs.get("scale_factor", 1.0)
+                eop.get("measurements").data_vars[eovname].coords[coord_name].attrs.get("scale_factor", 1.0)
             )
             add_offset = (
-                eop._groups.get("measurements")._variables[eovname].coords[coord_name].attrs.get("add_offset", 0.0)
+                eop.get("measurements").data_vars[eovname].coords[coord_name].attrs.get("add_offset", 0.0)
             )
             expected_data = (
-                eop._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data * scale_factor
-                + add_offset
+                    eop.get("measurements").data_vars[eovname].coords[coord_name].compute().data * scale_factor
+                    + add_offset
             )
-            output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
+            output_data = eo_ll.get("measurements").data_vars[eovname].coords[coord_name].compute().data
             assert (output_data == expected_data).all()
 
     # delete the zarr file
@@ -102,19 +102,19 @@ def test_zarr_load_scale_unscaled(legacy_product):
     ("legacy_product", "mask_and_scale_safe", "mask_and_scale_zarr"),
     [
         (
-            "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
-            False,
-            False,
+                "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
+                False,
+                False,
         ),
         (
-            "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
-            True,
-            False,
+                "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
+                True,
+                False,
         ),
         (
-            "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
-            True,
-            True,
+                "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
+                True,
+                True,
         ),
     ],
 )
@@ -143,12 +143,13 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
     nameprod = legacy_product.split(".")[0]
 
     # load EOSafeStore with mask_and_scale=False
-    safe_store = EOSafeStore(legacy_path, mask_and_scale=mask_and_scale_safe)
+    safe_store = EODataTreeSafeStore(legacy_path, mask_and_scale=mask_and_scale_safe)
     eop = safe_store.load(name=nameprod)
     # save to ZARR
-    write_store = EOZarrStore(OUTPUT_DIR, mask_and_scale=mask_and_scale_zarr)
-    write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
-    write_store[nameprod] = eop
+    write_store = EODataTreeStore(OUTPUT_DIR).open(mode=OpeningMode.CREATE, xarray_read_kwargs={"decode_cf": True,
+                                                                                                "mask_and_scale": True, })
+    write_store.open(mode=OpeningMode.CREATE)
+    write_store.write(nameprod, eop)
     write_store.close()
 
     # Load the ZARR product
@@ -156,23 +157,25 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
     assert zarr_product_path.exists()
 
     # load the zarr with mask_and_scale=True
-    eo_ll = EOZarrStore(zarr_product_path, mask_and_scale=mask_and_scale_zarr).load()
+    eo_ll = EODataTreeStore(zarr_product_path).open(xarray_read_kwargs={"decode_cf": True,
+                                                                        "mask_and_scale": True, }).load()
 
     # get each coordinate of each EOVariable in measurements
-    for eovname in eop._groups.get("measurements")._variables.keys():
-        eop_variable = eop._groups.get("measurements")._variables[eovname]
+    assert len(eop.get("measurements").data_vars.keys()) != 0
+    for eovname in eop.get("measurements").data_vars.keys():
+        eop_variable = eop.get("measurements").data_vars[eovname]
         scalable_coords = [
             coord_name
-            for coord_name in eop_variable._data.coords
+            for coord_name in eop_variable.coords
             if (
-                "scale_factor" in eop_variable._data.coords[coord_name].attrs
-                or "add_offset" in eop_variable._data.coords[coord_name].attrs
+                    "scale_factor" in eop_variable.coords[coord_name].attrs
+                    or "add_offset" in eop_variable.coords[coord_name].attrs
             )
         ]
         for coord_name in scalable_coords:
-            # The coordinates are not scaled; have the same values as in EOProduct loaded with EOSafeStore
-            expected_data = eop._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
-            output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
+            # The coordinates are not scaled; have the same values as in DataTree loaded with EOSafeStore
+            expected_data = eop.get("measurements").data_vars[eovname].coords[coord_name].compute().data
+            output_data = eo_ll.get("measurements").data_vars[eovname].coords[coord_name].compute().data
             assert (output_data == expected_data).all()
 
     # delete the zarr file
@@ -188,23 +191,24 @@ def test_datetime64_encoding():
     """
     output_directory = TemporaryDirectory()
 
-    eo_data = EOProduct(name="")
-    eo_data["measurements"] = EOGroup()
+    eo_data = DataTree(name="")
+    eo_data["measurements"] = DataTree()
     data = da.from_array(arange(1000).astype("datetime64[ns]"), chunks=100)
-    reference_eov = EOVariable(data=data, dims="x")
+    reference_eov = DataArray(data=data, dims="x")
     eo_data["measurements/time"] = reference_eov
-    with EOZarrStore(url=output_directory.name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        st["eo_data"] = eo_data
+    st = EODataTreeStore(url=output_directory.name).open(mode=OpeningMode.CREATE)
+    st.write("eo_data", eo_data)
+    print(AnyPath(output_directory.name).ls())
 
-    # test by loading the EOProduct
+    # test by loading the DataTree
     input_dir = os.path.join(output_directory.name, "eo_data.zarr")
-    with EOZarrStore(url=input_dir).open(mode=OpeningMode.OPEN) as st:
-        eo_product = st.load()
-        assert eo_product.measurements.time.data.dtype == reference_eov.data.dtype
+    st = EODataTreeStore(url=input_dir).open(mode=OpeningMode.OPEN)
+    eo_product = st.load()
+    assert eo_product.measurements.time.data.dtype == reference_eov.data.dtype
 
     # test by retrieving the individual variable
-    with EOZarrStore(url=input_dir).open(mode=OpeningMode.OPEN) as st2:
-        eov_from_zarr = st2["measurements/time"]
-        assert eov_from_zarr.data.dtype == reference_eov.data.dtype
+    st2 = EODataTreeStore(url=input_dir).open(mode=OpeningMode.OPEN)
+    eov_from_zarr = st2.load()["measurements/time"]
+    assert eov_from_zarr.data.dtype == reference_eov.data.dtype
 
     output_directory.cleanup()

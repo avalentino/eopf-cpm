@@ -27,7 +27,7 @@ import yaml
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
-from eopf import EOZarrStore
+from eopf import EODataTreeStore
 from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.cli.services.kafka_server import EOKafkaServer
 from eopf.cli.services.web_server import EOWebServer
@@ -115,10 +115,10 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            if EOZarrStore.guess_can_read(pf):
-                with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load("test")
-                    assert "measurements" in loaded_prod
+            if EODataTreeStore.guess_can_read(pf):
+                st = EODataTreeStore(url=pf).open()
+                loaded_prod = st.load("test")
+                assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit
@@ -140,10 +140,10 @@ def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            if EOZarrStore.guess_can_read(pf):
-                with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load("test")
-                    assert "measurements" in loaded_prod
+            if EODataTreeStore.guess_can_read(pf):
+                st = EODataTreeStore(url=pf).open()
+                loaded_prod = st.load("test")
+                assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit
@@ -162,10 +162,10 @@ def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_out
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            if EOZarrStore.guess_can_read(pf):
-                with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load("test")
-                    assert "measurements" in loaded_prod
+            if EODataTreeStore.guess_can_read(pf):
+                st = EODataTreeStore(url=pf).open()
+                loaded_prod = st.load("test")
+                assert "measurements" in loaded_prod
 
 
 def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
@@ -199,9 +199,9 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
         print(output_product)
         print(AnyPath.cast(used_output_dir))
     assert output_product.exists()
-    with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
+    st = EODataTreeStore(url=output_product).open()
+    loaded_prod = st.load("test")
+    assert "measurements" in loaded_prod
     output_product.rm(recursive=True)
     if used_output_dir is not None:
         outputs_product = AnyPath.cast(
@@ -319,11 +319,11 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         ),
     )
     assert output_product.exists()
-    with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
-        assert "quality" in loaded_prod
-        assert loaded_prod["quality"].attrs["qc"]["global_status"] == "PASSED"
+    st = EODataTreeStore(url=output_product).open()
+    loaded_prod = st.load("test")
+    assert "measurements" in loaded_prod
+    assert "quality" in loaded_prod
+    assert loaded_prod["quality"].attrs["qc"]["global_status"] == "PASSED"
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()
@@ -332,9 +332,9 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            with EOZarrStore(url=pf).open() as st:
-                loaded_prod = st.load("test")
-                assert "measurements" in loaded_prod
+            st = EODataTreeStore(url=pf).open()
+            loaded_prod = st.load("test")
+            assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit
@@ -368,9 +368,9 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(data["io"]["output_products"][0]["path"])
     assert output_product.exists()
-    with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load("test")
-        assert len(loaded_prod) > 0
+    st = EODataTreeStore(url=output_product).open()
+    loaded_prod = st.load("test")
+    assert len(loaded_prod) > 0
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()
@@ -379,10 +379,10 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            if EOZarrStore.guess_can_read(pf):
-                with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load("test")
-                    assert len(loaded_prod) != 0
+            if EODataTreeStore.guess_can_read(pf):
+                st = EODataTreeStore(url=pf).open()
+                loaded_prod = st.load("test")
+                assert len(loaded_prod) != 0
 
 
 @pytest.mark.unit

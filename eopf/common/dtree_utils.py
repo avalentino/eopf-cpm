@@ -23,11 +23,21 @@ from typing import Any, Dict, Sequence, cast
 
 import xarray as xr
 import zarr
+from xarray import DataArray
 from xarray.core.datatree import DataTree
 
 from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import get_product_id
+
+# since the __getitem__ of stores can not return None
+# one can use the NONE_EOV
+NONE_Array: DataArray = DataArray(name="None")
+
+
+def is_None_Array(ar: DataArray) -> bool:
+    """DataArray used as replacement for None"""
+    return ar.name == "None"
 
 
 def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree:

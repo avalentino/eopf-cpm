@@ -50,7 +50,6 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
         test = Test()
         urls = [filepath] * 5
         delay = test.parallel_load(urls)
-        with pytest.raises(TypeError):
-            print(dask.compute(delay))
+        print(dask.compute(delay))
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)

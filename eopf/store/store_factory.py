@@ -23,7 +23,6 @@ from typing import Any, Callable, Optional, Type
 
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
-from eopf.store import EOProductStore
 from eopf.store.abstract import EOAbstractDataTreeStore
 
 
@@ -32,7 +31,7 @@ class EOStoreFactory:
     The EOProductStore factory impl
     """
 
-    product_formats: dict[str, Type[EOProductStore] | Type[EOAbstractDataTreeStore]] = (
+    product_formats: dict[str, Type[EOAbstractDataTreeStore]] = (
         {}
     )
 
@@ -41,8 +40,8 @@ class EOStoreFactory:
 
     @classmethod
     def register_store(cls, product_format: str) -> Callable[
-        [Type[EOProductStore] | Type[EOAbstractDataTreeStore]],
-        Type[EOProductStore] | Type[EOAbstractDataTreeStore],
+        [ Type[EOAbstractDataTreeStore]],
+        Type[EOAbstractDataTreeStore],
     ]:
         """
         Register a store
@@ -56,8 +55,8 @@ class EOStoreFactory:
         """
 
         def inner_register(
-            wrapped: Type[EOProductStore] | Type[EOAbstractDataTreeStore],
-        ) -> Type[EOProductStore] | Type[EOAbstractDataTreeStore]:
+            wrapped: Type[EOAbstractDataTreeStore],
+        ) -> Type[EOAbstractDataTreeStore]:
             cls.product_formats[product_format] = wrapped
             return wrapped
 
@@ -68,7 +67,7 @@ class EOStoreFactory:
         cls,
         file_path: str | AnyPath,
         storage_options: Optional[dict[str, Any]] = None,
-    ) -> Type[EOProductStore] | Type[EOAbstractDataTreeStore]:
+    ) -> Type[EOAbstractDataTreeStore]:
         """
         Get the store able to read this file, file need to exist
         Parameters
@@ -91,7 +90,7 @@ class EOStoreFactory:
     @classmethod
     def get_product_store_by_filename(
         cls, file_path: str
-    ) -> Type[EOProductStore] | Type[EOAbstractDataTreeStore]:
+    ) ->Type[EOAbstractDataTreeStore]:
         """
         Get the store able to read this filename, this is a simple dummy test on the filename
         Parameters
@@ -112,7 +111,7 @@ class EOStoreFactory:
     @classmethod
     def get_product_store_by_format(
         cls, item_format: str
-    ) -> Type[EOProductStore] | Type[EOAbstractDataTreeStore]:
+    ) -> Type[EOAbstractDataTreeStore]:
         """
         Get the product store by asking with a specific format ( zarr etc)
         Parameters
@@ -132,7 +131,7 @@ class EOStoreFactory:
     @classmethod
     def get_product_stores_available(
         cls,
-    ) -> dict[str, Type[EOProductStore] | Type[EOAbstractDataTreeStore]]:
+    ) -> dict[str, Type[EOAbstractDataTreeStore]]:
         """
         Get the available product store dict
         Returns

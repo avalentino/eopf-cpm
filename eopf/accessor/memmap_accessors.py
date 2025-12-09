@@ -27,7 +27,7 @@ from pathlib import PurePath
 from typing import Any, Dict, Iterator, MutableMapping, Optional
 
 import numpy as np
-from xarray import DataArray, Dataset
+from xarray import DataArray
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import (
@@ -176,7 +176,7 @@ class MemMapAccessor(EOAccessor):
         super().open(mode=mode, chunk_sizes=chunk_sizes)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in [OpeningMode.CREATE]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -391,7 +391,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         super().open(mode=mode, chunk_sizes=chunk_sizes)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in [OpeningMode.CREATE]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -581,7 +581,7 @@ class FixedMemMapAccessor(EOAccessor):
 
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in [OpeningMode.CREATE]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -1024,7 +1024,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                 memmap.reset()
                 del memmap
 
-        eog: Dataset = Dataset(name="product_metadata", attrs=eog_attrs)
+        eog: DataArray = DataArray(name="product_metadata", attrs=eog_attrs)
         return eog
 
     def __iter__(self) -> Iterator[str]:

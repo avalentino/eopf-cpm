@@ -18,7 +18,7 @@ import traceback
 import pytest
 from click.testing import CliRunner
 
-from eopf import EOZarrStore
+from eopf import EODataTreeStore
 from eopf.cli.cli_qualitycontrol_triggers import EOCLIQualityControlCheckTrigger
 from eopf.common.file_utils import AnyPath
 
@@ -28,8 +28,8 @@ def test_cli_qualitycontrol(fake_template_product, OUTPUT_DIR):
     print(fake_template_product.attrs)
     output_sub_dir = os.path.join(OUTPUT_DIR, "cli_eoqc")
     AnyPath.cast(output_sub_dir).mkdir(exist_ok=True)
-    zarr_store = EOZarrStore(url=output_sub_dir).open(mode="w")
-    zarr_store[""] = fake_template_product
+    zarr_store = EODataTreeStore(url=output_sub_dir).open(mode="w")
+    zarr_store.write("", fake_template_product)
     zarr_store.close()
     input_path = AnyPath.cast(output_sub_dir).ls()[0]
     runner = CliRunner()

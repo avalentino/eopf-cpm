@@ -29,6 +29,7 @@ from numpy.fft import fft2
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 from scipy.ndimage import median_filter
+from xarray import DataArray
 from xarray.core.datatree import DataTree
 
 from eopf import EOConfiguration, EOLogging
@@ -43,10 +44,9 @@ from eopf.computing.abstract import (
 )
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
-from eopf.product import EOProduct, history_utils
+from eopf.product import history_utils
 from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_validation import ValidationMode
-from eopf.product.eo_variable import EOVariable
 
 
 class TestAbstractProcessStep(EOProcessingStep):
@@ -64,8 +64,8 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any
-    ) -> dict[str, EOProduct | DataTree]: ...
+        self, inputs: dict[str, DataTree], **kwargs: Any
+    ) -> dict[str, DataTree]: ...
 
 
 def add_variable(tree: DataTree, path: str, data: da.Array, dims, attrs: dict):
@@ -806,8 +806,8 @@ def fake_product(variable_paths):
 
 @pytest.fixture
 def output_expected_product(variable_paths):
-    product = EOProduct("expected_product")
-    product["/measurements/variable"] = EOVariable(
+    product = DataTree(name="expected_product")
+    product["/measurements/variable"] = DataArray(
         "variable", np.array([15]) * len(variable_paths)
     )
     return product
@@ -1147,9 +1147,9 @@ class TestHistoryProcessor(EOProcessingUnit):
     ) -> MappingDataType:  # pragma: no cover
         output: DataTree = copy.deepcopy(cast(DataTree, inputs["in"]))
         output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
-        output.attrs["stac_discovery"]["id"] = output.cpm.product_id()
+        output.attrs["stac_discovery"]["id"] = output.cpm.product_id
         output.cpm.product_type = "L2FAKEY"
-        output.name = output.cpm.product_id()
+        output.name = output.cpm.product_id
         return {"out": output}
 
 

@@ -30,13 +30,12 @@ from typing import (
     KeysView,
     MutableMapping,
     Optional,
-    cast,
     Union,
+    cast,
 )
 
 import xarray as xr
-from xarray import DataArray
-from xarray import Dataset
+from xarray import DataArray, Dataset
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
@@ -92,8 +91,6 @@ class EOGribAccessor(EOReadOnlyAccessor):
         """
 
         # open is a class (constructor).
-        if "mask_and_scale" in kwargs:
-            kwargs.pop("mask_and_scale")
         local_path: AnyPath = self.url.get()
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
         self._ds = xr.open_dataset(
@@ -138,7 +135,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
             raise KeyError(f"key {path} not exist")
         return iter(keys)
 
-    def __getitem__(self, key: str) -> Union["DataArray", "Dataset"]:
+    def __getitem__(self, key: str) -> "DataArray":
         """
 
         Parameters
@@ -153,7 +150,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         """
         self.check_is_opened()
         if self.is_group(key):
-            return Dataset()
+            return DataArray()
         if not self.is_variable(key):
             raise KeyError(f"{key} not found in {self.url}")
         group, sub_path = downsplit_eo_path(key)
@@ -163,7 +160,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
             data = not_none(self._ds)[key]
         return DataArray(data=data)
 
-    def __setitem__(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
+    def __setitem__(self, key: str, value: Union["DataArray","Dataset"]) -> None:
         raise NotImplementedError()
 
     def __len__(self) -> int:

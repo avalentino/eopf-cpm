@@ -23,7 +23,7 @@ import pytest
 import yaml
 from click.testing import CliRunner
 
-from eopf import EOZarrStore
+from eopf import EODataTreeStore
 from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
@@ -107,7 +107,8 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
     output_store_driver = parser_results.io_config.output_products[0].store_class
 
     assert (
-        output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
+            output_store_driver == EOStoreFactory.get_product_stores_available()[
+        output_product_data[0].get("store_type")]
     )
     assert parser_results.io_config.output_products[0].store_params == parse_store_params(
         payload["io"]
@@ -138,10 +139,10 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            if EOZarrStore.guess_can_read(pf):
-                with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load("test")
-                    assert "measurements" in loaded_prod
+            if EODataTreeStore.guess_can_read(pf):
+                st = EODataTreeStore(url=pf).open()
+                loaded_prod = st.load("test")
+                assert "measurements" in loaded_prod
             pf.rm(recursive=True)
 
 
@@ -260,9 +261,9 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
 
     output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
     assert output_product.exists()
-    with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
+    st = EODataTreeStore(url=output_product).open()
+    loaded_prod = st.load("test")
+    assert "measurements" in loaded_prod
 
 
 def run_runner(yaml_file):
@@ -274,16 +275,16 @@ def run_runner(yaml_file):
 def run_runner_data(yaml_data):
     runner = EORunner()
     with mock.patch(
-        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1"]
         runner.run(yaml_data)
 
     output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
     assert output_product.exists()
-    with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
+    st = EODataTreeStore(url=output_product).open()
+    loaded_prod = st.load("test")
+    assert "measurements" in loaded_prod
     # output_product.rm(recursive=True)
     outputs_product = AnyPath.cast(yaml_data["io"]["output_products"][1]["path"])
     assert outputs_product.exists()
@@ -314,19 +315,6 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
     print(r.exception)
     assert r.exception is not None
     assert "not allowed by store" in r.output
-    assert r.exit_code == 1
-    EOTemporaryFolder.clear(gc_collect=True)
-
-
-@pytest.mark.unit
-def test_trigger_not_accepted_dtree_mode(TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED):
-    runner = CliRunner()
-    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_DTREE_FILE_FILLED]))
-    if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
-    print(r.exception)
-    assert r.exception is not None
-    assert "not allowed by datatree" in r.output
     assert r.exit_code == 1
     EOTemporaryFolder.clear(gc_collect=True)
 

@@ -29,13 +29,12 @@ from typing import Any, Dict, Optional, Type, Union
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
-from eopf import AnyPath, EOConfiguration, EOZarrStore, OpeningMode
-from eopf.common.dtree_utils import datatree_write_accepted_mode
+from eopf import AnyPath, OpeningMode
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_cluster_type import get_enum_from_value
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
-from eopf.store import EOProductStore
+from eopf.store import EOAbstractDataTreeStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering.general_utils import parse_store_params
 from eopf.triggering.interfaces import (
@@ -169,7 +168,7 @@ def get_store_driver_cls(
     path: Optional[str] = None,
     store_type: Optional[str] = None,
     **kwargs: Any,
-) -> Type[EOProductStore]:
+) -> Type[EOAbstractDataTreeStore]:
     """Instantiate an EOProductStore from the given inputs
 
     Parameters
@@ -246,11 +245,7 @@ class EOOutputSection(YamlAdapter):
         store_class = EOStoreFactory.get_product_store_by_format(raw_obj.store_type)
         opening_mode = OpeningMode.cast(raw_obj.opening_mode)
 
-        if store_class == EOZarrStore and EOConfiguration().triggering__use_datatree:
-            if opening_mode not in datatree_write_accepted_mode():
-                raise TriggeringConfigurationError(f"{opening_mode} not allowed by datatree")
-
-        elif opening_mode not in store_class.allowed_mode():
+        if opening_mode not in store_class.allowed_mode():
             raise TriggeringConfigurationError(f"{opening_mode} not allowed by store {store_class.__name__}")
 
         return EOOutputProductParserResult(

@@ -63,7 +63,6 @@ class OpeningMode(Enum):
     """
 
     CREATE = OpeningInfo("w")
-    CREATE_OVERWRITE = OpeningInfo("w")
     CREATE_NO_OVERWRITE = OpeningInfo("w-")
     OPEN = OpeningInfo("r")
     UPDATE = OpeningInfo("r+")
@@ -208,7 +207,11 @@ UNKNOWN_CATEGORY = "unknown"
 # Static type
 ProductKind = Literal["eoproduct", "eocontainer"]
 
-
+def get_product_kind(attrs: dict[str, Any]) -> str:
+    if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+        if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+            return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
+    return UNKNOWN_CATEGORY
 
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 

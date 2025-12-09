@@ -85,7 +85,7 @@
             "eopf:datastrip_id": "//n1im:Group_ID",
             "sat:absolute_orbit": "to_int(//n1im:Start_Orbit_Number)",
             "sat:relative_orbit": "to_int(//n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
-            "sat:orbit_state": "//n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
+            "sat:orbit_state": "to_sat_orbit_state(//n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION)",
             "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
             "sat:platform_international_designator": "//xfdu:XFDU/metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "processing:facility": "//n1im:Processing_Station",

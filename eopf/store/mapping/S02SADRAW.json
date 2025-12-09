@@ -62,17 +62,19 @@
                 }
             ],
             "datetime": "Text(null)",
-            "start_datetime": "//n1im:Validity_Start",
-            "end_datetime": "//n1im:Validity_Stop",
-            "created": "//n1im:Generation_Time",
+            "start_datetime": "corrected_Date_ISO8601(//n1im:Validity_Start)",
+            "end_datetime": "corrected_Date_ISO8601(//n1im:Validity_Stop)",
+            "created": "corrected_Date_ISO8601(//n1im:Generation_Time)",
+            "sat:absolute_orbit": "to_int(//n1im:Start_Orbit_Number)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
+            "eopf:instrument_mode": "//n1im:Sensor_Mode",
             "processing:level": "Text(L0)",
             "product:type": "Text(S02SADRAW)",
             "instruments": [
                 "Text(msi)"
             ],
-            "constellation": "Text(sentinel-2)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(PT3H)"
+            "constellation": "Text(sentinel-2)"
         },
         "links": [
             {

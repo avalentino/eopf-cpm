@@ -23,7 +23,7 @@ import xarray
 from rioxarray.crs import crs_from_user_input
 from rioxarray.raster_array import RasterArray
 
-from eopf.accessor import EORasterIOAccessor, EORasterIOAccessorToAttr
+from eopf.accessor.rasterio import EORasterIOAccessor, EORasterIOAccessorToAttr
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
 from eopf.common.constants import OpeningMode
@@ -299,7 +299,7 @@ def test_rasterio_to_attr_accessor():
 
         assert eog.attrs == {
             "properties": {
-                "p1": (0.5, 1.5, 3.5, 4.5),
+                "p1": [0.5, 1.5, 3.5, 4.5],
                 "p2": 32633,
                 "p3": [1.0, 0.0, 0.5, 0.0, 1.0, 1.5, 0.0, 0.0, 1.0],
                 "p4": (3, 3),

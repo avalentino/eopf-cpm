@@ -127,7 +127,7 @@
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
         "legacy_equivalence": {
             "measurementData": [
-                "/measurements/{{DET}}/{{BAND}}/isp",
+                "/measurements/d{{DET}}/b{{BAND}}/isp",
                 "/conditions/ancillary_data/s{{SAD}}/isp",
                 "/conditions/ancillary_data/s11121/isp_origin"
             ],
@@ -331,7 +331,7 @@
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coords:d{{DET}}_b{{BAND}}:sensing_time",
+                "short_name": "sensing_time",
                 "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "coords:d{{DET}}_b{{BAND}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",
@@ -393,14 +393,14 @@
         },
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_SAD]>', 'json_data_in':'<VALUE>'}#@": {
-                "short_name": "coords:s{{SAD}}:sensing_time",
+                "short_name": "sensing_time",
                 "source_path": "DATASTRIP/**/ANC_DATA/S2*_S{{SAD}}*.bin",
                 "target_path": "coords:s{{SAD}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "coords:s{{SAD}}:sensing_time"
+                        "long_name": "sensing_time"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -451,14 +451,14 @@
             "is_optional": true
         },
         {
-            "short_name": "coords:S11121_origin:sensing_time_origin",
+            "short_name": "sensing_time_origin",
             "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
             "target_path": "coords:S11121_origin:sensing_time_origin",
             "accessor_id": "L0AccessorMultiFiles",
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "coords:S11121_origin:sensing_time_origin"
+                    "long_name": "sensing time origin"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [

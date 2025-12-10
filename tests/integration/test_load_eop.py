@@ -4,11 +4,15 @@ import shutil
 import time
 from typing import Any, Optional, Union
 
+import click
 import pytest
+from eopf.cli.cli_validate import EOCLIValidate
 
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.exceptions import InvalidProductError
 from eopf.product import EOProduct
+from eopf.product.eo_validation import ValidationMode
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -246,6 +250,12 @@ def test_SAFE_load_to_eop_to_zarr(
 
     # Test product loading
     eoProduct = EOSafeStore(test_product).load()
+
+    # Check if model is valid against pydantic model
+    try:
+        eoProduct.validate(validation_mode=ValidationMode.MODEL)
+    except InvalidProductError:
+        raise Warning("Model is not valid - doesn't block tests for now as models aren't completely integrated yet.")
 
     # Save the resulted EOProduct into ZARR storage format
     start_time = time.time()

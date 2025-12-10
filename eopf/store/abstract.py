@@ -24,19 +24,12 @@ from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence
 
-from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.logging import EOLogging
-
-EOConfiguration().register_requested_parameter(
-    "product__mask_and_scale",
-    True,
-    description="Activate default mask and scale on product read/write",
-)
 
 if TYPE_CHECKING:  # pragma: no cover
     from xarray import DataTree

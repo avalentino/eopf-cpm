@@ -26,11 +26,12 @@ from eopf.product.utils.dtree_transformers_utils import (
     transformation_apply_spacing, transformation_astype,
     transformation_attributes, transformation_dimensions,
     transformation_dopplerTime, transformation_expand_dims,
-    transformation_mask_and_scale, transformation_pack_bits,
+    transformation_mask_and_scale_attributes, transformation_pack_bits,
     transformation_rechunk, transformation_squeeze, transformation_sub_array,
     transformation_transpose,
 )
 from tests.test_miscellaneous import numpy_value, value_with_type
+
 
 # -----------------------------------------------------------------------------
 # transformation_astype
@@ -221,8 +222,8 @@ def test_transformation_pack_bits_axis_index():
     "var, axis",
     [
         (
-            DataArray(name="test", data=da.from_array(np.zeros((5, 5), dtype=bool))),
-            "dim_1",
+                DataArray(name="test", data=da.from_array(np.zeros((5, 5), dtype=bool))),
+                "dim_1",
         ),
     ],
 )
@@ -260,7 +261,7 @@ def test_transformation_mask_and_scale_updates_attrs():
         ADD_OFFSET: 5.0,
         TARGET_DTYPE: "int16",
     }
-    out = transformation_mask_and_scale(da_in, params)
+    out = transformation_mask_and_scale_attributes(da_in, params)
 
     assert out.attrs[VALID_MIN] == 0
     assert out.attrs[VALID_MAX] == 10
@@ -390,7 +391,7 @@ def test_conv_sequences_bis(value_and_types: tuple[Any, type, type]):
         conv_value = convert_to_native_python_type(value)
         # check if converted values are the same or both are nan
         assert converted_value == conv_value or (
-            converted_value != converted_value and conv_value != conv_value
+                converted_value != converted_value and conv_value != conv_value
         )
 
 
@@ -560,8 +561,8 @@ def test_xarray_to_data_map_block():
     "testdata_block_x,testdata_block_y",
     [
         (
-            np.array([[5, 6, 7, 8], [6, 7, 8, 9], [7, 8, 9, 10]]),
-            np.array([[9, 9, 8, 8], [7, 7, 6, 6], [5, 5, 4, 4]]),
+                np.array([[5, 6, 7, 8], [6, 7, 8, 9], [7, 8, 9, 10]]),
+                np.array([[9, 9, 8, 8], [7, 7, 6, 6], [5, 5, 4, 4]]),
         ),
     ],
 )
@@ -588,9 +589,9 @@ def test_bbox_block(testdata_block_x, testdata_block_y):
     "var, axis, dimensions",
     [
         (
-            DataArray(name="test", data=da.from_array(np.zeros((5, 5)))),
-            [0],
-            ("x", "y", "z"),
+                DataArray(name="test", data=da.from_array(np.zeros((5, 5)))),
+                [0],
+                ("x", "y", "z"),
         ),
     ],
 )
@@ -619,65 +620,65 @@ def test_transformation_dtype(var, dtypeout):
     "var, outchunk, expected",
     [
         (
-            DataArray(
-                name="test", data=da.from_array(np.zeros((50, 20)), chunks=(5, 5)),
-            ),
-            {"dim_0": 1, "dim_1": 1},
-            (
-                (
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
-                    1,
+                DataArray(
+                    name="test", data=da.from_array(np.zeros((50, 20)), chunks=(5, 5)),
                 ),
-                (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-            ),
+                {"dim_0": 1, "dim_1": 1},
+                (
+                        (
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                        ),
+                        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+                ),
         ),
     ],
 )
@@ -729,8 +730,8 @@ def test_transformation_dimensions(var, dimensions):
     "var, attrs",
     [
         (
-            DataArray(name="test", data=da.from_array(np.zeros((5, 5)))),
-            {"units": "meters"},
+                DataArray(name="test", data=da.from_array(np.zeros((5, 5)))),
+                {"units": "meters"},
         ),
     ],
 )
@@ -745,9 +746,9 @@ def test_transformation_attributes(var, attrs):
     "var, selector, result",
     [
         (
-            DataArray(name="test", data=da.from_array(np.zeros((5, 5)))),
-            {"dim_0": 0},
-            ("dim_1",),
+                DataArray(name="test", data=da.from_array(np.zeros((5, 5)))),
+                {"dim_0": 0},
+                ("dim_1",),
         ),
     ],
 )
@@ -761,8 +762,8 @@ def test_transformation_sub_array(var, selector, result):
     "var, axis",
     [
         (
-            DataArray(name="test", data=da.from_array(np.zeros((5, 5), dtype=bool))),
-            "dim_1",
+                DataArray(name="test", data=da.from_array(np.zeros((5, 5), dtype=bool))),
+                "dim_1",
         ),
     ],
 )

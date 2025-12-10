@@ -40,7 +40,6 @@ Here are some examples of parameters found in a configuration file:
 
 - General information concerning the application
 - Logging folder and level (:ref:`logging`)
-- Masking and scaling parameters (:ref:`scale_mask`)
 - Dask parameters to connect to a remote cluster (:ref:`dask`)
 - Technical parameters (specific to the product or processor)
 
@@ -59,9 +58,6 @@ automatically loaded. This is what the file looks like::
 
     [accessors.memmap]
     packet_cache_size = 5000
-
-    [product]
-    mask_and_scale = true
 
 
 One can find here a few rules on how to write input parameters in a new configuration file:

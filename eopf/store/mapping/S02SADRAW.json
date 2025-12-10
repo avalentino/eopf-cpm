@@ -66,6 +66,7 @@
             "end_datetime": "corrected_Date_ISO8601(//n1im:Validity_Stop)",
             "created": "corrected_Date_ISO8601(//n1im:Generation_Time)",
             "sat:absolute_orbit": "to_int(//n1im:Start_Orbit_Number)",
+            "sat:relative_orbit": "TBD",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
             "eopf:instrument_mode": "//n1im:Sensor_Mode",

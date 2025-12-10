@@ -68,7 +68,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         source_path: str,
         target_path: str,
         target_format: str,
-        mask_and_scale: None | bool,
+        mask_and_scale: bool,
         mapping_folder: None | str,
         *args: Any,
         **kwargs: Any,

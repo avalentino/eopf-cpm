@@ -188,7 +188,9 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "sensing time"
+                        "long_name": "sensing time",
+                        "dtype": "<M8[ns]",
+                        "units": "ns"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

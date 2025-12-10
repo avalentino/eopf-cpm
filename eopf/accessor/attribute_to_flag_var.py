@@ -71,11 +71,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     @property
     def status(self) -> AccessorStatus:
         return (
-            (
-                AccessorStatus.CLOSE
-                if self.store.status == StorageStatus.CLOSE
-                else AccessorStatus.OPEN
-            )
+            (AccessorStatus.CLOSE if self.store.status == StorageStatus.CLOSE else AccessorStatus.OPEN)
             if self.store is not None
             else AccessorStatus.CLOSE
         )
@@ -202,9 +198,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         return path in not_none(self.store)
 
     # docstr-coverage: inherited
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError
 
     # docstr-coverage: inherited
@@ -346,9 +340,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         if self.flag_values is not None and self.flag_meanings is not None:
             if all(isinstance(index, str) for index in data):
                 # Nominal case, reading global attributes from nc as strings and apply values
-                return [
-                    self.flag_values[self.flag_meanings.index(str(d))] for d in data
-                ]
+                return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
             # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
             # Note: flag mappings start from 1
             return [self.flag_meanings[index - 1] for index in data]

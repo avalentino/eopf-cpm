@@ -18,6 +18,7 @@ mapping_manager.py
 mapping manager implementation
 
 """
+
 from __future__ import annotations
 
 import copy
@@ -40,10 +41,7 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     MissingArgumentsMappingFormatterError,
 )
-from eopf.store.mapping_factory import (
-    EOPFAbstractMappingFactory,
-    EOPFMappingFactory,
-)
+from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
 
 
 class AbstractMappingFormatter(ABC):
@@ -825,7 +823,10 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
 
 def get_short_names_from_mappings(
-    mapping_manager: "EOPFAbstractMappingManager" , product_type: str, processing_version: str, relative_path: Optional[str] = None
+    mapping_manager: "EOPFAbstractMappingManager",
+    product_type: str,
+    processing_version: str,
+    relative_path: Optional[str] = None,
 ) -> dict[str, str]:
     """
     Retrieve short_names from mapping based on product_type

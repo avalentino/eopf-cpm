@@ -31,23 +31,19 @@ from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.dask_utils import (
-    ClusterType,
-    DaskContext,
+    ClusterType, DaskContext,
     init_from_eo_configuration,
 )
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_datatree
 from eopf.store.datatree_store import compressor_cstr, compressor_repr
+
 from .data_retrieval import (
-    EMBEDED_TEST_DATA_PATH,
-    MAPPING_PATH,
-    S3_CONFIG_REAL,
-    S3_OUTPUT_CONFIG_REAL,
+    EMBEDED_TEST_DATA_PATH, MAPPING_PATH,
+    S3_CONFIG_REAL, S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-    TEST_DATA_PATH,
+    S3_OUTPUT_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL, TEST_DATA_PATH,
 )
 from .utils import glob_fixture
 
@@ -55,10 +51,10 @@ from .utils import glob_fixture
 # --- pytest command line options --#
 # ----------------------------------#
 PARENT_DATA_PATH = os.path.abspath(
-    os.path.join(os.path.abspath(os.path.dirname(__file__)), "..")
+    os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."),
 )
 TRIGGER_TEMPLATE_PATH = os.path.join(
-    PARENT_DATA_PATH, "eopf", "triggering", "example", "trigger.yaml"
+    PARENT_DATA_PATH, "eopf", "triggering", "example", "trigger.yaml",
 )
 
 os.environ["EOPF_ROOT"] = os.path.join(PARENT_DATA_PATH, "eopf")
@@ -68,10 +64,10 @@ yaml.add_constructor("!ZarrCompressor", compressor_cstr)
 
 def pytest_addoption(parser):
     parser.addoption(
-        "--s3", action="store_true", default=False, help="run real s3 tests"
+        "--s3", action="store_true", default=False, help="run real s3 tests",
     )
     parser.addoption(
-        "--ci", action="store_true", default=False, help="run tests only possible on CI"
+        "--ci", action="store_true", default=False, help="run tests only possible on CI",
     )
 
 
@@ -917,10 +913,10 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         data = yaml.safe_load(f)
 
     data["io"]["output_products"][0]["path"] = os.path.join(
-        OUTPUT_DIR, data["io"]["output_products"][0]["path"]
+        OUTPUT_DIR, data["io"]["output_products"][0]["path"],
     )
     data["io"]["output_products"][1]["path"] = os.path.join(
-        OUTPUT_DIR, data["io"]["output_products"][1]["path"]
+        OUTPUT_DIR, data["io"]["output_products"][1]["path"],
     )
     data["dask_context"] = {
         "cluster_type": "local",
@@ -934,7 +930,7 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     data["eoqc"] = {
-        "config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]
+        "config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
     }
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
@@ -1072,7 +1068,7 @@ def FILL_YAML(
     yaml.Dumper.add_representer(Blosc, compressor_repr)
     yaml.SafeDumper.add_representer(Blosc, compressor_repr)
     used_output_dir = os.path.join(
-        OUTPUT_DIR, os.path.splitext(os.path.basename(trigger_filename))[0]
+        OUTPUT_DIR, os.path.splitext(os.path.basename(trigger_filename))[0],
     )
     os.makedirs(used_output_dir, exist_ok=True)
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
@@ -1082,7 +1078,7 @@ def FILL_YAML(
     data["io"]["input_products"][0]["path"] = S2_MSIL2A
     if not relative:
         data["general_configuration"]["dask__export_graphs"] = os.path.join(
-            used_output_dir, "graphs"
+            used_output_dir, "graphs",
         )
         data["io"]["output_products"][0]["path"] = os.path.join(
             used_output_dir,
@@ -1098,13 +1094,13 @@ def FILL_YAML(
         )
     else:
         data["general_configuration"]["dask__export_graphs"] = os.path.join(
-            ".", "graphs"
+            ".", "graphs",
         )
         data["io"]["output_products"][0]["path"] = os.path.join(
-            ".", data["io"]["output_products"][0]["path"]
+            ".", data["io"]["output_products"][0]["path"],
         )
         data["io"]["output_products"][1]["path"] = os.path.join(
-            ".", data["io"]["output_products"][1]["path"]
+            ".", data["io"]["output_products"][1]["path"],
         )
         data["breakpoints"]["folder"] = os.path.join(
             ".",
@@ -1121,13 +1117,13 @@ def FILL_YAML(
         data["logging"][0] = "./eopf.json"
         shutil.copy(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"), used_output_dir)
         shutil.copy(
-            os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json"), used_output_dir
+            os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json"), used_output_dir,
         )
     else:
         data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
         data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     data["eoqc"] = {
-        "config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]
+        "config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
     }
     return data, used_output_dir
 
@@ -1232,16 +1228,16 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["general_configuration"]["triggering__use_datatree"] = True
     data["general_configuration"]["triggering__validate_run"] = True
     data["general_configuration"]["dask__export_graphs"] = os.path.join(
-        used_output_dir, "graphs"
+        used_output_dir, "graphs",
     )
     data["general_configuration"]["triggering__use_default_filename"] = True
     data["io"]["input_products"][0]["path"] = S2_MSIL2A
     data["io"]["output_products"][0]["path"] = os.path.join(
-        used_output_dir, data["io"]["output_products"][0]["path"]
+        used_output_dir, data["io"]["output_products"][0]["path"],
     )
     data["io"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["io"]["output_products"][1]["path"] = os.path.join(
-        used_output_dir, data["io"]["output_products"][1]["path"]
+        used_output_dir, data["io"]["output_products"][1]["path"],
     )
     data["io"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["breakpoints"]["folder"] = os.path.join(
@@ -1302,7 +1298,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
         "path"
     ] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
     data["io"]["input_products"][0]["store_params"] = {
-        "storage_options": S3_CONFIG_REAL
+        "storage_options": S3_CONFIG_REAL,
     }
     data["io"]["input_products"][0]["store_type"] = "zarr"
     data["io"]["output_products"][0][
@@ -1313,7 +1309,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
         data["breakpoints"]["folder"],
     )
     data["io"]["output_products"][0]["store_params"] = {
-        "storage_options": S3_OUTPUT_CONFIG_REAL
+        "storage_options": S3_OUTPUT_CONFIG_REAL,
     }
     data["io"]["output_products"][0]["opening_mode"] = "CREATE"
     output_name = os.path.join(used_output_dir, "triggers3.yaml")
@@ -1334,7 +1330,7 @@ def TEST_DATA_SECRET(OUTPUT_DIR):
     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
         json.dump(test_data_secret, f)
     EOConfiguration().load_secret_file(
-        os.path.join(OUTPUT_DIR, "test_data_secret.json")
+        os.path.join(OUTPUT_DIR, "test_data_secret.json"),
     )
     return AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json"
 
@@ -1351,7 +1347,7 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.fixture(autouse=True, scope="module")
 def setup_log_and_conf(
-        request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER
+        request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER,
 ):
     if "no_autouse_fixture" in request.keywords:
         # Skip applying the fixture for this test
@@ -1588,7 +1584,7 @@ def fake_quality_product():
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -1668,7 +1664,7 @@ def fake_quality_datatree():
             "long_name": "truc",
             "short_name": "oa01_radiance",
             "dtype": "truc",
-        }
+        },
     )
 
     # --- OA02 ---
@@ -1681,7 +1677,7 @@ def fake_quality_datatree():
             "long_name": "truc",
             "short_name": "oa02_radiance",
             "dtype": "truc",
-        }
+        },
     )
 
     # --- Empty group variable ---
@@ -1694,7 +1690,7 @@ def fake_quality_datatree():
             "long_name": "truc",
             "short_name": "truc",
             "dtype": "truc",
-        }
+        },
     )
 
     product["measurements/radiance/oa01_radiance"] = oa01
@@ -1762,7 +1758,7 @@ def fake_quality_datatree():
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -1889,7 +1885,7 @@ def fake_quality_container(fake_quality_datatree):
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -1953,7 +1949,7 @@ def fake_quality_container(fake_quality_datatree):
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -1980,7 +1976,7 @@ def fake_template_product():
             "long_name": "truc",
             "short_name": "oa01_radiance",
             "dtype": "truc",
-        }
+        },
     )
 
     # --- OA02 ---
@@ -1993,7 +1989,7 @@ def fake_template_product():
             "long_name": "truc",
             "short_name": "oa02_radiance",
             "dtype": "truc",
-        }
+        },
     )
 
     # --- Empty group variable ---
@@ -2006,7 +2002,7 @@ def fake_template_product():
             "long_name": "truc",
             "short_name": "truc",
             "dtype": "truc",
-        }
+        },
     )
 
     product["measurements/radiance/oa01_radiance"] = oa01
@@ -2076,7 +2072,7 @@ def fake_template_product():
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }

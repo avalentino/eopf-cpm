@@ -23,19 +23,7 @@ XML acessors implementations
 import re
 from abc import ABC
 from datetime import datetime
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Hashable,
-    Iterator,
-    List,
-    MutableMapping,
-    Optional,
-    Sequence,
-    Tuple,
-    Union,
-)
+from typing import Any, Callable, Dict, Hashable, Iterator, List, MutableMapping, Optional, Sequence, Tuple, Union
 from weakref import WeakValueDictionary
 
 import lxml
@@ -53,19 +41,11 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
-from eopf.exceptions import (
-    MissingConfigurationParameterError,
-    XmlManifestNetCDFError,
-    XmlParsingError,
-)
+from eopf.exceptions import MissingConfigurationParameterError, XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.misc_formatters import ToImageSize
-from eopf.formatting.xml_formatters import (
-    ToProcessingHistoryS01,
-    ToProcessingHistoryS03,
-    ToS02Adfs,
-)
+from eopf.formatting.xml_formatters import ToProcessingHistoryS01, ToProcessingHistoryS03, ToS02Adfs
 from eopf.logging.log import EOLogging
 
 
@@ -1106,7 +1086,7 @@ class XMLManifestAccessor(EOAccessor):
             # however, to allow reading fields from various xmls, as in the case of S2
             # we do not raise any warning or error
             pass
-            #self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
+            # self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
     def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
         internal_dict = {}
@@ -1336,7 +1316,7 @@ class XMLManifestAccessor(EOAccessor):
             if self._parsed_xml is not None:
                 return formatter.format_stac_mapper(self._parsed_xml, xpath, self._namespaces)
         except Exception:
-            #self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+            # self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
             return None
 
     def _parse_xml(self) -> None:

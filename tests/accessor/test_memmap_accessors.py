@@ -32,8 +32,7 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
 )
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

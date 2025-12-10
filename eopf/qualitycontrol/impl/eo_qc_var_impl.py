@@ -76,8 +76,6 @@ class EOQCVarBase(EOQC):
         for var_path in self.variables:
             try:
                 var_value = eo_object.cpm.get_item(var_path)
-                print("var_value")
-                print(var_value)
             except KeyError:
                 res = res + EOQCPartialCheckResult(
                     status=False,
@@ -283,14 +281,11 @@ class EOQCCountVar(EOQCVarBase):
             Result of the check
         """
 
-
         if not isinstance(value, DataTree):
             return EOQCPartialCheckResult(
                 status=False,
                 message=f"FAILED: {var_path} is not a DataTree node",
             )
-        print("count")
-        print(value)
         if value.ds is None:
             count = 0
         else:

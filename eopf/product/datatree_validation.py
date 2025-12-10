@@ -20,17 +20,18 @@ EO validation implementation
 """
 
 import os
+import re
 from collections.abc import Hashable
 from dataclasses import dataclass
 from enum import Flag, auto
 from logging import Logger
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Tuple
+from typing import Annotated, Any, Dict, List, Literal, Optional, Pattern, Tuple
 from urllib.parse import urlparse
 
 import jsonschema
 from jsonschema import ValidationError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, PlainSerializer, PrivateAttr, field_serializer, field_validator
 from xarray import DataArray, Dataset, DataTree
 
 from eopf.common import file_utils
@@ -126,13 +127,13 @@ def is_valid(
     eop: DataTree,
     validation_mode: Optional[ValidationMode] = None,
 ) -> tuple[bool, List[AnomalyDescriptor]]:
-
     if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
         from eopf.product.datatree_product_validation import is_valid_product
 
         return is_valid_product(eop, validation_mode=validation_mode)
     if eop.cpm.product_kind == EOCONTAINER_CATEGORY:
         from eopf.product.datatree_container_validation import is_valid_container
+
         return is_valid_container(eop, validation_mode=validation_mode)
 
     raise ValueError("Unknown product kind")
@@ -149,12 +150,55 @@ def is_valid(
 # -> ANY: Will validate the model constraints on existing elements. an have more or less elements than the model
 # -------------------------------------------------------------------------------------------------------------
 
+
+Regex = Annotated[re.Pattern[str], PlainSerializer(lambda p: p.pattern, return_type=str)]
+
 ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
 
 
 class AttributeModel(BaseModel):
     required: bool = True  # attribute must be present
     dont_look_under: bool = False  # Don't look for sub node as they are instance dependent (creation date etc)
+    # Optional compiled regex pattern
+    value_regex: str | Pattern[str] | None = Field(
+        default=None,
+        description="Optional regex the attribute value must match.",
+    )
+    # INTERNAL normalized field — always Pattern[str] | None
+    _regex_compiled: Optional[Pattern[str]] = PrivateAttr(default=None)
+
+    @field_validator("value_regex", mode="before")
+    def validate_regex_input(cls, v: object) -> object:
+        """Allow string, compiled regex, or None. Normalization happens in model_post_init."""
+        if v is None or isinstance(v, (str, re.Pattern)):
+            return v
+        raise TypeError(f"value_regex must be str or Pattern, not {type(v)}")
+
+    def model_post_init(self, __context):
+        """Normalize value_regex → compiled Pattern[str] into _regex_compiled."""
+        vr = self.value_regex
+        if vr is None:
+            self._regex_compiled = None
+        elif isinstance(vr, re.Pattern):
+            self._regex_compiled = vr
+        else:
+            # str → compile
+            self._regex_compiled = re.compile(vr)
+
+    @field_serializer("value_regex")
+    def serialize_regex(self, v: str | Pattern[str] | None) -> Optional[str]:
+        if v is None:
+            return None
+        return v.pattern if isinstance(v, re.Pattern) else v
+
+    def is_valid_attr_value(self, value: object) -> bool:
+        """
+        Validate a Zarr attribute value using the compiled regex.
+        """
+        pattern = self._regex_compiled  # ALWAYS Pattern[str] | None → mypy OK
+        if pattern is None:
+            return True
+        return pattern.fullmatch(str(value)) is not None
 
 
 def validate_attrs_against_jsonschema(
@@ -213,7 +257,14 @@ def validate_attrs_against_model(
         # Validate the attrs constraints
         for attr_name, constraint in attrs_constraints.items():
             try:
-                resolve_path_in_dict(eo_object.attrs, attr_name)
+                attr_value = resolve_path_in_dict(eo_object.attrs, attr_name)
+                if not constraint.is_valid_attr_value(attr_value):
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Attribute {attr_name} value {attr_value} is not matching the regex {constraint.value_regex} from the model",
+                        logger,
+                    )
                 available_in_products.append(attr_name)
             except KeyError:
                 if constraint.required and mode in ("EXACT", "AT_LEAST"):
@@ -543,7 +594,12 @@ def validate_against_jsonschema_file(
     try:
         ext = file_utils.load_json_file(extension_file_to_validate)
     except FileNotFoundError:
-        append_to_anomalies(out_anomalies, "STAC", f"Extension {extension_file_to_validate.path} not found !!!", logger)
+        append_to_anomalies(
+            out_anomalies,
+            "STAC",
+            f"Extension {extension_file_to_validate.path} not found !!!",
+            logger,
+        )
         return
     try:
         jsonschema.validate(attrs_dict, ext)

@@ -20,8 +20,7 @@ from xarray import DataTree
 from eopf.product.datatree_validation import (
     MANDATORY_STAC_ATTR,
     MANDATORY_TOP_ATTR_CATEGORY,
-    AttributeModel,
-    ValidationMode,
+    AttributeModel, ValidationMode,
     _has_oblivion_ancestors,
     append_to_anomalies,
     check_attributes_top_category,
@@ -164,8 +163,8 @@ def test_has_oblivion_ancestors_false():
 def test_extract_stac_extensions_parses_urls():
     stac = {
         "stac_extensions": [
-            "https://example.org/extensions/eopf-stac-extension/v1.0.0/schema.json"
-        ]
+            "https://example.org/extensions/eopf-stac-extension/v1.0.0/schema.json",
+        ],
     }
 
     res = extract_stac_extensions(stac, None)
@@ -204,7 +203,7 @@ def test_check_stac_geometry_polygon_open_ring():
         "geometry": {
             "type": "Polygon",
             "coordinates": [[[0, 0], [1, 1], [2, 2]]],  # not closed
-        }
+        },
     }
 
     check_stac_geometry(stac, anomalies, None)
@@ -219,7 +218,7 @@ def test_check_stac_geometry_polygon_ok():
         "geometry": {
             "type": "Polygon",
             "coordinates": [[[0, 0], [1, 1], [2, 2], [0, 0]]],
-        }
+        },
     }
     check_stac_geometry(stac, anomalies, None)
     assert anomalies == []

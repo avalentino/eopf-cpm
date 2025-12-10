@@ -17,6 +17,7 @@ from xarray import DataTree
 
 from eopf import __version__
 from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
     PROCESSING_HISTORY_FACILITY_FIELD,
     PROCESSING_HISTORY_INPUTS_FIELD,
     PROCESSING_HISTORY_MANDATORY_FIELDS,
@@ -24,7 +25,6 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_OUTPUTS_FIELD,
     PROCESSING_HISTORY_PROCESSOR_FIELD,
     PROCESSING_HISTORY_VERSION_FIELD,
-    EOCONTAINER_CATEGORY,
 )
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import ProcessingHistoryError
@@ -303,7 +303,7 @@ def test_add_eopf_cpm_entry_to_history():
     eop = DataTree(name=prod_name)
     eop.attrs = TEST_ATTRS
     history_utils.add_eopf_cpm_entry_to_history(
-        eop, "SOME_INPUT.SAFE", "SOME_OUTPUT.SAFE"
+        eop, "SOME_INPUT.SAFE", "SOME_OUTPUT.SAFE",
     )
     added_entry = history_utils.get_history(eop, -1, -1)
     assert added_entry[prod_name][
@@ -314,10 +314,10 @@ def test_add_eopf_cpm_entry_to_history():
         PROCESSING_HISTORY_FACILITY_FIELD
     ] == EOConfiguration().get("general__facility")
     assert added_entry[prod_name][PROCESSING_HISTORY_INPUTS_FIELD] == [
-        "SOME_INPUT.SAFE"
+        "SOME_INPUT.SAFE",
     ]
     assert added_entry[prod_name][PROCESSING_HISTORY_OUTPUTS_FIELD] == [
-        "SOME_OUTPUT.SAFE"
+        "SOME_OUTPUT.SAFE",
     ]
 
 

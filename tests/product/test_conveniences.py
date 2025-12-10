@@ -20,13 +20,11 @@ from xarray.core.datatree import DataTree
 
 from eopf.common.dtree_utils import (
     create_dtree_from_zarr_group,
-    open_datatree,
-    open_eop_datatree,
+    open_datatree, open_eop_datatree,
 )
 from eopf.common.file_utils import AnyPath
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

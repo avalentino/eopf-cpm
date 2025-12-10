@@ -110,9 +110,7 @@ def convert(
 
         if direct_read is False:
             # direct s3 storage access has a negative impact on conversion performance
-            is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(
-                source_fspath
-            )
+            is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
 
             # direct zip access has a negative impact on conversion performance
             is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
@@ -123,18 +121,14 @@ def convert(
 
         # when creating the eop the data should be kept as on disk
         # load the EOProduct from source_path
-        source_store = source_store_class(
-            source_fspath, **source_store_kwargs
-        )
+        source_store = source_store_class(source_fspath, **source_store_kwargs)
         source_store.open()
         eop: DataTree = source_store.load()
         source_store.close()
         _validate_converted(eop, LOGGER)
 
         # determine the target store
-        output_dir, product_name, target_store_class = _resolve_target(
-            eop, target_format, target_fspath
-        )
+        output_dir, product_name, target_store_class = _resolve_target(eop, target_format, target_fspath)
 
         LOGGER.info(
             f"EOProduct {eop.name} successfully loaded, starting to write to "
@@ -144,17 +138,13 @@ def convert(
         # add to processing history cpm entry
         safe_output = source_fspath.basename
         cpm_output = f"{product_name}{target_store_class.EXTENSION}"
-        add_eopf_cpm_entry_to_history(
-            eop, safe_output=safe_output, cpm_output=cpm_output
-        )
+        add_eopf_cpm_entry_to_history(eop, safe_output=safe_output, cpm_output=cpm_output)
 
         # write the EOProduct with the target_store at the target_path
-        target_store = target_store_class(
-            output_dir, **target_store_kwargs
-        )
+        target_store = target_store_class(output_dir, **target_store_kwargs)
         mode: str = target_store_kwargs.get("mode", "w")
         target_store.open(mode=mode)
-        target_store.write(product_name,eop)
+        target_store.write(product_name, eop)
         target_store.close()
         elapsed_time = time.time() - start_time
         LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
@@ -172,7 +162,6 @@ def _init_args(
     source_store_kwargs: dict[str, Any] | None,
     target_store_kwargs: dict[str, Any] | None,
 ) -> tuple[dict[Any, Any], dict[Any, Any]]:
-
     if source_store_kwargs is None:
         source_store_kwargs = {}
     if target_store_kwargs is None:
@@ -214,10 +203,6 @@ def _resolve_target(
 
         if output_dir.isdir():
             for product_format, store_class in EOStoreFactory.product_formats.items():
-                print("formattgf")
-                print(target_format)
-                print(product_format)
-                print(store_class)
                 # iterate over each registered store and check if the target_format matches
                 if target_format == product_format:
                     target_store_class = store_class
@@ -264,9 +249,7 @@ def _convert_handle_zip(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
             # extract the zip inside the temporary directory
             source_fspath.filesystem.zip.extractall(tmp_unzip_dir)
         except Exception as err:
-            raise ProductRetrievalError(
-                f"Can not unzip product {source_fspath.path} due to: {err}"
-            ) from err
+            raise ProductRetrievalError(f"Can not unzip product {source_fspath.path} due to: {err}") from err
         finally:
             # source_fspath is replaced by the extracted product
             source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
@@ -285,20 +268,14 @@ def _convert_remote_handling(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str
             # make a safe temporary directory
             tmp_download_dir = mkdtemp(prefix="eopf-download-")
             if "zip" in source_fspath.protocol_list():
-                tmp_download_product = (
-                    AnyPath.cast(tmp_download_dir) / source_fspath.basename
-                )
+                tmp_download_product = AnyPath.cast(tmp_download_dir) / source_fspath.basename
                 tmp_download_product.mkdir()
             else:
                 tmp_download_product = AnyPath.cast(tmp_download_dir)
             # download the product in the tmp dir
-            source_fspath.filesystem.get(
-                source_fspath.path, tmp_download_product.path, recursive=True
-            )
+            source_fspath.filesystem.get(source_fspath.path, tmp_download_product.path, recursive=True)
         except Exception as err:
-            raise ProductRetrievalError(
-                f"Can not download product from {source_fspath.path} due to {err}"
-            ) from err
+            raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}") from err
         finally:
             # source_fspath is replaced by the downloaded product
             source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]

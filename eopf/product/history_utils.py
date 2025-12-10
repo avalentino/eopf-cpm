@@ -97,19 +97,13 @@ def init_history_entry(
         entry[PROCESSING_HISTORY_ADFS_FIELD] = []
 
     if add_cpm_version_field is True:
-        entry[PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD] = (
-            PROCESSING_HISTORY_UNKNOWN_MARKER
-        )
+        entry[PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
 
     if add_asgard_version_field is True:
-        entry[PROCESSING_HISTORY_EOPF_ASGARD_VERSION_FIELD] = (
-            PROCESSING_HISTORY_UNKNOWN_MARKER
-        )
+        entry[PROCESSING_HISTORY_EOPF_ASGARD_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
 
     if add_python_version_field is True:
-        entry[PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD] = (
-            PROCESSING_HISTORY_UNKNOWN_MARKER
-        )
+        entry[PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
 
     if add_processing_parameters_field is True:
         entry[PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD] = {}
@@ -145,15 +139,11 @@ def _extend_eop_history(
 
     existing_levels = list(eop.attrs[PROCESSING_HISTORY_ATTR].keys())
     if new_level in existing_levels:
-        raise ProcessingHistoryError(
-            f"Level {new_level} already exists in EOProduct Processing History {eop.name}"
-        )
+        raise ProcessingHistoryError(f"Level {new_level} already exists in EOProduct Processing History {eop.name}")
 
     if new_level is None:
         if len(existing_levels) == 0:
-            raise ProcessingHistoryMissingLevels(
-                f"No level present and no new level defined for EOProduct {eop.name}"
-            )
+            raise ProcessingHistoryMissingLevels(f"No level present and no new level defined for EOProduct {eop.name}")
         level_to_extend = existing_levels[-1]
     else:
         level_to_extend = new_level
@@ -353,9 +343,7 @@ def _update_safe_history(root_eoobj: DataTree, safe_output: str) -> None:
     if root_eoobj.cpm.product_kind == EOPRODUCT_CATEGORY:
         existing_levels = list(root_eoobj.attrs[PROCESSING_HISTORY_ATTR].keys())
         highest_level = existing_levels[-1]
-        root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1][
-            PROCESSING_HISTORY_OUTPUTS_FIELD
-        ] = [safe_output]
+        root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1][PROCESSING_HISTORY_OUTPUTS_FIELD] = [safe_output]
     if root_eoobj.cpm.product_kind == EOCONTAINER_CATEGORY:
         for child_eobj in root_eoobj.children.values():
             _update_safe_history(child_eobj, safe_output)
@@ -390,16 +378,10 @@ def add_eopf_cpm_entry_to_history(
     _update_safe_history(root_eoobj, safe_output)
     cpm_history_entry = init_history_entry()
     cpm_history_entry[PROCESSING_HISTORY_VERSION_FIELD] = __version__
-    cpm_history_entry[PROCESSING_HISTORY_FACILITY_FIELD] = EOConfiguration().get(
-        "general__facility"
-    )
-    cpm_history_entry[PROCESSING_HISTORY_PROCESSOR_FIELD] = EOConfiguration().get(
-        "general__title"
-    )
+    cpm_history_entry[PROCESSING_HISTORY_FACILITY_FIELD] = EOConfiguration().get("general__facility")
+    cpm_history_entry[PROCESSING_HISTORY_PROCESSOR_FIELD] = EOConfiguration().get("general__title")
     utc_now = datetime.now().replace(tzinfo=timezone.utc)
-    cpm_history_entry[PROCESSING_HISTORY_TIME_FIELD] = utc_now.strftime(
-        PROCESSING_HISTORY_TIME_FORMAT
-    )
+    cpm_history_entry[PROCESSING_HISTORY_TIME_FIELD] = utc_now.strftime(PROCESSING_HISTORY_TIME_FORMAT)
     cpm_history_entry[PROCESSING_HISTORY_INPUTS_FIELD] = [safe_output]
     cpm_history_entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = [cpm_output]
     extend_history(root_eoobj, cpm_history_entry)

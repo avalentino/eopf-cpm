@@ -24,8 +24,7 @@ from eopf.exceptions import FormattingError
 from eopf.formatting.formatters_factory import EOFormatterFactory
 from eopf.formatting.utils import (
     detect_pole_or_antemeridian,
-    poly_coords_parsing,
-    split_poly,
+    poly_coords_parsing, split_poly,
 )
 from eopf.formatting.xml_formatters import ToPosList
 

@@ -29,12 +29,7 @@ import xarray as xr
 from xarray import DataTree
 
 from eopf.computing import eopf_breakpoint_decorator
-from eopf.computing.abstract import (
-    DataType,
-    EOProcessingUnit,
-    MappingAuxiliary,
-    MappingDataType,
-)
+from eopf.computing.abstract import DataType, EOProcessingUnit, MappingAuxiliary, MappingDataType
 from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
 
 
@@ -128,7 +123,6 @@ class EORechunkingUnit(EOProcessingUnit):
             EORechunkingUnit.rechunk_all_variables(eoproduct, chunks)
         return inputs
 
-    
     @staticmethod
     def rechunk_all_variables(
         node: DataTree,
@@ -197,10 +191,15 @@ class EOConstantUnit(EOProcessingUnit):
         value: np.float64 = kwargs["value"]
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
-        return EOConstantUnit.add_constant_to_datatree(inputs, value,variable_path,shape)
+        return EOConstantUnit.add_constant_to_datatree(inputs, value, variable_path, shape)
 
     @staticmethod
-    def add_constant_to_datatree(inputs: MappingDataType, value: np.float64, variable_path: str, shape: Tuple[int, ...]) -> MappingDataType:
+    def add_constant_to_datatree(
+        inputs: MappingDataType,
+        value: np.float64,
+        variable_path: str,
+        shape: Tuple[int, ...],
+    ) -> MappingDataType:
         for key, tree in inputs.items():
             if not isinstance(tree, DataTree):
                 raise TypeError("Only DataTree allowed on this ProcessingUnit")

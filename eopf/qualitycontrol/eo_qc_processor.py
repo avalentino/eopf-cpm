@@ -74,11 +74,11 @@ class EOQCProcessor:
     """
 
     def __init__(
-            self,
-            config_folders: Optional[List[Union[AnyPath, str]]] = None,
-            parameters: Optional[dict[str, Any]] = None,
-            update_attrs: bool = True,
-            report_path: Optional[Union[AnyPath, str]] = None,
+        self,
+        config_folders: Optional[List[Union[AnyPath, str]]] = None,
+        parameters: Optional[dict[str, Any]] = None,
+        update_attrs: bool = True,
+        report_path: Optional[Union[AnyPath, str]] = None,
     ) -> None:
         """
 
@@ -176,7 +176,7 @@ class EOQCProcessor:
         """
         data_type = eo_object.cpm.product_type
         if not data_type:
-            raise InvalidProductError(f"Missing product type in {sub_path} / {eo_object.name}")
+            raise InvalidProductError(f"Missing product type in {sub_path}__{eo_object.name}")
         qc_config: EOQCConfig = self._qc_config_builder.get_qc_config(data_type, self._qc_parameters)
 
         # Dict of qc_id:qc_results
@@ -204,8 +204,11 @@ class EOQCProcessor:
         # If the it write the quality control report in a .json file.
         if self._write_report:
             if self._report_path is not None:
-                self._write_report_to_file(eo_object.name if eo_object.name is not None else "unnamed", report,
-                                           sub_path=sub_path)
+                self._write_report_to_file(
+                    eo_object.name if eo_object.name is not None else "unnamed",
+                    report,
+                    sub_path=sub_path,
+                )
             else:
                 raise ValueError("Can't write report no path given")
         return eo_object
@@ -223,6 +226,9 @@ class EOQCProcessor:
             report to write in product  quality group attributes
 
         """
+        if eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
+            # Don't add the report in container as the PSFD spec doesn't allow it
+            return
         if "quality" not in eo_object:
             eo_object["quality"] = Dataset()
             # Alway overwrite existing qc
@@ -257,11 +263,11 @@ class EOQCProcessor:
             raise e
 
     def _gen_report(
-            self,
-            eo_object: DataTree,
-            qc_results_dict: dict[str, EOQCCheckResult],
-            qc_global_status: bool,
-            qc_config: EOQCConfig,
+        self,
+        eo_object: DataTree,
+        qc_results_dict: dict[str, EOQCCheckResult],
+        qc_global_status: bool,
+        qc_config: EOQCConfig,
     ) -> Mapping[str, Any]:
         """
         Generate the quality report

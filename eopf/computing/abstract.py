@@ -43,9 +43,7 @@ from eopf.computing.validation import (
     validate_output_models,
     validate_run_parameters,
 )
-from eopf.exceptions.errors import (
-    EOComputeBadConfigurationError,
-)
+from eopf.exceptions.errors import EOComputeBadConfigurationError
 from eopf.product import history_utils
 from eopf.product.datatree_validation import ValidationMode
 

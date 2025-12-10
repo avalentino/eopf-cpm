@@ -52,6 +52,7 @@
         "stac_discovery/links": {},
         "stac_discovery/assets": {"dont_look_under": true},
         "other_metadata/truc": {},
+        "other_metadata/eopf_category": {"value_regex" :  "eoproduct"},
         "processing_history": {
           "required": false,
           "dont_look_under": true
@@ -98,7 +99,7 @@
     "stac_discovery/links": {},
     "stac_discovery/assets": {"dont_look_under": true},
     "other_metadata/truc": {},
-    "other_metadata/eopf_category": {},
+    "other_metadata/eopf_category": {"value_regex" :  "eocontainer"},
     "stac_discovery/properties/processing:software": {
       "required": false,
       "dont_look_under": true

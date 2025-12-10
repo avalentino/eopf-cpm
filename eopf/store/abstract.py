@@ -75,9 +75,7 @@ class EOAbstractDataTreeStore(ABC):
     _reconversion_attrs: Any = None
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self._url: AnyPath = AnyPath.cast(
-            url, **kwargs.get("storage_options", {})
-        ).make_absolute()
+        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {})).make_absolute()
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         self._logger = EOLogging().get_logger("eopf.store.safe")
@@ -96,9 +94,7 @@ class EOAbstractDataTreeStore(ABC):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(
-            self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any
-    ) -> "EOAbstractDataTreeStore":
+    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOAbstractDataTreeStore":
         """Open the store in the given mode
 
         Parameters
@@ -270,9 +266,7 @@ class EOAbstractDataTreeStore(ABC):
         yes or not the path is a valid filename. Default all invalid
 
         """
-        file_fspath: AnyPath = AnyPath.cast(
-            file_path, **kwargs.get("storage_options", {})
-        )
+        file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         return file_fspath.exists()
 
 
@@ -284,9 +278,7 @@ class EOAbstractDataTreeReadOnlyStore(EOAbstractDataTreeStore, ABC):
     def __setitem__(self, k: str, v: "DataTree") -> None:
         raise NotImplementedError()
 
-    def open(
-            self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any
-    ) -> "EOAbstractDataTreeReadOnlyStore":
+    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOAbstractDataTreeReadOnlyStore":
         super().open(mode, **kwargs)
         if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Read only product store")

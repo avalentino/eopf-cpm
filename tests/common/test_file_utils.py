@@ -24,17 +24,13 @@ import pytest
 import zarr
 
 from eopf.common.file_utils import (
-    AnyPath,
-    check_for_substring,
-    file_md5,
-    load_json_file,
-    load_yaml_file,
+    AnyPath, check_for_substring, file_md5,
+    load_json_file, load_yaml_file,
     replace_text_in_json,
 )
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

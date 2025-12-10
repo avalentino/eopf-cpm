@@ -314,7 +314,7 @@ class EOZarrAccessor(EOAccessor):
         if value.size == 0:
             root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
-        else :
+        else:
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if "fill_value" in value.attrs:
                 fill_value = value.attrs["fill_value"]

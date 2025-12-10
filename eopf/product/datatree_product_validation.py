@@ -57,10 +57,7 @@ from eopf.common.constants import (
     ZARR_EOV_ATTRS,
 )
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import (
-    get_all_paths_in_dict,
-    nested_dict_from_paths,
-)
+from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
@@ -191,14 +188,10 @@ def is_valid_product(
         List of anomalies, empty if none found
     """
     logger = EOLogging().get_logger("eopf.product.validation")
-    validation_mode = (
-        validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
-    )
+    validation_mode = validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
 
     anomalies: List[AnomalyDescriptor] = []
-    checks_to_do: dict[
-        ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]
-    ] = {
+    checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
         ValidationMode.STRUCTURE: [check_eoproduct_validity],
         ValidationMode.STAC: [check_stac_validity],
         ValidationMode.MODEL: [check_product_model_validity],
@@ -274,7 +267,6 @@ def check_eoproduct_groups(
     """
     # Top-level group names in the DataTree
     present_groups = set(product.children.keys())
-    print(list(present_groups))
     # -- 1. Check mandatory groups are present --
     missing = [g for g in MANDATORY_GROUPS if g not in present_groups]
     if missing:
@@ -313,9 +305,7 @@ def check_group_validity(
         # Skip root for "empty group" checks (optional)
         # ----------------------------------------------------
         if rel_path != "":
-            is_empty = (node.ds is None or len(node.ds.data_vars) == 0) and len(
-                node.children
-            ) == 0
+            is_empty = (node.ds is None or len(node.ds.data_vars) == 0) and len(node.children) == 0
 
             if is_empty:
                 append_to_anomalies(
@@ -418,9 +408,7 @@ def check_variable_attributes(
                 logger,
             )
     # This needs to be simplified
-    for attr in [
-        opt_attr for opt_attr in attr_list if opt_attr not in MANDATORY_VARIABLE_ATTRS
-    ]:
+    for attr in [opt_attr for opt_attr in attr_list if opt_attr not in MANDATORY_VARIABLE_ATTRS]:
         if attr not in OPTIONAL_VARIABLE_ATTRS:
             append_to_anomalies(
                 out_anomalies,
@@ -430,10 +418,7 @@ def check_variable_attributes(
                 logger,
             )
     # Check if standard_name has unknown value
-    if (
-        "standard_name" in attr_list
-        and str(variable.attrs["standard_name"]).lower() == "unknown"
-    ):
+    if "standard_name" in attr_list and str(variable.attrs["standard_name"]).lower() == "unknown":
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
@@ -570,11 +555,7 @@ class EOVariableModel(BaseModel):
 
     @field_validator("dtype", mode="before")
     def normalize_dtype(cls, v: Any) -> Optional[str]:
-        return (
-            np.dtype(v).name
-            if isinstance(v, (np.dtype, type))
-            else str(v) if v is not None else None
-        )
+        return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v) if v is not None else None
 
 
 class EOProductModel(BaseModel):
@@ -628,15 +609,9 @@ def validate_product_against_model(
                 f"doesn't match {model.product_type_regex} on product {product.name}",
                 logger,
             )
-    var_list: list[str] = validate_product_variables_against_model(
-        product, model, mode, out_anomalies, logger
-    )
-    validate_required_variables_against_model(
-        product, var_list, model, mode, out_anomalies, logger
-    )
-    validate_attrs_against_jsonschema(
-        product, model.attrs_schema, mode, out_anomalies, logger
-    )
+    var_list: list[str] = validate_product_variables_against_model(product, model, mode, out_anomalies, logger)
+    validate_required_variables_against_model(product, var_list, model, mode, out_anomalies, logger)
+    validate_attrs_against_jsonschema(product, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_against_model(product, model.attrs, mode, out_anomalies, logger)
 
 
@@ -671,7 +646,6 @@ def validate_product_variables_against_model(
 
     # Traverse the whole tree once
     for rel_path, node in product.subtree_with_keys:
-        print(f"rel_path : {rel_path} : {node}")
         ds = node.ds
         if ds is None:
             continue
@@ -682,9 +656,7 @@ def validate_product_variables_against_model(
         for (
             var_name,
             dar,
-        ) in (
-            ds.data_vars.items()
-        ):  # dar = DataArray, avoid clashing with dask.array "da"
+        ) in ds.data_vars.items():  # dar = DataArray, avoid clashing with dask.array "da"
             # Build a full path similar to old EOVariable.path (e.g. "/measurements/image/b01")
             full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
 
@@ -706,14 +678,9 @@ def validate_product_variables_against_model(
                 append_to_anomalies(
                     out_anomalies,
                     "MODEL",
-                    (
-                        f"Variable '{full_path}' is present in product '{product.name}' but is not defined in the model."
-                    ),
+                    (f"Variable '{full_path}' is present in product '{product.name}' but is not defined in the model."),
                     logger,
                 )
-    print("var list")
-    print(var_paths)
-    print(product)
     return var_paths
 
 
@@ -784,8 +751,7 @@ def validate_variable(
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"Wrong dtype detected on variable '{var_name}': "
-                f"{actual_dtype} != {expected_dtype}",
+                f"Wrong dtype detected on variable '{var_name}': {actual_dtype} != {expected_dtype}",
                 logger,
             )
 
@@ -797,14 +763,11 @@ def validate_variable(
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"Wrong dims detected on variable '{var_name}': "
-                f"{actual_dims} != {expected_dims}",
+                f"Wrong dims detected on variable '{var_name}': {actual_dims} != {expected_dims}",
                 logger,
             )
 
-    validate_attrs_against_jsonschema(
-        variable, model.attrs_schema, mode, out_anomalies, logger
-    )
+    validate_attrs_against_jsonschema(variable, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_against_model(variable, model.attrs, mode, out_anomalies, logger)
 
 
@@ -837,9 +800,7 @@ def check_product_model_validity(
         # try alternative model folder:
         if EOConfiguration().has_value("model__alt_folder"):
             models_alt_folder = EOConfiguration().get("model__alt_folder")
-            model_local = (
-                AnyPath.cast(models_alt_folder) / f"{product.cpm.product_type}.json"
-            )
+            model_local = AnyPath.cast(models_alt_folder) / f"{product.cpm.product_type}.json"
             if not model_local.exists():
                 append_to_anomalies(
                     out_anomalies,
@@ -886,9 +847,7 @@ def product_to_model(product: DataTree) -> EOProductModel:
     product_type_regex = product_type if product_type is not None else ".*"
 
     # ---- product-level attrs model ----
-    product_attrs_model = {
-        path: AttributeModel() for path in get_all_paths_in_dict(dict(product.attrs))
-    }
+    product_attrs_model = {path: AttributeModel() for path in get_all_paths_in_dict(dict(product.attrs))}
 
     # ---- variable-level models ----
     variables_model: dict[str, EOVariableModel] = {}
@@ -908,9 +867,7 @@ def product_to_model(product: DataTree) -> EOProductModel:
             variables_model[full_path] = EOVariableModel(
                 dims=[str(d) for d in dar.dims],
                 dtype=str(dar.dtype) if dar.dtype is not None else "float64",
-                attrs={
-                    p: AttributeModel() for p in get_all_paths_in_dict(dict(dar.attrs))
-                },
+                attrs={p: AttributeModel() for p in get_all_paths_in_dict(dict(dar.attrs))},
             )
 
     model = EOProductModel(
@@ -946,12 +903,9 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
         if "stac_discovery/properties/processing:software" in p:
             continue
         new_attrs[p] = v
-    new_attrs["processing_history"] = AttributeModel(
-        required=False, dont_look_under=True
-    )
-    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(
-        required=False, dont_look_under=True
-    )
+    new_attrs["processing_history"] = AttributeModel(required=False, dont_look_under=True)
+    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
+    new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
     model.attrs = new_attrs
 
     if model.variables is not None:
@@ -962,9 +916,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
             for pp, a in vv.attrs.items():
                 # Make optional the attr declared as optional in PDFS
                 if pp in OPTIONAL_VARIABLE_ATTRS:
-                    new_attrs[pp] = AttributeModel(
-                        required=False, dont_look_under=a.dont_look_under
-                    )
+                    new_attrs[pp] = AttributeModel(required=False, dont_look_under=a.dont_look_under)
                     continue
                 new_attrs[pp] = a
             vv.attrs = new_attrs
@@ -1026,9 +978,7 @@ def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
     -------
 
     """
-    if PROCESSING_HISTORY_ATTR in attrs and not isinstance(
-        attrs[PROCESSING_HISTORY_ATTR], dict
-    ):
+    if PROCESSING_HISTORY_ATTR in attrs and not isinstance(attrs[PROCESSING_HISTORY_ATTR], dict):
         attrs[PROCESSING_HISTORY_ATTR] = {}
     props = attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
     software = props.setdefault("processing:software", {})
@@ -1058,9 +1008,7 @@ def _ensure_node(root: DataTree, path: str) -> DataTree:
     return node
 
 
-def _model_to_variable(
-    constraint: EOVariableModel, var_path: str, result: DataTree
-) -> None:
+def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataTree) -> None:
     """
     Insert a dummy variable (and, if dims are defined, its coordinates)
     into a DataTree at var_path, based on the EOVariableModel.
@@ -1120,9 +1068,7 @@ def _model_to_variable(
     if dims_to_use is not None:
         for dim, length in zip(dims_to_use, size_to_use):
             if dim not in ds.coords:
-                coord_data = da.arange(
-                    length, dtype="int16", chunks=(chunks_to_use[0],)
-                )
+                coord_data = da.arange(length, dtype="int16", chunks=(chunks_to_use[0],))
                 coord_da = xarray.DataArray(coord_data, dims=(dim,), name=dim)
                 ds = ds.assign_coords({dim: coord_da})
 

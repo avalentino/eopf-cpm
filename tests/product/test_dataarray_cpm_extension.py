@@ -14,9 +14,8 @@
 # limitations under the License.
 
 
-from eopf.product.dataarray_cpm_extension import CPMVariableAccessor  # noqa: F401
-
-
+from eopf.product.dataarray_cpm_extension import \
+    CPMVariableAccessor  # noqa: F401
 
 # ---------------------------------------------------------------------
 # End of test suite

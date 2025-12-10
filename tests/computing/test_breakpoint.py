@@ -88,7 +88,7 @@ def test_breakpoint_on_func_all(setup_breakpoint_configuration_all, breakpoints_
 @pytest.mark.unit
 @pytest.mark.real_s3
 def test_breakpoint_on_func_all_s3(
-    setup_breakpoint_configuration_all, breakpoints_dir_s3
+    setup_breakpoint_configuration_all, breakpoints_dir_s3,
 ):
     print(breakpoints_dir_s3)
     EOConfiguration()["breakpoints__folder"] = breakpoints_dir_s3

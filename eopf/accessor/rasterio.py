@@ -40,10 +40,7 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import (
-    AccessorInvalidRequestError,
-    MissingArgumentError,
-)
+from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
 
 # since the cog store is non product specific, many variable do not have a geo-reference
@@ -72,9 +69,7 @@ class EORasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self._raster: Optional[
-            xarray.Dataset | xarray.DataArray | list[xarray.Dataset]
-        ] = None
+        self._raster: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset]] = None
 
     def __getitem__(self, key: str) -> Union[xarray.DataArray, xarray.Dataset]:
         """
@@ -113,9 +108,7 @@ class EORasterIOAccessor(EOAccessor):
 
         """
         if self._mode == "r":
-            raise AccessorInvalidRequestError(
-                "This function is only available in writing mode"
-            )
+            raise AccessorInvalidRequestError("This function is only available in writing mode")
         if self._raster is None:
             raise AccessorNotOpenError("Store must be open before accessing it")
 
@@ -123,9 +116,7 @@ class EORasterIOAccessor(EOAccessor):
         if isinstance(value, DataArray) and len(value.dims) == 2:
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(
-                self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES"
-            )
+            da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
             da.close()
 
     # do    cstr-coverage: inherited
@@ -144,9 +135,7 @@ class EORasterIOAccessor(EOAccessor):
     def is_group(self, path: str) -> bool:
         try:
             node = self._select_node(path)
-            return isinstance(
-                node, (xarray.Dataset, xarray.DataArray)
-            )
+            return isinstance(node, (xarray.Dataset, xarray.DataArray))
         except AccessorInvalidRequestError:
             return False
 
@@ -226,9 +215,7 @@ class EORasterIOAccessor(EOAccessor):
         new = xarray.Dataset(data_vars=data_vars)
         return new
 
-    def _select_node(
-        self, path: str
-    ) -> Union[xarray.DataArray, xarray.Variable, xarray.Dataset]:
+    def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.Dataset]:
         self._raster_is_ok()
 
         if isinstance(self._raster, (xarray.Variable, xarray.DataArray)):
@@ -249,9 +236,7 @@ class EORasterIOAccessor(EOAccessor):
                     path = path[1:]
                 if path in self._raster.coords:
                     return self._raster.coords[path].variable.to_base_variable()
-        raise AccessorInvalidRequestError(
-            f"Not able to fullfill the {path} request on {self.url}"
-        )
+        raise AccessorInvalidRequestError(f"Not able to fullfill the {path} request on {self.url}")
 
     def _raster_is_ok(self) -> None:
         if self._raster is None:
@@ -347,9 +332,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             if sum(abs((padded_shape - ndarray_list[0].shape))) != 0:
                 pad_width = []
                 pad_width.append([0, padded_shape - ndarray_list[0].shape])
-                return dask.array.pad(
-                    ndarray_list[0], pad_width, constant_values=np.nan
-                )
+                return dask.array.pad(ndarray_list[0], pad_width, constant_values=np.nan)
             # has_only_zero_padding
             return dask.array.concatenate(ndarray_list[0])
 
@@ -397,13 +380,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted(
-                [
-                    matching_url
-                    for matching_url in self.urls
-                    if src_id in matching_url.path
-                ]
-            )
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
         self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:
@@ -434,9 +411,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             raise KeyError(f"{path} is not iterable")
         yield from ()
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -457,9 +432,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        warnings.warn(
-            "Deprecated, use EOMultiSourceRasterIOAccessor instead", DeprecationWarning
-        )
+        warnings.warn("Deprecated, use EOMultiSourceRasterIOAccessor instead", DeprecationWarning)
         super().__init__(url, **kwargs)
         self._folded_dimension_size_xpath: str = ""
         self._dimension_to_fold: int = 0
@@ -497,17 +470,11 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             curr_dir = self.urls[0].dirname()
             xml_file = curr_dir.glob(xml_url)[0] if curr_dir.glob(xml_url) else None
             if xml_file is None:
-                raise AccessorInvalidRequestError(
-                    f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}"
-                )
-            xpath_list = xml_utils.get_xpath_results(
-                xml_utils.parse_xml(str(xml_file)), xpath, namespaces={}
-            )
+                raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}")
+            xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
             elem = xpath_list[0]
         except (StopIteration, IndexError) as e:
-            raise AccessorInvalidRequestError(
-                f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}"
-            ) from e
+            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}") from e
         return elem.text
 
     def __getitem__(self, key: str) -> "DataArray":
@@ -533,9 +500,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         ndarray = super()._get_ndarray_from_stores()
 
         # partition dimension_to_fold into slices based on size at folded_dimension_size xpath
-        folded_dimension_size = int(
-            self._parse_xml_xpath(self._folded_dimension_size_xpath)
-        )
+        folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
         ndarray_shape = list(ndarray.shape)
         folded_shape = (
             ndarray_shape[: self._dimension_to_fold]

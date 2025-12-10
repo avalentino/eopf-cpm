@@ -28,22 +28,15 @@ from xarray import DataArray
 
 from eopf.common.geometry_utils import bbox_block
 from eopf.common.json_utils import (
-    decode_all_attrs,
-    decode_attr,
-    encode_all_attrs,
-    encode_attr,
+    decode_all_attrs, decode_attr,
+    encode_all_attrs, encode_attr,
 )
 from eopf.common.type_utils import convert_to_native_python_type, reverse_conv
 from eopf.product.utils.dtree_transformers_utils import (
-    transformation_astype,
-    transformation_attributes,
-    transformation_dimensions,
-    transformation_expand_dims,
-    transformation_pack_bits,
-    transformation_rechunk,
-    transformation_squeeze,
-    transformation_sub_array,
-    transformation_transpose,
+    transformation_astype, transformation_attributes,
+    transformation_dimensions, transformation_expand_dims,
+    transformation_pack_bits, transformation_rechunk, transformation_squeeze,
+    transformation_sub_array, transformation_transpose,
 )
 from tests.test_miscellaneous import numpy_value, value_with_type
 

@@ -19,16 +19,8 @@ transformers utility functions
 
 """
 
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    List,
-    Mapping,
-    Tuple,
-    Union,
-    cast,
-)
+from copy import copy
+from typing import Any, Callable, Dict, List, Mapping, Tuple, Union, cast
 from warnings import warn
 
 import dask.array as da
@@ -40,13 +32,21 @@ from xarray import DataArray, Dataset, decode_cf
 from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.common.constants import (
-    DTYPE, VALID_MIN, VALID_MAX, FILL_VALUE, XARRAY_FILL_VALUE, SCALE_FACTOR, ADD_OFFSET, TARGET_DTYPE,
+    ADD_OFFSET,
+    DTYPE,
+    FILL_VALUE,
+    SCALE_FACTOR,
+    TARGET_DTYPE,
+    VALID_MAX,
+    VALID_MIN,
+    XARRAY_FILL_VALUE,
 )
 
 
 # ---------------------------------------------------------------------------
 # Type change
 # ---------------------------------------------------------------------------
+
 
 def transformation_astype(da_in: Union[DataArray | Dataset], parameter: str) -> Union[DataArray | Dataset]:
     """Apply a specific dtype to a scaled variable
@@ -83,6 +83,7 @@ def transformation_astype(da_in: Union[DataArray | Dataset], parameter: str) -> 
 # ---------------------------------------------------------------------------
 # dim expand / squeeze / transpose
 # ---------------------------------------------------------------------------
+
 
 def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
     if not isinstance(da_in, DataArray):
@@ -175,8 +176,11 @@ def transformation_dimensions(da_in: Union[DataArray | Dataset], parameter: Any)
 # attribute update + dtype cast
 # ---------------------------------------------------------------------------
 
-def transformation_attributes(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> Union[
-    DataArray | Dataset]:
+
+def transformation_attributes(
+    da_in: Union[DataArray | Dataset],
+    parameter: Dict[str, Any],
+) -> Union[DataArray | Dataset]:
     if not isinstance(da_in, DataArray):
         return da_in
     attrs = dict(da_in.attrs)
@@ -198,6 +202,7 @@ def transformation_attributes(da_in: Union[DataArray | Dataset], parameter: Dict
 # basic indexing
 # ---------------------------------------------------------------------------
 
+
 def transformation_sub_array(da_in: Union[DataArray | Dataset], parameter: dict[str, Any]) -> DataArray:
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
@@ -210,6 +215,7 @@ def transformation_sub_array(da_in: Union[DataArray | Dataset], parameter: dict[
 # ---------------------------------------------------------------------------
 # bit packing
 # ---------------------------------------------------------------------------
+
 
 def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> np.ndarray[Any, Any]:
     result = np.packbits(array, *args, **kwargs)
@@ -240,20 +246,24 @@ def transformation_pack_bits(da_in: Union[DataArray | Dataset], parameter: Any) 
 
 
 def _xarray_to_data_map_block(
-        func: Callable[[Any], Any],
-        data_array: DataArray,
-        *args: Any,
-        **kwargs: Any,
+    func: Callable[[Any], Any],
+    data_array: DataArray,
+    *args: Any,
+    **kwargs: Any,
 ) -> da.Array:
     array = data_array.data
     if isinstance(array, da.Array):
         return da.map_blocks(func, array, *args, **kwargs)
-    return func(array, *args, **kwargs)
+    else:
+        npkwargs = copy(kwargs)
+        npkwargs.pop("drop_axis", None)
+        return func(array, *args, **npkwargs)
 
 
 # ---------------------------------------------------------------------------
 # rechunking
 # ---------------------------------------------------------------------------
+
 
 def transformation_rechunk(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> Union[DataArray | Dataset]:
     if not isinstance(da_in, DataArray):
@@ -305,8 +315,7 @@ def _transformation_mask(eo_obj: Union[DataArray | Dataset], parameter: Any) -> 
     return eo_obj
 
 
-def _transformation_scale(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[
-    DataArray | Dataset]:
+def _transformation_scale(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
     """
     Scale is applied (depending on EOConfig mask_and_scale flag which is true by default).
 
@@ -331,8 +340,10 @@ def _transformation_scale(eo_obj: Union[DataArray | Dataset], parameter: Any) ->
     return eo_obj
 
 
-def transformation_apply_spacing(eo_obj: Union[DataArray | Dataset], parameter: dict[str, Any]) -> Union[
-    DataArray | Dataset]:
+def transformation_apply_spacing(
+    eo_obj: Union[DataArray | Dataset],
+    parameter: dict[str, Any],
+) -> Union[DataArray | Dataset]:
     """
     scaling transform
 
@@ -361,12 +372,12 @@ def transformation_apply_spacing(eo_obj: Union[DataArray | Dataset], parameter: 
     spacing_tag = tree.xpath("//" + parameter["spacing"])
     n_lines_tag = tree.xpath("//" + parameter["n_lines"])
     if (
-            isinstance(spacing_tag, list)
-            and isinstance(n_lines_tag, list)
-            and isinstance(spacing_tag[0], lxml.etree._Element)
-            and isinstance(n_lines_tag[0], lxml.etree._Element)
-            and hasattr(spacing_tag[0], "text")
-            and hasattr(n_lines_tag[0], "text")
+        isinstance(spacing_tag, list)
+        and isinstance(n_lines_tag, list)
+        and isinstance(spacing_tag[0], lxml.etree._Element)
+        and isinstance(n_lines_tag[0], lxml.etree._Element)
+        and hasattr(spacing_tag[0], "text")
+        and hasattr(n_lines_tag[0], "text")
     ):
         # Extract elements matching the XPath expressions
         spacing = np.float32(str(spacing_tag[0].text))

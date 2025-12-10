@@ -200,18 +200,23 @@ ZARR_EOV_ATTRS = "_eopf_attrs"
 # EOProduct/EOContainer
 EOPF_CATEGORY_ATTR: Final = "eopf_category"
 # Runtime constants
-EOPRODUCT_CATEGORY = "eoproduct"
-EOCONTAINER_CATEGORY = "eocontainer"
+EOPRODUCT_CATEGORY: Literal["eoproduct"] = "eoproduct"
+EOCONTAINER_CATEGORY: Literal["eocontainer"] = "eocontainer"
 UNKNOWN_CATEGORY = "unknown"
 
 # Static type
 ProductKind = Literal["eoproduct", "eocontainer"]
 
+
 def get_product_kind(attrs: dict[str, Any]) -> str:
     if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
-        if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+        if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (
+            EOCONTAINER_CATEGORY,
+            EOPRODUCT_CATEGORY,
+        ):
             return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
     return UNKNOWN_CATEGORY
+
 
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 

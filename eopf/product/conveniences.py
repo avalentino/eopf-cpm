@@ -31,8 +31,8 @@ from eopf.exceptions import InvalidProductError
 
 
 def init_datatree(
-        product_name: str,
-        **kwargs: Any,
+    product_name: str,
+    **kwargs: Any,
 ) -> "DataTree":
     """Convenience function to create a valid EOProduct base.
 
@@ -74,9 +74,9 @@ FilenameProperties = namedtuple(
 
 
 def get_product_id(
-        product_type: str,
-        attributes_dict: dict[Hashable, Any],
-        mission_specific: Optional[str] = None,
+    product_type: str,
+    attributes_dict: dict[Hashable, Any],
+    mission_specific: Optional[str] = None,
 ) -> str:
     """
     get the product id using the convention :
@@ -111,8 +111,8 @@ def get_product_id(
 
     duration_in_second = int(
         (
-                date_utils.get_datetime_from_utc(properties.end_datetime)
-                - date_utils.get_datetime_from_utc(properties.start_datetime)
+            date_utils.get_datetime_from_utc(properties.end_datetime)
+            - date_utils.get_datetime_from_utc(properties.start_datetime)
         ).total_seconds(),
     )
     if duration_in_second > 9999:
@@ -144,7 +144,7 @@ def get_product_id(
 
 
 def _get_properties_for_product_id(
-        attributes_dict: dict[Hashable, Any],
+    attributes_dict: dict[Hashable, Any],
 ) -> FilenameProperties:
     try:
         props = attributes_dict["stac_discovery"]["properties"]
@@ -160,8 +160,7 @@ def _get_properties_for_product_id(
             timeliness_category=timeliness_category,
         )
     except KeyError as exc:
-        raise InvalidProductError(
-            "Missing properties in product to generate default filename"
-        ) from exc
+        raise InvalidProductError("Missing properties in product to generate default filename") from exc
+
 
 # -----------------------------------------------

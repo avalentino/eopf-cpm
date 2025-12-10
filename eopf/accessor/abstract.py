@@ -154,9 +154,7 @@ class EOAccessor(MutableMapping[str, Any]):
         return self
 
     @classmethod
-    def trim_params(
-        cls, params: dict[str, Any]
-    ) -> tuple[dict[str, Any], dict[str, Any]]:
+    def trim_params(cls, params: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         """
         Trim dynamic parameters from the input dictionary.
 
@@ -288,9 +286,7 @@ class EOAccessor(MutableMapping[str, Any]):
         return True
 
     @abstractmethod
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         """Update attrs in the store
 
         Parameters
@@ -368,7 +364,5 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
             raise NotImplementedError("Read only accessor, only ")
         return self
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()

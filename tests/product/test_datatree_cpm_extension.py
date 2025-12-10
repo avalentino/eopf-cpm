@@ -19,8 +19,12 @@ from pytest_lazyfixture import lazy_fixture
 from xarray import DataArray, DataTree
 
 from eopf.exceptions import InvalidProductError
-from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
-from eopf.store.mapping_manager import EOPFMappingManager, get_short_names_from_mappings
+from eopf.product.datatree_cpm_extension import \
+    CPMProductAccessor  # noqa: F401
+from eopf.store.mapping_manager import (
+    EOPFMappingManager,
+    get_short_names_from_mappings,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -248,7 +252,7 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
     shortnames = get_short_names_from_mappings(EOPFMappingManager(),type, version)
     fake_quality_datatree.cpm.short_names = shortnames
     assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional
-    
+
 
 
 @pytest.mark.unit
@@ -271,9 +275,9 @@ def test_get_product_id(fake_quality_datatree):
     assert not fake_quality_datatree.cpm.product_id.endswith("_")
     fake_quality_datatree.cpm.mission_specific = "T248"
     assert fake_quality_datatree.cpm.product_id.endswith(
-        "_T248"
+        "_T248",
     )
-    
+
 
 @pytest.mark.unit
 def test_get_product_id_error_case(fake_quality_datatree):

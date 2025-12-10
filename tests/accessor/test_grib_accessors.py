@@ -23,8 +23,7 @@ from eopf.accessor import EOGribAccessor
 from eopf.accessor.conveniences import open_accessor
 from eopf.common.file_utils import AnyPath
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

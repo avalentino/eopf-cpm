@@ -27,12 +27,7 @@ from typing import Any, Callable, Optional, Type, TypeAlias, Union
 from lxml import etree
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import (
-    AnyPath,
-    check_for_substring,
-    load_json_file,
-    replace_text_in_json,
-)
+from eopf.common.file_utils import AnyPath, check_for_substring, load_json_file, replace_text_in_json
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,

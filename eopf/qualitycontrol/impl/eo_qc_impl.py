@@ -39,21 +39,11 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
-from eopf.product.datatree_container_validation import (
-    check_coherent_dimension_container,
-    is_valid_container,
-)
-from eopf.product.datatree_product_validation import (
-    check_coherent_dimension_product,
-    is_valid_product,
-)
+from eopf.product.datatree_container_validation import check_coherent_dimension_container, is_valid_container
+from eopf.product.datatree_product_validation import check_coherent_dimension_product, is_valid_product
 from eopf.product.datatree_validation import AnomalyDescriptor, ValidationMode
 from eopf.product.history_utils import check_history_entry
-from eopf.qualitycontrol.eo_qc import (
-    EOQC,
-    EOQCCheckResult,
-    EOQCPartialCheckResult,
-)
+from eopf.qualitycontrol.eo_qc import EOQC, EOQCCheckResult, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 

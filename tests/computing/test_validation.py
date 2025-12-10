@@ -14,18 +14,17 @@ from eopf.common.file_utils import load_json_file
 from eopf.computing import MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.computing.validation import (
-    AdfRegexSpec,
-    AdfSpec,
-    DataTypeModel,
-    EOProcessingModel,
-    ModeConfig,
-    ParameterSpec,
-    get_model_from_params,
+    AdfRegexSpec, AdfSpec, DataTypeModel,
+    EOProcessingModel, ModeConfig,
+    ParameterSpec, get_model_from_params,
     validate_run_parameters,
 )
 from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_container_validation import EOContainerModel
-from eopf.product.datatree_product_validation import EOProductModel, EOVariableModel
+from eopf.product.datatree_product_validation import (
+    EOProductModel,
+    EOVariableModel,
+)
 from eopf.product.datatree_validation import AttributeModel, ValidationMode
 
 
@@ -41,7 +40,7 @@ def computing_model():
                         type="product",
                         spec=EOProductModel(
                             variables={
-                                "/measurements/radiance/oa01_radiance": EOVariableModel()
+                                "/measurements/radiance/oa01_radiance": EOVariableModel(),
                             },
                             attrs={"stac_discovery/properties": AttributeModel()},
                         ),
@@ -52,7 +51,7 @@ def computing_model():
                         type="product",
                         spec=EOProductModel(
                             variables={
-                                "/measurements/radiance/oa022_radiance": EOVariableModel()
+                                "/measurements/radiance/oa022_radiance": EOVariableModel(),
                             },
                             attrs={"stac_discovery/properties": AttributeModel()},
                         ),
@@ -65,7 +64,7 @@ def computing_model():
             ),
             "accurate": ModeConfig(
                 inputs={
-                    "in1": DataTypeModel(type="container", spec=EOContainerModel())
+                    "in1": DataTypeModel(type="container", spec=EOContainerModel()),
                 },
                 outputs={},
                 adfs={},

@@ -29,10 +29,7 @@ from xarray import DataTree
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.common.functions_utils import (
-    get_all_paths_in_dict,
-    nested_dict_from_paths,
-)
+from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.datatree_product_validation import (
     EOProductModel,
     check_coherent_dimension_product,
@@ -53,6 +50,7 @@ from eopf.product.datatree_validation import (
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
+
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -284,7 +282,15 @@ def _validate_container_elements(
                         logger,
                     )
         elif element.cpm.product_kind == EOCONTAINER_CATEGORY:
-            if not _validate_sub_container(element, model, mode, out_anomalies, logger, name, container_regex_matched):
+            if not _validate_sub_container(
+                element,
+                model,
+                mode,
+                out_anomalies,
+                logger,
+                name,
+                container_regex_matched,
+            ):
                 if mode == "EXACT":
                     append_to_anomalies(
                         out_anomalies,
@@ -398,7 +404,7 @@ def _validate_container_type(
             "Input container type is None",
             logger,
         )
-    elif not re.fullmatch(model.container_type_regex,container.cpm.product_type):
+    elif not re.fullmatch(model.container_type_regex, container.cpm.product_type):
         append_to_anomalies(
             out_anomalies,
             "MODEL",
@@ -429,7 +435,12 @@ def check_container_model_validity(
 
     models_folder = EOConfiguration().get("model__folder")
     if container.cpm.product_type is None:
-        append_to_anomalies(out_anomalies, "MODEL", f"No container type found in container '{container.name}'", logger)
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No container type found in container '{container.name}'",
+            logger,
+        )
         return
     model_local = AnyPath.cast(models_folder) / f"{container.cpm.product_type}.json"
     if not model_local.exists():
@@ -450,7 +461,7 @@ def check_container_model_validity(
         for element in container.children.values():
             if element.cpm.product_kind == EOCONTAINER_CATEGORY:
                 check_container_model_validity(element, out_anomalies, logger, check_submodels)
-            elif element.cpm.product_kind == EOPRODUCT_CATEGORY:
+            if element.cpm.product_kind == EOPRODUCT_CATEGORY:
                 check_product_model_validity(element, out_anomalies, logger)
 
 
@@ -473,10 +484,18 @@ def container_to_model(container: DataTree) -> EOContainerModel:
 
     """
     model = EOContainerModel(
-        container_type_regex=container.cpm.product_type if container.cpm.product_type is not None else ".*",
+        container_type_regex=(container.cpm.product_type if container.cpm.product_type is not None else ".*"),
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(container.attrs)},
-        sub_products={n: product_to_model(product=p) for n, p in container.children.items() if p.cpm.product_kind==EOPRODUCT_CATEGORY},
-        sub_containers={n: container_to_model(container=c) for n, c in container.children.items() if c.cpm.product_kind==EOCONTAINER_CATEGORY},
+        sub_products={
+            n: product_to_model(product=p)
+            for n, p in container.children.items()
+            if p.cpm.product_kind == EOPRODUCT_CATEGORY
+        },
+        sub_containers={
+            n: container_to_model(container=c)
+            for n, c in container.children.items()
+            if c.cpm.product_kind == EOCONTAINER_CATEGORY
+        },
     )
 
     return _post_process_model(model)
@@ -507,6 +526,7 @@ def _post_process_model(model: EOContainerModel) -> EOContainerModel:
             continue
         new_attrs[p] = v
     new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
+    new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
     model.attrs = new_attrs
 
     return model
@@ -542,11 +562,9 @@ def model_to_container(model: EOContainerModel) -> DataTree:
 
     """
     attrs_to_use = {} if model.attrs is None else model.attrs
-    result = (DataTree(
-        name="TOBEDEFINED")
-        )
-    result.attrs=nested_dict_from_paths(list(attrs_to_use.keys()))
-    result.cpm.product_type=model.container_type_regex
+    result = DataTree(name="TOBEDEFINED")
+    result.attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
+    result.cpm.product_type = model.container_type_regex
     if model.sub_products is not None:
         for product_name, constraint in model.sub_products.items():
             result[product_name] = model_to_product(constraint)

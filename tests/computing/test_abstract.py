@@ -37,10 +37,8 @@ from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import (
-    AuxiliaryDataFile,
-    DataType,
-    MappingAuxiliary,
-    MappingDataType,
+    AuxiliaryDataFile, DataType,
+    MappingAuxiliary, MappingDataType,
 )
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
@@ -64,7 +62,7 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self, inputs: dict[str, DataTree], **kwargs: Any
+        self, inputs: dict[str, DataTree], **kwargs: Any,
     ) -> dict[str, DataTree]: ...
 
 
@@ -111,7 +109,7 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "product:timeliness_category": "NR",
                 "product:timeliness": "PT3H",
                 "sat:absolute_orbit": 32936,
-            }
+            },
         )
 
         # ==========================================================
@@ -173,7 +171,7 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "product:timeliness_category": "NR",
                 "product:timeliness": "PT3H",
                 "sat:absolute_orbit": 32936,
-            }
+            },
         )
 
         nb = kwargs.get("nb_var", 1)
@@ -223,7 +221,7 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "product:timeliness_category": "NR",
                 "product:timeliness": "PT3H",
                 "sat:absolute_orbit": 32936,
-            }
+            },
         )
         multi2["measurements/image"] = xr.Dataset()
         img_node = multi2["measurements/image"]
@@ -280,7 +278,7 @@ class TestAbstractProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any
+        cls, mode: Optional[str] = None, **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -435,7 +433,7 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any
+        cls, mode: Optional[str] = None, **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
@@ -480,7 +478,7 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any
+        cls, mode: Optional[str] = None, **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
@@ -582,7 +580,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 ],
             },
             "links": [
-                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
             ],
             "assets": {},
         }
@@ -689,7 +687,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 ],
             },
             "links": [
-                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
             ],
             "assets": {},
         }
@@ -701,7 +699,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any
+        cls, mode: Optional[str] = None, **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -729,7 +727,7 @@ class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
+        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -737,7 +735,7 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
+        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -798,7 +796,7 @@ def fake_product(variable_paths):
     for path in variable_paths:
         xda = xr.DataArray(np.array([15]), dims=("dummy",))
         product[path] = DataTree(
-            dataset=xr.Dataset({path.split("/")[-1]: xda}), name=path.split("/")[-1]
+            dataset=xr.Dataset({path.split("/")[-1]: xda}), name=path.split("/")[-1],
         )
 
     return product
@@ -808,7 +806,7 @@ def fake_product(variable_paths):
 def output_expected_product(variable_paths):
     product = DataTree(name="expected_product")
     product["/measurements/variable"] = DataArray(
-        "variable", np.array([15]) * len(variable_paths)
+        "variable", np.array([15]) * len(variable_paths),
     )
     return product
 
@@ -881,7 +879,7 @@ def valide_output_expected_product(variable_paths):
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -961,7 +959,7 @@ def test_abstract_processing_step(
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
-        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply"
+        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_apply:
         processing_step.apply(*dasks_arrays, **kwargs)
     mock_apply.assert_called_once_with(*dasks_arrays, **kwargs)
@@ -996,7 +994,7 @@ def test_maps_processing_step(
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
-        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply"
+        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
@@ -1034,7 +1032,7 @@ def test_maps_processing_step(
     ],
 )
 def test_abstract_processing_unit(
-    product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id
+    product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
     assert (
@@ -1047,7 +1045,7 @@ def test_abstract_processing_unit(
     )
     assert processing_unit.identifier == expected_id
     with mock.patch(
-        f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run"
+        f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
     ) as mock_run:
         processing_unit.run({"in": product}, **kwargs)
     mock_run.assert_called_once_with({"in": product}, **kwargs)
@@ -1165,7 +1163,7 @@ class TestHistoryProcessor(EOProcessingUnit):
     ],
 )
 def test_processor_history(
-    product, kwargs, processing_unit_type: Type[EOProcessingUnit]
+    product, kwargs, processing_unit_type: Type[EOProcessingUnit],
 ):
 
     EOConfiguration()["processing_facility"] = "Aperture Science"
@@ -1185,7 +1183,7 @@ def test_processor_history(
         in cast(DataTree, results["out"]).attrs["processing_history"]
     )
     history = history_utils.get_history(
-        cast(DataTree, results["out"]), level_id=-1, entry_id=-1
+        cast(DataTree, results["out"]), level_id=-1, entry_id=-1,
     )
     assert history is not None
     history_entry = next(iter(history.values()))

@@ -20,17 +20,12 @@ import xarray as xr
 from xarray import DataTree
 
 from eopf import EOLogging
+from eopf.common.constants import EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_product_validation import (
-    MANDATORY_GROUPS,
-    EOProductModel,
-    EOVariableModel,
-    ValidationMode,
-    check_coherent_dimension_product,
-    is_valid_product,
-    model_to_product,
-    product_to_model,
-    validate_product_against_model,
+    MANDATORY_GROUPS, EOProductModel, EOVariableModel, ValidationMode,
+    check_coherent_dimension_product, is_valid_product, model_to_product,
+    product_to_model, validate_product_against_model,
 )
 from eopf.product.datatree_validation import AttributeModel
 
@@ -52,7 +47,7 @@ def product() -> DataTree:
         product[f"{group}/image/b01"].attrs["standard_name"] = "truc"
     product.attrs["stac_discovery"] = {}
     product.attrs["other_metadata"] = {"truc": 1.0}
-
+    product.cpm.product_kind = EOPRODUCT_CATEGORY
     #    assert product.is_valid()
     product.attrs["stac_discovery"] = {
         "type": "Feature",
@@ -107,7 +102,7 @@ def product() -> DataTree:
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -145,7 +140,7 @@ def invalid_product() -> DataTree:
                 "long_name": "truc",
                 "short_name": "truc",
                 "dtype": "truc",
-            }
+            },
         )
         product[f"{group}/empty_group"] = DataTree(name="empty_group")
         product[f"{group}/empty_group/empty"] = empty
@@ -204,7 +199,7 @@ def invalid_product() -> DataTree:
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -249,9 +244,12 @@ def product_model() -> EOProductModel:
             "stac_discovery/links": AttributeModel(),
             "stac_discovery/assets": AttributeModel(dont_look_under=True),
             "other_metadata/truc": AttributeModel(),
+            "other_metadata/eopf_category": AttributeModel(
+                value_regex="eocontainer|eoproduct",
+            ),
             "processing_history": AttributeModel(required=False, dont_look_under=True),
             "stac_discovery/properties/processing:software": AttributeModel(
-                required=False, dont_look_under=True
+                required=False, dont_look_under=True,
             ),
         },
         variables={
@@ -311,7 +309,7 @@ def test_product_dimensions(product):
     anomalies = []
 
     check_coherent_dimension_product(
-        out_anomalies=anomalies, product=product, logger=None
+        out_anomalies=anomalies, product=product, logger=None,
     )
 
     assert len(anomalies) == 0
@@ -321,7 +319,7 @@ def test_product_dimensions(product):
 def test_product_invalid_dimensions(invalid_product):
     anomalies = []
     check_coherent_dimension_product(
-        out_anomalies=anomalies, product=invalid_product, logger=None
+        out_anomalies=anomalies, product=invalid_product, logger=None,
     )
     assert len(anomalies) != 0
 

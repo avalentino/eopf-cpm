@@ -23,11 +23,8 @@ from pytest_lazyfixture import lazy_fixture
 from xarray import DataArray
 
 from eopf.accessor import (
-    EOAccessor,
-    XMLAnglesAccessor,
-    XMLManifestAccessor,
-    XMLMultipleFilesAccessor,
-    XMLTPAccessor,
+    EOAccessor, XMLAnglesAccessor, XMLManifestAccessor,
+    XMLMultipleFilesAccessor, XMLTPAccessor,
 )
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.xml_accessors import (
@@ -43,13 +40,11 @@ from eopf.common import env_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
-    AccessorNotOpenError,
-    MissingArgumentError,
+    AccessorNotOpenError, MissingArgumentError,
     XmlParsingError,
 )
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

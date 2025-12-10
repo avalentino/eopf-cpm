@@ -28,12 +28,10 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorInvalidRequestError,
-    AccessorNotOpenError,
-    MissingArgumentError,
+    AccessorNotOpenError, MissingArgumentError,
 )
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

@@ -22,26 +22,21 @@ EODataTreeStore implementation
 import os
 from collections.abc import Hashable
 from copy import copy
-from typing import Any, Iterator, MutableMapping, Optional, Self, Sequence, Union, Dict
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Self, Sequence, Union
 
 import xarray as xr
 import yaml
 from dask.delayed import Delayed
 from distributed import Future
 from numcodecs import Blosc
-from xarray import DataTree, DataArray
+from xarray import DataArray, DataTree
 from zarr.errors import ContainsGroupError
 
-from eopf.common.constants import (
-    OpeningMode,
-)
+from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
-from eopf.exceptions.errors import (
-    EOStoreInvalidPathError,
-    StoreLoadFailure, EOStoreProductAlreadyExistsError,
-)
+from eopf.exceptions.errors import EOStoreInvalidPathError, EOStoreProductAlreadyExistsError, StoreLoadFailure
 from eopf.logging import EOLogging
 from eopf.store.abstract import EOAbstractDataTreeStore, StorageStatus
 from eopf.store.store_factory import EOStoreFactory
@@ -97,10 +92,10 @@ class EODataTreeStore(EOAbstractDataTreeStore):
     EXTENSION = ".zarr"
 
     def __init__(
-            self,
-            url: str | AnyPath,
-            *args: Any,
-            **kwargs: dict[str, Any],
+        self,
+        url: str | AnyPath,
+        *args: Any,
+        **kwargs: dict[str, Any],
     ) -> None:
         """
         Initializes the XarrayStore
@@ -127,12 +122,8 @@ class EODataTreeStore(EOAbstractDataTreeStore):
 
         super().__init__(url, *args, **kwargs)
         self._futures_list: list[Future | FutureLike] = []
-        self._xarray_read_kwargs: dict[str, Any] = (
-            self._get_default_xarray_read_kwargs()
-        )
-        self._xarray_write_kwargs: dict[str, Any] = (
-            self._get_default_xarray_write_kwargs()
-        )
+        self._xarray_read_kwargs: dict[str, Any] = self._get_default_xarray_read_kwargs()
+        self._xarray_write_kwargs: dict[str, Any] = self._get_default_xarray_write_kwargs()
         self.LOGGER = EOLogging().get_logger("eopf.store.datatree")
 
     @classmethod
@@ -159,10 +150,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         }
 
     @classmethod
-    def _get_default_xarray_encoding_kwargs(
-            cls,
-            dtree: Union[DataTree, DataArray]
-    ) -> dict[Hashable, Any]:
+    def _get_default_xarray_encoding_kwargs(cls, dtree: Union[DataTree, DataArray]) -> dict[Hashable, Any]:
         """
         Returns an encoding dict suitable for xarray.to_zarr().
 
@@ -187,7 +175,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
                 dtree.name: {
                     "compressor": DEFAULT_COMPRESSOR,
                     # optionally: "dtype": str(dtree.dtype), "chunks": ...
-                }
+                },
             }
         # ---------------------------------------------------------------
         # CASE 2 — DataTree encoding
@@ -196,10 +184,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             encoding: dict[Hashable, Any] = {}
             # root-level variables (dtree.data_vars)
             if dtree.data_vars:
-                encoding[dtree.path] = {
-                    var_name: {"compressor": DEFAULT_COMPRESSOR}
-                    for var_name in dtree.data_vars
-                }
+                encoding[dtree.path] = {var_name: {"compressor": DEFAULT_COMPRESSOR} for var_name in dtree.data_vars}
             # children groups
             for child_name, child in dtree.children.items():
                 child_enc = cls._get_default_xarray_encoding_kwargs(child)
@@ -209,9 +194,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         # ---------------------------------------------------------------
         # Invalid input
         # ---------------------------------------------------------------
-        raise TypeError(
-            f"_get_default_xarray_encoding_kwargs() requires DataTree or DataArray, not {type(dtree)}"
-        )
+        raise TypeError(f"_get_default_xarray_encoding_kwargs() requires DataTree or DataArray, not {type(dtree)}")
 
     @classmethod
     def allowed_mode(cls) -> Sequence[OpeningMode]:
@@ -230,9 +213,9 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         ]
 
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        **kwargs: Any,
     ) -> Self:
         """
         Opens the store
@@ -278,9 +261,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             if self._status == StorageStatus.OPEN:
                 self.dask_flush()
             self._xarray_read_kwargs = self._get_default_xarray_read_kwargs()
-            self._xarray_write_kwargs = (
-                self._get_default_xarray_write_kwargs()
-            )
+            self._xarray_write_kwargs = self._get_default_xarray_write_kwargs()
 
         super().close(cancel_flush=cancel_flush)
 
@@ -334,7 +315,6 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         DataTree
         """
         try:
-
             # if store not opened, open it
             if not self.is_open():
                 self.open(mode=OpeningMode.OPEN, **kwargs)
@@ -348,16 +328,12 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             if name is None:
                 name = self.url.basename
             zarr_store = self.url.filesystem.get_mapper(self.url.path)
-            data_tree = xr.open_datatree(
-                zarr_store, **self._xarray_read_kwargs
-            )
+            data_tree = xr.open_datatree(zarr_store, **self._xarray_read_kwargs)
             data_tree.name = name
             return data_tree
 
         except Exception as err:
-            raise StoreLoadFailure(
-                f"{self.url} can not be loaded due to: {err}"
-            ) from err
+            raise StoreLoadFailure(f"{self.url} can not be loaded due to: {err}") from err
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """
@@ -374,8 +350,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         """
         return super().write_attrs(group_path, attrs)
 
-    def write(self, key: str, value: DataTree,
-              **kwargs: Dict[str, Any]) -> None:
+    def write(self, key: str, value: DataTree, **kwargs: Dict[str, Any]) -> None:
         """
         Writes a Datatree to disk
 
@@ -406,15 +381,8 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             used_write_kwargs.setdefault("encoding", self._get_default_xarray_encoding_kwargs(value))
 
             wrt_res = value.to_zarr(store=zarr_store, **used_write_kwargs)
-            if (
-                    isinstance(wrt_res, Delayed)
-                    or not used_write_kwargs["compute"]
-            ):
-                self._futures_list.extend(
-                    dask_helpers.compute(
-                        wrt_res, priority=len(self._futures_list) * 10 + 10
-                    )
-                )
+            if isinstance(wrt_res, Delayed) or not used_write_kwargs["compute"]:
+                self._futures_list.extend(dask_helpers.compute(wrt_res, priority=len(self._futures_list) * 10 + 10))
         except ContainsGroupError as e:
             raise EOStoreProductAlreadyExistsError(f"Product already exists in {group_fspath}") from e
 
@@ -445,9 +413,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         bool
         """
         url: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        return url.path.endswith(
-            (EODataTreeStore.EXTENSION, EODataTreeStore.EXTENSION + ".zip")
-        )
+        return url.path.endswith((EODataTreeStore.EXTENSION, EODataTreeStore.EXTENSION + ".zip"))
 
     @staticmethod
     def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:

@@ -24,8 +24,7 @@ from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.datatree_safe import EODataTreeSafeStore
 from eopf.store.datatree_store import EODataTreeStore
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 

@@ -19,7 +19,8 @@ import pytest
 from click.testing import CliRunner
 
 from eopf import EODataTreeStore
-from eopf.cli.cli_qualitycontrol_triggers import EOCLIQualityControlCheckTrigger
+from eopf.cli.cli_qualitycontrol_triggers import \
+    EOCLIQualityControlCheckTrigger
 from eopf.common.file_utils import AnyPath
 
 

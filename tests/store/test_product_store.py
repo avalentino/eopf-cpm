@@ -26,7 +26,10 @@ from pytest_lazyfixture import lazy_fixture
 from xarray import DataArray, DataTree
 
 from eopf import EODataTreeSafeStore
-from eopf.common.constants import EOCONTAINER_CATEGORY, SHORT_NAME, ZARR_EOV_ATTRS, OpeningMode
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY, SHORT_NAME,
+    ZARR_EOV_ATTRS, OpeningMode,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import change_working_dir
 from eopf.exceptions.errors import EOStoreInvalidPathError, StoreNotOpenError
@@ -34,12 +37,10 @@ from eopf.product.conveniences import init_datatree
 from eopf.store.abstract import EOAbstractDataTreeStore
 from eopf.store.datatree_store import EODataTreeStore
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_OUTPUT_CONFIG_REAL,
+    S3_CONFIG_REAL, S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
     S3_OUTPUT_TEST_DATA_PROTOCOL,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
+    S3_TEST_DATA_PATH, S3_TEST_DATA_PROTOCOL,
 )
 from tests.utils import assert_contain
 
@@ -123,7 +124,7 @@ def zarr_file(OUTPUT_DIR: str):
     xarray.Dataset(
         {
             "polarian": xarray.DataArray(
-                [[1, 2], [3, 4]], attrs={dims: ["rows", "dim2"], eova: {shn: "lat_pol"}}
+                [[1, 2], [3, 4]], attrs={dims: ["rows", "dim2"], eova: {shn: "lat_pol"}},
             ),
             "cartesian": xarray.DataArray(
                 [[9, 7], [-12, 81]],
@@ -150,7 +151,9 @@ def zarr_file(OUTPUT_DIR: str):
 @pytest.fixture
 def zarr_container_written_on_disk(OUTPUT_DIR: str):
     file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
-    st: EOAbstractDataTreeStore = EODataTreeStore(url=file_name).open(mode=OpeningMode.CREATE)
+    st: EOAbstractDataTreeStore = EODataTreeStore(url=file_name).open(
+        mode=OpeningMode.CREATE,
+    )
     container = DataTree(name="test")
     container.cpm.product_kind = EOCONTAINER_CATEGORY
     container.attrs = {"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}}
@@ -441,7 +444,7 @@ def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: 
 
 @pytest.mark.unit
 def test_load_container_from_zarr_2(
-        dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR
+    dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR,
 ):
     zarr_container_path = AnyPath.cast(OUTPUT_DIR) / _FILES["zarrcontainer"]
     print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
@@ -504,14 +507,17 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
     "store, path, open_kwargs",
     [
         (
-                EODataTreeStore,
-                f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/test_zarr_container.zarr",
-                S3_CONFIG_REAL,
+            EODataTreeStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/test_zarr_container.zarr",
+            S3_CONFIG_REAL,
         ),
     ],
 )
 def test_read_container_s3(
-        dask_context, store: Type[EOAbstractDataTreeStore], path: str, open_kwargs: dict[str, Any]
+    dask_context,
+    store: Type[EOAbstractDataTreeStore],
+    path: str,
+    open_kwargs: dict[str, Any],
 ):
     print(f"Opening : {path}")
     url = AnyPath(path, **dict(open_kwargs))
@@ -519,7 +525,7 @@ def test_read_container_s3(
     instore.open()
     cont = instore.load()
     instore.close()
-    print(cont.tree())
+    print(cont)
 
 
 def validate_zarr_product_load(product: DataTree):
@@ -616,17 +622,17 @@ def validate_zarr_product_load(product: DataTree):
     [
         # (EODataTreeStore, _FILES["notfound"] + ".zarr"),
         (
-                EODataTreeStore,
-                "zip::olci_zarr_test_nothere.zarr.zip",
+            EODataTreeStore,
+            "zip::olci_zarr_test_nothere.zarr.zip",
         ),
         (
-                EODataTreeStore,
-                "olci_zarr_test_nothere.zarr",
+            EODataTreeStore,
+            "olci_zarr_test_nothere.zarr",
         ),
         (
-                EODataTreeSafeStore,
-                "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
-                "02_0179_053_179_2520_LN1_O_NT_002_nothere.SAFE.zip",
+            EODataTreeSafeStore,
+            "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
+            "02_0179_053_179_2520_LN1_O_NT_002_nothere.SAFE.zip",
         ),
     ],
 )
@@ -744,14 +750,17 @@ _FORMAT = {
     "store, path, open_kwargs",
     [
         (
-                EODataTreeStore,
-                f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
-                S3_CONFIG_REAL,
+            EODataTreeStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
+            S3_CONFIG_REAL,
         ),
     ],
 )
 def test_read_real_s3(
-        dask_context, store: Type[EOAbstractDataTreeStore], path: str, open_kwargs: dict[str, Any]
+    dask_context,
+    store: Type[EOAbstractDataTreeStore],
+    path: str,
+    open_kwargs: dict[str, Any],
 ):
     print(f"Opening : {path}")
     url = AnyPath(path, **dict(open_kwargs))
@@ -769,14 +778,14 @@ def test_read_real_s3(
     "store, path, open_kwargs",
     [
         (
-                EODataTreeStore,
-                f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr.zip",
-                dict(S3_CONFIG_REAL),
+            EODataTreeStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr.zip",
+            dict(S3_CONFIG_REAL),
         ),
         (
-                EODataTreeStore,
-                f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr",
-                dict(S3_CONFIG_REAL),
+            EODataTreeStore,
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr",
+            dict(S3_CONFIG_REAL),
         ),
         # (
         #     EODataTreeSafeStore,
@@ -788,7 +797,7 @@ def test_read_real_s3(
     ],
 )
 def test_read_real_s3_not_found(
-        store: Type[EOAbstractDataTreeStore], path: str, open_kwargs: dict[str, Any]
+    store: Type[EOAbstractDataTreeStore], path: str, open_kwargs: dict[str, Any],
 ):
     url = AnyPath(path, **open_kwargs)
     with pytest.raises(EOStoreInvalidPathError):
@@ -801,14 +810,14 @@ def test_read_real_s3_not_found(
     "w_store, w_path, w_kwargs",
     [
         (
-                EODataTreeStore,
-                f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
-                S3_OUTPUT_CONFIG_REAL,
+            EODataTreeStore,
+            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
+            S3_OUTPUT_CONFIG_REAL,
         ),
     ],
 )
 def test_write_real_s3(
-        dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any]
+    dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any],
 ):
     in_path = AnyPath(
         f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
@@ -821,10 +830,11 @@ def test_write_real_s3(
     out_path = AnyPath(w_path, **w_kwargs)
     out_store = w_store(out_path)
     out_store.open(mode=OpeningMode.CREATE)
-    out_store["olci_zarr_test_cpy"] = eop
+    out_store.write("olci_zarr_test_cpy", eop)
     out_store.close()
     copied_olci_path = out_path / "olci_zarr_test_cpy.zarr"
     assert copied_olci_path.exists() is True
+
 
 # should be moved to product
 # @pytest.mark.need_files

@@ -95,7 +95,7 @@ class EOCLIValidate(EOPFPluginCommandCLI):
         source_store.close()
 
         logger.info(f"EO {eop.name} successfully loaded, starting to validate")
-        
+
         flag, anomalies = is_valid(eop, validation_mode=validation_mode)
 
         if len(anomalies) != 0:

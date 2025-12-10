@@ -30,5 +30,4 @@ The eopf.product module is composed mainly by the following two sub-packages:
     * eopf.product.store
 """
 
-
 __all__ = []

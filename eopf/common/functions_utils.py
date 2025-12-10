@@ -30,19 +30,7 @@ from collections.abc import Hashable
 from contextlib import contextmanager
 from enum import Flag
 from queue import Queue
-from typing import (
-    Any,
-    Callable,
-    Generator,
-    Iterable,
-    Iterator,
-    Literal,
-    Mapping,
-    Optional,
-    Sized,
-    Type,
-    TypeVar,
-)
+from typing import Any, Callable, Generator, Iterable, Iterator, Literal, Mapping, Optional, Sized, Type, TypeVar
 
 import cloudpickle
 

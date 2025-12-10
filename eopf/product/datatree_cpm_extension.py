@@ -48,14 +48,12 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+
 # For HTML repr
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import (
-    InvalidProductError,
-)
-from eopf.exceptions.warnings import (
-    ProcessingHistoryWarning,
-)
+from eopf.exceptions.errors import InvalidProductError
+from eopf.exceptions.warnings import ProcessingHistoryWarning
+from eopf.logging import EOLogging
 from eopf.product.conveniences import get_product_id
 
 # CPM imports
@@ -102,6 +100,7 @@ class CPMProductAccessor:
         self.tree = tree
         self._short_names: Mapping[str, str] = MappingProxyType({})
         self._mission_specific: Optional[str] = None
+        self._logger = EOLogging().get_logger("eopf.datatree.extension")
 
     # ======================================================================
     # standard python overrides
@@ -119,15 +118,13 @@ class CPMProductAccessor:
 
         original_key = key
         key = self._short_names.get(key, key)
-        print(original_key)
-        print(key)
         try:
             result = self.tree[key]
         except Exception as exc:
             # Add context if user invoked a shortname
             if original_key in self._short_names:
                 raise KeyError(
-                    f"Shortname '{original_key}' resolved to '{key}', but this path does not exist in the DataTree."
+                    f"Shortname '{original_key}' resolved to '{key}', but this path does not exist in the DataTree.",
                 ) from exc
             raise  # normal xarray error raised
         return result
@@ -146,7 +143,7 @@ class CPMProductAccessor:
         """
         if self.tree.parent is not None:
             raise RuntimeError(
-                f"CPM accessor must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'"
+                f"CPM accessor must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'",
             )
 
     def _assert_container_child(self) -> None:
@@ -157,13 +154,8 @@ class CPMProductAccessor:
         -------
 
         """
-        if (
-                self.tree.parent is not None
-                and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY
-        ):
-            raise RuntimeError(
-                f"This CPM accessor must be used on products or containers products'{self.tree.path}'"
-            )
+        if self.tree.parent is not None and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY:
+            raise RuntimeError(f"This CPM accessor must be used on products or containers products'{self.tree.path}'")
 
     # ======================================================================
     # PRODUCT METADATA (product type, version, STAC...)
@@ -179,9 +171,7 @@ class CPMProductAccessor:
     @product_type.setter
     def product_type(self, v: str) -> None:
         self._assert_container_child()
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
-            "product:type"
-        ] = v
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = v
 
     @property
     def product_kind(self) -> str:
@@ -203,16 +193,18 @@ class CPMProductAccessor:
             return EOCONTAINER_CATEGORY
 
         # No category stored → assume single product if top level tree
-        if kind is None and self.tree.parent is None:
+        if kind is None and (self.tree.parent is None or self.tree.parent.cpm.product_kind == EOCONTAINER_CATEGORY):
+            # Set the type
+            self.product_kind = EOPRODUCT_CATEGORY
             return EOPRODUCT_CATEGORY
 
-        # Something else stored (corrupted metadata)
+        # Something else
         return UNKNOWN_CATEGORY
 
     @product_kind.setter
     def product_kind(self, v: ProductKind) -> None:
         self._assert_container_child()
-        self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = v
+        self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = cast(str, v)
 
     def declare_as_product(self) -> None:
         self._assert_container_child()
@@ -233,9 +225,7 @@ class CPMProductAccessor:
     @processing_version.setter
     def processing_version(self, v: str) -> None:
         self._assert_container_child()
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
-            "processing:version"
-        ] = v
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
 
     @property
     def mission_specific(self) -> Optional[str]:
@@ -254,12 +244,8 @@ class CPMProductAccessor:
         """
         self._assert_container_child()
         if self.product_type is None:
-            raise InvalidProductError(
-                "Product Type is mandatory to request the product_id"
-            )
-        return get_product_id(
-            self.product_type, self.tree.attrs, mission_specific=self.mission_specific
-        )
+            raise InvalidProductError("Product Type is mandatory to request the product_id")
+        return get_product_id(self.product_type, self.tree.attrs, mission_specific=self.mission_specific)
 
     # ======================================================================
     # STAC + ATTR ORDERING
@@ -335,7 +321,7 @@ class CPMProductAccessor:
     def update_short_names_from_tree(self) -> None:
         """
         Will get the shortnames attributes from data arrays to populate shortnames
-        
+
         Returns
         -------
 
@@ -346,9 +332,7 @@ class CPMProductAccessor:
         for node in self.tree.subtree:
             for var_name, var in node.data_vars.items():
                 if "short_name" in var.attrs:
-                    collected[var.attrs["short_name"]] = (
-                            node.path.rstrip("/") + "/" + var_name
-                    )
+                    collected[var.attrs["short_name"]] = node.path.rstrip("/") + "/" + var_name
 
         self._short_names = MappingProxyType(collected)
         self._populate_assets_with_shortnames()
@@ -427,16 +411,12 @@ class CPMProductAccessor:
         if self.product_kind == EOPRODUCT_CATEGORY:
             from eopf.product import datatree_product_validation
 
-            flag, _ = datatree_product_validation.is_valid_product(
-                self.tree, validation_mode=validation_mode
-            )
+            flag, _ = datatree_product_validation.is_valid_product(self.tree, validation_mode=validation_mode)
             return flag
         if self.product_kind == EOCONTAINER_CATEGORY:
             from eopf.product import datatree_container_validation
 
-            flag, _ = datatree_container_validation.is_valid_container(
-                self.tree, validation_mode=validation_mode
-            )
+            flag, _ = datatree_container_validation.is_valid_container(self.tree, validation_mode=validation_mode)
             return flag
         raise ValueError(f"Unknown product kind : {self.product_kind}")
 
@@ -535,9 +515,8 @@ class CPMProductAccessor:
                 # Visualize
                 try:
                     xda.data.visualize(outfile.path)
-                except Exception as e:
-                    # optional: log but keep going
-                    print(f"WARNING: Could not export graph for {full_path}: {e}")
+                except Exception:
+                    self._logger.warning(f"Can't export dask graph for {xda.name}")
 
     # ======================================================================
     # PATH RESOLUTION
@@ -574,9 +553,6 @@ class CPMProductAccessor:
     def datasize(self) -> int:
         """Sum of bytes of all variables."""
         total = 0
-        for _, var in self.walk_vars():
-            try:
-                total += var.nbytes
-            except Exception:
-                pass
+        for var in self.tree.variables():
+            total += var.nbytes
         return total

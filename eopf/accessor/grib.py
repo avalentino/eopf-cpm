@@ -22,17 +22,7 @@ GRIB data accessor implementation
 
 """
 
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Iterable,
-    Iterator,
-    KeysView,
-    MutableMapping,
-    Optional,
-    Union,
-    cast,
-)
+from typing import TYPE_CHECKING, Any, Iterable, Iterator, KeysView, MutableMapping, Optional, Union, cast
 
 import xarray as xr
 from xarray import DataArray, Dataset
@@ -93,9 +83,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         # open is a class (constructor).
         local_path: AnyPath = self.url.get()
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
-        self._ds = xr.open_dataset(
-            local_path.path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args
-        )
+        self._ds = xr.open_dataset(local_path.path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
         # Declare it opened when we know all ressources are allocated
         super().open(mode, chunk_sizes, **kwargs)
         return self
@@ -160,7 +148,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
             data = not_none(self._ds)[key]
         return DataArray(data=data)
 
-    def __setitem__(self, key: str, value: Union["DataArray","Dataset"]) -> None:
+    def __setitem__(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         raise NotImplementedError()
 
     def __len__(self) -> int:
@@ -172,7 +160,5 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def guess_can_read(file_path: str) -> bool:
         return AnyPath(file_path).suffix in [".grib"]
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()

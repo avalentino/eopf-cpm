@@ -57,7 +57,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         "Args:\n\n"
         "  source_path = Source product to convert\n\n"
         "  target_path = Product to write the result to or directory\n\n"
-        "  [--target_format] = specify the target format if directory given (ex: zarr)\n\n"        
+        "  [--target_format] = specify the target format if directory given (ex: zarr)\n\n"
         "  [--mapping-folder] = specify alternative mapping folder\n\n"
     )
 
@@ -89,7 +89,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         logger.info(f"CPM Version {__version__}")
         logger.info(f"Converting product {source_path} to {target_path}")
         logger.info(f"Target format {target_format}")
-        
+
         if mapping_folder is not None:
             EOConfiguration()["mapping__folder"] = mapping_folder
         try:

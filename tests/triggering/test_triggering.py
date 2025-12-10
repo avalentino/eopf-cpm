@@ -34,12 +34,9 @@ from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EORunner
 from eopf.triggering.general_utils import parse_store_params
 from eopf.triggering.parsers import (
-    BreakPointSection,
-    ConfigFilesSection,
-    EnvVarsSection,
-    EOIOSection,
-    SecretSection,
-    WorkflowSection,
+    BreakPointSection, ConfigFilesSection,
+    EnvVarsSection, EOIOSection,
+    SecretSection, WorkflowSection,
     load_section,
 )
 from eopf.triggering.runner import ParsersResults
@@ -108,7 +105,8 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
 
     assert (
             output_store_driver == EOStoreFactory.get_product_stores_available()[
-        output_product_data[0].get("store_type")]
+        output_product_data[0].get("store_type")
+            ]
     )
     assert parser_results.io_config.output_products[0].store_params == parse_store_params(
         payload["io"]

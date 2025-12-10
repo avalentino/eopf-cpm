@@ -23,11 +23,8 @@ from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_container_validation import (
-    EOContainerModel,
-    container_to_model,
-    is_valid_container,
-    model_to_container,
-    validate_container_against_model,
+    EOContainerModel, container_to_model, is_valid_container,
+    model_to_container, validate_container_against_model,
 )
 from eopf.product.datatree_product_validation import (
     MANDATORY_GROUPS,
@@ -111,7 +108,7 @@ def container() -> DataTree:
             ],
         },
         "links": [
-            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"}
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
         ],
         "assets": {},
     }
@@ -164,7 +161,7 @@ def container_model() -> EOContainerModel:
             "other_metadata/truc": AttributeModel(),
             "other_metadata/eopf_category": AttributeModel(),
             "stac_discovery/properties/processing:software": AttributeModel(
-                required=False, dont_look_under=True
+                required=False, dont_look_under=True,
             ),
         },
         sub_products={
@@ -204,8 +201,11 @@ def container_model() -> EOContainerModel:
                     "stac_discovery/links": AttributeModel(),
                     "stac_discovery/assets": AttributeModel(dont_look_under=True),
                     "other_metadata/truc": AttributeModel(),
+                    "other_metadata/eopf_category": AttributeModel(
+                        value_regex="eocontainer|eoproduct",
+                    ),
                     "processing_history": AttributeModel(
-                        required=False, dont_look_under=True
+                        required=False, dont_look_under=True,
                     ),
                     "stac_discovery/properties/processing:software": AttributeModel(
                         required=False,

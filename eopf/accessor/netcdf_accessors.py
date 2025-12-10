@@ -153,9 +153,7 @@ class EONetCDFAccessor(EOAccessor):
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
         elif mode in [OpeningMode.CREATE]:
-            self._sub_accessor = self._open_with_netcdf4py(
-                mode, chunk_sizes, **kwargs_args
-            )
+            self._sub_accessor = self._open_with_netcdf4py(mode, chunk_sizes, **kwargs_args)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
         super().open(mode, chunk_sizes=chunk_sizes)
@@ -177,9 +175,7 @@ class EONetCDFAccessor(EOAccessor):
         return self._sub_accessor.iter(path)
 
     # docstr-coverage: inherited
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         return self._sub_accessor.write_attrs(group_path, attrs)
@@ -221,9 +217,7 @@ class EONetCDFAccessor(EOAccessor):
             # kerchunk convert the netcdf metadata into a zarr compatible mapping.
             # It's obviously read only.
             try:
-                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(
-                    open_file, self.url.path
-                ).translate()
+                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(open_file, self.url.path).translate()
                 # remove prefix _nc4_non_coord_ automatiically appended by hdf5 library
                 # to keep the same key name
                 # see https://docs.unidata.ucar.edu/netcdf-c/current/file_format_specifications.html
@@ -233,9 +227,7 @@ class EONetCDFAccessor(EOAccessor):
                         k_to_change.append(k)
                 for k in k_to_change:
                     new_k = k.removeprefix("_nc4_non_coord_")
-                    zarr_compatible_data["refs"][new_k] = zarr_compatible_data[
-                        "refs"
-                    ].pop(k)
+                    zarr_compatible_data["refs"][new_k] = zarr_compatible_data["refs"].pop(k)
 
             except (OSError, TypeError):
                 # Kerchunk fail on small netcdf files (< 2Kio) with OSError
@@ -247,13 +239,9 @@ class EONetCDFAccessor(EOAccessor):
 
                 return self._open_with_netcdf4py(mode, **kwargs)
 
-            zarr_path_obj = AnyPath(
-                "reference://", parent=self.url, fo=zarr_compatible_data
-            )
+            zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
             zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
-            zarr_store_r.open(
-                mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs
-            )
+            zarr_store_r.open(mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs)
         return zarr_store_r
 
 
@@ -286,9 +274,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         if key in self._ds.dimensions:
             dim = self._ds.dimensions[key]
 
-            eov_dim = DataArray(
-                name=dim.name, data=list(range(dim.size)), **self._kwargs
-            )
+            eov_dim = DataArray(name=dim.name, data=list(range(dim.size)), **self._kwargs)
             return eov_dim
         raise KeyError(f"{key} not found in {self.url.path}")
 
@@ -357,9 +343,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -409,10 +393,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
 
         for key, attrs_expr in attrs_mapping.items():
             # identify just the paths that should be reconverd from netcdf files
-            if (
-                isinstance(attrs_expr, str)
-                and self.NETCDF_PATH_INDETIFIER in attrs_expr
-            ):
+            if isinstance(attrs_expr, str) and self.NETCDF_PATH_INDETIFIER in attrs_expr:
                 attr_value = self._parse_attr(attrs_expr)
                 if attr_value is not None:
                     nc_retrieved_attrs[key] = attr_value
@@ -437,9 +418,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         formatted attribute or None if not founc
         """
         # check if any formatter is applied
-        formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(
-            attr_expr
-        )
+        formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attr_expr)
         # retrieve the data
         file, var = mapping_path.split(":")
         file_path = self.url / file
@@ -547,9 +526,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
@@ -603,9 +580,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if isinstance(obj, netCDF4.Dataset):
             return DataArray(attrs=attrs)
         # Is a Variable or a group
-        raw_eovar = DataArray(
-            data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs
-        )
+        raw_eovar = DataArray(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
         # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar
@@ -668,8 +643,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.write_attrs(key, value_conv.attrs, value_conv.data.dtype)
         variable[:] = data
 
-
-
     # docstr-coverage: inherited
     def close(self) -> None:
         if self._root is None:
@@ -727,9 +700,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode)
         if self._mode != OpeningMode.OPEN and not self.url.islocal():
-            raise AccessorInvalidRequestError(
-                "Netcdf Store only writes to local storage"
-            )
+            raise AccessorInvalidRequestError("Netcdf Store only writes to local storage")
         local_path = self.url.get()
 
         # Overwrite compression / scale parameters if given by user

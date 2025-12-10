@@ -47,11 +47,7 @@ from eopf.product.datatree_container_validation import (
     container_to_model,
     validate_container_against_model,
 )
-from eopf.product.datatree_product_validation import (
-    EOProductModel,
-    product_to_model,
-    validate_product_against_model,
-)
+from eopf.product.datatree_product_validation import EOProductModel, product_to_model, validate_product_against_model
 from eopf.product.datatree_validation import AnomalyDescriptor
 
 DataTypeSpec = Annotated[
@@ -438,11 +434,7 @@ def _resolve_expected_type(spec: "DataTypeModel") -> type:
 
 
 def _is_iterable_input(value: Any, spec: "DataTypeModel") -> bool:
-    return (
-        spec.iterable_allowed
-        and isinstance(value, Iterable)
-        and not isinstance(value, DataTree)
-    )
+    return spec.iterable_allowed and isinstance(value, Iterable) and not isinstance(value, DataTree)
 
 
 def _validate_iterable_input(
@@ -676,12 +668,12 @@ def _validate_data_type(
         if not isinstance(model, EOProductModel):
             raise TypeError("Container model found while the data is a product")
         validate_product_against_model(
-                model=model,
-                product=product,
-                mode="AT_LEAST",
-                logger=EOLogging().get_logger("eopf.computing.processing_unit"),
-                out_anomalies=out_anom,
-            )
+            model=model,
+            product=product,
+            mode="AT_LEAST",
+            logger=EOLogging().get_logger("eopf.computing.processing_unit"),
+            out_anomalies=out_anom,
+        )
     elif product.cpm.product_kind == EOCONTAINER_CATEGORY:
         if not isinstance(model, EOContainerModel):
             raise TypeError("Product model found while the data is a container")

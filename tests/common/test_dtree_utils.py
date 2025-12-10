@@ -23,7 +23,10 @@ from dask.array import Array
 from xarray.testing import assert_equal
 
 from eopf.common.constants import SHORT_NAME, ZARR_EOV_ATTRS
-from eopf.common.dtree_utils import open_datatree, open_eop_datatree, write_datatree
+from eopf.common.dtree_utils import (
+    open_datatree, open_eop_datatree,
+    write_datatree,
+)
 from eopf.common.file_utils import AnyPath
 from tests.utils import assert_contain
 

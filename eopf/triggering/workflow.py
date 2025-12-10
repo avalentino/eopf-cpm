@@ -27,42 +27,20 @@ import time
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import (
-    Any,
-    Iterable,
-    List,
-    Mapping,
-    Optional,
-    Sequence,
-    Tuple,
-    Type,
-    cast,
-)
+from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple, Type, cast
 
 from xarray import DataTree
 from zarr.errors import GroupNotFoundError
 
-from eopf import (
-    EOConfiguration,
-    EODataTreeStore,
-    OpeningMode,
-)
+from eopf import EOConfiguration, EODataTreeStore, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import (
-    AuxiliaryDataFile,
-    DataType,
-    MappingAuxiliary,
-    MappingDataType,
-)
+from eopf.computing.abstract import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.dask_utils import DaskContext
-from eopf.dask_utils.dask_cluster_monitor import (
-    ClusterState,
-    DaskClusterMonitor,
-)
+from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskMonitorCriticalError,
@@ -1163,7 +1141,7 @@ class EOProcessorWorkFlow:
             )
             eoqc_processor.check(eo_data)
         # Effectively write it down
-        output_store.write(product_name,eo_data)
+        output_store.write(product_name, eo_data)
 
         return OutputStoreStatus(
             output_store,

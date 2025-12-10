@@ -22,13 +22,7 @@ Accessor to transform the filename to an attribute
 
 import datetime
 import re
-from typing import (
-    Any,
-    Iterator,
-    MutableMapping,
-    NamedTuple,
-    Optional,
-)
+from typing import Any, Iterator, MutableMapping, NamedTuple, Optional
 
 from xarray import DataArray
 
@@ -110,9 +104,7 @@ class FilenameToVariableAccessor(EOAccessor):
         if not target.isdir():
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -178,8 +170,6 @@ class PathToAttrAccessor(EOAccessor):
         if path not in ["", self.url.sep]:
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
-    def write_attrs(
-        self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         # this a read-only accessor
         pass

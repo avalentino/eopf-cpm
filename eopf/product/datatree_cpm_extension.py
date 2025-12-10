@@ -48,7 +48,6 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
-
 # For HTML repr
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidProductError
@@ -553,6 +552,6 @@ class CPMProductAccessor:
     def datasize(self) -> int:
         """Sum of bytes of all variables."""
         total = 0
-        for var in self.tree.variables():
+        for var in self.tree.variables.values():
             total += var.nbytes
         return total

@@ -168,8 +168,8 @@ OPTIONAL_VARIABLE_ATTRS = (
 
 
 def is_valid_product(
-    product: DataTree,
-    validation_mode: Optional[ValidationMode] = None,
+        product: DataTree,
+        validation_mode: Optional[ValidationMode] = None,
 ) -> tuple[bool, List[AnomalyDescriptor]]:
     """
     Returns a boolean indicating the validity of the product
@@ -212,9 +212,9 @@ def is_valid_product(
 
 
 def check_eoproduct_validity(
-    product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product has a valid format.
@@ -249,9 +249,9 @@ def check_eoproduct_validity(
 
 
 def check_eoproduct_groups(
-    product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Check if the product groups contains the mandatory and allowed optionan and nothing else
@@ -291,9 +291,9 @@ def check_eoproduct_groups(
 
 
 def check_group_validity(
-    tree: DataTree,
-    out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+        tree: DataTree,
+        out_anomalies: list[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Validate all nodes (groups) and variables in a DataTree.
@@ -330,11 +330,11 @@ def check_group_validity(
 
 
 def check_variable_validity(
-    variable: DataArray,
-    rel_path: str,
-    var_name: str,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+        variable: DataArray,
+        rel_path: str,
+        var_name: str,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Check if the input variable has a format matching the template
@@ -380,9 +380,9 @@ def check_variable_validity(
 
 
 def check_variable_attributes(
-    variable: DataArray,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+        variable: DataArray,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
 
@@ -428,112 +428,178 @@ def check_variable_attributes(
 
 
 def check_coherent_dimension_product(
-    product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
-    Check that the dimensions are coherent within product
+    Perform a full traversal of a DataTree and validate global dimension coherence.
+
+    Rules enforced:
+    ---------------
+    1. No variable may reuse the same dimension name twice.
+       Example: dims=("x", "x") → anomaly.
+
+    2. If two variables share the same dimension *name*, then that dimension
+       must have consistent:
+         - length
+         - presence of coordinates (either all have coords or none)
+         - coordinate values (must be identical)
+
+    3. If the product intentionally mixes resolutions, different dimension *names*
+       must be used (e.g. x_10m, x_20m). Length mismatches are treated as anomalies.
+
     Parameters
     ----------
-    product
-    out_anomalies
-    logger
-
-    Returns
-    -------
-
-
-    Enforce strict dimension coherence across the entire DataTree:
-        - If two variables use the same dimension *name*, they must
-          have identical:
-                * lengths
-                * coordinate presence
-                * coordinate values
-
-        - If a product needs multiple spatial resolutions, it must
-          use different dimension names (e.g. x_10m, x_20m).
+    product : DataTree
+        The tree containing datasets and variables to validate.
+    out_anomalies : List[AnomalyDescriptor]
+        Mutable list into which anomalies are appended.
+    logger : Optional[Logger]
+        Logger for structured reporting (may be None).
     """
 
     dim_info: dict[Hashable, dict[str, Any]] = {}
 
-    # One complete traversal
     for rel_path, node in product.subtree_with_keys:
         if node.ds is None:
             continue
 
         for var_name, dar in node.ds.data_vars.items():
-            # --- 1. No duplicated dimension names inside the variable
-            if len(set(dar.dims)) != len(dar.dims):
-                append_to_anomalies(
-                    out_anomalies,
-                    "STRUCTURE",
-                    (
-                        f"Variable '{var_name}' at '{rel_path}' reuses the same "
-                        f"dimension name more than once: dims={dar.dims}"
-                    ),
-                    logger,
-                )
+            _check_duplicate_dims(dar, rel_path, var_name, out_anomalies, logger)
+            _process_variable_dims(
+                dar,
+                rel_path,
+                var_name,
+                dim_info,
+                out_anomalies,
+                logger,
+            )
 
-            # --- 2. Process each dimension individually
-            for dim in dar.dims:
-                length = dar.sizes[dim]
-                coords = dar.coords.get(dim)
 
-                if dim not in dim_info:
-                    # first appearance -> store reference
-                    dim_info[dim] = {
-                        "length": length,
-                        "coords": coords,
-                        "path": rel_path,
-                        "variable": var_name,
-                    }
-                    continue
+# ---------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------
 
-                # Retrieve reference
-                ref = dim_info[dim]
+def _check_duplicate_dims(
+        dar: DataArray,
+        rel_path: str,
+        var_name: str,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
+) -> None:
+    """
+    Check that a single DataArray does not reuse a dimension name.
 
-                # --- Check length consistency
-                if length != ref["length"]:
-                    append_to_anomalies(
-                        out_anomalies,
-                        "STRUCTURE",
-                        (
-                            f"Dimension '{dim}' has inconsistent lengths: "
-                            f"{length} at {rel_path}/{var_name}, but "
-                            f"{ref['length']} at {ref['path']}/{ref['variable']}. "
-                            "If resolutions differ, use dimension names x_10m, x_20m, etc."
-                        ),
-                        logger,
-                    )
+    Parameters
+    ----------
+    dar : DataArray
+        The variable to inspect.
+    rel_path : str
+        Path of the dataset within the DataTree.
+    var_name : str
+        Name of the variable being inspected.
+    out_anomalies : List[AnomalyDescriptor]
+        Output anomaly list.
+    logger : Optional[Logger]
+        Logger for structured reporting.
+    """
+    if len(set(dar.dims)) != len(dar.dims):
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            (
+                f"Variable '{var_name}' at '{rel_path}' reuses the same "
+                f"dimension name more than once: dims={dar.dims}"
+            ),
+            logger,
+        )
 
-                # --- Check coordinate existence consistency
-                if (coords is None) != (ref["coords"] is None):
-                    append_to_anomalies(
-                        out_anomalies,
-                        "STRUCTURE",
-                        (
-                            f"Dimension '{dim}' coordinate presence mismatch: "
-                            f"{'missing' if coords is None else 'present'} at {rel_path}/{var_name}, "
-                            f"but {'missing' if ref['coords'] is None else 'present'} "
-                            f"at {ref['path']}/{ref['variable']}."
-                        ),
-                        logger,
-                    )
 
-                # --- Check coordinate value consistency
-                if coords is not None and ref["coords"] is not None:
-                    if not coords.equals(ref["coords"]):
-                        append_to_anomalies(
-                            out_anomalies,
-                            "STRUCTURE",
-                            (
-                                f"Dimension '{dim}' has inconsistent coordinate values between "
-                                f"{rel_path}/{var_name} and {ref['path']}/{ref['variable']}. "
-                                "If grids differ, use different dimension names."
-                            ),
-                            logger,
-                        )
+def _process_variable_dims(
+        dar: DataArray,
+        rel_path: str,
+        var_name: str,
+        dim_info: dict[Hashable, dict[str, Any]],
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
+) -> None:
+    """
+    Process all dimensions of a variable and compare them against the global dimension registry.
+
+    Performs:
+    - First-occurrence registration of a dimension name.
+    - Length consistency checks.
+    - Coordinate presence consistency checks.
+    - Coordinate value consistency checks.
+
+    Parameters
+    ----------
+    dar : DataArray
+        Variable whose dimensions are being validated.
+    rel_path : str
+        Path of the variable in the DataTree.
+    var_name : str
+        Name of the variable.
+    dim_info : dict
+        Registry storing the first observed state for each dimension name.
+        Keys are dimension names, values are dicts containing "length",
+        "coords", "path", and "variable".
+    out_anomalies : List[AnomalyDescriptor]
+        Output anomaly list.
+    logger : Optional[Logger]
+        Logger for structured reporting.
+    """
+
+    for dim in dar.dims:
+        length = dar.sizes[dim]
+        coords = dar.coords.get(dim)
+
+        if dim not in dim_info:
+            dim_info[dim] = {
+                "length": length,
+                "coords": coords,
+                "path": rel_path,
+                "variable": var_name,
+            }
+            continue
+
+        ref = dim_info[dim]
+        if length != ref["length"]:
+            append_to_anomalies(
+                out_anomalies,
+                "STRUCTURE",
+                (
+                    f"Dimension '{dim}' has inconsistent lengths: "
+                    f"{length} at {rel_path}/{var_name}, but "
+                    f"{ref['length']} at {ref['path']}/{ref['variable']}. "
+                    "If resolutions differ, use dimension names x_10m, x_20m, etc."
+                ),
+                logger,
+            )
+        if (coords is None) != (ref["coords"] is None):
+            append_to_anomalies(
+                out_anomalies,
+                "STRUCTURE",
+                (
+                    f"Dimension '{dim}' coordinate presence mismatch: "
+                    f"{'missing' if coords is None else 'present'} at {rel_path}/{var_name}, "
+                    f"but {'missing' if ref['coords'] is None else 'present'} "
+                    f"at {ref['path']}/{ref['variable']}."
+                ),
+                logger,
+            )
+        if coords is not None and ref["coords"] is not None and not coords.equals(ref["coords"]):
+            append_to_anomalies(
+                out_anomalies,
+                "STRUCTURE",
+                (
+                    f"Dimension '{dim}' has inconsistent coordinate values between "
+                    f"{rel_path}/{var_name} and {ref['path']}/{ref['variable']}. "
+                    "If grids differ, use different dimension names."
+                ),
+                logger,
+            )
 
 
 ############################################
@@ -572,11 +638,11 @@ class EOProductModel(BaseModel):
 
 
 def validate_product_against_model(
-    product: DataTree,
-    model: EOProductModel,
-    mode: ModelValidationMode,
-    out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        model: EOProductModel,
+        mode: ModelValidationMode,
+        out_anomalies: list[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Validate a product against its pydantic model
@@ -616,11 +682,11 @@ def validate_product_against_model(
 
 
 def validate_product_variables_against_model(
-    product: DataTree,
-    model: EOProductModel,
-    mode: ModelValidationMode,
-    out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        model: EOProductModel,
+        mode: ModelValidationMode,
+        out_anomalies: list[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> list[str]:
     """
 
@@ -654,8 +720,8 @@ def validate_product_variables_against_model(
         base_path = "" if rel_path == "" else f"/{rel_path}"
 
         for (
-            var_name,
-            dar,
+                var_name,
+                dar,
         ) in ds.data_vars.items():  # dar = DataArray, avoid clashing with dask.array "da"
             # Build a full path similar to old EOVariable.path (e.g. "/measurements/image/b01")
             full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
@@ -685,12 +751,12 @@ def validate_product_variables_against_model(
 
 
 def validate_required_variables_against_model(
-    product: DataTree,
-    var_list: list[str],
-    model: EOProductModel,
-    mode: ModelValidationMode,
-    out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        var_list: list[str],
+        model: EOProductModel,
+        mode: ModelValidationMode,
+        out_anomalies: list[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
 
@@ -719,11 +785,11 @@ def validate_required_variables_against_model(
 
 
 def validate_variable(
-    variable: DataArray,
-    model: EOVariableModel,
-    mode: ModelValidationMode,
-    out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+        variable: DataArray,
+        model: EOVariableModel,
+        mode: ModelValidationMode,
+        out_anomalies: list[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Validate a variable against its model
@@ -772,9 +838,9 @@ def validate_variable(
 
 
 def check_product_model_validity(
-    product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+        product: DataTree,
+        out_anomalies: List[AnomalyDescriptor],
+        logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product/container is valid against it's model.
@@ -849,6 +915,18 @@ def product_to_model(product: DataTree) -> EOProductModel:
     # ---- product-level attrs model ----
     product_attrs_model = {path: AttributeModel() for path in get_all_paths_in_dict(dict(product.attrs))}
 
+    variables_model = _fill_variables_model(product)
+
+    model = EOProductModel(
+        product_type_regex=product_type_regex,
+        attrs=product_attrs_model,
+        variables=variables_model,
+    )
+
+    return _post_process_model(model)
+
+
+def _fill_variables_model(product: DataTree) -> dict[str, EOVariableModel]:
     # ---- variable-level models ----
     variables_model: dict[str, EOVariableModel] = {}
 
@@ -869,14 +947,7 @@ def product_to_model(product: DataTree) -> EOProductModel:
                 dtype=str(dar.dtype) if dar.dtype is not None else "float64",
                 attrs={p: AttributeModel() for p in get_all_paths_in_dict(dict(dar.attrs))},
             )
-
-    model = EOProductModel(
-        product_type_regex=product_type_regex,
-        attrs=product_attrs_model,
-        variables=variables_model,
-    )
-
-    return _post_process_model(model)
+    return variables_model
 
 
 def _post_process_model(model: EOProductModel) -> EOProductModel:
@@ -1043,21 +1114,13 @@ def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataT
     # -------------------------------
     data = da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use)
 
-    if dims_to_use is not None:
-        # Use model dims explicitly
-        dar = xarray.DataArray(
-            data,
-            dims=dims_to_use,
-            name=var_name,
-            attrs=nested_attrs,
-        )
-    else:
-        # Let xarray create dim_0, dim_1, ...
-        dar = xarray.DataArray(
-            data,
-            name=var_name,
-            attrs=nested_attrs,
-        )
+    # Use model dims explicitly
+    dar = xarray.DataArray(
+        data,
+        dims=dims_to_use,
+        name=var_name,
+        attrs=nested_attrs,
+    )
 
     # -------------------------------
     # 4. Ensure dataset & (optionally) coords

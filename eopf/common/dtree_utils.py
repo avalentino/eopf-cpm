@@ -19,7 +19,7 @@ datatree utils
 
 """
 
-from typing import Any, Dict, Sequence, cast
+from typing import Any, Sequence
 
 import xarray as xr
 import zarr
@@ -187,12 +187,12 @@ def get_default_file_name_datatree(eo_data: DataTree) -> str:
     mission_specific = None
     product_type = eo_data.attrs["stac_discovery"]["properties"]["product:type"]
     return (
-        get_product_id(
-            product_type,
-            cast(Dict[str, Any], eo_data.attrs),
-            mission_specific=mission_specific,
-        )
-        + ".zarr"
+            get_product_id(
+                product_type,
+                eo_data.attrs,
+                mission_specific=mission_specific,
+            )
+            + ".zarr"
     )
 
 

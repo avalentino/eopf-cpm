@@ -231,6 +231,9 @@ class EOAbstractDataTreeStore(ABC):
             If the store is closed
         """
 
+    def __len__(self) -> int:
+        return sum(1 for _ in self.__iter__())
+
     @property
     def status(self) -> StorageStatus:
         """StorageStatus: give the current status (open or close) of this store"""

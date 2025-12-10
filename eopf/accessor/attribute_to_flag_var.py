@@ -77,14 +77,14 @@ class FromAttributesToVariableAccessor(EOAccessor):
         )
 
     def open(
-        self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
-        chunk_sizes: Optional[Chunk] = None,
-        *,
-        store_cls: str = "",
-        attr_name: str = "",
-        index: Optional[Any] = None,
-        **kwargs: Any,
+            self,
+            mode: OpeningMode | str = OpeningMode.OPEN,
+            chunk_sizes: Optional[Chunk] = None,
+            *,
+            store_cls: str = "",
+            attr_name: str = "",
+            index: Optional[Any] = None,
+            **kwargs: Any,
     ) -> "EOAccessor":
         """
         Open the store in the given mode
@@ -156,9 +156,9 @@ class FromAttributesToVariableAccessor(EOAccessor):
             raise NotImplementedError()
 
         if key not in store:
-            store[key] = DataTree()
+            store.write(key, DataTree())
         base_: Union[list[xarray.DataArray], xarray.DataArray]
-        if self.attr_name not in store[key].attrs:
+        if self.attr_name not in store.load(key).attrs:
             if self.index is not None:
                 base_ = [value._data]
             else:
@@ -170,7 +170,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
             else:
                 data = value._data
 
-            tmp = [store[key].attrs[self.attr_name]]
+            tmp = [store.load(key).attrs[self.attr_name]]
             try:
                 tmp.append(*data)
             except TypeError:
@@ -223,7 +223,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         -------
         list of data
         """
-        item = not_none(self.store)[key]
+        item = not_none(self.store).load(key)
         if self.attr_name is not None:
             data = item.attrs[self.attr_name]
         if self.index is not None:
@@ -264,16 +264,16 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         self.flag_meanings: Optional[list[str]] = None
 
     def open(
-        self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
-        chunk_sizes: Optional[Chunk] = None,
-        *,
-        store_cls: str = "",
-        attr_name: str = "",
-        index: Optional[Any] = None,
-        flag_meanings: str = "",
-        flag_values: Optional[list[int]] = None,
-        **kwargs: Any,
+            self,
+            mode: OpeningMode | str = OpeningMode.OPEN,
+            chunk_sizes: Optional[Chunk] = None,
+            *,
+            store_cls: str = "",
+            attr_name: str = "",
+            index: Optional[Any] = None,
+            flag_meanings: str = "",
+            flag_values: Optional[list[int]] = None,
+            **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
 

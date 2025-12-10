@@ -33,7 +33,7 @@ from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormmater
         ),
         (
             lazy_fixture("FAKE_S2_MSIL0"),
-            "S02MSIL0_",
+            "S02MSIRAW",
         ),
         (
             lazy_fixture("FAKE_S1_IW_SLC"),

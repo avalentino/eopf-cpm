@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_.*SAFE|S2[A-Z]_OPER_PRD_MSIL0P_.*SAFE|S02MSIRAW.*",
+        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_.*|S2[A-Z]_OPER_PRD_MSIL0P_.*|S02MSIRAW.*",
         "product_type": "S02MSIRAW",
         "processing_version": "2025"
     },

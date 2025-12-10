@@ -94,10 +94,10 @@ class AnomalyDescriptor:
 
 
 def append_to_anomalies(
-        out_anomalies: list[AnomalyDescriptor],
-        category: ValidationAnomalyCategories,
-        reason: str,
-        logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    category: ValidationAnomalyCategories,
+    reason: str,
+    logger: Optional[Logger],
 ) -> None:
     """
     Append to the anomaly list
@@ -124,8 +124,8 @@ def append_to_anomalies(
 
 
 def is_valid(
-        eop: DataTree,
-        validation_mode: Optional[ValidationMode] = None,
+    eop: DataTree,
+    validation_mode: Optional[ValidationMode] = None,
 ) -> tuple[bool, List[AnomalyDescriptor]]:
     if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
         from eopf.product.datatree_product_validation import is_valid_product
@@ -202,11 +202,11 @@ class AttributeModel(BaseModel):
 
 
 def validate_attrs_against_jsonschema(
-        eo_object: DataTree | Dataset | DataArray,
-        attrs_jsonschema: Optional[Dict[str, Any]],
-        mode: ModelValidationMode,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    eo_object: DataTree | Dataset | DataArray,
+    attrs_jsonschema: Optional[Dict[str, Any]],
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Validate attrs against the schema
@@ -231,11 +231,11 @@ def validate_attrs_against_jsonschema(
 
 
 def validate_attrs_against_model(
-        eo_object: DataTree | Dataset | DataArray,
-        attrs_constraints: Optional[Dict[str, "AttributeModel"]],
-        mode: ModelValidationMode,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    eo_object: DataTree | Dataset | DataArray,
+    attrs_constraints: Optional[Dict[str, "AttributeModel"]],
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     validate attrs when its a list
@@ -280,10 +280,10 @@ def validate_attrs_against_model(
 
 
 def _validate_unwanted_attrs_against_model(
-        attrs_constraints: dict[str, AttributeModel] | None,
-        eo_object: DataTree | Dataset | DataArray,
-        logger: Logger | None,
-        out_anomalies: list[AnomalyDescriptor],
+    attrs_constraints: dict[str, AttributeModel] | None,
+    eo_object: DataTree | Dataset | DataArray,
+    logger: Logger | None,
+    out_anomalies: list[AnomalyDescriptor],
 ) -> None:
     for p in get_all_paths_in_dict(eo_object.attrs):
         if attrs_constraints is not None:
@@ -327,9 +327,9 @@ def _has_oblivion_ancestors(path: str, attrs_constraints: Dict[str, "AttributeMo
 
 
 def check_stac_validity(
-        product: DataTree,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product has a valid STAC.
@@ -376,8 +376,8 @@ def check_stac_validity(
 
 
 def extract_stac_extensions(
-        product_stac_dict: Dict[str, Any],
-        logger: Optional[Logger],
+    product_stac_dict: Dict[str, Any],
+    logger: Optional[Logger],
 ) -> Dict[str, Tuple[str, str, str]]:
     """
     Check if all mandatory STAC extensions are listed in the stac_extension list
@@ -403,9 +403,9 @@ def extract_stac_extensions(
 
 
 def check_stac_mandatory_list(
-        product_stac_dict: dict[Hashable, Any],
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product_stac_dict: dict[Hashable, Any],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Chack that list of mandatory stac extension is in the attrs
@@ -433,10 +433,10 @@ def check_stac_mandatory_list(
 
 
 def check_stac_extensions_list(
-        product_stac_dict: dict[str, Any],
-        extensions: Dict[str, Tuple[str, str, str]],
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product_stac_dict: dict[str, Any],
+    extensions: Dict[str, Tuple[str, str, str]],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Validate that used extension are in the stac list,
@@ -465,10 +465,10 @@ def check_stac_extensions_list(
 
 
 def check_stac_extension_usage(
-        product_stac_dict: dict[str, Any],
-        extensions: Dict[str, Tuple[str, str, str]],
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product_stac_dict: dict[str, Any],
+    extensions: Dict[str, Tuple[str, str, str]],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
 
@@ -515,9 +515,9 @@ def check_stac_extension_usage(
 
 
 def check_stac_geometry(
-        product_stac_dict: dict[str, Any],
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product_stac_dict: dict[str, Any],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
 
@@ -546,11 +546,11 @@ def check_stac_geometry(
 
 
 def check_stac_schemas_validity(
-        product_stac_dict: dict[str, Any],
-        extensions: Dict[str, Tuple[str, str, str]],
-        path_to_stac_data: str,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product_stac_dict: dict[str, Any],
+    extensions: Dict[str, Tuple[str, str, str]],
+    path_to_stac_data: str,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """Check that all elements from the STAC data follow the STAC standards (and STAC extensions)
     Check if STAC metadata of the input product have a valid format
@@ -575,10 +575,10 @@ def check_stac_schemas_validity(
 
 
 def validate_against_jsonschema_file(
-        extension_file_to_validate: AnyPath,
-        attrs_dict: dict[str, Any],
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    extension_file_to_validate: AnyPath,
+    attrs_dict: dict[str, Any],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     validate stac dict
@@ -618,9 +618,9 @@ def validate_against_jsonschema_file(
 
 
 def check_attributes_top_category(
-        product: DataTree,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     # Check mandatory attribute categories exist in the EOProduct
     if any(key not in product.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):

@@ -66,13 +66,13 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
 
     @staticmethod
     def callback_function(
-            product_path: str,
-            output_product: None | str,
-            output_report: None | str,
-            config_folder: None | str,
-            add_config_folder: None | str,
-            *args: Any,
-            **kwargs: Any,
+        product_path: str,
+        output_product: None | str,
+        output_report: None | str,
+        config_folder: None | str,
+        add_config_folder: None | str,
+        *args: Any,
+        **kwargs: Any,
     ) -> Any:
         """
 

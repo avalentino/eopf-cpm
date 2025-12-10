@@ -139,10 +139,10 @@ class EONetCDFAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
         mode = OpeningMode.cast(mode)
@@ -186,20 +186,20 @@ class EONetCDFAccessor(EOAccessor):
         return AnyPath.cast(file_path).suffix in [".nc"]
 
     def _open_with_netcdf4py(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         sub_store: EOAccessor = EONetCDFAccessorNCpy(self.url, **kwargs)
         sub_store.open(mode, chunk_sizes=chunk_sizes, **kwargs)
         return sub_store
 
     def _open_with_zarr(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         """Use kerchunk library to generate a json like string that can be used to read the netcdf file like a zarr.
         This allows parallel reading even with files on a S3.
@@ -298,10 +298,10 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, chunk_sizes)
 
@@ -474,10 +474,10 @@ class EONetCDFDAttrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         mode = OpeningMode.cast(mode)
         if mode != OpeningMode.OPEN:
@@ -694,11 +694,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            auto_mask_and_scale: bool = False,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        auto_mask_and_scale: bool = False,
+        **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode)
         if self._mode != OpeningMode.OPEN and not self.url.islocal():
@@ -722,10 +722,10 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return self
 
     def write_attrs(
-            self,
-            group_path: str,
-            attrs: Optional[MutableMapping[str, Any]] = None,
-            data_type: Any = int,
+        self,
+        group_path: str,
+        attrs: Optional[MutableMapping[str, Any]] = None,
+        data_type: Any = int,
     ) -> None:
         """
         This method is used to update attributes in the store
@@ -914,10 +914,10 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         # the mapping kwarg identifies the dictionary of attrs to be parsed
         if "mapping" in kwargs:

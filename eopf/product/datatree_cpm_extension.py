@@ -48,6 +48,7 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+
 # For HTML repr
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidProductError

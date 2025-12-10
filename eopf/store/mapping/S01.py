@@ -20,7 +20,7 @@ ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
 
 
 def to_snake_recursive(
-        struct: dict[str, Any] | list[Any],
+    struct: dict[str, Any] | list[Any],
 ) -> dict[str, Any] | list[Any]:
     if isinstance(struct, dict):
         struct = {alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
@@ -57,10 +57,10 @@ def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[
 
 
 def parse_tag(
-        xml_fp: TextIO,
-        schema_path: str,
-        query: str,
-        validation: str = "skip",
+    xml_fp: TextIO,
+    schema_path: str,
+    query: str,
+    validation: str = "skip",
 ) -> dict[str, Any]:
     schema = xmlschema.XMLSchema(schema_path)
     if hasattr(xml_fp, "seek"):
@@ -130,9 +130,9 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def sanitize_quality_ground_range_coord(
-        eoc: DataTree,
-        var_path: str,
-        additional_info: Dict[Any, Any],
+    eoc: DataTree,
+    var_path: str,
+    additional_info: Dict[Any, Any],
 ) -> None:
     var = eoc[var_path]
     if not isinstance(var, DataArray):
@@ -151,9 +151,9 @@ def sanitize_quality_ground_range_coord(
 
 
 def sanitize_quality_slant_range_coord(
-        eoc: DataTree,
-        var_path: str,
-        additional_info: Dict[Any, Any],
+    eoc: DataTree,
+    var_path: str,
+    additional_info: Dict[Any, Any],
 ) -> None:
     var = eoc[var_path]
     if not isinstance(var, DataArray):
@@ -185,14 +185,16 @@ def prepare_noise_azimuth(product: DataTree) -> None:
         last_range_sample=noise_azimuth.last_range_sample,
     )
     product.quality["noise_azimuth"] = DataTree(
-        dataset=Dataset(data_vars=dict(
-            noise_azimuth_lut=DataArray(
-                data=noise_azimuth_lut_with_coords,
-                attrs=noise_azimuth.noise_azimuth_lut.attrs,
+        dataset=Dataset(
+            data_vars=dict(
+                noise_azimuth_lut=DataArray(
+                    data=noise_azimuth_lut_with_coords,
+                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
+                ),
             ),
-        ),
             attrs=noise_azimuth.attrs,
-        ))
+        )
+    )
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
@@ -215,10 +217,10 @@ def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_c
 
 
 def build_gcp_variables(
-        gcp: DataTree,
-        azimuth_time: Any,
-        range_coord_name: str,
-        additional_info: Dict[Any, Any],
+    gcp: DataTree,
+    azimuth_time: Any,
+    range_coord_name: str,
+    additional_info: Dict[Any, Any],
 ) -> Iterable[Tuple[str, DataArray]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
@@ -349,22 +351,22 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """
 
     def finalize_product(
-            self,
-            eop: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        eop: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         return eop
 
     def finalize_container(
-            self,
-            container: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        container: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         annotations_metadata = parse_annotations(url.path)
 
@@ -424,10 +426,10 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
 
             # gcp
             for var_name, eovar in build_gcp_variables(
-                    product.conditions.gcp,
-                    azimuth_time,
-                    "ground_range",
-                    additional_info,
+                product.conditions.gcp,
+                azimuth_time,
+                "ground_range",
+                additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
         return container
@@ -443,22 +445,22 @@ class S01OCNSafeFinalize(EODataTreeSafeFinalize):
     """
 
     def finalize_product(
-            self,
-            eop: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        eop: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         return eop
 
     def finalize_container(
-            self,
-            container: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        container: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
@@ -484,22 +486,22 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
     """
 
     def finalize_product(
-            self,
-            eop: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        eop: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         return eop
 
     def finalize_container(
-            self,
-            container: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        container: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         annotations_metadata = parse_annotations(url.path)
 
@@ -560,10 +562,10 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
 
             # gcp
             for var_name, eovar in build_gcp_variables(
-                    product.conditions.gcp,
-                    azimuth_time,
-                    "slant_range_time",
-                    additional_info,
+                product.conditions.gcp,
+                azimuth_time,
+                "slant_range_time",
+                additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
         return container
@@ -579,22 +581,22 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
     """
 
     def finalize_product(
-            self,
-            eop: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        eop: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         return eop
 
     def finalize_container(
-            self,
-            container: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        container: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         super().finalize_container(
             container=container,
@@ -668,7 +670,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,
                     periods=burst_info["lines_per_burst"],
-                    freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10 ** 9, unit="ns"),
+                    freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
                 )
 
                 for var_name, var in product.measurements.items():
@@ -693,10 +695,13 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 first_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
                 last_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
                 container_data[product_burst_name]["conditions"]["burst_info"] = DataTree(
-                    dataset=Dataset(data_vars={"first_valid_sample": first_valid_sample.data,
-                                               "last_valid_sample": last_valid_sample.data,
-                                               }
-                                    ))
+                    dataset=Dataset(
+                        data_vars={
+                            "first_valid_sample": first_valid_sample.data,
+                            "last_valid_sample": last_valid_sample.data,
+                        }
+                    )
+                )
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})

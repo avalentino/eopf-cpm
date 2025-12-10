@@ -77,14 +77,14 @@ class FromAttributesToVariableAccessor(EOAccessor):
         )
 
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            *,
-            store_cls: str = "",
-            attr_name: str = "",
-            index: Optional[Any] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        *,
+        store_cls: str = "",
+        attr_name: str = "",
+        index: Optional[Any] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         """
         Open the store in the given mode
@@ -264,16 +264,16 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         self.flag_meanings: Optional[list[str]] = None
 
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            chunk_sizes: Optional[Chunk] = None,
-            *,
-            store_cls: str = "",
-            attr_name: str = "",
-            index: Optional[Any] = None,
-            flag_meanings: str = "",
-            flag_values: Optional[list[int]] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        *,
+        store_cls: str = "",
+        attr_name: str = "",
+        index: Optional[Any] = None,
+        flag_meanings: str = "",
+        flag_values: Optional[list[int]] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
 

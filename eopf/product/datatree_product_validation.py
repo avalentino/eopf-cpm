@@ -168,8 +168,8 @@ OPTIONAL_VARIABLE_ATTRS = (
 
 
 def is_valid_product(
-        product: DataTree,
-        validation_mode: Optional[ValidationMode] = None,
+    product: DataTree,
+    validation_mode: Optional[ValidationMode] = None,
 ) -> tuple[bool, List[AnomalyDescriptor]]:
     """
     Returns a boolean indicating the validity of the product
@@ -212,9 +212,9 @@ def is_valid_product(
 
 
 def check_eoproduct_validity(
-        product: DataTree,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product has a valid format.
@@ -249,9 +249,9 @@ def check_eoproduct_validity(
 
 
 def check_eoproduct_groups(
-        product: DataTree,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Check if the product groups contains the mandatory and allowed optionan and nothing else
@@ -291,9 +291,9 @@ def check_eoproduct_groups(
 
 
 def check_group_validity(
-        tree: DataTree,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    tree: DataTree,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Validate all nodes (groups) and variables in a DataTree.
@@ -330,11 +330,11 @@ def check_group_validity(
 
 
 def check_variable_validity(
-        variable: DataArray,
-        rel_path: str,
-        var_name: str,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    variable: DataArray,
+    rel_path: str,
+    var_name: str,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Check if the input variable has a format matching the template
@@ -380,9 +380,9 @@ def check_variable_validity(
 
 
 def check_variable_attributes(
-        variable: DataArray,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    variable: DataArray,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
 
@@ -428,9 +428,9 @@ def check_variable_attributes(
 
 
 def check_coherent_dimension_product(
-        product: DataTree,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Perform a full traversal of a DataTree and validate global dimension coherence.
@@ -481,12 +481,13 @@ def check_coherent_dimension_product(
 # Helpers
 # ---------------------------------------------------------------------
 
+
 def _check_duplicate_dims(
-        dar: DataArray,
-        rel_path: str,
-        var_name: str,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    dar: DataArray,
+    rel_path: str,
+    var_name: str,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Check that a single DataArray does not reuse a dimension name.
@@ -508,21 +509,18 @@ def _check_duplicate_dims(
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            (
-                f"Variable '{var_name}' at '{rel_path}' reuses the same "
-                f"dimension name more than once: dims={dar.dims}"
-            ),
+            (f"Variable '{var_name}' at '{rel_path}' reuses the same dimension name more than once: dims={dar.dims}"),
             logger,
         )
 
 
 def _process_variable_dims(
-        dar: DataArray,
-        rel_path: str,
-        var_name: str,
-        dim_info: dict[Hashable, dict[str, Any]],
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    dar: DataArray,
+    rel_path: str,
+    var_name: str,
+    dim_info: dict[Hashable, dict[str, Any]],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Process all dimensions of a variable and compare them against the global dimension registry.
@@ -638,11 +636,11 @@ class EOProductModel(BaseModel):
 
 
 def validate_product_against_model(
-        product: DataTree,
-        model: EOProductModel,
-        mode: ModelValidationMode,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    model: EOProductModel,
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Validate a product against its pydantic model
@@ -682,11 +680,11 @@ def validate_product_against_model(
 
 
 def validate_product_variables_against_model(
-        product: DataTree,
-        model: EOProductModel,
-        mode: ModelValidationMode,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    model: EOProductModel,
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> list[str]:
     """
 
@@ -720,8 +718,8 @@ def validate_product_variables_against_model(
         base_path = "" if rel_path == "" else f"/{rel_path}"
 
         for (
-                var_name,
-                dar,
+            var_name,
+            dar,
         ) in ds.data_vars.items():  # dar = DataArray, avoid clashing with dask.array "da"
             # Build a full path similar to old EOVariable.path (e.g. "/measurements/image/b01")
             full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
@@ -751,12 +749,12 @@ def validate_product_variables_against_model(
 
 
 def validate_required_variables_against_model(
-        product: DataTree,
-        var_list: list[str],
-        model: EOProductModel,
-        mode: ModelValidationMode,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    var_list: list[str],
+    model: EOProductModel,
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
 
@@ -785,11 +783,11 @@ def validate_required_variables_against_model(
 
 
 def validate_variable(
-        variable: DataArray,
-        model: EOVariableModel,
-        mode: ModelValidationMode,
-        out_anomalies: list[AnomalyDescriptor],
-        logger: Optional[Logger],
+    variable: DataArray,
+    model: EOVariableModel,
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Validate a variable against its model
@@ -838,9 +836,9 @@ def validate_variable(
 
 
 def check_product_model_validity(
-        product: DataTree,
-        out_anomalies: List[AnomalyDescriptor],
-        logger: Optional[Logger],
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product/container is valid against it's model.

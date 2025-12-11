@@ -48,7 +48,6 @@
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)"
         ],
-        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s0:frameSet/s0:frame/s0:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s0:frameSet/s0:frame/s0:footPrint/gml:coordinates)",
         "properties": {
@@ -66,7 +65,6 @@
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:number))",
-            "eopf:instrument_mode": "Text(s3)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@site)",
@@ -81,14 +79,15 @@
                     ]
                 }
             ],
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
+            "eopf:instrument_mode": "Text(s3)",
             "processing:level": "Text(L0)",
             "product:type": "Text(S01SS3RAW)",
             "instruments": [
                 "Text(sar)"
             ],
             "constellation": "Text(sentinel-1)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(PT3H)",
             "eopf:datatake_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:missionDataTakeID)"
         },
         "links": [
@@ -102,9 +101,9 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eocontainer)",
+        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
         "packet_version": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8)",
@@ -228,7 +227,9 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "sensing time"
+                        "long_name": "sensing time",
+                        "dtype": "<M8[ns]",
+                        "units": "ns"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

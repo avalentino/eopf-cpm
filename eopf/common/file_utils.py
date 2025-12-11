@@ -645,9 +645,10 @@ class AnyPath:
         if self._tmp_dir is None:
             from eopf.common.temp_utils import EOLocalTemporaryFolder
 
-            self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get())
-
-        self._fs.get(self._path, self._tmp_dir.path, recursive=recursive)
+            self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get_uuid_subfolder())
+            self._fs.get(self._path, self._tmp_dir.path, recursive=recursive)
+        if not self._tmp_dir.exists():
+            raise RuntimeError(f"Temporary dir : {self._tmp_dir} no longer exists. Something has messed with it")
 
         if self.iscompressed():
             # If the file is compressed the get will uncompress it in this folder

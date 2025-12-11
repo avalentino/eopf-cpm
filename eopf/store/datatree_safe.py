@@ -52,6 +52,7 @@ from eopf.common.constants import (
 from eopf.common.dtree_utils import NONE_Array, is_None_Array
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError
+
 # Warning : do not remove this is the factory registry mechanism
 from eopf.exceptions.errors import (
     AccessorInitError,
@@ -127,15 +128,15 @@ class EODataTreeSafeInit(ABC):
 
     @abstractmethod
     def init_product(
-            self,
-            url: AnyPath,
-            name: str,
-            attrs: Dict[str, Any],
-            product_type: str,
-            processing_version: str,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         """
 
@@ -157,15 +158,15 @@ class EODataTreeSafeInit(ABC):
 
     @abstractmethod
     def init_container(
-            self,
-            url: AnyPath,
-            name: str,
-            attrs: Dict[str, Any],
-            product_type: str,
-            processing_version: str,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         """
 
@@ -214,12 +215,12 @@ class EODataTreeSafeFinalize(ABC):
 
     @abstractmethod
     def finalize_product(
-            self,
-            eop: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        eop: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         """
 
@@ -238,12 +239,12 @@ class EODataTreeSafeFinalize(ABC):
 
     @abstractmethod
     def finalize_container(
-            self,
-            container: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        container: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         """
 
@@ -301,11 +302,11 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
     ]
 
     def __init__(
-            self,
-            url: str | AnyPath,
-            *args: Any,
-            mapping_manager: Optional[EOPFAbstractMappingManager] = None,
-            **kwargs: Any,
+        self,
+        url: str | AnyPath,
+        *args: Any,
+        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
+        **kwargs: Any,
     ) -> None:
         """
         Initializes the EOSafeStore
@@ -516,9 +517,9 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         return []
 
     def _apply_transformers(
-            self,
-            eo_obj_description: Dict[str, Any],
-            eo_obj: Union[DataArray | Dataset],
+        self,
+        eo_obj_description: Dict[str, Any],
+        eo_obj: Union[DataArray | Dataset],
     ) -> Union[DataArray | Dataset]:
         """
         Apply transformers to the EOVariables read by the accessors
@@ -543,8 +544,8 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
             try:
                 if transformer_name in eo_obj_description["transform"]:
                     if (
-                            isinstance(eo_obj_description["transform"][transformer_name], dict)
-                            and "eopf" in eo_obj_description["transform"][transformer_name]
+                        isinstance(eo_obj_description["transform"][transformer_name], dict)
+                        and "eopf" in eo_obj_description["transform"][transformer_name]
                     ):
                         transformation_parameters = eo_obj_description["transform"][transformer_name]["eopf"]
                     else:
@@ -575,11 +576,11 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         self._accessors_data_cache = {}
 
     def _parse_eo_obj_description_for_legacy_attributes(
-            self,
-            eo_obj_description: dict[str, Any],
-            eo_obj_attrs: dict[str, Any],
-            file_path: str = "",
-            var_path: str = "",
+        self,
+        eo_obj_description: dict[str, Any],
+        eo_obj_attrs: dict[str, Any],
+        file_path: str = "",
+        var_path: str = "",
     ) -> dict[str, Any]:
         """
         Parses and eo_obj_description and replaces values marked as <from_legacy:legacy_attr_name>
@@ -693,10 +694,10 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         return file_path, product_file_path, var_path
 
     def __get_accessor(
-            self,
-            accessor_config: Dict[str, Any],
-            accessor_id: str,
-            product_file_path: AnyPath,
+        self,
+        accessor_config: Dict[str, Any],
+        accessor_id: str,
+        product_file_path: AnyPath,
     ) -> Tuple[EOAccessor, Dict[str, Any], bool]:
         """
         Get the accessor and the corresponding dynamic config
@@ -731,12 +732,12 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
             return accessor, dynamic_params, True
 
     def __get_eo_obj_data(
-            self,
-            accessor: EOAccessor,
-            dynamic_params: dict[str, Any],
-            eo_obj_description: dict[str, Any],
-            file_path: str,
-            var_path: Any,
+        self,
+        accessor: EOAccessor,
+        dynamic_params: dict[str, Any],
+        eo_obj_description: dict[str, Any],
+        file_path: str,
+        var_path: Any,
     ) -> Union[DataArray, Dataset]:
         """
         Extract the data from the accessor and apply post modification
@@ -934,9 +935,9 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         ]
 
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        **kwargs: Any,
     ) -> "EOAbstractDataTreeStore":
         """
         Creates any internal dictionaries needed depending on the mode
@@ -1033,15 +1034,15 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
                         f"Class {class_name} not found in module {module_name} for init function",
                     ) from exc
             except (
-                    ImportError,
-                    ModuleNotFoundError,
-                    SyntaxError,
-                    AttributeError,
-                    PermissionError,
-                    ValueError,
-                    TypeError,
-                    OSError,
-                    NameError,
+                ImportError,
+                ModuleNotFoundError,
+                SyntaxError,
+                AttributeError,
+                PermissionError,
+                ValueError,
+                TypeError,
+                OSError,
+                NameError,
             ) as e:
                 raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
             if not issubclass(init_class, EODataTreeSafeInit):
@@ -1064,15 +1065,15 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
                         f"Class {class_name} not found in module {module_name} for finalize function",
                     ) from exc
             except (
-                    ImportError,
-                    ModuleNotFoundError,
-                    SyntaxError,
-                    AttributeError,
-                    PermissionError,
-                    ValueError,
-                    TypeError,
-                    OSError,
-                    NameError,
+                ImportError,
+                ModuleNotFoundError,
+                SyntaxError,
+                AttributeError,
+                PermissionError,
+                ValueError,
+                TypeError,
+                OSError,
+                NameError,
             ) as e:
                 raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
             if not issubclass(finalize_class, EODataTreeSafeFinalize):
@@ -1096,15 +1097,15 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
                             f"Class {class_name} not found in module {module_name} for external accessors function",
                         ) from exc
                 except (
-                        ImportError,
-                        ModuleNotFoundError,
-                        SyntaxError,
-                        AttributeError,
-                        PermissionError,
-                        ValueError,
-                        TypeError,
-                        OSError,
-                        NameError,
+                    ImportError,
+                    ModuleNotFoundError,
+                    SyntaxError,
+                    AttributeError,
+                    PermissionError,
+                    ValueError,
+                    TypeError,
+                    OSError,
+                    NameError,
                 ) as e:
                     raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
                 if not issubclass(accessor_class, EOAccessor):
@@ -1317,12 +1318,12 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         return self._root
 
     def __load_fill_root(
-            self,
-            eop_kwargs: dict[Any, Any],
-            eop_mapping_manager: EOPFAbstractMappingManager | None,
-            metadata_only: bool,
-            processing_version: str,
-            product_type: str,
+        self,
+        eop_kwargs: dict[Any, Any],
+        eop_mapping_manager: EOPFAbstractMappingManager | None,
+        metadata_only: bool,
+        processing_version: str,
+        product_type: str,
     ) -> None:
         if self._root is None:
             raise StoreLoadFailure("root object is None !!!!")
@@ -1388,13 +1389,13 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         return processing_version, product_type
 
     def _initialize_root(
-            self,
-            eop_kwargs: dict[str, Any],
-            eop_mapping_manager: EOPFAbstractMappingManager,
-            metadata_only: bool,
-            name: str,
-            processing_version: str,
-            product_type: str,
+        self,
+        eop_kwargs: dict[str, Any],
+        eop_mapping_manager: EOPFAbstractMappingManager,
+        metadata_only: bool,
+        name: str,
+        processing_version: str,
+        product_type: str,
     ) -> DataTree:
         root_obj = self._get_data("attrs:/:/")
         root_node_type = get_product_kind(root_obj.attrs)

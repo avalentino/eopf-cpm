@@ -36,14 +36,14 @@ from tests.store.empty_test_store import EmptyTestStore
 )
 @pytest.mark.parametrize("attrs, attr_name, index", [({"a": [23]}, "a", 0), ({"a": [23], "B": [1, 5, 23]}, "B", 1)])
 def test_fromattributestovar_accessor(
-    attrs: dict,
-    store: FromAttributesToVariableAccessor,
-    attr_name: str,
-    index: Any,
-    kwargs: dict,
+        attrs: dict,
+        store: FromAttributesToVariableAccessor,
+        attr_name: str,
+        index: Any,
+        kwargs: dict,
 ):
     with (
-        mock.patch.object(EmptyTestStore, "__getitem__", return_value=DataArray(attrs=attrs)),
+        mock.patch.object(EmptyTestStore, "load", return_value=DataArray(attrs=attrs)),
         mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
         mock.patch.object(EmptyTestStore, "__len__", return_value=2),
     ):
@@ -84,14 +84,14 @@ def test_fromattributestovar_accessor_errors():
 )
 @pytest.mark.parametrize("attrs, attr_name, index", [({"a": [23]}, "a", 0), ({"a": [23], "B": [1, 5, 23]}, "B", 1)])
 def test_fromattributestovarstore(
-    attrs: dict,
-    store: FromAttributesToVariableAccessor,
-    attr_name: str,
-    index: Any,
-    kwargs: dict,
+        attrs: dict,
+        store: FromAttributesToVariableAccessor,
+        attr_name: str,
+        index: Any,
+        kwargs: dict,
 ):
     with (
-        mock.patch.object(EmptyTestStore, "__getitem__", return_value=DataArray(attrs=attrs)),
+        mock.patch.object(EmptyTestStore, "load", return_value=DataArray(attrs=attrs)),
         mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
         mock.patch.object(EmptyTestStore, "__len__", return_value=2),
     ):

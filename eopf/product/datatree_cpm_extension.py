@@ -551,8 +551,23 @@ class CPMProductAccessor:
     # DATASIZE
     # ======================================================================
     def datasize(self) -> int:
-        """Sum of bytes of all variables."""
+        """Return total logical byte size across all DataArrays (data_vars + coords)
+        in the entire DataTree."""
         total = 0
-        for var in self.tree.variables.values():
-            total += var.nbytes
+
+        for _, node in self.tree.subtree_with_keys:
+            ds = node.ds
+            if ds is None:
+                continue
+
+            # Data variables
+            for da in ds.data_vars.values():
+                arr = da.data
+                total += arr.size * arr.dtype.itemsize
+
+            # Coordinates
+            for da in ds.coords.values():
+                arr = da.data
+                total += arr.size * arr.dtype.itemsize
+
         return total

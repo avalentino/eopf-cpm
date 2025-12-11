@@ -92,10 +92,10 @@ class EODataTreeStore(EOAbstractDataTreeStore):
     EXTENSION = ".zarr"
 
     def __init__(
-            self,
-            url: str | AnyPath,
-            *args: Any,
-            **kwargs: dict[str, Any],
+        self,
+        url: str | AnyPath,
+        *args: Any,
+        **kwargs: dict[str, Any],
     ) -> None:
         """
         Initializes the XarrayStore
@@ -211,9 +211,9 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         ]
 
     def open(
-            self,
-            mode: OpeningMode | str = OpeningMode.OPEN,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        **kwargs: Any,
     ) -> Self:
         """
         Opens the store

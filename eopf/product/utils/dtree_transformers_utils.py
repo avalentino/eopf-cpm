@@ -178,8 +178,8 @@ def transformation_dimensions(da_in: Union[DataArray | Dataset], parameter: Any)
 
 
 def transformation_attributes(
-        da_in: Union[DataArray | Dataset],
-        parameter: Dict[str, Any],
+    da_in: Union[DataArray | Dataset],
+    parameter: Dict[str, Any],
 ) -> Union[DataArray | Dataset]:
     if not isinstance(da_in, DataArray):
         return da_in
@@ -246,10 +246,10 @@ def transformation_pack_bits(da_in: Union[DataArray | Dataset], parameter: Any) 
 
 
 def _xarray_to_data_map_block(
-        func: Callable[[Any], Any],
-        data_array: DataArray,
-        *args: Any,
-        **kwargs: Any,
+    func: Callable[[Any], Any],
+    data_array: DataArray,
+    *args: Any,
+    **kwargs: Any,
 ) -> da.Array:
     array = data_array.data
     if isinstance(array, da.Array):
@@ -275,8 +275,10 @@ def transformation_rechunk(da_in: Union[DataArray | Dataset], parameter: Dict[st
 # ---------------------------------------------------------------------------
 # masc and scale (attributes update only)
 # ---------------------------------------------------------------------------
-def transformation_mask_and_scale_attributes(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[
-    DataArray | Dataset]:
+def transformation_mask_and_scale_attributes(
+    eo_obj: Union[DataArray | Dataset],
+    parameter: Any,
+) -> Union[DataArray | Dataset]:
     """
     Add the mask/scale attributes to the data array. Do not apply it
 
@@ -342,8 +344,8 @@ def _transformation_scale_attributes(eo_obj: Union[DataArray | Dataset], paramet
 
 
 def transformation_apply_spacing(
-        eo_obj: Union[DataArray | Dataset],
-        parameter: dict[str, Any],
+    eo_obj: Union[DataArray | Dataset],
+    parameter: dict[str, Any],
 ) -> Union[DataArray | Dataset]:
     """
     scaling transform
@@ -373,12 +375,12 @@ def transformation_apply_spacing(
     spacing_tag = tree.xpath("//" + parameter["spacing"])
     n_lines_tag = tree.xpath("//" + parameter["n_lines"])
     if (
-            isinstance(spacing_tag, list)
-            and isinstance(n_lines_tag, list)
-            and isinstance(spacing_tag[0], lxml.etree._Element)
-            and isinstance(n_lines_tag[0], lxml.etree._Element)
-            and hasattr(spacing_tag[0], "text")
-            and hasattr(n_lines_tag[0], "text")
+        isinstance(spacing_tag, list)
+        and isinstance(n_lines_tag, list)
+        and isinstance(spacing_tag[0], lxml.etree._Element)
+        and isinstance(n_lines_tag[0], lxml.etree._Element)
+        and hasattr(spacing_tag[0], "text")
+        and hasattr(n_lines_tag[0], "text")
     ):
         # Extract elements matching the XPath expressions
         spacing = np.float32(str(spacing_tag[0].text))

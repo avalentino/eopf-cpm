@@ -19,8 +19,6 @@ from pytest_lazyfixture import lazy_fixture
 from xarray import DataArray, DataTree
 
 from eopf.exceptions import InvalidProductError
-from eopf.product.datatree_cpm_extension import \
-    CPMProductAccessor  # noqa: F401
 from eopf.store.mapping_manager import (
     EOPFMappingManager,
     get_short_names_from_mappings,
@@ -42,6 +40,7 @@ def test_product_type_set_get(fake_quality_datatree):
     # Ensure stored in expected STAC structure
     assert dt.attrs["stac_discovery"]["properties"]["product:type"] == "TEST-PROD"
 
+
 @pytest.mark.unit
 def test_processing_version_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
@@ -50,6 +49,7 @@ def test_processing_version_set_get(fake_quality_datatree):
     assert dt.cpm.processing_version == "01.00"
     assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "01.00"
 
+
 # ---------------------------------------------------------------------
 # PRODUCT KIND
 # ---------------------------------------------------------------------
@@ -57,6 +57,7 @@ def test_processing_version_set_get(fake_quality_datatree):
 def test_product_kind_default_is_product(fake_quality_datatree):
     dt = fake_quality_datatree
     assert dt.cpm.product_kind == "eoproduct"
+
 
 @pytest.mark.unit
 def test_product_kind_set(fake_quality_datatree):
@@ -126,7 +127,7 @@ def test_sort_processing_history(fake_quality_datatree):
     dt.cpm.sort_processing_history()
 
     levels = list(dt.attrs["processing_history"].keys())
-    assert levels == ["Level-0 Product", "Level-1 Product"]   # chronological order
+    assert levels == ["Level-0 Product", "Level-1 Product"]  # chronological order
 
 
 # ---------------------------------------------------------------------
@@ -138,6 +139,7 @@ def test_walk(fake_quality_datatree):
     nodes = list(dt.cpm.walk())
     assert len(nodes) >= 1
     assert isinstance(nodes[0], DataTree)
+
 
 @pytest.mark.unit
 def test_walk_vars(fake_quality_datatree):
@@ -161,6 +163,7 @@ def test_resolve_node(fake_quality_datatree):
 
     resolved = dt.cpm.resolve(first_child_name)
     assert isinstance(resolved, DataTree)
+
 
 @pytest.mark.unit
 def test_resolve_variable(fake_quality_datatree):
@@ -190,7 +193,7 @@ def test_datasize(fake_quality_datatree):
     dt = fake_quality_datatree
     size = dt.cpm.datasize()
     assert isinstance(size, int)
-    assert size >= 0
+    assert size > 0
 
 
 # ---------------------------------------------------------------------
@@ -222,15 +225,14 @@ def test_filter_variables(fake_quality_datatree):
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (
-            lazy_fixture("S03MWRL0__MAPPING"),
-            23,
+                lazy_fixture("S03MWRL0__MAPPING"),
+                23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],
 )
 def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filename, expected_invalid):
     # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
     # short name colision on different target_path  are the main other cause of real invalid short_names
-
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
@@ -240,8 +242,8 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
             if "short_name" in eo_obj_description:
                 mapping_short_name_count += 1
                 if (
-                    "is_optional" in eo_obj_description
-                    and eo_obj_description["is_optional"] is True
+                        "is_optional" in eo_obj_description
+                        and eo_obj_description["is_optional"] is True
                 ):
                     pass
                 else:
@@ -249,10 +251,9 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
         type = mappin_data["recognition"]["product_type"]
         version = mappin_data["recognition"]["processing_version"]
 
-    shortnames = get_short_names_from_mappings(EOPFMappingManager(),type, version)
+    shortnames = get_short_names_from_mappings(EOPFMappingManager(), type, version)
     fake_quality_datatree.cpm.short_names = shortnames
     assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional
-
 
 
 @pytest.mark.unit
@@ -269,8 +270,8 @@ def test_datatree_short_names(fake_quality_datatree):
 def test_get_product_id(fake_quality_datatree):
     print(fake_quality_datatree.cpm.product_id)
     assert (
-        fake_quality_datatree.cpm.product_id
-        == "FAKEONE_20220614T130043_0717_A238_T302"
+            fake_quality_datatree.cpm.product_id
+            == "FAKEONE_20220614T130043_0717_A238_T302"
     )
     assert not fake_quality_datatree.cpm.product_id.endswith("_")
     fake_quality_datatree.cpm.mission_specific = "T248"

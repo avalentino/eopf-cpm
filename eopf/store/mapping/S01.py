@@ -851,7 +851,12 @@ class S01SL0_SafePreprocess(EOPreprocess):
         # manifest are not copied since they need to be merged
         manifest_paths: List[AnyPath] = list()
         self._tmp_dir = EOLocalTemporaryFolder().get()
+        subpath = self._tmp_dir / url.basename
         logger.info(f"Creating local copy of {url.path} to {self._tmp_dir.path}")
+        if subpath.exists():
+            return subpath
+
+        subpath.mkdir()
         for elem_path in self._tmp_download_dir.glob("/**/*"):
             # iterate over all downloaded products
             if elem_path.path.endswith("manifest.safe"):
@@ -860,7 +865,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
                 manifest_paths.append(elem_path)
             else:
                 # not manifest elements will be moved
-                elem_path._fs.copy(elem_path.path, self._tmp_dir.path, recursive=True)
+                elem_path._fs.copy(elem_path.path, subpath.path, recursive=True)
 
         logger.info("Manifest merging")
         # run the manifest merge
@@ -876,10 +881,10 @@ class S01SL0_SafePreprocess(EOPreprocess):
         merged_manifest = self._merge_manifests(parsed_manifests)
 
         # write the merged manifest on disk
-        merged_manifest_path = self._tmp_dir / "manifest.safe"
+        merged_manifest_path = subpath / "manifest.safe"
         with merged_manifest_path.open(mode="wb") as manifest_fobj:
             merged_manifest.write(manifest_fobj)
 
         # return the new working directory
         logger.info(f"Pre-processing END of S01 L0 product {url.path}")
-        return self._tmp_dir
+        return subpath

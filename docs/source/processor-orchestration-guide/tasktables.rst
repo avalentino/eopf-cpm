@@ -395,8 +395,8 @@ l0_4545665734, ecmwf_131321321 and output_olcefr_1231315468 have to be provided 
         path: /shared/exec_context/4546541321/output_olcefr_1231315468
         # Type can be filename or folder, in case of folder the product name depends on the triggering__use_default_filename EOConfiguration
         type: filename
-        # Opening mode should be one of : CREATE CREATE_OVERWRITE or UPDATE (not supported by all stores)
-        opening_mode: "CREATE_OVERWRITE"
+        # Opening mode should be one of : CREATE CREATE or UPDATE (not supported by all stores)
+        opening_mode: "CREATE"
         # The store type to use
         store_type: zarr
         # Any access parameters

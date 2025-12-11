@@ -1,7 +1,7 @@
 .. _product_use:
 
-How to use an EOProduct ?
-=========================
+How to use a DataTree EOProduct ?
+=================================
 
 .. spelling:word-list::
 
@@ -17,9 +17,9 @@ Firstly, import the necessary libraries:
     import os
     from pathlib import Path
     from eopf.config import EOConfiguration
-    from eopf.product import EOGroup, EOProduct, EOVariable
-    from eopf.store.safe import EOSafeStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
     from eopf.common.constants import OpeningMode
+    from xarray import DataTree, DataArray
 
     test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
@@ -29,22 +29,21 @@ Firstly, import the necessary libraries:
 
 .. hint::
 
-    The user can have a first overview on how to use an EOProduct with the :ref:`start-with-code` section.
-
-    The user can also learn how to use an EOProduct by executing the notebook
-    `EOProduct creation example  <https://gitlab.eopf.copernicus.eu/cpm/cpm-notebooks/-/blob/main/eoproduct_creation.ipynb?ref_type=heads>`_
+    The user can have a first overview on how to use an DataTree DataTree with the :ref:`start-with-code` section.
 
 
-Presented below are the main uses of an EOProduct:
+
+
+Presented below are the main uses of an DataTree:
 
 
 Open an external product
 ------------------------
 
-An external product is a product that is not in EOProduct format. For example it can be a SAFE product
+An external product is a product that is not in DataTree format. For example it can be a SAFE product
 (e.g. S2 MSI L1C SAFE product). To open an external product, one needs to use a store object that is used to extract data from
-the product and create an EOProduct with these data. For now, the store has to be manually selected and only
-:py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
+the product and create an DataTree with these data. For now, the store has to be manually selected and only
+:py:class:`~eopf.store.safe.EODataTreeSafeStore` is available for external SAFE products.
 
 | **External product opening**
 
@@ -52,44 +51,44 @@ the product and create an EOProduct with these data. For now, the store has to b
 
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
-    eoproduct_l1c = EOSafeStore( url=input_product).open().load("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837")
+    eoproduct_l1c = EODataTreeSafeStore( url=input_product).open().load("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837")
     eoproduct_l1c
 
 
-Open an EOProduct
+Open an DataTree
 ------------------
-The use of the :py:meth:`~eopf.store.EOProductStore.open` function from EOProductStore enables to load EOProducts.
+The use of the :py:meth:`~eopf.store.DataTreeStore.open` function from DataTreeStore enables to load DataTrees.
 
 .. code-block::
 
-    # Set the name of the EOProduct
+    # Set the name of the DataTree
     input_product_id = 'S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753'
 
     # Take a SAFE product as example
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
     # Open the SAFE product
-    input_product = EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
+    input_product = EODataTreeSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
     input_product
 
 
-Create an OLCI L1 EFR EOProduct from scratch
---------------------------------------------
+Create an OLCI L1 EFR DataTree DataTree from scratch
+------------------------------------------------------
 
-Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and
+Creating a DataTree DataTree is very simple, just instantiate the DataTree class and add the groups and
 subgroups that form the structure of the product, then fill these groups with variables.
 
 Let's create an example of an OLCI L1 product with the same top-level structure shown before.
 
-| **EOProduct instance**
+| **DataTree instance**
 
 .. jupyter-execute::
 
-    # Create an EOProduct
-    # give a name to the EOProduct to be created , the only mondatory field.
+    # Create a DataTree
+    # give a name to the DataTree to be created , the only mandatory field.
     name = "S3OLCEFR_20221005T144345_0119_073_247_LN1_O_NR"
     # Strict parameters create the requested groups such as "measurements"
-    olci_l1 = EOProduct(name = "some_name", strict = True)
+    olci_l1 = DataTree(name = "some_name")
     # Change the name
     olci_l1.name = name
     olci_l1
@@ -100,7 +99,7 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
 
     # Create a top-level group (this is most of the time not necessary, because when adding variables,
     # intermediate needed groups will be created if missing) only do this if a custom group is wanted
-    olci_l1['quality'] = EOGroup()
+    olci_l1['quality'] = DataTree()
     olci_l1
 
 | **Fill groups with variables**
@@ -123,12 +122,12 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
     dims = ("rows","columns")
 
     # Add the variable to the measurements/image subgroup
-    olci_l1["measurements/image/oa01_radiance"] = EOVariable("oa01_radiance", data = data, attrs = attrs,dims=dims)
+    olci_l1["measurements/image/oa01_radiance"] = DataArray(name="oa01_radiance", data = data, attrs = attrs,dims=dims)
     oa01_radiance = olci_l1["measurements/image/oa01_radiance"]
     oa01_radiance
 
 
-| **EOVariable chunking**
+| **DataArray chunking**
 
 Dask uses chunks of data to split the workload among workers. The chunk size is then used to define the size of the chunks.
 
@@ -143,9 +142,9 @@ Dask uses chunks of data to split the workload among workers. The chunk size is 
     oa01_radiance
 
 
-| **EOVariable coordinates**
+| **DataArray coordinates**
 
-EOVariable coordinates are directly tied to the underlying xarray dataset. One can manually assign the coordinates using assign_coords
+DataArray coordinates are directly tied to the underlying xarray dataset. One can manually assign the coordinates using assign_coords
 
 .. jupyter-execute::
 
@@ -156,7 +155,7 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. One c
     lon, lat = np.meshgrid(lon, lat)
 
     # create a new variable with the same shape as oa01_radiance but with different dimensions names
-    olci_l1["measurements/image/oa02_radiance"] = EOVariable("oa02_radiance", data = data, attrs = attrs)
+    olci_l1["measurements/image/oa02_radiance"] = DataArray(name="oa02_radiance", data = data, attrs = attrs)
     oa02_radiance = olci_l1["measurements/image/oa02_radiance"]
     # check it by exploring the olci_l1 product tree
     olci_l1
@@ -165,14 +164,16 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. One c
 .. jupyter-execute::
 
     # assign the right dimensions names to the oa02_radiance variable
-    oa02_radiance.assign_dims(('rows','columns'))
+    oa02_radiance = oa02_radiance.swap_dims(dict(zip(oa02_radiance.dims, ('rows','columns'))))
+    oa02_radiance
 
 
 
-| **Add/Retrieve EOVariables using short_names**
 
-The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write EOProduct variables.
-Each EOProduct tagged with its STAC attribute "product:type" has its own structure with groups, subgroups and the variables definitions,
+| **Add/Retrieve DataArrays using short_names**
+
+The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write DataTree variables.
+Each DataTree tagged with its STAC attribute "product:type" has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::
@@ -181,75 +182,78 @@ so the short names are introduced like keywords to facilitate referencing paths 
     # so one can provide a product type and start using the short name facility.
     olci_l1.attrs["product:type"] = "S03OLCEFR"
     # adding a new variable using short_names
-    olci_l1['measurements/image/oa03_radiance'] = EOVariable('oa03_radiance' , data = data, dims = ('rows','columns'))
+    olci_l1['measurements/image/oa03_radiance'] = DataArray(name='oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
 
-| **Setting EOProduct short_names**
+| **Setting DataTree short_names**
 
-EOProduct short_names can be set either by setting the product_type or by providing a custom dictionary.
-Once the EOP.short_names are computed, this also updates the "short_name" attribute of each EOVariable.
+DataTree short_names can be set either by setting the product_type or by providing a custom dictionary.
+Once the EOP.short_names are computed, this also updates the "short_name" attribute of each DataArray.
 
-The product_type can be set at the creation of the EOProduct.
-
-.. jupyter-execute::
-
-    from eopf.product import EOProduct
-    eop = EOProduct("ex_short_names", product_type="S03NATL0_")
-    eop.short_names
-
-The product_type can be set anytime after the creation of the EOProduct.
+The product_type can be set at the creation of the DataTree.
 
 .. jupyter-execute::
 
-    eop = EOProduct("ex_short_names")
-    eop.short_names
-    eop.product_type = "S03NATL0_"
-    eop.short_names
+    from xarray import DataTree
+    eop = DataTree(name="ex_short_names")
+    eop.cpm.product_type="S03NATL0_"
+    eop.cpm.short_names
+
+The product_type can be set anytime after the creation of the DataTree.
+
+.. jupyter-execute::
+
+    eop = DataTree(name="ex_short_names")
+    eop.cpm.short_names
+    eop.cpm.product_type = "S03NATL0_"
+    eop.cpm.short_names
 
 The user can provide a custom dictionary of short_names.
 
 .. jupyter-execute::
 
-    eop = EOProduct("ex_short_names")
-    eop["group1/variable1"] = EOVariable("var1")
-    eop["group2/variable2"] = EOVariable("var2")
-    eop["group1/group3/variable3"] = EOVariable("var3")
-    eop.tree()
+    eop = DataTree(name="ex_short_names")
+    eop["group1/variable1"] = DataArray(name="var1")
+    eop["group2/variable2"] = DataArray(name="var2")
+    eop["group1/group3/variable3"] = DataArray(name="var3")
+    eop
 
 At this point, no short_names exist
 
 .. jupyter-execute::
 
-    eop.short_names
+    eop.cpm.short_names
 
 Set the short_names with custom dictionary
 
 .. jupyter-execute::
 
-    eop.short_names = {
+    eop.cpm.short_names = {
         "v1": "group1/variable1",
         "v2": "group2/variable2",
         "v3": "group1/group3/variable3"
     }
-    eop.short_names
+    eop.cpm.short_names
 
-Use changed short_names to access an EOVariable
-
-.. jupyter-execute::
-
-    eop.v1
-
-The short_name attribute of each EOVariable is automatically updated/created when setting EOProduct short_names
+Use changed short_names to access an DataArray
 
 .. jupyter-execute::
 
-    eop.v1.attrs["short_name"]
+    eop.cpm.get_item("v1")
+
+The short_name attribute of sub dataarrays can be propagated :
+
+.. jupyter-execute::
+
+    eop.cpm.dump_short_names_to_variables()
+    eop.cpm.get_item("v1").attrs["short_name"]
+
 
 
 
 | **Global Attributes**
 
-An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be
+An DataTree can have attributes, exactly as for DataArray and DataTree, and they can easily be
 defined in a similar way as the "product:type" attribute defined before via the attributes dictionary.
 
 .. jupyter-execute::
@@ -267,15 +271,15 @@ One can also retrieve the processing history in the attributes of the SAFE produ
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
 
-    with EOSafeStore(url=path_to_safe).open(
+    with EODataTreeSafeStore(url=path_to_safe).open(
         mode=OpeningMode.OPEN
     ) as st:
         new_eoproduct = st.load('S3B_OL_2_LFR_product')
         print(str(new_eoproduct.attrs['processing_history'])[:128] + "...")
 
-Writing an EOProduct
+Writing an DataTree
 --------------------
-One can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE legacy format. However there are some limitations :
+One can write an DataTree in Zarr, NetCDF, CoG or in the SAFE legacy format. However there are some limitations :
 
 +----------------------+------------------------------------------------------------------------------------------------------+
 | Storage Format       | Known limitations                                                                                    |
@@ -289,17 +293,14 @@ One can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE legacy format. Ho
 | SAFE original        | Best-effort back-conversion, some formats are not possible, might have missing information           |
 +----------------------+------------------------------------------------------------------------------------------------------+
 
-|br| **EOProduct writing**
+|br| **DataTree writing**
 
-eopf-cpm provides the writing of an EOProduct on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
-(``EONetCDFStore``, ``EOCoGStore``,...). When an EOProduct is written on disk storage, it is compressed in a certain way in order to
+eopf-cpm provides the writing of an DataTree on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
+(``EONetCDFStore``, ``EOCoGStore``,...). When an DataTree is written on disk storage, it is compressed in a certain way in order to
 limit the amount of memory consumed (the compression can be different according to the chosen format for writing the data).
 
-Then, when one wants to open/load again the written product, the latter is decompressed, and a ``scaling and masking`` process
-is applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how this process works.
 
-
-To have an example of how to write an EOProduct, please consult section ``Write a new product on disk (zarr format)`` of the
+To have an example of how to write an DataTree, please consult section ``Write a new product on disk (zarr format)`` of the
 :ref:`start-with-code` page.
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html

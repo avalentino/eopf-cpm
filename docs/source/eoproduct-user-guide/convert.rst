@@ -7,8 +7,8 @@ How to convert products using eopf-cpm ?
 eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
 
 * :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
-* :py:class:`~eopf.store.safe.EOSafeStore` Class that can read legacy SAFE products.
-* :py:class:`~eopf.store.zarr.EOZarrStore` Class that can read / write Zarr products.
+* :py:class:`~eopf.store.safe.EODataTreeSafeStore` Class that can read legacy SAFE products.
+* :py:class:`~eopf.store.zarr.EODataTreeStore` Class that can read / write Zarr products.
 * :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products ( No yet available ).
 * :py:class:`~eopf.store.netcdf.EONetCDFStore` Class that can read / write netCDF products ( No yet available ).
 
@@ -26,7 +26,7 @@ If no dask configuration is provided it will use the default : local cluster usi
 
 
 
-Converting a local legacy product (safe format) into new Zarr format (EOSafeStore)
+Converting a local legacy product (safe format) into new Zarr format (EODataTreeSafeStore)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Conversion of a product stored locally:**
@@ -37,8 +37,8 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     import os
     import os.path as osp
-    from eopf.store.safe import EOSafeStore
-    from eopf.store.zarr import EOZarrStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from eopf.store.datatree_store import EODataTreeStore
     from eopf.store.convert import convert
     from eopf.common.constants import OpeningMode
     from eopf.common.file_utils import AnyPath
@@ -47,7 +47,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+    target_store_config = dict(mode=OpeningMode.CREATE)
 
     # Apply conversion
     result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
@@ -64,8 +64,8 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     import os
     import os.path as osp
-    from eopf.store.safe import EOSafeStore
-    from eopf.store.zarr import EOZarrStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from eopf.store.datatree_store import EODataTreeStore
     from eopf.store.convert import convert
     from eopf.common.constants import OpeningMode
     from eopf.common.file_utils import AnyPath
@@ -74,7 +74,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     folder_to_write = os.path.join(os.getcwd(), 'docs', 'build')
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+    target_store_config = dict(mode=OpeningMode.CREATE)
 
     # Apply conversion
     convert(path_to_safe, folder_to_write, target_store_kwargs=target_store_config)
@@ -156,7 +156,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
        "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
    }
    # Add this parameter if you want to overwrite the output of the conversion if it already exists
-   target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+   target_store_config = dict(mode=OpeningMode.CREATE)
 
    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
    result = convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
@@ -179,7 +179,7 @@ Aside from connection credentials, you can define custom parameters for stores t
 
     # ADD YOUR CUSTOM CONFIGURATION
     target_store_config = dict(
-        mode=OpeningMode.CREATE_OVERWRITE,
+        mode=OpeningMode.CREATE,
         dask_compression='algorithm',
         dask_comp_level='level',
         dask_shuffle='shuffle'
@@ -198,7 +198,7 @@ By default, eopf-cpm use the following configurations for writing stores:
       or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
       output_path of the conversion.
 
-EOZarrStore
+EODataTreeStore
 ~~~~~~~~~~~
 
  =================== ========== ==================================================================
@@ -274,4 +274,4 @@ EONetCDFStore
   netcdf_shuffle        YES                       YES/NO
  ===================== ======================= =============
 
-Please consult the ``EOZarrStore`` section above to have more information on each of these parameters.
+Please consult the ``EODataTreeStore`` section above to have more information on each of these parameters.

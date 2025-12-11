@@ -63,13 +63,13 @@ There are two ways to do it:
   .. jupyter-execute::
 
      my_mapping_factory = EOPFMappingFactory(mapping_path=path_to_mapping_file)
-     safe_store = eopf.EOSafeStore("", mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
+     safe_store = eopf.EODataTreeSafeStore("", mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
 
 
 
 Once your accessor is created (see next section), you can initialize an EOProduct by specifying parameters:
 
-* ``storage_driver=eopf.EOSafeStore``
+* ``storage_driver=eopf.EODataTreeSafeStore``
 *  ``url=path_to_your_product``
 * If you used the EOMappingFactory to register your mapping file, you also have to specify the parameter:
   mapping_factory=your_mapping_factory

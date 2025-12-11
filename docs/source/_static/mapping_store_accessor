@@ -103,7 +103,7 @@
         <mxCell id="BZklJ9-R9S98cs59OuUC-54" value="" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://cdn1.iconfinder.com/data/icons/DarkGlass_Reworked/128x128/actions/advanced.png" parent="1" vertex="1">
           <mxGeometry x="314" y="480.5" width="28" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="BZklJ9-R9S98cs59OuUC-56" value="&lt;b&gt;EOSafeStore&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+        <mxCell id="BZklJ9-R9S98cs59OuUC-56" value="&lt;b&gt;EODataTreeSafeStore&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
           <mxGeometry x="287" y="506" width="83" height="30" as="geometry" />
         </mxCell>
         <mxCell id="BZklJ9-R9S98cs59OuUC-58" value="3 - Get the right&amp;nbsp;&amp;nbsp;accessor&lt;br style=&quot;border-color: var(--border-color);&quot;&gt;for each variable in mapping" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">

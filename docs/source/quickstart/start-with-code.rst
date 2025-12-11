@@ -10,10 +10,9 @@ The main steps are:
 
 #. Setup your configuration
 
-#. Create your first product (:py:class:`~eopf.product.eo_product.EOProduct`) and fill it with groups
-   (:py:class:`~eopf.product.eo_group.EOGroup`) and variables (:py:class:`~eopf.product.eo_variable.EOVariable`)
+#. Create your first product (xarray DataTree) and fill it with groups and data
 
-#. Index/read groups and variables of your new EOProduct
+#. Index/read groups and variables
 
 #. Apply simple computations on your product variables
 
@@ -45,31 +44,32 @@ Create your first product
     # The first thing to do is to import the EOProduct module from eopf.product
     from eopf.product import *
     import numpy as np
+    from eopf.common.constants import EOPRODUCT_CATEGORY,EOCONTAINER_CATEGORY
+    from xarray import DataTree, Dataset, DataArray
 
     # Create an EOProduct and give it a name
     name = "eoproduct.zarr"
-    new_eoproduct = EOProduct(name = "start_name")
+    new_eoproduct = DataTree(name = "start_name")
     # Change the name of the product
     new_eoproduct.name = name
 
 
-- Now that your product is created, you can add some groups (:py:class:`~eopf.product.eo_group.EOGroup`),
-  subgroups (same class :py:class:`~eopf.product.eo_group.EOGroup`) and variables (:py:class:`~eopf.product.eo_variable.EOVariable`):
+- Now that your product is created, you can add some groups (xarray DataTree),
+  and variables (Dataset or DataArray):
 
   .. jupyter-execute::
 
      # Add mandatory groups to this empty product
      # Create a top level common structure by adding
      # measurements, quality and conditions groups to our product
-     new_eoproduct['measurements'] = EOGroup() # Mandatory group
+     new_eoproduct['measurements'] = DataTree() # Mandatory group
 
      # Set variables
-     new_eoproduct['measurements/image/oa1_radiance'] = EOVariable(data = np.random.randint(0,65535,(1024,1024)))
-     # By giving directly the data it will create automatically an EOVariable from it
-     new_eoproduct['measurements/image/sensor1'] = np.random.randint(0,100,(1024,1024))
-     new_eoproduct['measurements/image/sensor2'] = np.random.randint(0,100,(1024,1024))
+     new_eoproduct['measurements/image/oa1_radiance'] = DataArray(data = np.random.randint(0,65535,(1024,1024)))
+     new_eoproduct['measurements/image/sensor1'] = DataArray(data = np.random.randint(0,100,(1024,1024)))
+     new_eoproduct['measurements/image/sensor2'] = DataArray(data = np.random.randint(0,100,(1024,1024)))
      new_eoproduct["measurements/orphans/orphans_oa03_radiance"] = \
-         EOVariable(data = np.random.randint(0,65535,(1024,1024)))
+         DataArray(data = np.random.randint(0,65535,(1024,1024)))
      # add attributes to your product
      new_eoproduct.attrs["stac_discovery"] = {
                 "properties": {
@@ -81,18 +81,19 @@ Create your first product
                     "product:timeline": "NR",
                 },
             }
+     new_eoproduct.cpm.product_kind = EOPRODUCT_CATEGORY
 
      # Check if your new product is valid (it should be the case if it contains
      # mandatory groups)
-     new_eoproduct.is_valid()
+     new_eoproduct.cpm.is_valid()
 
 - To be valid, your product should at least contain groups ``measurements``. You can also directly automatically create a valid
-  product using the :py:meth:`~eopf.product.conveniences.init_product`:
+  product using the :py:meth:`~eopf.product.conveniences.init_datatree`:
 
   .. jupyter-execute::
 
-     from eopf.product.conveniences import init_product
-     valid_product: EOProduct = init_product("product_test")
+     from eopf.product.conveniences import init_datatree
+     valid_product: DataTree = init_datatree("product_test")
 
 - You can now access and navigate in the structure of your entire product:
 
@@ -131,7 +132,7 @@ Apply simple computations on your product variables
 
   .. note::
 
-     Since eopf-cpm variables use Dask arrays, you have to launch the :py:meth:`~eopf.product.eo_variable.EOVariable.compute` method
+     Since Xarray variables use Dask arrays, you have to launch the `compute` method
      to launch the previous computations. For more information on how to use Dask, please consult :ref:`dask` section.
 
 - You can also plot your array variables:
@@ -144,7 +145,7 @@ Apply simple computations on your product variables
 Write your new product on disk (zarr format)
 --------------------------------------------
 
-- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.zarr.EOZarrStore.open`
+- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.zarr.EODataTreeStore.open`
   the path where you want to create your product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`).
   Use the following snippet to write your product:
 
@@ -154,7 +155,7 @@ Write your new product on disk (zarr format)
     import os.path as osp
 
     # The first thing to do is importing the desired Store
-    from eopf.store.zarr import EOZarrStore
+    from eopf.store.datatree_store import EODataTreeStore
     import eopf.common.constants
     from eopf.common.file_utils import AnyPath
     from eopf.common.temp_utils import EOTemporaryFolder
@@ -165,102 +166,51 @@ Write your new product on disk (zarr format)
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
-    with EOZarrStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
-        mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
-    ) as st:
-        # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product.zarr
-        st["new_zarr_product"] = new_eoproduct
-        # the store will be automatically closed as it is a context manager
-        # but you can manually use st.close()
+    st = EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
+        mode=eopf.common.constants.OpeningMode.CREATE
+    )
+    # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product.zarr
+    st.write("new_zarr_product",new_eoproduct)
+    # the store will be automatically closed as it is a context manager
+    st.close()
 
 
 Open an existing product
 -------------------------
 
 - Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore).
+  (here EODataTreeStore).
 
   .. jupyter-execute::
 
-     from eopf.product import EOProduct
-     from eopf.store.zarr import EOZarrStore
+     from eopf.store.datatree_store import EODataTreeStore
      import eopf.common.constants
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
      input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
 
-     with EOZarrStore(url=input_dir).open(
+     st = EODataTreeStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         new_eoproduct = st.load(input_product_id)
-         # You can now read and use you product
-         new_eoproduct.tree()
+     )
+     new_eoproduct = st.load(input_product_id)
+     # You can now read and use you product
+     new_eoproduct
 
-Update an existing zarr product
---------------------------------
+Update/Append to an existing zarr product
+--------------------------------------------
 
-- Let's now open the ``zarr`` product you have just written in update mode.
-  Specify the right url (path to your product) and the right store to use (here EOZarrStore).
-  Update mode allows to add new groups/variables on an existing zarr product.
-
-.. warning::
-      As for current implementation will overwrite an existing group or product. No merging strategy implemented
-
-
-.. jupyter-execute::
-
-        from eopf.product import EOProduct
-        from eopf.store.zarr import EOZarrStore
-        import eopf.common.constants
-
-        # input is a product in zarr format on local disk
-        input_product_id = "new_product" # select a name for your product
-        input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
-
-        with EOZarrStore(url=input_dir).open(
-            mode=eopf.common.constants.OpeningMode.UPDATE
-        ) as st:
-           st['measurements/image/radiance'] = EOGroup("radiance", variables = { "sensor1" : np.random.randint(0,100,(1024,1024))}
-                                                    )
-
-Append to an existing zarr product
-----------------------------------
-
-- Let's now open the ``zarr`` product you have just written in append mode.
-  Specify the right url (path to your product) and the right store to use (here EOZarrStore).
-  Append mode will allow to append new data on the first dimension.
-
-.. warning::
-      Append will append on the first dimension of the variable
-
-
-.. jupyter-execute::
-
-        from eopf.product import EOProduct
-        from eopf.store.zarr import EOZarrStore
-        import eopf.common.constants
-
-        # input is a product in zarr format on local disk
-        input_product_id = "new_product" # select a name for your product
-        input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
-
-        with EOZarrStore(url=input_dir).open(
-            mode=eopf.common.constants.OpeningMode.APPEND
-        ) as st:
-           st['measurements/image/radiance'] = EOGroup("radiance", variables = { "sensor1" : np.random.randint(0,100,(1024,1024))})
-
+- This is handled by xarray datatree writing `to_zarr` see xarray documentation
 
 
 Open a legacy product
 ------------------------
 
-- To open a legacy product just replace the EOZarrStore with an EOSafeStore. See :ref:`supported_formats` for the list of supported formats :
+- To open a legacy product just replace the EODataTreeStore with an EODataTreeSafeStore. See :ref:`supported_formats` for the list of supported formats :
 
   .. jupyter-execute::
 
-     from eopf.product import EOProduct
-     from eopf.store.safe import EOSafeStore
+     from eopf.store.datatree_safe import EODataTreeSafeStore
      import eopf.common.constants
 
      # input is a product in zarr format on local disk
@@ -268,39 +218,41 @@ Open a legacy product
      path_to_safe  = os.path.join(os.getcwd(), 'docs', \
      'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
 
-     with EOSafeStore(url=path_to_safe).open(
+     st = EODataTreeSafeStore(url=path_to_safe).open(
          mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         safe_eoproduct = st.load()
-         # You can now read and use you product
-         safe_eoproduct.tree()
+     )
+     safe_eoproduct = st.load()
+     # You can now read and use you product
+     safe_eoproduct
 
 .. warning::
-      The EOSafeStore supports opening legacy SAFE/SEN3 from local and remote s3 storage for Sentinel-1 and Sentinel-3 products. However, for Sentinel-2
+      The EODataTreeSafeStore supports opening legacy SAFE/SEN3 from local and remote s3 storage for Sentinel-1 and Sentinel-3 products. However, for Sentinel-2
       we only support local storage. Thus, the user will need to retrieve to local storage the Sentinel-2 products before opening them.
 
 .. warning::
-      The EOSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
-      opening them with the EOSafeStore.
+      The EODataTreeSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
+      opening them with the EODataTreeSafeStore.
 
 
 - You can then write it to zarr as seen previously
 
 
 
-Write your new product in an EOContainer
+Write your new product as a container
 --------------------------------------------
 
-- To add your new product in an EOContainer and write it to disc use the following snippet :
+- To add your new product in an container DataTree and write it to disc use the following snippet :
 
   .. jupyter-execute::
 
-    from eopf.product import EOContainer
+
 
     # Create a container from existing products, key in dict will be the product name
-    new_eocontainer = EOContainer.create_from_products("dummy_name",[new_eoproduct])
+    new_eocontainer = DataTree(name="dummy_name",children={input_product_id:new_eoproduct})
     # change the name of the container
     new_eocontainer.name = "new_zarr_container"
+    # Declare it as container
+    new_eocontainer.cpm.product_kind = EOCONTAINER_CATEGORY
     # Access container elements
     print(new_eocontainer["new_product"])
     print(new_eocontainer["new_product/measurements"])
@@ -310,51 +262,51 @@ Write your new product in an EOContainer
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
-    with EOZarrStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
-        mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
-    ) as st:
-        # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
-        st["new_zarr_container"] = new_eocontainer
-        # the store will be automatically closed as it is a context manager
-        # but you can manually use st.close()
+    st = EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
+        mode=eopf.common.constants.OpeningMode.CREATE
+    )
+    # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
+    st.write("new_zarr_container",new_eocontainer)
+    # the store will be automatically closed as it is a context manager
+    # but you can manually use st.close()
+    st.close()
 
 Open an existing container
 --------------------------
 
 - Let's now open the ``zarr`` container you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore). For products in the container you can either open the container and explore the containing products or open directly
+  (here EODataTreeStore). For products in the container you can either open the container and explore the containing products or open directly
   an EOProduct within the container.
 
   .. jupyter-execute::
 
-     from eopf.product import EOProduct
-     from eopf.store.zarr import EOZarrStore
+     from eopf.store.datatree_store import EODataTreeStore
      import eopf.common.constants
 
      # input is a container in zarr format on local disk
      input_container_id = "new_container" # select a name for your product
      input_container_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
 
-     with EOZarrStore(url=input_container_dir).open(
+     st = EODataTreeStore(url=input_container_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         new_eocontainer = st.load(input_container_id)
-         # You can now read and use you product
-         new_eocontainer.tree()
-         # you can print the available products in this container
-         for p in new_eocontainer:
-            print(f"Available product: {p}")
+     )
+     new_eocontainer = st.load(input_container_id)
+     # You can now read and use you product
+     print(new_eocontainer)
+     # you can print the available products in this container
+     for p in new_eocontainer:
+        print(f"Available product: {p}")
 
      # Opening an EOProduct written on disk which is part of a container
      input_product_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr', "new_product")
 
-     with EOZarrStore(url=input_product_dir).open(
+     st = EODataTreeStore(url=input_product_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         # name of the folder without .zarr extension
-         new_product = st.load('product_inside_container')
-         # You can now read and use you product
-         new_product.tree()
+     )
+     # name of the folder without .zarr extension
+     new_product = st.load('product_inside_container')
+     # You can now read and use you product
+     new_product
 
 Use an existing processor with your product
 -------------------------------------------

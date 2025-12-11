@@ -149,7 +149,7 @@ eovariable
 EOVariable
 eovariables
 EOVariables
-EOZarrStore
+EODataTreeStore
 ephemeris
 etree
 evolutions

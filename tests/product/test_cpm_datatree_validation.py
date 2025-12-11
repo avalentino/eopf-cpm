@@ -170,7 +170,6 @@ def invalid_product() -> DataTree:
             "type": "Polygon",
         },
         "gsd": "1000",
-        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
         "properties": {
             "datetime": None,
             "start_datetime": "2022-06-14T13:00:43.459284Z",
@@ -188,10 +187,7 @@ def invalid_product() -> DataTree:
             "eopf:instrument_mode": "Earth Observation",
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
-            "processing:version": "1.01",
-            "processing:datetime": "2022-06-14T13:57:37Z",
-            "processing:facility": "ESA S3MPC",
-            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:version": ["truc"],
             "processing:level": "L2",
             "providers": [
                 {"name": "S3MPC", "roles": ["processor"]},
@@ -296,8 +292,8 @@ def test_product_is_invalid(invalid_product, validation_mode):
     found_standard_error = False
     for anom in anoms:
         if (
-            anom.description.find("standard_name") != -1
-            and anom.description.find("invalid") != -1
+                anom.description.find("standard_name") != -1
+                and anom.description.find("invalid") != -1
         ):
             found_standard_error = True
             print(anom)

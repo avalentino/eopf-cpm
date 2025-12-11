@@ -284,11 +284,11 @@ To check that your installation was successful, let's try an eopf-cpm import:
 
        $ python
 
-  - Try to import the :py:class:`~eopf.product.eo_product.EOProduct` class:
+  - Try to import eopf APIs :
 
     .. jupyter-execute::
 
-       from eopf.product import EOProduct
+       import eopf
 
     If this line doesn't generate any error, the library should be well installed.
 

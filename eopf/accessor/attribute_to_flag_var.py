@@ -44,7 +44,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     Accessor that wrap a data format accessor to extract
     attribute and map it to an EOVariable.
 
-    Example: accessor("test.zarr").open(store="eopf.store.ZarrStore",attr_name="")
+    Example: accessor("test.zarr").open(store="eopf.store.EODataTreeStore",attr_name="")
 
     Parameters
     ----------
@@ -96,7 +96,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         mode: OpeningMode | str , optional
             mode to open the store; default to open
         store_cls: str
-            full python path to the store class (ex: eopf.store.EOZarrStore) to use to open the url
+            full python path to the store class (ex: eopf.store.EODataTreeStore) to use to open the url
         attr_name: str
             name of the attribute to convert
         index: any, optional
@@ -284,7 +284,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         chunk_sizes: optional[Chunk]
             chunking to apply
         store_cls: str
-            full python path to the store class (ex: eopf.product.store.EOZarrStore)
+            full python path to the store class (ex: eopf.product.store.datatree_store.EODataTreeStore)
         attr_name: str
             name of the attribute to convert
         index: any, optional

@@ -41,10 +41,8 @@ Breakpoint data writing is delegated to handler functions registered in :py:clas
 List of elements will be treated element by element and dict elements will be treated independently and a "<key>_" prefix will be added on the filename.
 By default CPM provides a default implementation for:
 
-- EOProduct
-- EOGroup
-- EOVariable
-- Xarray.dataArray
+- Xarray.DataArray
+- Xarray.DataDatree
 
 Additional handler can be registered on the fly by using the register_handler() method of :py:class:`~eopf.computing.breakpoint.TypeFunctionWritersDispatcher`
 
@@ -56,12 +54,13 @@ Examples
 .. code-block:: python
 
     from eopf.computing.breakpoint import eopf_breakpoint
+    from xarray import DataTree,DataArray
 
     @eopf_breakpoint("my_function", description="my_function breakpoint", filename_prefix="myfct_")
-    def my_function(eoproduct: EOProduct) -> dict[str,EOProduct]:
-        new_eo_product = EOProduct("new_one")
+    def my_function(eoproduct: DataTreeEOProduct) -> dict[str,DataTree]:
+        new_eo_product = DataTree("new_one")
         new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"]
-        new_eo_product["measurements/an_other_variable"] = EOVariable(data=eoproduct["measurements/orphans/oa10_radiance"])
+        new_eo_product["measurements/an_other_variable"] = DataArray(data=eoproduct["measurements/orphans/oa10_radiance"])
         return {"out":eo_product}
 
 
@@ -73,10 +72,10 @@ Examples
 
     class MyProcessor():
 
-        def run(eoproduct: EOProduct) -> dict[str,EOProduct]:
-            new_eo_product = EOProduct("new_one")
+        def run(eoproduct: DataTree) -> dict[str,DataTree]:
+            new_eo_product = DataTree("new_one")
             brkp_trigger = declare_as_breakpoint(new_eo_product, identifier="my_function", description="my_function breakpoint", filename_prefix="myfct_")
             new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"]
-            new_eo_product["measurements/an_other_variable"] = EOVariable(data=eoproduct["measurements/orphans/oa10_radiance"])
+            new_eo_product["measurements/an_other_variable"] = DataArray(data=eoproduct["measurements/orphans/oa10_radiance"])
             brkp_trigger()
             return {"out":eo_product}

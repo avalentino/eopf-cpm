@@ -99,7 +99,7 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Parameters
         ----------
-        inputs: Mapping[str, EOProduct | EOContainer | DataTree]
+        inputs: Mapping[str, DataTree]
             The product that is going to be re-chunked.
 
         adfs: Mapping[str,AuxiliaryDataFile]

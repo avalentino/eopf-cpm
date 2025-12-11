@@ -22,7 +22,8 @@ EOStore abstract classes
 import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence
+from types import TracebackType
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -79,6 +80,17 @@ class EOAbstractDataTreeStore(ABC):
             )
 
     def __del__(self) -> None:
+        self.close()
+
+    def __enter__(self) -> "EOAbstractDataTreeStore":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
         self.close()
 
     def __delitem__(self, key: str) -> None:  # pragma: no cover

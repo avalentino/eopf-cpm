@@ -31,6 +31,7 @@ from urllib.parse import urlparse
 
 import jsonschema
 from jsonschema import ValidationError
+from jsonschema.validators import validator_for
 from pydantic import BaseModel, Field, PlainSerializer, PrivateAttr, field_serializer, field_validator
 from xarray import DataArray, Dataset, DataTree
 
@@ -69,6 +70,7 @@ MANDATORY_STAC_ATTR = (
 )
 # STAC CONSTANTS
 STAC_ITEM_SCHEMA = "stac_item_schema_v1.1.0.json"
+STAC_VERSION = "1.1.0"
 MANDATORY_STAC_EXTENSIONS = ["eopf-stac-extension"]
 KEYWORD_TO_EXTENSION = {"eopf": "eopf-stac-extension"}
 
@@ -565,6 +567,8 @@ def check_stac_schemas_validity(
         product_stac_dict (dict): stac_discovery metadata of the product
         path_to_stac_data (str): path to STAC standard schema and extensions
     """
+
+    # JSONSCHEMA STORE
     for name, version, url in extensions.values():
         extension_local = AnyPath(path_to_stac_data) / "extensions" / f"{name}_{version}.json"
         if not extension_local.exists():
@@ -602,7 +606,11 @@ def validate_against_jsonschema_file(
         )
         return
     try:
-        jsonschema.validate(attrs_dict, ext)
+        Validator = validator_for(ext)
+        Validator.check_schema(ext)
+        validator = Validator(ext)
+        validator.validate(attrs_dict)
+
     except ValidationError as e:
         append_to_anomalies(
             out_anomalies,

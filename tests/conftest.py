@@ -1375,7 +1375,7 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Finished log and conf setup")
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_context(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,
@@ -1389,7 +1389,7 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_context_processes(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,

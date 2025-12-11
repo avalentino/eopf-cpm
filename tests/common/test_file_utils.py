@@ -130,6 +130,7 @@ def test_any_path_get_s3(url, result):
     local_tmp.rm(recursive=True)
     with pytest.raises(RuntimeError):
         local_path = path_obj.get(recursive=True)
+    EOLocalTemporaryFolder.clear(gc_collect=True)
 
 
 @pytest.mark.unit

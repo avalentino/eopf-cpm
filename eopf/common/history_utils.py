@@ -30,7 +30,6 @@ from eopf.exceptions.errors import (
     ProcessingHistoryError,
     ProcessingHistoryInvalidEntry,
     ProcessingHistoryInvalidLevel,
-    ProcessingHistoryMissingLevels,
 )
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
@@ -139,8 +138,9 @@ def _extend_eop_history(
 
     if new_level is None:
         if len(existing_levels) == 0:
-            raise ProcessingHistoryMissingLevels(f"No level present and no new level defined for EOProduct {eop.name}")
-        level_to_extend = existing_levels[-1]
+            level_to_extend = PROCESSING_HISTORY_UNKNOWN_MARKER
+        else:
+            level_to_extend = existing_levels[-1]
     else:
         level_to_extend = new_level
 
@@ -149,8 +149,11 @@ def _extend_eop_history(
         last_entry_time = force_utc_iso8601(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
     else:
         existing_last_level = existing_levels[-1]
-        last_entry = eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level][-1]
-        last_entry_time = force_utc_iso8601(last_entry[PROCESSING_HISTORY_TIME_FIELD])
+        if len(eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level]) > 0:
+            last_entry = eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level][-1]
+            last_entry_time = force_utc_iso8601(last_entry[PROCESSING_HISTORY_TIME_FIELD])
+        else:
+            last_entry_time = force_utc_iso8601(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
 
     new_entry_time = force_utc_iso8601(new_entry[PROCESSING_HISTORY_TIME_FIELD])
 
@@ -339,9 +342,17 @@ def _update_safe_history(root_eoobj: EOProduct | EOContainer, safe_output: str) 
     None
     """
     if isinstance(root_eoobj, EOProduct):
-        existing_levels = list(root_eoobj.attrs[PROCESSING_HISTORY_ATTR].keys())
-        highest_level = existing_levels[-1]
-        root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1][PROCESSING_HISTORY_OUTPUTS_FIELD] = [safe_output]
+        if PROCESSING_HISTORY_ATTR not in root_eoobj.attrs:
+            root_eoobj.attrs[PROCESSING_HISTORY_ATTR] = {PROCESSING_HISTORY_UNKNOWN_MARKER: []}
+        existing_levels = [level for level in root_eoobj.attrs[PROCESSING_HISTORY_ATTR].keys()]
+        if len(existing_levels) > 0:
+            highest_level = existing_levels[-1]
+            if len(root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level]) > 0:
+                # update the latest entry (before eopf) with the output, as the last output of the SAFE processing
+                # is not present in the manifests
+                root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1][PROCESSING_HISTORY_OUTPUTS_FIELD] = [
+                    safe_output,
+                ]
     if isinstance(root_eoobj, EOContainer):
         for child_path in root_eoobj:
             next_item = root_eoobj[child_path]

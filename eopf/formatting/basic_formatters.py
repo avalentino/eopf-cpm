@@ -377,6 +377,8 @@ class ToCorrectedDateISO8601(EOAbstractSingleValueFormatter):
             When formatting can not be carried out
         """
         try:
+            if xpath_input.startswith("UTC="):
+                xpath_input = xpath_input.lstrip("UTC=")
             if xpath_input and xpath_input[-1] != "Z":
                 return xpath_input + "Z"
             return xpath_input

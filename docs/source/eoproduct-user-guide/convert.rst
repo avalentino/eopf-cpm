@@ -47,7 +47,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode=OpeningMode.CREATE)
+    target_store_config = dict(mode="w")
 
     # Apply conversion
     result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
@@ -74,7 +74,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     folder_to_write = os.path.join(os.getcwd(), 'docs', 'build')
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode=OpeningMode.CREATE)
+    target_store_config = dict(mode="w")
 
     # Apply conversion
     convert(path_to_safe, folder_to_write, target_store_kwargs=target_store_config)
@@ -156,7 +156,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
        "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
    }
    # Add this parameter if you want to overwrite the output of the conversion if it already exists
-   target_store_config = dict(mode=OpeningMode.CREATE)
+   target_store_config = dict(mode="w")
 
    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
    result = convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
@@ -179,7 +179,7 @@ Aside from connection credentials, you can define custom parameters for stores t
 
     # ADD YOUR CUSTOM CONFIGURATION
     target_store_config = dict(
-        mode=OpeningMode.CREATE,
+        mode="w",
         dask_compression='algorithm',
         dask_comp_level='level',
         dask_shuffle='shuffle'

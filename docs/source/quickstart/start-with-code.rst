@@ -146,7 +146,7 @@ Write your new product on disk (zarr format)
 --------------------------------------------
 
 - To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.zarr.EODataTreeStore.open`
-  the path where you want to create your product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`).
+  the path where you want to create your product and the writing mode (from :py:class:`~eopf.common.constants.OpeningMode` that is just a literal enum).
   Use the following snippet to write your product:
 
   .. jupyter-execute::
@@ -167,7 +167,7 @@ Write your new product on disk (zarr format)
     # Edit url with an existing path to make it work
     # Edit the opening mode
     st = EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
-        mode=eopf.common.constants.OpeningMode.CREATE
+        mode="w"
     )
     # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product.zarr
     st.write("new_zarr_product",new_eoproduct)
@@ -191,7 +191,7 @@ Open an existing product
      input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
 
      st = EODataTreeStore(url=input_dir).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
+         mode="r"
      )
      new_eoproduct = st.load(input_product_id)
      # You can now read and use you product
@@ -219,7 +219,7 @@ Open a legacy product
      'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
 
      st = EODataTreeSafeStore(url=path_to_safe).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
+         mode="r"
      )
      safe_eoproduct = st.load()
      # You can now read and use you product
@@ -263,7 +263,7 @@ Write your new product as a container
     # Edit url with an existing path to make it work
     # Edit the opening mode
     st = EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
-        mode=eopf.common.constants.OpeningMode.CREATE
+        mode="w"
     )
     # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
     st.write("new_zarr_container",new_eocontainer)
@@ -288,7 +288,7 @@ Open an existing container
      input_container_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
 
      st = EODataTreeStore(url=input_container_dir).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
+         mode="r"
      )
      new_eocontainer = st.load(input_container_id)
      # You can now read and use you product
@@ -301,7 +301,7 @@ Open an existing container
      input_product_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr', "new_product")
 
      st = EODataTreeStore(url=input_product_dir).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
+         mode="r"
      )
      # name of the folder without .zarr extension
      new_product = st.load('product_inside_container')

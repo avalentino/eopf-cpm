@@ -257,13 +257,13 @@ Let's first create the structure of your new accessor:
             self._root: Optional[Dataset] = None
 
         # docstr-coverage: inherited
-        def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+        def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAccessor":
             """
             Method to open the netcdf dataset contained in the file
 
             Parameters
             ----------
-            mode: OpeningMode.OPEN
+            mode: OpeningMode literal
                 Operattion type on your product
             kwargs:
                 other parameters

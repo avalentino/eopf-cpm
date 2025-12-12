@@ -138,7 +138,7 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       # Edit url with an existing path
       # Edit the opening mode
       with EODataTreeStore(url= PATH_TO_WRITE_PRODUCT).open(
-          mode=eopf.common.constants.OpeningMode.CREATE
+          mode="w"
       ) as st:
           # Actually write the product to the store
           st.write("new_zarr_product", new_eoproduct)

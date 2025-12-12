@@ -36,6 +36,7 @@ from fsspec.implementations.reference import ReferenceFileSystem
 from zarr._storage.store import Store
 from zarr.storage import FSStore
 
+from eopf.common.type_utils import zarr_v3
 from eopf.exceptions import JSONParsingError
 
 PROTOCOL_MARK = "://"
@@ -659,7 +660,8 @@ class AnyPath:
         """
         Convert this path object to a zarr.storage.FSStore encapsulated in LRU store to optimize S3 access
         """
-        return FSStore(self._path, fs=self._fs)
+        if not zarr_v3():
+            return FSStore(self._path, fs=self._fs)
 
     @classmethod
     def cast(cls, url: Any, **kwargs: dict[str, Any]) -> Self:

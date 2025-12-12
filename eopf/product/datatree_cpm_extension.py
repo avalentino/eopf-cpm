@@ -332,7 +332,7 @@ class CPMProductAccessor:
         for node in self.tree.subtree:
             for var_name, var in node.data_vars.items():
                 if "short_name" in var.attrs:
-                    collected[var.attrs["short_name"]] = node.path.rstrip("/") + "/" + var_name
+                    collected[var.attrs["short_name"]] = node.path.rstrip("/") + "/" + str(var_name)
 
         self._short_names = MappingProxyType(collected)
         self._populate_assets_with_shortnames()

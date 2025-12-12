@@ -323,7 +323,7 @@ def check_group_validity(
                 check_variable_validity(
                     da,
                     rel_path=rel_path,
-                    var_name=var_name,
+                    var_name=str(var_name),
                     out_anomalies=out_anomalies,
                     logger=logger,
                 )
@@ -466,11 +466,11 @@ def check_coherent_dimension_product(
             continue
 
         for var_name, dar in node.ds.data_vars.items():
-            _check_duplicate_dims(dar, rel_path, var_name, out_anomalies, logger)
+            _check_duplicate_dims(dar, rel_path, str(var_name), out_anomalies, logger)
             _process_variable_dims(
                 dar,
                 rel_path,
-                var_name,
+                str(var_name),
                 dim_info,
                 out_anomalies,
                 logger,

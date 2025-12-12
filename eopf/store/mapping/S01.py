@@ -193,7 +193,7 @@ def prepare_noise_azimuth(product: DataTree) -> None:
                 ),
             ),
             attrs=noise_azimuth.attrs,
-        )
+        ),
     )
 
 
@@ -289,7 +289,7 @@ def _generate_geolocation_grid(gcp: DataTree) -> List[Dict[str, Any]]:
             geolocation_grid_points[idx].update({str(coord_name): v})
     for var_name, var_values in gcp.data_vars.items():
         for idx, v in enumerate(var_values.values):
-            geolocation_grid_points[idx].update({var_name: v})
+            geolocation_grid_points[idx].update({str(var_name): v})
     return geolocation_grid_points
 
 
@@ -699,8 +699,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                         data_vars={
                             "first_valid_sample": first_valid_sample.data,
                             "last_valid_sample": last_valid_sample.data,
-                        }
-                    )
+                        },
+                    ),
                 )
 
                 for group_name, group in product.quality.items():

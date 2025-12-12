@@ -28,6 +28,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import SHORT_NAME, ZARR_EOV_ATTRS, OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import change_working_dir
 from eopf.exceptions.errors import EOStoreInvalidPathError, StoreNotOpenError
 from eopf.product import EOGroup, EOVariable
 from eopf.product.conveniences import init_product
@@ -194,6 +195,19 @@ def test_load_product_from_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str)
     with EOZarrStore(url=zarr_file).open() as st:
         product = st.load(os.path.splitext(_FILES["zarr"])[0])
         validate_zarr_product_load(product)
+
+
+@pytest.mark.unit
+def test_load_product_from_relative(dask_context, OUTPUT_DIR, zarr_file: str):
+    with change_working_dir(AnyPath(OUTPUT_DIR)):
+        print(os.getcwd())
+        print(AnyPath("./" + _FILES["zarr"]).exists())
+        print(AnyPath("./" + _FILES["zarr"]).ls())
+        print(AnyPath("./" + _FILES["zarr"]).find(".*zgroup"))
+        with EOZarrStore(url="./" + _FILES["zarr"]).open() as st:
+            product = st.load()
+            print(repr(product))
+            validate_zarr_product_load(product)
 
 
 @pytest.mark.unit

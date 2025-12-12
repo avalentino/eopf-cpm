@@ -21,6 +21,7 @@ import dask.config
 import pytest
 import yaml
 from hypothesis import HealthCheck, settings
+from numcodecs import Blosc
 from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration, EOContainer, EOLogging
@@ -33,6 +34,7 @@ from eopf.dask_utils import (
 )
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_product
+from eopf.store.zarr import compressor_cstr, compressor_repr
 
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH,
@@ -55,6 +57,7 @@ TRIGGER_TEMPLATE_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "triggering", "ex
 
 os.environ["EOPF_ROOT"] = os.path.join(PARENT_DATA_PATH, "eopf")
 os.environ["EOPF_CONFIG"] = os.path.join(EMBEDED_TEST_DATA_PATH, "config")
+yaml.add_constructor("!ZarrCompressor", compressor_cstr)
 
 
 def pytest_addoption(parser):
@@ -903,8 +906,8 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
     with open(filepath) as f:
         data = yaml.safe_load(f)
 
-    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
-    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["io"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["io"]["output_products"][0]["path"])
+    data["io"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["io"]["output_products"][1]["path"])
     data["dask_context"] = {
         "cluster_type": "local",
         "cluster_config": {"processes": True, "threads_per_worker": 1},
@@ -1072,22 +1075,25 @@ def FILL_YAML(
     trigger_filename,
     relative=False,
 ):
+    yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
+    yaml.Dumper.add_representer(Blosc, compressor_repr)
+    yaml.SafeDumper.add_representer(Blosc, compressor_repr)
     used_output_dir = os.path.join(OUTPUT_DIR, os.path.splitext(os.path.basename(trigger_filename))[0])
     os.makedirs(used_output_dir, exist_ok=True)
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
 
-    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
+    data["io"]["input_products"][0]["path"] = S2_MSIL2A
     if not relative:
         data["general_configuration"]["dask__export_graphs"] = os.path.join(used_output_dir, "graphs")
-        data["I/O"]["output_products"][0]["path"] = os.path.join(
+        data["io"]["output_products"][0]["path"] = os.path.join(
             used_output_dir,
-            data["I/O"]["output_products"][0]["path"],
+            data["io"]["output_products"][0]["path"],
         )
-        data["I/O"]["output_products"][1]["path"] = os.path.join(
+        data["io"]["output_products"][1]["path"] = os.path.join(
             used_output_dir,
-            data["I/O"]["output_products"][1]["path"],
+            data["io"]["output_products"][1]["path"],
         )
         data["breakpoints"]["folder"] = os.path.join(
             used_output_dir,
@@ -1095,8 +1101,8 @@ def FILL_YAML(
         )
     else:
         data["general_configuration"]["dask__export_graphs"] = os.path.join(".", "graphs")
-        data["I/O"]["output_products"][0]["path"] = os.path.join(".", data["I/O"]["output_products"][0]["path"])
-        data["I/O"]["output_products"][1]["path"] = os.path.join(".", data["I/O"]["output_products"][1]["path"])
+        data["io"]["output_products"][0]["path"] = os.path.join(".", data["io"]["output_products"][0]["path"])
+        data["io"]["output_products"][1]["path"] = os.path.join(".", data["io"]["output_products"][1]["path"])
         data["breakpoints"]["folder"] = os.path.join(
             ".",
             data["breakpoints"]["folder"],
@@ -1185,10 +1191,10 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
         S2_MSIL2A,
         trigger_filename,
     )
-    data["I/O"]["input_products"][0]["path"] = TEST_DATA_PATH
-    data["I/O"]["input_products"][0]["store_params"] = {"regex": "S2*_MSIL2A*.SAFE", "multiplicity": "exactly_one"}
-    data["I/O"]["input_products"][0]["store_type"] = "safe"
-    data["I/O"]["input_products"][0]["type"] = "regex"
+    data["io"]["input_products"][0]["path"] = TEST_DATA_PATH
+    data["io"]["input_products"][0]["store_params"] = {"regex": "S2*_MSIL2A*.SAFE", "multiplicity": "exactly_one"}
+    data["io"]["input_products"][0]["store_type"] = "safe"
+    data["io"]["input_products"][0]["type"] = "regex"
     output_name = os.path.join(used_output_dir, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
@@ -1217,11 +1223,11 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["general_configuration"]["triggering__validate_run"] = True
     data["general_configuration"]["dask__export_graphs"] = os.path.join(used_output_dir, "graphs")
     data["general_configuration"]["triggering__use_default_filename"] = True
-    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
-    data["I/O"]["output_products"][0]["path"] = os.path.join(used_output_dir, data["I/O"]["output_products"][0]["path"])
-    data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
-    data["I/O"]["output_products"][1]["path"] = os.path.join(used_output_dir, data["I/O"]["output_products"][1]["path"])
-    data["I/O"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
+    data["io"]["input_products"][0]["path"] = S2_MSIL2A
+    data["io"]["output_products"][0]["path"] = os.path.join(used_output_dir, data["io"]["output_products"][0]["path"])
+    data["io"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
+    data["io"]["output_products"][1]["path"] = os.path.join(used_output_dir, data["io"]["output_products"][1]["path"])
+    data["io"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["breakpoints"]["folder"] = os.path.join(
         used_output_dir,
         data["breakpoints"]["folder"] + "_datatree",
@@ -1276,18 +1282,18 @@ def TRIGGER_YAML_S3_FILE_FILLED(
         S2_MSIL2A,
         trigger_filename,
     )
-    data["I/O"]["input_products"][0]["path"] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
-    data["I/O"]["input_products"][0]["store_params"] = {"storage_options": S3_CONFIG_REAL}
-    data["I/O"]["input_products"][0]["store_type"] = "zarr"
-    data["I/O"]["output_products"][0][
+    data["io"]["input_products"][0]["path"] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
+    data["io"]["input_products"][0]["store_params"] = {"storage_options": S3_CONFIG_REAL}
+    data["io"]["input_products"][0]["store_type"] = "zarr"
+    data["io"]["output_products"][0][
         "path"
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
     data["breakpoints"]["folder"] = os.path.join(
         used_output_dir,
         data["breakpoints"]["folder"],
     )
-    data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
-    data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
+    data["io"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
+    data["io"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
     output_name = os.path.join(used_output_dir, "triggers3.yaml")
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
@@ -1369,7 +1375,7 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Finished log and conf setup")
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_context(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,
@@ -1383,7 +1389,7 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_context_processes(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,

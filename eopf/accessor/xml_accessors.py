@@ -1116,7 +1116,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
 
-        internal_dict = dict()
+        internal_dict = {}
         for key, value in attributes_dict.items():
             if key == "id":
                 self._parse_id_keys(key, value)
@@ -1159,7 +1159,7 @@ class XMLManifestAccessor(EOAccessor):
             dictionary containing converted values (using get_xpath_results or conversion functions)
         """
         # This function is used to parse an convert each value from attributes dictionary
-        internal_dict = dict()
+        internal_dict = {}
         if self._parsed_xml is None:
             raise AttributeError("Document should be parsed")
         if isinstance(attributes_dict, str):
@@ -1326,21 +1326,20 @@ class XMLManifestAccessor(EOAccessor):
             # If formatter is not defined, just read xpath and return data
             if formatter_name is None or formatter is None:
                 return self._get_single_xml_data(xpath)
-            elif formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
+            if formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
                     ),
                 )
-            elif formatter_name == ToImageSize.name:
+            if formatter_name == ToImageSize.name:
                 return formatter.format(self._get_nc_data(xpath))
-            elif formatter_name == ToS02Adfs.name:
+            if formatter_name == ToS02Adfs.name:
                 xml_node = self._get_single_xml_raw_data("n1:Auxiliary_Data_Info")
                 if isinstance(xml_node, lxml.etree._Element):
                     return formatter.format((xml_node, xpath))
-                else:
-                    return list()
+                return []
             if self._parsed_xml is not None:
                 return formatter.format_stac_mapper(self._parsed_xml, xpath, self._namespaces)
         except Exception as e:
@@ -1540,12 +1539,12 @@ class NDimensionalXPath:
         return self  # type: ignore
 
     def __next__(self) -> lxml.etree._ElementTree:
-        next_idx, next_val = next(self._gen)
+        _, next_val = next(self._gen)
         return next_val
 
     def __len__(self) -> int:
         num_elems = 0
-        for v in self:
+        for _ in self:
             num_elems += 1
         return num_elems
 

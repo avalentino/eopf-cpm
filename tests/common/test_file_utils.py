@@ -31,7 +31,8 @@ from eopf.common.file_utils import (
     load_yaml_file,
     replace_text_in_json,
 )
-from eopf.common.functions_utils import is_serializable
+from eopf.common.functions_utils import change_working_dir, is_serializable
+from eopf.common.temp_utils import EOLocalTemporaryFolder
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -121,9 +122,15 @@ def test_file_exists_s3(url, result):
     ids=["real_file", "real_dir"],
 )
 def test_any_path_get_s3(url, result):
+    EOLocalTemporaryFolder.clear(gc_collect=True)
     path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
     local_path = path_obj.get(recursive=True)
     assert local_path.exists() == result
+    local_tmp: AnyPath = EOLocalTemporaryFolder().get()
+    local_tmp.rm(recursive=True)
+    with pytest.raises(RuntimeError):
+        local_path = path_obj.get(recursive=True)
+    EOLocalTemporaryFolder.clear(gc_collect=True)
 
 
 @pytest.mark.unit
@@ -290,6 +297,15 @@ def test_any_path_find_dot_in_path(EMBEDED_TEST_DATA_FOLDER):
     path_obj = AnyPath(full_path)
 
     assert len(path_obj.find(".*.nc")) != 0
+
+
+@pytest.mark.unit
+def test_any_path_find_relative(EMBEDED_TEST_DATA_FOLDER):
+    with change_working_dir(EMBEDED_TEST_DATA_FOLDER):
+        # Directory
+        full_path = "./" + "OLCI_COG_light"
+        path_obj = AnyPath(full_path)
+        assert len(path_obj.find(".*.nc")) != 0
 
 
 @pytest.mark.unit

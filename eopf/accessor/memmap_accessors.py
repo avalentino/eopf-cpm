@@ -754,7 +754,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
     ) -> "EOAccessor":
         # check mandatory config parameterss
         for p in self.MANDATORY_CONFIG_PARAMS:
-            if p not in kwargs.keys():
+            if p not in kwargs:
                 raise MissingArgumentError(f"Missing configuration parameter: {p}")
 
         # save kwargs for later user
@@ -859,7 +859,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         file_indexed_dat_attrs: Dict[AnyPath, list[DatAttr]] = {}
         for attr in list_dat_attrs:
-            if attr.file_path in file_indexed_dat_attrs.keys():
+            if attr.file_path in file_indexed_dat_attrs:
                 file_indexed_dat_attrs[attr.file_path].append(attr)
             else:
                 file_indexed_dat_attrs[attr.file_path] = [attr]

@@ -119,9 +119,14 @@ def test_load_secrets(clean_conf, SECRET_CONF_FILE):
     assert config.secrets("common") == {
         "key": "key",
         "secret": "<SECRET>",
-        "endpoint_url": "<URL>",
-        "region_name": "<REGION>",
+        "client_kwargs": {
+            "endpoint_url": "<URL>",
+            "region_name": "<REGION>",
+        },
+        "s3_additional_kwargs": {"StorageClass": "EXPRESS_ONEZONE"},
     }
+    assert config.resolve_secret("s3://common/somestuff") == "common"
+    assert config.resolve_secret("s3://somestuff") is None
 
 
 @pytest.mark.unit

@@ -204,7 +204,7 @@ def test_netcdf_accessor_write(OUTPUT_DIR):
             "tmp_data.nc",
         ),
     )
-    netcdf_accessor.open(mode=OpeningMode.CREATE)
+    netcdf_accessor.open(mode="w")
     netcdf_accessor["x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
     netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
     del netcdf_accessor["x_an"]
@@ -263,7 +263,7 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
     )
     # Not supported, should raise an error ?
     with pytest.raises(NotImplementedError):
-        netcdf_accessor.open(mode=OpeningMode.CREATE)
+        netcdf_accessor.open(mode="w")
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
     with pytest.raises(AccessorNotOpenError):
@@ -435,7 +435,7 @@ def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         len(netcdf_accessor)
     with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor = EONetCDFAccessorNCpy("s3:machin.nc")
-        netcdf_accessor.open(mode=OpeningMode.CREATE)
+        netcdf_accessor.open(mode="w")
 
 
 @pytest.mark.unit
@@ -446,7 +446,7 @@ def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
             "tmp_data.nc",
         ),
     )
-    netcdf_accessor.open(mode=OpeningMode.CREATE)
+    netcdf_accessor.open(mode="w")
     netcdf_accessor["x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
     netcdf_accessor["machin/x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
     netcdf_accessor.write_attrs("x_an", {"machin": "truc"})

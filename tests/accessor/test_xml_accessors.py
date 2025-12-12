@@ -37,7 +37,6 @@ from eopf.accessor.xml_accessors import (
     XMLSingleFileAccessor,
 )
 from eopf.common import env_utils
-from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorNotOpenError, MissingArgumentError,
@@ -70,35 +69,35 @@ xml angles accesor tests
     "expected_data, mapping_dict",
     [
         (
-            "truc",
-            {
-                "stac_discovery": {
-                    "type": "Text(Feature)",
-                    "id": "n1:General_Info/Product_Info/PRODUCT_URI",
-                    "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/"
-                    "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
-                    "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/"
-                    "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
-                    "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',"
-                    "  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
-                    "properties": {
-                        "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name()," " '_TIME')])",
-                        "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/" "SENSING_ORBIT_NUMBER)",
+                "truc",
+                {
+                    "stac_discovery": {
+                        "type": "Text(Feature)",
+                        "id": "n1:General_Info/Product_Info/PRODUCT_URI",
+                        "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/"
+                                    "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
+                        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/"
+                                "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
+                        "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',"
+                                "  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                        "properties": {
+                            "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name()," " '_TIME')])",
+                            "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/" "SENSING_ORBIT_NUMBER)",
+                        },
+                        "proj:shape": [
+                            "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
+                            "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)",
+                        ],
                     },
-                    "proj:shape": [
-                        "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
-                        "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)",
-                    ],
                 },
-            },
         ),
     ],
 )
 def test_xml_manifest(
-    mapping,
-    expected_data,
-    mapping_dict,
-    EMBEDED_TEST_DATA_FOLDER,
+        mapping,
+        expected_data,
+        mapping_dict,
+        EMBEDED_TEST_DATA_FOLDER,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -122,43 +121,43 @@ def test_xml_manifest(
     "array_size, expected_data, xpath, is_group, is_var",
     [
         (
-            (23, 23),
-            numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
-            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-            False,
-            False,
+                (23, 23),
+                numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
+                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
+                False,
+                False,
         ),
         (
-            (23, 23),
-            numpy.full((23, 23), 1.23, dtype=float),
-            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
-            False,
-            False,
+                (23, 23),
+                numpy.full((23, 23), 1.23, dtype=float),
+                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+                False,
+                False,
         ),
         (
-            (2,),
-            numpy.array(["b00", "b01"]),
-            "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
-            False,
-            False,
+                (2,),
+                numpy.array(["b00", "b01"]),
+                "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+                False,
+                False,
         ),
         (
-            (2, 2, 23, 23),
-            numpy.full((2, 2, 23, 23), 1.23, dtype=float),
-            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
-            False,
-            False,
+                (2, 2, 23, 23),
+                numpy.full((2, 2, 23, 23), 1.23, dtype=float),
+                "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+                False,
+                False,
         ),
     ],
 )
 def test_xml_angles_accessor(
-    EMBEDED_TEST_DATA_FOLDER,
-    mapping,
-    array_size,
-    expected_data,
-    xpath,
-    is_group: bool,
-    is_var: bool,
+        EMBEDED_TEST_DATA_FOLDER,
+        mapping,
+        array_size,
+        expected_data,
+        xpath,
+        is_group: bool,
+        is_var: bool,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -206,42 +205,42 @@ def test_xml_angles_accessor(
     "array_size, expected_data, xpath, is_group, is_var",
     [
         (
-            (23, 23),
-            numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
-            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-            False,
-            False,
+                (23, 23),
+                numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
+                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
+                False,
+                False,
         ),
         (
-            (23, 23),
-            numpy.full((23, 23), 1.23, dtype=float),
-            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
-            False,
-            False,
+                (23, 23),
+                numpy.full((23, 23), 1.23, dtype=float),
+                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+                False,
+                False,
         ),
         (
-            (2,),
-            numpy.array(["b00", "b01"]),
-            "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
-            False,
-            False,
+                (2,),
+                numpy.array(["b00", "b01"]),
+                "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+                False,
+                False,
         ),
         (
-            (2, 2, 23, 23),
-            numpy.full((2, 2, 23, 23), 1.23, dtype=float),
-            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
-            False,
-            False,
+                (2, 2, 23, 23),
+                numpy.full((2, 2, 23, 23), 1.23, dtype=float),
+                "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+                False,
+                False,
         ),
     ],
 )
 def test_xml_angles_accessor_s3(
-    mapping,
-    array_size,
-    expected_data,
-    xpath,
-    is_group: bool,
-    is_var: bool,
+        mapping,
+        array_size,
+        expected_data,
+        xpath,
+        is_group: bool,
+        is_var: bool,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -293,7 +292,7 @@ def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
     config = {"namespace": map_config["xml_mapping"]["namespace"]}
     accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
 
-    with pytest.raises(ValueError):
+    with pytest.raises(NotImplementedError):
         accessor.open(mode="wrong_mode")
         assert True
 
@@ -346,7 +345,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
     with pytest.raises(MissingArgumentError):
         tp_accessor.open()
     # No effects
-    tp_accessor.open(mode=OpeningMode.CREATE)
+    tp_accessor.open(mode="w")
     with pytest.raises(AccessorNotOpenError):
         tp_accessor.is_group("")
     with pytest.raises(AccessorNotOpenError):
@@ -439,7 +438,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
 
         assert manifest_accessor.is_group("")
         assert not manifest_accessor.is_variable("")
-    with pytest.raises(ValueError):
+    with pytest.raises(NotImplementedError):
         manifest_accessor.open(mode="wrong_mode")
 
 
@@ -497,12 +496,12 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
     manifest = XMLManifestAccessor(output_file)
     with env_utils.env_context_eopf():
         with open_accessor(
-            manifest,
-            mode=OpeningMode.CREATE,
-            path_template={
-                "template_folder": EMBEDED_TEST_DATA_FOLDER,
-                "template_name": "xml_manifest_template.xml",
-            },
+                manifest,
+                mode="w",
+                path_template={
+                    "template_folder": EMBEDED_TEST_DATA_FOLDER,
+                    "template_name": "xml_manifest_template.xml",
+                },
         ):
             manifest[""] = DataArray(
                 name="test",
@@ -542,52 +541,52 @@ xml multiple files tests
     "xpath, source_order, target_type, result",
     [
         (
-            "adsHeader/polarisation",
-            ["hh", "hv", "vv", "vh"],
-            {"name": "int32", "enumeration": {"HH": 0, "HV": 1, "VV": 2, "VH": 3}, "default_value": -1},
-            [2, 2, 2, 3, 3, 3],
+                "adsHeader/polarisation",
+                ["hh", "hv", "vv", "vh"],
+                {"name": "int32", "enumeration": {"HH": 0, "HV": 1, "VV": 2, "VH": 3}, "default_value": -1},
+                [2, 2, 2, 3, 3, 3],
         ),
         (
-            "adsHeader/startTime",
-            ["hh", "hv", "vv", "vh"],
-            {"name": "datetime64[us]", "default_value": 0},
-            numpy.array(
-                [
-                    "2022-06-15T16:24:10.346655",
-                    "2022-06-15T16:24:11.279878",
-                    "2022-06-15T16:24:09.473044",
-                    "2022-06-15T16:24:10.346655",
-                    "2022-06-15T16:24:11.279878",
-                    "2022-06-15T16:24:09.473044",
-                ],
-                dtype="datetime64[us]",
-            ),
+                "adsHeader/startTime",
+                ["hh", "hv", "vv", "vh"],
+                {"name": "datetime64[us]", "default_value": 0},
+                numpy.array(
+                    [
+                        "2022-06-15T16:24:10.346655",
+                        "2022-06-15T16:24:11.279878",
+                        "2022-06-15T16:24:09.473044",
+                        "2022-06-15T16:24:10.346655",
+                        "2022-06-15T16:24:11.279878",
+                        "2022-06-15T16:24:09.473044",
+                    ],
+                    dtype="datetime64[us]",
+                ),
         ),
         (
-            "adsHeader/startTime",
-            ["hh", "hv", "vv", "vh"],
-            {"name": "datetime64[us]", "default_value": 0},
-            numpy.array(
-                [
-                    "2022-06-15T16:24:10.346655",
-                    "2022-06-15T16:24:11.279878",
-                    "2022-06-15T16:24:09.473044",
-                    "2022-06-15T16:24:10.346655",
-                    "2022-06-15T16:24:11.279878",
-                    "2022-06-15T16:24:09.473044",
-                ],
-                dtype="datetime64[us]",
-            ),
+                "adsHeader/startTime",
+                ["hh", "hv", "vv", "vh"],
+                {"name": "datetime64[us]", "default_value": 0},
+                numpy.array(
+                    [
+                        "2022-06-15T16:24:10.346655",
+                        "2022-06-15T16:24:11.279878",
+                        "2022-06-15T16:24:09.473044",
+                        "2022-06-15T16:24:10.346655",
+                        "2022-06-15T16:24:11.279878",
+                        "2022-06-15T16:24:09.473044",
+                    ],
+                    dtype="datetime64[us]",
+                ),
         ),
     ],
 )
 def test_xml_multi_files_accessor(EMBEDED_TEST_DATA_FOLDER, xpath, source_order, target_type, result):
     accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
     with open_accessor(
-        accessor,
-        mode=OpeningMode.OPEN,
-        source_order=source_order,
-        target_type=target_type,
+            accessor,
+            mode="r",
+            source_order=source_order,
+            target_type=target_type,
     ):
         with pytest.raises(NotImplementedError):
             accessor.write_attrs("", {})
@@ -608,10 +607,10 @@ def test_xml_multi_files_error_cases(EMBEDED_TEST_DATA_FOLDER):
         accessor = XMLMultipleFilesAccessor("")
     with pytest.raises(NotImplementedError):
         accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
-        accessor.open(mode=OpeningMode.CREATE)
+        accessor.open(mode="w")
     with pytest.raises(TypeError):
         accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
-        accessor.open(mode=OpeningMode.OPEN)
+        accessor.open(mode="r")
 
 
 @pytest.mark.unit
@@ -620,14 +619,14 @@ def test_xml_multi_files_error_cases(EMBEDED_TEST_DATA_FOLDER):
     [
         ("dopplerCentroid/dcEstimateList/dcEstimate#dataDcPolynomial", {"name": "float32", "default_value": "NaN"}),
         (
-            "dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsErrorAboveThreshold",
-            {"name": "bool", "default_value": False},
+                "dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsErrorAboveThreshold",
+                {"name": "bool", "default_value": False},
         ),
     ],
 )
 def test_xml_single_file(xpath, target_type, EMBEDED_TEST_DATA_FOLDER):
     accessor = XMLSingleFileAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*001.xml"))
-    with open_accessor(accessor, mode=OpeningMode.OPEN, target_type=target_type):
+    with open_accessor(accessor, mode="r", target_type=target_type):
         data = accessor[xpath]
         assert data is not None
         assert not accessor.is_group(xpath)
@@ -640,34 +639,34 @@ def test_xml_single_file(xpath, target_type, EMBEDED_TEST_DATA_FOLDER):
     "xpath, accessor_type, shape, expected",
     [
         (
-            "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
-            XMLMeanIncidenceAnglesAccessorS02,
-            (13, 2),
-            "7.77617758568857",
+                "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
+                XMLMeanIncidenceAnglesAccessorS02,
+                (13, 2),
+                "7.77617758568857",
         ),
         (
-            "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-            XMLMeanSunAnglesAccessorS02,
-            (2,),
-            "30.5600517112155",
+                "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+                XMLMeanSunAnglesAccessorS02,
+                (2,),
+                "30.5600517112155",
         ),
         (
-            "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-            XMLAngleNamesAccessorS02,
-            (2,),
-            "zenith",
+                "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+                XMLAngleNamesAccessorS02,
+                (2,),
+                "zenith",
         ),
         (
-            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
-            XMLAnglesAccessorS02,
-            (2, 23, 23),
-            "31.2484",
+                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
+                XMLAnglesAccessorS02,
+                (2, 23, 23),
+                "31.2484",
         ),
         (
-            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
-            XMLIncidenceAnglesAccessorS02,
-            (13, 5, 2, 23, 23),
-            "NaN",
+                "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
+                XMLIncidenceAnglesAccessorS02,
+                (13, 5, 2, 23, 23),
+                "NaN",
         ),
     ],
 )
@@ -683,9 +682,9 @@ def test_xml_angles_s02(mapping, xpath, accessor_type, shape, expected, EMBEDED_
     }
 
     with open_accessor(
-        accessor,
-        mode=OpeningMode.OPEN,
-        **config,
+            accessor,
+            mode="r",
+            **config,
     ):
         data = accessor[xpath]
         assert data is not None
@@ -737,7 +736,7 @@ def test_xmltp_accessor_error_branches(EMBEDED_TEST_DATA_FOLDER, S02MSIL1C_MAPPI
         tp.open()
     # proper open, but wrong dimension in _get_tie_points_data
     tp.open(
-        mode=OpeningMode.OPEN,
+        mode="r",
         namespace=map_conf["xml_mapping"]["namespace"],
         step_path=map_conf["xml_mapping"]["xmltp_angles"]["step_x_angle"],
         values_path=map_conf["xml_mapping"]["xmltp_angles"]["angle_values"],
@@ -754,13 +753,13 @@ def test_xml_manifest_open_and_translate_errors(EMBEDED_TEST_DATA_FOLDER):
     m = XMLManifestAccessor(manifest_file)
     # missing mapping
     with pytest.raises(MissingArgumentError):
-        m.open(mode=OpeningMode.OPEN, namespaces={})
+        m.open(mode="r", namespaces={})
     # wrong mode string triggers OpeningMode.cast -> ValueError
-    with pytest.raises(ValueError):
+    with pytest.raises(NotImplementedError):
         m.open(mode="WRONGMODE", namespaces={}, mapping={})
     # open with empty mapping so we can test translate without parsing
     m = XMLManifestAccessor(manifest_file)
-    m.open(mode=OpeningMode.OPEN, namespaces={}, mapping={})
+    m.open(mode="r", namespaces={}, mapping={})
     with pytest.raises(AttributeError):
         m._translate_attributes({"a": "b"})
 
@@ -771,13 +770,13 @@ def test_decode_function_from_target_type_not_implemented_with_real_xml(EMBEDED_
     file_path = f"{EMBEDED_TEST_DATA_FOLDER}/MTD_TL.xml"
     # Single file accessor
     sfa = XMLSingleFileAccessor(file_path)
-    sfa.open(mode=OpeningMode.OPEN, target_type={"name": "unknown", "default_value": 0})
+    sfa.open(mode="r", target_type={"name": "unknown", "default_value": 0})
     with pytest.raises(NotImplementedError):
         sfa._decode_function_from_target_type()
     # Multiple files accessor
     mfa = XMLMultipleFilesAccessor(file_path)
     mfa.open(
-        mode=OpeningMode.OPEN,
+        mode="r",
         source_order=["MTD_TL"],
         target_type={"name": "unknown", "default_value": 0},
     )
@@ -789,7 +788,7 @@ def test_decode_function_from_target_type_not_implemented_with_real_xml(EMBEDED_
 def test_singlefile_get_data_keyerror_with_real_xml(EMBEDED_TEST_DATA_FOLDER):
     file_path = f"{EMBEDED_TEST_DATA_FOLDER}/MTD_TL.xml"
     sfa = XMLSingleFileAccessor(file_path)
-    sfa.open(mode=OpeningMode.OPEN, target_type={"name": "int32", "default_value": 0})
+    sfa.open(mode="r", target_type={"name": "int32", "default_value": 0})
     with pytest.raises(KeyError):
         sfa.get_data("non_existing_xpath")
 
@@ -799,10 +798,10 @@ def test_angles_s02_and_incidence_s02_keyerrors(EMBEDED_TEST_DATA_FOLDER):
     """Check that S2 angle accessors raise KeyError for bad xpath using the S2 test xml."""
     s2_file = f"{EMBEDED_TEST_DATA_FOLDER}/S2B_MSIL1C_MTD_TL.xml"
     a = XMLAnglesAccessorS02(s2_file)
-    a.open(mode=OpeningMode.OPEN, namespace={})
+    a.open(mode="r", namespace={})
     with pytest.raises(KeyError):
         a["bad_xpath"]
     i = XMLIncidenceAnglesAccessorS02(s2_file)
-    i.open(mode=OpeningMode.OPEN, namespace={})
+    i.open(mode="r", namespace={})
     with pytest.raises(KeyError):
         i["bad_xpath"]

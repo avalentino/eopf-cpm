@@ -64,7 +64,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -72,7 +72,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store; default to open
         chunk_sizes: Chunk
             Chunk sizes along each dimension

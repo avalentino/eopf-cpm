@@ -78,7 +78,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
         store_cls: str = "",
@@ -93,7 +93,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         ----------
         chunk_sizes: Optional[Chunk]
             Set the chunking of the output data
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store; default to open
         store_cls: str
             full python path to the store class (ex: eopf.store.EODataTreeStore) to use to open the url
@@ -265,7 +265,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
         store_cls: str = "",
@@ -279,7 +279,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store, default to OPEN
         chunk_sizes: optional[Chunk]
             chunking to apply

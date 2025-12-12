@@ -931,12 +931,12 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         Sequence[OpeningMode]
         """
         return [
-            OpeningMode.OPEN,
+            "r",
         ]
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         **kwargs: Any,
     ) -> "EOAbstractDataTreeStore":
         """
@@ -944,7 +944,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
 
         Parameters
         ----------
-        mode: OpeningMode | str
+        mode: OpeningMode
             opening mode of the store, default to open
         mapping_manager: Optional[type[EOPFAbstractMappingManager]]
             manager used to acquire mapping
@@ -961,7 +961,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         EOAbstractDataTreeStore
         """
         super().open(mode=mode, **kwargs)
-        if self._mode == OpeningMode.OPEN:
+        if self._mode == "r":
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")
 
@@ -1000,7 +1000,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
 
         return self
 
-    def _handle_special_cases(self, mode: OpeningMode | str = OpeningMode.OPEN) -> None:
+    def _handle_special_cases(self, mode: OpeningMode = "r") -> None:
         """
         Handles special opening cases
         Returns
@@ -1010,7 +1010,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
 
         # S02 products are known not to be able to run from S3 filesystem
         s02_pattern = r".*S2[A-D]_MSI.*"
-        if mode == OpeningMode.OPEN and match(s02_pattern, self.url.path):
+        if mode == "r" and match(s02_pattern, self.url.path):
             # not all accessors are able to read from s3 storage, i.e., s02 rasterio
             # thus we download the product in a local tmp
             if not self.url.islocal():
@@ -1266,7 +1266,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
 
         if not self.is_open():
             open_kwargs = kwargs.get("open_kwargs", {})
-            self.open(mode=OpeningMode.OPEN, **open_kwargs)
+            self.open(mode="r", **open_kwargs)
 
         # if the EOProduct has already been loaded
         if self._is_loaded is True and self._root is not None:

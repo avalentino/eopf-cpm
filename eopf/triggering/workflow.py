@@ -718,7 +718,7 @@ class EOProcessorWorkFlow:
                 type=PathType.Folder,
                 store_type="zarr",
                 path=EOTemporaryFolder().get_uuid_subfolder(),
-                opening_mode=OpeningMode.CREATE,
+                opening_mode="w",
                 apply_eoqc=False,
             )
         else:

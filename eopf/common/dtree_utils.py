@@ -204,8 +204,8 @@ def datatree_write_accepted_mode() -> Sequence[OpeningMode]:
     Sequence[OpeningMode]
     """
     return [
-        OpeningMode.CREATE,
-        OpeningMode.CREATE_NO_OVERWRITE,
-        OpeningMode.UPDATE,
-        OpeningMode.APPEND,
+        "w",
+        "w-",
+        "r+",
+        "a",
     ]

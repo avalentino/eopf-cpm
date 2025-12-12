@@ -88,7 +88,7 @@ class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):  # 
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -154,7 +154,7 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -294,7 +294,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -796,7 +796,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -814,8 +814,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         - 'values_path' : subpath to get the actual values
         - 'namespaces' : namespaces to apply to the xml etree
         """
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             try:
                 self._xmltp_step = kwargs["step_path"]  # replace Any with actual type (typing issue)
                 self._xmltp_value = kwargs["values_path"]
@@ -945,7 +944,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -962,8 +961,7 @@ class XMLManifestAccessor(EOAccessor):
             'mapping' : dict of data mapping with attrs_name:[formatter]xpath format
         """
         self.LOGGER.debug(f"Opening file {self.url}")
-        mode = OpeningMode.cast(mode)
-        if mode in [OpeningMode.CREATE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if mode in ["w", "r+", "a"]:
             try:
                 pattern_infos = kwargs["path_template"]
             except KeyError as e:
@@ -975,7 +973,7 @@ class XMLManifestAccessor(EOAccessor):
             )
             super().open(mode=mode, chunk_sizes=chunk_sizes)
             return self
-        if mode != OpeningMode.OPEN:
+        if mode != "r":
             raise NotImplementedError()
         # get configuration parameters
         try:

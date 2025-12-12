@@ -61,9 +61,9 @@ class EmptyTestStore(EOAbstractDataTreeStore):
 
     def allowed_mode(cls) -> Sequence[OpeningMode]:
         return [
-            OpeningMode.OPEN,
-            OpeningMode.CREATE,
-            OpeningMode.CREATE_NO_OVERWRITE,
-            OpeningMode.UPDATE,
-            OpeningMode.APPEND,
+            "r",
+            "w",
+            "w-",
+            "r+",
+            "a",
         ]

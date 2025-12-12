@@ -38,7 +38,7 @@
 #     Unit test for reading a basic local COG "OLCI_COG.cog"
 #     """
 #     store = EOCogStore(osp.join(TEST_DATA_PATH, "OLCI_COG.cog"))
-#     store.open(mode=OpeningMode.OPEN)
+#     store.open(mode="r")
 
 #     # is_group
 #     assert store.is_group("conditions")
@@ -74,7 +74,7 @@
 # def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
 #     cog = store_cls(_FILES["cog"])
 #     with pytest.raises(ValueError):
-#         cog.open(mode=OpeningMode.UPDATE)
+#         cog.open(mode="r+")
 
 #     data_val = np.zeros((8, 8))
 #     complex_data_val = [[[1, 2, 3], [3, 4, 5], [6, 7, 8]], [[1, 2, 3], [3, 4, 5], [6, 7, 8]]]
@@ -102,9 +102,9 @@
 #                 cog["anything"] = "something"
 
 #     with pytest.raises(NotImplementedError):
-#         cog.open(mode=OpeningMode.OPEN)
+#         cog.open(mode="r")
 #         cog.write_attrs("", {})
-#         cog.open(mode=OpeningMode.CREATE)
+#         cog.open(mode="w")
 #         cog.is_group("some_group")
 
 #     # Check that methods doesn't work after store was closed.
@@ -126,25 +126,25 @@
 #     # Test setitem
 
 #     # Try to register_requested_parameter an item when item type is not EOV, EOG, DataArray
-#     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.CREATE):
+#     with pytest.raises(NotImplementedError), cog_store.open(mode="w"):
 #         cog_store["name"] = "incorrect_data_type"
 
-#     with cog_store.open(mode=OpeningMode.CREATE):
+#     with cog_store.open(mode="w"):
 #         cog_store["empty_group"] = EOGroup("empty_group")
 #         assert os.path.isdir(os.path.join(target_dir, "empty_group"))
 #     # Try to register_requested_parameter an item when open mode is reading
-#     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.OPEN):
+#     with pytest.raises(NotImplementedError), cog_store.open(mode="r"):
 #         cog_store["name"] = EOVariable("name", data=[])
-#     with cog_store.open(mode=OpeningMode.OPEN):
+#     with cog_store.open(mode="r"):
 #         assert cog_store.is_group("empty_group")
 #     # Set EOV with data, open in write mode and use setitem to write them
-#     with cog_store.open(mode=OpeningMode.CREATE):
+#     with cog_store.open(mode="w"):
 #         a_var, a_data = "a", EOVariable(data=[1, 2, 3])
 #         b_var, b_data = "b", EOVariable(data=[4, 5, 6])
 #         c_var, c_data = "c", EOVariable(data=[7, 8, 9])
 #         cog_store["full_group"] = EOGroup("full_group", variables={a_var: a_data, b_var: b_data, c_var: c_data})
 
-#     with cog_store.open(mode=OpeningMode.OPEN):
+#     with cog_store.open(mode="r"):
 #         assert os.path.isdir(os.path.join(target_dir, "full_group"))
 #         assert cog_store.is_group("full_group")
 #         # Check if variables are written as netcdf files on disk, and stored EOVariable(s)
@@ -205,11 +205,11 @@
 
 #     # Test getitem
 #     # Try to get an item when mode is register_requested_parameter to write
-#     with cog_store.open(mode=OpeningMode.CREATE), pytest.raises(NotImplementedError):
+#     with cog_store.open(mode="w"), pytest.raises(NotImplementedError):
 #         cog_store[""]  # noqa
 
 #     # Test if returned output of getitem is EOGroup or EOVariable
-#     with cog_store.open(mode=OpeningMode.OPEN):
+#     with cog_store.open(mode="r"):
 #         assert isinstance(cog_store[""], EOGroup)
 #         assert isinstance(cog_store["conditions/geometry/altitude"], EOVariable)
 
@@ -230,8 +230,8 @@
 #             [idx for idx in cog_store.iter("some_incorrect_path")]  # noqa
 
 #     # Test len, when store is opened in writing mode
-#     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.CREATE):
+#     with pytest.raises(NotImplementedError), cog_store.open(mode="w"):
 #         len(cog_store)  # noqa
 
-#     with cog_store.open(mode=OpeningMode.OPEN):
+#     with cog_store.open(mode="r"):
 #         assert len(cog_store) == len(expected_top_level_groups)

@@ -112,7 +112,7 @@ class MemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -120,7 +120,7 @@ class MemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str, optional
+        mode: OpeningMode, optional
             mode to open the file, default OPEN
         chunk_sizes: Chunk
             Chunk sizes along each dimension to be applied
@@ -153,14 +153,13 @@ class MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN and not self.url.isfile():
+        if mode == "r" and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode, chunk_sizes=chunk_sizes)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE]:
+        elif mode in ["w"]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -322,7 +321,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -347,17 +346,16 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        mode = OpeningMode.cast(mode)
-        if len(self._urls) == 0 and mode == OpeningMode.OPEN:
+        if len(self._urls) == 0 and mode == "r":
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         for url in self._urls:
-            if mode == OpeningMode.OPEN and not url.isfile():
+            if mode == "r" and not url.isfile():
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
         super().open(mode=mode, chunk_sizes=chunk_sizes)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE]:
+        elif mode in ["w"]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -501,7 +499,7 @@ class FixedMemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -510,7 +508,7 @@ class FixedMemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store; default to open
         chunk_sizes
         kwargs
@@ -527,13 +525,13 @@ class FixedMemMapAccessor(EOAccessor):
 
         if self._status == AccessorStatus.OPEN:
             return self
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN and not self.url.isfile():
+
+        if mode == "r" and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE]:
+        elif mode in ["w"]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -736,7 +734,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":

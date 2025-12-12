@@ -28,8 +28,7 @@ from xarray import DataArray, DataTree
 from eopf import EODataTreeSafeStore
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY, SHORT_NAME,
-    ZARR_EOV_ATTRS, OpeningMode,
-)
+    ZARR_EOV_ATTRS, )
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import change_working_dir
 from eopf.exceptions.errors import EOStoreInvalidPathError, StoreNotOpenError
@@ -152,7 +151,7 @@ def zarr_file(OUTPUT_DIR: str):
 def zarr_container_written_on_disk(OUTPUT_DIR: str):
     file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
     st: EOAbstractDataTreeStore = EODataTreeStore(url=file_name).open(
-        mode=OpeningMode.CREATE,
+        mode="w",
     )
     container = DataTree(name="test")
     container.cpm.product_kind = EOCONTAINER_CATEGORY
@@ -223,7 +222,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 # TODO: to be reimplemented as it is not that easy in xarray
 # @pytest.mark.unit
 # def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
-#     st = EODataTreeStore(url=zarr_file).open(mode=OpeningMode.UPDATE)
+#     st = EODataTreeStore(url=zarr_file).open(mode="r+")
 #     # write a single variable
 #     #st.write(key= value=DataArray(name="a_coord", data=[1, 2, 3], dims=["columns"]), zarr_group="coordinates")
 #     # write a group which already exists
@@ -251,7 +250,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #     def worker_step(zarr_file: str, idx: int):
 #         # set delayed_writing to False
 #         with EODataTreeStore(url=zarr_file).open(
-#                 mode=OpeningMode.UPDATE, delayed_writing=False
+#                 mode="r+", delayed_writing=False
 #         ) as st:
 #             st[f"new_group/var_{idx}"] = DataArray(
 #                 data=[idx, idx, idx], dims=["columns"]
@@ -271,7 +270,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #         res.release()
 #
 #     st = EODataTreeStore(url=zarr_file).open(
-#         mode=OpeningMode.UPDATE, delayed_writing=True
+#         mode="r+", delayed_writing=True
 #     )
 #     # set delayed writing to True, add another group with several variables
 #     grp = DataTree(name="test")
@@ -307,7 +306,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #     eop = in_store.load()
 #
 #     # only for initialization
-#     with EODataTreeStore(url).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+#     with EODataTreeStore(url).open(mode="w") as st:
 #         st["test_update_product_from_remote_workers"] = eop
 #
 #     in_store.close()
@@ -322,7 +321,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #     data_da = data_array.chunk({"rows": 2})
 #     chunked_var = DataArray(data=data_da, dims=["rows", "columns"])
 #
-#     with EODataTreeStore(url=remote_zarr_path).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
+#     with EODataTreeStore(url=remote_zarr_path).open(mode="r+", delayed_writing=True) as st:
 #         st["measurement/chunked_var"] = chunked_var
 #
 #     # check the written zarr
@@ -335,7 +334,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 # TODO: to be reimplemented as it is not that easy in xarray to update a group
 # @pytest.mark.unit
 # def test_append_product_from_zarr(OUTPUT_DIR, zarr_file: str):
-#     st = EODataTreeStore(url=zarr_file).open(mode=OpeningMode.APPEND)
+#     st = EODataTreeStore(url=zarr_file).open(mode="a")
 #     # write a new chunk of data
 #     st.write("coordinates/grid/radiance", DataArray(
 #         data=np.ones((2, 3)), dims=["rows", "columns"]
@@ -382,7 +381,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #     data_da = data_array.chunk({"rows": 2})
 #     sec_chunked_var = DataArray(data=data_da, dims=["time", "rows", "columns"])
 #
-#     st = EODataTreeStore(url=zarr_file).open(mode=OpeningMode.APPEND)
+#     st = EODataTreeStore(url=zarr_file).open(mode="a")
 #     # write a first chunk of data
 #     st.write("measurements/grid/reflectance", chunked_var)
 #     # write an other chunk of data
@@ -406,7 +405,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #     data_da = data_array.chunk({"rows": 3})
 #     ter_chunked_var = DataArray(data=data_da, dims=["time", "rows", "columns"])
 #
-#     st = EODataTreeStore(url=zarr_file).open(mode=OpeningMode.APPEND)
+#     st = EODataTreeStore(url=zarr_file).open(mode="a")
 #     # write new chunk of data with different chunking
 #     with pytest.raises(ValueError):
 #         st.write("measurements/grid/reflectance", ter_chunked_var)
@@ -414,7 +413,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 #
 # @pytest.mark.unit
 # def test_append_product_from_zarr_new_var(OUTPUT_DIR, zarr_file: str):
-#     st = EODataTreeStore(url=zarr_file).open(mode=OpeningMode.APPEND)
+#     st = EODataTreeStore(url=zarr_file).open(mode="a")
 #     # write a new variable
 #     st.write("coordinates/a_coord", DataArray(data=[1, 2, 3], dims=["columns"]))
 #
@@ -444,7 +443,7 @@ def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: 
 
 @pytest.mark.unit
 def test_load_container_from_zarr_2(
-    dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR,
+        dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR,
 ):
     zarr_container_path = AnyPath.cast(OUTPUT_DIR) / _FILES["zarrcontainer"]
     print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
@@ -483,7 +482,7 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
     product.cpm.short_names = ref_short_names
 
     out_name = "test_write_custom_product.zarr"
-    st = EODataTreeStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE)
+    st = EODataTreeStore(url=OUTPUT_DIR).open(mode="w")
     st.write(out_name, product)
 
     ds = zarr.open(os.path.join(OUTPUT_DIR, out_name))
@@ -507,17 +506,17 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
     "store, path, open_kwargs",
     [
         (
-            EODataTreeStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/test_zarr_container.zarr",
-            S3_CONFIG_REAL,
+                EODataTreeStore,
+                f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/test_zarr_container.zarr",
+                S3_CONFIG_REAL,
         ),
     ],
 )
 def test_read_container_s3(
-    dask_context,
-    store: Type[EOAbstractDataTreeStore],
-    path: str,
-    open_kwargs: dict[str, Any],
+        dask_context,
+        store: Type[EOAbstractDataTreeStore],
+        path: str,
+        open_kwargs: dict[str, Any],
 ):
     print(f"Opening : {path}")
     url = AnyPath(path, **dict(open_kwargs))
@@ -622,17 +621,17 @@ def validate_zarr_product_load(product: DataTree):
     [
         # (EODataTreeStore, _FILES["notfound"] + ".zarr"),
         (
-            EODataTreeStore,
-            "zip::olci_zarr_test_nothere.zarr.zip",
+                EODataTreeStore,
+                "zip::olci_zarr_test_nothere.zarr.zip",
         ),
         (
-            EODataTreeStore,
-            "olci_zarr_test_nothere.zarr",
+                EODataTreeStore,
+                "olci_zarr_test_nothere.zarr",
         ),
         (
-            EODataTreeSafeStore,
-            "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
-            "02_0179_053_179_2520_LN1_O_NT_002_nothere.SAFE.zip",
+                EODataTreeSafeStore,
+                "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
+                "02_0179_053_179_2520_LN1_O_NT_002_nothere.SAFE.zip",
         ),
     ],
 )
@@ -750,17 +749,17 @@ _FORMAT = {
     "store, path, open_kwargs",
     [
         (
-            EODataTreeStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
-            S3_CONFIG_REAL,
+                EODataTreeStore,
+                f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
+                S3_CONFIG_REAL,
         ),
     ],
 )
 def test_read_real_s3(
-    dask_context,
-    store: Type[EOAbstractDataTreeStore],
-    path: str,
-    open_kwargs: dict[str, Any],
+        dask_context,
+        store: Type[EOAbstractDataTreeStore],
+        path: str,
+        open_kwargs: dict[str, Any],
 ):
     print(f"Opening : {path}")
     url = AnyPath(path, **dict(open_kwargs))
@@ -778,14 +777,14 @@ def test_read_real_s3(
     "store, path, open_kwargs",
     [
         (
-            EODataTreeStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr.zip",
-            dict(S3_CONFIG_REAL),
+                EODataTreeStore,
+                f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr.zip",
+                dict(S3_CONFIG_REAL),
         ),
         (
-            EODataTreeStore,
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr",
-            dict(S3_CONFIG_REAL),
+                EODataTreeStore,
+                f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr",
+                dict(S3_CONFIG_REAL),
         ),
         # (
         #     EODataTreeSafeStore,
@@ -797,7 +796,7 @@ def test_read_real_s3(
     ],
 )
 def test_read_real_s3_not_found(
-    store: Type[EOAbstractDataTreeStore], path: str, open_kwargs: dict[str, Any],
+        store: Type[EOAbstractDataTreeStore], path: str, open_kwargs: dict[str, Any],
 ):
     url = AnyPath(path, **open_kwargs)
     with pytest.raises(EOStoreInvalidPathError):
@@ -810,14 +809,14 @@ def test_read_real_s3_not_found(
     "w_store, w_path, w_kwargs",
     [
         (
-            EODataTreeStore,
-            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
-            S3_OUTPUT_CONFIG_REAL,
+                EODataTreeStore,
+                f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
+                S3_OUTPUT_CONFIG_REAL,
         ),
     ],
 )
 def test_write_real_s3(
-    dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any],
+        dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any],
 ):
     in_path = AnyPath(
         f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
@@ -829,12 +828,11 @@ def test_write_real_s3(
     in_store.close()
     out_path = AnyPath(w_path, **w_kwargs)
     out_store = w_store(out_path)
-    out_store.open(mode=OpeningMode.CREATE)
+    out_store.open(mode="w")
     out_store.write("olci_zarr_test_cpy", eop)
     out_store.close()
     copied_olci_path = out_path / "olci_zarr_test_cpy.zarr"
     assert copied_olci_path.exists() is True
-
 
 # should be moved to product
 # @pytest.mark.need_files

@@ -99,7 +99,7 @@ class EOAbstractDataTreeStore(ABC):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOAbstractDataTreeStore":
+    def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAbstractDataTreeStore":
         """Open the store in the given mode
 
         Parameters
@@ -111,8 +111,8 @@ class EOAbstractDataTreeStore(ABC):
         """
         if self._status == StorageStatus.OPEN:
             self._logger.warning(AlreadyOpen())
-        self._mode = OpeningMode.cast(mode)
-        if not self.url.exists() and self._mode == OpeningMode.OPEN:
+        self._mode = mode
+        if not self.url.exists() and self._mode == "r":
             raise StoreNotOpenError("Store can't be opened : url doesn't exists")
         self._status = StorageStatus.OPEN
 
@@ -286,9 +286,9 @@ class EOAbstractDataTreeReadOnlyStore(EOAbstractDataTreeStore, ABC):
     def __setitem__(self, k: str, v: "DataTree") -> None:
         raise NotImplementedError()
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOAbstractDataTreeReadOnlyStore":
+    def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAbstractDataTreeReadOnlyStore":
         super().open(mode, **kwargs)
-        if self._mode != OpeningMode.OPEN:
+        if self._mode != "r":
             raise NotImplementedError("Read only product store")
 
         return self

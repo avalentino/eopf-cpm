@@ -30,6 +30,7 @@ from typing import Any, Optional, Tuple, Type, Union
 from distributed import get_client
 from xarray import DataTree
 
+from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
 from eopf.dask_utils import init_from_eo_configuration
@@ -142,7 +143,7 @@ def convert(
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, **target_store_kwargs)
-        mode: str = target_store_kwargs.get("mode", "w")
+        mode: OpeningMode = target_store_kwargs.get("mode", "w")
         target_store.open(mode=mode)
         target_store.write(product_name, eop)
         target_store.close()

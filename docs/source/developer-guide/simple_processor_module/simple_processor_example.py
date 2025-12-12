@@ -271,7 +271,7 @@ os.makedirs(PATH_TO_WRITE_YOUR_PRODUCT, exist_ok=True)
 # write an EOProduct in zarr format
 # Edit url with an existing path to make it work
 # Edit the opening mode
-with EODataTreeStore(url=PATH_TO_WRITE_YOUR_PRODUCT).open(mode=eopf.common.constants.OpeningMode.CREATE) as st:
+with EODataTreeStore(url=PATH_TO_WRITE_YOUR_PRODUCT).open(mode=eopf.common.constants."w") as st:
     st["new_zarr_product"] = new_eoproduct
 
 # Instantiate and run your new processor

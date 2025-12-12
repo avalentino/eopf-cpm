@@ -1,7 +1,7 @@
 default_language_version:
   python: python3.11
 default_stages:
-- pre-commit
+  - pre-commit
 repos:
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.
@@ -9,10 +9,10 @@ repos:
     hooks:
       - id: uv-lock
       - id: uv-export
-        args: ["--frozen", "--output-file=requirements.txt", "--quiet"]
+        args: [ "--frozen", "--output-file=requirements.txt", "--quiet" ]
         name: export mandatory requirements
       - id: uv-export
-        args: ["--frozen", "--extra=dev", "--output-file=requirements-dev.txt", "--quiet"]
+        args: [ "--frozen", "--extra=dev", "--output-file=requirements-dev.txt", "--quiet" ]
         name: export dev requirements
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -28,63 +28,65 @@ repos:
         exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
       - id: pretty-format-json
         args:
-        - --no-sort-keys
-        - --indent=4
-        - --autofix
+          - --no-sort-keys
+          - --indent=4
+          - --autofix
         exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
       - id: check-yaml
         exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
+        args:
+          - --unsafe
 
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v3.27.0
     hooks:
-    - id: commitizen
-      stages:
-      - commit-msg
+      - id: commitizen
+        stages:
+          - commit-msg
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.12.11
     hooks:
-    # Run the linter.
-    - id: ruff-check
-      files: ^eopf/
-      types_or: [ python, pyi ]
-    # Run the formatter.
-    - id: ruff-format
-      files: ^eopf/
-      types_or: [ python, pyi ]
+      # Run the linter.
+      - id: ruff-check
+        files: ^eopf/
+        types_or: [ python, pyi ]
+      # Run the formatter.
+      - id: ruff-format
+        files: ^eopf/
+        types_or: [ python, pyi ]
 
   - repo: https://github.com/PyCQA/bandit
     rev: 1.8.6
     hooks:
-    - id: bandit
-      args:
-      - -c
-      - bandit.yml
+      - id: bandit
+        args:
+          - -c
+          - bandit.yml
 
   - repo: https://github.com/asottile/add-trailing-comma
     rev: v3.1.0
     hooks:
-    - id: add-trailing-comma
+      - id: add-trailing-comma
 
   - repo: https://github.com/rstcheck/rstcheck
     rev: v6.2.5
     hooks:
-    - id: rstcheck
-      args:
-      - --recursive
-      files: docs/source/
-      additional_dependencies: ['rstcheck[sphinx]']
+      - id: rstcheck
+        args:
+          - --recursive
+        files: docs/source/
+        additional_dependencies: [ 'rstcheck[sphinx]' ]
 
   - repo: https://github.com/yunojuno/pre-commit-xenon
     rev: cc59b0431a5d072786b59430e9b342b2881064f6
     hooks:
-    - id: xenon
-      args:
-      - --max-average=B
-      - --max-modules=B
-      - --max-absolute=B
-      exclude: '(?x)^(tests/.*|docs/.*|scripts/.*
+      - id: xenon
+        args:
+          - --max-average=B
+          - --max-modules=B
+          - --max-absolute=B
+        exclude: '(?x)^(tests/.*|docs/.*|scripts/.*
 
         )$
 
@@ -92,28 +94,28 @@ repos:
 
   - repo: local
     hooks:
-    - id: check-print
-      entry: ./pre-commit-hook/check-print.sh
-      exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
-      files: \.py$
-      language: script
-      name: check print() command
+      - id: check-print
+        entry: ./pre-commit-hook/check-print.sh
+        exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
+        files: \.py$
+        language: script
+        name: check print() command
 
-    - id: check-breakpoint
-      entry: ./pre-commit-hook/check-breakpoints.sh
-      exclude: "(?x)^(\n  eopf/computing/breakpoint.py\n)$\n"
-      files: \.py$
-      language: script
-      name: check breakpoint() command
+      - id: check-breakpoint
+        entry: ./pre-commit-hook/check-breakpoints.sh
+        exclude: "(?x)^(\n  eopf/computing/breakpoint.py\n)$\n"
+        files: \.py$
+        language: script
+        name: check breakpoint() command
 
-    - id: check-relative-import
-      entry: ./pre-commit-hook/check-relative-import.sh
-      files: \.py$
-      language: script
-      name: check relative import() command
+      - id: check-relative-import
+        entry: ./pre-commit-hook/check-relative-import.sh
+        files: \.py$
+        language: script
+        name: check relative import() command
 
-    - id: mypy
-      entry: ./pre-commit-hook/check-mypy.sh
-      exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
-      language: script
-      name: mypy
+      - id: mypy
+        entry: ./pre-commit-hook/check-mypy.sh
+        exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
+        language: script
+        name: mypy

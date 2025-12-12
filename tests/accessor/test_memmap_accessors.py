@@ -191,7 +191,7 @@ def test_fixed_memmap_write_uint16(OUTPUT_DIR):
         ),
         packet_length_bytes=30,
     )
-    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
+    memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor["(0,16,16)"] = param
@@ -213,7 +213,7 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
         "types_mapping": {"scalar_uint8": "s_uint8"},
     }
 
-    memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+    memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
     assert len(memmap_to_att_accessor["/"].attrs) == 1
     assert memmap_to_att_accessor["/"].attrs["hh_receive_channel_id"] == 0
     memmap_to_att_accessor.close()
@@ -297,7 +297,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
 
     # Missing conf param packet_length_stop_position_bytes
     with pytest.raises(MissingArgumentError):
@@ -328,7 +328,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
 
     # Missing conf param types_mapping
     with pytest.raises(MissingArgumentError):
@@ -363,7 +363,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode=OpeningMode.CREATE, **memmap_kwargs)
+        memmap_to_att_accessor.open(mode="w", **memmap_kwargs)
 
     # Mapping is missing params, i.e. dtype
     with pytest.raises(AccessorInvalidMappingParameters):
@@ -526,7 +526,7 @@ def test_memmap_write_uint16(OUTPUT_DIR):
         packet_length_start_position_bytes=4,
         packet_length_stop_position_bytes=6,
     )
-    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
+    memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor["(0,16,16)"] = param
@@ -824,7 +824,7 @@ def test_s2memmap_write_uint16(OUTPUT_DIR):
         packet_length_start_position_bytes=10,
         packet_length_stop_position_bytes=12,
     )
-    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
+    memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor["0,16,16"] = param

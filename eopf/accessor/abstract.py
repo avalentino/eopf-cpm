@@ -67,7 +67,7 @@ class EOAccessor(MutableMapping[str, Any]):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
-        self._mode: OpeningMode = OpeningMode.OPEN
+        self._mode: OpeningMode = "r"
         self._config: dict[str, Any] = {}
         self._kwargs = kwargs
         self._logger = EOLogging().get_logger("eopf.accessor.abstract")
@@ -131,7 +131,7 @@ class EOAccessor(MutableMapping[str, Any]):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -139,8 +139,8 @@ class EOAccessor(MutableMapping[str, Any]):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
-            mode to open the store; default to open
+        mode: OpeningMode literal , optional
+            mode to open the store; default to 'r'
         chunk_sizes: Chunk
             Chunk sizes along each dimension
         **kwargs: Any
@@ -149,7 +149,7 @@ class EOAccessor(MutableMapping[str, Any]):
         if self._status == AccessorStatus.OPEN:
             self._logger.warning(f"Accessor {self} is already open !!!")
         self._status = AccessorStatus.OPEN
-        self._mode = OpeningMode.cast(mode)
+        self._mode = mode
         self._chunk_sizes = chunk_sizes
         return self
 
@@ -355,12 +355,12 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, chunk_sizes, **kwargs)
-        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+        if self._mode != "r":
             raise NotImplementedError("Read only accessor, only ")
         return self
 

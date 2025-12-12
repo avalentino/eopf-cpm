@@ -17,7 +17,7 @@ def test_write_group_and_variable(tmp_path):
 
     # --- create accessor in CREATE mode and open it ---
     accessor = EOZarrAccessor(str(store_path))
-    accessor.open(mode=OpeningMode.CREATE)
+    accessor.open(mode="w")
 
     # Create a group with attributes
     group_attrs = {"description": "test group"}
@@ -35,7 +35,7 @@ def test_write_group_and_variable(tmp_path):
 
     # --- reopen in OPEN mode and verify ---
     accessor2 = EOZarrAccessor(str(store_path))
-    accessor2.open(mode=OpeningMode.OPEN)
+    accessor2.open(mode="r")
 
     # The store should report one group and one variable
     assert accessor2.is_group("group1")
@@ -83,7 +83,7 @@ def test_write_attrs_then_close(tmp_path):
     """Directly write attributes and ensure they are flushed on close."""
     store_path = tmp_path / "test_store2.zarr"
     acc = EOZarrAccessor(str(store_path))
-    acc.open(mode=OpeningMode.CREATE)
+    acc.open(mode="w")
 
     # Create a group and add attributes using write_attrs
     acc["g"] = DataArray(attrs={})
@@ -92,6 +92,6 @@ def test_write_attrs_then_close(tmp_path):
 
     # Reopen and verify attribute
     acc2 = EOZarrAccessor(str(store_path))
-    acc2.open(mode=OpeningMode.OPEN)
+    acc2.open(mode="r")
     assert acc2["g"].attrs["note"] == "extra"
     acc2.close()

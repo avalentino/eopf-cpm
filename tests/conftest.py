@@ -37,7 +37,6 @@ from eopf.dask_utils import (
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.product.conveniences import init_datatree
 from eopf.store.datatree_store import compressor_cstr, compressor_repr
-
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH, MAPPING_PATH,
     S3_CONFIG_REAL, S3_OUTPUT_CONFIG_REAL,
@@ -1235,11 +1234,11 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["io"]["output_products"][0]["path"] = os.path.join(
         used_output_dir, data["io"]["output_products"][0]["path"],
     )
-    data["io"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
+    data["io"]["output_products"][0]["opening_mode"] = "w-"
     data["io"]["output_products"][1]["path"] = os.path.join(
         used_output_dir, data["io"]["output_products"][1]["path"],
     )
-    data["io"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
+    data["io"]["output_products"][1]["opening_mode"] = "w-"
     data["breakpoints"]["folder"] = os.path.join(
         used_output_dir,
         data["breakpoints"]["folder"] + "_datatree",
@@ -1311,7 +1310,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     data["io"]["output_products"][0]["store_params"] = {
         "storage_options": S3_OUTPUT_CONFIG_REAL,
     }
-    data["io"]["output_products"][0]["opening_mode"] = "CREATE"
+    data["io"]["output_products"][0]["opening_mode"] = "w"
     output_name = os.path.join(used_output_dir, "triggers3.yaml")
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)

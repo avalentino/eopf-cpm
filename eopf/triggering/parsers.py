@@ -49,6 +49,7 @@ from eopf.triggering.interfaces import (
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 
+
 # Abstracts
 
 
@@ -205,7 +206,7 @@ class EOOutputRaw:
     store_type: str
     store_params: dict[str, Any] = field(default_factory=dict)
     type: str = "filename"
-    opening_mode: str = "CREATE"
+    opening_mode: OpeningMode = "w"
     apply_eoqc: bool = False
 
 
@@ -243,7 +244,7 @@ class EOOutputSection(YamlAdapter):
 
         store_params = parse_store_params(raw_obj.store_params)
         store_class = EOStoreFactory.get_product_store_by_format(raw_obj.store_type)
-        opening_mode = OpeningMode.cast(raw_obj.opening_mode)
+        opening_mode = raw_obj.opening_mode
 
         if opening_mode not in store_class.allowed_mode():
             raise TriggeringConfigurationError(f"{opening_mode} not allowed by store {store_class.__name__}")

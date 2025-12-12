@@ -179,7 +179,7 @@ class MultipleFileMemMap:
 
     def build_buffer(self, packet_len_bytes: Any) -> None:
         """
-        Build the internal data buffer to write in case of open(mode=CREATE)
+        Build the internal data buffer to write in case of open(mode=w)
 
         Parameters
         ----------

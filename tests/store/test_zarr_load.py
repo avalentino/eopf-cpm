@@ -40,18 +40,18 @@ def test_datetime64_encoding():
     data = da.from_array(arange(1000).astype("datetime64[ns]"), chunks=100)
     reference_eov = DataArray(data=data, dims="x")
     eo_data["measurements/time"] = reference_eov
-    st = EODataTreeStore(url=output_directory.name).open(mode=OpeningMode.CREATE)
+    st = EODataTreeStore(url=output_directory.name).open(mode="w")
     st.write("eo_data", eo_data)
     print(AnyPath(output_directory.name).ls())
 
     # test by loading the DataTree
     input_dir = os.path.join(output_directory.name, "eo_data.zarr")
-    st = EODataTreeStore(url=input_dir).open(mode=OpeningMode.OPEN)
+    st = EODataTreeStore(url=input_dir).open(mode="r")
     eo_product = st.load()
     assert eo_product.measurements.time.data.dtype == reference_eov.data.dtype
 
     # test by retrieving the individual variable
-    st2 = EODataTreeStore(url=input_dir).open(mode=OpeningMode.OPEN)
+    st2 = EODataTreeStore(url=input_dir).open(mode="r")
     eov_from_zarr = st2.load()["measurements/time"]
     assert eov_from_zarr.data.dtype == reference_eov.data.dtype
 

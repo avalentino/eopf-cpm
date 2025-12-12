@@ -140,19 +140,18 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not Found")
             sub_accessor = self._open_with_zarr(mode, chunk_sizes, **kwargs_args)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
-        elif mode in [OpeningMode.CREATE]:
+        elif mode in ["w"]:
             self._sub_accessor = self._open_with_netcdf4py(mode, chunk_sizes, **kwargs_args)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -187,7 +186,7 @@ class EONetCDFAccessor(EOAccessor):
 
     def _open_with_netcdf4py(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -197,7 +196,7 @@ class EONetCDFAccessor(EOAccessor):
 
     def _open_with_zarr(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -299,7 +298,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -475,12 +474,11 @@ class EONetCDFDAttrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        mode = OpeningMode.cast(mode)
-        if mode != OpeningMode.OPEN:
+        if mode != "r":
             return self
             # raise NotImplementedError
 
@@ -695,13 +693,13 @@ class EONetCDFAccessorNCpy(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         auto_mask_and_scale: bool = False,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode)
-        if self._mode != OpeningMode.OPEN and not self.url.islocal():
+        if self._mode != "r" and not self.url.islocal():
             raise AccessorInvalidRequestError("Netcdf Store only writes to local storage")
         local_path = self.url.get()
 
@@ -711,7 +709,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
             # Type ignored because mode is expected to be as Literal[] by netcdf
-            self._root = netCDF4.Dataset(local_path, self._mode.value.file_opening_mode, **kwargs)  # type: ignore
+            self._root = netCDF4.Dataset(local_path, self._mode, **kwargs)  # type: ignore
         except PermissionError as err:
             if self.url.exists():
                 self._root = netCDF4.Dataset(local_path.path, mode="a", **kwargs)
@@ -915,7 +913,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":

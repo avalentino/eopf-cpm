@@ -86,13 +86,13 @@ def test_create_already_exists(
     eop = read_store.load()
     read_store.close()
     write_store = EODataTreeStore(OUTPUT_DIR)
-    write_store.open(mode=OpeningMode.CREATE)
+    write_store.open(mode="w")
     write_store.write("sample_product", eop)
     write_store.close()
     product = AnyPath.cast(OUTPUT_DIR) / "sample_product.zarr"
     assert product.exists() is True
     write_store = EODataTreeStore(OUTPUT_DIR)
-    write_store.open(mode=OpeningMode.CREATE_NO_OVERWRITE)
+    write_store.open(mode="w-")
     with pytest.raises(EOStoreProductAlreadyExistsError):
         write_store.write("sample_product", eop)
     product.rm(recursive=True)

@@ -203,16 +203,16 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         Sequence[OpeningMode]
         """
         return [
-            OpeningMode.OPEN,
-            OpeningMode.CREATE,
-            OpeningMode.CREATE_NO_OVERWRITE,
-            OpeningMode.UPDATE,
-            OpeningMode.APPEND,
+            "r",
+            "w",
+            "w-",
+            "r+",
+            "a",
         ]
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         **kwargs: Any,
     ) -> Self:
         """
@@ -220,7 +220,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
 
         Parameters
         ----------
-        mode: OpeningMode | str
+        mode: OpeningMode
             default OPEN
         kwargs:
             xarray_read_kwargs: Xarray open_zarr kwargs
@@ -246,7 +246,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         if "xarray_write_kwargs" in kwargs:
             self._xarray_write_kwargs.update(kwargs.pop("xarray_write_kwargs"))
         if self._mode is not None:
-            self._xarray_write_kwargs["mode"] = self._mode.value.file_opening_mode
+            self._xarray_write_kwargs["mode"] = self._mode
         return self
 
     def close(self, cancel_flush: bool = False) -> None:
@@ -315,11 +315,11 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         try:
             # if store not opened, open it
             if not self.is_open():
-                self.open(mode=OpeningMode.OPEN, **kwargs)
+                self.open(mode="r", **kwargs)
 
-            if self._mode != OpeningMode.OPEN:
+            if self._mode != "r":
                 raise NotImplementedError(
-                    f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                    f"Functionality available only in mode: {'r'} not it current mode: {self._mode}",
                 )
 
             # if no name is given use the basename of the url

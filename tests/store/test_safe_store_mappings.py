@@ -106,13 +106,13 @@ def test_convert_test_mapping(
     with dask_context:
         # read source product
         source_store = input_store(input_path, **source_store_kwargs)
-        source_store.open(mode=OpeningMode.OPEN, **source_store_kwargs)
+        source_store.open(mode="r", **source_store_kwargs)
         eop_source = source_store.load()
         source_store.close()
 
         # write source product to using target store
         target_write_store = output_store(OUTPUT_DIR)
-        target_write_store.open(OpeningMode.CREATE)
+        target_write_store.open("w")
         target_write_store.write("test_convert_test_mapping",eop_source)
         target_write_store.close()
 
@@ -120,7 +120,7 @@ def test_convert_test_mapping(
         written_product_name = "test_convert_test_mapping" + output_store.EXTENSION
         written_product_path = AnyPath.cast(OUTPUT_DIR) / written_product_name
         target_read_store = output_store(written_product_path, **target_store_kwargs)
-        target_read_store.open(OpeningMode.OPEN, **target_store_kwargs)
+        target_read_store.open("r", **target_store_kwargs)
         eop_target = target_read_store.load()
         target_read_store.close()
 
@@ -606,7 +606,7 @@ def compare_values_in_stores(
 
 #     source_product = EOSafeStore(url=input_path, mapping_manager=mapping_manager).open().load()
 
-#     with output_store(url=output_name).open(mode=OpeningMode.CREATE) as st:
+#     with output_store(url=output_name).open(mode="w") as st:
 #         st["default"] = source_product
 
 #     # check the product has been written

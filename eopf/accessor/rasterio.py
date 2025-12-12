@@ -165,7 +165,7 @@ class EORasterIOAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -175,7 +175,7 @@ class EORasterIOAccessor(EOAccessor):
         # If no chunks specified only do one
         if chunk_sizes is None:
             self._chunk_sizes = -1
-        if self._mode == OpeningMode.OPEN:
+        if self._mode == "r":
             if self.url.islocal():
                 self._raster = rioxarray.open_rasterio(
                     self.url.path,
@@ -273,7 +273,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -297,8 +297,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         self
 
         """
-        mode = OpeningMode.cast(mode)
-        if mode != OpeningMode.OPEN:
+        if mode != "r":
             raise NotImplementedError()
 
         try:
@@ -439,7 +438,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":

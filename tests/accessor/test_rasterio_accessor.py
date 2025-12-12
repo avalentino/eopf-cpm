@@ -57,7 +57,7 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
             },
         )
 
-        with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+        with open_accessor(raster, mode="r", **params):
             value = raster[""]
             print(value)
             assert isinstance(value, DataArray)
@@ -88,7 +88,7 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
-            with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+            with open_accessor(raster, mode="r", **params):
                 with pytest.raises(NotImplementedError):
                     raster[""]
                 with pytest.raises(NotImplementedError):
@@ -114,10 +114,10 @@ def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, par
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
     with pytest.raises(NotImplementedError):
-        raster.open(mode=OpeningMode.CREATE)
+        raster.open(mode="w")
     with pytest.raises(MissingArgumentError):
         raster.open()
-    with raster.open(mode=OpeningMode.OPEN, **params):
+    with raster.open(mode="r", **params):
         value = raster[""]
         assert value.data.shape == shape
         assert len(raster) == 0
@@ -150,10 +150,10 @@ def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: 
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
     with pytest.raises(NotImplementedError):
-        raster.open(mode=OpeningMode.CREATE)
+        raster.open(mode="w")
     with pytest.raises(MissingArgumentError):
         raster.open()
-    with raster.open(mode=OpeningMode.OPEN, **params):
+    with raster.open(mode="r", **params):
         value = raster[""]
         assert value.data.shape == shape
         assert len(raster) == 0
@@ -184,7 +184,7 @@ def test_read_multi_rasters_errors():
 def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
-    OpeningMode.CREATE
+    "w"
     with patch("rioxarray.open_rasterio") as mock_function:
         data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
         coord_a = [1, 2, 4]
@@ -196,7 +196,7 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
                 "b": coord_b,
             },
         )
-        with raster.open(mode=OpeningMode.OPEN, **params):
+        with raster.open(mode="r", **params):
             value = raster[""]
             assert sum([1 for _ in raster]) == len(raster)
             assert np.array_equal(value, data_val)
@@ -229,7 +229,7 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
-            with raster.open(mode=OpeningMode.OPEN, **params):
+            with raster.open(mode="r", **params):
                 with pytest.raises(NotImplementedError):
                     raster[""]
                 with pytest.raises(NotImplementedError):

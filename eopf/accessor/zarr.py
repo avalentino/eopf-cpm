@@ -108,7 +108,7 @@ class EOZarrAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
         consolidated: bool = True,
@@ -156,7 +156,7 @@ class EOZarrAccessor(EOAccessor):
             dask_kwargs = {}
 
         # ~ dask_kwargs.setdefault("storage_options", dict())
-        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+        if self._mode not in ["r", "r+"]:
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
@@ -176,19 +176,19 @@ class EOZarrAccessor(EOAccessor):
         self._chunk_sizes = chunk_sizes
 
         # test if file exists, reference is a special case with kerchunk
-        if self._mode == OpeningMode.OPEN and not self.url.protocol == "reference":
+        if self._mode == "r" and not self.url.protocol == "reference":
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not found")
 
         # call zarr.open_group which does not support reading with a chunk parameters
-        if self._mode == OpeningMode.OPEN and consolidated:
+        if self._mode == "r" and consolidated:
             self._root = zarr.open_consolidated(
                 store=self._zstore,
-                mode=self._mode.value.file_opening_mode,
+                mode=self._mode,
                 **self._zarr_kwargs,
             )
         else:
-            self._root = zarr.open(store=self._zstore, mode=self._mode.value.file_opening_mode, **self._zarr_kwargs)
+            self._root = zarr.open(store=self._zstore, mode=self._mode, **self._zarr_kwargs)
 
         return self
 
@@ -211,7 +211,7 @@ class EOZarrAccessor(EOAccessor):
         self._compute()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+        if self._mode in ["w", "r+"]:
             zarr.consolidate_metadata(root.store)
         super().close()
         self._root = None
@@ -244,7 +244,7 @@ class EOZarrAccessor(EOAccessor):
         self._compute()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+        if self._mode in ["w", "r+"]:
             zarr.consolidate_metadata(root.store)
 
     # docstr-coverage: inherited

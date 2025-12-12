@@ -68,7 +68,7 @@ The use of the :py:meth:`~eopf.store.DataTreeStore.open` function from DataTreeS
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
     # Open the SAFE product
-    input_product = EODataTreeSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
+    input_product = EODataTreeSafeStore(url=path_to_product).open(mode="r").load(input_product_id)
     input_product
 
 
@@ -272,7 +272,7 @@ One can also retrieve the processing history in the attributes of the SAFE produ
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
 
     with EODataTreeSafeStore(url=path_to_safe).open(
-        mode=OpeningMode.OPEN
+        mode="r"
     ) as st:
         new_eoproduct = st.load('S3B_OL_2_LFR_product')
         print(str(new_eoproduct.attrs['processing_history'])[:128] + "...")

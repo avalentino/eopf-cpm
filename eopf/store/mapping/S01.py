@@ -138,17 +138,16 @@ def sanitize_quality_ground_range_coord(
     var = eoc[var_path]
     if not isinstance(var, EOVariable):
         raise TypeError(f"There is no EOVariable at path {var_path}")
-    else:
-        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
-        range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
-        coords = {
-            "ground_range": ("ground_range", range_values),
-            "pixel": ("ground_range", pixel_indexes),
-        }
-        eoc[var_path] = EOVariable(
-            data=var.data.assign_coords(coords=coords),
-            attrs=var.attrs,
-        )
+    pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+    range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
+    coords = {
+        "ground_range": ("ground_range", range_values),
+        "pixel": ("ground_range", pixel_indexes),
+    }
+    eoc[var_path] = EOVariable(
+        data=var.data.assign_coords(coords=coords),
+        attrs=var.attrs,
+    )
 
 
 def sanitize_quality_slant_range_coord(
@@ -159,22 +158,18 @@ def sanitize_quality_slant_range_coord(
     var = eoc[var_path]
     if not isinstance(var, EOVariable):
         raise TypeError(f"There is no EOVariable at path {var_path}")
-    else:
-        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
-        range_values = np.array(
-            [
-                additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"]
-                for n in pixel_indexes
-            ],
-        )
-        coords = {
-            "slant_range_time": ("slant_range_time", range_values),
-            "pixel": ("slant_range_time", pixel_indexes),
-        }
-        eoc[var_path] = EOVariable(
-            data=var.data.assign_coords(coords=coords),
-            attrs=var.attrs,
-        )
+    pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+    range_values = np.array(
+        [additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"] for n in pixel_indexes],
+    )
+    coords = {
+        "slant_range_time": ("slant_range_time", range_values),
+        "pixel": ("slant_range_time", pixel_indexes),
+    }
+    eoc[var_path] = EOVariable(
+        data=var.data.assign_coords(coords=coords),
+        attrs=var.attrs,
+    )
 
 
 def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
@@ -370,7 +365,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         annotations_metadata = parse_annotations(url.path)
 
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history", dict())
+        processing_history = container.attrs.pop("processing_history", {})
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
@@ -463,7 +458,7 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         **eop_kwargs: Any,
     ) -> None:
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history", dict())
+        processing_history = container.attrs.pop("processing_history", {})
         # duplicate and merge attributes into subproducts
         for _, category in container.items():
             for _, product in category.items():
@@ -506,7 +501,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         annotations_metadata = parse_annotations(url.path)
 
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history", dict())
+        processing_history = container.attrs.pop("processing_history", {})
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
@@ -849,9 +844,14 @@ class S01SL0_SafePreprocess(EOPreprocess):
 
         # copy the contents of the inputs in a temporary folder
         # manifest are not copied since they need to be merged
-        manifest_paths: List[AnyPath] = list()
+        manifest_paths: List[AnyPath] = []
         self._tmp_dir = EOLocalTemporaryFolder().get()
+        subpath = self._tmp_dir / url.basename
         logger.info(f"Creating local copy of {url.path} to {self._tmp_dir.path}")
+        if subpath.exists():
+            return subpath
+
+        subpath.mkdir()
         for elem_path in self._tmp_download_dir.glob("/**/*"):
             # iterate over all downloaded products
             if elem_path.path.endswith("manifest.safe"):
@@ -860,13 +860,13 @@ class S01SL0_SafePreprocess(EOPreprocess):
                 manifest_paths.append(elem_path)
             else:
                 # not manifest elements will be moved
-                elem_path._fs.copy(elem_path.path, self._tmp_dir.path, recursive=True)
+                elem_path._fs.copy(elem_path.path, subpath.path, recursive=True)
 
         logger.info("Manifest merging")
         # run the manifest merge
         # even if we have one manifest file, as the mapping xml paths use namespaces added by merge script
         # retrieve the contents of all manifests
-        parsed_manifests: List[ET.ElementTree] = list()
+        parsed_manifests: List[ET.ElementTree] = []
         for manifest_path in manifest_paths:
             with manifest_path.open(mode="r") as manifest_fobj:
                 parsed_manifest = self._ET.parse(manifest_fobj)
@@ -876,10 +876,10 @@ class S01SL0_SafePreprocess(EOPreprocess):
         merged_manifest = self._merge_manifests(parsed_manifests)
 
         # write the merged manifest on disk
-        merged_manifest_path = self._tmp_dir / "manifest.safe"
+        merged_manifest_path = subpath / "manifest.safe"
         with merged_manifest_path.open(mode="wb") as manifest_fobj:
             merged_manifest.write(manifest_fobj)
 
         # return the new working directory
         logger.info(f"Pre-processing END of S01 L0 product {url.path}")
-        return self._tmp_dir
+        return subpath

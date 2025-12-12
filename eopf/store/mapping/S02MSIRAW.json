@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_.*SAFE|S2[A-Z]_OPER_PRD_MSIL0P_.*SAFE|S02MSIRAW.*",
+        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_.*|S2[A-Z]_OPER_PRD_MSIL0P_.*|S02MSIRAW.*",
         "product_type": "S02MSIRAW",
         "processing_version": "2025"
     },
@@ -85,27 +85,13 @@
             "eopf:datastrip_id": "//n1im:Group_ID",
             "sat:absolute_orbit": "to_int(//n1im:Start_Orbit_Number)",
             "sat:relative_orbit": "to_int(//n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
-            "sat:orbit_state": "//n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
+            "sat:orbit_state": "to_sat_orbit_state(//n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
             "sat:platform_international_designator": "//xfdu:XFDU/metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "processing:facility": "//n1im:Processing_Station",
             "processing:software": "//n1im:Source_Sw_Version",
-            "processing:level": "Text(l0)",
+            "processing:level": "Text(L0)",
             "eo:cloud_cover": "to_int(//n1im:CloudPercentage)",
-            "additional_fields": {
-                "file_version": "//n1im:File_Version",
-                "system": "//n1im:System",
-                "source": "//n1im:Source",
-                "quality_info": "//n1im:Quality_Info",
-                "data_size": "//n1im:Data_Size",
-                "file_type": "//n1im:File_Type",
-                "file_class": "//n1im:File_Class",
-                "sensor_code": "//n1im:Sensor_Code",
-                "sensor_mode": "//n1im:Sensor_Mode",
-                "acquisition_station": "//n1im:Acquisition_Station",
-                "processing_station": "//n1im:Processing_Station",
-                "satellite_code": "//n1im:Satellite_Code",
-                "ascending_flag": "//n1im:Ascending_Flag"
-            },
             "product:type": "Text(S02MSIRAW)"
         },
         "links": [
@@ -119,124 +105,20 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
-        "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
-        "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
-        "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "legacy_equivalence": {
-            "measurementData": [
-                "/measurements/d{{DET}}/b{{BAND}}/isp",
-                "/conditions/ancillary_data/s{{SAD}}/isp",
-                "/conditions/ancillary_data/s11121/isp_origin"
-            ],
-            "sensing_time": [
-                "coords:d{{DET}}_b{{BAND}}:sensing_time",
-                "coords:s{{SAD}}:sensing_time",
-                "coords:S11121_origin:sensing_time_origin"
-            ],
-            "packetDataLength": [
-                "/conditions/ancillary_data/s{{SAD}}/packet_data_length",
-                "/conditions/ancillary_data/s11121/packet_data_length_origin",
-                "/conditions/d{{DET}}/b{{BAND}}/packet_data_length"
-            ],
-            "packetVersionNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/packet_version"
-            ],
-            "packetType": [
-                "/conditions/d{{DET}}/b{{BAND}}/packet_type"
-            ],
-            "secondaryHeaderFlag": [
-                "/conditions/d{{DET}}/b{{BAND}}/secondary_header_flag"
-            ],
-            "PID+PCAT": [
-                "/conditions/d{{DET}}/b{{BAND}}/application_process_identifier"
-            ],
-            "vcmBoardNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/vcm_board_number"
-            ],
-            "wicomNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/wicom_number"
-            ],
-            "detectorNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/detector_number"
-            ],
-            "bandNumber": [
-                "/conditions/d{{DET}}/b{{BAND}}/band_number"
-            ],
-            "sequenceFlag": [
-                "/conditions/d{{DET}}/b{{BAND}}/sequence_flag"
-            ],
-            "packetSequenceCount": [
-                "/conditions/d{{DET}}/b{{BAND}}/packet_sequence_count"
-            ],
-            "coarseTime": [
-                "/conditions/d{{DET}}/b{{BAND}}/coarse_time"
-            ],
-            "fineTime": [
-                "/conditions/d{{DET}}/b{{BAND}}/fine_time"
-            ],
-            "timeCorrectionValue": [
-                "/conditions/d{{DET}}/b{{BAND}}/time_correction_value"
-            ],
-            "timeStatusFlagClkAsync": [
-                "/conditions/d{{DET}}/b{{BAND}}/time_status_flag_clk_async"
-            ],
-            "timeStatusFlagPps": [
-                "/conditions/d{{DET}}/b{{BAND}}/time_status_flag_pps"
-            ],
-            "systemOperation": [
-                "/conditions/d{{DET}}/b{{BAND}}/system_operation"
-            ],
-            "MODOP": [
-                "/conditions/d{{DET}}/b{{BAND}}/modop"
-            ],
-            "BYPNUC": [
-                "/conditions/d{{DET}}/b{{BAND}}/bypnuc"
-            ],
-            "SSE": [
-                "/conditions/d{{DET}}/b{{BAND}}/sse"
-            ],
-            "GPI": [
-                "/conditions/d{{DET}}/b{{BAND}}/gpi"
-            ],
-            "WMODE": [
-                "/conditions/d{{DET}}/b{{BAND}}/wmode"
-            ],
-            "INTTIME": [
-                "/conditions/d{{DET}}/b{{BAND}}/inttime"
-            ],
-            "feeHealthStatus": [
-                "/conditions/d{{DET}}/b{{BAND}}/fee_health_status"
-            ],
-            "FPATM": [
-                "/conditions/d{{DET}}/b{{BAND}}/fpatm"
-            ],
-            "FPATR": [
-                "/conditions/d{{DET}}/b{{BAND}}/fpatr"
-            ],
-            "spares": [
-                "/conditions/d{{DET}}/b{{BAND}}/spares"
-            ],
-            "CRATIO": [
-                "/conditions/d{{DET}}/b{{BAND}}/cratio"
-            ],
-            "NUCTID": [
-                "/conditions/d{{DET}}/b{{BAND}}/nuctid"
-            ],
-            "TMODE": [
-                "/conditions/d{{DET}}/b{{BAND}}/tmode"
-            ],
-            "SYNC": [
-                "/conditions/d{{DET}}/b{{BAND}}/sync"
-            ],
-            "NOISE": [
-                "/conditions/d{{DET}}/b{{BAND}}/noise"
-            ],
-            "TDI": [
-                "/conditions/d{{DET}}/b{{BAND}}/tdi_a_b"
-            ]
+        "additional_fields": {
+            "file_version": "//n1im:File_Version",
+            "system": "//n1im:System",
+            "source": "//n1im:Source",
+            "quality_info": "//n1im:Quality_Info",
+            "data_size": "//n1im:Data_Size",
+            "file_type": "//n1im:File_Type",
+            "file_class": "//n1im:File_Class",
+            "sensor_code": "//n1im:Sensor_Code",
+            "sensor_mode": "//n1im:Sensor_Mode",
+            "acquisition_station": "//n1im:Acquisition_Station",
+            "processing_station": "//n1im:Processing_Station",
+            "satellite_code": "//n1im:Satellite_Code",
+            "ascending_flag": "//n1im:Ascending_Flag"
         }
     },
     "manifest_template_path": {
@@ -248,8 +130,7 @@
         "xs": "http://www.w3.org/2001/XMLSchema",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "s0": "http://www.esa.int/safe/sentinel-1.0",
-        "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
-        "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
+        "s2": "http://www.esa.int/safe/sentinel-1.1/sentinel-2",
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",
         "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
@@ -311,8 +192,8 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "isp",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
-                "target_path": "/measurements/{{DET}}/{{BAND}}/isp",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
+                "target_path": "/measurements/d{{DET}}/b{{BAND}}/isp",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
@@ -332,13 +213,15 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sensing_time",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "coords:d{{DET}}_b{{BAND}}:sensing_time",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "sensing time"
+                        "long_name": "sensing time",
+                        "dtype": "<M8[ns]",
+                        "units": "ns"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -357,7 +240,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "isp"
+                        "long_name": "instrument source packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -379,7 +262,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "packet_data_length"
+                        "long_name": "packet data length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -400,7 +283,9 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "sensing_time"
+                        "long_name": "sensing time",
+                        "dtype": "<M8[ns]",
+                        "units": "ns"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -419,7 +304,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "isp_origin"
+                    "long_name": "origin of source packet"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -439,7 +324,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "packet_data_length_origin"
+                    "long_name": "origin of data length"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -458,7 +343,9 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "sensing time origin"
+                    "long_name": "origin of sensing time",
+                    "dtype": "<M8[ns]",
+                    "units": "ns"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -471,13 +358,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_version",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/packet_version",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Packet Number"
+                        "long_name": "packet version"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -490,7 +377,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_type",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/packet_type",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -509,7 +396,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "secondary_header_flag",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/secondary_header_flag",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -528,7 +415,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "application_process_identifier",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/application_process_identifier",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -547,13 +434,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "vcm_board_number",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/vcm_board_number",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "vcm board number"
+                        "long_name": "video compression module board number"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -566,7 +453,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "wicom_number",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/wicom_number",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -585,7 +472,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "detector_number",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/detector_number",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -604,7 +491,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "band_number",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/band_number",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -623,7 +510,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sequence_flag",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/sequence_flag",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -642,7 +529,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_sequence_count",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/packet_sequence_count",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -661,7 +548,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "packet_data_length",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/packet_data_length",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -680,13 +567,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "coarse_time",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/coarse_time",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Coarse Time. Time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
+                        "long_name": "coarse time; time stamp of the space packet in units of integer seconds in GPS timeNominal time base is GPS time."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -699,13 +586,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "fine_time",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/fine_time",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Fine Time. The subsecond time stamp of the Space Packet."
+                        "long_name": "fine time; subsecond time stamp of the space packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -718,13 +605,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "time_correction_value",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/time_correction_value",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "msi time deviation relating to pps interval"
+                        "long_name": "msi time deviation relating to pulse-per-second interval"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -737,13 +624,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "time_status_flag_clk_async",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/time_status_flag_clk_async",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "vcu on-board clock is synchronised or not"
+                        "long_name": "on-board clock synchronization flag"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -756,13 +643,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "time_status_flag_pps",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/time_status_flag_pps",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "lsb of coarse time of last time synchronisation message"
+                        "long_name": "pulse per second time status flag from lsb of coarse time of last synchronisation message"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -775,7 +662,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "system_operation",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/system_operation",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -794,7 +681,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "modop",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/modop",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -813,7 +700,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "bypnuc",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/bypnuc",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -832,7 +719,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sse",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/sse",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -851,7 +738,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "gpi",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/gpi",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -870,7 +757,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "wmode",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/wmode",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -889,7 +776,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "inttime",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/inttime",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -908,7 +795,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "fee_health_status",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/fee_health_status",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -927,13 +814,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "fpatm",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/fpatm",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "fpa temperature / thermal control"
+                        "long_name": "focal plan assembly temperature from thermal control"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -946,13 +833,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "fpatr",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/fpatr",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "fpa temperature / monitoring "
+                        "long_name": "focal plan assembly temperature from monitoring thermistor"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -965,7 +852,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "spares",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/spares",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -984,7 +871,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "cratio",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/cratio",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -1003,7 +890,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "nuctid",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/nuctid",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -1022,13 +909,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "tmode",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/tmode",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "video channel source select"
+                        "long_name": "video channel source"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -1041,7 +928,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "sync",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/sync",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -1060,7 +947,7 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "noise",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/noise",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
@@ -1079,13 +966,13 @@
         {
             "@#unroll{'unroll_vars':'<SELF[unroll_vars_DET_BAND]>', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "tdi_a_b",
-                "source_path": "GRANULE/**/IMG_DATA/S2A_*_D{{DET}}_B{{BAND}}.bin",
+                "source_path": "GRANULE/**/IMG_DATA/S2*_*_D{{DET}}_B{{BAND}}.bin",
                 "target_path": "/conditions/d{{DET}}/b{{BAND}}/tdi_a_b",
                 "accessor_id": "L0AccessorMultiFiles",
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "tdi mode"
+                        "long_name": "time delay integration mode"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

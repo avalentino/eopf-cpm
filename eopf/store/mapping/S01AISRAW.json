@@ -44,7 +44,6 @@
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)"
         ],
-        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s0:frameSet/s0:frame/s0:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s0:frameSet/s0:frame/s0:footPrint/gml:coordinates)",
         "properties": {
@@ -57,11 +56,11 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:relativeOrbitNumber[@type='stop'])",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:orbitNumber[@type='stop'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:extension/s1:orbitProperties/s1:pass)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
             "processing:expression": "Text(systematic)",
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:number))",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:instrument/s0:extension/s1sar:instrumentMode/s1sar:mode",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@site)",
@@ -76,14 +75,14 @@
                     ]
                 }
             ],
-            "processing:level": "Text(l0)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
+            "processing:level": "Text(L0)",
             "product:type": "Text(S01AISRAW)",
             "instruments": [
                 "Text(sar)"
             ],
-            "constellation": "Text(sentinel-1)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(PT3H)"
+            "constellation": "Text(sentinel-1)"
         },
         "links": [
             {
@@ -96,24 +95,8 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
-        "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
-        "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
-        "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "packet_type": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_uint8",
-        "legacy_equivalence": {
-            "packetType:(3,4)": [
-                "attrs:other_metadata:packet_type"
-            ],
-            "userData": [
-                "measurements/isp"
-            ],
-            "packetDataLength:(32,48)": [
-                "conditions/packet_data_length"
-            ]
-        }
+        "packet_type": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_uint8)"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",
@@ -125,7 +108,7 @@
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "s0": "http://www.esa.int/safe/sentinel-1.0",
         "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
-        "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
+        "s1ais": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/ais",
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",
         "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
@@ -183,7 +166,9 @@
             "accessor_config": "@#copy_and_extend{'map':'<SELF[l0_mapping/accessor_config]>', 'pattern':'s1.*-??-.*(?<!annot)(?<!index)\\.dat'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "sensing_time"
+                    "long_name": "sensing_time",
+                    "dtype": "<M8[ns]",
+                    "units": "ns"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [

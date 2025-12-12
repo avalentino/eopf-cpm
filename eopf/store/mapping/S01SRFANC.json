@@ -48,7 +48,6 @@
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)"
         ],
-        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s0:frameSet/s0:frame/s0:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s0:frameSet/s0:frame/s0:footPrint/gml:coordinates)",
         "properties": {
@@ -61,11 +60,11 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:relativeOrbitNumber[@type='stop'])",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:orbitNumber[@type='stop'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:extension/s1:orbitProperties/s1:pass)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
             "processing:expression": "Text(systematic)",
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s0:platform/s0:number))",
-            "eopf:instrument_mode": "Text(rf)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s0:processing/s0:facility/@site)",
@@ -80,14 +79,15 @@
                     ]
                 }
             ],
-            "processing:level": "Text(l0)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
+            "eopf:instrument_mode": "Text(rf)",
+            "processing:level": "Text(L0)",
             "product:type": "Text(S01SRFANC)",
             "instruments": [
                 "Text(sar)"
             ],
             "constellation": "Text(sentinel-1)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(PT3H)",
             "eopf:datatake_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:missionDataTakeID)"
         },
         "links": [
@@ -101,166 +101,21 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eocontainer)",
+        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
         "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "packet_version": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8",
-        "legacy_equivalence": {
-            "packetVersionNumber:(0,3)": [
-                "attrs:other_metadata:packet_version",
-                "{{product_name}}/conditions/packet_version"
-            ],
-            "packetType:(3,4)": [
-                "attrs:other_metadata:packet_type",
-                "{{product_name}}/conditions/packet_type"
-            ],
-            "secondaryHeaderFlag:(4,5)": [
-                "attrs:other_metadata:header_flag",
-                "{{product_name}}/conditions/header_flag"
-            ],
-            "PCAT:(12,16)": [
-                "attrs:other_metadata:packet_category",
-                "{{product_name}}/conditions/packet_category"
-            ],
-            "PID+PCAT:(5,16)": [
-                "attrs:other_metadata:application_process_identifier",
-                "{{product_name}}/conditions/application_process_identifier"
-            ],
-            "sequenceFlag:(16,18)": [
-                "attrs:other_metadata:sequence_flag",
-                "{{product_name}}/conditions/sequence_flag"
-            ],
-            "syncMarker:(96,128)": [
-                "attrs:other_metadata:synchronisation_marker",
-                "{{product_name}}/conditions/synchronisation_marker"
-            ],
-            "ECCNumber:(160,168)": [
-                "attrs:other_metadata:event_control_code",
-                "{{product_name}}/conditions/ecc_number"
-            ],
-            "testMode:(169,172)": [
-                "attrs:other_metadata:test_mode",
-                "{{product_name}}/conditions/test_mode"
-            ],
-            "instrumentConfigurationID:(176,208)": [
-                "attrs:other_metadata:instrument_configuration_id",
-                "{{product_name}}/conditions/instrument_configuration_id"
-            ],
-            "packetSequenceCount:(18,32)": [
-                "{{product_name}}/conditions/packet_sequence_count"
-            ],
-            "packetDataLength:(32,48)": [
-                "{{product_name}}/conditions/packet_data_length"
-            ],
-            "coarseTime:(48,80)": [
-                "{{product_name}}/conditions/coarse_time"
-            ],
-            "fineTime:(80,96)": [
-                "{{product_name}}/conditions/fine_time"
-            ],
-            "dataTakeID:(128,160)": [
-                "{{product_name}}/conditions/datatake_id"
-            ],
-            "RXChannelID:(172,176)": [
-                "{{product_name}}/conditions/rx_channel_id"
-            ],
-            "dataWordIndex:(208,216)": [
-                "{{product_name}}/conditions/sub_commutated_ancillary_data_word_index"
-            ],
-            "dataWord:(216,232)": [
-                "{{product_name}}/conditions/sub_commutated_ancillary_data_word"
-            ],
-            "spacePacketCount:(232,264)": [
-                "{{product_name}}/conditions/space_packet_count"
-            ],
-            "priCount:(264,296)": [
-                "{{product_name}}/conditions/mode_pri_count"
-            ],
-            "error_flag:(296,297)": [
-                "{{product_name}}/conditions/error_flag"
-            ],
-            "BAQMode:(299,304)": [
-                "{{product_name}}/conditions/baq_mode"
-            ],
-            "BAQBlockLength:(304,312)": [
-                "{{product_name}}/conditions/baq_block_length"
-            ],
-            "rangeDecimation:(320,328)": [
-                "{{product_name}}/conditions/range_decimation"
-            ],
-            "RXGain:(328,336)": [
-                "{{product_name}}/conditions/rx_gain"
-            ],
-            "TXRampRate:(336,352)": [
-                "{{product_name}}/conditions/tx_pulse_ramp_rate"
-            ],
-            "TXPulseStartFrequency:(352,368)": [
-                "{{product_name}}/conditions/tx_pulse_start_frequency"
-            ],
-            "TXPulseLength:(368,392)": [
-                "{{product_name}}/conditions/tx_pulse_length"
-            ],
-            "rank:(395,400)": [
-                "{{product_name}}/conditions/rank"
-            ],
-            "PRI:(400,424)": [
-                "{{product_name}}/conditions/pulse_repetition_interval"
-            ],
-            "SWST:(424,448)": [
-                "{{product_name}}/conditions/sampling_window_start_time"
-            ],
-            "SWL:(448,472)": [
-                "{{product_name}}/conditions/sampling_window_length"
-            ],
-            "ssbFlag:(472,473)": [
-                "{{product_name}}/conditions/ssbflag"
-            ],
-            "polarisation:(473,476)": [
-                "{{product_name}}/conditions/polarisation"
-            ],
-            "temperatureCompensation:(476,478)": [
-                "{{product_name}}/conditions/temperature_compensation"
-            ],
-            "elevationBeamAddress:(480,484)": [
-                "{{product_name}}/conditions/elevation_and_cal_beam_address"
-            ],
-            "beamAddress:(486,496)": [
-                "{{product_name}}/conditions/beam_address"
-            ],
-            "calMode:(496,498)": [
-                "{{product_name}}/conditions/calibration_mode"
-            ],
-            "TXPulseNumber:(499,504)": [
-                "{{product_name}}/conditions/tx_pulse_number"
-            ],
-            "signalType:(504,508)": [
-                "{{product_name}}/conditions/signal_type"
-            ],
-            "swap:(511,512)": [
-                "{{product_name}}/conditions/swap_flag"
-            ],
-            "swathNumber:(512,520)": [
-                "{{product_name}}/conditions/swath_number"
-            ],
-            "numberOfQuads:(520,536)": [
-                "{{product_name}}/conditions/radar_sample_count_service"
-            ],
-            "annot.CRCFlag:(176,184)": [
-                "{{product_name}}/conditions/crc_flag"
-            ]
-        },
+        "packet_version": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8)",
         "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
         "header_flag": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(4,5):scalar_bool)",
-        "packet_category": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(12,16):scalar_uint8",
-        "application_process_identifier": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(5,16):scalar_uint16",
-        "sequence_flag": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(16,18):scalar_uint8",
-        "synchronisation_marker": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(96,128):scalar_uint32",
-        "event_control_code": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(160,168):scalar_uint8",
-        "test_mode": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(169,172):scalar_uint8",
-        "instrument_configuration_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(176,208):scalar_uint32",
+        "packet_category": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(12,16):scalar_uint8)",
+        "application_process_identifier": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(5,16):scalar_uint16)",
+        "sequence_flag": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(16,18):scalar_uint8)",
+        "synchronisation_marker": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(96,128):scalar_uint32)",
+        "event_control_code": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(160,168):scalar_uint8)",
+        "test_mode": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(169,172):scalar_uint8)",
+        "instrument_configuration_id": "to_int(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(176,208):scalar_uint32)",
         "cal_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calISPPresent",
         "noise_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseISPPresent",
         "circulation_flag": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:circulationFlag)",
@@ -274,7 +129,8 @@
         "corrupted_packets": "to_int(metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/s0:qualityInformation/s0:extension/s1:qualityProperties/s1:numOfCorruptedElements)",
         "byte_order": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:byteOrder",
         "average_bit_rate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:averageBitRate)",
-        "packet_store_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:packetStoreID)"
+        "packet_store_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:packetStoreID)",
+        "ids": "metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/s0:qualityInformation/s0:extension/s1:qualityProperties/s1:dataObjectID"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",
@@ -371,7 +227,9 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "sensing time"
+                        "long_name": "sensing time",
+                        "dtype": "<M8[ns]",
+                        "units": "ns"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -390,7 +248,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "isp"
+                        "long_name": "instrument source packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -411,7 +269,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Packet Number"
+                        "long_name": "packet version"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -571,7 +429,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Coarse Time. Time stamp of the Space Packet in units of integer seconds. Nominal time base is GPS time."
+                        "long_name": "coarse time; time stamp of the space packet in units of integer seconds in GPS timeNominal time base is GPS time."
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -591,7 +449,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "Fine Time. The subsecond time stamp of the Space Packet."
+                        "long_name": "fine time; subsecond time stamp of the space packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

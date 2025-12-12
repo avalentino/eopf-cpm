@@ -62,17 +62,20 @@
                 }
             ],
             "datetime": "Text(null)",
-            "start_datetime": "//n1im:Validity_Start",
-            "end_datetime": "//n1im:Validity_Stop",
-            "created": "//n1im:Generation_Time",
-            "processing:level": "Text(l0)",
+            "start_datetime": "corrected_Date_ISO8601(//n1im:Validity_Start)",
+            "end_datetime": "corrected_Date_ISO8601(//n1im:Validity_Stop)",
+            "created": "corrected_Date_ISO8601(//n1im:Generation_Time)",
+            "sat:absolute_orbit": "to_int(//n1im:Start_Orbit_Number)",
+            "sat:relative_orbit": "TBD",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
+            "eopf:instrument_mode": "//n1im:Sensor_Mode",
+            "processing:level": "Text(L0)",
             "product:type": "Text(S02SADRAW)",
             "instruments": [
                 "Text(msi)"
             ],
-            "constellation": "Text(sentinel-2)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(PT3H)"
+            "constellation": "Text(sentinel-2)"
         },
         "links": [
             {
@@ -84,24 +87,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eoproduct)",
-        "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
-        "product_sensing_consolidation": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productSensingConsolidation)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:cycleNumber)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s0:orbitReference/s0:phaseIdentifier)",
-        "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:startTimeANX",
-        "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s0:acquisitionPeriod/s0:extension/s1:timeANX/s1:stopTimeANX",
-        "legacy_equivalence": {
-            "measurementData": [
-                "/measurements/s{{SAD}}/isp"
-            ],
-            "packetDataLength": [
-                "/conditions/s{{SAD}}/packet_data_length"
-            ],
-            "sensing_time": [
-                "coords:s{{SAD}}:sensing_time"
-            ]
-        }
+        "eopf_category": "Text(eoproduct)"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",
@@ -112,8 +98,7 @@
         "xs": "http://www.w3.org/2001/XMLSchema",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "s0": "http://www.esa.int/safe/sentinel-1.0",
-        "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
-        "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
+        "s2": "http://www.esa.int/safe/sentinel-1.1/sentinel-2",
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",
         "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
@@ -160,7 +145,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "isp"
+                        "long_name": "instrument source packet"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -182,7 +167,7 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "packet_data_length"
+                        "long_name": "packet data length"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -203,7 +188,8 @@
                 "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
                 "transform": {
                     "attributes": {
-                        "long_name": "sensing time"
+                        "long_name": "sensing time",
+                        "dtype": "<M8[ns]"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [

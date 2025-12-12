@@ -4,7 +4,7 @@ Processing History
 ==================
 
 Processing history is present as a top level EOProduct attribute. It describes the processing steps carried to obtain
-the current EOProduct, starting from the initial aquisition of data.
+the current EOProduct, starting from the initial acquisition of data.
 
 The format specification can be found here : :ref:`pdfs_processing_history`
 
@@ -128,7 +128,7 @@ Let us setup a test EOContainer first
     eoc
 
 When retrieving history for a DataTree EOContainer there will be multiple results, one for each DataTree EOProduct
-under the EOCOntainer hierarchy. To easily identify results for each EOProduct you the top level key will display the
+under the EOContainer hierarchy. To easily identify results for each EOProduct you the top level key will display the
 path to the EOProduct inside the root EOContainer.
 
 Retrieve the latest entry for each EOP, via level index and entry index.
@@ -146,7 +146,7 @@ One can filter the results based on the EOP path by passing an eop_id
 Extend processing history information
 --------------------------------------------
 
-Consinder one wants to extend the processing history, i.e., after running a new processor. For this, one can use the
+Consider one wants to extend the processing history, i.e., after running a new processor. For this, one can use the
 ``extend_eop_history`` function.
 
 .. jupyter-execute::

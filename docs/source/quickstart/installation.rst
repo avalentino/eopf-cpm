@@ -200,7 +200,7 @@ Installation by cloning the eopf-cpm GitLab repository
   **Remarks:**
 
   - Repository is public in read only mode. You don't need account to clone yet if you want to submit issues or contribute you have to request a formal account.
-    In this case contact the developpers https://eopf.copernicus.eu/contact-us/ .
+    In this case contact the developers https://eopf.copernicus.eu/contact-us/ .
   - If you want to install a specific version/tag of eopf-cpm, you can consult available tags on page
     `eopf-cpm tags <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags>`_
 
@@ -324,9 +324,9 @@ This installation option is called the eopf-cpm **explorer version**.
 
 For the users who require stability and all functionalities, the precise versions of dependencies are specified in the following files:
 
-- **requirements.txt**, containing pinned versions of the mandatory dependecies
-- **requirements-dev.txt**, containing pinned versions of all optional dependecies; see dev tag.
-- **uv.lock**, containing pinned versions of all optional dependecies; similar to pyproject.toml
+- **requirements.txt**, containing pinned versions of the mandatory dependencies
+- **requirements-dev.txt**, containing pinned versions of all optional dependencies; see dev tag.
+- **uv.lock**, containing pinned versions of all optional dependencies; similar to pyproject.toml
 
 Thus, depending on the package managers you are working with, you can use either requirements... or uv.
 This installation option is called the eopf-cpm **production version**.

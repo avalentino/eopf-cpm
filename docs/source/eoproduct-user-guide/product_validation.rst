@@ -33,7 +33,7 @@ These are Python Flags meaning that that can be aggregated :
     print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
     print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
-Here is an exemple of a valid EOProduct :
+Here is an example of a valid EOProduct :
 
 .. jupyter-execute::
 

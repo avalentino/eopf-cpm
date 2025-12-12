@@ -98,7 +98,7 @@ EOPF computing (:py:mod:`eopf.computing`)
 Homogeneous API allowing to build a processor with its different components: a processor can
 be composed of one or several processing units (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, represents an entire part of a processor).
 Each processor takes one or several DataTrees in input and produces one or several DataTrees in output.
-It include options to validate the comformity of the output products with the EOProducts constraints.
+It include options to validate the conformity of the output products with the EOProducts constraints.
 
 
 EOPF triggering (:py:mod:`eopf.triggering`)

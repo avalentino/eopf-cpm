@@ -65,7 +65,7 @@ Now that the main concepts are defined, let's start to implement a processor !
 Create a new DataTree
 ----------------------
 
-You can go direclty to the Xarray DataTree documtention :
+You can go directly to the Xarray DataTree documentation :
 
 One first creates a new , adds some groups (such as the group ``measurements``)
 and then adds variables inside these groups. Here the example adds the variables ``sensor1`` and ``sensor2`` inside the group ``measurements``:
@@ -651,7 +651,7 @@ For example for the NOMINAL mode of the L0 processor you should provide this fil
 Example
 --------
 
-Please find below an example of processor template to use to initialiaze a processor repository:
+Please find below an example of processor template to use to initialize a processor repository:
 
 * `CPM Example processor`_
 

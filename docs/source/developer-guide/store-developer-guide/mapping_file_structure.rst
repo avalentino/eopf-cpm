@@ -164,7 +164,7 @@ Other attributes that can be defined in the JSON mapping files are:
 
 - **init_function:** Initializing class to initialise your eoproduct or eocontainer before mapping execution.
   This function shall implement the EOSafeInit class functions. It will receive the attributes dict and other infos
-  usefull to initialize the structure.
+  usefully to initialize the structure.
 
   .. code-block:: json
 

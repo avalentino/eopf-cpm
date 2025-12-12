@@ -14,7 +14,7 @@
 # limitations under the License.
 
 """
-Exception recovering mecanism
+Exception recovering mechanism
 """
 
 from abc import ABC, abstractmethod
@@ -50,7 +50,7 @@ class NoRecoveryPolicy(BaseRecoveryPolicy):
 
 class ExceptionWithExitCode(Exception):
     """
-    Exception with an exit code for CLI commands to be able to return deidcated return code
+    Exception with an exit code for CLI commands to be able to return dedicated return code
     """
 
     def __init__(self, *args: Any, exit_code: int = 1):
@@ -88,7 +88,7 @@ class RecoverableException(ExceptionWithExitCode):
         Call the recovery function
         Returns
         -------
-        Flag for successfull recovery
+        Flag for successfully recovery
         """
         return self.policy.recover(self.context)
 
@@ -216,7 +216,7 @@ class EOVariableAssignCoordsError(EOProductError):
 
 class EOObjectMultipleParentError(EOProductError):
     """Raised by `EOObject` with already register_requested_parameter parent and
-    manipulated in context with an other parent"""
+    manipulated in context with another parent"""
 
 
 class InvalidProductError(EOProductError):
@@ -384,7 +384,7 @@ class AccessorInvalidMappingParameters(AccessorError):
 
 
 class AccessorInitError(AccessorError):
-    """Raised when an accessor can not be initialised"""
+    """Raised when an accessor can not be initialized"""
 
 
 class AccessorOpenError(AccessorError):

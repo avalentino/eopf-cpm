@@ -33,6 +33,8 @@ repos:
           - --autofix
         exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
       - id: check-yaml
+        args:
+        - --unsafe
         exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
         args:
           - --unsafe

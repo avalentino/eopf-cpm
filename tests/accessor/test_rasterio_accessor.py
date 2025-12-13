@@ -17,11 +17,14 @@ from typing import Any
 from unittest.mock import patch
 
 import numpy as np
+import pyproj
 import pytest
 import xarray
 from xarray import DataArray, Dataset
+from rioxarray.crs import crs_from_user_input
+from rioxarray.raster_array import RasterArray
 
-from eopf.accessor import EORasterIOAccessor
+from eopf.accessor.rasterio import EORasterIOAccessor, EORasterIOAccessorToAttr
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
 from eopf.common.constants import OpeningMode
@@ -184,7 +187,7 @@ def test_read_multi_rasters_errors():
 def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
-    "w"
+    OpeningMode.CREATE
     with patch("rioxarray.open_rasterio") as mock_function:
         data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
         coord_a = [1, 2, 4]
@@ -239,3 +242,59 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
 
             with pytest.raises(AccessorNotOpenError):
                 raster.close()
+
+
+class DataArrayWithRio(xarray.DataArray):
+    """Subclass that exposes a .rio attribute."""
+
+    @property
+    def rio(self):
+        rio = RasterArray(self)
+        rio._crs = crs_from_user_input(32633)
+        return rio
+
+
+def test_rasterio_to_attr_accessor():
+    mapping = {
+        "properties": {
+            "p1": "jp2metadata:bounds",
+            "p2": "jp2metadata:epgs",
+            "p3": "jp2metadata:transform",
+            "p4": "jp2metadata:shape",
+            "p5": "jp2metadata:crs_wkt",
+        },
+    }
+
+    data_val = [[[1, 2, 3], [3, 4, 5], [6, 7, 8]]]
+    coord_x = [1, 2, 3]
+    coord_y = [2, 3, 4]
+    array = DataArrayWithRio(
+        data_val,
+        coords={"band": [0], "x": coord_x, "y": coord_y, "spatial_ref": 1},
+        dims=["band", "x", "y"],
+    )
+    crs = pyproj.CRS.from_epsg(4326)
+    attrs = crs.to_cf()
+    array = array.assign_coords(dict(spatial_ref=xarray.DataArray(0, attrs=attrs)))
+
+    with patch("rioxarray.open_rasterio") as mock_function:
+
+        mock_function.return_value = array
+
+        accessor = EORasterIOAccessorToAttr("fakepath")
+        accessor.open(OpeningMode.OPEN, mapping=mapping)
+        eog = accessor[""]
+
+        assert eog.attrs == {
+            "properties": {
+                "p1": [0.5, 1.5, 3.5, 4.5],
+                "p2": 32633,
+                "p3": [1.0, 0.0, 0.5, 0.0, 1.0, 1.5, 0.0, 0.0, 1.0],
+                "p4": (3, 3),
+                "p5": attrs["crs_wkt"],
+            },
+        }
+
+
+if __name__ == "__main__":
+    test_rasterio_to_attr_accessor()

@@ -23,16 +23,14 @@ Before starting , let's define all necessary imports and input paths:
     import eopf
     from eopf.config.config import EOConfiguration
     from eopf.logging.log import EOLogging
-    from eopf.product.eo_variable import EOVariable
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.accessor import EOAccessor, EOAccessorFactory
     from eopf.common.constants import OpeningMode
     from eopf.accessor.abstract import EOReadOnlyAccessor
     from eopf.exceptions import AccessorNotOpenError
+    from xarray import DataArray, DataTree
 
-    if TYPE_CHECKING:  # pragma: no cover
-        from eopf.product.eo_object import EOObject
 
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
@@ -259,13 +257,13 @@ Let's first create the structure of your new accessor:
             self._root: Optional[Dataset] = None
 
         # docstr-coverage: inherited
-        def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+        def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAccessor":
             """
             Method to open the netcdf dataset contained in the file
 
             Parameters
             ----------
-            mode: OpeningMode.OPEN
+            mode: OpeningMode literal
                 Operattion type on your product
             kwargs:
                 other parameters
@@ -286,10 +284,10 @@ Let's first create the structure of your new accessor:
 
             Returns
             -------
-            EOVariable created from the revovered data
+            DataArray created from the revovered data
             """
             data = self._ds[key]
-            return EOVariable(data=data, dims=data.dimensions)
+            return DataArray(data=data, dims=data.dimensions)
 
         # docstr-coverage: inherited
         def __len__(self) -> int:
@@ -327,7 +325,7 @@ First of all, your accessor need to implement a set of mandatory methods
 For this tutorial, we only implemented the following methods:
 - ``__init__``: initialize a logging eopf-cpm configuration
 - ``__open__``: open the ``netcdf`` file as a dataset
-- ``__getitem__``: extract the variable from the netcdf dataset and create an EOVariable containing this data
+- ``__getitem__``: extract the variable from the netcdf dataset and create an DataArray containing this data
 
 
 Once your accessor is implemented, you need to register it in eopf-cpm. There are two steps to do it:
@@ -341,7 +339,7 @@ Once your accessor is implemented, you need to register it in eopf-cpm. There ar
         ...
 
    This identifier will be used in the ``item_format`` attribute of the mapping file to be able to identify which
-   accessor the EOSafeStore will use in order to retrieve the current variable.
+   accessor the EODataTreeSafeStore will use in order to retrieve the current variable.
 
 #. Import your accessor (the name of the class representing your accessor) in your code. For example, if your accessor
    (here ``simple_netcdf_accessor``) is located in a script ``new_accessor.py`` and you want to import it from a script
@@ -364,16 +362,13 @@ a new EOProduct:
     )
 
     # Create and then open a new EOProduct based on your mapping file and your custom accessor
-    product = eopf.EOProduct(
-    "test",
-
-    )
-    product = eopf.EOSafeStore(url=url_to_safe_product,mapping_manager=my_mapping_manager,).open().load("test")
+    product = DataTree( name="test" )
+    product = eopf.EODataTreeSafeStore(url=url_to_safe_product,mapping_manager=my_mapping_manager,).open().load("test")
 
 In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the
-EOSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
+EODataTreeSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
 
-After opening the product, we want to check if our accessor retrieved well the data and then if the EOSafeStore generated well
+After opening the product, we want to check if our accessor retrieved well the data and then if the EODataTreeSafeStore generated well
 the resulting EOProduct. Let's visualise the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
 
 .. jupyter-execute::

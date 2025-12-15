@@ -26,7 +26,7 @@ from typing import Any, List, Optional, Self, Type
 
 from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.store import EOProductStore
+from eopf.store import EOAbstractDataTreeStore
 
 
 class PathType(enum.Enum):
@@ -72,7 +72,7 @@ class EOOutputProductParserResult:
     """
 
     id: str
-    store_class: Type[EOProductStore]
+    store_class: Type[EOAbstractDataTreeStore]
     path: AnyPath
     type: PathType
     opening_mode: OpeningMode
@@ -92,7 +92,7 @@ class EOInputProductParserResult:
     """
 
     id: str
-    store_class: Type[EOProductStore]
+    store_class: Type[EOAbstractDataTreeStore]
     path: AnyPath
     type: PathType
     store_type: str

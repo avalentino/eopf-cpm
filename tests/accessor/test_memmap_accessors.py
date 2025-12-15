@@ -32,8 +32,7 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
 )
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
@@ -121,7 +120,7 @@ def test_fixed_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     fixed_memmap_accesssor.open(target_type="uint16")
-    numpy_array = fixed_memmap_accesssor["(0,16)"].data.compute()
+    numpy_array = fixed_memmap_accesssor["(0,16)"].compute()
     assert numpy_array[0] == 8403
     assert numpy_array.shape[0] == 66808
     fixed_memmap_accesssor.close()
@@ -138,7 +137,7 @@ def test_fixed_memmap_open_scalar(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     fixed_memmap_accesssor.open(target_type="s_uint8")
-    numpy_array = fixed_memmap_accesssor["(192,194)"].data.compute()
+    numpy_array = fixed_memmap_accesssor["(192,194)"].compute()
     assert numpy_array[0] == 1
     assert numpy_array.shape[0] == 1  # scalar call
     fixed_memmap_accesssor.close()
@@ -158,7 +157,7 @@ def test_fixed_memmap_open_scalar_s3(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     fixed_memmap_accesssor.open(target_type="s_uint8")
-    numpy_array = fixed_memmap_accesssor["(192,194)"].data.compute()
+    numpy_array = fixed_memmap_accesssor["(192,194)"].compute()
     assert numpy_array[0] == 1
     assert numpy_array.shape[0] == 1  # scalar call
     fixed_memmap_accesssor.close()
@@ -175,7 +174,7 @@ def test_fixed_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     fixed_memmap_accesssor.open(target_type="bytearray")
-    numpy_array = fixed_memmap_accesssor["(0,144)"].data.compute()
+    numpy_array = fixed_memmap_accesssor["(0,144)"].compute()
     assert numpy_array.shape[1] == 18
     assert numpy_array.shape[0] == 13635
     print(numpy_array[0])
@@ -192,7 +191,7 @@ def test_fixed_memmap_write_uint16(OUTPUT_DIR):
         ),
         packet_length_bytes=30,
     )
-    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
+    memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor["(0,16,16)"] = param
@@ -214,7 +213,7 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
         "types_mapping": {"scalar_uint8": "s_uint8"},
     }
 
-    memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+    memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
     assert len(memmap_to_att_accessor["/"].attrs) == 1
     assert memmap_to_att_accessor["/"].attrs["hh_receive_channel_id"] == 0
     memmap_to_att_accessor.close()
@@ -298,7 +297,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
 
     # Missing conf param packet_length_stop_position_bytes
     with pytest.raises(MissingArgumentError):
@@ -329,7 +328,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
 
     # Missing conf param types_mapping
     with pytest.raises(MissingArgumentError):
@@ -364,7 +363,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode=OpeningMode.CREATE, **memmap_kwargs)
+        memmap_to_att_accessor.open(mode="w", **memmap_kwargs)
 
     # Mapping is missing params, i.e. dtype
     with pytest.raises(AccessorInvalidMappingParameters):
@@ -527,7 +526,7 @@ def test_memmap_write_uint16(OUTPUT_DIR):
         packet_length_start_position_bytes=4,
         packet_length_stop_position_bytes=6,
     )
-    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
+    memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor["(0,16,16)"] = param
@@ -549,7 +548,7 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor.open(target_type="uint16")
     # open again
     memmap_accesssor.open(target_type="uint16")
-    numpy_array = memmap_accesssor["(352,368,16)"].data.compute()
+    numpy_array = memmap_accesssor["(352,368,16)"].compute()
     assert numpy_array[0] == 16355
     assert numpy_array.shape[0] == 2
     memmap_accesssor.close()
@@ -573,7 +572,7 @@ def test_memmap_open_uint16_s3(dask_context_processes):
     memmap_accesssor.open(target_type="uint16")
     # open again
     memmap_accesssor.open(target_type="uint16")
-    numpy_array = memmap_accesssor["(352,368,16)"].data.compute()
+    numpy_array = memmap_accesssor["(352,368,16)"].compute()
     print(numpy_array)
     assert numpy_array[0] == 16355
     assert numpy_array.shape[0] == 2
@@ -597,7 +596,7 @@ def test_memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="var_bytearray")
-    numpy_array = memmap_accesssor[544:None:-1].data.compute()
+    numpy_array = memmap_accesssor[544:None:-1].compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
     assert numpy.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
@@ -620,7 +619,7 @@ def test_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="bytearray")
-    numpy_array = memmap_accesssor["(472,520,48)"].data.compute()
+    numpy_array = memmap_accesssor["(472,520,48)"].compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
     assert numpy.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
@@ -736,7 +735,7 @@ def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="uint16")
-    dask_array = memmap_accesssor["178,192,14"].data
+    dask_array = memmap_accesssor["178,192,14"]
     print(dask_array)
     numpy_array = dask_array.compute()
     print(numpy_array)
@@ -763,7 +762,7 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="var_bytearray")
-    numpy_array = memmap_accesssor["544,None,-1"].data.compute()
+    numpy_array = memmap_accesssor["544,None,-1"].compute()
     assert numpy_array.shape[1] == 11784
     assert numpy_array.shape[0] == 24
     # testing the first 18 elements only
@@ -785,7 +784,7 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="bytearray")
-    numpy_array = memmap_accesssor["472,520,48"].data.compute()
+    numpy_array = memmap_accesssor["472,520,48"].compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 24
     assert numpy.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
@@ -806,7 +805,7 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="s_uint16")
-    numpy_array = memmap_accesssor["178,192,14"].data.compute()
+    numpy_array = memmap_accesssor["178,192,14"].compute()
     # packet sequence count is from 0 to nb_packets
     assert numpy_array[0] == 0
     assert numpy_array.shape[0] == 1
@@ -825,7 +824,7 @@ def test_s2memmap_write_uint16(OUTPUT_DIR):
         packet_length_start_position_bytes=10,
         packet_length_stop_position_bytes=12,
     )
-    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
+    memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor["0,16,16"] = param

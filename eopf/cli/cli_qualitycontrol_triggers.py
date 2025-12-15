@@ -23,8 +23,9 @@ QualityControl CLI command implementation
 from typing import Any, List, Optional
 
 import click
+from xarray import DataTree
 
-from eopf import EOZarrStore, OpeningMode, __version__
+from eopf import EODataTreeStore, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath
 from eopf.logging import EOLogging
@@ -108,11 +109,11 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
             update_attrs=(output_product is not None),
             report_path=output_report,
         )
-        inproduct = EOZarrStore(url=product_path).load()
+        inproduct: DataTree = EODataTreeStore(url=product_path).load()
         eoqc_processor.check(inproduct)
         if output_product is not None:
-            with EOZarrStore(url=output_product).open(mode=OpeningMode.CREATE) as store:
-                store[""] = inproduct
+            store = EODataTreeStore(url=output_product).open(mode="w")
+            store.write("", inproduct)
 
         return 0
 

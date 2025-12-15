@@ -32,7 +32,7 @@ import sys
 
 import numpy as np
 
-import eopf.store.safe
+import eopf.store.datatree_safe
 
 
 # https://stackoverflow.com/a/49677241
@@ -74,7 +74,7 @@ for path in DIR_CPM_INPUT.glob("s*/S*.S*"):  # s0[1-3]/S[1-3]*.S{AFE,EN3}
     if not valid(path):
         continue  # skip zip archives
     print(f"Loading '{path}' EOSafeStore attributes metadata")
-    eops = eopf.store.safe.EOSafeStore(str(path)).load(metadata_only=True)
+    eops = eopf.store.datatree_safe.EODataTreeSafeStore(str(path)).load(metadata_only=True)
     file = destination.joinpath(f"{path.stem}.json")
     with open(file, "tw", encoding="utf-8") as fp:
         # indent + sort_keys allow to compare files

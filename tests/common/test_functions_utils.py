@@ -23,16 +23,11 @@ import pytest
 
 from eopf.common import functions_utils
 from eopf.common.functions_utils import (
-    AllowedMultiplicity,
-    compute_crc,
-    expand_env_var_in_dict,
-    is_last,
-    nested_apply,
-    not_none,
-    parse_flag_expr,
-    resolve_path_in_dict,
-    safe_eval,
-    verify_multiplicity,
+    AllowedMultiplicity, compute_crc,
+    expand_env_var_in_dict, is_last,
+    nested_apply, not_none,
+    parse_flag_expr, resolve_path_in_dict,
+    safe_eval, verify_multiplicity,
 )
 from eopf.exceptions.errors import TimeOutError
 

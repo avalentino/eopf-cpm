@@ -17,13 +17,14 @@ import os
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
-from eopf import EOSafeStore, EOZarrStore, convert
+from eopf import convert
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
+from eopf.store.datatree_safe import EODataTreeSafeStore
+from eopf.store.datatree_store import EODataTreeStore
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
@@ -46,7 +47,7 @@ def test_convert(
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1
-    products[0].rm(recursive=True)
+    #products[0].rm(recursive=True)
 
 
 @pytest.mark.unit
@@ -80,18 +81,18 @@ def test_create_already_exists(
     input_path: str,
     OUTPUT_DIR: str,
 ):
-    read_store = EOSafeStore(input_path)
+    read_store = EODataTreeSafeStore(input_path)
     read_store.open()
     eop = read_store.load()
     read_store.close()
-    write_store = EOZarrStore(OUTPUT_DIR)
-    write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
-    write_store["sample_product"] = eop
+    write_store = EODataTreeStore(OUTPUT_DIR)
+    write_store.open(mode="w")
+    write_store.write("sample_product", eop)
     write_store.close()
     product = AnyPath.cast(OUTPUT_DIR) / "sample_product.zarr"
     assert product.exists() is True
-    write_store = EOZarrStore(OUTPUT_DIR)
-    write_store.open(mode=OpeningMode.CREATE)
+    write_store = EODataTreeStore(OUTPUT_DIR)
+    write_store.open(mode="w-")
     with pytest.raises(EOStoreProductAlreadyExistsError):
-        write_store["sample_product"] = eop
+        write_store.write("sample_product", eop)
     product.rm(recursive=True)

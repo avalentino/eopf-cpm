@@ -23,9 +23,8 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence, Type, Union
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence, Type
 
-from eopf import EOConfiguration, EOProduct
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
@@ -33,15 +32,8 @@ from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.logging import EOLogging
 
-EOConfiguration().register_requested_parameter(
-    "product__mask_and_scale",
-    True,
-    description="Activate default mask and scale on product read/write",
-)
-
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_container import EOContainer
-    from eopf.product.eo_object import EOObject
+    from xarray import DataTree
 
 
 class StorageStatus(enum.Enum):
@@ -51,7 +43,7 @@ class StorageStatus(enum.Enum):
     CLOSE = "close"
 
 
-class EOProductStore(MutableMapping[str, "EOObject"]):
+class EOAbstractDataTreeStore(ABC):
     """Abstract store representation to access to a files on the given URL
 
     Inherit from MutableMapping to indexes objects with there corresponding
@@ -90,7 +82,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __del__(self) -> None:
         self.close()
 
-    def __enter__(self) -> "EOProductStore":
+    def __enter__(self) -> "EOAbstractDataTreeStore":
         return self
 
     def __exit__(
@@ -107,7 +99,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAbstractDataTreeStore":
         """Open the store in the given mode
 
         Parameters
@@ -119,8 +111,11 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
         if self._status == StorageStatus.OPEN:
             self._logger.warning(AlreadyOpen())
+        self._mode = mode
+        if not self.url.exists() and self._mode == "r":
+            raise StoreNotOpenError("Store can't be opened : url doesn't exists")
         self._status = StorageStatus.OPEN
-        self._mode = OpeningMode.cast(mode)
+
         return self
 
     def is_open(self) -> bool:
@@ -145,10 +140,27 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> Union["EOProduct", "EOContainer"]:
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "DataTree":
         """
         Load an entire hierarchy of EOObj.
         Since all variables are dask lazy loaded elements this should be fast
+
+        """
+
+    @abstractmethod
+    def write(self, key: str, value: "DataTree", **kwargs: Dict[str, Any]) -> None:
+        """
+        Writes a Datatree/DataArray to disk
+
+        Parameters
+        ----------
+        key: str
+            group path inside the product
+        value: DataTree
+            DataTree to be written
+
+        Raises
+        -------
 
         """
 
@@ -181,11 +193,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             self._status = StorageStatus.CLOSE
 
     @property
-    def is_erasable(self) -> bool:
-        """bool: this store can be erased or not"""
-        return True
-
-    @property
     def url(self) -> AnyPath:
         return self._url
 
@@ -210,81 +217,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
 
     @abstractmethod
-    def is_group(self, path: str) -> bool:
-        """Check if the given path under root corresponding to a group representation
-
-        Parameters
-        ----------
-        path: str
-            path to check
-
-        Returns
-        -------
-        bool
-            it is a group representation or not
-
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
-        """
-
-    @abstractmethod
-    def is_product(self, path: str) -> bool:
-        """Check if the given path under root corresponding to a product representation
-
-        Parameters
-        ----------
-        path: str
-            path to check
-
-        Returns
-        -------
-        bool
-            it is a product representation or not
-
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
-        """
-
-    @property
-    def is_listable(self) -> bool:
-        """bool: this store can be list or not"""
-        return True
-
-    @property
-    def is_readable(self) -> bool:
-        """bool: this store can be read or not"""
-        return True
-
-    @abstractmethod
-    def is_variable(self, path: str) -> bool:
-        """Check if the given path under root corresponding to a variable representation
-
-        Parameters
-        ----------
-        path: str
-            path to check
-
-        Returns
-        -------
-        bool
-            it is a variable representation or not
-
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
-        """
-
-    @property
-    def is_writeable(self) -> bool:
-        """bool: this store can be write or not"""
-        return True
-
-    @abstractmethod
     def iter(self, path: str) -> Iterator[str]:
         """Iterate over the given path
 
@@ -303,6 +235,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+
+    def __len__(self) -> int:
+        return sum(1 for _ in self.__iter__())
 
     @property
     def status(self) -> StorageStatus:
@@ -343,27 +278,17 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return file_fspath.exists()
 
 
-class EOReadOnlyStore(EOProductStore, ABC):
+class EOAbstractDataTreeReadOnlyStore(EOAbstractDataTreeStore, ABC):
     """
     Read only store
     """
 
-    def __setitem__(self, k: str, v: "EOObject") -> None:
+    def __setitem__(self, k: str, v: "DataTree") -> None:
         raise NotImplementedError()
 
-    @property
-    def is_erasable(self) -> bool:
-        """bool: this store can be erase or not"""
-        return False
-
-    @property
-    def is_writeable(self) -> bool:
-        """bool: this store can be write or not"""
-        return False
-
-    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAbstractDataTreeReadOnlyStore":
         super().open(mode, **kwargs)
-        if self._mode != OpeningMode.OPEN:
+        if self._mode != "r":
             raise NotImplementedError("Read only product store")
 
         return self

@@ -27,8 +27,7 @@ from importlib_metadata import PackageNotFoundError
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
 from eopf.exceptions.errors import (
-    DaskClusterNotFound,
-    DaskClusterTimeout,
+    DaskClusterNotFound, DaskClusterTimeout,
     TriggeringConfigurationError,
 )
 

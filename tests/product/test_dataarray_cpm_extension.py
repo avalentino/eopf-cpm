@@ -12,21 +12,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""
-eobj_utils.py
-
-Utilities for EOObject manipulation
-
-"""
-
-from eopf import EOVariable
-from eopf.product.eo_object import EOObject
-
-# since the __getitem__ of stores can not return None
-# one can use the NONE_EOV
-NONE_EOObj: EOObject = EOVariable(name="None")
 
 
-def is_None_EOObj(eov: EOObject) -> bool:
-    """EOVariable used as replacement for None"""
-    return eov.name == "None"
+from eopf.product.dataarray_cpm_extension import \
+    CPMVariableAccessor  # noqa: F401
+
+# ---------------------------------------------------------------------
+# End of test suite
+# ---------------------------------------------------------------------

@@ -26,6 +26,7 @@ from collections.abc import MutableMapping
 from typing import Any, Iterator, Optional, Union
 
 import xarray
+from xarray import DataArray, DataTree
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
@@ -34,10 +35,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product import EOGroup
-from eopf.product.eo_object import EOObject
-from eopf.product.eo_variable import EOVariable
-from eopf.store import EOProductStore, StorageStatus
+from eopf.store.abstract import EOAbstractDataTreeStore, StorageStatus
 
 
 @EOAccessorFactory.register_accessor("attribute_element_to_float_variable")
@@ -46,7 +44,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     Accessor that wrap a data format accessor to extract
     attribute and map it to an EOVariable.
 
-    Example: accessor("test.zarr").open(store="eopf.store.ZarrStore",attr_name="")
+    Example: accessor("test.zarr").open(store="eopf.store.EODataTreeStore",attr_name="")
 
     Parameters
     ----------
@@ -57,7 +55,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     ----------
     attr_name: str
         attribute name to extract
-    store: EOProductStore
+    store: EOAbstractDataTreeStore
         store to use to open the url and extract the data
     index: any, optional
         index to extract on the attribute sequence
@@ -67,7 +65,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any):
         super().__init__(url, *args, **kwargs)
         self.index: Optional[Any] = None
-        self.store: Optional[EOProductStore] = None
+        self.store: Optional[EOAbstractDataTreeStore] = None
         self.attr_name: Optional[str] = None
 
     @property
@@ -80,7 +78,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
         store_cls: str = "",
@@ -95,10 +93,10 @@ class FromAttributesToVariableAccessor(EOAccessor):
         ----------
         chunk_sizes: Optional[Chunk]
             Set the chunking of the output data
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store; default to open
         store_cls: str
-            full python path to the store class (ex: eopf.store.EOZarrStore) to use to open the url
+            full python path to the store class (ex: eopf.store.EODataTreeStore) to use to open the url
         attr_name: str
             name of the attribute to convert
         index: any, optional
@@ -123,7 +121,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.store = None
         super().close()
 
-    def __getitem__(self, key: str) -> EOObject:
+    def __getitem__(self, key: str) -> DataArray:
         """
 
         Parameters
@@ -136,9 +134,9 @@ class FromAttributesToVariableAccessor(EOAccessor):
         """
         self.check_is_opened()
         data = self._extract_data(key)
-        return EOVariable(data=data)
+        return DataArray(data=data)
 
-    def __setitem__(self, key: str, value: EOObject) -> None:
+    def __setitem__(self, key: str, value: DataArray) -> None:
         """
 
         Parameters
@@ -154,13 +152,13 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.check_is_opened()
         store = not_none(self.store)
 
-        if not isinstance(value, EOVariable):
+        if not isinstance(value, DataArray):
             raise NotImplementedError()
 
         if key not in store:
-            store[key] = EOGroup()
+            store.write(key, DataTree())
         base_: Union[list[xarray.DataArray], xarray.DataArray]
-        if self.attr_name not in store[key].attrs:
+        if self.attr_name not in store.load(key).attrs:
             if self.index is not None:
                 base_ = [value._data]
             else:
@@ -172,7 +170,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
             else:
                 data = value._data
 
-            tmp = [store[key].attrs[self.attr_name]]
+            tmp = [store.load(key).attrs[self.attr_name]]
             try:
                 tmp.append(*data)
             except TypeError:
@@ -225,7 +223,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         -------
         list of data
         """
-        item = not_none(self.store)[key]
+        item = not_none(self.store).load(key)
         if self.attr_name is not None:
             data = item.attrs[self.attr_name]
         if self.index is not None:
@@ -248,7 +246,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
     Attributes
     ----------
-    store: EOProductStore
+    store: EOAbstractDataTreeStore
         accessor to extract base element
     attr_name: str
         attribute name to extract
@@ -267,7 +265,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
         store_cls: str = "",
@@ -281,12 +279,12 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store, default to OPEN
         chunk_sizes: optional[Chunk]
             chunking to apply
         store_cls: str
-            full python path to the store class (ex: eopf.product.store.EOZarrStore)
+            full python path to the store class (ex: eopf.product.store.datatree_store.EODataTreeStore)
         attr_name: str
             name of the attribute to convert
         index: any, optional
@@ -298,7 +296,14 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         **kwargs: Any
             extra kwargs of open for wrapped store
         """
-        super().open(mode, chunk_sizes, store_cls=store_cls, attr_name=attr_name, index=index, **kwargs)
+        super().open(
+            mode,
+            chunk_sizes,
+            store_cls=store_cls,
+            attr_name=attr_name,
+            index=index,
+            **kwargs,
+        )
         self.flag_meanings = flag_meanings.split(" ")
         if flag_values is None:
             self.flag_values = []
@@ -306,7 +311,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
             self.flag_values = flag_values
         return self
 
-    def __getitem__(self, key: str) -> EOObject:
+    def __getitem__(self, key: str) -> DataArray:
         """
 
         Parameters
@@ -318,7 +323,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         An EOVariable with data filled with attribute values mapped to flags
         """
         data = self._apply_flags(self._extract_data(key))
-        return EOVariable(data=data)
+        return DataArray(data=data)
 
     def _apply_flags(self, data: list[Any]) -> list[str | int]:
         """Map the given data values to flag values

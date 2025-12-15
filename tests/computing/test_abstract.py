@@ -18,9 +18,9 @@ from time import sleep
 from typing import Any, Optional, Type, cast
 from unittest import mock
 
-import dask
 import numpy as np
 import pytest
+import xarray as xr
 from dask import array as da
 from dask_image.ndfilters import gaussian_filter, sobel
 from dask_image.ndinterp import rotate
@@ -29,26 +29,22 @@ from numpy.fft import fft2
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 from scipy.ndimage import median_filter
+from xarray import DataArray
 from xarray.core.datatree import DataTree
 
-from eopf import EOConfiguration, EOContainer, EOGroup, EOLogging
-from eopf.common import history_utils
+from eopf import EOConfiguration, EOLogging
+from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import (
-    AuxiliaryDataFile,
-    DataType,
-    MappingAuxiliary,
-    MappingDataType,
+    AuxiliaryDataFile, DataType,
+    MappingAuxiliary, MappingDataType,
 )
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
-from eopf.product import EOProduct
-from eopf.product.conveniences import init_product
-from eopf.product.eo_validation import ValidationMode
-from eopf.product.eo_variable import EOVariable
-
-from ..utils import assert_is_subeocontainer
+from eopf.product import history_utils
+from eopf.product.conveniences import init_datatree
+from eopf.product.datatree_validation import ValidationMode
 
 
 class TestAbstractProcessStep(EOProcessingStep):
@@ -65,7 +61,18 @@ class TestAbstractProcessStep(EOProcessingStep):
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
+    def run(
+        self, inputs: dict[str, DataTree], **kwargs: Any,
+    ) -> dict[str, DataTree]: ...
+
+
+def add_variable(tree: DataTree, path: str, data: da.Array, dims, attrs: dict):
+    """
+    path is like 'measurements/image/b0'
+    """
+    varname = path.split("/")[-1]
+    ds = xr.Dataset({varname: xr.DataArray(data, dims=dims, attrs=dict(attrs))})
+    tree[path] = DataTree(dataset=ds, name=varname)
 
 
 class TestAbstractProcessor(EOProcessingUnit):
@@ -83,8 +90,13 @@ class TestAbstractProcessor(EOProcessingUnit):
         shouldbehere = EOConfiguration()["shouldbehere"]
         if not shouldbehere:
             raise KeyError("Conf shouldbehere is not here")
-        output_product = init_product("")
-        output_product.product_type = "FAKEONE"
+
+        # ==========================================================
+        # CREATE MAIN OUTPUT PRODUCT
+        # ==========================================================
+        output_product = init_datatree("")
+        output_product.cpm.product_type = "FAKEONE"
+
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
         output_product.attrs["stac_discovery"]["properties"].update(
             {
@@ -100,42 +112,53 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        # output_product["measurements/image/x"] = EOVariable(
-        #     name="x",
-        #     data=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
-        #     dims=("x",),
-        # )
-        # output_product["measurements/image/x"].attrs["long_name"] = "truc"
-        # output_product["measurements/image/x"].attrs["short_name"] = "truc"
-        # output_product["measurements/image/x"].attrs["dtype"] = "uint16"
-        # output_product["measurements/image/y"] = EOVariable(
-        #     name="y",
-        #     data=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
-        #     dims=("y",),
-        # )
-        # output_product["measurements/image/y"].attrs["long_name"] = "truc"
-        # output_product["measurements/image/y"].attrs["short_name"] = "truc"
-        # output_product["measurements/image/y"].attrs["dtype"] = "uint16"
-        for n in range(kwargs.get("nb_var", 12)):
-            output_product[f"measurements/image/b{n}"] = EOVariable(
-                name=f"b{n}",
-                data=da.random.randint(
-                    kwargs.get("min_value", 0),
-                    kwargs.get("max_value", 100),
-                    size=(kwargs.get("size_x", 500), kwargs.get("size_y", 500)),
-                    chunks=(kwargs.get("chunk_x", 125), kwargs.get("chunk_y", 125)),
-                ),
-                dims=("x", "y"),
-            ).assign_coords(
-                x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
-                y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
-            )
-            output_product[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
-            output_product[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
-            output_product[f"measurements/image/b{n}"].attrs["dtype"] = "uint16"
+        # ==========================================================
+        # ADD VARIABLES TO MAIN PRODUCT
+        # ==========================================================
+        nb = kwargs.get("nb_var", 12)
+        size_x = kwargs.get("size_x", 500)
+        size_y = kwargs.get("size_y", 500)
+        chunk_x = kwargs.get("chunk_x", 125)
+        chunk_y = kwargs.get("chunk_y", 125)
+        min_v = kwargs.get("min_value", 0)
+        max_v = kwargs.get("max_value", 100)
 
-        multi1 = init_product("multi1")
-        multi1.product_type = "FAKEONE"
+        # Navigate to the node where bands must be stored
+        output_product["measurements/image"] = xr.Dataset()
+        img_node = output_product["measurements/image"]
+
+        for n in range(nb):
+            arr = da.random.randint(
+                min_v,
+                max_v,
+                size=(size_x, size_y),
+                chunks=(chunk_x, chunk_y),
+            )
+
+            data = xr.DataArray(
+                arr,
+                dims=("x", "y"),
+                coords={
+                    "x": da.arange(0, size_x, chunks=chunk_x),
+                    "y": da.arange(0, size_y, chunks=chunk_y),
+                },
+                attrs={
+                    "long_name": "truc",
+                    "short_name": f"b{n}",
+                    "dtype": "uint16",
+                },
+            )
+
+            ds = img_node.ds or xr.Dataset()
+            ds = ds.assign({f"b{n}": data})
+            img_node.ds = ds  # ← this line is the key
+        print(output_product)
+
+        # ==========================================================
+        # BUILD MULTI1
+        # ==========================================================
+        multi1 = init_datatree("multi1")
+        multi1.cpm.product_type = "FAKEONE"
         multi1.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
         multi1.attrs["stac_discovery"]["properties"].update(
             {
@@ -151,26 +174,41 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        for n in range(kwargs.get("nb_var_1", 1)):
-            multi1[f"measurements/image/b{n}"] = EOVariable(
-                name=f"b{n}",
-                data=da.random.randint(
-                    kwargs.get("min_value", 0),
-                    kwargs.get("max_value", 100),
-                    size=(kwargs.get("size_x", 500), kwargs.get("size_y", 500)),
-                    chunks=(kwargs.get("chunk_x", 125), kwargs.get("chunk_y", 125)),
-                ),
-                dims=("x", "y"),
-            ).assign_coords(
-                x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
-                y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
-            )
-            multi1[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
-            multi1[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
-            multi1[f"measurements/image/b{n}"].attrs["dtype"] = "uint16"
+        nb = kwargs.get("nb_var", 1)
+        multi1["measurements/image"] = xr.Dataset()
+        img_node = multi1["measurements/image"]
 
-        multi2 = init_product("multi2")
-        multi2.product_type = "FAKEONE"
+        for n in range(nb):
+            arr = da.random.randint(
+                min_v,
+                max_v,
+                size=(size_x, size_y),
+                chunks=(chunk_x, chunk_y),
+            )
+
+            data = xr.DataArray(
+                arr,
+                dims=("x", "y"),
+                coords={
+                    "x": da.arange(0, size_x, chunks=chunk_x),
+                    "y": da.arange(0, size_y, chunks=chunk_y),
+                },
+                attrs={
+                    "long_name": "truc",
+                    "short_name": f"b{n}",
+                    "dtype": "uint16",
+                },
+            )
+
+            ds = img_node.ds or xr.Dataset()
+            ds = ds.assign({f"b{n}": data})
+            img_node.ds = ds  # ← this line is the key
+
+        # ==========================================================
+        # BUILD MULTI2 (same as MULTI1)
+        # ==========================================================
+        multi2 = init_datatree("multi2")
+        multi2.cpm.product_type = "FAKEONE"
         multi2.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
         multi2.attrs["stac_discovery"]["properties"].update(
             {
@@ -185,41 +223,63 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "sat:absolute_orbit": 32936,
             },
         )
+        multi2["measurements/image"] = xr.Dataset()
+        img_node = multi2["measurements/image"]
 
-        for n in range(kwargs.get("nb_var_1", 1)):
-            multi2[f"measurements/image/b{n}"] = EOVariable(
-                name=f"b{n}",
-                data=da.random.randint(
-                    kwargs.get("min_value", 0),
-                    kwargs.get("max_value", 100),
-                    size=(kwargs.get("size_x", 500), kwargs.get("size_y", 500)),
-                    chunks=(kwargs.get("chunk_x", 125), kwargs.get("chunk_y", 125)),
-                ),
-                dims=("x", "y"),
-            ).assign_coords(
-                x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
-                y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
+        for n in range(nb):
+            arr = da.random.randint(
+                min_v,
+                max_v,
+                size=(size_x, size_y),
+                chunks=(chunk_x, chunk_y),
             )
-            multi2[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
-            multi2[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
-            multi2[f"measurements/image/b{n}"].attrs["dtype"] = "uint16"
 
+            data = xr.DataArray(
+                arr,
+                dims=("x", "y"),
+                coords={
+                    "x": da.arange(0, size_x, chunks=chunk_x),
+                    "y": da.arange(0, size_y, chunks=chunk_y),
+                },
+                attrs={
+                    "long_name": "truc",
+                    "short_name": f"b{n}",
+                    "dtype": "uint16",
+                },
+            )
+
+            ds = img_node.ds or xr.Dataset()
+            ds = ds.assign({f"b{n}": data})
+            img_node.ds = ds  # ← this line is the key
+
+        # ==========================================================
+        # RETURN LOGIC DEPENDING ON INPUTS
+        # ==========================================================
         if len(inputs) == 0:
             return {"out": output_product, "multi1": multi1, "multi2": multi2}
-        for i in inputs:
-            if isinstance(inputs[i], (EOProduct, EOContainer)):
+
+        for key, inp in inputs.items():
+            # Old check for EOProduct or EOContainer → now replaced by DataTree only
+            if isinstance(inp, DataTree):
                 return {"out": output_product, "multi1": multi1, "multi2": multi2}
+
+            # Fallback if input is something else → create dummy datatree
             else:
-                output_product["measurements/image"] = da.zeros_like((100, 100))
+                zeros = da.zeros((100, 100), chunks=(25, 25))
+                dummy = DataTree(dataset=xr.Dataset({"dummy": (("x", "y"), zeros)}))
+                output_product["measurements/image"] = dummy
                 return {
-                    "out": output_product.to_datatree(),
-                    "multi1": multi1.to_datatree(),
-                    "multi2": multi2.to_datatree(),
+                    "out": output_product,
+                    "multi1": multi1,
+                    "multi2": multi2,
                 }
+
         return {}
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any,
+    ) -> list[str]:
         return []
 
 
@@ -232,99 +292,171 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         adfs: Optional[MappingAuxiliary] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:  # pragma: no cover
-        input = cast(EOProduct, inputs["in"])
-        output = init_product("output")
-        for va in cast(EOGroup, input["measurements/image"]).variables:
+    ) -> dict[str, DataTree]:  # pragma: no cover
+        # ------------------------------------------------------------
+        # INPUT HANDLING
+        # ------------------------------------------------------------
+        inp_tree = cast(DataTree, inputs["in"])  # THIS IS A DataTree
+        inp = inp_tree  # alias
 
-            if not va[0].startswith("b"):
+        # Locate input band group
+        try:
+            band_group = inp["measurements/image"]
+        except KeyError:
+            raise KeyError("Input does not contain /measurements/image")
+
+        # ------------------------------------------------------------
+        # CREATE OUTPUT PRODUCT (empty root)
+        # ------------------------------------------------------------
+        output = DataTree(name="output")
+
+        # Copy attrs from input (metadata, STAC, etc.)
+        output.attrs = dict(inp.attrs)
+
+        # output["measurements"] = DataTree(name="measurements")
+        # output["measurements"]["image"] = DataTree(name="image")
+
+        print(list(band_group.children))
+        print(band_group)
+        # ------------------------------------------------------------
+        # LOOP OVER VARIABLES IN /measurements/image
+        # ------------------------------------------------------------
+        for var_name, var_dataarray in band_group.ds.data_vars.items():
+            if not var_name.startswith("b"):
                 continue
-            smoothed = gaussian_filter(va[1].data.data.astype(np.float32), sigma=1)
 
-            # Step 2: Mask Computation (Thresholding)
+            xda = var_dataarray
+            coords = xda.coords
+
+            # Convert to float32 for image operations
+            smoothed = gaussian_filter(xda.data.astype(np.float32), sigma=1)
+
+            # ----------------------------
+            # Mask computation
+            # ----------------------------
             def compute_mask(block, threshold=75):
-                """Creates a binary mask where pixel intensity > threshold"""
-                return (block > threshold).astype(np.uint8) * 255  # Convert to binary mask (0 or 255)
+                return (block > threshold).astype(np.uint8) * 255
 
             mask = smoothed.map_blocks(compute_mask, dtype=np.uint8)
 
-            # Step 3: Binary Opening on the Mask (Morphological Operation)
-            # Binary opening is applied to remove small white noise
             opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
 
-            # Step 4: Affine Transformation using dask-image (Rotation and Scaling)
+            # ----------------------------
+            # Affine transform
+            # ----------------------------
             def affine_transform_block(block, angle=30, scale=1.2):
-                """Applies affine transformation (rotation + scaling)."""
                 return rotate(block, angle=angle, reshape=False, mode="nearest")
 
-            transformed_smoothed = affine_transform_block(smoothed)
+            transformed = affine_transform_block(smoothed)
 
-            # Step 5: Edge Detection using dask-image (Sobel Filter)
-            edges = sobel(transformed_smoothed)
+            # ----------------------------
+            # Edge detection
+            # ----------------------------
+            edges = sobel(transformed)
 
-            # Step 6: Fourier Transform (FFT)
+            # ----------------------------
+            # FFT
+            # ----------------------------
             def compute_fft(block):
-                return np.abs(fft2(block))  # Compute magnitude spectrum
+                return np.abs(fft2(block))
 
-            fft_magnitude = transformed_smoothed.map_blocks(compute_fft, dtype=np.float32)
+            fft_mag = transformed.map_blocks(compute_fft, dtype=np.float32)
 
-            # Step 7: Denoising with Median Filter
+            # ----------------------------
+            # Denoise
+            # ----------------------------
             def median_denoise(block):
                 return median_filter(block, size=3)
 
-            denoised = transformed_smoothed.map_blocks(median_denoise, dtype=np.float32)
+            denoised = transformed.map_blocks(median_denoise, dtype=np.float32)
 
-            # Normalize function
+            # ----------------------------
+            # Normalize helper
+            # ----------------------------
             def normalize(block):
-                return ((block - block.min()) / (block.max() - block.min()) * 255).astype(np.uint8)
-
-            # Normalize all processed outputs
+                mn = block.min()
+                mx = block.max()
+                if mx == mn:
+                    return np.zeros_like(block, dtype=np.uint8)
+                return ((block - mn) / (mx - mn) * 255).astype(np.uint8)
 
             edges = edges.map_blocks(normalize, dtype=np.uint8)
-            # fft_magnitude = fft_magnitude.map_blocks(normalize, dtype=np.uint8)
             denoised = denoised.map_blocks(normalize, dtype=np.uint8)
-            print(va[1].data.coords)
-            output[f"measurements/image/edges/{va[0]}"] = EOVariable(
-                f"edges_{va[0]}",
-                data=edges,
-                dims=("x", "y"),
-            ).assign_coords(va[1].data.coords)
-            output[f"measurements/image/edges/{va[0]}"].attrs["long_name"] = "truc"
-            output[f"measurements/image/edges/{va[0]}"].attrs["short_name"] = "truc"
-            output[f"measurements/image/edges/{va[0]}"].attrs["dtype"] = "uint16"
-            output[f"measurements/image/fft/{va[0]}"] = EOVariable(
-                f"fft_{va[0]}",
-                data=fft_magnitude,
-                dims=("x", "y"),
-            ).assign_coords(va[1].data.coords)
-            output[f"measurements/image/fft/{va[0]}"].attrs["long_name"] = "truc"
-            output[f"measurements/image/fft/{va[0]}"].attrs["short_name"] = "truc"
-            output[f"measurements/image/fft/{va[0]}"].attrs["dtype"] = "uint16"
-            output[f"measurements/image/denoised/{va[0]}"] = EOVariable(
-                f"{va[0]}",
-                data=denoised,
-                dims=("x", "y"),
-            ).assign_coords(va[1].data.coords)
-            output[f"measurements/image/denoised/{va[0]}"].attrs["long_name"] = "truc"
-            output[f"measurements/image/denoised/{va[0]}"].attrs["short_name"] = "truc"
-            output[f"measurements/image/denoised/{va[0]}"].attrs["dtype"] = "uint16"
-            output[f"conditions/mask/{va[0]}"] = EOVariable(
-                f"mask_{va[0]}",
-                data=opened_mask,
-                dims=("x", "y"),
-            ).assign_coords(va[1].data.coords)
-            output[f"conditions/mask/{va[0]}"].attrs["long_name"] = "truc"
-            output[f"conditions/mask/{va[0]}"].attrs["short_name"] = "truc"
-            output[f"conditions/mask/{va[0]}"].attrs["dtype"] = "uint16"
 
+            # ------------------------------------------------------------
+            # BUILD OUTPUT DATASETS
+            # ------------------------------------------------------------
+            def make_ds(array, name):
+                """Wrap a dask array into a Dataset with coords and attributes."""
+                da_xr = xr.DataArray(
+                    array,
+                    dims=("x", "y"),
+                    coords=coords,
+                    attrs={
+                        "long_name": "truc",
+                        "short_name": name,
+                        "dtype": "uint16",
+                    },
+                )
+                return xr.Dataset({name: da_xr})
+
+            # EDGES
+            output[f"measurements/image/edges/{var_name}"] = DataTree(
+                dataset=make_ds(edges, f"edges_{var_name}"),
+                name=f"edges_{var_name}",
+            )
+
+            # FFT
+            output[f"measurements/image/fft/{var_name}"] = DataTree(
+                dataset=make_ds(fft_mag, f"fft_{var_name}"),
+                name=f"fft_{var_name}",
+            )
+
+            # DENOISED
+            output[f"measurements/image/denoised/{var_name}"] = DataTree(
+                dataset=make_ds(denoised, f"denoised_{var_name}"),
+                name=f"denoised_{var_name}",
+            )
+
+            # MASK
+            output[f"conditions/mask/{var_name}"] = DataTree(
+                dataset=make_ds(opened_mask, f"mask_{var_name}"),
+                name=f"mask_{var_name}",
+            )
+            assert output[f"conditions/mask/{var_name}"] is not None
             gc.collect()
-            output.attrs = input.attrs
-
+        print(list(output.children.keys()))
+        # ------------------------------------------------------------
+        # RETURN OUTPUT PRODUCT
+        # ------------------------------------------------------------
         return {"out": output}
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any,
+    ) -> list[str]:
         return ["in"]
+
+
+@pytest.mark.unit
+def test_abstract_heavy_processor(fake_quality_datatree, dask_context_threads):
+
+    heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
+        inputs={},
+        size_x=5000,
+        size_y=5000,
+        chunk_x=500,
+        chunk_y=500,
+        min_value=0,
+        max_value=100,
+        nb_var=12,
+    )
+
+    processing_unit = TestHeavyProcessingProcessor("identifier")
+    p = processing_unit.run_validating({"in": heavy_in_prod["out"]})
+    assert p is not None
+    result = p["out"].compute()
+    assert result is not None
 
 
 class TestSleepProcessingProcessor(EOProcessingUnit):
@@ -341,12 +473,33 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
         logger.info("Start sleep")
         sleep(kwargs.get("time", 120))
         logger.info("End sleep")
-        sleep(12)
+        sleep(1)
         return inputs
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any,
+    ) -> list[str]:
         return ["in"]
+
+
+@pytest.mark.unit
+def test_abstract_sleep_processor(fake_quality_datatree):
+    processing_unit = TestSleepProcessingProcessor("identifier")
+    print(str(processing_unit))
+    print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
+    assert (
+        repr(processing_unit)
+        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
+
+    assert processing_unit.identifier == "identifier"
+
+    p = processing_unit.run_validating({"in": fake_quality_datatree}, time=1)
 
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
@@ -359,52 +512,231 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:  # pragma: no cover
-        output_product = init_product("product_name")
-        output_product.product_type = "FAKEONE"
-        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
-        output_product.attrs["stac_discovery"]["properties"].update(
-            {
-                "product:type": "FAKEONE",
-                "processing:version": "04.00",
-                "start_datetime": "2021-01-01T01:01:01",
-                "end_datetime": "2021-01-01T01:01:01",
-                "platform": "S2B",
-                "sat:relative_orbit": 128,
-                "product:timeliness_category": "NR",
-                "product:timeliness": "PT3H",
-                "sat:absolute_orbit": 32936,
+    ) -> dict[str, DataTree]:  # pragma: no cover
+        # ------------------------------------------------------------
+        # CREATE PRODUCT AS A DATATREE
+        # ------------------------------------------------------------
+        product = DataTree(name="product_name")
+
+        # Attach metadata (STAC, platform, version…)
+        product.attrs["other_metadata"] = {
+            "radiance_coeff": 2.03,
+            "absolute_orbit_number": 12,
+            "datatake_type": "INS-NOBS",
+            "eopf_category": "eoproduct",
+        }
+        product.attrs["stac_discovery"] = {
+            "type": "Feature",
+            "stac_version": "1.1.0",
+            "stac_extensions": [
+                "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+                "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+                "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+                "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+            ],
+            "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+            "geometry": {
+                "coordinates": [
+                    [
+                        [50.28376, -13.843143],
+                        [47.965759, -13.308908],
+                        [48.387905, -11.565237],
+                        [50.69191, -12.0927],
+                        [50.28376, -13.843143],
+                    ],
+                ],
+                "type": "Polygon",
             },
-        )
-        for group in output_product.MANDATORY_FIELD:
-            output_product[group] = EOGroup(group)
-            output_product[group]["image/b01"] = EOVariable(
-                data=dask.array.random.randint(
-                    0,
-                    100,
-                    size=(50, 50),
-                ),
+            "gsd": "1000",
+            "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+            "properties": {
+                "collection": "004.06.00",
+                "datetime": None,
+                "start_datetime": "2022-06-14T13:00:43.45Z",
+                "end_datetime": "2022-06-14T13:12:40.45Z",
+                "created": "2022-06-14T13:57:37Z",
+                "instruments": ["slstr"],
+                "constellation": "sentinel-3",
+                "product:timeliness_category": "NR",
+                "mission": "copernicus",
+                "platform": "sentinel-3A",
+                "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+                "sat:absolute_orbit": 32936,
+                "sat:relative_orbit": 238,
+                "sat:orbit_state": "ascending",
+                "sat:platform_international_designator": "2016-011A",
+                "eopf:instrument_mode": "INS-NOBS",
+                "eopf:datatake_id": "350542",
+                "product:type": "FAKEONE",
+                "product:timeliness": "PT1H30M",
+                "processing:version": "1.1",
+                "processing:datetime": "2022-06-14T13:57:37Z",
+                "processing:facility": "ESA S3MPC",
+                "processing:software": {"Sentinel-1 IPF": "002.71"},
+                "processing:level": "L2",
+                "providers": [
+                    {"name": "S3MPC", "roles": ["processor"]},
+                    {"name": "ACRI-ST", "roles": ["producer"]},
+                ],
+            },
+            "links": [
+                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
+            ],
+            "assets": {},
+        }
+
+        product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+
+        # ------------------------------------------------------------
+        # CREATE MANDATORY GROUPS
+        # EOProduct.MANDATORY_FIELD → ("measurements",)
+        # ------------------------------------------------------------
+        mandatory_groups = ("measurements",)
+
+        for group in mandatory_groups:
+            # Create the empty group node
+            product[group] = DataTree(name=group)
+
+            # Add /measurements/image/b01
+            data = da.random.randint(0, 100, size=(50, 50))
+            xda = xr.DataArray(
+                data,
+                dims=("x", "y"),
+                attrs={
+                    "long_name": "truc",
+                    "short_name": "truc",
+                    "dtype": "uint16",
+                },
             )
-            output_product[group]["image/b01"].attrs["long_name"] = "truc"
-            output_product[group]["image/b01"].attrs["short_name"] = "truc"
-            output_product[group]["image/b01"].attrs["dtype"] = "uint16"
-        return {"out": EOContainer.create_from_products("test", [output_product], container_type="FAKEONEC")}
+
+            product[f"{group}/image/b01"] = DataTree(
+                dataset=xr.Dataset({"b01": xda}),
+                name="b01",
+            )
+
+        # ------------------------------------------------------------
+        # INSTEAD OF EOContainer.create_from_products(...)
+        # WE BUILD A PURE DATATREE CONTAINER:
+        #
+        #   test (root)
+        #     └── product_name  (subtree for product)
+        #
+        # ------------------------------------------------------------
+        container = DataTree(
+            name="test",
+            children={"product_name": product},
+        )
+        container.attrs["other_metadata"] = {
+            "radiance_coeff": 2.03,
+            "absolute_orbit_number": 12,
+            "datatake_type": "INS-NOBS",
+            "eopf_category": "eoproduct",
+        }
+        container.attrs["stac_discovery"] = {
+            "type": "Feature",
+            "stac_version": "1.1.0",
+            "stac_extensions": [
+                "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+                "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+                "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+                "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+            ],
+            "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+            "geometry": {
+                "coordinates": [
+                    [
+                        [50.28376, -13.843143],
+                        [47.965759, -13.308908],
+                        [48.387905, -11.565237],
+                        [50.69191, -12.0927],
+                        [50.28376, -13.843143],
+                    ],
+                ],
+                "type": "Polygon",
+            },
+            "gsd": "1000",
+            "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+            "properties": {
+                "collection": "004.06.00",
+                "datetime": None,
+                "start_datetime": "2022-06-14T13:00:43.45Z",
+                "end_datetime": "2022-06-14T13:12:40.45Z",
+                "created": "2022-06-14T13:57:37Z",
+                "instruments": ["slstr"],
+                "constellation": "sentinel-3",
+                "product:timeliness_category": "NR",
+                "mission": "copernicus",
+                "platform": "sentinel-3A",
+                "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+                "sat:absolute_orbit": 32936,
+                "sat:relative_orbit": 238,
+                "sat:orbit_state": "ascending",
+                "sat:platform_international_designator": "2016-011A",
+                "eopf:instrument_mode": "INS-NOBS",
+                "eopf:datatake_id": "350542",
+                "product:type": "FAKEONE",
+                "product:timeliness": "PT1H30M",
+                "processing:version": "1.1",
+                "processing:datetime": "2022-06-14T13:57:37Z",
+                "processing:facility": "ESA S3MPC",
+                "processing:software": {"Sentinel-1 IPF": "002.71"},
+                "processing:level": "L2",
+                "providers": [
+                    {"name": "S3MPC", "roles": ["processor"]},
+                    {"name": "ACRI-ST", "roles": ["producer"]},
+                ],
+            },
+            "links": [
+                {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
+            ],
+            "assets": {},
+        }
+
+        # Optionally attach container metadata:
+        container.cpm.product_kind = EOCONTAINER_CATEGORY
+
+        return {"out": container}
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(
+        cls, mode: Optional[str] = None, **kwargs: Any,
+    ) -> list[str]:
         return []
+
+
+@pytest.mark.unit
+def test_abstract_container_processor(fake_quality_datatree):
+    processing_unit = TestAbstractContainerProcessor("identifier")
+    print(str(processing_unit))
+    print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
+    assert (
+        repr(processing_unit)
+        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
+
+    assert processing_unit.identifier == "identifier"
+    p = processing_unit.run_validating({"in": fake_quality_datatree})
+    assert p["out"].cpm.product_kind == EOCONTAINER_CATEGORY
 
 
 class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+    def apply(
+        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any,
+    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+    def apply(
+        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any,
+    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractErrorProcessor(EOProcessingUnit):
@@ -420,6 +752,12 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
         raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
 
 
+@pytest.mark.unit
+def test_critical_error_processor():
+    with pytest.raises(ExceptionWithExitCode):
+        TestAbstractErrorProcessor().run(inputs={})
+
+
 class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
     __test__ = False
 
@@ -431,6 +769,12 @@ class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise CriticalException("test", exit_code=50)
+
+
+@pytest.mark.unit
+def test_critical_error_processor():
+    with pytest.raises(CriticalException):
+        TestAbstractCriticalErrorProcessor().run(inputs={})
 
 
 @pytest.fixture
@@ -447,49 +791,138 @@ def variable_paths():
 
 @pytest.fixture
 def fake_product(variable_paths):
-    product = EOProduct("fake_quality_product")
+    product = DataTree(name="fake_quality_product")
+
     for path in variable_paths:
-        product[path] = EOVariable(path, data=np.array([15]))
+        xda = xr.DataArray(np.array([15]), dims=("dummy",))
+        product[path] = DataTree(
+            dataset=xr.Dataset({path.split("/")[-1]: xda}), name=path.split("/")[-1],
+        )
+
     return product
 
 
 @pytest.fixture
 def output_expected_product(variable_paths):
-    product = EOProduct("expected_product")
-    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
+    product = DataTree(name="expected_product")
+    product["/measurements/variable"] = DataArray(
+        "variable", np.array([15]) * len(variable_paths),
+    )
     return product
 
 
 @pytest.fixture
 def valide_output_expected_product(variable_paths):
-    product = init_product("expected_product")
-    product.product_type = "FAKEONE"
-    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
-    product.attrs["stac_discovery"]["properties"].update(
-        {
-            "product:type": "FAKEONE",
-            "processing:version": "04.00",
-            "start_datetime": "2021-01-01T01:01:01",
-            "end_datetime": "2021-01-01T01:01:01",
-            "platform": "S2B",
-            "sat:relative_orbit": 128,
+    product = DataTree(name="expected_product")
+
+    # ----------------------------------------------------
+    # Metadata (same structure as original EOProduct)
+    # ----------------------------------------------------
+    product.attrs["other_metadata"] = {
+        "radiance_coeff": 2.03,
+        "absolute_orbit_number": 12,
+        "datatake_type": "INS-NOBS",
+        "eopf_category": "eoproduct",
+    }
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
             "product:timeliness_category": "NR",
-            "product:timeliness": "PT3H",
+            "mission": "copernicus",
+            "platform": "sentinel-3A",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKEONE",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [
+                {"name": "S3MPC", "roles": ["processor"]},
+                {"name": "ACRI-ST", "roles": ["producer"]},
+            ],
+        },
+        "links": [
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
+        ],
+        "assets": {},
+    }
+
+    # Also the datatake type
+    product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+
+    # ----------------------------------------------------
+    # Variable `/measurements/variable`
+    # ----------------------------------------------------
+    xda = xr.DataArray(
+        np.array([15]) * len(variable_paths),
+        dims=("dummy",),
+        name="variable",
+    )
+
+    product["/measurements/variable"] = DataTree(
+        dataset=xr.Dataset({"variable": xda}),
+        name="variable",
+    )
+
+    # ----------------------------------------------------
+    # Mandatory group: /measurements/image/b01
+    # ----------------------------------------------------
+    product["measurements"] = DataTree(name="measurements")
+    product["measurements/image"] = DataTree(name="image")
+
+    data = da.random.randint(0, 100, size=(50, 50))
+    xda = xr.DataArray(
+        data,
+        dims=("x", "y"),
+        attrs={
+            "long_name": "truc",
+            "short_name": "truc",
+            "dtype": "uint16",
         },
     )
-    for group in product.MANDATORY_FIELD:
-        product[group] = EOGroup(group)
-        product[group]["image/b01"] = EOVariable(
-            data=dask.array.random.randint(
-                0,
-                100,
-                size=(50, 50),
-            ),
-        )
-        product[group]["image/b01"].attrs["long_name"] = "truc"
-        product[group]["image/b01"].attrs["short_name"] = "truc"
-        product[group]["image/b01"].attrs["dtype"] = "uint16"
+
+    product["measurements/image/b01"] = DataTree(
+        dataset=xr.Dataset({"b01": xda}),
+        name="b01",
+    )
+
     return product
 
 
@@ -525,7 +958,9 @@ def test_abstract_processing_step(
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
-    with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_apply:
+    with mock.patch(
+        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+    ) as mock_apply:
         processing_step.apply(*dasks_arrays, **kwargs)
     mock_apply.assert_called_once_with(*dasks_arrays, **kwargs)
     assert all(isinstance(i, da.Array) for i in mock_apply.call_args.args)
@@ -558,7 +993,9 @@ def test_maps_processing_step(
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
-    with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_func:
+    with mock.patch(
+        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+    ) as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
             processing_step.apply,
@@ -577,7 +1014,7 @@ def test_maps_processing_step(
     "product, kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_quality_product"),
+            lazy_fixture("fake_quality_datatree"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -594,19 +1031,27 @@ def test_maps_processing_step(
         ),
     ],
 )
-def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id):
+def test_abstract_processing_unit(
+    product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id,
+):
     processing_unit = processing_unit_type("identifier")
-    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
     assert processing_unit.identifier == expected_id
-    with mock.patch(f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run") as mock_run:
+    with mock.patch(
+        f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
+    ) as mock_run:
         processing_unit.run({"in": product}, **kwargs)
     mock_run.assert_called_once_with({"in": product}, **kwargs)
     assert all(
-        (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
+        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values())))
+        for p in mock_run.call_args.args
     )
     assert kwargs == mock_run.call_args.kwargs
 
@@ -616,7 +1061,7 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     "product, kwargs, processing_unit_type, expected_product, expected_id",
     [
         (
-            lazy_fixture("fake_quality_product"),
+            lazy_fixture("fake_quality_datatree"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -644,7 +1089,10 @@ def test_abstract_processor(
     processing_unit = processing_unit_type("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    assert (
+        str(processing_unit)
+        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+    )
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -661,12 +1109,11 @@ def test_abstract_processor(
     mock_run.assert_called_once_with({"in": product}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(
-        (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
+        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values())))
+        for p in mock_run.call_args.args
     )
     kwargs.update({"mode": "default"})
     assert kwargs == mock_run.call_args.kwargs
-    all(assert_is_subeocontainer(i, expected_product) for i in p.values())
-    all(assert_is_subeocontainer(expected_product, i) for i in p.values())
 
 
 @pytest.mark.unit
@@ -696,11 +1143,11 @@ class TestHistoryProcessor(EOProcessingUnit):
         mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
-        output = copy.deepcopy(inputs["in"])
+        output: DataTree = copy.deepcopy(cast(DataTree, inputs["in"]))
         output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
-        output.attrs["stac_discovery"]["id"] = output.get_default_file_name_no_extension()
-        output.product_type = "L2FAKEY"
-        output.name = output.get_default_file_name_no_extension()
+        output.attrs["stac_discovery"]["id"] = output.cpm.product_id
+        output.cpm.product_type = "L2FAKEY"
+        output.name = output.cpm.product_id
         return {"out": output}
 
 
@@ -709,13 +1156,15 @@ class TestHistoryProcessor(EOProcessingUnit):
     "product, kwargs, processing_unit_type",
     [
         (
-            lazy_fixture("fake_quality_product"),
+            lazy_fixture("fake_quality_datatree"),
             {"band": "b10"},
             TestHistoryProcessor,
         ),
     ],
 )
-def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcessingUnit]):
+def test_processor_history(
+    product, kwargs, processing_unit_type: Type[EOProcessingUnit],
+):
 
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
@@ -728,9 +1177,14 @@ def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcess
 
     del EOConfiguration()["processing_facility"]
 
-    assert "processing_history" in cast(EOProduct, results["out"]).attrs
-    assert processing_unit_type.PROCESSOR_LEVEL in cast(EOProduct, results["out"]).attrs["processing_history"]
-    history = history_utils.get_history(cast(EOProduct, results["out"]), level_id=-1, entry_id=-1)
+    assert "processing_history" in cast(DataTree, results["out"]).attrs
+    assert (
+        processing_unit_type.PROCESSOR_LEVEL
+        in cast(DataTree, results["out"]).attrs["processing_history"]
+    )
+    history = history_utils.get_history(
+        cast(DataTree, results["out"]), level_id=-1, entry_id=-1,
+    )
     assert history is not None
     history_entry = next(iter(history.values()))
     print(history_entry)

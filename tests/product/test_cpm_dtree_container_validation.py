@@ -16,38 +16,40 @@ from copy import deepcopy
 
 import dask
 import pytest
+import xarray as xr
+from xarray import DataTree
 
-from eopf import EOContainer, EOLogging
+from eopf import EOLogging
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
-from eopf.product import EOGroup, EOProduct, EOVariable
-from eopf.product.eo_container_validation import (
-    EOContainerModel,
-    container_to_model,
-    is_valid_container,
-    model_to_container,
-    validate_container_against_model,
+from eopf.product.datatree_container_validation import (
+    EOContainerModel, container_to_model, is_valid_container,
+    model_to_container, validate_container_against_model,
 )
-from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
-from eopf.product.eo_validation import AttributeModel, ValidationMode
+from eopf.product.datatree_product_validation import (
+    MANDATORY_GROUPS,
+    EOProductModel,
+    EOVariableModel,
+)
+from eopf.product.datatree_validation import AttributeModel, ValidationMode
 
 
 @pytest.fixture
-def container() -> EOContainer:
-    product = EOProduct("product_name")
+def container() -> DataTree:
+    product = DataTree(name="product_name")
+    product.cpm.product_kind = EOPRODUCT_CATEGORY
 
-    for group in product.MANDATORY_FIELD:
-        product[group] = EOGroup(group)
-        product[group]["image/b01"] = EOVariable(
-            data=dask.array.random.randint(
-                0,
-                100,
-                size=(50, 50),
-            ),
+    for group in MANDATORY_GROUPS:
+        product[group] = DataTree(name=group)
+        product[f"{group}/image"] = DataTree(name="image")
+        product[f"{group}/image/b01"] = xr.DataArray(
+            dask.array.random.randint(0, 100, size=(50, 50)),
+            name="b01",
         )
-        product[group]["image/b01"].attrs["long_name"] = "truc"
-        product[group]["image/b01"].attrs["short_name"] = "truc"
-        product[group]["image/b01"].attrs["dtype"] = "truc"
-        product[group]["image/b01"].attrs["standard_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["long_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["short_name"] = "truc"
+        product[f"{group}/image/b01"].attrs["dtype"] = "truc"
+        product[f"{group}/image/b01"].attrs["standard_name"] = "truc"
     product.attrs["stac_discovery"] = {}
     product.attrs["other_metadata"] = {"truc": 1.0}
 
@@ -100,14 +102,21 @@ def container() -> EOContainer:
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
-            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+            "providers": [
+                {"name": "S3MPC", "roles": ["processor"]},
+                {"name": "ACRI-ST", "roles": ["producer"]},
+            ],
         },
-        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "links": [
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
+        ],
         "assets": {},
     }
-    container = EOContainer(name="container_name", attrs=deepcopy(product.attrs))
+    container = DataTree(name="container_name")
+    container.attrs = deepcopy(product.attrs)
 
-    container.container_type = "S3SLSLSTC"
+    container.cpm.product_type = "S3SLSLSTC"
+    container.cpm.product_kind = EOCONTAINER_CATEGORY
     container["product"] = product
     return container
 
@@ -148,12 +157,12 @@ def container_model() -> EOContainerModel:
             "stac_discovery/properties/processing:level": AttributeModel(),
             "stac_discovery/properties/providers": AttributeModel(),
             "stac_discovery/links": AttributeModel(),
-            "stac_discovery/assets/truc/href": AttributeModel(),
-            "stac_discovery/assets/truc/title": AttributeModel(),
-            "stac_discovery/assets/product/href": AttributeModel(),
+            "stac_discovery/assets": AttributeModel(dont_look_under=True),
             "other_metadata/truc": AttributeModel(),
             "other_metadata/eopf_category": AttributeModel(),
-            "stac_discovery/properties/processing:software": AttributeModel(required=False, dont_look_under=True),
+            "stac_discovery/properties/processing:software": AttributeModel(
+                required=False, dont_look_under=True,
+            ),
         },
         sub_products={
             "product.*": EOProductModel(
@@ -190,10 +199,14 @@ def container_model() -> EOContainerModel:
                     "stac_discovery/properties/processing:level": AttributeModel(),
                     "stac_discovery/properties/providers": AttributeModel(),
                     "stac_discovery/links": AttributeModel(),
-                    "stac_discovery/assets/truc/href": AttributeModel(),
-                    "stac_discovery/assets/truc/title": AttributeModel(),
+                    "stac_discovery/assets": AttributeModel(dont_look_under=True),
                     "other_metadata/truc": AttributeModel(),
-                    "processing_history": AttributeModel(required=False, dont_look_under=True),
+                    "other_metadata/eopf_category": AttributeModel(
+                        value_regex="eocontainer|eoproduct",
+                    ),
+                    "processing_history": AttributeModel(
+                        required=False, dont_look_under=True,
+                    ),
                     "stac_discovery/properties/processing:software": AttributeModel(
                         required=False,
                         dont_look_under=True,
@@ -204,7 +217,6 @@ def container_model() -> EOContainerModel:
                         dtype="int64",
                         dims=["dim_0", "dim_1"],
                         attrs={
-                            "dimensions": AttributeModel(),
                             "long_name": AttributeModel(),
                             "short_name": AttributeModel(),
                             "dtype": AttributeModel(),
@@ -263,7 +275,7 @@ def test_container_to_model(container):
         logger=EOLogging().get_logger("eopf.test.validate_model"),
     )
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
-    print(container.tree(detailed=True))
+
     assert len(out_anoms) == 0
 
 
@@ -297,5 +309,4 @@ def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.unit
 def test_model_to_container(container_model):
     container = model_to_container(container_model)
-    print(container.tree(detailed=True))
     assert container is not None

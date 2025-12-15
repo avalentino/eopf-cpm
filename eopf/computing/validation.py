@@ -39,19 +39,16 @@ from typing import (
 from pydantic import BaseModel, Field, model_validator
 from xarray import DataTree
 
-from eopf import EOContainer, EOLogging, EOProduct
+from eopf import EOLogging
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.pydantic_helpers import BaseRegexSpec
-from eopf.product.eo_container_validation import (
+from eopf.product.datatree_container_validation import (
     EOContainerModel,
     container_to_model,
     validate_container_against_model,
 )
-from eopf.product.eo_product_validation import (
-    EOProductModel,
-    product_to_model,
-    validate_product_against_model,
-)
-from eopf.product.eo_validation import AnomalyDescriptor
+from eopf.product.datatree_product_validation import EOProductModel, product_to_model, validate_product_against_model
+from eopf.product.datatree_validation import AnomalyDescriptor
 
 DataTypeSpec = Annotated[
     Union[EOProductModel, EOContainerModel],
@@ -433,15 +430,11 @@ def _resolve_expected_type(spec: "DataTypeModel") -> type:
     -------
 
     """
-    return EOProduct if spec.type == "product" else EOContainer
+    return DataTree
 
 
 def _is_iterable_input(value: Any, spec: "DataTypeModel") -> bool:
-    return (
-        spec.iterable_allowed
-        and isinstance(value, Iterable)
-        and not isinstance(value, (EOProduct, EOContainer, DataTree))
-    )
+    return spec.iterable_allowed and isinstance(value, Iterable) and not isinstance(value, DataTree)
 
 
 def _validate_iterable_input(
@@ -499,7 +492,7 @@ def _validate_single_input(
     """
     if not isinstance(value, expected_type):
         raise TypeError(f"Input '{user_key}' must be a single {expected_type.__name__}")
-    if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
+    if validate_model and isinstance(value, DataTree):
         _validate_data_type(spec.spec, user_key, value)
 
 
@@ -573,13 +566,13 @@ def _validate_iterable_output(
     expected_type: type,
     validate_model: bool,
 ) -> None:
-    if not isinstance(value, Iterable) and not isinstance(value, (EOProduct, EOContainer, DataTree)):
+    if not isinstance(value, Iterable) and not isinstance(value, DataTree):
         raise TypeError(f"Output '{user_key}' must be an iterable of {spec.type}s")
 
     for item in value:
         if not isinstance(item, expected_type):
             raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
-        if validate_model and isinstance(item, (EOProduct, EOContainer, DataTree)):
+        if validate_model and isinstance(item, DataTree):
             _validate_data_type(spec.spec, user_key, item)
 
 
@@ -592,7 +585,7 @@ def _validate_single_output(
 ) -> None:
     if not isinstance(value, expected_type):
         raise TypeError(f"Output '{user_key}' must be a single {expected_type.__name__}")
-    if validate_model and isinstance(value, (EOProduct, EOContainer, DataTree)):
+    if validate_model and isinstance(value, DataTree):
         _validate_data_type(spec.spec, user_key, value)
 
 
@@ -671,25 +664,28 @@ def _validate_data_type(
 
     """
     out_anom: list[AnomalyDescriptor] = []
-    if isinstance(product, EOProduct):
+    if product.cpm.product_kind == EOPRODUCT_CATEGORY:
+        if not isinstance(model, EOProductModel):
+            raise TypeError("Container model found while the data is a product")
         validate_product_against_model(
-            model=cast(EOProductModel, model),
+            model=model,
             product=product,
             mode="AT_LEAST",
             logger=EOLogging().get_logger("eopf.computing.processing_unit"),
             out_anomalies=out_anom,
         )
-    elif isinstance(product, EOContainer):
+    elif product.cpm.product_kind == EOCONTAINER_CATEGORY:
+        if not isinstance(model, EOContainerModel):
+            raise TypeError("Product model found while the data is a container")
         validate_container_against_model(
-            model=cast(EOContainerModel, model),
+            model=model,
             container=product,
             mode="AT_LEAST",
             logger=EOLogging().get_logger("eopf.computing.processing_unit"),
             out_anomalies=out_anom,
         )
     else:
-        # Datatree not supported
-        return
+        raise ValueError("Unknown product kind")
     if len(out_anom) != 0:
         logger = EOLogging().get_logger("eopf.computing.processing_unit")
         for anom in out_anom:
@@ -771,24 +767,24 @@ def _get_inputs_model_from_params(
 ) -> dict[str, DataTypeModel]:
     input_models: dict[str, DataTypeModel] = {}
     for k, i in inputs.items():
-        if isinstance(i, Iterable) and not isinstance(i, (EOProduct, EOContainer, DataTree)):
+        if isinstance(i, Iterable) and not isinstance(i, DataTree):
             for item in i:
-                if isinstance(item, EOProduct):
+                if item.cpm.product_kind == EOPRODUCT_CATEGORY:
                     input_models[k] = DataTypeModel(type="product", spec=product_to_model(item), iterable_allowed=True)
-                elif isinstance(item, EOContainer):
+                elif item.cpm.product_kind == EOCONTAINER_CATEGORY:
                     input_models[k] = DataTypeModel(
                         type="container",
                         spec=container_to_model(item),
                         iterable_allowed=True,
                     )
                 else:
-                    raise ValueError("Only EOProduct or EOContainer allowed")
+                    raise ValueError(f"Only {EOPRODUCT_CATEGORY} and {EOCONTAINER_CATEGORY} allowed")
                 break
         else:
-            if isinstance(i, EOProduct):
+            if i.cpm.product_kind == EOPRODUCT_CATEGORY:
                 input_models[k] = DataTypeModel(type="product", spec=product_to_model(i))
-            elif isinstance(i, EOContainer):
+            elif i.cpm.product_kind == EOCONTAINER_CATEGORY:
                 input_models[k] = DataTypeModel(type="container", spec=container_to_model(i))
             else:
-                raise ValueError("Only EOProduct or EOContainer allowed")
+                raise ValueError(f"Only {EOPRODUCT_CATEGORY} and {EOCONTAINER_CATEGORY} allowed")
     return input_models

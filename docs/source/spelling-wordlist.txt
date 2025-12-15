@@ -13,6 +13,7 @@ analyze
 antemeridian
 anx
 anyPath
+AnyPath
 ao
 api
 apidoc
@@ -111,6 +112,7 @@ DataTree
 datetime
 deserialization
 detfoo
+dev
 developer
 devops
 dir
@@ -123,9 +125,12 @@ Docusaurus
 dom
 downlink
 doxygen
+dpr
+dtree
 dtype
 dunders
 easting
+ecmwf
 emphasize
 env
 eo
@@ -149,7 +154,7 @@ eovariable
 EOVariable
 eovariables
 EOVariables
-EOZarrStore
+EODataTreeStore
 ephemeris
 etree
 evolutions
@@ -168,6 +173,7 @@ formatters
 fourier
 FSStore
 func
+gc
 geo
 geocoding
 geoJson
@@ -367,6 +373,7 @@ Req
 roadmap
 rsa
 rtype
+ruff
 rvt
 sar
 sd
@@ -447,6 +454,7 @@ uri
 url
 userspace
 utils
+uv
 vectorized
 vh
 virtualized

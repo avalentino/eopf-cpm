@@ -27,10 +27,7 @@ from eopf.computing.abstract import (
     MappingAuxiliary,
     MappingDataType,
 )
-from eopf.computing.breakpoint import (
-    declare_as_breakpoint,
-    eopf_breakpoint_decorator,
-)
+from eopf.computing.breakpoint import declare_as_breakpoint, eopf_breakpoint_decorator
 from eopf.computing.overlap import map_overlap
 
 __all__ = [

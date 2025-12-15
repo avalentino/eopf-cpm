@@ -1,71 +1,84 @@
 .. _variable:
 
-Let's first import all necessary libraries for this section:
+CPM Variables
+=============
+
+CPM no longer uses the `EOVariable` class.
+All variables are now standard :py:class:`xarray.DataArray` objects enriched with a
+lightweight CPM-specific accessor. This follows the `Common Data Model`_ and the
+xarray conventions for representing multidimensional scientific data.
+
+CPM variables are therefore:
+
+* stored data in an :py:class:`xarray.DataArray`
+* rely on xarray/numpy/dask backends for computation
+* expose convenience helpers through the CPM accessor (``.cpm``)
+* behave exactly like regular xarray objects
+
+Xarray Backends
+---------------
+
+CPM relies entirely on xarray_ and its backend ecosystem.
+A variable may internally use:
+
+* `NumPy <https://docs.xarray.dev/en/latest/user-guide/duckarrays.html>`_ arrays
+* `Dask <https://docs.xarray.dev/en/stable/user-guide/dask.html>`_ arrays
+* other duck arrays supported by xarray
+
+All computation, chunking, and lazy evaluation mechanisms are therefore provided
+directly by xarray and (optionally) Dask.
+
+
+
+
+Creating a CPM Variable and Assigning Coordinates
+-------------------------------------------------
+
+Since CPM variables are now plain :py:class:`xarray.DataArray` objects, you
+create them directly using xarray:
 
 .. jupyter-execute::
 
-    from eopf.product import EOVariable
     import numpy as np
-    import matplotlib.pyplot as plt
+    import xarray as xr
 
-Using EOVariable
-================
 
-The :py:class:`~eopf.product.eo_variable.EOVariable` represents the `Common Data Model`_ standard’s variable serving as data container in
-any :py:class:`~eopf.product.eo_product.EOProduct` data element;
-it has a data type, a set of dimensions that define the shape of its array, and a set of attributes.
+    variable = xr.DataArray(
+        np.random.random_sample(size=(128, 128)),
+        dims=("x", "y")
+    )
 
-Eopf-cpm variables use `xarray  <https://docs.xarray.dev/en/stable/>` elements. Xarrays can have a specific
-backend including `Dask  <https://docs.xarray.dev/en/stable/user-guide/dask.html>` or
-`Numpy  <https://docs.xarray.dev/en/latest/user-guide/duckarrays.html>`.
-
-:py:class:`~eopf.product.eo_variable.EOVariable` class uses the multi-dimensional DataArray structure from the Xarray library as a
-data container, and it provides the same partitioning/chunking mechanism functions (chunk, map_chunk, chunksizes, chunks, sizes).
-
-EOVariables and Dask arrays
----------------------------
-
-eopf-cpm uses Dask_, a flexible library for parallel computing in Python.
-:py:class:`~eopf.product.eo_variable.EOVariable` data container is also a Dask array which is organised in chunks corresponding to
-smaller data blocks. These chunks are key to Dask parallel and distributed computing.
-In many cases, all chunks of a Dask array can be processed in parallel, therefore the choice of chunk sizes for EOProduct variables
-is essential for performance.
-
-.. figure:: ../_static/eovariable.png
-  :width: 300
-  :align: center
-  :alt: Top level common structure
-
-  EOVariable with chunks
-
-Instantiate a new EOVariable and assign new coordinates
--------------------------------------------------------
-
-Let's assign an EOVariable containing a numpy 2D array. You also have to indicate the name of the dimensions
-for this variable, that will be used to assign coordinates to this variable.
+Coordinates can be assigned using standard xarray operations:
 
 .. jupyter-execute::
 
-    variable = EOVariable(data=np.random.random_sample(size=(128,128)), dims=("x","y"))
+    variable = variable.assign_coords(x=range(128), y=range(128))
 
-This will allow to create an :py:class:`xarray.DataArray` the EOVariable.
-You can then assign coordinates to this variable (which will be contained inside the DataArray) using
-the :py:meth:`xarray.DataArray.assign_coords` function which takes as argument the dimensions that you defined
-for your variable (here ``x`` and ``y``).
+Dask Arrays and Chunking
+------------------------
+
+When a CPM variable contains a Dask array, its data is divided into *chunks*
+(smaller array blocks). Chunking enables parallel and distributed computation.
+
+Choosing appropriate chunk shapes is essential for performance when computing
+EO products.
+
+To inspect chunking, use:
 
 .. jupyter-execute::
 
-   variable.assign_coords(x=range(0,128),y=range(0,128))
+    variable.chunks
 
-Now that we created a new variable and assigned coordinates, let's apply numerical operation on it.
+To rechunk, use:
 
-Numerical operations
+.. jupyter-execute::
+
+    variable = variable.chunk((2, 1))
+
+Numerical Operations
 --------------------
 
-:py:class:`~eopf.product.eo_variable.EOVariable` class uses :py:class:`xarray.DataArray` to store data from the variables.
-Any type of xarray-compatible processing (numpy, scipy, ...) can therefore be applied to it.
-It handles a collection of Mixin operators and functions attempting to be compliant with the Python array API standard
-which allow users to perform numerical operations directly with EOVariables as shown below:
+All numerical operations available on xarray DataArrays may be applied directly:
 
 .. jupyter-execute::
 
@@ -76,70 +89,57 @@ which allow users to perform numerical operations directly with EOVariables as s
     variable = variable - (variable / 2)
     variable
 
-Since the data container of the obtained variable is a Dask array, nothing is computed yet and all previous operations are delayed.
-To really apply the previous operations, you have to call the Dask :py:meth:`~eopf.product.eo_variable.EOVariable.compute` method.
+If the DataArray stores Dask-backed data, these operations are lazy.
+To trigger execution:
 
 .. jupyter-execute::
 
     variable.compute()
 
+Data Access
+-----------
 
-The data of an EOVariable is accessible directly with the :py:attr:`~eopf.product.eo_variable.EOVariable.data` property:
+The underlying array is accessible through:
 
 .. jupyter-execute::
 
     variable.data
 
+Masking
+-------
 
-You can also create a mask variable using a comparison operator:
+Boolean masks can be created using comparison operators:
 
 .. jupyter-execute::
 
     mask = (variable > 0.5)
     mask.compute()
 
+Masks can be combined:
+
 .. jupyter-execute::
 
-    mask = (variable > ((variable > 0.5) * 2))
-    mask = mask.compute()
+    mask = (variable > ((variable > 0.5) * 2)).compute()
     mask
 
-And apply a mask on an existing variable:
+And used for subsetting:
 
 .. jupyter-execute::
 
-    masked_var = variable[mask[1,:]]
+    masked_var = variable.isel(x=mask[:, 1].data)
+
     masked_var.compute()
 
 
-Chunking of EOVariable
-----------------------
+Plotting a CPM Variable
+------------------------
 
-As :py:class:`xarray.DataArray`, we provide some convenience way to work with dask chunks over EOVariable.
-
-You can retrieve the chunking of :py:class:`~eopf.product.eo_variable.EOVariable`
-with the property :py:attr:`~eopf.product.eo_variable.EOVariable.chunks`
+Plotting uses standard xarray/Matplotlib functionality:
 
 .. jupyter-execute::
 
-    variable.chunks
-
-you also can set the chunking with :py:meth:`~eopf.product.eo_variable.EOVariable.chunk`
-
-.. jupyter-execute::
-
-   variable.chunk((2,1))
-
-
-Plotting an EOVariable
------------------------
-
-:py:class:`~eopf.product.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.eo_variable.EOVariable.plot` method,
-To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
-
-.. jupyter-execute::
-
-    (variable*256).plot()
+    import matplotlib.pyplot as plt
+    (variable * 256).plot()
     plt.ylabel("y")
     plt.xlabel("x")
     plt.xlim(0, 128)
@@ -147,63 +147,48 @@ To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
     plt.draw()
 
 
-Filtering/Subsetting an EOVariable
-----------------------------------
+Filtering and Subsetting
+------------------------
 
-.. Sphinx is not very found of directives and code blocks in the tables.
-.. The "misspelled" variables are therefore listed in this section.
+CPM does **not** provide custom filtering/subsetting helpers anymore.
+Use standard xarray indexing methods such as ``sel()`` and ``isel()``:
 
-.. spelling:word-list::
+Documentation:
+https://docs.xarray.dev/en/latest/generated/xarray.DataArray.sel.html
 
-    bbox
-    eovar
-    geo
-    loc
-
-
-CPM no longer officially provides a filtering/subsetting function. A legacy CPM subset() function is available but is not recommended.
-
-The correct way is to use xarray standard functions on the EOVariable data : https://docs.xarray.dev/en/latest/generated/xarray.DataArray.sel.html
-CPM wraps some of these functions within EOVariable such as sel() or isel()
-
+Example:
 
 .. jupyter-execute::
 
-    from eopf import EOVariable
-    import xarray as xr
     import numpy as np
+    import xarray as xr
 
-    # Create example DataArray
     time = np.arange('2024-01-01', '2024-01-10', dtype='datetime64[D]')
     latitude = np.linspace(-90, 90, 10)
     longitude = np.linspace(-180, 180, 10)
 
-    eovar = EOVariable(data=xr.DataArray(np.random.rand(len(time), len(latitude), len(longitude)),
-                        coords=[time, latitude, longitude],
-                        dims=['time', 'latitude', 'longitude']))
+    eovar = xr.DataArray(
+        np.random.rand(len(time), len(latitude), len(longitude)),
+        coords=[time, latitude, longitude],
+        dims=['time', 'latitude', 'longitude']
+    )
 
-    # Subset by a single time point
     subset_time = eovar.sel(time='2024-01-05')
-
-    # Subset by a time range
     subset_time_range = eovar.sel(time=slice('2024-01-02', '2024-01-04'))
+    subset_lat_lon_range = eovar.sel(latitude=slice(-30, 30),
+                                     longitude=slice(-60, 60))
 
-    # Subset by latitude and longitude ranges
-    subset_lat_lon_range = eovar.sel(latitude=slice(-30, 30), longitude=slice(-60, 60))
+    subset_condition = eovar.where(
+        (eovar.latitude > -30) & (eovar.latitude < 30) &
+        (eovar.longitude > -60) & (eovar.longitude < 60),
+        drop=True
+    )
 
-    # Advanced subsetting with conditions
-    subset_condition = eovar.data.where((eovar.data.latitude > -30) & (eovar.data.latitude < 30) &
-                                  (eovar.data.longitude > -60) & (eovar.data.longitude < 60), drop=True)
-
-    # Combined subset
-    subset_combined_eovar = eovar.sel(time=slice('2024-01-02', '2024-01-04')).sel(latitude=slice(-30, 30), longitude=slice(-60, 60))
-
-    # Print the subsets
-    print(subset_time)
-    print(subset_time_range)
-    print(subset_lat_lon_range)
-    print(subset_condition)
-    print(subset_combined_eovar)
+    subset_combined = (
+        eovar.sel(time=slice('2024-01-02', '2024-01-04'))
+             .sel(latitude=slice(-30, 30), longitude=slice(-60, 60))
+    )
 
 .. _Common Data Model: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html
+.. _xarray: https://docs.xarray.dev
 .. _Dask: https://www.dask.org/

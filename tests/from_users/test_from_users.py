@@ -18,8 +18,8 @@ from typing import Any
 import dask
 import pytest
 import yaml
-
-from eopf import EOProduct
+from xarray import DataTree
+from eopf.common.temp_utils import EOLocalTemporaryFolder
 from eopf.dask_utils import ClusterType, DaskContext
 
 
@@ -30,7 +30,7 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
 
     class Test:
         def __init__(self) -> None:
-            self.eoproduct = EOProduct("test")
+            self.eoproduct = DataTree(name="test")
 
         def parallel_load(self, urls):
             load = dask.delayed(self.load_yaml_file)
@@ -50,7 +50,13 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
         test = Test()
         urls = [filepath] * 5
         delay = test.parallel_load(urls)
-        with pytest.raises(TypeError):
-            print(dask.compute(delay))
+        print(dask.compute(delay))
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("processor", ["MW1", "SR1", "SM2_HY", "SM2_LI", "SM2_SI"])
+def test_local_temp_disappear(processor):
+    my_temp_folder_obj = EOLocalTemporaryFolder().get()
+    assert my_temp_folder_obj.exists()

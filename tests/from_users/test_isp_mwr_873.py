@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from eopf import EOSafeStore
+from eopf import EODataTreeSafeStore
 from eopf.accessor.memmap_accessors import MemMapAccessor
 
 
@@ -30,7 +30,7 @@ def test_memmap_open_uint16_isp_873(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_safe_load(EMBEDED_TEST_DATA_FOLDER: str):
-    store = EOSafeStore(
+    store = EODataTreeSafeStore(
         url=os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "from_user",

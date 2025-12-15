@@ -125,7 +125,7 @@ Let's load and explore the new product:
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.safe import EOSafeStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
 
     #add tutorial mapping files to mapping manager
     mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S03OLCLFR.json")
@@ -133,7 +133,7 @@ Let's load and explore the new product:
     mm = EOPFMappingManager(mf)
 
     path_b = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store_b = EOSafeStore(path_b, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    safe_store_b = EODataTreeSafeStore(path_b, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop_b = safe_store_b.load(name = "SAMPLE07b_S03OLCLFR") # Create and return the EOProduct
     eop_b
 
@@ -226,7 +226,7 @@ The next code snippet loads the legacy product shown above.
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.safe import EOSafeStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
 
     #add tutorial mapping files to mapping manager
     mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S03OLCLFR.json")
@@ -234,7 +234,7 @@ The next code snippet loads the legacy product shown above.
     mm = EOPFMappingManager(mf)
 
     path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    safe_store = EODataTreeSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE07_S03OLCLFR") # Create and return the EOProduct
     eop
 

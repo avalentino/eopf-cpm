@@ -14,18 +14,18 @@
 # limitations under the License.
 import pytest
 
-from eopf import EOZarrStore
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
-from eopf.store.abstract import EOProductStore
+from eopf.store.abstract import EOAbstractDataTreeStore
+from eopf.store.datatree_store import EODataTreeStore
 from eopf.store.store_factory import EOStoreFactory
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("filename, format, expected_type", [("test.zarr", "zarr", EOZarrStore)])
+@pytest.mark.parametrize("filename, format, expected_type", [("test.zarr", "zarr", EODataTreeStore)])
 def test_store_factory(filename, format, expected_type):
     factory = EOStoreFactory
     store = factory.get_product_store_by_format(format)
-    assert isinstance(store, type) and issubclass(store, EOProductStore)
+    assert isinstance(store, type) and issubclass(store, EOAbstractDataTreeStore)
 
     with pytest.raises(EOStoreFactoryNoRegisteredStoreError):
         store = factory.get_product_store_by_format("false_format")

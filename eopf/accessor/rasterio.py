@@ -24,15 +24,15 @@ import os
 import pathlib
 import warnings
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union
+from typing import Any, Iterator, List, Optional, Union
 
 import dask
 import numpy as np
 import rasterio
 import rioxarray
 import xarray
+from xarray import DataArray, Dataset
 
-from eopf import EOGroup, EOVariable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
@@ -40,14 +40,8 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import (
-    AccessorInvalidRequestError,
-    MissingArgumentError,
-)
+from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 # since the cog store is non product specific, many variable do not have a geo-reference
 # hence we filter out NotGeoreferencedWarning warnings
@@ -77,7 +71,7 @@ class EORasterIOAccessor(EOAccessor):
         super().__init__(url, *args, **kwargs)
         self._raster: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset]] = None
 
-    def __getitem__(self, key: str) -> Any:
+    def __getitem__(self, key: str) -> Union[xarray.DataArray, xarray.Dataset]:
         """
         Get the data from a raster file
         Parameters
@@ -93,26 +87,15 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         node = self._select_node(key)
         if isinstance(node, xarray.Variable):
-            return EOVariable(data=node)
-
-        if isinstance(node, xarray.core.coordinates.Coordinates):
-            return EOGroup(
-                variables={key: EOVariable(data=value.variable.to_base_variable()) for key, value in node.items()},
-            )
-
-        group = EOGroup()
-        group["value"] = EOVariable(data=node.data)
-        group["coordinates"] = EOGroup(
-            variables={key: EOVariable(data=value.variable.to_base_variable()) for key, value in node.coords.items()},
-        )
-        return group
+            return xarray.DataArray(data=node)
+        return node
 
     def __len__(self) -> int:
         if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         return 2
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: xarray.DataArray | xarray.Dataset) -> None:
         """
         Write a variable to a rasterio raster
         Parameters
@@ -130,11 +113,7 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before accessing it")
 
         # only rasters should be written
-        if isinstance(value, EOVariable) and len(value.dims) == 2:
-            # unscale values if they were scaled
-            if self._mask_and_scale:
-                value.unscale()
-
+        if isinstance(value, DataArray) and len(value.dims) == 2:
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
             da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
@@ -156,7 +135,7 @@ class EORasterIOAccessor(EOAccessor):
     def is_group(self, path: str) -> bool:
         try:
             node = self._select_node(path)
-            return isinstance(node, (xarray.core.coordinates.Coordinates, xarray.DataArray))
+            return isinstance(node, (xarray.Dataset, xarray.DataArray))
         except AccessorInvalidRequestError:
             return False
 
@@ -178,8 +157,7 @@ class EORasterIOAccessor(EOAccessor):
         node = self._select_node(path)
         if path in ["", "/"]:
             return iter(["value", "coordinates"])
-
-        if isinstance(node, xarray.core.coordinates.Coordinates):
+        if isinstance(node, xarray.Dataset):
             return iter(node.keys())  # type: ignore
 
         return iter([])
@@ -187,21 +165,17 @@ class EORasterIOAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """TBD"""
         super().open(mode=mode, chunk_sizes=chunk_sizes)
-        if "scale_apply" in kwargs:
-            kwargs.pop("scale_apply")
-        if "mask_apply" in kwargs:
-            kwargs.pop("mask_apply")
         kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
         # If no chunks specified only do one
         if chunk_sizes is None:
             self._chunk_sizes = -1
-        if self._mode == OpeningMode.OPEN:
+        if self._mode == "r":
             if self.url.islocal():
                 self._raster = rioxarray.open_rasterio(
                     self.url.path,
@@ -229,10 +203,22 @@ class EORasterIOAccessor(EOAccessor):
     def guess_can_read(file_path: str) -> bool:
         return pathlib.Path(file_path).suffix in [".tiff", ".tif", ".jp2"]
 
-    def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
+    @staticmethod
+    def coords_to_data_vars(ds: xarray.DataArray) -> xarray.Dataset:
+        # Create data_vars from coord values using dummy dimension names
+        data_vars = {}
+        for name, coord in ds.coords.items():
+            dims = tuple(f"dim_{i}" for i in range(coord.ndim))  # avoid index coords
+            data_vars[name] = xarray.Variable(dims, coord.data)
+
+        # Create a new Dataset with NO coords (dims will come from variables)
+        new = xarray.Dataset(data_vars=data_vars)
+        return new
+
+    def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.Dataset]:
         self._raster_is_ok()
 
-        if isinstance(self._raster, xarray.Variable) or isinstance(self._raster, xarray.DataArray):
+        if isinstance(self._raster, (xarray.Variable, xarray.DataArray)):
             if path in ["", "/"]:
                 return self._raster
 
@@ -245,7 +231,7 @@ class EORasterIOAccessor(EOAccessor):
             if any(path.startswith(key) for key in ["coordinates", "/coordinates"]):
                 path = path.partition("coordinates")[-1]
                 if not path:
-                    return self._raster.coords
+                    return EORasterIOAccessor.coords_to_data_vars(self._raster)
                 if path.startswith("/"):
                     path = path[1:]
                 if path in self._raster.coords:
@@ -317,16 +303,16 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
-    ) -> "EOAccessor":
+    ) -> "EORasterIOAccessorToAttr":
         """TBD"""
         super().open(mode=mode, chunk_sizes=chunk_sizes)
         # If no chunks specified only do one
         if chunk_sizes is None:
             self._chunk_sizes = -1
-        if self._mode == OpeningMode.OPEN:
+        if self._mode == "r":
             if self.url.islocal():
                 self._raster = rioxarray.open_rasterio(
                     self.url.path,
@@ -382,7 +368,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
                 else:
                     translated_dic[k] = extractor()
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
 
@@ -390,7 +376,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
         if self._attrs_mapping is not None:
             self._translate_dict(self._attrs_mapping, self._translated_attrs)
 
-        eog: EOGroup = EOGroup("product_metadata", attrs=self._translated_attrs)
+        eog: DataArray = DataArray(name="product_metadata", attrs=self._translated_attrs)
         return eog
 
     # docstr-coverage: inherited
@@ -436,7 +422,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -460,8 +446,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         self
 
         """
-        mode = OpeningMode.cast(mode)
-        if mode != OpeningMode.OPEN:
+        if mode != "r":
             raise NotImplementedError()
 
         try:
@@ -520,7 +505,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             ],
         )
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -535,7 +520,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         """
 
         ndarray = self._get_ndarray_from_stores()
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
     def _sort_source_urls(self) -> None:
         """
@@ -602,7 +587,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -640,7 +625,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}") from e
         return elem.text
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the data in an eo_variable with concatenated and folded data
 
@@ -685,6 +670,6 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             array_idx = [slice(None)] * len(reshaped_ndarray.shape)
             array_idx[dim_idx] = dim_loc  # type:ignore
 
-            return EOVariable(data=reshaped_ndarray[*array_idx])
+            return DataArray(data=reshaped_ndarray[*array_idx])
 
-        return EOVariable(data=reshaped_ndarray)
+        return DataArray(data=reshaped_ndarray)

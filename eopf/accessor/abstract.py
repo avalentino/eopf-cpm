@@ -25,17 +25,18 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Type, Union
+
+from xarray import DataArray
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
-from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.logging import EOLogging
 
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
+if TYPE_CHECKING:
+    from xarray import DataArray, Dataset
 
 
 class AccessorStatus(enum.Enum):
@@ -66,18 +67,13 @@ class EOAccessor(MutableMapping[str, Any]):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
-        self._mode: OpeningMode = OpeningMode.OPEN
+        self._mode: OpeningMode = "r"
         self._config: dict[str, Any] = {}
-        self._mask_and_scale = True
         self._kwargs = kwargs
         self._logger = EOLogging().get_logger("eopf.accessor.abstract")
-        eopf_config = EOConfiguration()
-
-        if "mask_and_scale" not in kwargs:
-            self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
         self._chunk_sizes: Optional[Chunk] = None
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         return self[key]
 
     def __del__(self) -> None:
@@ -135,7 +131,7 @@ class EOAccessor(MutableMapping[str, Any]):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -143,8 +139,8 @@ class EOAccessor(MutableMapping[str, Any]):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
-            mode to open the store; default to open
+        mode: OpeningMode literal , optional
+            mode to open the store; default to 'r'
         chunk_sizes: Chunk
             Chunk sizes along each dimension
         **kwargs: Any
@@ -153,7 +149,7 @@ class EOAccessor(MutableMapping[str, Any]):
         if self._status == AccessorStatus.OPEN:
             self._logger.warning(f"Accessor {self} is already open !!!")
         self._status = AccessorStatus.OPEN
-        self._mode = OpeningMode.cast(mode)
+        self._mode = mode
         self._chunk_sizes = chunk_sizes
         return self
 
@@ -289,15 +285,6 @@ class EOAccessor(MutableMapping[str, Any]):
         """bool: this store can be list or not"""
         return True
 
-    @property
-    def scale_and_mask(self) -> bool:
-        """Apply the mask and scale or not"""
-        return self._mask_and_scale
-
-    @scale_and_mask.setter
-    def scale_and_mask(self, newval: bool) -> None:
-        self._mask_and_scale = newval
-
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         """Update attrs in the store
@@ -358,7 +345,7 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
 
     """
 
-    def __setitem__(self, k: str, v: "EOObject") -> None:
+    def __setitem__(self, k: str, v: Union["DataArray", "Dataset"]) -> None:
         raise NotImplementedError()
 
     @property
@@ -368,12 +355,12 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, chunk_sizes, **kwargs)
-        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+        if self._mode != "r":
             raise NotImplementedError("Read only accessor, only ")
         return self
 

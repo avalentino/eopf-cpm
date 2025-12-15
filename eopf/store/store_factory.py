@@ -15,7 +15,7 @@
 """
 store_factory.py
 
-EOProductStore yet an other factory pattern
+EOProductStore yet another factory pattern
 
 """
 
@@ -23,7 +23,7 @@ from typing import Any, Callable, Optional, Type
 
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
-from eopf.store import EOProductStore
+from eopf.store.abstract import EOAbstractDataTreeStore
 
 
 class EOStoreFactory:
@@ -31,13 +31,19 @@ class EOStoreFactory:
     The EOProductStore factory impl
     """
 
-    product_formats: dict[str, Type[EOProductStore]] = {}
+    product_formats: dict[str, Type[EOAbstractDataTreeStore]] = {}
 
     def __new__(cls, *args: Any, **kwargs: Any) -> None:
         raise TypeError("EOStoreFactory can not be instantiated : static class !!")
 
     @classmethod
-    def register_store(cls, product_format: str) -> Callable[[Type[EOProductStore]], Type[EOProductStore]]:
+    def register_store(
+        cls,
+        product_format: str,
+    ) -> Callable[
+        [Type[EOAbstractDataTreeStore]],
+        Type[EOAbstractDataTreeStore],
+    ]:
         """
         Register a store
         Parameters
@@ -49,7 +55,9 @@ class EOStoreFactory:
 
         """
 
-        def inner_register(wrapped: Type[EOProductStore]) -> Type[EOProductStore]:
+        def inner_register(
+            wrapped: Type[EOAbstractDataTreeStore],
+        ) -> Type[EOAbstractDataTreeStore]:
             cls.product_formats[product_format] = wrapped
             return wrapped
 
@@ -60,7 +68,7 @@ class EOStoreFactory:
         cls,
         file_path: str | AnyPath,
         storage_options: Optional[dict[str, Any]] = None,
-    ) -> Type[EOProductStore]:
+    ) -> Type[EOAbstractDataTreeStore]:
         """
         Get the store able to read this file, file need to exist
         Parameters
@@ -79,7 +87,7 @@ class EOStoreFactory:
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path_any}")
 
     @classmethod
-    def get_product_store_by_filename(cls, file_path: str) -> Type[EOProductStore]:
+    def get_product_store_by_filename(cls, file_path: str) -> Type[EOAbstractDataTreeStore]:
         """
         Get the store able to read this filename, this is a simple dummy test on the filename
         Parameters
@@ -96,7 +104,7 @@ class EOStoreFactory:
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with filename : {file_path}")
 
     @classmethod
-    def get_product_store_by_format(cls, item_format: str) -> Type[EOProductStore]:
+    def get_product_store_by_format(cls, item_format: str) -> Type[EOAbstractDataTreeStore]:
         """
         Get the product store by asking with a specific format ( zarr etc)
         Parameters
@@ -112,7 +120,9 @@ class EOStoreFactory:
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store with format : {item_format}")
 
     @classmethod
-    def get_product_stores_available(cls) -> dict[str, Type[EOProductStore]]:
+    def get_product_stores_available(
+        cls,
+    ) -> dict[str, Type[EOAbstractDataTreeStore]]:
         """
         Get the available product store dict
         Returns

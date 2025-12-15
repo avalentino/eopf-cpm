@@ -28,7 +28,7 @@ import click
 from eopf import EOConfiguration, __version__, convert
 from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.logging import EOLogging
-from eopf.store.zarr import ZARR_PRODUCT_FORMAT
+from eopf.store.datatree_store import ZARR_PRODUCT_FORMAT
 
 
 class EOCLIConvert(EOPFPluginCommandCLI):
@@ -49,7 +49,6 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         click.Argument(["source_path"], type=click.Path()),
         click.Argument(["target_path"], type=click.Path()),
         click.Option(["--target_format"], type=str, default=ZARR_PRODUCT_FORMAT),
-        click.Option(["--mask_and_scale"], type=bool),
         click.Option(["--mapping-folder"], type=click.Path()),
     ]
     help = (
@@ -59,7 +58,6 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         "  source_path = Source product to convert\n\n"
         "  target_path = Product to write the result to or directory\n\n"
         "  [--target_format] = specify the target format if directory given (ex: zarr)\n\n"
-        "  [--mask_and_scale] = specify mask and scale option (true/false)\n\n"
         "  [--mapping-folder] = specify alternative mapping folder\n\n"
     )
 
@@ -68,7 +66,6 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         source_path: str,
         target_path: str,
         target_format: str,
-        mask_and_scale: bool,
         mapping_folder: None | str,
         *args: Any,
         **kwargs: Any,
@@ -92,15 +89,13 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         logger.info(f"CPM Version {__version__}")
         logger.info(f"Converting product {source_path} to {target_path}")
         logger.info(f"Target format {target_format}")
-        if mask_and_scale is not None:
-            logger.info(f"Mask and scale {mask_and_scale}")
+
         if mapping_folder is not None:
             EOConfiguration()["mapping__folder"] = mapping_folder
         try:
             _, name = convert(
                 source_path=source_path,
                 target_path=target_path,
-                mask_and_scale=mask_and_scale,
                 target_format=target_format,
             )
             logger.info(f"Converted to {name}")

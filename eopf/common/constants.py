@@ -21,92 +21,14 @@ hold the constants and enums of the project
 
 import os.path
 from enum import Enum
-from typing import Any
+from typing import Any, Final, Literal
 
 import numpy as np
 from xarray.backends import zarr
 
 import eopf
 
-
-class OpeningInfo:
-    """
-    Opening mode retainer
-    """
-
-    def __init__(self, str_mode: str) -> None:
-        """
-        OpeningInfo enum, kind of useless if using standard r,w etc
-        Parameters
-        ----------
-        str_mode
-        """
-        self._file_opening_mode: str = str_mode
-
-    def __repr__(self) -> str:
-        """
-        Representation is the opening mode str
-        Returns
-        -------
-
-        """
-        return self.file_opening_mode
-
-    @property
-    def file_opening_mode(self) -> str:
-        return self._file_opening_mode
-
-
-class OpeningMode(Enum):
-    """
-    Opening mode retainer
-    """
-
-    CREATE = OpeningInfo("w")
-    CREATE_OVERWRITE = OpeningInfo("w")
-    CREATE_NO_OVERWRITE = OpeningInfo("w-")
-    OPEN = OpeningInfo("r")
-    UPDATE = OpeningInfo("r+")
-    APPEND = OpeningInfo("a")
-
-    @classmethod
-    def cast(cls, value: Any) -> "OpeningMode":
-        """
-        Cast the value to an opening mode
-        Transition to go from OpeningMode to simple rw str
-        Parameters
-        ----------
-        value
-
-        Returns
-        -------
-
-        """
-        if isinstance(value, OpeningMode):
-            return value
-        if isinstance(value, str):
-            try:
-                return OpeningMode[value]
-            except KeyError:
-                return OpeningMode.from_standard_str_mode(value)
-        raise NotImplementedError(f"Construction of OpeningMode from {type(value)} is not implemented")
-
-    @classmethod
-    def from_standard_str_mode(cls, mode: str) -> "OpeningMode":
-        """
-        Get the corresponding standard mode
-        Parameters
-        ----------
-        mode : str, r w etc
-
-        Returns
-        -------
-        The corresponding mode
-        """
-        for v in OpeningMode:
-            if v.value.file_opening_mode == mode:
-                return v
-        raise ValueError(f"Mode {mode} is not available in OpeningMode")
+OpeningMode = Literal["w", "w-", "r", "r+", "a"]
 
 
 class ProductType(Enum):
@@ -199,10 +121,26 @@ EOV_IS_MASKED = "eopf_is_masked"
 ZARR_EOV_ATTRS = "_eopf_attrs"
 
 # EOProduct/EOContainer
-EOPF_CATEGORY_ATTR = "eopf_category"
-EOPRODUCT_CATEGORY = "eoproduct"
-EOCONTAINER_CATEGORY = "eocontainer"
+EOPF_CATEGORY_ATTR: Final = "eopf_category"
+# Runtime constants
+EOPRODUCT_CATEGORY: Literal["eoproduct"] = "eoproduct"
+EOCONTAINER_CATEGORY: Literal["eocontainer"] = "eocontainer"
 UNKNOWN_CATEGORY = "unknown"
+
+# Static type
+ProductKind = Literal["eoproduct", "eocontainer"]
+
+
+def get_product_kind(attrs: dict[str, Any]) -> str:
+    if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+        if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (
+            EOCONTAINER_CATEGORY,
+            EOPRODUCT_CATEGORY,
+        ):
+            return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
+    return UNKNOWN_CATEGORY
+
+
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 # Path constants

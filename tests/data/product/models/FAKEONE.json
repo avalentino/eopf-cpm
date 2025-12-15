@@ -111,12 +111,9 @@
         "stac_discovery/properties/processing:level": {},
         "stac_discovery/properties/providers": {},
         "stac_discovery/links": {},
-        "stac_discovery/assets/oa01_radiance/href": {},
-        "stac_discovery/assets/oa01_radiance/title": {},
-        "stac_discovery/assets/oa02_radiance/href": {},
-        "stac_discovery/assets/oa02_radiance/title": {},
-        "stac_discovery/assets/truc/href": {},
-        "stac_discovery/assets/truc/title": {},
+        "stac_discovery/assets": {
+          "dont_look_under": true
+        },
         "other_metadata/eopf_category": {},
         "other_metadata/radiance_coeff": {},
         "other_metadata/absolute_orbit_number": {},

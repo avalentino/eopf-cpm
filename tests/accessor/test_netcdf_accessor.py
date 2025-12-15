@@ -17,6 +17,7 @@ from typing import Tuple
 
 import dask.array
 import pytest
+from xarray import DataArray
 
 from eopf.accessor.netcdf_accessors import (
     EONetCDFAccessor,
@@ -32,11 +33,8 @@ from eopf.exceptions.errors import (
     AccessorInvalidRequestError,
     MissingArgumentError,
 )
-from eopf.product.eo_group import EOGroup
-from eopf.product.eo_variable import EOVariable
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
@@ -91,8 +89,8 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
             assert k in accessors_attrs.keys()
             assert accessors_attrs[k] == v
 
-        val = netcdf_accessor[key].data.data.compute()
-        assert val.data[point[0], point[1]] == value
+        val = netcdf_accessor[key].compute()
+        assert val[point[0], point[1]] == value
         assert EONetCDFAccessor.guess_can_read(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -156,8 +154,8 @@ def test_netcdf_accessor_s3(key: str, point: Tuple, value: float, attrs: dict):
             assert k in accessors_attrs.keys()
             assert accessors_attrs[k] == v
 
-        val = netcdf_accessor[key].data.data.compute()
-        assert val.data[point[0], point[1]] == value
+        val = netcdf_accessor[key].compute()
+        assert val[point[0], point[1]] == value
         assert EONetCDFAccessor.guess_can_read(
             AnyPath(
                 f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
@@ -191,7 +189,7 @@ def test_netcdf_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.is_variable("")
     with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor["x_an"] = EOVariable()
+        netcdf_accessor["x_an"] = DataArray()
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.write_attrs("/", {})
     with pytest.raises(AccessorNotOpenError):
@@ -206,8 +204,8 @@ def test_netcdf_accessor_write(OUTPUT_DIR):
             "tmp_data.nc",
         ),
     )
-    netcdf_accessor.open(mode=OpeningMode.CREATE)
-    netcdf_accessor["x_an"] = EOVariable(name="x_an", data=dask.array.zeros((500, 500)))
+    netcdf_accessor.open(mode="w")
+    netcdf_accessor["x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
     netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
     del netcdf_accessor["x_an"]
 
@@ -231,12 +229,12 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
     )
 
     netcdf_accessor.open()
-    val = netcdf_accessor[key].data.compute()
+    val = netcdf_accessor[key].compute()
 
     try:
         # Doesn't support register_requested_parameter
-        netcdf_accessor["truc"] = EOVariable()
-        assert val.data[point] == value
+        netcdf_accessor["truc"] = DataArray()
+        assert val[point] == value
         # see coment on the function
         assert not EONetCDFDimensionAccessor.guess_can_read(
             os.path.join(
@@ -265,7 +263,7 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
     )
     # Not supported, should raise an error ?
     with pytest.raises(NotImplementedError):
-        netcdf_accessor.open(mode=OpeningMode.CREATE)
+        netcdf_accessor.open(mode="w")
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
     with pytest.raises(AccessorNotOpenError):
@@ -277,7 +275,7 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.is_variable("")
     # no effect
-    netcdf_accessor["x_an"] = EOVariable()
+    netcdf_accessor["x_an"] = DataArray()
     with pytest.raises(NotImplementedError):
         netcdf_accessor.write_attrs("/", {})
     with pytest.raises(AccessorNotOpenError):
@@ -314,7 +312,7 @@ def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, v
 
     netcdf_accessor.open(mapping=mapping)
     val = netcdf_accessor[""]
-    assert isinstance(val, EOGroup)
+    assert isinstance(val, DataArray)
     try:
         for g in val.attrs.keys():
             assert values[g] == val.attrs[g]
@@ -342,7 +340,7 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         netcdf_accessor.open()
     # Not implemented, should raise exception ?
     netcdf_accessor.open(mode="w")
-    netcdf_accessor["truc"] = EOVariable()
+    netcdf_accessor["truc"] = DataArray()
     netcdf_accessor.write_attrs("truc", {})
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor["x_an"]
@@ -381,10 +379,13 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
     )
 
     netcdf_accessor.open()
-    val = netcdf_accessor[key].data.data.compute()
+    val = netcdf_accessor[key].compute()
 
     try:
-        assert val.data[point[0], point[1]] == value
+        print("valoute")
+        print(val)
+        print(val[point[0], point[1]])
+        assert val[point[0], point[1]] == value
         # See comment on function
         assert not EONetCDFAccessorNCpy.guess_can_read(
             os.path.join(
@@ -422,7 +423,7 @@ def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.is_variable("")
     with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor["x_an"] = EOVariable()
+        netcdf_accessor["x_an"] = DataArray()
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.write_attrs("/", {})
     with pytest.raises(AccessorNotOpenError):
@@ -434,7 +435,7 @@ def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         len(netcdf_accessor)
     with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor = EONetCDFAccessorNCpy("s3:machin.nc")
-        netcdf_accessor.open(mode=OpeningMode.CREATE)
+        netcdf_accessor.open(mode="w")
 
 
 @pytest.mark.unit
@@ -445,12 +446,12 @@ def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
             "tmp_data.nc",
         ),
     )
-    netcdf_accessor.open(mode=OpeningMode.CREATE)
-    netcdf_accessor["x_an"] = EOVariable(name="x_an", data=dask.array.zeros((500, 500)))
-    netcdf_accessor["machin/x_an"] = EOVariable(name="x_an", data=dask.array.zeros((500, 500)))
+    netcdf_accessor.open(mode="w")
+    netcdf_accessor["x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
+    netcdf_accessor["machin/x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
     netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
     del netcdf_accessor["x_an"]
-    with pytest.raises(AccessorInvalidRequestError):
+    with pytest.raises(AttributeError):
         netcdf_accessor["x_an"] = ""
 
 

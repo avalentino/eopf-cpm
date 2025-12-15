@@ -25,8 +25,8 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from xarray import DataArray, DataTree
 
-from eopf import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 
@@ -56,7 +56,7 @@ class EOQCVarBase(EOQC):
     variables: list[str]
 
     # docstr-coverage: inherited
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         """
         Check each variabless
 
@@ -68,14 +68,14 @@ class EOQCVarBase(EOQC):
         -------
         Result of the check
         """
-        if not isinstance(eo_object, EOProduct):
-            raise TypeError("Target is not an EOProduct, only EOProduct accepted")
+        if not isinstance(eo_object, DataTree):
+            raise TypeError("Target is not an DataTree, only DataTree accepted")
         res = EOQCPartialCheckResult()
         if len(self.variables) == 0:
             return EOQCPartialCheckResult(status=True, message="SKIPPED: No variable/group to check")
         for var_path in self.variables:
             try:
-                attr_value = eo_object[var_path]
+                var_value = eo_object.cpm.get_item(var_path)
             except KeyError:
                 res = res + EOQCPartialCheckResult(
                     status=False,
@@ -83,13 +83,13 @@ class EOQCVarBase(EOQC):
                     f"in product for check {type(self).__name__}",
                 )
                 continue
-            res = res + self._var_check(var_path, attr_value, eo_object)
+            res = res + self._var_check(var_path, var_value, eo_object)
         if res is None:
             return EOQCPartialCheckResult(status=False, message="ERROR: This should not happen")
         return res
 
     @abstractmethod
-    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: DataTree) -> EOQCPartialCheckResult:
         """
         Placeholder to be overriden in sub class
 
@@ -128,7 +128,7 @@ class EOQCPathAvailable(EOQCVarBase):
 
     """
 
-    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: DataTree) -> EOQCPartialCheckResult:
         """
         Path is available in the product check
 
@@ -186,7 +186,7 @@ class EOQCVarInRange(EOQCVarBase):
     max: np.float64
     strict: bool = False
 
-    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: DataTree) -> EOQCPartialCheckResult:
         """
         Check that the variable value are in the specified range
 
@@ -200,10 +200,22 @@ class EOQCVarInRange(EOQCVarBase):
         -------
             Result of the check
         """
-        if not isinstance(value, EOVariable):
-            raise TypeError("Target is not an EOVariable")
+        if not isinstance(value, DataArray):
+            raise TypeError(f"Target is not a DataArray : {eo_object}")
+
+        # Compute max once (works for numpy or dask-backed DataArray)
+        try:
+            vmax = float(value.max().compute().item())
+        except Exception as e:
+            return EOQCPartialCheckResult(
+                status=False,
+                message=f"FAILED: Could not compute max for variable {var_path}: {e}",
+            )
+
+        # Strict mode
         if self.strict:
-            if self.min < np.float64(value.data.max().compute().item()) < self.max:
+            ok = self.min < vmax < self.max
+            if ok:
                 return EOQCPartialCheckResult(
                     status=True,
                     message=f"PASSED: Variable {var_path} is strictly within {self.min} and {self.max}",
@@ -212,11 +224,15 @@ class EOQCVarInRange(EOQCVarBase):
                 status=False,
                 message=f"FAILED: Variable {var_path} is not strictly within {self.min} and {self.max}",
             )
-        if self.min <= np.float64(value.data.max().compute().item()) <= self.max:
+
+        # Non-strict mode
+        ok = self.min <= vmax <= self.max
+        if ok:
             return EOQCPartialCheckResult(
                 status=True,
                 message=f"PASSED: Variable {var_path} is within {self.min} and {self.max}",
             )
+
         return EOQCPartialCheckResult(
             status=False,
             message=f"FAILED: Variable {var_path} is not within {self.min} and {self.max}",
@@ -227,7 +243,7 @@ class EOQCVarInRange(EOQCVarBase):
 @EOQCFactory.register_eoqc("var_count")
 class EOQCCountVar(EOQCVarBase):
     """
-    This EOQC check that the variables/groups has the number of expected sub elements.
+    This EOQC check that the DataTree node has the number of expected data arrays in its DataSet.
 
     Parameters
     ----------
@@ -244,15 +260,15 @@ class EOQCCountVar(EOQCVarBase):
     variables: list[str]
         List of the variables to check
     expected: int
-        Expected sub groups elements
+        Expected data variables elements
 
     """
 
     expected: int
 
-    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: DataTree) -> EOQCPartialCheckResult:
         """
-        Check var has the expected number of sub elements, for example number of detectors
+        Check var has the expected number of data variables
 
         Parameters
         ----------
@@ -264,14 +280,23 @@ class EOQCCountVar(EOQCVarBase):
         -------
             Result of the check
         """
-        if not isinstance(value, EOGroup):
-            raise TypeError("Target is not a group, can't count element")
 
-        if len(value) != self.expected:
+        if not isinstance(value, DataTree):
             return EOQCPartialCheckResult(
                 status=False,
-                message=f"FAILED: Expected {self.expected} elements under {var_path}, found {len(value)}",
+                message=f"FAILED: {var_path} is not a DataTree node",
             )
+        if value.ds is None:
+            count = 0
+        else:
+            count = len(value.ds.data_vars)
+
+        if count != self.expected:
+            return EOQCPartialCheckResult(
+                status=False,
+                message=f"FAILED: Expected {self.expected} elements under '{var_path}', found {count}",
+            )
+
         return EOQCPartialCheckResult(
             status=True,
             message=f"PASSED: {self.expected} elements found under {var_path}",
@@ -302,7 +327,7 @@ class EOQCNotZeroSizeVar(EOQCVarBase):
 
     """
 
-    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: DataTree) -> EOQCPartialCheckResult:
         """
         Check that the variable is not zero sized
 
@@ -316,10 +341,10 @@ class EOQCNotZeroSizeVar(EOQCVarBase):
         -------
             Result of the check
         """
-        if not isinstance(value, EOVariable):
-            raise TypeError("Target is not an EOVariable")
+        if not isinstance(value, DataArray):
+            raise TypeError("Target is not a DataArray")
 
-        if value.data.size == 0:
+        if value.size == 0:
             return EOQCPartialCheckResult(
                 status=False,
                 message=f"FAILED: {var_path} variable has no data attached",

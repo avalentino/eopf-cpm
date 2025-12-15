@@ -28,11 +28,9 @@ from time import perf_counter
 
 import fsspec
 
-from eopf import EOLogging
+from eopf import EODataTreeSafeStore, EOLogging, EODataTreeStore
 from eopf.dask_utils import ClusterType, DaskContext
 from eopf.store.convert import convert
-from eopf.store.safe import EOSafeStore
-from eopf.store.zarr import EOZarrStore
 
 logging.basicConfig(level=logging.INFO)
 
@@ -105,8 +103,8 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
     }
 
     supported_stores = {
-        "safe": EOSafeStore,
-        "zarr": EOZarrStore,
+        "safe": EODataTreeSafeStore,
+        "zarr": EODataTreeStore,
     }
 
     # check command line arguments

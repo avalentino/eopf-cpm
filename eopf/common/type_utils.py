@@ -26,8 +26,13 @@ import datetime
 from typing import Any, Callable, Literal, Mapping, Optional, Sequence, Union
 
 import numpy as np
+from xarray.namedarray.utils import module_available
 
 from eopf.common import date_utils
+
+
+def zarr_v3() -> bool:
+    return module_available("zarr", minversion="3")
 
 
 def convert_to_native_python_type(obj: Any) -> Any:

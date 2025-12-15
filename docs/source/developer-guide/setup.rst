@@ -21,6 +21,7 @@ Once your project is created, you have to add `eopf` as a dependency depending o
 - **setup.cfg**: following the `setuptools configuration using setup.cfg`_
 - **requirements.txt**: following `managing packages with pip`_
 - **Pipfile**: following `Pipenv usage documentation`_
+- **uv.lock** : for UV managed projects
 
 .. _flit: https://flit.pypa.io/en/latest/
 .. _poetry: https://python-poetry.org/

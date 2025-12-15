@@ -23,14 +23,14 @@ CLI command to validate products
 from typing import Any, Optional
 
 import click
+from xarray import DataTree
 
-from eopf import EOContainer, EOProduct, __version__
+from eopf import __version__
 from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.logging import EOLogging
-from eopf.product import eo_container_validation, eo_product_validation
-from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
+from eopf.product.datatree_validation import ValidationMode, is_valid
 from eopf.store.store_factory import EOStoreFactory
 
 
@@ -91,16 +91,12 @@ class EOCLIValidate(EOPFPluginCommandCLI):
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath.path)
         source_store.open()
-        eop: EOProduct | EOContainer = source_store.load()
+        eop: DataTree = source_store.load()
         source_store.close()
 
         logger.info(f"EO {eop.name} successfully loaded, starting to validate")
-        anomalies: list[AnomalyDescriptor] = []
 
-        if isinstance(eop, EOProduct):
-            flag, anomalies = eo_product_validation.is_valid_product(eop, validation_mode=validation_mode)
-        elif isinstance(eop, EOContainer):
-            flag, anomalies = eo_container_validation.is_valid_container(eop, validation_mode=validation_mode)
+        flag, anomalies = is_valid(eop, validation_mode=validation_mode)
 
         if len(anomalies) != 0:
             logger.error(f"Product {eop.name} is not valid !!!")

@@ -23,19 +23,7 @@ XML acessors implementations
 import re
 from abc import ABC
 from datetime import datetime
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Callable,
-    Dict,
-    Iterator,
-    List,
-    MutableMapping,
-    Optional,
-    Sequence,
-    Tuple,
-    Union,
-)
+from typing import Any, Callable, Dict, Hashable, Iterator, List, MutableMapping, Optional, Sequence, Tuple, Union
 from weakref import WeakValueDictionary
 
 import lxml
@@ -43,8 +31,8 @@ import lxml.etree
 import numpy as np
 import xarray as xr
 from jinja2 import Environment, FileSystemLoader
+from xarray import DataArray
 
-from eopf import EOGroup
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
@@ -53,24 +41,12 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
-from eopf.exceptions import (
-    MissingConfigurationParameterError,
-    XmlManifestNetCDFError,
-    XmlParsingError,
-)
+from eopf.exceptions import MissingConfigurationParameterError, XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.misc_formatters import ToImageSize
-from eopf.formatting.xml_formatters import (
-    ToProcessingHistoryS01,
-    ToProcessingHistoryS03,
-    ToS02Adfs,
-)
+from eopf.formatting.xml_formatters import ToProcessingHistoryS01, ToProcessingHistoryS03, ToS02Adfs
 from eopf.logging.log import EOLogging
-from eopf.product.eo_variable import EOVariable
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):  # pragma: no cover
@@ -112,7 +88,7 @@ class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):  # 
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -178,7 +154,7 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -254,10 +230,10 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
             return lambda x: x.text
         raise NotImplementedError
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -271,7 +247,7 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
 
         self._target_type = kwargs.get("target_type", self._target_type)
@@ -281,7 +257,7 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
         if len(ndarray.shape) == 0:
             raise KeyError(f"No values found for {key} in {self.urls}")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
@@ -318,7 +294,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -342,7 +318,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         # TODO add check
         return self
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match.
         If both ``dimension_index`` and ``dimension_mask`` parameters are specified for the accessor,
@@ -356,7 +332,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
         self._target_type = kwargs.get("target_type", self._target_type)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
@@ -379,7 +355,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
             else:
                 ndarray[*array_idx] = self._target_type["default_value"]
 
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
     def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
         """
@@ -420,7 +396,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
         raise NotImplementedError
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     # docstr-coverage: inherited
@@ -441,7 +417,7 @@ class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     Accessor use to extract mean incidence angles arrays from S02 metadata xml
     """
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -455,7 +431,7 @@ class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         mean_viewing_incidence_angle_list = self.xpath(xpath)[0]
@@ -467,8 +443,8 @@ class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             data.append(band_data)
 
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter.format(data))
-        return EOVariable(data=data)
+            return DataArray(data=formatter.format(data))
+        return DataArray(data=data)
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
@@ -487,7 +463,7 @@ class XMLMeanSunAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     Accessor use to extract mean sun angles arrays from S02 MTD_TL.xml
     """
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -501,15 +477,15 @@ class XMLMeanSunAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self.xpath(xpath)
         data = np.array([elem.text for elem in xpath_result[0].getchildren()])
 
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter.format(data))
-        return EOVariable(data=data)
+            return DataArray(data=formatter.format(data))
+        return DataArray(data=data)
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
@@ -528,7 +504,7 @@ class XMLAngleNamesAccessorS02(AbstractXMLCommonOpenAccessor):
     Accessor use to extract angles's names arrays from S02 xml
     """
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -542,14 +518,14 @@ class XMLAngleNamesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self.xpath(xpath)
         data = np.array([elem.tag.lower().removesuffix("_angle") for elem in xpath_result[0].getchildren()])
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter.format(data))
-        return EOVariable(data=data)
+            return DataArray(data=formatter.format(data))
+        return DataArray(data=data)
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
@@ -568,7 +544,7 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     Accessor use to extract sun angles arrays from S02 xml
     """
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -582,7 +558,7 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
 
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
@@ -597,8 +573,8 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             data.append(elem_data)
 
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter.format(np.array(data)))
-        return EOVariable(data=np.array(data))
+            return DataArray(data=formatter.format(np.array(data)))
+        return DataArray(data=np.array(data))
 
     def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
         array = []
@@ -628,7 +604,7 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     Accessor use to extract incidence angles arrays from S02 xml
     """
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -642,7 +618,7 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self.xpath(xpath)
@@ -673,8 +649,8 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
         data.append(cur_band_data)
 
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter.format(data))
-        return EOVariable(data=data)
+            return DataArray(data=formatter.format(data))
+        return DataArray(data=data)
 
     @staticmethod
     def _xml_values_list_to_numpy_list(values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
@@ -702,10 +678,10 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 @EOAccessorFactory.register_accessor("xmlangles")
 class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
     """
-    Accessor use to extract arrays from an xml file to an EOVariable.
+    Accessor use to extract arrays from an xml file to an DataArray.
     """
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -719,15 +695,15 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
 
         Return
         ----------
-        EOVariable
+        DataArray
         """
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self.xpath(xpath)
         if len(xpath_result) == 0:
             raise KeyError(f"invalid xml xpath : {xpath} on file {self.url} {self._namespaces}")
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter.format(xpath_result))
-        return EOVariable(data=self.create_eo_variable(xpath_result))
+            return DataArray(data=formatter.format(xpath_result))
+        return DataArray(data=self.create_eo_variable(xpath_result))
 
     def create_eo_variable(
         self,
@@ -820,7 +796,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -838,8 +814,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         - 'values_path' : subpath to get the actual values
         - 'namespaces' : namespaces to apply to the xml etree
         """
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             try:
                 self._xmltp_step = kwargs["step_path"]  # replace Any with actual type (typing issue)
                 self._xmltp_value = kwargs["values_path"]
@@ -881,7 +856,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
             raise AttributeError("Invalid dimension")
         return xr.DataArray(data)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """
         This method is used to return eo_variables filled with the tiepoints data
 
@@ -892,7 +867,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
 
         Return
         ----------
-        EOVariable, if the given key match
+        DataArray, if the given key match
 
         Raise
         ----------
@@ -903,7 +878,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         if xpath_results is None or not xpath_results:
             raise KeyError(f"Incorrect xpath {key}")
 
-        return EOVariable(name=key, data=self._get_tie_points_data(key))
+        return DataArray(name=key, data=self._get_tie_points_data(key))
 
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -969,7 +944,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -986,8 +961,7 @@ class XMLManifestAccessor(EOAccessor):
             'mapping' : dict of data mapping with attrs_name:[formatter]xpath format
         """
         self.LOGGER.debug(f"Opening file {self.url}")
-        mode = OpeningMode.cast(mode)
-        if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if mode in ["w", "r+", "a"]:
             try:
                 pattern_infos = kwargs["path_template"]
             except KeyError as e:
@@ -999,7 +973,7 @@ class XMLManifestAccessor(EOAccessor):
             )
             super().open(mode=mode, chunk_sizes=chunk_sizes)
             return self
-        if mode != OpeningMode.OPEN:
+        if mode != "r":
             raise NotImplementedError()
         # get configuration parameters
         try:
@@ -1020,7 +994,7 @@ class XMLManifestAccessor(EOAccessor):
             self._pattern_writer.close()
         self._pattern_writer = None
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         """Getter for CF and OM_EOP attributes of the xml into EOProduct attributes
 
         Parameters
@@ -1037,14 +1011,14 @@ class XMLManifestAccessor(EOAccessor):
         if self._parsed_xml is None:
             self._parse_xml()
 
-        # create an EOGroup and register_requested_parameter its attributes with a dictionary containing CF and OM_EOP
+        # create an DataArray and register_requested_parameter its attributes with a dictionary containing CF and OM_EOP
         if self._metadata_mapping is not None:
             self._attrs = self._translate_attributes(self._metadata_mapping)
         else:
             # Todo provide short_name somewhere
             self._attrs = {}
 
-        eog: EOGroup = EOGroup("product_metadata", attrs=self._attrs)
+        eog: DataArray = DataArray(name="product_metadata", attrs=self._attrs)
         return eog
 
     def _parse_dict_value(self, key: str, value: Any, internal_dict: Dict[str, Any]) -> Any:
@@ -1059,7 +1033,7 @@ class XMLManifestAccessor(EOAccessor):
                 # the xpath is not valid, a warning may be raised
                 # however, to allow reading fields from various xmls, as in the case of S2
                 # we do not raise any warning or error
-                self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                pass
         else:
             try:
                 if self._parsed_xml is None:
@@ -1081,7 +1055,7 @@ class XMLManifestAccessor(EOAccessor):
                 # however, to allow reading fields from various xmls, as in the case of S2
                 # we do not raise any warning or error
                 # might need some refactor at some points
-                self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                pass
 
     def _parse_id_keys(self, key: str, value: Any) -> None:
         try:
@@ -1109,7 +1083,8 @@ class XMLManifestAccessor(EOAccessor):
             # the xpath is not valid, a warning may be raised
             # however, to allow reading fields from various xmls, as in the case of S2
             # we do not raise any warning or error
-            self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
+            pass
+            # self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
     def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
         internal_dict = {}
@@ -1273,19 +1248,19 @@ class XMLManifestAccessor(EOAccessor):
             raise XmlManifestNetCDFError("No dimensions are required")
 
         # create a dict with the requested dims
-        ret_dict: Dict[str, Union[None, int]] = {w: None for w in wanted_dims.split(",")}
+        ret_dict: Dict[Hashable, Union[None, int]] = {w: None for w in wanted_dims.split(",")}
 
         # open netcdf file and read the dims and shape of fist var
         try:
             ncs = EONetCDFAccessor(file_path)
             ncs.open()
             var = ncs[list(ncs.iter("/"))[0]]
-            if isinstance(var, EOVariable):
+            if isinstance(var, DataArray):
                 var_dims = var.dims
-                var_shp = var.data.shape
+                var_shp = var.shape
             else:
                 # practically not possible
-                raise XmlManifestNetCDFError(f"Expected EOVariable not {type(var)}")
+                raise XmlManifestNetCDFError(f"Expected DataArray not {type(var)}")
         finally:
             ncs.close()
 
@@ -1338,8 +1313,8 @@ class XMLManifestAccessor(EOAccessor):
                 return []
             if self._parsed_xml is not None:
                 return formatter.format_stac_mapper(self._parsed_xml, xpath, self._namespaces)
-        except Exception as e:
-            self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+        except Exception:
+            # self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
             return None
 
     def _parse_xml(self) -> None:
@@ -1360,7 +1335,7 @@ class XMLManifestAccessor(EOAccessor):
             except Exception as e:
                 raise XmlParsingError(f"Exception while computing xfdu dom: {e}") from e
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         self.write_attrs(key, value.attrs)
 
     def is_group(self, path: str) -> bool:

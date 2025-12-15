@@ -25,13 +25,13 @@ import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, List, Mapping, Optional, Type, TypeAlias, Union
+from typing import Any, Iterable, List, Mapping, Optional, Type, TypeAlias
 
 from xarray.core.datatree import DataTree
 
 import eopf
-from eopf import EOConfiguration, EOContainer
-from eopf.common import date_utils, file_utils, history_utils
+from eopf import EOConfiguration
+from eopf.common import date_utils, file_utils
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import camel_to_snake
 from eopf.computing.validation import (
@@ -43,13 +43,11 @@ from eopf.computing.validation import (
     validate_output_models,
     validate_run_parameters,
 )
-from eopf.exceptions.errors import (
-    EOComputeBadConfigurationError,
-)
-from eopf.product import EOProduct
-from eopf.product.eo_validation import ValidationMode
+from eopf.exceptions.errors import EOComputeBadConfigurationError
+from eopf.product import history_utils
+from eopf.product.datatree_validation import ValidationMode
 
-DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
+DataType: TypeAlias = DataTree
 MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
 
 EOConfiguration().register_requested_parameter(
@@ -500,13 +498,10 @@ class EOProcessingUnit(EOProcessingBase):
         """
         for output_ptr in outputs.values():
             # output_ptr is a list of products
-            if isinstance(output_ptr, Iterable) and not isinstance(output_ptr, (EOProduct, EOContainer, DataTree)):
+            if isinstance(output_ptr, Iterable) and not isinstance(output_ptr, DataTree):
                 for sub_output in output_ptr:
-                    if isinstance(sub_output, (EOProduct, EOContainer)):
-                        history_utils.extend_history(sub_output, new_history_entry, self.PROCESSOR_LEVEL)
-                    else:
-                        raise ValueError("Can't handle history for non EOProduct/EOContainer types")
-            elif isinstance(output_ptr, (EOProduct, EOContainer)):
+                    history_utils.extend_history(sub_output, new_history_entry, self.PROCESSOR_LEVEL)
+            elif isinstance(output_ptr, DataTree):
                 history_utils.extend_history(output_ptr, new_history_entry, self.PROCESSOR_LEVEL)
             else:
                 raise ValueError("Can't handle history for non EOProduct/EOContainer types")
@@ -521,13 +516,13 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         for p in products.items():
-            # input is a list of products
-            if isinstance(p, Iterable) and not isinstance(p, (EOProduct, EOContainer, DataTree)):
+            # input is a list of productss
+            if isinstance(p, Iterable) and not isinstance(p, DataTree):
                 for pp in p:
-                    if isinstance(pp, (EOProduct, EOContainer)):
-                        pp.validate(validation_mode)
-            elif isinstance(p[1], (EOProduct, EOContainer)):
-                p[1].validate(validation_mode)
+                    if isinstance(pp, DataTree):
+                        pp.cpm.validate(validation_mode)
+            elif isinstance(p[1], DataTree):
+                p[1].cpm.validate(validation_mode)
 
 
 def build_id_list(mapping_data: MappingDataType) -> List[str]:
@@ -546,14 +541,12 @@ def build_id_list(mapping_data: MappingDataType) -> List[str]:
     id_list = []
     for input_ptr in mapping_data.values():
         # input_ptr is a list of products
-        if isinstance(input_ptr, Iterable) and not isinstance(input_ptr, (EOProduct, EOContainer, DataTree)):
+        if isinstance(input_ptr, Iterable) and not isinstance(input_ptr, DataTree):
             for sub_input in input_ptr:
-                if isinstance(sub_input, (EOProduct, EOContainer)):
+                if isinstance(sub_input, DataTree):
                     id_list.append(sub_input.attrs["stac_discovery"]["id"])
-                else:
-                    raise ValueError("Can't handle id for non EOProduct/EOContainer types")
-        elif isinstance(input_ptr, (EOProduct, EOContainer)):
+        elif isinstance(input_ptr, DataTree):
             id_list.append(input_ptr.attrs["stac_discovery"]["id"])
         else:
-            raise ValueError("Can't handle id for non EOProduct/EOContainer types")
+            raise ValueError("Can't handle id for non DataTree types")
     return id_list

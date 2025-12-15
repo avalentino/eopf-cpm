@@ -23,6 +23,7 @@ import glob as gl
 import json
 import os
 import re
+from collections.abc import Hashable
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
 from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast
@@ -35,6 +36,7 @@ from fsspec.implementations.reference import ReferenceFileSystem
 from zarr._storage.store import Store
 from zarr.storage import FSStore
 
+from eopf.common.type_utils import zarr_v3
 from eopf.exceptions import JSONParsingError
 
 PROTOCOL_MARK = "://"
@@ -644,9 +646,10 @@ class AnyPath:
         if self._tmp_dir is None:
             from eopf.common.temp_utils import EOLocalTemporaryFolder
 
-            self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get())
-
-        self._fs.get(self._path, self._tmp_dir.path, recursive=recursive)
+            self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get_uuid_subfolder())
+            self._fs.get(self._path, self._tmp_dir.path, recursive=recursive)
+        if not self._tmp_dir.exists():
+            raise RuntimeError(f"Temporary dir : {self._tmp_dir} no longer exists. Something has messed with it")
 
         if self.iscompressed():
             # If the file is compressed the get will uncompress it in this folder
@@ -657,7 +660,8 @@ class AnyPath:
         """
         Convert this path object to a zarr.storage.FSStore encapsulated in LRU store to optimize S3 access
         """
-        return FSStore(self._path, fs=self._fs)
+        if not zarr_v3():
+            return FSStore(self._path, fs=self._fs)
 
     @classmethod
     def cast(cls, url: Any, **kwargs: dict[str, Any]) -> Self:
@@ -768,7 +772,7 @@ def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, 
     return json.loads(obj_str)
 
 
-def compute_json_size(adict: MutableMapping[str, Any]) -> int:
+def compute_json_size(adict: MutableMapping[Hashable, Any]) -> int:
     """
     Compute the octet size of an exported dict to json
 

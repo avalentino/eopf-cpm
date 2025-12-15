@@ -4,7 +4,7 @@ Processing History
 ==================
 
 Processing history is present as a top level EOProduct attribute. It describes the processing steps carried to obtain
-the current EOProduct, starting from the initial aquisition of data.
+the current EOProduct, starting from the initial acquisition of data.
 
 The format specification can be found here : :ref:`pdfs_processing_history`
 
@@ -20,8 +20,8 @@ First we setup an EOProduct with some example processing history. Note the proce
 
 .. jupyter-execute::
 
-    from eopf import EOProduct, EOContainer
-    from eopf.common.history_utils import get_history, extend_history, check_history_entry
+    from xarray import DataTree
+    from eopf.product.history_utils import get_history, extend_history, check_history_entry
     attrs = {
         "stac_discovery" : {},
         "other_metadata" : {},
@@ -61,7 +61,8 @@ First we setup an EOProduct with some example processing history. Note the proce
         }
     }
     # create test EOProduct
-    eop = EOProduct("test", attrs=attrs)
+    eop = DataTree(name="test")
+    eop.attrs=attrs
 
 Retrieving processing history information
 --------------------------------------------
@@ -76,7 +77,13 @@ Retrieve the entire history
     get_history(eop)
 
 .. note::
-    The EOProduct will automatically sort the processor history in asceding manner, from oldest to newest level and entry
+    To sort the processing history uses the cpm xarray extension in  :py:meth:`~eopf.product.datatree_cpm_extension.CPMProductAccessor`
+
+    .. jupyter-execute::
+
+       import eopf.product.datatree_cpm_extension
+       eop.cpm.sort_processing_history()
+
 
 Retrieve the latest processing level in a generic way, via level index
 
@@ -109,16 +116,20 @@ Let us setup a test EOContainer first
 
 .. jupyter-execute::
 
-    eoc = EOContainer("root_eoc")
-    eoc["rvl"] = EOContainer("rvl")
-    eoc["owi"] = EOContainer("owi")
+    from eopf.common.constants import EOCONTAINER_CATEGORY
+    eoc = DataTree(name="root_eoc")
+    eoc.cpm.product_kind = EOCONTAINER_CATEGORY
+    eoc["rvl"] = DataTree(name="rvl")
+    eoc["rvl"].cpm.product_kind = EOCONTAINER_CATEGORY
+    eoc["owi"] = DataTree(name="owi")
+    eoc["owi"].cpm.product_kind = EOCONTAINER_CATEGORY
     eoc["rvl"]["test"] = eop
     eoc["owi"]["test"] = eop
-    eoc.tree()
+    eoc
 
-When retrieving history for an EOContainer there will be multiple results, one for each EOProduct under the EOCOntainer
-hierarchy. To easily identify results for each EOProduct you the top level key will display the path to the EOProduct
-inside the root EOContainer.
+When retrieving history for a DataTree EOContainer there will be multiple results, one for each DataTree EOProduct
+under the EOContainer hierarchy. To easily identify results for each EOProduct you the top level key will display the
+path to the EOProduct inside the root EOContainer.
 
 Retrieve the latest entry for each EOP, via level index and entry index.
 
@@ -135,7 +146,7 @@ One can filter the results based on the EOP path by passing an eop_id
 Extend processing history information
 --------------------------------------------
 
-Consinder one wants to extend the processing history, i.e., after running a new processor. For this, one can use the
+Consider one wants to extend the processing history, i.e., after running a new processor. For this, one can use the
 ``extend_eop_history`` function.
 
 .. jupyter-execute::
@@ -174,7 +185,7 @@ If one wants to add the new entry to a new level you need to specify the new lev
     get_history(eop, level_id=-1)
 
 .. note::
-    The extend_history can be used also with EOContainers, the new entry will be added for all EOProducts under the
+    The extend_history can be used also with DataTree EOContainers, the new entry will be added for all DataTree EOProducts under the
     container hierarchy.
 
 Checking a processing history entry

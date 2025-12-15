@@ -75,7 +75,7 @@ class ScalingWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
 
 
-class EOZarrStoreWarning(Warning):
+class EODataTreeStoreWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
 
 

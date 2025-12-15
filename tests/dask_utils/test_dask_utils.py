@@ -20,8 +20,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
 from eopf.dask_utils.dask_helpers import (
     get_distributed_client,
-    is_distributed,
-    is_worker_reachable,
+    is_distributed, is_worker_reachable,
 )
 from eopf.exceptions.errors import DaskClusterTimeout
 from tests.data_retrieval import (

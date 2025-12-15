@@ -11,8 +11,7 @@ from xarray import DataArray, Dataset, DataTree, open_datatree
 
 from eopf.computing import merge
 from eopf.computing.merge import (
-    OPEN_DATASET_KWARGS,
-    open_and_combine_tiles,
+    OPEN_DATASET_KWARGS, open_and_combine_tiles,
     sanity_check,
 )
 

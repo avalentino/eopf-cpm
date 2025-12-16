@@ -141,8 +141,8 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def sanitize_quality_ground_range_coord(
-    group: EOVariable,
-    var_name: str,
+    eoc: EOContainer,
+    var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
     var = eoc[var_path]
@@ -161,8 +161,8 @@ def sanitize_quality_ground_range_coord(
 
 
 def sanitize_quality_slant_range_coord(
-    group: EOVariable,
-    var_name: str,
+    eoc: EOContainer,
+    var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
     var = eoc[var_path]

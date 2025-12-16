@@ -139,7 +139,7 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def sanitize_quality_ground_range_coord(
-    group: EOContainer,
+    group: EOVariable,
     var_name: str,
     additional_info: Dict[Any, Any],
 ) -> None:
@@ -156,7 +156,7 @@ def sanitize_quality_ground_range_coord(
 
 
 def sanitize_quality_slant_range_coord(
-    group: EOContainer,
+    group: EOVariable,
     var_name: str,
     additional_info: Dict[Any, Any],
 ) -> None:

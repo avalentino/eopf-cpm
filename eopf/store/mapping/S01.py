@@ -34,7 +34,7 @@ def to_snake_recursive(
 def sanitize_dollar_values(values: Any) -> Any:
     fixed = values
     if isinstance(values, str):
-        fixed = list(map(np.float64, values.split(" ")))  # type: ignore
+        fixed = list(map(np.float64, values.split(" ")))
     return fixed
 
 

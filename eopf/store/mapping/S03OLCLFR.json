@@ -134,7 +134,7 @@
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "dtype": "<i8"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

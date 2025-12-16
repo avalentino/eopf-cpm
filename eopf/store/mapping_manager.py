@@ -24,8 +24,9 @@ from abc import ABC, abstractmethod
 from ast import literal_eval
 from datetime import datetime
 from functools import reduce
+from importlib import import_module
 from os.path import basename
-from typing import Any, Callable, Dict, List, Optional, Type, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Type, Union
 
 from lxml import etree
 
@@ -34,6 +35,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     MappingConfigurationError,
     MappingFormatterError,
+    MappingManagerPreProcessingError,
     MappingMissingError,
     MissingArgumentsMappingFormatterError,
 )
@@ -41,6 +43,52 @@ from eopf.store.mapping_factory import (
     EOPFAbstractMappingFactory,
     EOPFMappingFactory,
 )
+
+
+class EOPreprocess(ABC):
+    """
+    Preprcess class to run before any initialisation of the mappings
+
+    .. code-block:: JSON
+      :emphasize-lines: 6,7,8
+
+        {
+                "recognition": {
+                    "filename_pattern": "test_product.SEN3",
+                    "product_type": "new_product_type"
+                },
+                "preprocess_function": {
+                    "module" : "tests.store.fake_init_function",
+                    "class" : "default_init_function",
+                    "kwargs": {}
+                },
+                "data_mapping": [
+                    ...
+                ]
+        }
+
+    """
+
+    @abstractmethod
+    def run(
+        self,
+        url: AnyPath,
+        **kwargs: Any,
+    ) -> AnyPath:
+        """
+        Runs preprocessing steps, and returns the new working directory as url
+        The preprocessing might need to change the input data somehow, thus to avoid changing the input
+        a new working directory can be returned
+
+        Parameters
+        ----------
+        url : AnyPath, path to the product on disc
+        kwargs : kwargs to be passed to the preprocess class
+
+        Returns
+        -------
+        AnyPath
+        """
 
 
 class AbstractMappingFormatter(ABC):
@@ -506,7 +554,7 @@ class EOPFAbstractMappingManager(ABC):
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]]]:
+    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
         """
         Parse a mapping
 
@@ -519,7 +567,7 @@ class EOPFAbstractMappingManager(ABC):
 
         Returns
         -------
-
+        parsed_mapping, short_names, temporary product url
         """
 
     @abstractmethod
@@ -727,13 +775,51 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return short_names
 
+    def _detect_preprocess(self, mapping: dict[str, Any] | None) -> Tuple[Any, Any]:
+
+        # detect preprocessing function and run it
+        if mapping is not None and "preprocess_function" in mapping:
+            module_name: str = mapping["preprocess_function"]["module"]
+            # python function to import from the module
+            class_name: str = mapping["preprocess_function"]["class"]
+            preprocess_kwargs = mapping["preprocess_function"].get("kwargs", {})
+            try:
+                module = import_module(module_name)
+                try:
+                    preprocess_class = getattr(module, class_name)
+                except AttributeError as exc:
+                    raise MappingManagerPreProcessingError(
+                        f"Class {class_name} not found in module {module_name} for preprocess function",
+                    ) from exc
+            except (
+                ImportError,
+                ModuleNotFoundError,
+                SyntaxError,
+                AttributeError,
+                PermissionError,
+                ValueError,
+                TypeError,
+                OSError,
+                NameError,
+            ) as e:
+                raise MappingManagerPreProcessingError(
+                    f"Error while importing module {module_name} : {type(e)} {e}",
+                ) from e
+
+            if not issubclass(preprocess_class, EOPreprocess):
+                raise MappingManagerPreProcessingError(f"{preprocess_class} is not implementing EOPreprocess")
+
+            return preprocess_class, preprocess_kwargs
+
+        return None, None
+
     def parse_mapping(
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]]]:
+    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
         """
         Retrieve the map and parse it
 
@@ -750,7 +836,8 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         Returns
         -------
-        tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]
+        tuple[Optional[dict[str, Any]], Optional[dict[str, Any]], Optional[AnyPath]]
+            mapping, short_names, path to temporary product input
 
         """
         self._type = product_type
@@ -768,12 +855,22 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         except MappingMissingError:
             unparsed_map = None
 
+        preprocess_class, preprocess_kwargs = self._detect_preprocess(unparsed_map)
+
+        if preprocess_class is not None:
+            # preprocessing might need to change the contents of the input
+            # to avoid changing the input the preprocessing should create a temporary folder
+            # copy the input and do the operations in the temporary folder
+            # folder which will now be considered the self._url
+            self._url = preprocess_class().run(self._url, **preprocess_kwargs)
+
         if unparsed_map is not None:
             self._map = unparsed_map
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
             short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
-            return parsed_map, short_names
-        return None, None
+            return parsed_map, short_names, self._url
+
+        return None, None, None
 
     def parse_shortnames(
         self,

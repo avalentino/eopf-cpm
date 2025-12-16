@@ -33,7 +33,7 @@ from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormmater
         ),
         (
             lazy_fixture("FAKE_S2_MSIL0"),
-            "S02MSIL0_",
+            "S02MSIRAW",
         ),
         (
             lazy_fixture("FAKE_S1_IW_SLC"),
@@ -54,7 +54,8 @@ def test_get_mapping(product_path: str, product_type: str):
 @pytest.mark.unit
 def test_mapping_manager_error():
     mf = EOPFMappingManager()
-    mf_mapping, mf_shorts = mf.parse_mapping(product_url="truc", product_type="bidule")
+    mf_product_url, mf_mapping, mf_shorts = mf.parse_mapping(product_url="truc", product_type="bidule")
+    assert mf_product_url is None
     assert mf_mapping is None
     assert mf_shorts is None
 

@@ -75,7 +75,7 @@ from eopf.product.eo_variable import EOVariable
 
 EOConfiguration().register_requested_parameter(
     name="model__folder",
-    default_value=os.path.join(EOPF_CPM_PATH.path, "product", "models"),
+    default_value=os.path.join(EOPF_CPM_PATH, "product", "models"),
     param_is_optional=True,
     description="path to the folder where pydantic models are stored",
 )
@@ -774,7 +774,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     model.attrs = new_attrs
 
     if model.variables is not None:
-        for k, vv in model.variables.items():
+        for _, vv in model.variables.items():
             new_attrs = {}
             if vv.attrs is None:
                 return model

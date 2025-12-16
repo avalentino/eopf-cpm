@@ -21,16 +21,21 @@ Utility functions iteration, dict search etc
 """
 
 import ast
+import copy
 import json
 import os.path
 import re
 import threading
 import zlib
+from contextlib import contextmanager
 from enum import Flag
+from hashlib import md5
+from json import dumps
 from queue import Queue
 from typing import (
     Any,
     Callable,
+    Dict,
     Generator,
     Iterable,
     Iterator,
@@ -44,6 +49,7 @@ from typing import (
 
 import cloudpickle
 
+from eopf import AnyPath
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
 
 T = TypeVar("T")
@@ -226,6 +232,13 @@ def compute_crc(data: Any, digits: int = 8) -> str:
     all_values = "".join(flatten_values(data))
     crc_value = zlib.crc32(all_values.encode("utf-8"))
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
+
+
+def compute_dict_crc(attrs_dict: Dict[str, Any], nb_digits: int = 3) -> str:
+    attrs = copy.deepcopy(attrs_dict)
+    # processing history is removed as it changes during conversion
+    _ = attrs.pop("processing_history", None)
+    return md5(dumps(attrs, sort_keys=True).encode(), usedforsecurity=False).hexdigest()[0:nb_digits].upper()
 
 
 class SafeAstEvaluator(ast.NodeVisitor):
@@ -541,32 +554,43 @@ AllowedMultiplicity = Literal["exactly_one", "at_least_one", "more_than_one"]
 
 
 def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int) -> None:
+    """
+    Verify the multiplicity
+    Parameters
+    ----------
+    in_list
+    multiplicity
+
+    Returns
+    -------
+
+    """
     if multiplicity == "exactly_one":
         if len(in_list) != 1:
             raise ValueError(
                 f"List should have exactly one element, found : {len(in_list)}",
             )
         return
-    elif multiplicity == "at_least_one":
+    if multiplicity == "at_least_one":
         if len(in_list) == 0:
             raise ValueError("List should have at least one element, found 0")
         return
-    elif multiplicity == "more_than_one":
+    if multiplicity == "more_than_one":
         if len(in_list) < 2:
             raise ValueError(
                 "List should have more than one element",
             )
         return
-    elif isinstance(multiplicity, int):
+    if isinstance(multiplicity, int):
         number_of_res = int(multiplicity)
         if len(in_list) < number_of_res:
             raise ValueError(
                 f"List should at least {number_of_res} while only {len(in_list)}",
             )
-    else:
-        raise ValueError(
-            "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
-        )
+        return
+    raise ValueError(
+        "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
+    )
 
 
 def is_serializable(obj: object, method: str = "pickle") -> bool:
@@ -605,3 +629,22 @@ def is_serializable(obj: object, method: str = "pickle") -> bool:
 
     # Compare objects
     return obj == obj2
+
+
+@contextmanager
+def change_working_dir(destination: AnyPath | str) -> Generator[None, Any, None]:
+    """
+    Temporarily change the working directory if destination is local.
+    Automatically returns to the previous directory afterward.
+    """
+    destination = AnyPath.cast(destination)
+    if destination.islocal():
+        prev_dir = os.getcwd()
+        try:
+            os.chdir(destination.path)
+            yield
+        finally:
+            os.chdir(prev_dir)
+    else:
+        # Remote path or no-op scenario
+        yield

@@ -30,7 +30,6 @@ from eopf.exceptions.errors import (
     ProcessingHistoryError,
     ProcessingHistoryInvalidEntry,
     ProcessingHistoryInvalidLevel,
-    ProcessingHistoryMissingLevels,
 )
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
@@ -80,17 +79,17 @@ def init_history_entry(
     Dict[str, Any]
     """
 
-    entry: Dict[str, Any] = dict()
+    entry: Dict[str, Any] = {}
 
     entry[PROCESSING_HISTORY_PROCESSOR_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
     entry[PROCESSING_HISTORY_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
     entry[PROCESSING_HISTORY_FACILITY_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
     entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
-    entry[PROCESSING_HISTORY_INPUTS_FIELD] = list()
-    entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = list()
+    entry[PROCESSING_HISTORY_INPUTS_FIELD] = []
+    entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = []
 
     if add_adfs_field is True:
-        entry[PROCESSING_HISTORY_ADFS_FIELD] = list()
+        entry[PROCESSING_HISTORY_ADFS_FIELD] = []
 
     if add_cpm_version_field is True:
         entry[PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
@@ -102,7 +101,7 @@ def init_history_entry(
         entry[PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
 
     if add_processing_parameters_field is True:
-        entry[PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD] = dict()
+        entry[PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD] = {}
 
     return entry
 
@@ -131,15 +130,15 @@ def _extend_eop_history(
     """
 
     if PROCESSING_HISTORY_ATTR not in eop.attrs.keys():
-        eop.attrs[PROCESSING_HISTORY_ATTR] = dict()
+        eop.attrs[PROCESSING_HISTORY_ATTR] = {}
 
-    existing_levels = [level for level in eop.attrs[PROCESSING_HISTORY_ATTR].keys()]
+    existing_levels = list(eop.attrs[PROCESSING_HISTORY_ATTR].keys())
     if new_level in existing_levels:
         raise ProcessingHistoryError(f"Level {new_level} already exists in EOProduct Processing History {eop.name}")
 
     if new_level is None:
         if len(existing_levels) == 0:
-            raise ProcessingHistoryMissingLevels(f"No level present and no new level defined for EOProduct {eop.name}")
+            level_to_extend = PROCESSING_HISTORY_UNKNOWN_MARKER
         else:
             level_to_extend = existing_levels[-1]
     else:
@@ -150,8 +149,11 @@ def _extend_eop_history(
         last_entry_time = force_utc_iso8601(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
     else:
         existing_last_level = existing_levels[-1]
-        last_entry = eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level][-1]
-        last_entry_time = force_utc_iso8601(last_entry[PROCESSING_HISTORY_TIME_FIELD])
+        if len(eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level]) > 0:
+            last_entry = eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level][-1]
+            last_entry_time = force_utc_iso8601(last_entry[PROCESSING_HISTORY_TIME_FIELD])
+        else:
+            last_entry_time = force_utc_iso8601(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
 
     new_entry_time = force_utc_iso8601(new_entry[PROCESSING_HISTORY_TIME_FIELD])
 
@@ -340,9 +342,17 @@ def _update_safe_history(root_eoobj: EOProduct | EOContainer, safe_output: str) 
     None
     """
     if isinstance(root_eoobj, EOProduct):
+        if PROCESSING_HISTORY_ATTR not in root_eoobj.attrs:
+            root_eoobj.attrs[PROCESSING_HISTORY_ATTR] = {PROCESSING_HISTORY_UNKNOWN_MARKER: []}
         existing_levels = [level for level in root_eoobj.attrs[PROCESSING_HISTORY_ATTR].keys()]
-        highest_level = existing_levels[-1]
-        root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1][PROCESSING_HISTORY_OUTPUTS_FIELD] = [safe_output]
+        if len(existing_levels) > 0:
+            highest_level = existing_levels[-1]
+            if len(root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level]) > 0:
+                # update the latest entry (before eopf) with the output, as the last output of the SAFE processing
+                # is not present in the manifests
+                root_eoobj.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1][PROCESSING_HISTORY_OUTPUTS_FIELD] = [
+                    safe_output,
+                ]
     if isinstance(root_eoobj, EOContainer):
         for child_path in root_eoobj:
             next_item = root_eoobj[child_path]
@@ -400,18 +410,17 @@ def _get_eop_history_entry(
             # we suppose the processors are unique, thus we retrieve only the first occurrence
             if entry[PROCESSING_HISTORY_PROCESSOR_FIELD] == entry_id:
                 return entry
-        msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name} processing history level: {level_id}"  # noqa: E501
+        msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name}" f" processing history level: {level_id}"
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
         return None
-    else:
-        return level_entries[entry_id]
+    return level_entries[entry_id]
 
 
 def _get_eop_history_level(eop: EOProduct, level_id: str | int) -> list[Dict[str, Any]]:
     level_entries: list[Dict[str, Any]]
     if isinstance(level_id, int):
-        existing_levels = [level for level in eop.attrs[PROCESSING_HISTORY_ATTR].keys()]
+        existing_levels = list(eop.attrs[PROCESSING_HISTORY_ATTR].keys())
         level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][existing_levels[level_id]]
     else:
         level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][level_id]
@@ -472,7 +481,10 @@ def _get_eop_history(
     try:
         return _get_eop_history_entry(eop, level_id, entry_id, level_entries)
     except Exception as err:
-        msg = f"No processor with id: {str(entry_id)} is present under EOProduct: {eop.name} processing history level: {str(level_id)}, see error: {err}"  # noqa: E501
+        msg = (
+            f"No processor with id: {str(entry_id)} is present under EOProduct: "
+            f"{eop.name} processing history level: {str(level_id)}, see error: {err}"
+        )
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
         return None
@@ -483,7 +495,7 @@ def _filter_history_result(
     eop_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     # remove None results
-    none_filtered_product: Dict[str, Any] = dict()
+    none_filtered_product: Dict[str, Any] = {}
     for k, v in result.items():
         if v is not None:
             none_filtered_product[k] = v

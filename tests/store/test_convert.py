@@ -91,7 +91,7 @@ def test_create_already_exists(
     product = AnyPath.cast(OUTPUT_DIR) / "sample_product.zarr"
     assert product.exists() is True
     write_store = EOZarrStore(OUTPUT_DIR)
-    write_store.open(mode=OpeningMode.CREATE)
+    write_store.open(mode=OpeningMode.CREATE_NO_OVERWRITE)
     with pytest.raises(EOStoreProductAlreadyExistsError):
         write_store["sample_product"] = eop
     product.rm(recursive=True)

@@ -380,6 +380,9 @@ class EOContainer(EOObject):
             other.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            ignore_string_type_changes=True,
+            ignore_numeric_type_changes=True,
+            exclude_paths=["root['processing_history']"],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -414,7 +417,7 @@ class EOContainer(EOObject):
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
 
-        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
+        css_file = AnyPath(EOPF_CPM_PATH) / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

@@ -38,7 +38,7 @@ from warnings import warn
 from deepdiff import DeepDiff
 from xarray.core.datatree import DataTree
 
-from eopf import EOConfiguration
+from eopf import AnyPath, EOConfiguration
 from eopf.common.constants import (
     DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     EOPF_CATEGORY_ATTR,
@@ -208,7 +208,14 @@ class EOProduct(EOGroup):
             other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-            exclude_paths=["root['stac_discovery']['id']", "root['processing_history']"],
+            ignore_string_type_changes=True,
+            ignore_numeric_type_changes=True,
+            exclude_paths=[
+                "root['processing_history']",
+                "root['']",
+                "root['stac_discovery']['properties']['processing:version']",
+                "root['stac_discovery']['id']",
+            ],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -742,7 +749,7 @@ class EOProduct(EOGroup):
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
 
-        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
+        css_file = AnyPath(EOPF_CPM_PATH) / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

@@ -289,7 +289,7 @@ def check_stac_validity(
         validation_mode (str): selected validation mode: possible values
     """
     # STAC metadata check
-    stac_utils_folder = os.path.join(EOPF_CPM_PATH.path, "product", "stac_extensions")
+    stac_utils_folder = os.path.join(EOPF_CPM_PATH, "product", "stac_extensions")
 
     if "stac_discovery" not in product.attrs:
         append_to_anomalies(

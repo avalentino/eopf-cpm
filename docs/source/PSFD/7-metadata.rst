@@ -334,7 +334,7 @@ Other existing STAC extensions are used as much as possible:
 The mandatory elements are:
 
  - processing:version
- - processing:software
+ - processing:software (versions management)
  - processing:datetime
  - processing:level
  - product:type (necessary for the product name and product structure)
@@ -342,6 +342,32 @@ The mandatory elements are:
  - sat:relative_orbit (necessary for the product name)
  - sat:absolute_orbit
  - sat:orbit_state
+
+
+The processing:software is important for the versions management
+between the common PFSD (this doc), the CPM gitlab version, the mapping model version and the specific PFSD.
+
+Table of correspondence:
+
+| product version | first CPM version | type PFSD | common PFSD | mapping version |
+| --------------- | ----------------- | --------- | ----------- | --------------- |
+|     1.0.0       |     3.0.0         |    1.2.0  |     3.0.0   |    1.0.0        |
+|     1.1.0       |     3.1.0         |    1.3.0  |     3.1.0   |    1.1.0        |
+
+Note that the product type version and mapping model version are the same;
+On the other hand, the CPM version and the common PFSD version are the same.
+
+This information is provided in processing:software as follows:
+
+.. code-block:: json
+
+processing:software: {
+  sentinel-1 level-1 : 2.0.1
+  CPM : 3.0.0
+  CPM SLC mapping model : 1.0.0
+  CPM GRD mapping model : 1.0.0
+}
+
 
 
 7.1.2 Product type-specific and non-discovery metadata

@@ -220,8 +220,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "sensing time",
-                        "dtype": "<M8[ns]",
-                        "units": "ns"
+                        "dtype": "<M8[ns]"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -284,8 +283,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "sensing time",
-                        "dtype": "<M8[ns]",
-                        "units": "ns"
+                        "dtype": "<M8[ns]"
                     },
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "dimensions": [
@@ -298,7 +296,7 @@
         },
         {
             "short_name": "isp_origin",
-            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
+            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121*.bin.original",
             "target_path": "/conditions/ancillary_data/s11121/isp_origin",
             "accessor_id": "L0AccessorMultiFiles",
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
@@ -318,7 +316,7 @@
         },
         {
             "short_name": "packet_data_length_origin",
-            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
+            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121*.bin.original",
             "target_path": "/conditions/ancillary_data/s11121/packet_data_length_origin",
             "accessor_id": "L0AccessorMultiFiles",
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",
@@ -337,7 +335,7 @@
         },
         {
             "short_name": "sensing_time_origin",
-            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121.*.bin.original",
+            "source_path": "DATASTRIP/**/ANC_DATA/original_S2*_S11121*.bin.original",
             "target_path": "coords:S11121_origin:sensing_time_origin",
             "accessor_id": "L0AccessorMultiFiles",
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config_sad]>'}#@",

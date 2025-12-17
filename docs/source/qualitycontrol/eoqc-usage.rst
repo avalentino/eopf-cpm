@@ -138,15 +138,79 @@ The primary set of Quality Checks shall include at least:
 
 The common QC associated to any Sentinels nominal product are listed in the following table:
 
-+---------------------------+------------------------------------+--------------------+
-| Name                      | Description                        | Parameters         | 
-+===========================+====================================+====================+
-| STAC_metadata_content (*) | mandatory STAC metadata are filled | list of mandatory STAC metadata |
-+---------------------------+------------------------------------+---------------------------------+
-| product_data_size         | min < uncompressed size < max      | min = 1 Mbytes; max = 10 Gbytes |
-+---------------------------+------------------------------------+---------------------------------+
-| product_metadata_size     | min < uncompressed size < max      | min = 1 kbytes; max = 1 Mbyte   |
-+---------------------------+------------------------------------+---------------------------------+
+.. list-table:: List of Common Quality Checks
+   :widths: 27 36 33
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Parameters
+   * - STAC_metadata_content (*)
+     - mandatory STAC metadata are filled
+     - list of mandatory STAC metadata
+   * - product_data_size
+     - min < uncompressed size < max
+     - min = 1 Mbytes; max = 10 Gbytes
+   * - product_metadata_size
+     - min < uncompressed size < max
+     - min = 1 kbytes; max = 1 Mbyte
+   * - zarr_completeness (discarded as impossible on EOProduct)
+     - all zarr components are present and their size is OK
+     - zarr.json between 1kbyte and 1Mbyte
+   * - Sensing_Time
+     - start time < stop time
+     - values from STAC metadata items properties:start_datetime and properties:end_datetime 
+   * - Degraded_Input_Data
+     - input data are partially missing or degraded 
+     - flag from L0 metadata propagated into L1 and L2 other_metadata
+   * - Datation_Sync
+     - Instrument time and Platform time are synchronized
+     - flag from L0 metadata propagated into L1 and L2 other_metadata
+   * - Time_Correlation
+     - R from L0 metadata > threshold
+     - threshold = X
+   * - ISO_Time
+     - time format is compliant with ISO8601 UTC with Z at the end
+     - In metadata only
+   * - Leap_second
+     - time format enables leap second at 23:59:60
+     - In metadata only
+   * - Absolute_Orbit
+     - min < absolute orbit number from STAC sat:absolute_orbit < max
+     - min = 0; max = 999999
+   * - Relative_Orbit 
+     - min < relative orbit number from STAC sat:relative_orbit < max
+     - min = 0; max = 999
+   * - Zarr_Format (discarded as impossible on EOProduct)
+     - zarr format check
+     - zarr extension, zarr.json
+   * - Product_Structure (*)
+     - mandatory group is 
+     - measurements
+   * - Common_ADF_List
+     - common ADF list is complete in the processing history
+     - list of common ADF types
+   * - Mandatory_Variable_Attributes (*)
+     - mandatory variable attributes are present
+     - list of mandatory variable attributes
+   * - Variable_Attributes (*)
+     - variable attributes are compliant ones
+     - list of possible attributes
+   * - Unique_coordinate_name
+     - same coordinate name for different variables is OK
+     - in agreement with xarray 
+   * - Unique_dimension_name
+     - same dimension name for different dimensions is OK
+     - in agreement with xarray
+   * - STAC_geometry_polygon
+     - polygon is closed (same starting and closing point)
+     - values_n = values_0
+   * - processing_history_structure
+     - structure of the processing history is EOPF-compliant
+     - on-line EOPF PFSD specifications
+   * - STAC_check
+     - STAC metadata are compliant with official STAC schemas
+     - discovery metadata 
 
 The list of mandatory variable attributes is : long_name, short_name
 
@@ -196,7 +260,7 @@ Usage
 -------
 
 
-.. jupyter-execute::
+.. code-block:: python
 
     from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
     import os.path as osp

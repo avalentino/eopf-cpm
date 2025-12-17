@@ -645,7 +645,7 @@ with the following fields:
 - processor [mandatory]: name of the software processor
 - version [mandatory]: version of the software processor
 - facility [mandatory]: name of the organisation and/or facility
-- time [mandatory]: UTC time stamp
+- time [mandatory]: UTC time stamp (processing end time)
 - inputs [mandatory]: list of input product file names
 - outputs [mandatory]: list of output product file names
 - adfs [optional]: list of auxiliary data file names
@@ -665,7 +665,7 @@ have values of type string, array of strings and/or sub-objects with the same re
 The time value should be the string representaton of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
 For the facility value, it is recommended specifying the organistion name followed by a dash and the facility, e.g. "ESA-ESRIN".
 
-Figure 7‑1-3 defines the JSON schema of the **processing history entry**, further mentioned as PHE_Type.
+Figure 7‑1-3 defines the JSON schema of the **processing history entry**, further mentioned as PHE.
 
 .. code-block:: json
 
@@ -724,17 +724,18 @@ Figure 7‑1-4 depics a PHE example.
     ]
    }
 
-Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be sorted
-in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step performed.
+Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be 
+sorted in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step 
+performed.
 
-Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL_Type.
+Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL.
 
 .. code-block:: json
 
    {
     "type": "array",
     "items": {
-       "type": "PHE_Type"
+       "type": "PHE_type"
     }
    }
 
@@ -786,9 +787,9 @@ Figure 7‑1-7 presents the JSON schema of the **processing history**.
 
    {
     "type": "object",
-    "Level-0... Product": {"type": "PHL_Type"},
-    "Level-1... Product": {"type": "PHL_Type"},
-    "Level-2... Product": {"type": "PHL_Type"}
+    "Level-0... Product": {"type": "PHL_type"},
+    "Level-1... Product": {"type": "PHL_type"},
+    "Level-2... Product": {"type": "PHL_type"}
    }
 
 Figure 7‑1-8: presents the JSON schema for the detailed processing history level
@@ -836,11 +837,11 @@ Figure 7‑1-8: presents the JSON schema for the detailed processing history lev
 7.2 Other metadata attributes of Sentinel products
 ################################################
 
-**Level-0**
+The single-scalar variables (dimension “one”) are now placed into the "other_metadata".
 
-The single-scalar variables (dimension “one”) are now
-placed into the "other_metadata" and the basic "stac_discovery" elements
-are present.
+The product must be self-explanatory, the user should not be obliged to
+read a document to understand the data, that is why all possible details
+are given in the metadata attribute name.
 
 **Sentinel-2**
 
@@ -866,14 +867,5 @@ processing history as Auxiliary Data Files, as well as the
 The list of used processing parameters file names is available in the
 processing history as Auxiliary Data Files.
 
-The product must be self-explanatory, the user should not be obliged to
-read a document to understand the data, that is why all possible details
-are given in the metadata attribute name.
 
-**Sentinel-3**
 
-OLCI and SLSTR product items contain the common STAC metadata
-including some mission-specific discovery STAC extensions metadata attributes, other
-metadata with band characteristics, detectors temperatures and orbit information,
-and a processing history with all auxiliary and input files and steps to
-generate the product.

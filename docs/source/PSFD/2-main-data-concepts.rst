@@ -234,9 +234,12 @@ stacking. Nevertheless, if time series access is an important
 application, the introduction of duplicate storage with two different
 chunk sizes could be considered for specific collections.
 
-EOPF user can select the adequate Dask chunk size.
-Optimal chunk sizes are provided for single PC
-and cloud with predefined configuration.
+EOPF processors can select the adequate Dask chunk size.
+
+Note that the minimum data unit and the chunk size are different. 
+The minimum data unit is the minimum area or time amount of data required for the correct execution 
+of the processor, while the optimum chunk size is the best chunk size 
+regarding the processor performance depending on the available computing power and the cloud configuration.
 
 2.6 Attributes
 ##############

@@ -1,7 +1,7 @@
 .. _tasktables:
 
 #########################
-TaskTables
+Task Tables
 #########################
 
 In the Earth Observation (EO) cloud processing domain, the terms workflow, task, payload, and job 
@@ -38,7 +38,7 @@ created when process is triggered with a specific payload.
 •	A Job is bound to a Payload at submission time.
 •	Tasks encapsulate algorithms and are executed by Jobs.
 
-In this whole section, 'orchestrator' means the system that integrates the EOPF Processors 
+In this whole section, **orchestrator** means the system that integrates the EOPF Processors 
 with a STAC catalog and resources management (Kube, SLURM, etc).
 It is in charge of orchestrating a whole production service. For example, Copernicus Reference System 
 is an orchestrator : https://github.com/RS-PYTHON 
@@ -84,10 +84,10 @@ A command line is also available:
         >>   pu_name = python ProcessingUnit
         >>   --output-file = File to write tasktable to
         >>   --mode = Processing mode to request the tasktable
-        >>   --list-mode = List the available mode for the ProcessingUnit and exit ( no
-        >>                 Tasktable in this case)
-        >>   --list-params = List the parameters for the ProcessingUnit and exit ( no
-        >>                 Tasktable in this case)
+        >>   --list-mode = List the available modes for the ProcessingUnit and exit (no
+        >>                 tasktable in this case)
+        >>   --list-params = List the parameters for the ProcessingUnit and exit (no
+        >>                 tasktable in this case)
         >> Options:
         >> --output-file PATH
         >> --mode TEXT

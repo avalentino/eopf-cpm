@@ -246,6 +246,7 @@ regarding the processor performance depending on the available computing power a
 
 While variables are able to represent uniform gridded data, attributes
 are means to represent scalar or structured information.
+The use of NaN or NaT is not recommended as it can induce problems with json and some coding languages.
 
 ::
 
@@ -272,13 +273,14 @@ In EOPF, attributes are used in two places:
   features of variables like name, unit, value range, scale and offset.
   They are flat. An example is shown in Figure 2‑6.
 
-* Product attributes are structured with the structure defined
-  for each product type. The value of an attribute may be either a string
+* Product attributes, called metadata, are structured depending on each 
+  product type. The value of an attribute may be either a string
   of characters, a single value or a structure of attributes again.
   Among the product attributes there is one structured tree with discovery
   metadata. The discovery_metadata follow a STAC extension defined for EOPF.
   The other product type-specific attribute structure is called other_metadata.
   It contains record structures or simple tabular data.
+  The use of NaN or NaT is not recommended as it can induce problems with json and some coding languages.
 
 2.7 Storage
 ###########

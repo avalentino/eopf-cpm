@@ -126,15 +126,15 @@
         },
         {
             "target_path": "coords:tie_point:pressure_level",
-            "source_path": "tie_meteo.nc:tie_pressure_levels",
-            "accessor_id": "netcdf-dimension",
+            "source_path": "tie_meteo.nc:reference_pressure_level",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "pressure_level"
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "dtype": "<i8"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -167,9 +167,9 @@
                     "dtype": "<i4",
                     "units": "degrees_north"
                 },
-                "coords_namespace": "tie_point",
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "tie_point"
         },
         {
             "target_path": "coords:tie_point:longitude",
@@ -750,7 +750,8 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_profile"
+            "short_name": "temperature_profile",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/horizontal_wind",
@@ -981,7 +982,6 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "fwhm"
         },
         {
@@ -1029,7 +1029,6 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "lambda0"
         },
         {
@@ -1041,16 +1040,12 @@
                     "bands",
                     "bands2"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 0
-                },
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "relative_spectral_covariance"
         },
         {
@@ -1074,7 +1069,6 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "solar_flux"
         },
         {
@@ -1134,7 +1128,7 @@
                 "olci"
             ],
             "constellation": "Text(sentinel-3)",
-            "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+            "gsd": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name)",

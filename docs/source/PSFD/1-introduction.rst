@@ -27,7 +27,7 @@ The key design goals for the EOPF data model are:
 use with cloud object storage, suitable for concurrent processing, and
 selective access of data
 
-·       Python-dask-numpy-based – suitable for concurrent reading,
+·       Python-dask-numpy-xarray-based – suitable for concurrent reading,
 processing, and writing in Python
 
 ·       easy-to-use – with powerful abstractions that can handle
@@ -43,30 +43,29 @@ The EOPF data model is derived from the Unidata Common Data Model CDM
 [Unidata CDM]. It distinguishes Earth Observation product types. Each
 type defines general and special structures for any Earth Observation
 product item of that type. The structures are composed of groups,
-variables, dimensions, and simple and structured
-attributes.
+variables, dimensions, simple attributes and organized metadata.
 
 The EOPF structures are defined considering both the in-memory
 representation of EO data product items and its storage representation.
 This common model for all compliant EO product types allows different
-storage representations using standard formats, including any necessary
-tailoring, in particular zarr as a format suitable for writing any EO
+storage representations using standard formats, 
+in particular zarr as a format suitable for writing any EO
 data product item, but also Cloud Optimised GeoTIFF COG and NetCDF4/HDF5
 for some product types.
 
 Each EO product item carries metadata as part of its data. The approach
 for the representation of metadata in the EOPF data model takes into
 consideration that metadata may have different purposes. Discovery
-metadata helps to distinguish different product items, some metadata
+metadata help to distinguish different product items, some metadata
 help to interpret the measurement values in a narrower or broader sense
-and other metadata is constant for all EO product items of a certain
-sensor and processing level or product type but helps to distinguish and
+and other metadata are constant for all EO product items of a certain
+sensor and processing level or product type but help to distinguish and
 identify different product types or data collections. Two metadata
 conventions are adapted for the EOPF data model. The Climate and
-Forecast Conventions CF [NetCDF-CF 1.9] defines EOPF’s variable
-metadata. It is widely used and a precondition for software libraries
+Forecast Conventions CF [NetCDF-CF 1.9] defines EOPF variable
+attributes. It is widely used and a precondition for software libraries
 used in the EOPF framework. The SpatioTemporal Asset Catalog
-specification [STAC] is used for EOPF product attributes on the product
+specification [STAC] is used for EOPF product metadata on the product
 level.
 
 The EOPF data model defines the representation of the Sentinel data as
@@ -76,14 +75,14 @@ conversion of the former Sentinels SAFE format into the EOPF data model
 and vice versa.
 
 The scope of this document includes general structures applicable to all
-Sentinel product types including metadata structures. This version of
-the document provides a detailed description of the EOPF structure for a
-representative subset of Sentinel product types covering all sensors and
+Sentinel product types including metadata structures. This 
+document provides a detailed description of the EOPF common structure for 
+the Sentinel product types covering all sensors and
 levels as well as the rules to be applied for them. This definition
 together with the rules indicated in the document are the basis for
-completing the detailed definition of all other Sentinel product types.
+completing the detailed definition of all Sentinel product types.
 
-The detailed definition of Sentinel products formats, including variable
+The detailed definition of Sentinel product types structures, including variable
 attributes and values, is made available through a dedicated online EOPF
 service.
 
@@ -110,9 +109,9 @@ STAC
 
 https://github.com/radiantearth/stac-spec\ , https://stacspec.org/
 
-Zarr v2
+Zarr v3
 
-https://zarr.readthedocs.io/en/stable/spec/v2.html
+https://zarr.readthedocs.io/en/stable/quick-start/
 
 COARDS v1.0
 
@@ -138,25 +137,7 @@ SAFE
 
 Standard Archive Format for Europe,
 \ https://earth.esa.int/eogateway/activities/safe-the-standard-archive-format-for-europe\ ,
-(retrieved 31.03.2022)
-
-SAFE-S1
-
-Sentinel-1 SAFE specification,
-\ https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-1-sar/data-formats/safe-specification\ ,
-(retrieved 26.05.2022)
-
-SAFE-S2
-
-Sentinel-2 data formats,
-\ https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-2-msi/data-formats\ ,
-(retrieved 26.04.2022)
-
-SAFE-S3
-
-Sentinel-3 OLCI data formats,
-\ https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-3-olci/data-formats\ ,
-(retrieved 26.04.2022)
+(retrieved December 2025)
 
 OM-EOP 2016
 
@@ -170,11 +151,7 @@ https://peps.python.org/pep-0008/#prescriptive-naming-conventions
 
 COG
 
-https://www.cogeo.org/\  (retrieved January 2024)
-
-COG-OGC  Proposed OGC standard on COG
-
-https://www.ogc.org/standards/requests/254
+https://www.cogeo.org/\  (retrieved December 2025)
 
 Levels
 
@@ -228,11 +205,10 @@ defines a common group structure for variables of EO products.
 section 6
 
 defines rules for EOPF variables including their attributes, dimensions,
-and spatial reference. The section also defines chunking of variables
+and spatial reference. The section also defines chunks of variables
 for the different EOPF product types.
 
 section 7
 
-defines common metadata structures for EO product types. It defines
-specific metadata attributes for selected types and provides examples of
-metadata records.
+defines common metadata structures for EO product types. 
+

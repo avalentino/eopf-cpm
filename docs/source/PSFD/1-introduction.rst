@@ -90,14 +90,15 @@ The first tagged **version** of this document is linked to the CPM version 3.0.0
 Here is the version table combining this document and the EOPF CPM version.
 
 .. list-table:: Version Table
+   :widths: 10 10 10
    :header-rows: 1
 
-* - Date
-  - EOPF CPM version
-  - Common PFSD version
-* - January 2026
-  - 3.0.0
-  - 1.0.0
+  * - Date
+    - EOPF CPM version
+    - Common PFSD version
+  * - January 2026
+    - 3.0.0
+    - 1.0.0
 
 
 1.2     References

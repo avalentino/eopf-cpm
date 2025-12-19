@@ -342,8 +342,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "origin of sensing time",
-                    "dtype": "<M8[ns]",
-                    "units": "ns"
+                    "dtype": "<M8[ns]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [

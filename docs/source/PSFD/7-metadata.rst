@@ -345,41 +345,43 @@ The mandatory elements are:
 
 
 The processing:software is important for the versions management
-between the common PFSD (this doc), the CPM gitlab version, the mapping model version and the specific PFSD.
+between the common PFSD (this doc), the EOPF CPM gitlab version, the mapping model version 
+and the specific PFSD of each product type. A table linking all versions for all product types 
+is provided and maintained in the first chapter of this document (the common PFSD).
+Here is a short dummy example:
 
-Table 7‑1-1-4: Table of Correspondence:
+Table 7‑1-1-4: Example Table of Version Correspondence for Product Type S02MSIL2A:
 
-.. list-table:: Table of Correspondence
+.. list-table:: Table Example
    :widths: 10 10 10 10 10
    :header-rows: 1
 
-   * - product version
-     - first CPM version
-     - type PFSD version
+   * - S02MSIL2A type version
+     - EOPF CPM version
+     - S02MSIL2A PFSD version
      - common PFSD version
-     - mapping version
+     - S02MSIL2A mapping version
    * - 1.0.0
      - 3.0.0
      - 1.2.0
      - 3.0.0
      - 1.0.0
    * - 1.1.0
-     - 3.1.0
+     - 3.1.5
      - 1.3.0
      - 3.1.0
      - 1.1.0
 
-Note that the product type version and mapping model version are the same;
-On the other hand, the CPM version and the common PFSD version are the same.
+Note that the product type version and mapping model version are always the same for one type.
 
-This information is provided in processing:software as follows:
+This information is provided in processing:software; a dummy example is provided below:
 
 .. code-block:: json
 
     {
        "processing:software": {
          "sentinel-1 level-1": "2.0.1",
-         "CPM": "3.0.0",
+         "EOPF CPM": "3.0.0",
          "CPM SLC mapping model": "1.0.0",
          "CPM GRD mapping model": "1.0.0"
        }

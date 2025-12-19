@@ -44,6 +44,10 @@ from eopf.formatting.xml_formatters import ToPosList
         ("to_int(-1)", -1),
         ("to_int(123.456)", 123),
         ("to_bool(true)", True),
+        ("to_bool(false)", False),
+        ("to_bool(1)", True),
+        ("to_bool(0)", False),
+        ("to_bool(defined)", True),
         ("is_optional(machin)", "machin"),
         ("is_optional()", "null"),
         ("is_optional(to_int(1))", 1),
@@ -57,6 +61,7 @@ from eopf.formatting.xml_formatters import ToPosList
         ("to_int(to_float(1.23))", 1),
         ("to_str(to_int(10))", "10"),
         ("to_int(to_bool(true))", 1),
+        ("to_int(to_bool(false))", 0),
         ("to_str(to_microm_from_nanom(100))", "0.1"),
     ],
 )

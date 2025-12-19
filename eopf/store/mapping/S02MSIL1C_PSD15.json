@@ -18,6 +18,14 @@
     },
     "data_mapping": [
         {
+            "target_path": "attrs:/:stac_discovery",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
+            "accessor_id": "jp2metadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+            }
+        },
+        {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "coords:geometry:detector",
             "accessor_id": "xmlangles",
@@ -2438,7 +2446,9 @@
                     "eo:solar_illumination": "to_flooat(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])",
                     "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION"
                 }
-            ]
+            ],
+            "proj:code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
+            "proj:bbox": "jp2metadata:bounds"
         },
         "links": [
             {
@@ -2451,18 +2461,18 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "UTM_zone_identification": "to_utm_zone(n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME)",
-        "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
-        "horizontal_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
+        "utm_zone_identification": "to_utm_zone(n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME)",
+        "horizontal_crs_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
+        "horizontal_crs_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",
         "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",
-        "L0_ephemeris_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/EPHEMERIS_QUALITY)",
-        "L0_ancillary_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/ANCILLARY_QUALITY)",
-        "absolute_location_assessment_from_AOCS": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Absolute_Location)",
-        "planimetric_stability_assessment_from_AOCS": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Planimetric_Stability)",
+        "l0_ephemeris_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/EPHEMERIS_QUALITY)",
+        "l0_ancillary_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/ANCILLARY_QUALITY)",
+        "absolute_location_assessment_from_aocs": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Absolute_Location)",
+        "planimetric_stability_assessment_from_aocs": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Planimetric_Stability)",
         "multispectral_registration_assessment": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Multi_Spectral_Registration)",
-        "reflectance_correction_factor_from_the_Sun_Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
-        "percentage_of_degraded_MSI_data": "to_float(n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE)",
+        "reflectance_correction_factor_from_the_sun_earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
+        "percentage_of_degraded_msi_data": "to_float(n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE)",
         "spectral_band_of_reference": "is_optional(to_int(n1:General_Info/Product_Image_Characteristics/REFERENCE_BAND))",
         "band_description": {
             "01": {
@@ -2615,7 +2625,7 @@
                 "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/MIN)",
                 "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/MAX)",
                 "bandwidth": "Text(180.0)",
-                "spectral_response_step": "to_int(to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/STEP))",
+                "spectral_response_step": "to_int(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/STEP)",
                 "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/VALUES",
                 "physical_gain": "to_float(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='12'])",
                 "onboard_compression_rate": "to_float(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/COMPRESSION_RATE)",
@@ -2627,10 +2637,10 @@
             "type": "Text(FORECAST)"
         },
         "product_quality_status": "n1:Quality_Indicators_Info/Quality_Control_Checks/Quality_Inspections/quality_check['GENERAL_QUALITY']",
-        "NUC_table_ID": "to_int(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
+        "nuc_table_id": "to_int(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
         "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
         "onboard_equalization_flag": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE)",
-        "SWIR_rearrangement_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/SWIR_REARRANGEMENT_PROC)",
+        "swir_rearrangement_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/SWIR_REARRANGEMENT_PROC)",
         "optical_crosstalk_correction_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/CROSSTALK_OPTICAL_PROC)",
         "electronic_crosstalk_correction_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/CROSSTALK_ELECTRONIC_PROC)",
         "geometric_refinement": {

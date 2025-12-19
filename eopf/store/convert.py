@@ -58,7 +58,7 @@ def convert(
     source_path: AnyPath | str,
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
-    mask_and_scale: Optional[bool] = None,
+    mask_and_scale: bool = False,
     direct_read: bool = False,
     source_store_kwargs: Optional[dict[str, Any]] = None,
     target_store_kwargs: Optional[dict[str, Any]] = None,

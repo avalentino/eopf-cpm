@@ -683,3 +683,33 @@ class ToS02Adfs(EOAbstractGenericXMLFormatter):
                             adf_list.append(sub_elem.text)
 
         return adf_list
+
+
+class ToBandSets(EOAbstractGenericXMLFormatter):
+    """Formatter for S03OLCSPC bandSetConfiguration extraction"""
+
+    name = "to_band_sets"
+
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
+        if xpath_input:
+            if xpath_input[0].tag.endswith("bandSetConfiguration"):
+                xpath_input = [elem for elem in xpath_input[0]]
+        band_sets = []
+
+        if not isinstance(xpath_input, list):
+            return band_sets
+
+        for band_set in xpath_input:
+            if not isinstance(band_set, lxml.etree._Element):
+                continue
+
+            elems = {node.tag.split("}")[-1]: node.text if node.text else 0 for node in band_set}
+            band_sets.append(
+                {
+                    "first_row_index": int(elems["firstRowIndex"]),
+                    "row_count": int(elems["rowCount"]),
+                    "first_row_wavelength": float(elems["firstRowWavelength"]),
+                },
+            )
+
+        return band_sets

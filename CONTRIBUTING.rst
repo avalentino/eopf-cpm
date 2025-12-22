@@ -1,14 +1,14 @@
-Install your environment
+Install an environment
 ========================
 
-This part come in addition of the :ref:`installation` part, please read it before starting here.
-You can use any tools you want to manage your virtual environment (ex: poetry, pipenv, conda, etc ...).
+This part comes in addition of the :ref:`installation` part, please read it before starting here.
+One can use any tools to manage the virtual environment (ex: poetry, pipenv, conda, etc ...).
 
 Install eopf as development package
 -----------------------------------
 
-After creating your virtual environment, and activate it (ex: ``conda activate`` or ``pipenv shell``),
-at the root level of the eopf-cpm project, run the following installation command::
+After creating the virtual environment, and activate it (ex: ``conda activate`` or ``pipenv shell``),
+at the root level of the eopf-cpm project, execute the following installation command::
 
     $ pip install -e ".[dev]"
 
@@ -17,12 +17,12 @@ the extra ``[dev]`` arguments extract all packages for development
 Pre-commit hook
 ---------------
 
-We use `pre-commit`_ to reduce linting and formatting fix at Pull request time, some hooks are define in .pre-commit-config.yaml
-To install `pre-commit`_, after you have install and activate your python environment, run::
+CPM use `pre-commit`_ to reduce linting and formatting fix at Pull request time, some hooks are defined in .pre-commit-config.yaml
+To install `pre-commit`_, after installation and activation of the python environment, execute::
 
     $ pre-commit install
 
-to use pre-commit out of the git hooks context, run::
+To use pre-commit out of the git hooks context, execute::
 
     $ pre-commit run <hook-id>
 
@@ -33,7 +33,7 @@ or::
 
 CI/CD
 -------
-The CI/CD will execute a list of tools to ensure that the code is clean. If the CI computation fails the branch won't be able to be merged.
+The CI/CD executes a list of tools to ensure that the code is clean. If the CI computation fails, the branch cannot to be merged.
 
 See https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/integration-testing.html
 
@@ -42,31 +42,32 @@ Testing
 ========
 
 Test are written using `pytest`_ and provided in the ``tests`` folder.
-To run all the tests, be sure to have the needed data or filter them by marks.
+To execute all the tests, be sure to have the needed data or filter them by marks.
 
-We use marking to categorise tests, thus we are able to run unit tests and integration tests.
+CPM use marking to categorise tests, so it is easy to execute unit tests and integration tests.
 
 - to mark unit tests, please mark them with ``@pytest.mark.unit``
 - to mark integration tests, please mark them with ``@pytest.mark.integration``
 - to mark tests that need an external file, please mark them with ``@pytest.mark.need_files``
 - to mark tests that need s3 storage, please mark them with ``@pytest.mark.real_s3``
 
-Our tests use ``@pytest.fixture``, ``@pytest.mark.parametrize``, `hypothesis`_ decorators to make them configurable.
+CPM tests use ``@pytest.fixture``, ``@pytest.mark.parametrize``, `hypothesis`_ decorators to make them configurable.
 
 `pytest`_ uses the ``conftest.py`` file to provide fixtures for all tests without importing them.
-We also use the plugin ``pytest-lazy-fixture`` to retrieve fixtures inside ``@pytest.mark.parametrize``.
+CPM also use the plugin ``pytest-lazy-fixture`` to retrieve fixtures inside ``@pytest.mark.parametrize``.
 
 External test data
 ------------------
 
-Our test data is managed as ``@pytest.fixture``.
+CPM test data is managed as ``@pytest.fixture``.
 
 An environment variable ``TEST_DATA_FOLDER`` is used to retrieve them, or in ``/<project-folder>/data`` by default.
 
-Currently, external test data concerns:
-- legacy product (S3, S2, S1, etc ...)
+Currently, external test data concern legacy products (S3, S2, S1, etc ...).
+These data are available in zip archive in the public buckets 
+s3://dpr-common/cpm-test-data/unit-test-data/ and in s3://dpr-common/cpm-test-data/integration-test-data/
 
-You can setup an output folder to write data to by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
+The user can setup an output folder, to write data, by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
 If it is not set, a temporary folder is used.
 
 
@@ -144,7 +145,7 @@ Example
     - ``TEST_OUTPUT_FOLDER=output_dir/ TEST_DATA_FOLDER=.data/ pytest tests``
     - ``TEST_OUTPUT_FOLDER=.data_out/ TEST_DATA_FOLDER=/home/user/data/ pytest tests -m integration``
 
-* or using default values (data comes from ``data/`` and output folder is a temporary folder ``/tmp/<something>``)
+* or using default values (data come from ``data/`` and output folder is a temporary folder ``/tmp/<something>``)
 
     - ``pytest tests -m unit``
     - ``pytest tests``
@@ -158,7 +159,7 @@ The coverage is checked using `pytest-cov`_, a pytest plugin for `coverage`_.
 Linting and formatting
 ======================
 
-To ensure that our code follows the coding guidelines, we use:
+To ensure that CPM code follows the coding guidelines, CPM use:
 
 * `flake8`_ as linter, to ensure code conventions are respected, with the ``.flake8`` configuration file
 * `black`_ as formatter, to ensure PEP8 code compliance, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)
@@ -168,8 +169,8 @@ Typing
 ======
 
 Please find a few guidelines for typing:
-- If you can't use a precise type for some reason, use keyword ``Any``
-- Try to limit the use of keyword ``ignore`` (use it only if it is necessary and if no other types can be used)
+- If a precise type is not possible for some reason, use keyword ``Any``
+- Try to limit the use of keyword ``ignore`` (use it only if it is necessary and if no other type can be used)
 
 To check that your python code is well typed, use `mypy`_, with the configuration provided in the ``.mypy.ini`` file.
 
@@ -177,17 +178,17 @@ Documentation
 =============
 
 Documentation files are provided inside the ``docs/source`` folder.
-To build the documentation, we use `sphinx`_ with many plugins:
+To build the documentation, CPM use `sphinx`_ with many plugins:
 
 * **jupyter-sphinx**: provide command to write jupyter sequence
-* **sphinxcontrib-apidoc**: generate API documentation automatically from the source code.
+* **sphinxcontrib-apidoc**: generate API documentation automatically from the source code
 
-For the source code documentation, our code follows the `numpydoc`_ style.
+For the source code documentation, CPM code follows the `numpydoc`_ style.
 
 Coverage
 --------
 
-To check documentation coverage, we use `docstr-coverage`_.
+To check documentation coverage, CPM use `docstr-coverage`_.
 It provides a way to specify inherited documentation for classes: ``# docstr-coverage: inherited``
 
 
@@ -203,7 +204,7 @@ Different security checks are made:
 Method / Function order
 =======================
 
-We follow the following scope order to have a harmonized structure:
+CPM use the following scope order to have a harmonized structure:
 
 * Global attributes
 * *__init__* (for classes)
@@ -220,34 +221,34 @@ Each scope follows the alphabetic order.
 Git Commit Convention
 =====================
 
-For commits, we use the `Conventional commits specification`_
+For commits, CPM use the `Conventional Commit Specification`_
 
 Type
 ----
 
-Must be one of the following:
+Type must be one from the following list:
 
 * **build**: Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)
-* **ci**: Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)
-* **docs**: Documentation only changes
+* **ci**: Changes to the CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)
+* **docs**: Documentation changes only
 * **feat**: A new feature
-* **fix**: A bug fix
+* **fix**: An anomaly fix
 * **perf**: A code change that improves performance
-* **refactor**: A code change that neither fixes a bug nor adds a feature
+* **refactor**: A code change that neither fixes an anomaly nor adds a feature
 * **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
-* **test**: Adding missing tests or correcting existing tests
+* **test**: Changes adding missing tests or correcting existing tests
 
 
 Creating a changelog file for a new release
 ===========================================
 
 The first step when preparing a new release is updating the
-[change log](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md). If you want to generate a changelog file from
-scratch, you can launch the script "docs/source/_scripts_and_notebooks/generate_changelog_markdown_file.py" which will build a new
+[change log](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md). In order to generate a changelog file from
+scratch, one can launch the script "docs/source/_scripts_and_notebooks/generate_changelog_markdown_file.py" which builds a new
 markdown file containing information about previous and current releases (the markdown file is generated to the path
-eopf_cpm_folder/docs/build/changelog_files/changelog.md folder). To launch this script, you will need to generate a Gitlab token so that
+eopf_cpm_folder/docs/build/changelog_files/changelog.md folder). To launch this script, one needs to generate a Gitlab token so that
 the script can use the Gitlab API to generate the changelog page: follow the instructions of the page
-`Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_ to generate your
+`Generate a personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_ to generate a
 Gitlab token.
 
 

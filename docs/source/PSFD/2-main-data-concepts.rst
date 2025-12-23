@@ -18,10 +18,10 @@ data. Often, for scanning sensors this is a continuous series of scan
 lines that undergoes transformations from sensor signals to data, and
 that is segregated into items of certain temporal length (e.g. 3
 minutes) or spatial extent (the Sentinel-2 granules) in a later step
-after downlink. This segregation provides units easier to handle than
+after downlink. This segregation provides units easier to manage than
 the complete stream, in particular for identification, for transfer, and
-for processing. It may be a disadvantage in other cases, often mitigated
-by providing some overlap between adjacent items.
+for processing purpose. It may be a disadvantage in other cases, often 
+mitigated by providing some overlap between adjacent items.
 
 The term commonly used for these data items is "Earth Observation data
 product”. The concept of product comes with two aspects:
@@ -32,7 +32,7 @@ product”. The concept of product comes with two aspects:
   the acquisition of a certain sensor during a certain time period
   processed to a certain level
 
-Earth observation data products contain data that is referenced to the
+Earth observation data products contain data that are referenced to the
 observed domain, in particular spatial reference of gridded data, and
 temporal reference. This is sometimes complicated as the observed object
 may be the Earth surface, but it may also be something else, e.g. a
@@ -93,7 +93,7 @@ variables with individual data.
 The set of variables for certain product types is rather large and
 ranges up to 1000 for Sentinel data. Therefore, the EOPF model uses
 groups of variables and groups of groups to structure variables in a
-tree.
+tree (xarray datatree).
 
 Note that the introduction of groups does not change
 the possible data content that can be represented by a product type. It
@@ -107,7 +107,7 @@ Dimensions determine the size of variables. Each product type has a set
 of dimension names. Within the product type, each variable has a tuple
 of dimension names according to its dimensionality: a 2-D variable has
 two dimension names, e.g. row and column in that sequence. The dimension
-names are part of the semantics of the data array of the variable.
+names are part of the interpretation of the data array of the variable.
 Dimension names are unique within a product type.
 
 Each product item has a set of dimension names and integer-valued sizes.
@@ -129,9 +129,10 @@ specified for pixel centres.
 The way spatial reference is specified for variables for EOPF data
 products follows the CF convention [NetCDF CF v1.9]. Depending on the
 spatial projection, coordinate variables may be 1D for regular grids,
-may be with metric units instead of degrees, or a projection may be
-specified as coordinate reference system CRS with a name and certain
-parameters. For other dimensions, there may be coordinate variables as
+may be with metric units instead of degrees, and a projection may be
+specified as coordinate reference system (CRS) with a name and certain
+parameters usually at the product type level. 
+For other dimensions, there may be coordinate variables as
 well. Coordinate variables provide meaning to dimensions.
 
 For example, the Sentinel-2 Level-1C product type contains radiance variables
@@ -197,19 +198,19 @@ may have a smaller size than the other blocks.
 Furthermore, EOPF products are stored in compressed formats that are
 chunked. Each chunk is independently compressed such that it can be read
 and – depending on the storage format – also written independently of
-other chunks. For this to work the block sizes for processing are
+other chunks. For this to work the block sizes for processing task are
 preferably aligned somehow to the chunk sizes of the stored inputs.
 
 There is a trade-off regarding chunk sizes. Dask recommends rather large
 chunks (of 100 MBytes) because of the overhead of organizing the dask
-graph that controls processing. For compression the chunks should not
+graph that controls the process. For compression, the chunks should not
 get too small either. Same for storage in zarr as there is one
 file/object per chunk which means one file access or http request per
 chunk to access a complete array. On the other hand, large chunks limit
 concurrency, and the recommendation of 100 MBytes would result in a
 single chunk per variable.
 
-Processing usually involves several input variables and combines
+Processing job usually involves several input variables and combines
 them to new variables into the output product. For block-wise algorithms,
 this requires that the blocks of variables to be combined share the same
 structure, splitting the input into e.g. 4 times 4 blocks. If a variable
@@ -219,7 +220,7 @@ or duplicate computations.
 
 Accessing only a spatial subset of a data product and processing with
 high concurrency benefits from (smaller) chunks. For highly concurrent
-processing there is the option to re-chunk the input before processing
+processing, there is the option to re-chunk the input before processing
 it. Each chunk may be sub-divided into smaller blocks in memory that can
 be processed concurrently afterwards.
 
@@ -234,15 +235,19 @@ stacking. Nevertheless, if time series access is an important
 application, the introduction of duplicate storage with two different
 chunk sizes could be considered for specific collections.
 
-EOPF user can select the adequate Dask chunk size.
-Optimal chunk sizes are provided for single PC
-and cloud with predefined configuration.
+EOPF processors can select the adequate Dask chunk size.
+
+Note that the minimum data unit and the chunk size are different. 
+The minimum data unit is the minimum area or time amount of data required for the correct execution 
+of the processor, while the optimum chunk size is the best chunk size 
+regarding the processor performance depending on the available computing power and the cloud configuration.
 
 2.6 Attributes
 ##############
 
 While variables are able to represent uniform gridded data, attributes
 are means to represent scalar or structured information.
+The use of NaN or NaT is not recommended as it can induce problems with json and some coding languages.
 
 ::
 
@@ -269,13 +274,14 @@ In EOPF, attributes are used in two places:
   features of variables like name, unit, value range, scale and offset.
   They are flat. An example is shown in Figure 2‑6.
 
-* Product attributes are structured with the structure defined
-  for each product type. The value of an attribute may be either a string
+* Product attributes, called metadata, are structured depending on each 
+  product type. The value of an attribute may be either a string
   of characters, a single value or a structure of attributes again.
   Among the product attributes there is one structured tree with discovery
-  metadata. The discovery_metadata follow a STAC extension defined for EOPF.
+  metadata. The discovery_metadata follow the STAC core and extensions.
   The other product type-specific attribute structure is called other_metadata.
   It contains record structures or simple tabular data.
+  The use of NaN or NaT is not recommended as it can induce problems with json and some coding languages.
 
 2.7 Storage
 ###########

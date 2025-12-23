@@ -214,12 +214,10 @@ catalogue-functionality and can be left empty for EOPF purposes.
 ============================
 
 Strictly following the GeoJSON specification, all additional information
-stored in the metadata record has to be added to the object properties.
-This is also the location where the STAC extension points fit into the
-core STAC Item.
-
-This section only covers the STAC specification fields of the properties
-object. All tags marked with ER, ES or EO are part of the EOPF extension.
+stored in the STAC metadata has to be added to the object properties.
+This is also the location where the STAC extensions elements are provided. 
+This section only covers the STAC specification of the properties
+object. 
 
 
 Table 7‑1-1-2: STAC properties and EOPF extension
@@ -360,19 +358,16 @@ Table 7‑1-1-4: Example Table of Version Correspondence for Product Type S02MSI
      - EOPF CPM version
      - S02MSIL2A PFSD version
      - common PFSD version
-     - S02MSIL2A mapping version
    * - 1.0.0
      - 3.0.0
      - 1.2.0
      - 3.0.0
-     - 1.0.0
    * - 1.1.0
      - 3.1.5
      - 1.3.0
      - 3.1.0
-     - 1.1.0
 
-Note that the product type version and mapping model version are always the same for one type.
+Note that the product type version corresponds to the mapping model version.
 
 This information is provided in processing:software; a dummy example is provided below:
 
@@ -382,8 +377,8 @@ This information is provided in processing:software; a dummy example is provided
        "processing:software": {
          "sentinel-1 level-1": "2.0.1",
          "EOPF CPM": "3.0.0",
-         "CPM SLC mapping model": "1.0.0",
-         "CPM GRD mapping model": "1.0.0"
+         "EOPF SLC mapping model": "1.0.0",
+         "EOPF GRD mapping model": "1.0.0"
        }
     }
 

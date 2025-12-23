@@ -87,18 +87,289 @@ attributes and values, is made available through a dedicated online EOPF
 service.
 
 The first tagged **version** of this document is linked to the CPM version 3.0.0 (January 2026).
-Here is the version table combining this document and the EOPF CPM version.
+Here is the versions table linking, for each product type, the respective versions of 
+this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping model. 
 
-.. list-table:: Version Table
-   :widths: 10 10 10
+.. list-table:: Versioning Table
+   :widths: 10 10 10 10 10
    :header-rows: 1
 
-  * - Date
+  * - Product type
     - EOPF CPM version
     - Common PFSD version
-  * - January 2026
+    - Specific PFSD version
+    - Mapping model version
+  * - S01SEWRAW
     - 3.0.0
+    - 3.0.0
+    - 1.4.3
     - 1.0.0
+  * - S01SIWRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SSMRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SWVRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SEWANC
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SIWANC
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SSMANC
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SWVANC
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SRFRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SENRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SANRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SZMRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SZIRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SZERAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SZWRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01S__OBS
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01GPSRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01AISRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01HKMRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SEWGRD
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S01SIWGRD
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SSMGRD
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SWVGRD
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SEWSLC
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SIWSLC
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SSMSLC
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SWVSLC
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SEWOCN
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SIWOCN
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SSMOCN
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S01SWVOCN
+    - 3.0.0
+    - 3.0.0
+    - 4.1.0
+    - 1.0.0
+  * - S02MSIL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S02SADL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S02HKMRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S02MSIDCA
+    - 3.0.0
+    - 3.0.0
+    - 1.1.0
+    - 1.0.0
+  * - S02MSISCA
+    - 3.0.0
+    - 3.0.0
+    - 1.1.0
+    - 1.0.0
+  * - S02MSIL1A
+    - 3.0.0
+    - 3.0.0
+    - 1.1.0
+    - 1.0.0
+  * - S02MSIL1B
+    - 3.0.0
+    - 3.0.0
+    - 1.1.0
+    - 1.0.0
+  * - S02MSIL1C
+    - 3.0.0
+    - 3.0.0
+    - 1.1.0
+    - 1.0.0
+  * - S02MSIL2A
+    - 3.0.0
+    - 3.0.0
+    - 1.1.0
+    - 1.0.0
+  * - S03DORDOP
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03DORNAV
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03GNSL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03MWRL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03SRAL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03SRAL0C
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03OLCL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03OLCCR0
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03OLCCR1
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03OLCL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03SLSL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03HKMRAW
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03NATL0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+  * - S03HKML0_
+    - 3.0.0
+    - 3.0.0
+    - 1.4.3
+    - 1.0.0
+
 
 
 1.2     References

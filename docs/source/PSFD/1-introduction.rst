@@ -91,8 +91,8 @@ Here is the versions table linking, for each product type, the respective versio
 this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping model. 
 
 .. list-table:: Versioning Table
-   :widths: 10 10 10 10 10
-   :header-rows: 1
+  :widths: 10 10 10 10 10
+  :header-rows: 1
 
   * - Product type
     - EOPF CPM version
@@ -369,6 +369,122 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.4.3
     - 1.0.0
+  * - S03OLCL1B
+    - 3.0.0
+    - 3.0.0
+    - 1.4.0
+    - 1.0.0
+  * - S03OLCRAC
+    - 3.0.0
+    - 3.0.0
+    - 1.4.0
+    - 1.0.0
+  * - S03OLCSPC
+    - 3.0.0
+    - 3.0.0
+    - 1.4.0
+    - 1.0.0
+  * - S03OLCL2L
+    - 3.0.0
+    - 3.0.0
+    - 1.4.0
+    - 1.0.0
+  * - S03SLSRBT
+    - 3.0.0
+    - 3.0.0
+    - 1.3.2
+    - 1.0.0
+  * - S03SLSLST
+    - 3.0.0
+    - 3.0.0
+    - 1.3.2
+    - 1.0.0
+  * - S03SLSFRP
+    - 3.0.0
+    - 3.0.0
+    - 1.3.2
+    - 1.0.0
+  * - S03SYNMIS
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03SYNSDR
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03SYNAOD
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03SYNVGT
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03SYNVGK
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03SYNV01
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03SYNV10
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03MWRL1_
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03MWRCAL
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTL1A
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTL1B
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTL1R
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTCAL
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTL2H
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTL2S
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+  * - S03ALTL2L
+    - 3.0.0
+    - 3.0.0
+    - 1.0.0
+    - 1.0.0
+
 
 
 

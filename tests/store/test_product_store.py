@@ -498,6 +498,9 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
     assert isinstance(ds.measurements.group1.variable_a, zarr.core.Array)
     assert isinstance(ds.measurements.group1.group2.variable_b, zarr.core.Array)
     assert isinstance(ds.measurements.group1.group2.variable_c, zarr.core.Array)
+    st = EODataTreeStore(url=os.path.join(OUTPUT_DIR, out_name)).open(mode="r")
+    newt = st.load()
+    print(newt)
 
 
 @pytest.mark.real_s3

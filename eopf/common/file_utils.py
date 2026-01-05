@@ -26,18 +26,18 @@ import re
 from collections.abc import Hashable
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
-from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast
+from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast, TYPE_CHECKING
 
 import fsspec
 import s3fs
 import yaml
 from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
-from zarr._storage.store import Store
-from zarr.storage import FSStore
 
-from eopf.common.type_utils import zarr_v3
 from eopf.exceptions import JSONParsingError
+
+if TYPE_CHECKING:
+    from eopf.store.datatree_store import ZarrStoreLike
 
 PROTOCOL_MARK = "://"
 
@@ -52,13 +52,13 @@ class AnyPath:
     """
 
     def __init__(
-        self,
-        url: str,
-        *,
-        parent: Self | None = None,
-        trim_archive_component: bool = True,
-        auto_open_archives: bool = True,
-        **kwargs: dict[str, Any],
+            self,
+            url: str,
+            *,
+            parent: Self | None = None,
+            trim_archive_component: bool = True,
+            auto_open_archives: bool = True,
+            **kwargs: dict[str, Any],
     ):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
@@ -136,10 +136,10 @@ class AnyPath:
         return prefix_size, protocol, protocol_length, protocol_list
 
     def _init_fs_and_path(
-        self,
-        path: str,
-        protocol: str,
-        **kwargs: dict[str, Any],
+            self,
+            path: str,
+            protocol: str,
+            **kwargs: dict[str, Any],
     ) -> None:
         if protocol == "s3":
             if "key" not in kwargs:
@@ -247,10 +247,10 @@ class AnyPath:
 
         # automatically detect zip filename and add a zip filesystem to it if it is not a zip fs already
         if (
-            self.protocol != "zip"
-            and self._auto_open_archives
-            and self._path.endswith(".zip")
-            and self._fs.isfile(self._path)
+                self.protocol != "zip"
+                and self._auto_open_archives
+                and self._path.endswith(".zip")
+                and self._fs.isfile(self._path)
         ):
             source_fs = self._fs
             source_url = self._path
@@ -656,12 +656,19 @@ class AnyPath:
             return self._tmp_dir
         return self._tmp_dir / self.basename
 
-    def to_zarr_store(self) -> Store:
+    def to_zarr_store(self) -> "ZarrStoreLike":
         """
         Convert this path object to a zarr.storage.FSStore encapsulated in LRU store to optimize S3 access
         """
+        from eopf.store.datatree_store import zarr_v3
         if not zarr_v3():
+            # FSStore is zarr V2 only
+            from zarr.storage import FSStore
             return FSStore(self._path, fs=self._fs)
+        else:
+            from zarr.storage import FsspecStore
+
+            return FsspecStore(self._path, fs=self._fs)
 
     @classmethod
     def cast(cls, url: Any, **kwargs: dict[str, Any]) -> Self:
@@ -695,10 +702,10 @@ class AnyPath:
         obj = self.cast(other)
 
         return (
-            self._path == obj._path
-            and self._fs == obj._fs
-            and self._original_url == obj._original_url
-            and self._parent == obj._parent
+                self._path == obj._path
+                and self._fs == obj._fs
+                and self._original_url == obj._original_url
+                and self._parent == obj._parent
         )
 
     def __hash__(self) -> int:

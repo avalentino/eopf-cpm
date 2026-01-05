@@ -32,8 +32,10 @@ from numcodecs import Blosc
 from xarray import DataArray, DataTree
 from zarr.errors import ContainsGroupError
 
+from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import get_blosc_codec_v2_or_v3
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions.errors import EOStoreInvalidPathError, EOStoreProductAlreadyExistsError, StoreLoadFailure
@@ -41,12 +43,18 @@ from eopf.logging import EOLogging
 from eopf.store.abstract import EOAbstractDataTreeStore, StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
+EOConfiguration().register_requested_parameter(
+    "zarr__format",
+    default_value=2,
+    description="Set the zarr version to use",
+)
+
 ZARR_PRODUCT_FORMAT = "zarr"
 
 DEFAULT_COMPRESSION_ALGORITHM = "zstd"
 DEFAULT_COMPRESSION_LEVEL = 3
 DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
-DEFAULT_COMPRESSOR = Blosc(
+DEFAULT_COMPRESSOR = get_blosc_codec_v2_or_v3(
     cname=DEFAULT_COMPRESSION_ALGORITHM,
     clevel=DEFAULT_COMPRESSION_LEVEL,
     shuffle=DEFAULT_SHUFFLE,
@@ -58,7 +66,7 @@ def compressor_cstr(loader: Any, node: Any) -> Blosc:
     data = loader.construct_mapping(node, deep=True)
 
     # now construct a Blosc from the YAML data
-    return Blosc(
+    return get_blosc_codec_v2_or_v3(
         cname=data.get("cname", DEFAULT_COMPRESSION_ALGORITHM),
         clevel=data.get("clevel", DEFAULT_COMPRESSION_LEVEL),
         shuffle=data.get("shuffle", DEFAULT_SHUFFLE),
@@ -92,10 +100,10 @@ class EODataTreeStore(EOAbstractDataTreeStore):
     EXTENSION = ".zarr"
 
     def __init__(
-        self,
-        url: str | AnyPath,
-        *args: Any,
-        **kwargs: dict[str, Any],
+            self,
+            url: str | AnyPath,
+            *args: Any,
+            **kwargs: dict[str, Any],
     ) -> None:
         """
         Initializes the XarrayStore
@@ -145,6 +153,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             "compute": False,  # lazy write unless user decides otherwise
             "consolidated": True,  # standard for production Zarr
             "mode": "w",  # overwrite root safely
+            "zarr_format": int(EOConfiguration().zarr__format),
         }
 
     @classmethod
@@ -211,9 +220,9 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         ]
 
     def open(
-        self,
-        mode: OpeningMode = "r",
-        **kwargs: Any,
+            self,
+            mode: OpeningMode = "r",
+            **kwargs: Any,
     ) -> Self:
         """
         Opens the store

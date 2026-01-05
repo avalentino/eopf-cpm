@@ -30,9 +30,51 @@ from xarray.namedarray.utils import module_available
 
 from eopf.common import date_utils
 
+ZarrFormat = Literal[2, 3]
+
 
 def zarr_v3() -> bool:
     return module_available("zarr", minversion="3")
+
+
+def zarr_mode_check(zarr_format: ZarrFormat) -> None:
+    if zarr_format == 3 and not zarr_v3():
+        raise RuntimeError("Can't use zarr v3 if python-zarr v3 is not installed")
+
+
+def ensure_blosc2_available() -> None:
+    try:
+        import blosc2  # noqa: F401
+    except ImportError as e:
+        raise RuntimeError(
+            "Blosc codec for Zarr v3 requires the 'blosc2' package. "
+            "Install it with: pip install blosc2"
+        ) from e
+
+
+try:
+    # this is V3 only
+    from zarr.storage import StoreLike as ZarrStoreLike
+except ImportError:
+    ZarrStoreLike = Any  # type: ignore[misc, assignment, unused-ignore]
+
+
+def get_blosc_codec_v2_or_v3(
+        *,
+        cname: str = "zstd",
+        clevel: int = 5,
+        shuffle: int = 1,
+) -> Any:
+    if not zarr_v3():
+        from numcodecs import Blosc
+
+        return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
+
+    # Zarr v3
+    ensure_blosc2_available()
+    from zarr.codecs import Blosc
+
+    return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
 
 
 def convert_to_native_python_type(obj: Any) -> Any:
@@ -168,8 +210,8 @@ def format_bytes(nbytes: int) -> str:
     """Human-readable bytes formatter"""
     if nbytes < 1024:
         return f"{nbytes} B"
-    if nbytes < 1024**2:
+    if nbytes < 1024 ** 2:
         return f"{nbytes / 1024:.1f} KB"
-    if nbytes < 1024**3:
-        return f"{nbytes / 1024**2:.1f} MB"
-    return f"{nbytes / 1024**3:.1f} GB"
+    if nbytes < 1024 ** 3:
+        return f"{nbytes / 1024 ** 2:.1f} MB"
+    return f"{nbytes / 1024 ** 3:.1f} GB"

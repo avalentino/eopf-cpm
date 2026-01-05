@@ -427,7 +427,7 @@ class EOSafeStore(EOProductStore):
 
         except Exception as err:
             raise EOVariableAssignCoordsError(
-                f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}',
+                f'Can not assign coords to {eov.attrs["long_name"]}: {err}',
             ) from err
 
         ret_eov = eov._init_similar(data_with_coord)

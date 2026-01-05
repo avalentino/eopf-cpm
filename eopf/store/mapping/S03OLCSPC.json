@@ -67,7 +67,6 @@
                 },
                 "attributes": {
                     "long_name": "quality flags",
-                    "do_avg_length": 1000,
                     "flag_masks": [
                         128,
                         64,
@@ -76,10 +75,6 @@
                         8
                     ],
                     "flag_meanings": "invalid_wavelength invalid_dark_offset_coefficient_for_first_orbit invalid_dark_offset_coefficient_for_second_orbit invalid_input_data invalid_fit_model",
-                    "thresholds": [
-                        90,
-                        50
-                    ],
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

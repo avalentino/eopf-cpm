@@ -166,21 +166,12 @@
                 },
                 "attributes": {
                     "long_name": "quality flags",
-                    "avg_length": [
-                        1036,
-                        513
-                    ],
                     "flag_masks": [
                         128,
                         64,
                         32
                     ],
                     "flag_meanings": "invalid_dark_offset_coefficient invalid_gain_coefficient invalid_dark_current_coefficient",
-                    "thresholds": [
-                        90,
-                        90,
-                        90
-                    ],
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

@@ -41,7 +41,7 @@
                     "fill_value": NaN
                 },
                 "attributes": {
-                    "long_name": "Measurement Time Stamp for each Sun geometry sample",
+                    "long_name": "measurement time stamp for each sun geometry sample",
                     "units": "GPS MJD2000",
                     "fill_value": NaN,
                     "dtype": "<f8"
@@ -116,7 +116,7 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "long_name": "CCD temperature in diffuser mode",
+                    "long_name": "charge-coupled device temperature in diffuser mode",
                     "units": "C",
                     "valid_min": -100.0,
                     "valid_max": 100.0,
@@ -142,7 +142,7 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "long_name": "CCD temperature in shutter mode",
+                    "long_name": "charge-coupled device temperature in shutter mode",
                     "units": "C",
                     "valid_min": -100.0,
                     "valid_max": 100.0,
@@ -165,6 +165,7 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
+                    "long_name": "quality flags",
                     "avg_length": [
                         1036,
                         513
@@ -175,7 +176,6 @@
                         32
                     ],
                     "flag_meanings": "invalid_dark_offset_coefficient invalid_gain_coefficient invalid_dark_current_coefficient",
-                    "long_name": "Quality flags",
                     "thresholds": [
                         90,
                         90,
@@ -562,53 +562,6 @@
                     "columns": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:columns)"
                 }
             ],
-            "classification:classes": [
-                {
-                    "name": "Text(invalid)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@percentage)"
-                },
-                {
-                    "name": "Text(cosmetic)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@percentage)"
-                },
-                {
-                    "name": "Text(duplicated)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@percentage)"
-                },
-                {
-                    "name": "Text(saturated)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@percentage)"
-                },
-                {
-                    "name": "Text(dubious)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@percentage)"
-                },
-                {
-                    "name": "Text(saline_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(bright)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:brightPixels/@percentage)"
-                },
-                {
-                    "name": "Text(coastal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:coastalPixels/@percentage)"
-                },
-                {
-                    "name": "Text(fresh_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(tidal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
-                }
-            ],
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -618,116 +571,6 @@
             "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "processing:level": "Text(L1)",
-            "bands": [
-                {
-                    "name": "Text(oa01)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa01']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa01']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa02)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa02']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa02']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa03)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa03']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa03']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa04)",
-                    "eo:common_name": "Text(blue)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa04']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa04']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa05)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa05']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa05']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa06)",
-                    "eo:common_name": "Text(green)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa06']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa06']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa07)",
-                    "eo:common_name": "Text(yellow)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa07']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa07']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa08)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa08']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa08']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa09)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa09']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa09']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa10)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa10']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa10']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa11)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa11']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa11']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa12)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa12']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa12']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa13)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa13']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa13']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa14)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa14']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa14']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa15)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa15']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa15']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa16)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa16']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa16']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa17)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa17']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa17']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa18)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa18']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa18']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa19)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa19']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa19']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa20)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa20']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa20']/sentinel3:bandwidth)"
-                },
-                {
-                    "name": "Text(oa21)",
-                    "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa21']/sentinel3:centralWavelength)",
-                    "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa21']/sentinel3:bandwidth)"
-                }
-            ],
             "mission": "Text(copernicus)"
         },
         "links": [
@@ -797,11 +640,6 @@
             "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
             "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
             "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
-        },
-        "meteo": {
-            "source": "Text(ECMWF)",
-            "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
-            "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
         },
         "quality": {
             "online_check": "metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/sentinel-safe:qualityInformation/sentinel-safe:extension/sentinel3:productQuality/sentinel3:onlineQualityCheck",

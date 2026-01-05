@@ -66,6 +66,7 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
+                    "long_name": "quality flags",
                     "do_avg_length": 1000,
                     "flag_masks": [
                         128,
@@ -75,7 +76,6 @@
                         8
                     ],
                     "flag_meanings": "invalid_wavelength invalid_dark_offset_coefficient_for_first_orbit invalid_dark_offset_coefficient_for_second_orbit invalid_input_data invalid_fit_model",
-                    "long_name": "Quality flags",
                     "thresholds": [
                         90,
                         50
@@ -102,7 +102,7 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "long_name": "CCD temperature in shutter mode",
+                    "long_name": "charge-coupled device temperature in shutter mode",
                     "units": "C",
                     "valid_min": -100.0,
                     "valid_max": 100.0,
@@ -128,7 +128,7 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "long_name": "CCD temperature in diffuser mode",
+                    "long_name": "charge-coupled device temperature in diffuser mode",
                     "units": "C",
                     "valid_min": -100.0,
                     "valid_max": 100.0,
@@ -155,7 +155,7 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "long_name": "Absolute central wavelengths for all pixels of all cameras and the diffuser_acquisitions selected rows",
+                    "long_name": "absolute central wavelengths for all pixels of all cameras in diffuser acquisitions selected rows",
                     "units": "nm",
                     "valid_min": 390.0,
                     "valid_max": 1040.0,
@@ -346,53 +346,6 @@
                     "columns": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:columns)"
                 }
             ],
-            "classification:classes": [
-                {
-                    "name": "Text(invalid)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@percentage)"
-                },
-                {
-                    "name": "Text(cosmetic)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@percentage)"
-                },
-                {
-                    "name": "Text(duplicated)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@percentage)"
-                },
-                {
-                    "name": "Text(saturated)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@percentage)"
-                },
-                {
-                    "name": "Text(dubious)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@percentage)"
-                },
-                {
-                    "name": "Text(saline_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(bright)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:brightPixels/@percentage)"
-                },
-                {
-                    "name": "Text(coastal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:coastalPixels/@percentage)"
-                },
-                {
-                    "name": "Text(fresh_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(tidal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
-                }
-            ],
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -471,11 +424,6 @@
             "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
             "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
             "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
-        },
-        "meteo": {
-            "source": "Text(ECMWF)",
-            "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
-            "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
         },
         "quality": {
             "online_check": "metadataSection/metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData/sentinel-safe:qualityInformation/sentinel-safe:extension/sentinel3:productQuality/sentinel3:onlineQualityCheck",

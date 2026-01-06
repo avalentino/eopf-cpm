@@ -15,7 +15,7 @@
 """
 warnings.py
 
-CPm warnings definitions
+CPM warnings definitions
 """
 
 

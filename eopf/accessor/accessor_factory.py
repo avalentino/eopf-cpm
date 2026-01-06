@@ -76,7 +76,7 @@ class EOAccessorFactory:
     ) -> Type[EOAccessor]:
         """
         Get the accessor class able to handle this type of file
-        Or direclty the accessor name
+        Or directly the accessor name
         Parameters
         ----------
         file_path : a path to a file
@@ -107,7 +107,7 @@ class EOAccessorFactory:
 
         Returns
         -------
-        the dict[accessor_id, accessor_class] availables in the factory
+        the dict[accessor_id, accessor_class] available in the factory
         """
         out_dict = {}
         logger = EOLogging().get_logger(name="eopf.accessor.factory")

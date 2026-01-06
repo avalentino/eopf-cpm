@@ -18,6 +18,7 @@ dtree_utils.py
 datatree utils
 
 """
+
 from typing import Any, Dict, Sequence, cast
 
 import xarray as xr
@@ -160,7 +161,7 @@ def write_datatree(eo_data: DataTree, output_anypath: AnyPath, **kwargs: Any) ->
 
 def get_default_file_name_datatree(eo_data: DataTree) -> str:
     """
-    Get the default filename as per PDFS convention on a datatreee
+    Get the default filename as per PDFS convention on a datatree
     Should only be used in triggering when datatree activated
 
     Parameters

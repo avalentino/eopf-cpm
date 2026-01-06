@@ -4,7 +4,7 @@ Processing History
 ==================
 
 Processing history is present as a top level EOProduct attribute. It describes the processing steps carried to obtain
-the current EOProduct, starting from the initial aquisition of data.
+the current EOProduct, starting from the initial acquisition of data.
 
 The format specification can be found here : :ref:`pdfs_processing_history`
 
@@ -76,7 +76,7 @@ Retrieve the entire history
     get_history(eop)
 
 .. note::
-    The EOProduct will automatically sort the processor history in asceding manner, from oldest to newest level and entry
+    The EOProduct will automatically sort the processor history in ascending manner, from oldest to newest level and entry
 
 Retrieve the latest processing level in a generic way, via level index
 
@@ -135,7 +135,7 @@ One can filter the results based on the EOP path by passing an eop_id
 Extend processing history information
 --------------------------------------------
 
-Consinder one wants to extend the processing history, i.e., after running a new processor. For this, one can use the
+Consider one wants to extend the processing history, i.e., after running a new processor. For this, one can use the
 ``extend_eop_history`` function.
 
 .. jupyter-execute::

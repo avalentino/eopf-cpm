@@ -18,6 +18,7 @@ file_utils.py
 file handling utilities
 
 """
+
 import glob
 import json
 import os
@@ -628,7 +629,7 @@ class AnyPath:
 
     def get(self, recursive: bool = False) -> Self:
         """
-        Copy files to local storage (if needed) and return a Local Anypath Posix path
+        Copy files to local storage (if needed) and return a Local AnyPath Posix path
         Will unzip files also
         :param recursive: Recursively copy directory content
         :return: Path to local files

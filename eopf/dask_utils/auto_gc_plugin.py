@@ -18,6 +18,7 @@ auto_gc_plugin.py
 Dask worker plugin to trigger garbage collect
 
 """
+
 import gc
 from typing import TYPE_CHECKING, Any
 
@@ -30,7 +31,7 @@ if TYPE_CHECKING:
 
 class AutoGCPlugin(WorkerPlugin):
     """
-    Dask worker plugin to automaticcaly garbage collect at end of processing
+    Dask worker plugin to automatically garbage collect at end of processing
     """
 
     def transition(

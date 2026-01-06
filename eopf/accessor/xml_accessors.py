@@ -16,9 +16,10 @@
 """
 xml_accessors.py
 
-XML acessors implementations
+XML accessors implementations
 
 """
+
 import re
 from abc import ABC
 from datetime import datetime
@@ -277,7 +278,11 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
         self._source_order = kwargs.get("source_order", self._source_order)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        ndarray = nd_xml_elem.to_ndarray(
+            decode_function,
+            self._target_type["name"],
+            self._target_type["default_value"],
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"No values found for {key} in {self.urls}")
         return EOVariable(data=ndarray)
@@ -321,7 +326,6 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-
         super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         try:
@@ -361,13 +365,16 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         self._target_type = kwargs.get("target_type", self._target_type)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        ndarray = nd_xml_elem.to_ndarray(
+            decode_function,
+            self._target_type["name"],
+            self._target_type["default_value"],
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"No values found for {key} in {self.urls}")
         ndarray = ndarray[0]
 
         if self._dimension_mask:
-
             # filter based on local path (idx:loc), where idx represents the
             # dimension index and loc the index of the value on that dimension
             dim_idx, dim_loc = map(int, [self._dimension_index, self._dimension_mask])
@@ -602,7 +609,6 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
         return EOVariable(data=np.array(data))
 
     def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
-
         array = []
         try:
             for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
@@ -679,8 +685,9 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
         return EOVariable(data=data)
 
     @staticmethod
-    def _xml_values_list_to_numpy_list(values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
-
+    def _xml_values_list_to_numpy_list(
+        values_elem: lxml.etree._Element,
+    ) -> np.ndarray[Any, Any]:
         array = []
         try:
             for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
@@ -990,7 +997,12 @@ class XMLManifestAccessor(EOAccessor):
         """
         self.LOGGER.debug(f"Opening file {self.url}")
         mode = OpeningMode.cast(mode)
-        if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if mode in [
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]:
             try:
                 pattern_infos = kwargs["path_template"]
             except KeyError as e:
@@ -1115,7 +1127,6 @@ class XMLManifestAccessor(EOAccessor):
             self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
     def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
-
         internal_dict = {}
         for key, value in attributes_dict.items():
             if key == "id":
@@ -1151,7 +1162,7 @@ class XMLManifestAccessor(EOAccessor):
         attributes_dict: dict
             dictionary containing metadata
         stac_only: bool
-            Alays apply stac_mapper, don't test for formatter regex
+            Always apply stac_mapper, don't test for formatter regex
 
         Returns
         ----------
@@ -1326,7 +1337,10 @@ class XMLManifestAccessor(EOAccessor):
             # If formatter is not defined, just read xpath and return data
             if formatter_name is None or formatter is None:
                 return self._get_single_xml_data(xpath)
-            if formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
+            if formatter_name in [
+                ToProcessingHistoryS03.name,
+                ToProcessingHistoryS01.name,
+            ]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
@@ -1435,7 +1449,7 @@ class PatternWriter:
         url: AnyPath
             url of the written file
         templates_path: str
-            path to the pattenr folder
+            path to the pattern folder
         template_name: str
             name of the pattern file used (in the pattern folder)
 

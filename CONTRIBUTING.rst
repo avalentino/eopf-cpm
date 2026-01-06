@@ -75,7 +75,7 @@ unit test data
 
 unit test data are kept in a private s3 bucket.
 
-However a public copy is available in this public bucker:
+However a public copy is available in this public bucket:
 dpr-common (URL : https://dpr-common.s3.sbg.io.cloud.ovh.net/cpm/unit_test_data/)
 Region: sbg
 
@@ -89,8 +89,8 @@ You can then synchronize this s3 folder to a local folder that you will set as T
 s3 test cases
 ---------------
 
-Some tests marked as `real_s3` necessitate additional envirronment variables to be executed.
-They use as input the same unit_test_data as other tests but they target the s3 direclty.
+Some tests marked as `real_s3` necessitate additional environment variables to be executed.
+They use as input the same unit_test_data as other tests but they target the s3 directly.
 
 You will also need an output temporary bucket. We have our own dpr-cpm-output on our side but we can't make it public
 so you have to provide it yourself
@@ -134,7 +134,7 @@ Example
 
 * set a TEST_OUTPUT_FOLDER:
 
-    - ``TEST_OUTPUT_FOLDER=/tmp/ouput_test pytest tests -m unit``
+    - ``TEST_OUTPUT_FOLDER=/tmp/output_test pytest tests -m unit``
     - ``TEST_OUTPUT_FOLDER=.output_dir/ pytest tests``
     - ``TEST_OUTPUT_FOLDER=data_out/ pytest tests -m integration``
 

@@ -80,14 +80,14 @@ def not_none(obj: Optional[T]) -> T:
 
 def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
     """
-    Recursively go throuth the dict to expand the env vars in it
+    Recursively go through the dict to expand the env vars in it
     Parameters
     ----------
     indict
 
     Returns
     -------
-    resolvec env var dict
+    resolved env var dict
 
     """
     out_dict = {}
@@ -408,7 +408,7 @@ FlagLike = TypeVar("FlagLike", bound=Flag)
 
 def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
     """
-    Parse a fladLike expression to the corresponding flagLike
+    Parse a FlagLike expression to the corresponding flagLike
 
     "PAUSED | STUCK_SPILL" -> TestFlags.PAUSED | TestFlags.STUCK_SPILL
 
@@ -526,7 +526,9 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
     raise ExceptionWithExitCode("Unexpected behaviour")
 
 
-def catch_and_raise(custom_exception: Type[ExceptionWithExitCode]) -> Callable[[...], Any]:
+def catch_and_raise(
+    custom_exception: Type[ExceptionWithExitCode],
+) -> Callable[[...], Any]:
     """
     Decorator to catch an exception and re-brand it
     Parameters

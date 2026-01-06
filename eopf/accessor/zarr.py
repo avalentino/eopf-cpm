@@ -37,6 +37,7 @@ from zarr.storage import Store, contains_array, contains_group
 from eopf import EOLogging
 from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
+from eopf.common.dtree_utils import is_attrs_only
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk, convert_to_native_python_type
@@ -311,7 +312,7 @@ class EOZarrAccessor(EOAccessor):
         if not isinstance(value, DataArray):
             raise TypeError("Only DataArray accepted")
         root: zarr.hierarchy.Group = not_none(self._root)
-        if value.size == 0:
+        if is_attrs_only(value):
             root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
         else:

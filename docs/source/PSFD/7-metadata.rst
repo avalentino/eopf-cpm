@@ -215,9 +215,9 @@ catalogue-functionality and can be left empty for EOPF purposes.
 
 Strictly following the GeoJSON specification, all additional information
 stored in the STAC metadata has to be added to the object properties.
-This is also the location where the STAC extensions elements are provided. 
+This is also the location where the STAC extensions elements are provided.
 This section only covers the STAC specification of the properties
-object. 
+object.
 
 
 Table 7‑1-1-2: STAC properties and EOPF extension
@@ -343,15 +343,15 @@ The mandatory elements are:
 
 
 The processing:software is important for the versions management
-between the common PFSD (this doc), the EOPF CPM gitlab version, the mapping model version 
-and the specific PFSD of each product type. A table linking all versions for all product types 
+between the common PFSD (this doc), the EOPF CPM gitlab version, the mapping model version
+and the specific PFSD of each product type. A table linking all versions for all product types
 is provided and maintained in the first chapter of this document (the common PFSD).
 Here is a short dummy example:
 
 Table 7‑1-1-4: Example Table of Version Correspondence for Product Type S02MSIL2A:
 
 .. list-table:: Table Example
-   :widths: 10 10 10 10 10
+   :widths: 10 10 10 10
    :header-rows: 1
 
    * - S02MSIL2A type version
@@ -765,8 +765,8 @@ Figure 7‑1-4 depics a PHE example.
     ]
    }
 
-Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be 
-sorted in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step 
+Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be
+sorted in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step
 performed.
 
 Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL.
@@ -907,6 +907,3 @@ processing history as Auxiliary Data Files, as well as the
 
 The list of used processing parameters file names is available in the
 processing history as Auxiliary Data Files.
-
-
-

@@ -48,7 +48,7 @@ variables, dimensions, simple attributes and organized metadata.
 The EOPF structures are defined considering both the in-memory
 representation of EO data product items and its storage representation.
 This common model for all compliant EO product types allows different
-storage representations using standard formats, 
+storage representations using standard formats,
 in particular zarr as a format suitable for writing any EO
 data product item, but also Cloud Optimised GeoTIFF COG and NetCDF4/HDF5
 for some product types.
@@ -75,8 +75,8 @@ conversion of the former Sentinels SAFE format into the EOPF data model
 and vice versa.
 
 The scope of this document includes general structures applicable to all
-Sentinel product types including metadata structures. This 
-document provides a detailed description of the EOPF common structure for 
+Sentinel product types including metadata structures. This
+document provides a detailed description of the EOPF common structure for
 the Sentinel product types covering all sensors and
 levels as well as the rules to be applied for them. This definition
 together with the rules indicated in the document are the basis for
@@ -87,8 +87,8 @@ attributes and values, is made available through a dedicated online EOPF
 service.
 
 The first tagged **version** of this document is linked to the CPM version 3.0.0 (January 2026).
-Here is the versions table linking, for each product type, the respective versions of 
-this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping model. 
+Here is the versions table linking, for each product type, the respective versions of
+this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping model.
 
 .. list-table:: Versioning Table
   :widths: 10 10 10 10 10
@@ -254,12 +254,12 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 4.1.0
     - 1.0.0
-  * - S02MSIL0_
+  * - S02MSIL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S02SADL0_
+  * - S02SADL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
@@ -309,17 +309,17 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03GNSL0_
+  * - S03GNSL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03MWRL0_
+  * - S03MWRL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03SRAL0_
+  * - S03SRAL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
@@ -329,7 +329,7 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03OLCL0_
+  * - S03OLCL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
@@ -344,12 +344,12 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03OLCL0_
+  * - S03OLCL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03SLSL0_
+  * - S03SLSL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
@@ -359,12 +359,12 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03NATL0_
+  * - S03NATL0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
     - 1.0.0
-  * - S03HKML0_
+  * - S03HKML0\_
     - 3.0.0
     - 3.0.0
     - 1.4.3
@@ -439,7 +439,7 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.0.0
     - 1.0.0
-  * - S03MWRL1_
+  * - S03MWRL1\_
     - 3.0.0
     - 3.0.0
     - 1.0.0
@@ -611,5 +611,4 @@ for the different EOPF product types.
 
 section 7
 
-defines common metadata structures for EO product types. 
-
+defines common metadata structures for EO product types.

@@ -29,7 +29,7 @@ SPECIFIC_ATTRS_HANDLERS_DICT = {
 
 def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) -> list[Any] | Any | None:
     """
-    Customized fonction to merge attributes
+    Customized function to merge attributes
 
     Parameters
     ----------
@@ -48,7 +48,6 @@ def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) ->
         return tiles_attrs[0]
 
     for key in tiles_attrs[0]:
-
         # if param is a dict, recursive iteration over it
         if isinstance(tiles_attrs[0][key], dict):
             output[key] = fun_combine_attrs([attr[key] for attr in tiles_attrs], context)
@@ -97,7 +96,6 @@ def _fun_combine_sub_attrs(key: str, values_key: list[Any], context: dict[Any, A
     # if values are list of numerical/string, they should all be identical
     # as we don't know the way to handle differences
     if isinstance(values_key[0][0], (str, int, float, complex, list)):
-
         all_identical = all(sublist == values_key[0] for sublist in values_key)
         if all_identical:
             return values_key[0]

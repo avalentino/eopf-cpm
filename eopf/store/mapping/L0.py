@@ -19,7 +19,12 @@ def recursive_complete_dict(
     """
     for key, value in d2.items():
         if key in d1:
-            if key in ("other_metadata", "stac_discovery", "properties", "processing_history"):
+            if key in (
+                "other_metadata",
+                "stac_discovery",
+                "properties",
+                "processing_history",
+            ):
                 recursive_complete_dict(d1[key], copy.copy(value))
             elif d1[key] != value:
                 logger.debug(f"attrs value differ between top EOContainer ({d1[key]!r}) and EOProduct {value!r}")
@@ -49,7 +54,7 @@ def recursive_copy_attrs_to_products(eoboject: EOContainer | EOProduct, referenc
 class L0GenericSafeFinalize(EOSafeFinalize):
     """
     This finalizer copy top container attrs to sub container or products recursively.
-    If an attribute is already present in children, we do not replace it because we consider it has been set volountary
+    If an attribute is already present in children, we do not replace it because we consider it has been set voluntary
     before, for example by mapping.
     Exception for processing_history, stac_discovery, other_metadata and properties: in this case, we complete dicts
     with new values.

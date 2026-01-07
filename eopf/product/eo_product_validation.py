@@ -18,6 +18,7 @@ eo_product_validation.py
 EOProduct validation implementation
 
 """
+
 import os
 import re
 from logging import Logger
@@ -158,7 +159,7 @@ OPTIONAL_VARIABLE_ATTRS = (
 #     add_offset, valid_min,
 #     valid_max, fill_value, coordinates, dimensions
 
-# ---------- Validation for top-level attributes in an EOPRoduct
+# ---------- Validation for top-level attributes in an EOProduct
 
 # * STAC metadata:
 #   - Generic validation:
@@ -242,7 +243,12 @@ def check_eoproduct_validity(
     # Check that top-level groups are not empty
     for _, group in product.groups:
         if len(list(group)) == 0:
-            append_to_anomalies(out_anomalies, "STRUCTURE", f"Group {group.path} cannot be empty", logger)
+            append_to_anomalies(
+                out_anomalies,
+                "STRUCTURE",
+                f"Group {group.path} cannot be empty",
+                logger,
+            )
     # Generic check of the product structure
     for group in [group_data[1] for group_data in list(product.groups)]:
         check_group_validity(group, out_anomalies, logger)
@@ -254,7 +260,7 @@ def check_eoproduct_groups(
     logger: Optional[Logger],
 ) -> None:
     """
-    Check if the product groups contains the mandatory and allowed optionan and nothing else
+    Check if the product groups contains the mandatory and allowed optional and nothing else
     Parameters
     ----------
     product
@@ -296,7 +302,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name])} cannot be empty",
                 logger,
             )
     # Check sub groups and sub variable validity
@@ -326,7 +332,12 @@ def check_variable_validity(
 
     # ---------- Generic checks
     if variable.data.size == 0:
-        append_to_anomalies(out_anomalies, "STRUCTURE", f"Data of EOVariable {variable.path} cannot be a empty", logger)
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"Data of EOVariable {variable.path} cannot be a empty",
+            logger,
+        )
     if variable.data.size == 1:
         append_to_anomalies(
             out_anomalies,
@@ -407,7 +418,6 @@ def check_coherent_dimension_product(
 
     def check_group(group: EOGroup) -> None:
         for variable_name, variable in group.variables:
-
             # Check repeated dims in a variable (should not happen in xarray)
             if len(set(variable.dims)) != len(variable.dims):
                 append_to_anomalies(
@@ -681,7 +691,12 @@ def check_product_model_validity(
 
     models_folder = EOConfiguration().get("model__folder")
     if product.product_type is None:
-        append_to_anomalies(out_anomalies, "MODEL", f"No product type found in product {product.name}", logger)
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No product type found in product {product.name}",
+            logger,
+        )
         return
     model_local = AnyPath.cast(models_folder) / f"{product.product_type}.json"
     if not model_local.exists():
@@ -720,7 +735,7 @@ def check_product_model_validity(
 def product_to_model(product: EOProduct) -> EOProductModel:
     """
     Generate a model from a product
-    Migh need some manual cleaning
+    Might need some manual cleaning
     Parameters
     ----------
     product

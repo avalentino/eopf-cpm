@@ -94,7 +94,7 @@ class EOZarrAccessor(EOAccessor):
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._delayed_writing: bool = True
-        self._futures_list: list[Future | FutureLike] = []
+        self._futures_list: list[Future[Any] | FutureLike] = []
         self._zarr_kwargs: dict[str, Any] = {}
         self._dask_kwargs: dict[str, Any] = {}
         self._waiting_attrs: dict[str, Any] = {}

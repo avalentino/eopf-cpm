@@ -228,8 +228,6 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.Expression,
         ast.BinOp,
         ast.UnaryOp,
-        ast.Num,
-        ast.Str,
         ast.Name,
         ast.Load,
         ast.List,
@@ -277,6 +275,15 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.In,
         ast.NotIn,
     }
+    if not hasattr(ast, "Num"):
+        SAFE_NODES.add(ast.Constant)
+    else:
+        SAFE_NODES.add(ast.Num)
+        SAFE_NODES.add(ast.Str)
+        SAFE_NODES.add(ast.Bytes)
+        SAFE_NODES.add(ast.NameConstant)
+        SAFE_NODES.add(ast.Ellipsis)
+
     SAFE_OPERATORS = {
         ast.Add,
         ast.Sub,

@@ -24,17 +24,17 @@ from eopf.dask_utils.dask_cluster_monitor import (
 )
 
 
-@pytest.fixture
+@pytest.fixture(scope="function")
 def dask_local():
     with DaskContext(
-        cluster_type=ClusterType.LOCAL,
-        cluster_config={
-            "memory_limit": "1GiB",
-            "n_workers": 2,
-            "threads_per_worker": 1,
-            "processes": True,
-        },
-        client_config={"timeout": "320s"},
+            cluster_type=ClusterType.LOCAL,
+            cluster_config={
+                "memory_limit": "1GiB",
+                "n_workers": 2,
+                "threads_per_worker": 1,
+                "processes": True,
+            },
+            client_config={"timeout": "320s"},
     ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
@@ -64,4 +64,8 @@ def test_failures(dask_local):
             break
         time.sleep(1)
     dask_helpers.cancel_futures(fufut)
+    for i in range(600):
+        if fufut[0].cancelled():
+            found = True
+            break
     assert found

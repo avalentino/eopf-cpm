@@ -1,32 +1,30 @@
 .. _product_description:
 
 
-WHAT IS AN EOPRODUCT ?
-======================
+WHAT IS A DATATREE EOPRODUCT ?
+===============================
 
 
-The purpose of the :py:class:`~eopf.product.eo_product.EOProduct` class is to provide a generic data interface that can be used to
-represent in an homogeneous way, the Copernicus Sentinel-1, Sentinel-2 and Sentinel-3 (Land) missions products: it is a new
-harmonized data model for the Copernicus Sentinel products.
+The purpose of the DataTree with specific EOProduct constraints is to provide a data interface that can be used to
+represent in an homogeneous way, the Copernicus Sentinel-1, Sentinel-2 and Sentinel-3 (Land) missions products and more to come:
+it is a new harmonized data model for the Copernicus products.
 
-An :py:class:`~eopf.product.eo_product.EOProduct` allows you to manipulate a product in different ways: you can load a Copernicus
+Using Xaraay DataTree and CPM tools allows you to manipulate a product in different ways: you can load a Copernicus
 product, modify this product (for instance by applying an EOProcessor on this product), store in parallel products from/to multiple
 storage systems (S3, POSIX …) and using different storage formats (``Zarr``, ``NetCDF4/HDF5``, Cloud Optimised ``GeoTIFF``, ``SAFE``).
 
 .. note::
 
-   The main storage format supported by products is the ``Zarr`` format, however some products also support ``NetCDF/HDF5`` and
+   The main storage format supported by products is the ``Zarr`` format, however since we rely on xarray some products also support ``NetCDF/HDF5`` and
    ``COG`` format:
    Please consult section  :ref:`supported_formats` to access the list of supported formats for each product type.
 
 
-Structure of an :py:class:`~eopf.product.eo_product.EOProduct`
----------------------------------------------------------------
+Structure of a Datatree EOProduct
+---------------------------------
 
-:py:class:`~eopf.product.eo_product.EOProduct` is structured in a hierarchy of
-groups and sub-groups (:py:class:`~eopf.product.EOGroup`) which can contain variables
-(:py:class:`~eopf.product.eo_variable.EOVariable`)
-
+There is no longer provided EOProduct class as we now rely on DataTree. However we enforce a hierarchy of
+groups and sub-groups to homogeneize products.
 
 The following UML diagram shows the relationships between the three main components forming this new structure.
 
@@ -46,7 +44,7 @@ Thanks to this new structure, the EOPF Sentinel level-0/1/2 products now share t
 
   Top-level EOGroups common to all Sentinel Level-0/1/2 EOProduct types
 
-Each EOGroup either contains product type-specific sub-groups or product type-specific variables.
+Each group either contains product type-specific sub-groups or product type-specific data variables.
 What's more, coordinates associated to a given variable are located near this variable.
 
 Let's see what is the role of each of these three top-level groups:

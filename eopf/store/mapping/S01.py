@@ -1,17 +1,21 @@
 import copy
 import glob
-from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
-from xml.etree import ElementTree
+import xml.etree.ElementTree as ET
+from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple
 
 import numpy as np
 import pandas as pd
 import xmlschema
+from defusedxml.ElementTree import fromstring, tostring
 from pydantic import alias_generators
+from xarray import DataArray, DataTree, Dataset
 
-from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
+from eopf import EOLogging
 from eopf.common.file_utils import AnyPath
+from eopf.common.temp_utils import EOLocalTemporaryFolder
+from eopf.store.mapping_manager import EOPreprocess
+from eopf.store.datatree_safe import EODataTreeSafeFinalize
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
-from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
 
@@ -64,7 +68,7 @@ def parse_tag(
     schema = xmlschema.XMLSchema(schema_path)
     if hasattr(xml_fp, "seek"):
         xml_fp.seek(0)
-    xml_tree = ElementTree.parse(xml_fp)
+    xml_tree = ET.parse(xml_fp)
     tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
     return tag_dict
 
@@ -129,36 +133,36 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def sanitize_quality_ground_range_coord(
-    eoc: EOContainer,
+    eoc: DataTree,
     var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
     var = eoc[var_path]
-    if not isinstance(var, EOVariable):
-        raise TypeError(f"There is no EOVariable at path {var_path}")
+    if not isinstance(var, DataArray):
+        raise TypeError(f"There is no DataArray at path {var_path}")
     else:
-        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+        pixel_indexes = var.coords["pixel"].isel(azimuth_time=0).values
         range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
         coords = {
             "ground_range": ("ground_range", range_values),
             "pixel": ("ground_range", pixel_indexes),
         }
-        eoc[var_path] = EOVariable(
-            data=var.data.assign_coords(coords=coords),
+        eoc[var_path] = DataArray(
+            data=var.assign_coords(coords=coords),
             attrs=var.attrs,
         )
 
 
 def sanitize_quality_slant_range_coord(
-    eoc: EOContainer,
+    eoc: DataTree,
     var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
     var = eoc[var_path]
-    if not isinstance(var, EOVariable):
-        raise TypeError(f"There is no EOVariable at path {var_path}")
+    if not isinstance(var, DataArray):
+        raise TypeError(f"There is no DataArray at path {var_path}")
     else:
-        pixel_indexes = var.data.coords["pixel"].isel(azimuth_time=0).values
+        pixel_indexes = var.coords["pixel"].isel(azimuth_time=0).values
         range_values = np.array(
             [
                 additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"]
@@ -169,28 +173,30 @@ def sanitize_quality_slant_range_coord(
             "slant_range_time": ("slant_range_time", range_values),
             "pixel": ("slant_range_time", pixel_indexes),
         }
-        eoc[var_path] = EOVariable(
-            data=var.data.assign_coords(coords=coords),
+        eoc[var_path] = DataArray(
+            data=var.assign_coords(coords=coords),
             attrs=var.attrs,
         )
 
 
-def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
-    noise_azimuth = product.quality.noise_azimuth.data.compute()
+def prepare_noise_azimuth(product: DataTree) -> None:
+    noise_azimuth = product.quality.noise_azimuth.compute()
     noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
         first_azimuth_time=noise_azimuth.first_azimuth_line,
         last_azimuth_time=noise_azimuth.last_azimuth_line,
         first_range_sample=noise_azimuth.first_range_sample,
         last_range_sample=noise_azimuth.last_range_sample,
     )
-    product.quality["noise_azimuth"] = EOGroup(
-        variables=dict(
-            noise_azimuth_lut=EOVariable(
-                data=noise_azimuth_lut_with_coords,
-                attrs=noise_azimuth.noise_azimuth_lut.attrs,
+    product.quality["noise_azimuth"] = DataTree(
+        dataset=Dataset(
+            data_vars=dict(
+                noise_azimuth_lut=DataArray(
+                    data=noise_azimuth_lut_with_coords,
+                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
+                ),
             ),
+            attrs=noise_azimuth.attrs,
         ),
-        attrs=noise_azimuth.attrs,
     )
 
 
@@ -214,11 +220,11 @@ def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_c
 
 
 def build_gcp_variables(
-    gcp: EOGroup,
+    gcp: DataTree,
     azimuth_time: Any,
     range_coord_name: str,
     additional_info: Dict[Any, Any],
-) -> Iterable[Tuple[str, EOVariable]]:
+) -> Iterable[Tuple[str, DataArray]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
     from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
@@ -258,14 +264,14 @@ def build_gcp_variables(
             var[1][j, i] = ggp[var_name]
     for var_name, var in data_vars.items():  # cannot assign directly a Dataset to an EOGroup
         var1 = var[1].astype(ggp[var_name].dtype)
-        eovar = EOVariable(
+        eovar = DataArray(
             data=var1,
             dims=dims,
         )
         yield (
             var_name,
-            EOVariable(
-                data=eovar.data.assign_coords(
+            DataArray(
+                data=eovar.assign_coords(
                     {
                         "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time_sel],
                         range_coord_name: range_coord_sel,
@@ -278,67 +284,67 @@ def build_gcp_variables(
         )
 
 
-def _generate_geolocation_grid(gcp: EOGroup) -> List[Dict[str, Any]]:
+def _generate_geolocation_grid(gcp: DataTree) -> List[Dict[str, Any]]:
     # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
-    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.data.sizes["grid_point"])]
-    for coord_name, coord_values in gcp.data.coords.items():
+    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.sizes["grid_point"])]
+    for coord_name, coord_values in gcp.coords.items():
         for idx, v in enumerate(coord_values.values):
-            geolocation_grid_points[idx].update({coord_name: v})
-    for var_name, var_values in gcp.data.items():
+            geolocation_grid_points[idx].update({str(coord_name): v})
+    for var_name, var_values in gcp.data_vars.items():
         for idx, v in enumerate(var_values.values):
-            geolocation_grid_points[idx].update({var_name: v})
+            geolocation_grid_points[idx].update({str(var_name): v})
     return geolocation_grid_points
 
 
-def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]) -> None:
+def assign_degree_coord_to_doppler_centroid_vars(product: DataTree) -> None:
     for var in ("data_dc_polynomial", "geometry_dc_polynomial"):
         if var in product.conditions.doppler_centroid:
             data_var = product.conditions.doppler_centroid[var]
-            product.conditions.doppler_centroid[var] = EOVariable(
-                data=data_var.data.assign_coords(
-                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
-                    degree=("degree", list(range(data_var.data.degree.size))[::-1]),
+            product.conditions.doppler_centroid[var] = DataArray(
+                data=data_var.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.azimuth_time.data),
+                    degree=("degree", list(range(data_var.degree.size))[::-1]),
                 ),
                 attrs=data_var.attrs,
             )
             product.conditions.doppler_centroid[var].coords["azimuth_time"].attrs.update(
-                data_var.data.azimuth_time.attrs,
+                data_var.azimuth_time.attrs,
             )
-            product.conditions.doppler_centroid[var].coords["degree"].attrs.update(data_var.data.degree.attrs)
+            product.conditions.doppler_centroid[var].coords["degree"].attrs.update(data_var.degree.attrs)
 
 
-def assign_axis_coord_to_orbit_vars(product: Union[EOProduct, EOContainer]) -> None:
+def assign_axis_coord_to_orbit_vars(product: DataTree) -> None:
     for var in ("position", "velocity"):
         if var in product.conditions.orbit:
             data_var = product.conditions.orbit[var]
-            product.conditions.orbit[var] = EOVariable(
-                data=data_var.data.assign_coords(
-                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+            product.conditions.orbit[var] = DataArray(
+                data=data_var.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.azimuth_time.data),
                     axis=("axis", ["x", "y", "z"]),
                 ),
                 attrs=data_var.attrs,
             )
-            product.conditions.orbit[var].coords["azimuth_time"].attrs.update(data_var.data.azimuth_time.attrs)
+            product.conditions.orbit[var].coords["azimuth_time"].attrs.update(data_var.azimuth_time.attrs)
 
 
-def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContainer]) -> None:
+def assign_range_coord_to_antena_pattern_vars(product: DataTree) -> None:
     for var in ("slant_range_time_ap", "elevation_angle", "incidence_angle"):
         if var in product.conditions.antenna_pattern:
             data_var = product.conditions.antenna_pattern[var]
-            product.conditions.antenna_pattern[var] = EOVariable(
-                data=data_var.data.assign_coords(
-                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+            product.conditions.antenna_pattern[var] = DataArray(
+                data=data_var.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.azimuth_time.data),
                     count=("count", list(range(data_var.data["count"].size))),
                 ),
                 attrs=data_var.attrs,
             )
             product.conditions.antenna_pattern[var].coords["count"].attrs.update(data_var.data["count"].attrs)
             product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
-                data_var.data.azimuth_time.attrs,
+                data_var.azimuth_time.attrs,
             )
 
 
-class S01GRHSafeFinalize(EOSafeFinalize):
+class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
 
@@ -349,27 +355,27 @@ class S01GRHSafeFinalize(EOSafeFinalize):
 
     def finalize_product(
         self,
-        eop: EOProduct,
+        eop: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
-        pass
+    ) -> DataTree:
+        return eop
 
     def finalize_container(
         self,
-        container: EOContainer,
+        container: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
+    ) -> DataTree:
         annotations_metadata = parse_annotations(url.path)
 
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
-        for _, product in container.items():
+        for _, product in container.children.items():
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -389,10 +395,10 @@ class S01GRHSafeFinalize(EOSafeFinalize):
 
             # measurements/grd
             # There is no straightforward way to assign coordinates to existing variable,
-            # so we have to recreate them. The EOVariable.assign_coords shortcut does not
+            # so we have to recreate them. The DataArray.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-            data = product.measurements.grd.data.assign_coords(
+            data = product.measurements.grd.assign_coords(
                 azimuth_time=("azimuth_time", azimuth_time),
                 line=("azimuth_time", line),
                 pixel=("ground_range", pixel),
@@ -401,7 +407,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             chunk_sizes = {
                 dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
             }
-            product.measurements["grd"] = EOVariable(
+            product.measurements["grd"] = DataArray(
                 data=data.chunk(chunk_sizes),
                 attrs=product.measurements.grd.attrs,
             )
@@ -429,9 +435,10 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
+        return container
 
 
-class S01OCNSafeFinalize(EOSafeFinalize):
+class S01OCNSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 OCN products.
 
@@ -442,36 +449,37 @@ class S01OCNSafeFinalize(EOSafeFinalize):
 
     def finalize_product(
         self,
-        eop: EOProduct,
+        eop: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
-        pass
+    ) -> DataTree:
+        return eop
 
     def finalize_container(
         self,
-        container: EOContainer,
+        container: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
+    ) -> DataTree:
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         # duplicate and merge attributes into subproducts
-        for _, category in container.items():
-            for _, product in category.items():
+        for _, category in container.children.items():
+            for _, product in category.children.items():
                 product_attrs = {
                     "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
                     "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "processing_history": processing_history,
                 }
                 product.attrs.update(product_attrs)
+        return container
 
 
-class S01SLCSafeFinalize(EOSafeFinalize):
+class S01SLCSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 SLC products.
 
@@ -482,27 +490,27 @@ class S01SLCSafeFinalize(EOSafeFinalize):
 
     def finalize_product(
         self,
-        eop: EOProduct,
+        eop: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
-        pass
+    ) -> DataTree:
+        return eop
 
     def finalize_container(
         self,
-        container: EOContainer,
+        container: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
+    ) -> DataTree:
         annotations_metadata = parse_annotations(url.path)
 
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
-        for _, product in container.items():
+        for _, product in container.children.items():
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -522,10 +530,10 @@ class S01SLCSafeFinalize(EOSafeFinalize):
 
             # measurements/slc
             # There is no straightforward way to assign coordinates to existing variable,
-            # so we have to recreate them. The EOVariable.assign_coords shortcut does not
+            # so we have to recreate them. The DataArray.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-            data = product.measurements.slc.data.assign_coords(
+            data = product.measurements.slc.assign_coords(
                 azimuth_time=("azimuth_time", azimuth_time),
                 line=("azimuth_time", line),
                 pixel=("slant_range_time", pixel),
@@ -534,7 +542,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             chunk_sizes = {
                 dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
             }
-            product.measurements["slc"] = EOVariable(
+            product.measurements["slc"] = DataArray(
                 data=data.chunk(chunk_sizes),
                 attrs=product.measurements.slc.attrs,
             )
@@ -563,6 +571,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
+        return container
 
 
 class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
@@ -576,22 +585,22 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
     def finalize_product(
         self,
-        eop: EOProduct,
+        eop: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
-        pass
+    ) -> DataTree:
+        return eop
 
     def finalize_container(
         self,
-        container: EOContainer,
+        container: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
-    ) -> None:
+    ) -> DataTree:
         super().finalize_container(
             container=container,
             url=url,
@@ -610,7 +619,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
-            product = EOProduct(name=product_burst_name)
+            product = DataTree(name=product_burst_name)
             product.attrs = product_burst_data["attributes"]
             for var_name, var in product_burst_data["measurements"].items():
                 product[f"measurements/{var_name}"] = var
@@ -621,9 +630,10 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for var_name, var in group.items():
                     product[f"quality/{group_name}/{var_name}"] = var
             container[product_burst_name] = product
+        return container
 
     @staticmethod
-    def _extract_container_data(container: EOContainer) -> Dict[str, Any]:
+    def _extract_container_data(container: DataTree) -> Dict[str, Any]:
         """
         Extract the container data to further rebuild a new one
         Parameters
@@ -636,7 +646,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         """
         logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
         container_data = {}
-        for product_name, product in container.items():
+        for product_name, product in container.children.items():
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
@@ -667,7 +677,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 )
 
                 for var_name, var in product.measurements.items():
-                    splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))
+                    splitted_data_var = var.isel(azimuth_time=slice(start_idx, end_idx))
                     splitted_data_var_retimed = splitted_data_var.assign_coords({"azimuth_time": azimuth_time_burst})
                     container_data[product_burst_name]["measurements"][var_name] = splitted_data_var_retimed
 
@@ -676,21 +686,23 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
-                first_valid_sample = EOVariable(
+                first_valid_sample = DataArray(
                     data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
                     dims=("azimuth_time",),
                 )
-                last_valid_sample = EOVariable(
+                last_valid_sample = DataArray(
                     data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
                     dims=("azimuth_time",),
                 )
 
                 first_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
                 last_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
-                container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
-                    variables=dict(
-                        first_valid_sample=first_valid_sample.data,  # type: ignore
-                        last_valid_sample=last_valid_sample.data,  # type: ignore
+                container_data[product_burst_name]["conditions"]["burst_info"] = DataTree(
+                    dataset=Dataset(
+                        data_vars={
+                            "first_valid_sample": first_valid_sample.data,
+                            "last_valid_sample": last_valid_sample.data,
+                        },
                     ),
                 )
 
@@ -704,3 +716,175 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
 
         return container_data
+
+
+class S01SL0_SafePreprocess(EOPreprocess):
+    def __init__(self) -> None:
+        XML_NAMESPACES = {
+            "sdf": "http://www.gael.fr/2004/12/drb/sdf",
+            "xs": "http://www.w3.org/2001/XMLSchema",
+            "safe": "http://www.esa.int/safe/sentinel/1.1",
+            "s0": "http://www.esa.int/safe/sentinel-1.0",
+            "s1": "http://www.esa.int/safe/sentinel-1.0/sentinel-1",
+            "s1sar": "http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar",
+            "xfdu": "urn:ccsds:schema:xfdu:1",
+            "gml": "http://www.opengis.net/gml",
+            "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
+            "xsi": "http://www.w3.org/2001/XMLSchema-instance",
+        }
+        # update namespaces
+        self._ET = ET
+        for ns, path in XML_NAMESPACES.items():
+            self._ET.register_namespace(ns, path)
+
+    def _merge_data(self, merged_root: ET.Element, source_root: ET.Element) -> None:
+        """Duplicate the entire xmlData block for general product information.
+
+        This function creates a complete copy of the xmlData block from the source
+        manifest and appends it to the generalProductInformation metadataWrap.
+
+        Args:
+            merged_root: Root element of the merged manifest
+            source_root: Root element of the source manifest
+
+        Note:
+            Modifies merged_root in place by adding complete xmlData blocks
+
+        <xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1">
+        <metadataSection>
+            <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+                <metadataWrap mimeType="text/xml" vocabularyName="SAFE">
+                    <xmlData>
+        """
+
+        for bloc_path, children_name in [
+            (".//metadataObject[@ID='generalProductInformation']/metadataWrap", "xmlData"),
+            (".//metadataObject[@ID='processing']/metadataWrap", "xmlData"),
+            (".//metadataObject[@ID='measurementQualityInformation']/metadataWrap", "xmlData"),
+            ("./dataObjectSection", "dataObject"),
+        ]:
+            # Find the metadataWrap for generalProductInformation in merged manifest
+            merged_bloc = merged_root.find(bloc_path)
+            # Find the xmlData in source manifest
+            source_bloc_children = source_root.findall(f"{bloc_path}/{children_name}")
+
+            if merged_bloc and source_bloc_children:
+                for source_bloc_child in source_bloc_children:
+                    merged_bloc.append(source_bloc_child)
+
+    def _merge_manifests(self, manifests: List[ET.ElementTree]) -> ET.ElementTree:
+        """Merge multiple Sentinel-1 IW manifest files into a single one.
+
+        This function combines multiple Sentinel-1 IW (Interferometric Wide swath) manifest files,
+        typically representing different polarizations (e.g., HH, HV, VH, VV), into a unified
+        manifest by duplicating entire xmlData blocks for each polarization.
+
+        The merging strategy:
+        - Uses the first manifest as the base structure
+        - Duplicates complete xmlData blocks from additional manifests
+        - Combines data objects from all manifests into shared sections
+        - Preserves original IDs by working with complete xmlData duplications
+
+        Args:
+            *manifests: Variable number of manifest files as ElementTree objects.
+                       First manifest is used as base, others are merged into it.
+
+        Returns:
+            ET.ElementTree: Merged manifest file as ElementTree containing
+                           all elements from all input manifests
+
+        Raises:
+            ValueError: If no manifests provided or manifests have incompatible structure
+        """
+        if not manifests:
+            raise ValueError("At least one manifest must be provided")
+
+        # if len(manifests) == 1:
+        #     return manifests[0]
+
+        # Create a deep copy of the first manifest as the base
+        merged = self._ET.ElementTree(fromstring(tostring(manifests[0].getroot())))
+        merged_root = merged.getroot()
+
+        # Process each additional manifest
+        for manifest in manifests[1:]:
+            manifest_root = manifest.getroot()
+
+            # Duplicate entire xmlData blocks for different metadata objects
+            if merged_root is None or manifest_root is None:
+                pass
+            else:
+                self._merge_data(merged_root, manifest_root)
+
+        return merged
+
+    def run(
+        self,
+        url: AnyPath,
+        **kwargs: Any,
+    ) -> AnyPath:
+        """
+
+        Parameters
+        ----------
+        url : AnyPath, path to the product on disc
+        kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        None
+        """
+        logger = EOLogging().get_logger("eopf.s01.l0.preprocessing")
+        logger.info(f"Pre-processing START of S01 L0 product {url.path}")
+
+        # make sure we have the product locally
+        self._tmp_download_dir = url.get()
+        if not url.islocal():
+            logger.info(f"Downloading {url.path} to {self._tmp_download_dir.path}")
+            # download the product locally if stored remote
+            self._tmp_download_dir = url.get(recursive=True)
+            logger.info("Downloading finished")
+        else:
+            self._tmp_download_dir = url
+
+        # copy the contents of the inputs in a temporary folder
+        # manifest are not copied since they need to be merged
+        manifest_paths: List[AnyPath] = []
+        self._tmp_dir = EOLocalTemporaryFolder().get()
+        subpath = self._tmp_dir / url.basename
+        logger.info(f"Creating local copy of {url.path} to {self._tmp_dir.path}")
+        if subpath.exists():
+            return subpath
+
+        subpath.mkdir()
+        for elem_path in self._tmp_download_dir.glob("/**/*"):
+            # iterate over all downloaded products
+            if elem_path.path.endswith("manifest.safe"):
+                # manifest will not be moved directly
+                # they will be merged
+                manifest_paths.append(elem_path)
+            else:
+                # not manifest elements will be moved
+                elem_path._fs.copy(elem_path.path, subpath.path, recursive=True)
+
+        logger.info("Manifest merging")
+        # run the manifest merge
+        # even if we have one manifest file, as the mapping xml paths use namespaces added by merge script
+        # retrieve the contents of all manifests
+        parsed_manifests: List[ET.ElementTree] = []
+        for manifest_path in manifest_paths:
+            with manifest_path.open(mode="r") as manifest_fobj:
+                parsed_manifest = self._ET.parse(manifest_fobj)
+                parsed_manifests.append(parsed_manifest)  # type: ignore
+
+        # merge the manifests
+        merged_manifest = self._merge_manifests(parsed_manifests)
+
+        # write the merged manifest on disk
+        merged_manifest_path = subpath / "manifest.safe"
+        with merged_manifest_path.open(mode="wb") as manifest_fobj:
+            merged_manifest.write(manifest_fobj)
+
+        # return the new working directory
+        logger.info(f"Pre-processing END of S01 L0 product {url.path}")
+        return subpath

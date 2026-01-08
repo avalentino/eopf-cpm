@@ -24,25 +24,27 @@ from logging import Logger
 from typing import Any, Optional
 
 import click
+from xarray import DataTree
 
-from eopf import EOConfiguration, EOContainer, EOProduct, __version__
+from eopf import EOConfiguration, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
-from eopf.product.eo_container_validation import (
+from eopf.product.datatree_container_validation import (
     EOContainerModel,
     check_container_model_validity,
     container_to_model_json_file,
     validate_container_against_model,
 )
-from eopf.product.eo_product_validation import (
+from eopf.product.datatree_product_validation import (
     EOProductModel,
     check_product_model_validity,
     product_to_model_json_file,
     validate_product_against_model,
 )
-from eopf.product.eo_validation import AnomalyDescriptor
+from eopf.product.datatree_validation import AnomalyDescriptor
 from eopf.store.store_factory import EOStoreFactory
 
 
@@ -101,20 +103,20 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
             # load the EOProduct from source_path
             source_store = source_store_class(source_fspath.path)
             source_store.open()
-            eop: EOProduct | EOContainer = source_store.load()
+            eop: DataTree = source_store.load()
 
             source_store.close()
 
             logger.info(f"EO {eop} successfully loaded, starting to write json model")
 
-            if isinstance(eop, EOProduct):
+            if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
                 target_fspath = (
                     AnyPath.cast(target_path)
                     if target_path is not None
                     else source_fspath.dirname() / eop.product_type + ".json"
                 )
                 product_to_model_json_file(eop, target_fspath)
-            elif isinstance(eop, EOContainer):
+            elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
                 target_fspath = (
                     AnyPath.cast(target_path)
                     if target_path is not None
@@ -188,16 +190,18 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
             # load the EOProduct from source_path
             source_store = source_store_class(source_fspath.path)
             source_store.open()
-            eop: EOProduct | EOContainer = source_store.load()
+            eop: DataTree = source_store.load()
             source_store.close()
 
             logger.info(f"EO {eop.name} successfully loaded, starting to validate model")
             anomalies: list[AnomalyDescriptor] = []
 
-            if isinstance(eop, EOProduct):
+            if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
                 EOCLIModelValidate._validate_product(anomalies, eop, logger, model_path)
-            elif isinstance(eop, EOContainer):
+            elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
                 EOCLIModelValidate._validate_container(anomalies, eop, logger, model_path)
+            else:
+                raise TypeError("Only container and product authorized")
             if len(anomalies) != 0:
                 logger.error(f"Product {eop.name} is not valid against it's model")
             else:
@@ -218,7 +222,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
     @staticmethod
     def _validate_container(
         anomalies: list[AnomalyDescriptor],
-        eop: EOContainer,
+        eop: DataTree,
         logger: Logger,
         model_path: str | None,
     ) -> None:
@@ -239,7 +243,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
     @staticmethod
     def _validate_product(
         anomalies: list[AnomalyDescriptor],
-        eop: EOProduct,
+        eop: DataTree,
         logger: Logger,
         model_path: str | None,
     ) -> None:

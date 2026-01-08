@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import lxml.etree
 import numpy
 
-from eopf.common import date_utils, history_utils, xml_utils
+from eopf.common import date_utils, xml_utils
 from eopf.common.constants import (
     PROCESSING_HISTORY_ADFS_FIELD,
     PROCESSING_HISTORY_FACILITY_FIELD,
@@ -40,13 +40,13 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_VERSION_FIELD,
 )
 from eopf.exceptions import FormattingError
-
-from .abstract import (
+from eopf.formatting.abstract import (
     EOAbstractGenericXMLFormatter,
     EOAbstractListValuesFormatter,
     EOAbstractSingleValueFormatter,
     EOAbstractXMLFormatter,
 )
+from eopf.product import history_utils
 
 
 class ToDatetime(EOAbstractXMLFormatter):
@@ -448,6 +448,13 @@ class ToProcessingHistoryS01(ToProcessingHistory):
             return input_based_level
 
         return PROCESSING_HISTORY_UNKNOWN_MARKER
+
+
+class ToProcessingHistoryS01L0(ToProcessingHistoryS01):
+    """Extract processing history from legacy S01 products"""
+
+    name = "to_processing_history_s01l0"
+    _safe_namespace = "s0"
 
 
 class ToProcessingHistoryS03(ToProcessingHistory):

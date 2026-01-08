@@ -162,15 +162,15 @@ io:
       path: internal_l1a.zarr
       # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
       type: filename
-      # Opening mode, should be one of : CREATE CREATE_OVERWRITE or UPDATE(not supported by all stores)
-      opening_mode: "CREATE_OVERWRITE"
+      # Opening mode, standard posix like, check store compatibility
+      opening_mode: "w"
       # The store type to use
       store_type: zarr
       # Any access parameters
       store_params: { }
     - id: output_folder
       path: "./finals/"
-      opening_mode: "CREATE_OVERWRITE"
+      opening_mode: "w"
       type: folder
       store_type: zarr
       store_params:

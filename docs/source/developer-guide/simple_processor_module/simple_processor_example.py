@@ -35,7 +35,7 @@ from eopf.product.eo_product import EOGroup, EOProduct
 from eopf.product.eo_variable import EOVariable
 
 # The first thing to do is importing the desired Store
-from eopf.store.zarr import EOZarrStore
+from eopf.store.datatree_store import EODataTreeStore
 
 
 def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:
@@ -271,7 +271,7 @@ os.makedirs(PATH_TO_WRITE_YOUR_PRODUCT, exist_ok=True)
 # write an EOProduct in zarr format
 # Edit url with an existing path to make it work
 # Edit the opening mode
-with EOZarrStore(url=PATH_TO_WRITE_YOUR_PRODUCT).open(mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE) as st:
+with EODataTreeStore(url=PATH_TO_WRITE_YOUR_PRODUCT).open(mode=eopf.common.constants."w") as st:
     st["new_zarr_product"] = new_eoproduct
 
 # Instantiate and run your new processor

@@ -17,10 +17,10 @@
 All stores are based on the main abstract EOProductStore class.
 """
 
-from eopf.store.abstract import EOProductStore, EOReadOnlyStore, StorageStatus
+from eopf.store.abstract import EOAbstractDataTreeReadOnlyStore, EOAbstractDataTreeStore, StorageStatus
 
 __all__ = [
-    "EOProductStore",
+    "EOAbstractDataTreeStore",
     "StorageStatus",
-    "EOReadOnlyStore",
+    "EOAbstractDataTreeReadOnlyStore",
 ]

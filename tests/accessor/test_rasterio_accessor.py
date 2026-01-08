@@ -22,10 +22,10 @@ import pytest
 import xarray
 from rioxarray.crs import crs_from_user_input
 from rioxarray.raster_array import RasterArray
+from xarray import DataArray, Dataset
 
-from eopf.accessor.rasterio import EORasterIOAccessor, EORasterIOAccessorToAttr
 from eopf.accessor.conveniences import open_accessor
-from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
+from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor, EORasterIOAccessor, EORasterIOAccessorToAttr
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
@@ -33,7 +33,6 @@ from eopf.exceptions.errors import (
     AccessorNotOpenError,
     MissingArgumentError,
 )
-from eopf.product import EOGroup, EOVariable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -62,30 +61,25 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
             },
         )
 
-        with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+        with open_accessor(raster, mode="r", **params):
             value = raster[""]
-            assert isinstance(value, EOGroup)
+            print(value)
+            assert isinstance(value, DataArray)
             assert sum([1 for _ in raster]) == len(raster)
+            assert np.array_equal(value, data_val)
 
-            assert isinstance(value["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
-
-            assert isinstance(raster["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
+            assert np.array_equal(value, data_val)
             assert raster.is_variable("value")
             assert not raster.is_group("value")
 
-            assert isinstance(raster["coordinates"], EOGroup)
             assert raster.is_group("coordinates")
             assert not raster.is_variable("coordinates")
 
-            assert isinstance(raster["coordinates"]["a"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
-            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
+            assert np.array_equal(raster["coordinates"]["a"], coord_a)
+            assert np.array_equal(raster["coordinates/a"], coord_a)
 
-            assert isinstance(raster["coordinates"]["b"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
-            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
+            assert np.array_equal(raster["coordinates"]["b"], coord_b)
+            assert np.array_equal(raster["coordinates/b"], coord_b)
 
             assert len([i for i in raster.iter("coordinates")]) == 2
             assert len([i for i in raster.iter("value")]) == 0
@@ -98,7 +92,7 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
-            with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+            with open_accessor(raster, mode="r", **params):
                 with pytest.raises(NotImplementedError):
                     raster[""]
                 with pytest.raises(NotImplementedError):
@@ -124,16 +118,15 @@ def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, par
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
     with pytest.raises(NotImplementedError):
-        raster.open(mode=OpeningMode.CREATE)
+        raster.open(mode="w")
     with pytest.raises(MissingArgumentError):
         raster.open()
-    with raster.open(mode=OpeningMode.OPEN, **params):
+    with raster.open(mode="r", **params):
         value = raster[""]
         assert value.data.shape == shape
-        assert isinstance(value, EOVariable)
         assert len(raster) == 0
         with pytest.raises(NotImplementedError):
-            raster[""] = EOGroup()
+            raster[""] = DataArray()
         with pytest.raises(NotImplementedError):
             raster.write_attrs("", {})
         assert not raster.is_group("")
@@ -161,16 +154,15 @@ def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: 
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
     with pytest.raises(NotImplementedError):
-        raster.open(mode=OpeningMode.CREATE)
+        raster.open(mode="w")
     with pytest.raises(MissingArgumentError):
         raster.open()
-    with raster.open(mode=OpeningMode.OPEN, **params):
+    with raster.open(mode="r", **params):
         value = raster[""]
         assert value.data.shape == shape
-        assert isinstance(value, EOVariable)
         assert len(raster) == 0
         with pytest.raises(NotImplementedError):
-            raster[""] = EOGroup()
+            raster[""] = DataArray()
         with pytest.raises(NotImplementedError):
             raster.write_attrs("", {})
         assert not raster.is_group("")
@@ -196,7 +188,6 @@ def test_read_multi_rasters_errors():
 def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
-    OpeningMode.CREATE
     with patch("rioxarray.open_rasterio") as mock_function:
         data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
         coord_a = [1, 2, 4]
@@ -208,30 +199,27 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
                 "b": coord_b,
             },
         )
-        with raster.open(mode=OpeningMode.OPEN, **params):
+        with raster.open(mode="r", **params):
             value = raster[""]
-            assert isinstance(value, EOGroup)
             assert sum([1 for _ in raster]) == len(raster)
+            assert np.array_equal(value, data_val)
 
-            assert isinstance(value["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
-
-            assert isinstance(raster["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
+            assert isinstance(raster["value"], DataArray)
+            assert np.array_equal(value, data_val)
             assert raster.is_variable("value")
             assert not raster.is_group("value")
 
-            assert isinstance(raster["coordinates"], EOGroup)
+            assert isinstance(raster["coordinates"], Dataset)
             assert raster.is_group("coordinates")
             assert not raster.is_variable("coordinates")
 
-            assert isinstance(raster["coordinates"]["a"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
-            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
+            assert isinstance(raster["coordinates"]["a"], DataArray)
+            assert np.array_equal(raster["coordinates"]["a"], coord_a)
+            assert np.array_equal(raster["coordinates/a"], coord_a)
 
-            assert isinstance(raster["coordinates"]["b"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
-            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
+            assert isinstance(raster["coordinates"]["b"], DataArray)
+            assert np.array_equal(raster["coordinates"]["b"], coord_b)
+            assert np.array_equal(raster["coordinates/b"], coord_b)
 
             assert len([i for i in raster.iter("coordinates")]) == 2
             assert len([i for i in raster.iter("value")]) == 0
@@ -244,7 +232,7 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
-            with raster.open(mode=OpeningMode.OPEN, **params):
+            with raster.open(mode="r", **params):
                 with pytest.raises(NotImplementedError):
                     raster[""]
                 with pytest.raises(NotImplementedError):
@@ -290,7 +278,6 @@ def test_rasterio_to_attr_accessor():
     array = array.assign_coords(dict(spatial_ref=xarray.DataArray(0, attrs=attrs)))
 
     with patch("rioxarray.open_rasterio") as mock_function:
-
         mock_function.return_value = array
 
         accessor = EORasterIOAccessorToAttr("fakepath")

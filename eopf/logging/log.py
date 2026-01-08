@@ -21,17 +21,7 @@ overall logging setup management
 import logging
 import re
 from json import load
-from logging import (
-    CRITICAL,
-    DEBUG,
-    ERROR,
-    INFO,
-    NOTSET,
-    WARNING,
-    Logger,
-    LogRecord,
-    getLogger,
-)
+from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, LogRecord, getLogger
 from logging.config import dictConfig
 from pathlib import Path
 from typing import Any, Optional, Union

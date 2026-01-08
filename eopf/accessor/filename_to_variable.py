@@ -22,24 +22,14 @@ Accessor to transform the filename to an attribute
 
 import datetime
 import re
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Iterator,
-    MutableMapping,
-    NamedTuple,
-    Optional,
-)
+from typing import Any, Iterator, MutableMapping, NamedTuple, Optional
 
-from eopf import EOGroup
+from xarray import DataArray
+
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common.constants import OpeningMode
 from eopf.common.type_utils import Chunk
 from eopf.exceptions.errors import AccessorInvalidRequestError
-from eopf.product.eo_variable import EOVariable
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 class FilePart(NamedTuple):
@@ -81,19 +71,19 @@ class FilePart(NamedTuple):
 class FilenameToVariableAccessor(EOAccessor):
     """Convert Filename in measurement of legacy product to a specific variable"""
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         self.check_node(key)
 
         target = self.url / key
         files_infos = [(f, FilePart.from_string(f.basename)) for f in target.ls()]
         data = [d[0].cat() for d in sorted(files_infos, key=lambda x: x[1].start_time)]
         dim = len(data)
-        return EOVariable(data=data, dims=(str(dim),))
+        return DataArray(data=data, dims=(str(dim),))
 
     def __len__(self) -> int:
         return 0
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         raise NotImplementedError()
 
     def iter(self, path: str) -> Iterator[str]:
@@ -127,14 +117,14 @@ class PathToAttrAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, **kwargs)
         return self
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         self._check_node(key)
 
         paths_found = sorted(self.url.glob(key))
@@ -155,9 +145,9 @@ class PathToAttrAccessor(EOAccessor):
         else:
             raise KeyError(f"No group found for {path_obj!r}")
 
-        return EOGroup(group_name, attrs={group_name: path_obj.basename})
+        return DataArray(name=group_name, attrs={group_name: path_obj.basename})
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         raise NotImplementedError()
 
     def __len__(self) -> int:

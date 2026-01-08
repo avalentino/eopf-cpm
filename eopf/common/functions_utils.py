@@ -26,12 +26,16 @@ import os.path
 import re
 import threading
 import zlib
+from collections.abc import Hashable
 from contextlib import contextmanager
 from enum import Flag
+from hashlib import md5
+from json import dumps
 from queue import Queue
 from typing import (
     Any,
     Callable,
+    Dict,
     Generator,
     Iterable,
     Iterator,
@@ -76,14 +80,14 @@ def not_none(obj: Optional[T]) -> T:
 
 def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
     """
-    Recursively go throuth the dict to expand the env vars in it
+    Recursively go through the dict to expand the env vars in it
     Parameters
     ----------
     indict
 
     Returns
     -------
-    resolvec env var dict
+    resolved env var dict
 
     """
     out_dict = {}
@@ -128,7 +132,7 @@ def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
             item = nextitem
 
 
-def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") -> Any:
+def resolve_path_in_dict(data: dict[Hashable, Any], path: str, separator: str = "/") -> Any:
     """Access a nested dictionary element using a POSIX-style path.
     Ex "/truc/machin/subff"
 
@@ -142,7 +146,7 @@ def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") 
     return next(iter(result.items()))[1]
 
 
-def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator: str = "/") -> dict[str, Any]:
+def resolve_paths_in_dict_with_regex(data: dict[Hashable, Any], path: str, separator: str = "/") -> dict[str, Any]:
     """Access a nested dictionary element using a POSIX-style path with regex possible patterns.
     Ex "/.*/.*/subff"
 
@@ -150,14 +154,14 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
     """
     if not isinstance(data, dict):
         raise TypeError("Only dict allowed, check path/data")
-    result = {}
+    result: dict[str, Any] = {}
     # ensure starts with the separator
     path = path if path.startswith(separator) else f"{separator}{path}"
     keys = path.strip(separator).split(separator)
 
     key = keys[0]
     for t in data.keys():
-        if re.fullmatch(key, t):
+        if re.fullmatch(key, str(t)):
             # Not the last part
             if len(keys) > 1:
                 if isinstance(data[t], dict):  # only look in sub dict as the path is not finished
@@ -167,13 +171,13 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
                         separator=separator,
                     )
                     for k, v in sub_result.items():
-                        result[t + separator + k] = v
+                        result[str(t) + separator + str(k)] = v
             else:
-                result[t] = data[t]
+                result[str(t)] = data[t]
     return result
 
 
-def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
+def get_all_paths_in_dict(indict: dict[Hashable, Any]) -> list[str]:
     """
     Get all possible posix path in dict
 
@@ -181,9 +185,9 @@ def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
     result = []
     for p, val in indict.items():
         if isinstance(val, dict):
-            result.extend([os.path.join(p, r) for r in get_all_paths_in_dict(val)])
+            result.extend([os.path.join(str(p), r) for r in get_all_paths_in_dict(val)])
         else:
-            result.append(p)
+            result.append(str(p))
     return result
 
 
@@ -230,6 +234,10 @@ def compute_crc(data: Any, digits: int = 8) -> str:
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
 
 
+def compute_dict_crc(attrs_dict: Dict[Hashable, Any], nb_digits: int = 3) -> str:
+    return md5(dumps(attrs_dict, sort_keys=True).encode(), usedforsecurity=False).hexdigest()[0:nb_digits].upper()
+
+
 class SafeAstEvaluator(ast.NodeVisitor):
     """
     Safe evaluator for security reason we can't let an eval() to be freely done
@@ -239,8 +247,6 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.Expression,
         ast.BinOp,
         ast.UnaryOp,
-        ast.Num,
-        ast.Str,
         ast.Name,
         ast.Load,
         ast.List,
@@ -288,6 +294,15 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.In,
         ast.NotIn,
     }
+    if not hasattr(ast, "Num"):
+        SAFE_NODES.add(ast.Constant)
+    else:
+        SAFE_NODES.add(ast.Num)
+        SAFE_NODES.add(ast.Str)
+        SAFE_NODES.add(ast.Bytes)
+        SAFE_NODES.add(ast.NameConstant)
+        SAFE_NODES.add(ast.Ellipsis)
+
     SAFE_OPERATORS = {
         ast.Add,
         ast.Sub,
@@ -397,7 +412,7 @@ FlagLike = TypeVar("FlagLike", bound=Flag)
 
 def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
     """
-    Parse a fladLike expression to the corresponding flagLike
+    Parse a FlagLike expression to the corresponding flagLike
 
     "PAUSED | STUCK_SPILL" -> TestFlags.PAUSED | TestFlags.STUCK_SPILL
 
@@ -515,7 +530,9 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
     raise ExceptionWithExitCode("Unexpected behaviour")
 
 
-def catch_and_raise(custom_exception: Type[ExceptionWithExitCode]) -> Callable[[...], Any]:
+def catch_and_raise(
+    custom_exception: Type[ExceptionWithExitCode],
+) -> Callable[[...], Any]:
     """
     Decorator to catch an exception and re-brand it
     Parameters

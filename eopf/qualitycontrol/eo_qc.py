@@ -23,8 +23,8 @@ EOQC checks and result definitions
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from eopf import EOContainer
-from eopf.product import EOProduct
+from xarray import DataTree
+
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 
 
@@ -138,12 +138,12 @@ class EOQC(ABC):
     description: str
     precondition: EOQCFormulaEvaluator
 
-    def check(self, eo_object: EOProduct | EOContainer) -> EOQCCheckResult:
+    def check(self, eo_object: DataTree) -> EOQCCheckResult:
         """Check method for a quality check.
 
         Parameters
         ----------
-        eo_object: EOProduct | EOContainer
+        eo_object: DataTree
             The product to check.
 
         Returns
@@ -169,12 +169,12 @@ class EOQC(ABC):
         )
 
     @abstractmethod
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         """Check method for a quality check.
 
         Parameters
         ----------
-         eo_object: EOProduct | EOContainer
+         eo_object: DataTree
             The product to check.
 
         Returns

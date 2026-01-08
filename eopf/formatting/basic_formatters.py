@@ -27,11 +27,7 @@ import numpy
 from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
 
-from .abstract import (
-    EOAbstractFormatter,
-    EOAbstractListValuesFormatter,
-    EOAbstractSingleValueFormatter,
-)
+from .abstract import EOAbstractFormatter, EOAbstractListValuesFormatter, EOAbstractSingleValueFormatter
 
 
 class ToStr(EOAbstractSingleValueFormatter):
@@ -377,6 +373,8 @@ class ToCorrectedDateISO8601(EOAbstractSingleValueFormatter):
             When formatting can not be carried out
         """
         try:
+            if xpath_input.startswith("UTC="):
+                xpath_input = xpath_input.lstrip("UTC=")
             if xpath_input and xpath_input[-1] != "Z":
                 return xpath_input + "Z"
             return xpath_input

@@ -1,0 +1,573 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+datatree_cpm_extension.py
+
+Extension for supporting CPM operation on xarray datatree
+
+"""
+
+# ruff: noqa: F401
+from types import MappingProxyType
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Hashable,
+    Iterator,
+    Mapping,
+    Optional,
+    Tuple,
+    cast,
+)
+from warnings import warn
+
+import xarray as xr
+from xarray import DataArray, Dataset, DataTree
+
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPRODUCT_CATEGORY,
+    PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
+    UNKNOWN_CATEGORY,
+    ProductKind,
+)
+from eopf.common.date_utils import force_utc_iso8601
+
+# For HTML repr
+from eopf.common.file_utils import AnyPath
+from eopf.exceptions.errors import InvalidProductError
+from eopf.exceptions.warnings import ProcessingHistoryWarning
+from eopf.logging import EOLogging
+from eopf.product.conveniences import get_product_id
+
+# CPM imports
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.datatree_validation import ValidationMode
+
+
+@xr.register_datatree_accessor("cpm")
+class CPMProductAccessor:
+    """
+    Unified CPM accessor for DataTree-based EO products.
+    Combines:
+     - EOProduct product-level logic
+     - EOGroup hierarchical logic
+     - CPM-specific metadata logic
+     - DataTree integration
+
+    Usage:
+        tree.cpm.product_type = "S2-L2A"
+        tree.cpm.walk()
+        tree.cpm.subset((0,1000,0,1000))
+        tree.cpm.short_names
+        tree.cpm.validate()
+
+
+    Warnings:
+        This accessor is intentionally designed to avoid implicit behaviour.
+
+        No automatic side effects are performed.
+        All operations that modify the product structure or metadata must be
+        explicitly invoked by the user.
+
+        Developers:
+            Do not introduce hidden or automatic mutations in this accessor.
+            Any transformation must remain opt-in and triggered by an explicit method call.
+
+    """
+
+    # ======================================================================
+    # INIT
+    # ======================================================================
+    def __init__(self, tree: DataTree):
+        self.tree = tree
+        self._short_names: Mapping[str, str] = MappingProxyType({})
+        self._mission_specific: Optional[str] = None
+        self._logger = EOLogging().get_logger("eopf.datatree.extension")
+
+    # ======================================================================
+    # standard python overrides
+    # ======================================================================
+    def get_item(self, key: str) -> DataArray | Dataset | DataTree:
+        """
+        Resolve and return a variable or node using either:
+            - its full DataTree path   (e.g. 'measurements/image/b01')
+            - a shortname              (e.g. 'B01')
+
+        This function performs no implicit mutation. If the key is a shortname,
+        it is converted into a full path. Resolution is delegated to the native
+        DataTree indexing logic.
+        """
+
+        original_key = key
+        key = self._short_names.get(key, key)
+        try:
+            result = self.tree[key]
+        except Exception as exc:
+            # Add context if user invoked a shortname
+            if original_key in self._short_names:
+                raise KeyError(
+                    f"Shortname '{original_key}' resolved to '{key}', but this path does not exist in the DataTree.",
+                ) from exc
+            raise  # normal xarray error raised
+        return result
+
+    # ======================================================================
+    # Tree level verification
+    # ======================================================================
+
+    def _assert_root(self) -> None:
+        """
+        Can only be called at top level
+
+        Returns
+        -------
+
+        """
+        if self.tree.parent is not None:
+            raise RuntimeError(
+                f"CPM accessor must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'",
+            )
+
+    def _assert_container_child(self) -> None:
+        """
+        Can only be called at top level of in container's children
+
+        Returns
+        -------
+
+        """
+        if self.tree.parent is not None and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY:
+            raise RuntimeError(f"This CPM accessor must be used on products or containers products'{self.tree.path}'")
+
+    # ======================================================================
+    # PRODUCT METADATA (product type, version, STAC...)
+    # ======================================================================
+    @property
+    def product_type(self) -> Optional[str]:
+        self._assert_container_child()
+        try:
+            return self.tree.attrs["stac_discovery"]["properties"]["product:type"]
+        except KeyError:
+            return None
+
+    @product_type.setter
+    def product_type(self, v: str) -> None:
+        self._assert_container_child()
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = v
+
+    @property
+    def product_kind(self) -> str:
+        """
+        Returns one of:
+            - "eoproduct"
+            - "eocontainer"
+            - "unknown"
+
+        The default is "eoproduct" unless explicitly set otherwise.
+        """
+        self._assert_container_child()
+        other = self.tree.attrs.get("other_metadata", {})
+        kind = other.get(EOPF_CATEGORY_ATTR)
+
+        if kind == EOPRODUCT_CATEGORY:
+            return EOPRODUCT_CATEGORY
+        if kind == EOCONTAINER_CATEGORY:
+            return EOCONTAINER_CATEGORY
+
+        # No category stored → assume single product if top level tree
+        if kind is None and (self.tree.parent is None or self.tree.parent.cpm.product_kind == EOCONTAINER_CATEGORY):
+            # Set the type
+            self.product_kind = EOPRODUCT_CATEGORY
+            return EOPRODUCT_CATEGORY
+
+        # Something else
+        return UNKNOWN_CATEGORY
+
+    @product_kind.setter
+    def product_kind(self, v: ProductKind) -> None:
+        self._assert_container_child()
+        self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = cast(str, v)
+
+    def declare_as_product(self) -> None:
+        self._assert_container_child()
+        self.product_kind = "eoproduct"
+
+    def declare_as_container(self) -> None:
+        self._assert_container_child()
+        self.product_kind = "eocontainer"
+
+    @property
+    def processing_version(self) -> Optional[str]:
+        self._assert_container_child()
+        try:
+            return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
+        except KeyError:
+            return None
+
+    @processing_version.setter
+    def processing_version(self, v: str) -> None:
+        self._assert_container_child()
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
+
+    @property
+    def mission_specific(self) -> Optional[str]:
+        self._assert_container_child()
+        return self._mission_specific
+
+    @mission_specific.setter
+    def mission_specific(self, amission_specific: str) -> None:
+        self._assert_container_child()
+        self._mission_specific = amission_specific
+
+    @property
+    def product_id(self) -> str:
+        """
+        See eopf.product.conveniences.get_product_id
+        """
+        self._assert_container_child()
+        if self.product_type is None:
+            raise InvalidProductError("Product Type is mandatory to request the product_id")
+        return get_product_id(self.product_type, self.tree.attrs, mission_specific=self.mission_specific)
+
+    # ======================================================================
+    # STAC + ATTR ORDERING
+    # ======================================================================
+
+    def sort_attributes(self) -> None:
+        self._assert_root()
+        a = self.tree.attrs
+        out: dict[Hashable, Any] = {}
+
+        if "stac_discovery" in a:
+            out["stac_discovery"] = a["stac_discovery"]
+        if "other_metadata" in a:
+            out["other_metadata"] = a["other_metadata"]
+        if PROCESSING_HISTORY_ATTR in a:
+            out[PROCESSING_HISTORY_ATTR] = a[PROCESSING_HISTORY_ATTR]
+
+        for key in a:
+            if key not in out:
+                out[key] = a[key]
+
+        self.tree.attrs = out
+
+    # ======================================================================
+    # SHORTNAMES
+    # ======================================================================
+    @property
+    def short_names(self) -> Mapping[str, str]:
+        self._assert_root()
+        return MappingProxyType(dict(self._short_names))
+
+    @short_names.setter
+    def short_names(self, mapping: Mapping[str, str]) -> None:
+        self._assert_root()
+        self._short_names = MappingProxyType(dict(mapping))
+        self._populate_assets_with_shortnames()
+
+    def dump_short_names_to_variables(self) -> None:
+        """
+        Assign each shortname to the corresponding xarray variable
+        as attrs['short_name'], consistent with CF conventions.
+        """
+
+        for short, full_path in self._short_names.items():
+            # Split "a/b/c/var" → ("a/b/c", "var")
+            parts = full_path.strip("/").split("/")
+            if not parts:
+                continue
+
+            var_name = parts[-1]
+            node_path = "/".join(parts[:-1])
+
+            # Resolve node
+            try:
+                node = self.tree if node_path == "" else self.tree[node_path]
+            except KeyError:
+                # Path doesn't exist in this tree
+                continue
+
+            # Must have a dataset
+            if node.ds is None:
+                continue
+
+            # Cast because xarray's typing is too loose for mypy
+            ds = cast(Dataset, node.ds)
+
+            # Must contain the expected variable
+            if var_name not in ds.data_vars:
+                continue
+
+            ds[var_name].attrs["short_name"] = short
+
+    def update_short_names_from_tree(self) -> None:
+        """
+        Will get the shortnames attributes from data arrays to populate shortnames
+
+        Returns
+        -------
+
+        """
+        self._assert_root()
+        collected = dict(self._short_names)
+
+        for node in self.tree.subtree:
+            for var_name, var in node.data_vars.items():
+                if "short_name" in var.attrs:
+                    collected[var.attrs["short_name"]] = node.path.rstrip("/") + "/" + str(var_name)
+
+        self._short_names = MappingProxyType(collected)
+        self._populate_assets_with_shortnames()
+
+    def _populate_assets_with_shortnames(self) -> None:
+        self._assert_root()
+        stac = self.tree.attrs.setdefault("stac_discovery", {})
+        assets = stac.setdefault("assets", {})
+
+        # remove invalid
+        for k in list(assets.keys()):
+            if k not in self._short_names:
+                del assets[k]
+
+        # add/update
+        for short, path in self._short_names.items():
+            assets[short] = {"href": path, "title": short}
+
+    # ======================================================================
+    # PROCESSING HISTORY
+    # ======================================================================
+    def add_processing_event(self, level: str, entry: Dict[str, Any]) -> None:
+        self._assert_root()
+        ph = self.tree.attrs.setdefault(PROCESSING_HISTORY_ATTR, {})
+        ph.setdefault(level, []).append(entry)
+
+    def sort_processing_history(self) -> None:
+        self._assert_root()
+        ph = self.tree.attrs.get(PROCESSING_HISTORY_ATTR, {})
+        if not ph:
+            return
+
+        # sort entries
+        for level in list(ph):
+            entries = ph[level]
+            for e in entries:
+                e.setdefault(
+                    PROCESSING_HISTORY_TIME_FIELD,
+                    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
+                )
+            ph[level] = sorted(
+                entries,
+                key=lambda e: force_utc_iso8601(e[PROCESSING_HISTORY_TIME_FIELD]),
+            )
+
+        # bubble-sort levels
+        levels = list(ph.keys())
+        swapped = True
+        loops = 0
+
+        while swapped and loops < 100:
+            swapped = False
+            for i in range(1, len(levels)):
+                prev, cur = levels[i - 1], levels[i]
+                prev_end = ph[prev][-1][PROCESSING_HISTORY_TIME_FIELD]
+                cur_start = ph[cur][0][PROCESSING_HISTORY_TIME_FIELD]
+                if force_utc_iso8601(cur_start) < force_utc_iso8601(prev_end):
+                    levels[i - 1], levels[i] = cur, prev
+                    swapped = True
+            loops += 1
+
+        if loops == 100:
+            warn(
+                "Processing history may have overlapping levels",
+                ProcessingHistoryWarning,
+            )
+
+        ordered = {lvl: ph[lvl] for lvl in levels}
+        self.tree.attrs[PROCESSING_HISTORY_ATTR] = ordered
+
+    # ======================================================================
+    # VALIDATION
+    # ======================================================================
+    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
+        self._assert_root()
+        if self.product_kind == EOPRODUCT_CATEGORY:
+            from eopf.product import datatree_product_validation
+
+            flag, _ = datatree_product_validation.is_valid_product(self.tree, validation_mode=validation_mode)
+            return flag
+        if self.product_kind == EOCONTAINER_CATEGORY:
+            from eopf.product import datatree_container_validation
+
+            flag, _ = datatree_container_validation.is_valid_container(self.tree, validation_mode=validation_mode)
+            return flag
+        raise ValueError(f"Unknown product kind : {self.product_kind}")
+
+    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
+        self._assert_root()
+        if not self.is_valid(validation_mode=validation_mode):
+            raise InvalidProductError(f"Invalid product {self.tree.name}")
+
+    # ======================================================================
+    # EOGroup FEATURES — TREE WALKING
+    # ======================================================================
+    def walk(self) -> Iterator[DataTree]:
+        """DFS over datatree nodes."""
+        for node in self.tree.subtree:
+            yield node
+
+    def walk_vars(self) -> Iterator[Tuple[str, xr.DataArray]]:
+        """Yield (full_path, variable) pairs."""
+        for node in self.tree.subtree:
+            for var_name, var in node.data_vars.items():
+                full = f"{node.path}/{var_name}".rstrip("/")
+                yield full, var
+
+    # ======================================================================
+    # VARIABLE FILTERING
+    # ======================================================================
+    def filter_variables(self, vars_to_keep: list[str]) -> DataTree:
+        """
+        Return a new datatree containing only the variables selected
+        by full paths or shortnames.
+        """
+        new = DataTree(name=self.tree.name)
+
+        for v in vars_to_keep:
+            # Resolve shortnames → full paths
+            full_path = self._short_names.get(v, v)
+            try:
+                da = self.tree[full_path].data  # extract DataArray
+            except KeyError:
+                continue
+            # Assign directly; xarray auto-creates groups
+            new[full_path] = da
+        return new
+
+    # ======================================================================
+    # DASK stuffs
+    # ======================================================================
+
+    def export_dask_graph(self, folder: Optional[str] = None) -> None:
+        """
+        Export Dask graphs of ALL variables in the entire DataTree.
+
+        Produces filenames like:
+            <productname>__measurement__B02_B02.svg
+
+        Where:
+            - productname = root name of the DataTree
+            - full path is converted "/" -> "__"
+            - last part is the variable name
+        """
+
+        # --- Determine output folder -------------------------------
+        if folder is None:
+            from eopf import EOConfiguration
+
+            cfg = EOConfiguration()
+            if not cfg.has_value("dask__export_graphs"):
+                return
+            folder_out = cfg.dask__export_graphs
+        else:
+            folder_out = str(folder)
+
+        folder_path = AnyPath(folder_out)
+        folder_path.mkdir(exist_ok=True)
+
+        product_name = self.tree.name or "product"
+
+        # --- Walk the whole tree -----------------------------------
+        for node in self.tree.subtree:
+            if node.ds is None:
+                continue
+
+            for var_name, xda in node.ds.data_vars.items():
+                # Skip non-dask arrays
+                if not hasattr(xda.data, "visualize"):
+                    continue
+
+                # Build full CPM variable path
+                full_path = f"{node.path}/{var_name}".strip("/")
+                safe_path = full_path.replace("/", "__")
+
+                # Final filename
+                filename = f"{product_name}__{safe_path}_{var_name}.svg"
+                outfile = folder_path / filename
+
+                # Visualize
+                try:
+                    xda.data.visualize(outfile.path)
+                except Exception:
+                    self._logger.warning(f"Can't export dask graph for {xda.name}")
+
+    # ======================================================================
+    # PATH RESOLUTION
+    # ======================================================================
+    def resolve(self, path: str) -> xr.DataArray | xr.Dataset | DataTree:
+        """
+        Resolve a product-relative path to a node or variable.
+        Accepts:
+            /a/b/c
+            a/b/c
+            a/b/c/var
+        """
+        path = path.strip("/")
+        if path == "":
+            return self.tree
+
+        parts = path.split("/")
+        node: DataArray | DataTree = self.tree
+
+        # Traverse nodes
+        for p in parts[:-1]:
+            node = node[p]  # DataTree path indexing
+
+        # Check variable
+        last = parts[-1]
+        if last in node.data_vars:
+            return node[last]
+
+        return node[last]  # may still be group node
+
+    # ======================================================================
+    # DATASIZE
+    # ======================================================================
+    def datasize(self) -> int:
+        """Return total logical byte size across all DataArrays (data_vars + coords)
+        in the entire DataTree."""
+        total = 0
+
+        for _, node in self.tree.subtree_with_keys:
+            ds = node.ds
+            if ds is None:
+                continue
+
+            # Data variables
+            for da in ds.data_vars.values():
+                arr = da.data
+                total += arr.size * arr.dtype.itemsize
+
+            # Coordinates
+            for da in ds.coords.values():
+                arr = da.data
+                total += arr.size * arr.dtype.itemsize
+
+        return total

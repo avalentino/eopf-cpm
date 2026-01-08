@@ -12,9 +12,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from eopf.product.eo_group import EOGroup
-from eopf.product.eo_product import EOProduct
-from eopf.product.eo_variable import EOVariable
 
 """
 SAMPLE
@@ -23,6 +20,7 @@ SAMPLE
     - subgroup
        - variable
 """
+from xarray import DataArray, DataTree
 
 product_attrs = {"product:type": "ptype"}
 
@@ -58,19 +56,22 @@ variable_attrs = {
 param1_attrs = {"long_name": "Parameter 1", "value": 1}
 param2_attrs = {"long_name": "Parameter 2", "value": 2}
 
-TEST_EOPRODUCT = EOProduct("SAMPLE", attrs=product_attrs)
+TEST_EOPRODUCT = DataTree(name="SAMPLE")
+TEST_EOPRODUCT.attrs=product_attrs
 
-TEST_EOPRODUCT["group"] = EOGroup(attrs=group_attrs)
+TEST_EOPRODUCT["group"] = DataTree()
+TEST_EOPRODUCT["group"].attrs=group_attrs
 group = TEST_EOPRODUCT["group"]
 
-group["subgroup"] = EOGroup(attrs=subgroup_attrs)
+group["subgroup"] = DataTree()
+group["subgroup"].attrs=subgroup_attrs
 
-group["variable_with_flags"] = EOVariable()
+group["variable_with_flags"] = DataArray()
 group["variable_with_flags"].attrs.update(variable_with_flags_attrs)
 
 subgroup = group["subgroup"]
 
-subgroup["variable"] = EOVariable()
+subgroup["variable"] = DataArray()
 subgroup["variable"].attrs.update(variable_attrs)
 
-TEST_DATATREE = TEST_EOPRODUCT.to_datatree()
+TEST_DATATREE = TEST_EOPRODUCT

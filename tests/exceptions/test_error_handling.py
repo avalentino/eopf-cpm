@@ -2,8 +2,7 @@ import pytest
 
 from eopf.exceptions.error_handling import (
     ERROR_POLICY_MAPPING,
-    BestEffortPolicy,
-    ErrorPolicy,
+    BestEffortPolicy, ErrorPolicy,
     FailFastPolicy,
     FailOnCriticalPolicy,
 )

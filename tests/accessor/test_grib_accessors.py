@@ -23,8 +23,7 @@ from eopf.accessor import EOGribAccessor
 from eopf.accessor.conveniences import open_accessor
 from eopf.common.file_utils import AnyPath
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
@@ -60,21 +59,18 @@ EXPECTED_GRIB_MSL_ATTR = {
     "long_name": "Mean sea level pressure",
     "units": "Pa",
     "standard_name": "air_pressure_at_mean_sea_level",
-    "_ARRAY_DIMENSIONS": ("latitude", "longitude"),
 }
 
 EXPECTED_GRIB_LON_ATTR = {
     "units": "degrees_east",
     "standard_name": "longitude",
     "long_name": "longitude",
-    "_ARRAY_DIMENSIONS": ("longitude",),
 }
 EXPECTED_GRIB_LAT_ATTR = {
     "units": "degrees_north",
     "standard_name": "latitude",
     "long_name": "latitude",
     "stored_direction": "decreasing",
-    "_ARRAY_DIMENSIONS": ("latitude",),
 }
 
 
@@ -163,19 +159,20 @@ def _grib_store_get_item(attrs, eo_path, filein, sampled_values, shape):
         print(
             dict(
                 (key, value.strip() if isinstance(value, str) else value)
-                for key, value in grib_store[eo_path]._data.attrs.items()
+                for key, value in grib_store[eo_path].attrs.items()
             ),
         )
         print(attrs)
         assert (
             dict(
                 (key, value.strip() if isinstance(value, str) else value)
-                for key, value in grib_store[eo_path]._data.attrs.items()
+                for key, value in grib_store[eo_path].attrs.items()
             )
             == attrs
         )
         for key, value in sampled_values.items():
-            testing.assert_allclose(grib_store[eo_path]._data.to_numpy()[key], value)
+            testing.assert_allclose(grib_store[eo_path].to_numpy()[key], value)
+            testing.assert_allclose(grib_store[eo_path].to_numpy()[key], value)
 
 
 @pytest.mark.unit

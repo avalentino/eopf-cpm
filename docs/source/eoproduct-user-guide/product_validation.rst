@@ -1,9 +1,9 @@
 .. _product_validation:
 
-Validate an EOProduct/EOContainer
------------------------------------
+Validate a DataTree EOProduct/EOContainer
+------------------------------------------
 
-Multiple levels of product/container validation are provided:
+Multiple levels of product/container datatree validation are provided:
 
 - STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
 - STAC : Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
@@ -17,7 +17,7 @@ These are Python Flags meaning that that can be aggregated :
 
 .. jupyter-execute::
 
-    from eopf.product.eo_validation import ValidationMode
+    from eopf.product.datatree_validation import ValidationMode
     from eopf.common.functions_utils import parse_flag_expr
     mode = parse_flag_expr("STRUCTURE | MODEL", ValidationMode)
     print("STRUCTURE | MODEL")
@@ -33,31 +33,75 @@ These are Python Flags meaning that that can be aggregated :
     print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
     print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
-Here is an exemple of a valid EOProduct :
+Here is an example of a valid EOProduct :
 
 .. jupyter-execute::
 
     import numpy
-    from eopf.product import EOProduct, EOGroup, EOVariable
-    from eopf.product.eo_validation import ValidationMode
-    from eopf.product import eo_product_validation
-    product = EOProduct("product_name")
+    from eopf.product.datatree_validation import ValidationMode
+    from eopf.product import datatree_product_validation
+    from xarray import DataTree
+    import xarray as xr
+    import dask.array as da
+    # Import the cpm xarray datatree extension
+    import eopf.product.datatree_cpm_extension
+    product = DataTree(name="product_name")
+    product.cpm.product_type = "FAKEONE"
+    # Create groups
+    product["measurements"] = DataTree(name="measurements")
+    product["measurements/radiance"] = DataTree(name="radiance")
+    product["measurements/empty_group"] = DataTree(name="empty_group")
 
-    for group in product.MANDATORY_FIELD:
-        product[group] = EOGroup(group)
-        product[group]["image/b01"] = EOVariable(
-            data=numpy.random.randint(
-                0,
-                100,
-                size=(50, 50),
-            ),
-        )
-        product[group]["image/b01"].attrs["long_name"] = "dummy"
-        product[group]["image/b01"].attrs["short_name"] = "truc"
-        product[group]["image/b01"].attrs["dtype"] = "<u2"
-        product.attrs["stac_discovery"] = {}
-        product.attrs["other_metadata"] = {}
-        product.attrs["stac_discovery"] = {
+    # --- OA01 ---
+    oa01 = xr.DataArray(
+        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        name="oa01_radiance",
+    )
+    oa01.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "oa01_radiance",
+            "dtype": "truc",
+        },
+    )
+
+    # --- OA02 ---
+    oa02 = xr.DataArray(
+        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        name="oa02_radiance",
+    )
+    oa02.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "oa02_radiance",
+            "dtype": "truc",
+        },
+    )
+
+    # --- Empty group variable ---
+    empty = xr.DataArray(
+        da.ones((10, 10), chunks=(10, 10)) * 2048,
+        name="empty",
+    )
+    empty.attrs.update(
+        {
+            "long_name": "truc",
+            "short_name": "truc",
+            "dtype": "truc",
+        },
+    )
+
+    product["measurements/radiance/oa01_radiance"] = oa01
+    product["measurements/radiance/oa02_radiance"] = oa02
+    product["measurements/empty_group/empty"] = empty
+
+    product.attrs["other_metadata"] = {
+        "radiance_coeff": 2.03,
+        "absolute_orbit_number": 12,
+        "datatake_type": "INS-NOBS",
+        "eopf_category": "eoproduct",
+    }
+    product.attrs["stac_discovery"] = {
         "type": "Feature",
         "stac_version": "1.1.0",
         "stac_extensions": [
@@ -66,44 +110,113 @@ Here is an exemple of a valid EOProduct :
             "https://stac-extensions.github.io/product/v0.1.0/schema.json",
             "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
         ],
-        "id": "S03SLSLST_20220614T130003_0300_A238_TCRC",
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927],[50.28376, -13.843143]]
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },
         "gsd": "1000",
         "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
         "properties": {
-            "collection": {},
-            "datetime": "2022-06-14T13:02:12.000000Z",
-            "start_datetime": "2022-06-14T13:00:43.459284Z",
-            "end_datetime": "2022-06-14T13:03:43.459284Z",
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
             "created": "2022-06-14T13:57:37Z",
-            "platform": "sentinel-3a",
             "instruments": ["slstr"],
             "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
             "mission": "copernicus",
+            "platform": "sentinel-3A",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
             "sat:relative_orbit": 238,
             "sat:orbit_state": "ascending",
             "sat:platform_international_designator": "2016-011A",
-            "eopf:instrument_mode": "earth observation",
+            "eopf:instrument_mode": "INS-NOBS",
             "eopf:datatake_id": "350542",
-            "product:type": "S03SLSLST",
-            "product:timeliness": "PT2H",
-            "processing:version": "ESA S3MPC",
-            "processing:software": {"Sentinel-3 SLSTR IPF": "002.71"},
-            "processing:datetime": "2022-06-14T13:57:33Z",
+            "product:type": "FAKEONE",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
-            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+            "providers": [
+                {"name": "S3MPC", "roles": ["processor"]},
+                {"name": "ACRI-ST", "roles": ["producer"]},
+            ],
         },
-        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "links": [
+            {"rel": "self", "href": "./.zattrs.json", "type": "application/json"},
+        ],
         "assets": {},
     }
-    result = product.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
+
+    product.attrs["other_metadata"]["integration_time"] = {}
+    for b in (
+            "b01",
+            "b02",
+            "b03",
+            "b04",
+            "b05",
+            "b06",
+            "b07",
+            "b08",
+            "B8a",
+            "b09",
+            "b10",
+            "b11",
+            "b12",
+    ):
+        product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
+    product.cpm.update_short_names_from_tree()
+    product.cpm.sort_processing_history()
+
+
+    result = product.cpm.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
     assert result
     print(result)
 
@@ -118,8 +231,8 @@ Anomalies are printed to log if any. In order to retrieve them, one can instead 
     # Purposely injecting anomaly
     product.attrs["stac_discovery"]["stac_extensions"] = [
             "https://cs-si.github.io/eopf-stac-extension/v1.0.0/schema.json"]
-    flag, anomalies = eo_product_validation.is_valid_product(product, validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
-
+    product["falseone/radiance/oa01_radiance"] = oa01
+    flag, anomalies = datatree_product_validation.is_valid_product(product, validation_mode=ValidationMode.STRUCTURE)
     print(flag)
     for anom in anomalies:
         print(f"category : {anom.category}, descr: {anom.description}")
@@ -132,8 +245,8 @@ Pydantic models
 
 Pydantic model validation provides a way to validate constraints on products and containers.
 These models can then be exported/imported to/from json.
-The definition of models are in :py:class:`~eopf.product.eo_product_validation.EOProductModel`
-and :py:class:`~eopf.product.eo_container_validation.EOContainerModel`
+The definition of models are in :py:class:`~eopf.product.datatree_product_validation.EOProductModel`
+and :py:class:`~eopf.product.datatree_container_validation.EOContainerModel`
 
 Three modes are available for model validation:
 
@@ -157,7 +270,7 @@ or using the python function:
 
 .. jupyter-execute::
 
-    from eopf.product.eo_product_validation import product_to_model
+    from eopf.product.datatree_product_validation import product_to_model
 
     product_to_model(product)
 

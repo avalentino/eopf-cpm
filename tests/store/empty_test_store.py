@@ -14,24 +14,23 @@
 # limitations under the License.
 from typing import Any, Dict, Iterator, MutableMapping, Sequence
 
-from eopf import EOContainer, EOProduct, OpeningMode
+from xarray import DataTree
+
+from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.product.conveniences import init_product
-from eopf.store import EOProductStore
+from eopf.product.conveniences import init_datatree
+from eopf.store import EOAbstractDataTreeStore
 from eopf.store.store_factory import EOStoreFactory
 
 
 @EOStoreFactory.register_store("empty")
-class EmptyTestStore(EOProductStore):
+class EmptyTestStore(EOAbstractDataTreeStore):
     """
     Act like an always empty store
     """
 
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOContainer:
-        return init_product(name, **kwargs)
-
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
-        return EOContainer("empty")
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> DataTree:
+        return init_datatree(name, **kwargs)
 
     def __iter__(self) -> Iterator[Any]:
         return iter()
@@ -43,21 +42,12 @@ class EmptyTestStore(EOProductStore):
     def __len__(self) -> int:
         return 0
 
-    def __setitem__(self, k: Any, v: Any) -> None:
+    def write(self, k: Any, v: Any) -> None:
         print(k, v)
         pass
 
     def __delitem__(self, v: Any) -> None:
         raise KeyError()
-
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return False
-
-    def is_product(self, path: str) -> bool:
-        return False
 
     def iter(self, path: str) -> Iterator[str]:
         return iter([])
@@ -71,10 +61,9 @@ class EmptyTestStore(EOProductStore):
 
     def allowed_mode(cls) -> Sequence[OpeningMode]:
         return [
-            OpeningMode.OPEN,
-            OpeningMode.CREATE,
-            OpeningMode.CREATE_OVERWRITE,
-            OpeningMode.CREATE_NO_OVERWRITE,
-            OpeningMode.UPDATE,
-            OpeningMode.APPEND,
+            "r",
+            "w",
+            "w-",
+            "r+",
+            "a",
         ]

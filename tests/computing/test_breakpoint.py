@@ -23,7 +23,7 @@ from eopf.computing.breakpoint import (
     declare_as_breakpoint,
     get_breakpoints_config,
 )
-from eopf.product.conveniences import init_product
+from eopf.product.conveniences import init_datatree
 from tests.data_retrieval import (
     S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
@@ -32,7 +32,7 @@ from tests.data_retrieval import (
 
 
 def real_func(*args, **kwargs):
-    return {"out": init_product("test")}
+    return {"out": init_datatree("test")}
 
 
 class RealClass:
@@ -41,7 +41,7 @@ class RealClass:
         return self.run(*args, **kwargs)
 
     def run(*args, **kwargs):
-        return {"out": init_product("")}
+        return {"out": init_datatree("")}
 
 
 @pytest.fixture
@@ -87,7 +87,9 @@ def test_breakpoint_on_func_all(setup_breakpoint_configuration_all, breakpoints_
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_breakpoint_on_func_all_s3(setup_breakpoint_configuration_all, breakpoints_dir_s3):
+def test_breakpoint_on_func_all_s3(
+    setup_breakpoint_configuration_all, breakpoints_dir_s3,
+):
     print(breakpoints_dir_s3)
     EOConfiguration()["breakpoints__folder"] = breakpoints_dir_s3
     EOConfiguration()["breakpoints__storage_options"] = S3_OUTPUT_CONFIG_REAL
@@ -116,7 +118,7 @@ def test_breakpoint_on_func(setup_breakpoint_configuration, breakpoints_dir):
 
 @pytest.mark.unit
 def test_breakpoint_on_data(setup_breakpoint_configuration, breakpoints_dir):
-    data = init_product("testdata")
+    data = init_datatree("testdata")
     brkp_tri = declare_as_breakpoint(data, "testko")
     brkp_tri()
     brk_result = AnyPath.cast(breakpoints_dir).ls()

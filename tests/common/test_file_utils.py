@@ -24,17 +24,14 @@ import pytest
 import zarr
 
 from eopf.common.file_utils import (
-    AnyPath,
-    check_for_substring,
-    file_md5,
-    load_json_file,
-    load_yaml_file,
+    AnyPath, check_for_substring, file_md5,
+    load_json_file, load_yaml_file,
     replace_text_in_json,
 )
 from eopf.common.functions_utils import change_working_dir, is_serializable
+from eopf.common.temp_utils import EOLocalTemporaryFolder
 from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
@@ -121,9 +118,15 @@ def test_file_exists_s3(url, result):
     ids=["real_file", "real_dir"],
 )
 def test_any_path_get_s3(url, result):
+    EOLocalTemporaryFolder.clear(gc_collect=True)
     path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
     local_path = path_obj.get(recursive=True)
     assert local_path.exists() == result
+    local_tmp: AnyPath = EOLocalTemporaryFolder().get()
+    local_tmp.rm(recursive=True)
+    with pytest.raises(RuntimeError):
+        local_path = path_obj.get(recursive=True)
+    EOLocalTemporaryFolder.clear(gc_collect=True)
 
 
 @pytest.mark.unit

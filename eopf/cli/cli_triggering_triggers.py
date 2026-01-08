@@ -33,12 +33,7 @@ import requests
 import yaml
 
 from eopf import EOConfiguration, __version__
-from eopf.cli.cli import (
-    EOPFPluginCommandCLI,
-    EOPFPluginGroupCLI,
-    async_cmd,
-    click_callback,
-)
+from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.triggering.runner import EORunner

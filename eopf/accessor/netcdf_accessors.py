@@ -21,13 +21,15 @@ NetCDF EOAccessor implementation
 
 import itertools
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
+from typing import Any, Dict, Iterator, Optional, Union
 
 import kerchunk.hdf
+import netCDF4
+import numpy
 import numpy as np
-from netCDF4 import Dataset, Group, Variable
+import xarray as xr
+from xarray import DataArray, Dataset
 
-from eopf import EOGroup
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.accessor.zarr import EOZarrAccessor
@@ -44,10 +46,6 @@ from eopf.exceptions.errors import (
 )
 from eopf.formatting import EOFormatterFactory
 from eopf.logging.log import EOLogging
-from eopf.product import EOVariable
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 @EOAccessorFactory.register_accessor("netcdf")
@@ -91,7 +89,7 @@ class EONetCDFAccessor(EOAccessor):
         if self._sub_accessor is not None:
             del self._sub_accessor[key]
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> Union["DataArray", "Dataset"]:
         """
         Get the netcdf data at [key]
         Parameters
@@ -104,13 +102,13 @@ class EONetCDFAccessor(EOAccessor):
         """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
-        item = self._sub_accessor[key]
+        item = self._sub_accessor.get_data(key)
         # Netcdf attrs are decoded
         item.attrs.update(decode_all_attrs(item.attrs))
         return item
 
     # docstr-coverage: inherited
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         """
 
         Parameters
@@ -142,19 +140,18 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not Found")
             sub_accessor = self._open_with_zarr(mode, chunk_sizes, **kwargs_args)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in ["w"]:
             self._sub_accessor = self._open_with_netcdf4py(mode, chunk_sizes, **kwargs_args)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -189,7 +186,7 @@ class EONetCDFAccessor(EOAccessor):
 
     def _open_with_netcdf4py(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -199,7 +196,7 @@ class EONetCDFAccessor(EOAccessor):
 
     def _open_with_zarr(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -267,20 +264,20 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._ds: Optional[Dataset] = None
+        self._ds: Optional[netCDF4.Dataset] = None
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
 
         if key in self._ds.dimensions:
             dim = self._ds.dimensions[key]
 
-            eov_dim = EOVariable(name=dim.name, data=list(range(dim.size)), **self._kwargs)
+            eov_dim = DataArray(name=dim.name, data=list(range(dim.size)), **self._kwargs)
             return eov_dim
         raise KeyError(f"{key} not found in {self.url.path}")
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, v: "DataArray | Dataset") -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
@@ -301,7 +298,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -309,7 +306,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
 
         # open the netCDF dataset contained in the file
         local_path = self.url.get()
-        self._ds = Dataset(local_path.path, mode="r")
+        self._ds = netCDF4.Dataset(local_path.path, mode="r")
         return self
 
     # docstr-coverage: inherited
@@ -425,8 +422,9 @@ class EONetCDFDAttrAccessor(EOAccessor):
         file, var = mapping_path.split(":")
         file_path = self.url / file
         local_path = file_path.get()
+        ds = None
         try:
-            ds = Dataset(local_path, mode="r")
+            ds = netCDF4.Dataset(local_path, mode="r")
             if var in ds.variables:
                 # retrieve data
                 if isinstance(ds[var][0], str):
@@ -446,18 +444,19 @@ class EONetCDFDAttrAccessor(EOAccessor):
         except Exception as err:
             raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
         finally:
-            ds.close()
+            if ds is not None:
+                ds.close()
 
     # docstr-coverage: inherited
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
         if self._attrs_mapping is not None:
             self.nc_attrs = self._parse_attr_dict(self._attrs_mapping)
         else:
             self.nc_attrs = {}
-        eog: EOGroup = EOGroup("product_metadata", attrs=self.nc_attrs)
+        eog: DataArray = DataArray(name="product_metadata", attrs=self.nc_attrs)
         return eog
 
     # docstr-coverage: inherited
@@ -475,12 +474,11 @@ class EONetCDFDAttrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        mode = OpeningMode.cast(mode)
-        if mode != OpeningMode.OPEN:
+        if mode != "r":
             return self
             # raise NotImplementedError
 
@@ -524,7 +522,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 
@@ -563,14 +561,13 @@ class EONetCDFAccessorNCpy(EOAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._mask_apply = True
-        self._scale_apply = True
-        self._root: Optional[Dataset] = None
+        self._auto_mask_and_scale = False
+        self._root: Optional[netCDF4.Dataset] = None
         self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
 
@@ -579,9 +576,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
             raise KeyError(e) from e
         attrs = decode_all_attrs(obj.__dict__)
-        if isinstance(obj, (Dataset, Group)):
-            return EOGroup(attrs=attrs)
-        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
+        # We only export attrs dict from netcdf datasets
+        if isinstance(obj, netCDF4.Dataset):
+            return DataArray(attrs=attrs)
+        # Is a Variable or a group
+        raw_eovar = DataArray(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
         # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar
@@ -596,59 +595,53 @@ class EONetCDFAccessorNCpy(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         return len(self._root.groups) + len(self._root.variables)
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
+    def __setitem__(self, key: str, value: "DataArray") -> None:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
-        if isinstance(value, EOGroup):
+        if value.size == 0:
+            # No data == group
             if key == "":
                 # currently there is no distinction between the EOG and EOP as type
-                # hwoever an empty key signal a product
+                # however an empty key signal a product
                 pass
             else:
                 self._root.createGroup(key)
             self.write_attrs(key, value.attrs)
-        elif isinstance(value, EOVariable):
-            # Convert to supported data type
-            value_conv = EONetCDFAccessorNCpy.dtype_convert_to_netcdf4py(value)
-            # Recover / create dimensions from target product
-            for idx, dim in enumerate(value_conv.dims):
-                if dim not in self._root.dimensions:
-                    self._root.createDimension(dim, size=value_conv.data.shape[idx])
-                if len(self._root.dimensions[dim]) != value_conv.data.shape[idx]:
-                    raise NetcdfIncompatibilityError(
-                        "Netdf4 format does not support mutiples dimensions with the same name and different size.",
-                    )
-            # Manually apply scaling and filling for cross compatibility
-            # as while very close there are some subtle difference
-            # to default behaviours when writing.
-            value_conv.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
-            data = value_conv.data.data
-            dtype = value_conv.dtype
-            if np.issubdtype(value_conv.dtype, np.character):
-                data = np.asarray(data, dtype="S")
-                dtype = f"S{dtype.itemsize}"  # type: ignore[union-attr]
-            # Create and write EOVariable
-            if FILL_VALUE in value_conv.attrs:
-                fill_value = value_conv.attrs[FILL_VALUE]
-            else:
-                fill_value = None
+            return
+        # Convert to supported data type
+        value_conv: DataArray = self.dtype_convert_to_netcdf4py(value)
+        # Recover / create dimensions from target product
+        for idx, dim in enumerate(value_conv.dims):
+            if dim not in self._root.dimensions:
+                self._root.createDimension(str(dim), size=value_conv.data.shape[idx])
+            if len(self._root.dimensions[str(dim)]) != value_conv.data.shape[idx]:
+                raise NetcdfIncompatibilityError(
+                    "Netdf4 format does not support mutiples dimensions with the same name and different size.",
+                )
+        data = value_conv.data
+        dtype = value_conv.dtype
+        if np.issubdtype(value_conv.dtype, np.character):
+            data = np.asarray(data, dtype="S")
+            dtype = numpy.dtype(f"S{dtype.itemsize}")
+        # Fill value
+        fill_value = value_conv.attrs.get(FILL_VALUE, None)
 
-            variable: Variable[Any] = self._root.createVariable(
-                key,
-                dtype,  # type: ignore
-                dimensions=value_conv.dims,
-                zlib=self.compression,
-                complevel=self.complevel,
-                shuffle=self.shuffle,
-                fill_value=fill_value,
-            )
+        # Prepare dimensions (must be strings)
+        dims = tuple(str(d) for d in value_conv.dims)
 
-            variable.set_auto_maskandscale(False)
-            self.write_attrs(key, value_conv.attrs, value_conv.data.dtype)
-            variable[:] = data
+        variable: netCDF4.Variable[Any] = self._root.createVariable(
+            varname=key,
+            datatype=dtype,  # type: ignore
+            dimensions=dims,
+            zlib=self.compression,
+            complevel=self.complevel,
+            shuffle=self.shuffle,
+            fill_value=fill_value,
+        )
 
-        else:
-            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be register_requested_parameter")
+        variable.set_auto_maskandscale(self._auto_mask_and_scale)
+        self.write_attrs(key, value_conv.attrs, value_conv.data.dtype)
+        variable[:] = data
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -679,7 +672,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         current_node = self._select_node(path)
-        return isinstance(current_node, (Group, Dataset))
+        return isinstance(current_node, (netCDF4.Group, netCDF4.Dataset))
 
     # docstr-coverage: inherited
 
@@ -687,7 +680,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         current_node = self._select_node(path)
-        return isinstance(current_node, Variable)
+        return isinstance(current_node, netCDF4.Variable)
 
     # docstr-coverage: inherited
 
@@ -700,14 +693,13 @@ class EONetCDFAccessorNCpy(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
-        mask_apply: bool = True,
-        scale_apply: bool = True,
+        auto_mask_and_scale: bool = False,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode)
-        if self._mode != OpeningMode.OPEN and not self.url.islocal():
+        if self._mode != "r" and not self.url.islocal():
             raise AccessorInvalidRequestError("Netcdf Store only writes to local storage")
         local_path = self.url.get()
 
@@ -717,15 +709,14 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
             # Type ignored because mode is expected to be as Literal[] by netcdf
-            self._root = Dataset(local_path, self._mode.value.file_opening_mode, **kwargs)  # type: ignore
+            self._root = netCDF4.Dataset(local_path, self._mode, **kwargs)  # type: ignore
         except PermissionError as err:
             if self.url.exists():
-                self._root = Dataset(local_path.path, mode="a", **kwargs)
+                self._root = netCDF4.Dataset(local_path.path, mode="a", **kwargs)
             else:
                 raise FileNotFoundError(self.url.path) from err
-        self._root.set_auto_maskandscale(False)
-        self._mask_apply = mask_apply
-        self._scale_apply = scale_apply
+        self._root.set_auto_maskandscale(auto_mask_and_scale)
+        self._auto_mask_and_scale = auto_mask_and_scale
         return self
 
     def write_attrs(
@@ -750,7 +741,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             conv_attr = encode_all_attrs(used_attrs)
             current_node.setncatts(conv_attr)
 
-    def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:  # type: ignore
+    def _select_node(self, key: str) -> Union["netCDF4.Dataset", "netCDF4.Group", "netCDF4.Variable[Any]"]:
         """Retrieve and return the netcdf4 object corresponding to the node at the given path
 
         Returns
@@ -769,39 +760,50 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return self._root[key]
 
     @staticmethod
-    def dtype_convert_to_netcdf4py(value: "EOVariable") -> "EOVariable":
+    def dtype_convert_to_netcdf4py(value: "DataArray") -> "DataArray":
         """
-        NetCDF4 does not support many data types, this conversions have to be carried to supported data types
+        Convert unsupported dtypes to ones compatible with netCDF4.
 
-        Parameters
-        ----------
-        value: EOVariable
-
-        Returns
-        ---------
-        EOVariable
+        - bool → uint8
+        - datetime64[us] → uint32 (UNIX seconds)
+        - complex → float components along a new "complex" dimension
         """
 
-        if not isinstance(value, EOVariable):
-            raise TypeError("Only EOVariable supported by this function")
-        # convert bool to uint8
+        if not isinstance(value, DataArray):
+            raise TypeError("Only DataArray supported by this function")
+
+        # 1) bool → uint8
         if value.dtype == np.dtype("bool"):
             return value.astype(np.uint8)
-        # convert datetime to unix time float 32
+
+        # 2) datetime64[us] → datetime64[s] → uint32
         if value.dtype == np.dtype("datetime64[us]"):
             return value.astype("datetime64[s]").astype(np.uint32)
-        # convert complex numbers to real and imaginary parts
-        if value.dtype == np.dtype("complex64"):
-            data_computed = value.data.compute()
-            data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
-            if hasattr(data_computed, "mask"):
-                mask = np.resize(data_computed.mask, data.shape)
-            else:
-                mask = None
-            attrs = value.attrs
-            attrs["_ARRAY_DIMENSIONS"] += ("real_imag",)
-            val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
-            return val
+
+        # 3) complex → two real-valued components along a new dimension
+        if value.dtype in (np.dtype("complex64"), np.dtype("complex128")):
+            # Compute the full DataArray (preserves mask info)
+            computed = value.compute()
+
+            real_part = computed.real
+            imag_part = computed.imag
+
+            # Create new dimension name
+            new_dim = "complex"
+
+            stacked = xr.concat(
+                [real_part, imag_part],
+                dim=new_dim,
+            )
+
+            # Preserve attrs but do not mutate in place
+            new_attrs = dict(value.attrs)
+            new_attrs["_complex_representation"] = ["real", "imag"]
+
+            stacked.attrs = new_attrs
+            return stacked
+
+        # No conversion needed
         return value
 
 
@@ -838,7 +840,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         self.nc_attrs = {}
         local_path = self.url.get()
         try:
-            ds = Dataset(local_path.path, mode="r")
+            ds = netCDF4.Dataset(local_path.path, mode="r")
             # loop over the attrs defined in the mapping
             for key, attr_expr in attrs_mapping.items():
                 # identify just the paths that should be reconverd from netcdf files
@@ -850,7 +852,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         finally:
             ds.close()
 
-    def _parse_attr(self, attr_expr: str, ds: Dataset, local_path: AnyPath) -> Any:
+    def _parse_attr(self, attr_expr: str, ds: netCDF4.Dataset, local_path: AnyPath) -> Any:
         # check if any formatter is applied
         formatter_name, formatter, var = EOFormatterFactory().get_formatter(attr_expr)
         do_format = formatter_name is not None and formatter is not None
@@ -888,12 +890,12 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
 
     # docstr-coverage: inherited
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
         if self._attrs_mapping is not None:
             self._parse_attr_dict(self._attrs_mapping)
-        eog: EOGroup = EOGroup("product_metadata", attrs=self.nc_attrs)
+        eog: DataArray = DataArray(name="product_metadata", attrs=self.nc_attrs)
         return eog
 
     # docstr-coverage: inherited
@@ -911,7 +913,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":

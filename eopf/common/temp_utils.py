@@ -291,11 +291,15 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
     def get(self) -> AnyPath:
         if self._user_anypath is None:
             raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
+        if not self._user_anypath.exists():
+            raise ValueError(f"Temporary dir : {self._user_anypath} no longer exists. Something has messed with it")
         return self._user_anypath
 
     def get_uuid_subfolder(self) -> AnyPath:
         if self._user_anypath is None:
             raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
+        if not self._user_anypath.exists():
+            raise ValueError(f"Temporary dir : {self._user_anypath} no longer exists. Something has messed with it")
         return (self._user_anypath / str(uuid.uuid4())).mkdir()
 
     @classmethod

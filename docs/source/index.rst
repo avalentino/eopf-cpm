@@ -9,9 +9,7 @@ a harmonized framework intended for the development of image processors.
 
 It is providing features such as:
 
-- A generic product representation EOProduct compatible with the UNIDATA CDM model with utilities library allowing:
-   * Writing an EOProduct to different external representations, formats and file systems.
-   * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
+- An EOProduct concept: an Xarray DataTree with a cpm extension, content enforcement tools, conversion framework.
 - Distributed and parallel computing based on Dask.
 - Logging and tracing tools.
 - Processors triggering and workflows definition.

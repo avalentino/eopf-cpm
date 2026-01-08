@@ -25,11 +25,13 @@ import time
 from dataclasses import asdict
 from typing import Any, List, Mapping, Optional, Union
 
-from eopf import EOContainer, EOGroup, EOLogging
+from xarray import Dataset, DataTree
+
+from eopf import EOLogging
 from eopf.common import date_utils
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError
-from eopf.product.eo_product import EOProduct
 from eopf.qualitycontrol.eo_qc import EOQCCheckResult
 from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigBuilder
 
@@ -134,13 +136,13 @@ class EOQCProcessor:
         """
         return f"[{id(self)}]{str(self)}"
 
-    def check(self, eo_object: EOProduct | EOContainer, sub_path: str = "") -> EOProduct | EOContainer:
+    def check(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
         """Execute all checks of the .
 
         Parameters
         ----------
-        eo_object: EOProduct| EOContainer
-            EOProduct | EOContainer to check
+        eo_object: DataTree
+            DataTree to check
         sub_path
 
         Returns
@@ -149,17 +151,18 @@ class EOQCProcessor:
             The controlled products. If update_attrs then the reports will be in the attrs
         """
         self._logger.debug(f"Checking {eo_object.name}")
+        eo_name = eo_object.name if eo_object.name is not None else "unnamed"
         self._check_eo_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
-        if isinstance(eo_object, EOContainer):
-            for v in eo_object.values():
-                if isinstance(v, EOProduct):
-                    self._check_eo_object(v, sub_path + eo_object.name + "_")
-                else:
-                    self.check(v, sub_path + eo_object.name + "_")
+        if eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
+            for v in eo_object.children.values():
+                if v.cpm.product_kind == EOPRODUCT_CATEGORY:
+                    self._check_eo_object(v, sub_path + eo_name + "_")
+                elif v.cpm.product_kind == EOCONTAINER_CATEGORY:
+                    self.check(v, sub_path + eo_name + "_")
         return eo_object
 
-    def _check_eo_object(self, eo_object: EOProduct | EOContainer, sub_path: str = "") -> EOProduct | EOContainer:
+    def _check_eo_object(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
         """
         Internal check on eo object
         Parameters
@@ -171,12 +174,10 @@ class EOQCProcessor:
         -------
         The analysed eo_object
         """
-        data_type = eo_object.product_type if isinstance(eo_object, EOProduct) else eo_object.container_type
+        data_type = eo_object.cpm.product_type
         if not data_type:
-            if isinstance(eo_object, EOProduct):
-                raise InvalidProductError(f"Missing product type in product {sub_path} /{eo_object.name}")
-            raise InvalidProductError(f"Missing container type in container {sub_path} / {eo_object.name}")
-        qc_config = self._qc_config_builder.get_qc_config(data_type, self._qc_parameters)
+            raise InvalidProductError(f"Missing product type in {sub_path}__{eo_object.name}")
+        qc_config: EOQCConfig = self._qc_config_builder.get_qc_config(data_type, self._qc_parameters)
 
         # Dict of qc_id:qc_results
         qc_results_dict = {}
@@ -203,13 +204,17 @@ class EOQCProcessor:
         # If the it write the quality control report in a .json file.
         if self._write_report:
             if self._report_path is not None:
-                self._write_report_to_file(eo_object.name, report, sub_path)
+                self._write_report_to_file(
+                    eo_object.name if eo_object.name is not None else "unnamed",
+                    report,
+                    sub_path=sub_path,
+                )
             else:
                 raise ValueError("Can't write report no path given")
         return eo_object
 
     @staticmethod
-    def _update_attributes(eo_object: EOProduct | EOContainer, report: Mapping[str, Any]) -> None:
+    def _update_attributes(eo_object: DataTree, report: Mapping[str, Any]) -> None:
         """
         This method update the EOProduct quality group attributes with the results of quality control.
 
@@ -221,11 +226,13 @@ class EOQCProcessor:
             report to write in product  quality group attributes
 
         """
-        if isinstance(eo_object, EOProduct):
-            if "quality" not in eo_object:
-                eo_object["quality"] = EOGroup("quality")
+        if eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
+            # Don't add the report in container as the PSFD spec doesn't allow it
+            return
+        if "quality" not in eo_object:
+            eo_object["quality"] = Dataset()
             # Alway overwrite existing qc
-            eo_object.quality.attrs["qc"] = report
+            eo_object["quality"].attrs["qc"] = report
 
     def _write_report_to_file(self, eoproduct_name: str, report: Mapping[str, Any], sub_path: str = "") -> None:
         """
@@ -257,7 +264,7 @@ class EOQCProcessor:
 
     def _gen_report(
         self,
-        eo_object: EOProduct | EOContainer,
+        eo_object: DataTree,
         qc_results_dict: dict[str, EOQCCheckResult],
         qc_global_status: bool,
         qc_config: EOQCConfig,
@@ -278,7 +285,7 @@ class EOQCProcessor:
         """
         report: dict[str, Any] = {
             "product_name": eo_object.name,
-            "product_type": eo_object.product_type if isinstance(eo_object, EOProduct) else eo_object.container_type,
+            "product_type": eo_object.cpm.product_type,
             "qc_config_version": qc_config.version,
             "qc_config_identifier": qc_config.identifier,
             "inspection_date": date_utils.get_utc_str_now(),

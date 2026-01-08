@@ -57,7 +57,7 @@ As comparison we load the EOProduct with no rechunk option in mapping:
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.safe import EOSafeStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
 
     #add tutorial mapping files to mapping manager
     mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S03OLCLFR.json")
@@ -65,7 +65,7 @@ As comparison we load the EOProduct with no rechunk option in mapping:
     mm = EOPFMappingManager(mf)
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE01_S03OLCLFR") # create and return the EOProduct
     eop
 
@@ -81,7 +81,7 @@ And than the EOProduct with rechunk option in mapping (dask array chunksize has 
     mm = EOPFMappingManager(mf)
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE06_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE06_S03OLCLFR") # create and return the EOProduct
     eop
 

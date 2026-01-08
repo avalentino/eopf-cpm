@@ -20,23 +20,15 @@ from eopf.common import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
 from eopf.logging import EOLogging
-from eopf.product.eo_container import EOContainer
-from eopf.product.eo_group import EOGroup
-from eopf.product.eo_product import EOProduct
-from eopf.product.eo_variable import EOVariable
 from eopf.store.convert import convert
-from eopf.store.safe import EOSafeStore
-from eopf.store.zarr import EOZarrStore
+from eopf.store.datatree_safe import EODataTreeSafeStore
+from eopf.store.datatree_store import EODataTreeStore
 
 # More features to be imported and listed here
 __all__ = [
     "__version__",
-    "EOProduct",
-    "EOVariable",
-    "EOGroup",
-    "EOContainer",
-    "EOSafeStore",
-    "EOZarrStore",
+    "EODataTreeSafeStore",
+    "EODataTreeStore",
     "convert",
     "EOConfiguration",
     "EOLogging",

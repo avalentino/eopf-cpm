@@ -188,15 +188,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
         path: output.zarr
         # Type can be filename or folder, in case of folder the product name depends on the triggering__use_default_filename EOConfiguration
         type: filename
-        # Opening mode should be one of : CREATE CREATE_OVERWRITE or UPDATE (not supported by all stores)
-        opening_mode: "CREATE_OVERWRITE"
+        # Opening mode should be one of : CREATE CREATE or UPDATE (not supported by all stores)
+        opening_mode: "CREATE"
         # The store type to use
         store_type: zarr
         # Any access parameters
         store_params: {}
       - id: outputs_l1c
         path: "./finals_l1c/"
-        opening_mode: "CREATE_OVERWRITE"
+        opening_mode: "CREATE"
         type: folder
         store_type: zarr
         store_params: {}
@@ -345,7 +345,7 @@ I/O:
         - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
         - **"store_params"** : parameters of the store, see the "store_params" section
         - **"type"** : (optional, default to filename). "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each product. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
-        - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE are supported
+        - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE or UPDATE are supported
         - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 
     * **"adfs"** : dictionary to identify the adfs to use

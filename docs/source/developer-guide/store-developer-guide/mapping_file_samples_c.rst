@@ -119,7 +119,7 @@ The new EOProduct is created:
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.safe import EOSafeStore
+    from eopf.store.datatree_safe import EODataTreeSafeStore
 
     #add tutorial mapping files to mapping manager
     mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE05_S03OLCLFR.json")
@@ -127,7 +127,7 @@ The new EOProduct is created:
     mm = EOPFMappingManager(mf)
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE05_S3B_OL_2_LFR_VARIANT03.SEN3")
-    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE05_S03OLCLFR") # create and return the EOProduct
     eop
 

@@ -24,22 +24,14 @@ import errno
 import os
 from ast import literal_eval
 from pathlib import PurePath
-from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
+from typing import Any, Dict, Iterator, MutableMapping, Optional
 
 import numpy as np
+from xarray import DataArray
 
-from eopf import EOGroup
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import (
-    AccessorStatus,
-    EOAccessor,
-    EOReadOnlyAccessor,
-)
-from eopf.accessor.memmap_accessors_impl import (
-    FixedMemMap,
-    MemMap,
-    MultipleFileMemMap,
-)
+from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
+from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
@@ -53,10 +45,6 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.logging.log import EOLogging
-from eopf.product import EOVariable
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 @EOAccessorFactory.register_accessor("MemMap")
@@ -124,7 +112,7 @@ class MemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -132,7 +120,7 @@ class MemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str, optional
+        mode: OpeningMode, optional
             mode to open the file, default OPEN
         chunk_sizes: Chunk
             Chunk sizes along each dimension to be applied
@@ -165,14 +153,13 @@ class MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN and not self.url.isfile():
+        if mode == "r" and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode, chunk_sizes=chunk_sizes)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in ["w"]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -195,7 +182,7 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -223,9 +210,9 @@ class MemMapAccessor(EOAccessor):
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have '{key}' valid array")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
@@ -334,7 +321,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -359,17 +346,16 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        mode = OpeningMode.cast(mode)
-        if len(self._urls) == 0 and mode == OpeningMode.OPEN:
+        if len(self._urls) == 0 and mode == "r":
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         for url in self._urls:
-            if mode == OpeningMode.OPEN and not url.isfile():
+            if mode == "r" and not url.isfile():
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
         super().open(mode=mode, chunk_sizes=chunk_sizes)
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in ["w"]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -381,7 +367,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variable with an array containing either one array
         or one value for each packet of each file
@@ -414,9 +400,9 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
@@ -513,7 +499,7 @@ class FixedMemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -522,7 +508,7 @@ class FixedMemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode | str , optional
+        mode: OpeningMode , optional
             mode to open the store; default to open
         chunk_sizes
         kwargs
@@ -539,13 +525,13 @@ class FixedMemMapAccessor(EOAccessor):
 
         if self._status == AccessorStatus.OPEN:
             return self
-        mode = OpeningMode.cast(mode)
-        if mode == OpeningMode.OPEN and not self.url.isfile():
+
+        if mode == "r" and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
-        if mode == OpeningMode.OPEN:
+        if mode == "r":
             self._memmap.load_buffer_infos()
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in ["w"]:
             self._memmap.need_save = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -557,7 +543,7 @@ class FixedMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variable with an array containing either one array or one value for each packet
 
@@ -588,9 +574,9 @@ class FixedMemMapAccessor(EOAccessor):
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have '{key}' valid array")
-        return EOVariable(data=ndarray)
+        return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> "DataArray":
         return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
@@ -748,7 +734,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
     def open(
         self,
-        mode: OpeningMode | str = OpeningMode.OPEN,
+        mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -866,7 +852,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return file_indexed_dat_attrs
 
-    def __getitem__(self, _: Any) -> "EOObject":
+    def __getitem__(self, _: Any) -> "DataArray":
         """
         This method is used to return an EOGroup with attrs retrieved from .dat files
 
@@ -949,7 +935,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                 memmap.reset()
                 del memmap
 
-        eog: EOGroup = EOGroup("product_metadata", attrs=eog_attrs)
+        eog: DataArray = DataArray(name="product_metadata", attrs=eog_attrs)
         return eog
 
     def __iter__(self) -> Iterator[str]:

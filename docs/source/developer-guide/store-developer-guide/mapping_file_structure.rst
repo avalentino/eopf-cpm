@@ -10,10 +10,10 @@ What is an eopf-cpm mapping file ?
 
 A mapping file is a ``json`` format file that is used by eopf-cpm to correlate the content of the input product (``e.g.`` safe product)
 with the content of the new ``EOProduct`` that is to be created.
-``EOSafeStore`` uses the mapping file to obtain information on each data variable, including where to locate these variables in the legacy product (source path),
+``EODataTreeSafeStore`` uses the mapping file to obtain information on each data variable, including where to locate these variables in the legacy product (source path),
 where to store them in the ``EOProduct`` (target path), and which accessor to use for reading them. It selects the appropriate accessor for each variable to extract
-specific data from the legacy product. After all data have been retrieved by the accessors, ``EOSafeStore`` aggregates this data and creates the ``EOProduct``.
-The ``EOSafeStore`` will use the ``EOMappingFactory`` to select the right mapping file associated to the given input product (based on the file naming pattern).
+specific data from the legacy product. After all data have been retrieved by the accessors, ``EODataTreeSafeStore`` aggregates this data and creates the ``EOProduct``.
+The ``EODataTreeSafeStore`` will use the ``EOMappingFactory`` to select the right mapping file associated to the given input product (based on the file naming pattern).
 
 How is a mapping file structured ?
 ==================================
@@ -132,7 +132,7 @@ Let's try to understand the purpose of each of these attributes:
 
     Please consult the API documentation in order to know which parameters to use for each accessor.
 
-  * **transform:** defines the set of modifications applied by the EOSafeStore on an object (e.g. variable) once it has been
+  * **transform:** defines the set of modifications applied by the EODataTreeSafeStore on an object (e.g. variable) once it has been
     retrieved by the accessor, and before giving it to the EOProduct.
     This attribute is **NOT** managed by the accessor, they are transformations applied to the gotten items. It should be used in preference
     for simple/available transformation (e.g: changing dimensions name). Note that it is possible for the user to add additional
@@ -162,9 +162,9 @@ Let's try to understand the purpose of each of these attributes:
 
 Other attributes that can be defined in the JSON mapping files are:
 
-- **init_function:** Initializing class to initialise your eoproduct or eocontainer before mapping execution.
-  This function shall implement the EOSafeInit class functions. It will receive the attributes dict and other infos
-  usefull to initialize the structure.
+- **init_function:** Initialize class to initialise your eoproduct or eocontainer before mapping execution.
+  This function shall implement the EOSafeInit class functions. It will receive the attributes dict and other info
+  useful to initialize the structure.
 
   .. code-block:: json
 
@@ -175,9 +175,9 @@ Other attributes that can be defined in the JSON mapping files are:
        }
     }
 
-- **finalize_function:** Finalizing class to finalize your eoproduct or eocontainer.
+- **finalize_function:** Finalize class to finalize your eoproduct or eocontainer.
   This function shall implement the EOSafeFinalize class functions. It will receive the eoproduct/eocontainer
-  after the init_function (if any) and after the mapping execution. Usefull to compute some elements that can not be
+  after the init_function (if any) and after the mapping execution. Useful to compute some elements that can not be
   retrieved using the mappings.
 
   .. code-block:: json

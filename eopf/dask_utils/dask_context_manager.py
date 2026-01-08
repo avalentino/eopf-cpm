@@ -39,11 +39,7 @@ from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import (
-    DaskClusterNotFound,
-    DaskClusterTimeout,
-    TimeOutError,
-)
+from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
@@ -201,9 +197,7 @@ class DaskContext:
 
     def _setup_slurm_cluster(self) -> None:
         try:
-            from dask_jobqueue import (
-                SLURMCluster,  # pylint: disable=import-outside-toplevel
-            )
+            from dask_jobqueue import SLURMCluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = SLURMCluster(**self._cluster_config)
         except ModuleNotFoundError as exc:
@@ -211,9 +205,7 @@ class DaskContext:
 
     def _setup_lsf_cluster(self) -> None:
         try:
-            from dask_jobqueue import (
-                LSFCluster,  # pylint: disable=import-outside-toplevel
-            )
+            from dask_jobqueue import LSFCluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = LSFCluster(**self._cluster_config)
         except ModuleNotFoundError as exc:
@@ -221,9 +213,7 @@ class DaskContext:
 
     def _setup_sge_cluster(self) -> None:
         try:
-            from dask_jobqueue import (
-                SGECluster,  # pylint: disable=import-outside-toplevel
-            )
+            from dask_jobqueue import SGECluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = SGECluster(**self._cluster_config)
         except ModuleNotFoundError as exc:
@@ -231,9 +221,7 @@ class DaskContext:
 
     def _setup_pbs_cluster(self) -> None:
         try:
-            from dask_jobqueue import (
-                PBSCluster,  # pylint: disable=import-outside-toplevel
-            )
+            from dask_jobqueue import PBSCluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = PBSCluster(**self._cluster_config)
         except ModuleNotFoundError as exc:
@@ -241,9 +229,7 @@ class DaskContext:
 
     def _setup_kubernetes_cluster(self) -> None:
         try:
-            from dask_kubernetes import (
-                KubeCluster,  # pylint: disable=import-outside-toplevel
-            )
+            from dask_kubernetes import KubeCluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = KubeCluster(**self._cluster_config)
         except ModuleNotFoundError as exc:
@@ -251,9 +237,7 @@ class DaskContext:
 
     def _setup_ssh_cluster(self) -> None:
         try:
-            from dask.distributed import (
-                SSHCluster,  # pylint: disable=import-outside-toplevel
-            )
+            from dask.distributed import SSHCluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = SSHCluster(**self._cluster_config)
         except ModuleNotFoundError as exc:
@@ -318,12 +302,8 @@ class DaskContext:
     def _setup_gateway_cluster(self) -> None:
         try:
             from dask_gateway import Gateway  # pylint: disable=import-outside-toplevel
-            from dask_gateway.auth import (
-                get_auth,  # pylint: disable=import-outside-toplevel
-            )
-            from dask_gateway.client import (
-                ClusterStatus,  # pylint: disable=import-outside-toplevel
-            )
+            from dask_gateway.auth import get_auth  # pylint: disable=import-outside-toplevel
+            from dask_gateway.client import ClusterStatus  # pylint: disable=import-outside-toplevel
 
             # setup gateway Auth
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
@@ -333,12 +313,13 @@ class DaskContext:
                 auth_type = auth_kwargs.pop("type", None)
                 auth = get_auth(auth_type)
             else:
-                auth = None
+                auth = None  # can be omitted if in a dask gateway environment
             # Number of workers
             n_workers: Optional[int | dict[str, Any]] = self._cluster_config.pop("n_workers", None)
             # setup gateway
-            gateway_url = self._cluster_config.pop("address")
+            gateway_url = self._cluster_config.pop("address", None)  # can be omitted if in a dask gateway environment
             gateway = Gateway(address=gateway_url, auth=auth)
+            self._logger.info(f"Available options on gateway: {gateway.cluster_options(use_local_defaults=False)}")
             # reuse existing cluster ?
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
             wait_timeout: int = self._cluster_config.pop("connect_timeout", 60)

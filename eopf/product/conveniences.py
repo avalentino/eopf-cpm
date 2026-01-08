@@ -21,21 +21,19 @@ convenience functions for product module
 
 import warnings
 from collections import namedtuple
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import Any, Hashable, Optional
+
+from xarray import DataTree
 
 from eopf.common import date_utils
-from eopf.common.functions_utils import compute_crc
-from eopf.exceptions import StoreMissingAttr
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_container import EOContainer
-    from eopf.product.eo_product import EOProduct
+from eopf.common.functions_utils import compute_dict_crc
+from eopf.exceptions import InvalidProductError
 
 
-def init_product(
+def init_datatree(
     product_name: str,
     **kwargs: Any,
-) -> "EOProduct":
+) -> "DataTree":
     """Convenience function to create a valid EOProduct base.
 
     Parameters
@@ -55,58 +53,29 @@ def init_product(
     eopf.product.EOProduct
     eopf.product.EOProduct.is_valid
     """
-    # lazy import for circular deps
-    from eopf.product.eo_product import EOProduct
-
-    warnings.warn("Deprecated, use EOProduct.init_product instead")
-    return EOProduct.init_product(product_name=product_name, **kwargs)
-
-
-def get_product_type(eo_obj: Union["EOProduct", "EOContainer"]) -> Optional[str]:
-    """Convenience function to retrieve product:type from EOProduct/EOContainer
-
-    Parameters
-    ----------
-    eo_obj: Union[EOProduct, EOContainer]
-        product or container
-
-    Returns
-    -------
-    Optional[str]
-        product_type
-
-    """
-    warnings.warn("Deprecated : use product.product_type instead", DeprecationWarning)
-    try:
-        return eo_obj.attrs["stac_discovery"]["properties"]["product:type"]
-    except KeyError:
-        return None
-
-
-def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], intype: Optional[str]) -> None:
-    """Convenience function to retrieve product:type from EOProduct/EOContainer
-
-    Parameters
-    ----------
-    eo_obj: Union[EOProduct, EOContainer]
-        product or container
-    type: str
-        product:type
-
-    """
-    warnings.warn("Deprecated : use product.product_type instead", DeprecationWarning)
-    eo_obj.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+    dt = DataTree(name=product_name)
+    dt.cpm.declare_as_product()
+    dt.cpm.product_type = None  # will be set later
+    # ensure stac_discovery exists
+    dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
+    return dt
 
 
 FilenameProperties = namedtuple(
     "FilenameProperties",
-    ["start_datetime", "end_datetime", "platform_unit", "relative_orbit", "timeliness_category"],
+    [
+        "start_datetime",
+        "end_datetime",
+        "platform_unit",
+        "relative_orbit",
+        "timeliness_category",
+    ],
 )
 
 
 def get_product_id(
     product_type: str,
-    attributes_dict: dict[str, Any],
+    attributes_dict: dict[Hashable, Any],
     mission_specific: Optional[str] = None,
 ) -> str:
     """
@@ -130,11 +99,12 @@ def get_product_id(
     attributes_dict["stac_discovery"] = attributes_dict["stac_discovery"].copy()
     # We remove id as it is the default file name no extension
     attributes_dict["stac_discovery"].pop("id", None)
-    properties = _get_properties_for_file_name(attributes_dict)
+    attributes_dict.pop("processing_history", None)
+    properties = _get_properties_for_product_id(attributes_dict)
 
     # get the product type
     if product_type is None or product_type == "":
-        raise StoreMissingAttr("Missing product type and product:type attributes")
+        raise InvalidProductError("Missing product type and product:type attributes")
 
     start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
         date_utils.get_datetime_from_utc(properties.start_datetime),
@@ -158,10 +128,10 @@ def get_product_id(
     elif properties.timeliness_category in ["NTC", "NT"]:
         timeline_tag = "S"
     else:
-        raise StoreMissingAttr(
+        raise InvalidProductError(
             "Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC",
         )
-    crc = compute_crc(attributes_dict, digits=3)
+    crc = compute_dict_crc(attributes_dict)
     if mission_specific is not None:
         mission_specific = f"_{mission_specific}"
     else:
@@ -174,23 +144,14 @@ def get_product_id(
     return product_id
 
 
-def get_default_file_name_no_extension(
-    product_type: str,
-    attributes_dict: dict[str, Any],
-    mission_specific: Optional[str] = None,
-) -> str:
-    """
-    default filename == product_id
-    """
-    return get_product_id(product_type, attributes_dict, mission_specific)
-
-
-def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenameProperties:
+def _get_properties_for_product_id(
+    attributes_dict: dict[Hashable, Any],
+) -> FilenameProperties:
     try:
         props = attributes_dict["stac_discovery"]["properties"]
         timeliness_category = props.get("product:timeliness_category")
         if not timeliness_category:
-            raise StoreMissingAttr("Missing product:timeliness_category attr")
+            raise InvalidProductError("Missing product:timeliness_category attr")
 
         return FilenameProperties(
             start_datetime=props["start_datetime"],
@@ -200,7 +161,7 @@ def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenamePr
             timeliness_category=timeliness_category,
         )
     except KeyError as exc:
-        raise StoreMissingAttr("Missing properties in product to generate default filename") from exc
+        raise InvalidProductError("Missing properties in product to generate default filename") from exc
 
 
 # -----------------------------------------------

@@ -26,6 +26,7 @@ from typing import Any, List, Optional, Sequence
 import dask
 import dask.array as da
 import numpy as np
+from dask.array import Array
 from numpy._typing import NDArray
 from s3fs import S3File
 
@@ -178,7 +179,7 @@ class MultipleFileMemMap:
 
     def build_buffer(self, packet_len_bytes: Any) -> None:
         """
-        Build the internal data buffer to write in case of open(mode=CREATE)
+        Build the internal data buffer to write in case of open(mode=w)
 
         Parameters
         ----------
@@ -201,7 +202,7 @@ class MultipleFileMemMap:
 
     def load_buffer_infos(self) -> None:
         """
-        Loop accross packet to build the buffer infos to read the file
+        Loop across packet to build the buffer infos to read the file
 
         Returns
         -------
@@ -271,13 +272,13 @@ class MultipleFileMemMap:
             except IOError as e:
                 raise IOError(f"Error While Opening {self.urls[0]}, {e}!") from e
 
-    def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Array:
         """
         Parse a key data packets.
 
         output type has special trigger:
         - var_bytearray : will get all the data as bits type starting from offset to the end of each packet
-        - bytearray : same as var_bytearray but this time don't extract all but to the given lenght
+        - bytearray : same as var_bytearray but this time don't extract all but to the given length
         - s_'type' : extract a single element formatted as 'type' from each packet using the params
         - Any other type : extract the data using the params given
 
@@ -307,7 +308,7 @@ class MultipleFileMemMap:
         # General purpose call
         return self._parse_array(offset_in_bits, length_in_bits, output_type)
 
-    def _parse_array(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def _parse_array(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Array:
         """
         Parse an array in the output type in each packets using the parameters
 
@@ -364,7 +365,7 @@ class MultipleFileMemMap:
             k_global += self._n_packets_per_file[url]
         return da.concatenate(chunks, axis=0)
 
-    def _parse_single_value(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def _parse_single_value(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Array:
         """
         Parse a single element in the output type in each packet using the parameters
 
@@ -393,7 +394,7 @@ class MultipleFileMemMap:
             parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
         return da.from_array(parameter)
 
-    def _parse_bytearray(self, offset_in_bits: int, length_in_bits: int) -> Any:
+    def _parse_bytearray(self, offset_in_bits: int, length_in_bits: int) -> Array:
         """
         Parse an array in Byte type in each packet using the parameters
 
@@ -447,7 +448,7 @@ class MultipleFileMemMap:
             k_global += self._n_packets_per_file[url]
         return da.concatenate(chunks, axis=0)
 
-    def _parse_var_bytearray(self, offset_in_bits: int) -> Any:
+    def _parse_var_bytearray(self, offset_in_bits: int) -> Array:
         """
         Parse a bytearray starting at offset to the end of the packet to Byte type
 
@@ -501,7 +502,13 @@ class MultipleFileMemMap:
             k_global += int(self._n_packets_per_file[url])
         return da.concatenate(chunks)
 
-    def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any], output_type: Any) -> None:
+    def write_key(
+        self,
+        offset_in_bits: int,
+        length_in_bits: int,
+        parameter: NDArray[Any],
+        output_type: Any,
+    ) -> None:
         """
         Write a  data key to the buffer
 
@@ -714,7 +721,7 @@ class MemMap(MultipleFileMemMap):
 
 class FixedMemMap(MultipleFileMemMap):
     """
-    Speicalized multiple file memap for data with fixed lenght packets
+    Specialized multiple file memmap for data with fixed length packets
 
     """
 

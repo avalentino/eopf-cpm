@@ -19,10 +19,6 @@ folder = "store/mapping/"
 # legacy mappings, as in version 2.4.5
 # folder = "store/legacy_mapping/"
 
-[product]
-mask_and_scale = true
-create_mask = false
-
 [dask_context]
 cluster_type = "local"
 [dask_context.cluster_config]

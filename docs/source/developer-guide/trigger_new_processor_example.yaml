@@ -62,15 +62,15 @@ I/O:
     path: $EOPF_ROOT/docs/build/new_processor_output.zarr # EDIT THIS PATH
     # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
     type: filename
-    # Opening mode, should be one of : CREATE CREATE_OVERWRITE or UPDATE(not supported by all stores)
-    opening_mode: "CREATE_OVERWRITE"
+    # Opening mode, should be one of : CREATE CREATE or UPDATE(not supported by all stores)
+    opening_mode: "CREATE"
     # The store type to use
     store_type: zarr
     # Any access parameters
     store_params: {}
   - id: outputs
     path: "./finals/"
-    opening_mode: "CREATE_OVERWRITE"
+    opening_mode: "CREATE"
     type: folder
     store_type: zarr
     store_params: {}

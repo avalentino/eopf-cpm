@@ -17,9 +17,9 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf import AnyPath
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
+from eopf.store.datatree_safe import EODataTreeSafeStore
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
-from eopf.store.safe import EOSafeStore
 
 TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
 
@@ -48,7 +48,7 @@ def test_recognize_s3_product_with_pr_factory(product_path):
     # Register the test mapping file in a mapping factory
     my_mapping_factory = EOPFMappingFactory(mapping_path=path_to_fake_mapping_file)
 
-    ss = EOSafeStore(product_path, mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
+    ss = EODataTreeSafeStore(product_path, mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
     product = ss.load("S3A_OL_1_ERR")
 
     assert product

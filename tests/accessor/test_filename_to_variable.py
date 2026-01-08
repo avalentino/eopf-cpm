@@ -15,6 +15,7 @@
 import os
 
 import pytest
+from xarray import DataArray
 
 from eopf.accessor.filename_to_variable import (
     FilenameToVariableAccessor,
@@ -22,7 +23,6 @@ from eopf.accessor.filename_to_variable import (
 )
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError
-from eopf.product import EOGroup
 
 
 @pytest.mark.unit
@@ -39,7 +39,7 @@ def test_filename_to_variable(EMBEDED_TEST_DATA_FOLDER: str):
         assert not accessor.is_group("")
         assert len(accessor) == 0
         with pytest.raises(NotImplementedError):
-            accessor[""] = EOGroup()
+            accessor[""] = DataArray()
 
     finally:
         accessor.close()
@@ -61,7 +61,7 @@ def test_path_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
             print(g)
         accessor.write_attrs("", {})
         with pytest.raises(NotImplementedError):
-            accessor[""] = EOGroup()
+            accessor[""] = DataArray()
         with pytest.raises(NotImplementedError):
             del accessor[""]
     finally:

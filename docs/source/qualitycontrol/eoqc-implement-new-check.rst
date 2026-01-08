@@ -18,7 +18,7 @@ Then it can be registered to the EOQCFactory with a meaningfully type name in th
     from eopf.qualitycontrol.eo_qc import EOQC
     from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
     from dataclasses import dataclass
-    from eopf import EOProduct
+    from xarray import DataTree
     import numpy as np
     from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 
@@ -46,7 +46,7 @@ Then it can be registered to the EOQCFactory with a meaningfully type name in th
         some_threshold: np.float64
 
         # docstr-coverage: inherited
-        def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+        def _check(self, eoproduct: DataTree) -> EOQCPartialCheckResult:
 
             # Do some stuff
             result = True

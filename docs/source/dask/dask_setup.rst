@@ -132,7 +132,7 @@ Use the following snippet to instantiate the Dask context (examples for both loc
     import eopf
     from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 
-    # Activate graph exporting in ./graphs folder for each written zarr array in EOZarrStore
+    # Activate graph exporting in ./graphs folder for each written zarr array in EODataTreeStore
     eopf.EOConfiguration()["dask__export_graphs"] = "./graphs/"
 
     # 1- Instantiate a local Dask cluster

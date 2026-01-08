@@ -21,12 +21,9 @@ Utilities for triggering parsing
 
 from typing import Any, Optional
 
-
 from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.config.config import EOConfiguration
-from eopf.exceptions import (
-    MissingConfigurationParameterError,
-)
+from eopf.exceptions import MissingConfigurationParameterError
 
 
 def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:

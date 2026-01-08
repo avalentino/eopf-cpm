@@ -21,33 +21,27 @@ Utilities for processor implementation
 """
 
 import ast
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Hashable, List, Optional, Tuple
 
 import dask.array as da
 import numpy as np
+import xarray as xr
+from xarray import DataTree
 
-from eopf import EOContainer
 from eopf.computing import eopf_breakpoint_decorator
-from eopf.computing.abstract import (
-    DataType,
-    EOProcessingUnit,
-    MappingAuxiliary,
-    MappingDataType,
-)
-from eopf.product import EOProduct
-from eopf.product.eo_group import EOGroup
-from eopf.product.eo_variable import EOVariable
+from eopf.computing.abstract import DataType, EOProcessingUnit, MappingAuxiliary, MappingDataType
+from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible for extracting of the region of interest to be processed"""
 
-    @staticmethod
-    def get_available_modes() -> List[str]:
+    @classmethod
+    def get_available_modes(cls) -> List[str]:
         return ["nominal", "passthrought"]
 
-    @staticmethod
-    def get_default_mode() -> str:
+    @classmethod
+    def get_default_mode(cls) -> str:
         return "nominal"
 
     @eopf_breakpoint_decorator(identifier="EOExtractRoiUnit")
@@ -83,9 +77,9 @@ class EOExtractRoiUnit(EOProcessingUnit):
         # return the ROI
         ret: dict[str, DataType] = {}
         for key, eoproduct in inputs.items():
-            if not isinstance(eoproduct, EOProduct):
-                raise TypeError("EOContainer/Datatree/Iterable not allowed on this processing Unit")
-            ret[key] = eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+            if not isinstance(eoproduct, DataTree):
+                raise TypeError("Only DataTree allowed")
+            ret[key] = eoproduct.cpm.subset(region=ast.literal_eval(region), reference=ref_variable)
         return ret
 
 
@@ -105,7 +99,7 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Parameters
         ----------
-        inputs: Mapping[str, EOProduct | EOContainer | DataTree]
+        inputs: Mapping[str, DataTree]
             The product that is going to be re-chunked.
 
         adfs: Mapping[str,AuxiliaryDataFile]
@@ -122,55 +116,36 @@ class EORechunkingUnit(EOProcessingUnit):
         Mapping[str, EOProduct|DataTree]
             rechunked inputs using the provided dimensions sizes
         """
-        chunks: Dict[str, int] = kwargs["chunks"]
+        chunks: Dict[Hashable, int] = kwargs["chunks"]
         for eoproduct in inputs.values():
-            if not isinstance(eoproduct, EOProduct):
-                raise TypeError("Only EOProduct allowed on this ProcessingUnit")
-            self.rechunk_product(eoproduct, chunks)
+            if not isinstance(eoproduct, DataTree):
+                raise TypeError("Only Datatree allowed on this ProcessingUnit")
+            EORechunkingUnit.rechunk_all_variables(eoproduct, chunks)
         return inputs
 
-    def rechunk_product(self, prod: DataType, chunks: Dict[str, int]) -> None:
-        """
-        Rechunk a whole procut by iterating through variables
-        Parameters
-        ----------
-        prod : product to rechunk
-        chunks : chunks to apply
-
-        Returns
-        -------
-
-        """
-        if isinstance(prod, EOContainer):
-            for prod_keys in prod.keys():
-                next_item = prod[prod_keys]
-                if isinstance(next_item, (EOProduct, EOContainer)):
-                    self.rechunk_product(next_item, chunks)
-        elif isinstance(prod, EOProduct):
-            self.rechunk_all_variables(prod, chunks)
-
+    @staticmethod
     def rechunk_all_variables(
-        self,
-        eogroup: EOGroup,
-        chunks: Dict[str, int],
+        node: DataTree,
+        chunks: Dict[Hashable, int],
     ) -> None:
         """
-        re-chunk all variables of a given EOProduct or EOGroup using the new dimensions provided within chunks dict.
-        In-place modifier
+        Rechunk all variables in all datasets of the DataTree.
+        In-place.
         """
-        # loop over all groups of the eocontainer
-        for _, group in eogroup.groups:
-            # do the same thing for all sub-groups
-            self.rechunk_all_variables(group, chunks)
-            # re-chunk all concerned variables
-            for _, var in group.variables:
-                new_chunks = {}
-                for dim, chunk in chunks.items():
-                    if dim in var.dims:
-                        new_chunks[dim] = chunk
-                # re-chunk the variable
-                if len(new_chunks) > 0:
-                    var.chunk(new_chunks)
+
+        for _, subnode in node.subtree_with_keys:
+            ds = subnode.ds
+            if ds is None:
+                continue
+
+            # Apply chunking per variable
+            updated = {
+                name: da.chunk({dim: chunks[dim] for dim in da.dims if dim in chunks})
+                for name, da in ds.data_vars.items()
+            }
+
+            # Update only the chunked vars in place
+            subnode.ds = ds.assign(updated)
 
 
 class EOConstantUnit(EOProcessingUnit):
@@ -203,7 +178,7 @@ class EOConstantUnit(EOProcessingUnit):
             path to the variable in the eoproduct
 
         variable_name: str
-            name of he variable
+            name of the variable
 
         shape: Tuple[int,...]
             shape of the new variable
@@ -216,10 +191,30 @@ class EOConstantUnit(EOProcessingUnit):
         value: np.float64 = kwargs["value"]
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
-        for eoproduct in inputs.values():
-            if not isinstance(eoproduct, EOProduct):
-                raise TypeError("Only EOProduct allowed on this ProcessingUnit")
-            eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))
+        return EOConstantUnit.add_constant_to_datatree(inputs, value, variable_path, shape)
+
+    @staticmethod
+    def add_constant_to_datatree(
+        inputs: MappingDataType,
+        value: np.float64,
+        variable_path: str,
+        shape: Tuple[int, ...],
+    ) -> MappingDataType:
+        for key, tree in inputs.items():
+            if not isinstance(tree, DataTree):
+                raise TypeError("Only DataTree allowed on this ProcessingUnit")
+
+            # Build the new DataArray
+            arr = da.full(shape, value, dtype=np.float64)
+            da_const = xr.DataArray(arr)
+
+            # Insert it into the tree node
+            #
+            # DataTree allows assigning a *Dataset* at a path.
+            # To insert a variable, wrap it in a dataset first.
+            #
+            tree[variable_path] = xr.Dataset({variable_path.split("/")[-1]: da_const})
+
         return inputs
 
 

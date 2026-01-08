@@ -69,10 +69,7 @@ class EOFormatterFactory:
                 ToNumber,
                 ToStr,
             )
-            from eopf.formatting.date_formatters import (
-                ToISO8601,
-                ToUNIXTimeSLSTRL1,
-            )
+            from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
             from eopf.formatting.geometry_formatters import ToBbox, ToGeoJson
             from eopf.formatting.misc_formatters import Text, ToImageSize
             from eopf.formatting.xml_formatters import (
@@ -90,6 +87,7 @@ class EOFormatterFactory:
                 ToPlatform,
                 ToPosList,
                 ToProcessingHistoryS01,
+                ToProcessingHistoryS01L0,
                 ToProcessingHistoryS03,
                 ToProcessingSoftware,
                 ToProductTimeliness,
@@ -121,6 +119,7 @@ class EOFormatterFactory:
             self.register_formatter(ToList)
             self.register_formatter(ToProcessingHistoryS03)
             self.register_formatter(ToProcessingHistoryS01)
+            self.register_formatter(ToProcessingHistoryS01L0)
             self.register_formatter(ToListStr)
             self.register_formatter(ToListInt)
             self.register_formatter(ToListFloat)

@@ -29,12 +29,11 @@ from typing import cast
 
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
+from xarray import DataArray, DataTree
 
-from eopf import EOProduct
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap
 from eopf.common.file_utils import AnyPath, file_md5
 from eopf.exceptions.errors import EOProductError
-from eopf.product.eo_variable import EOVariable
 
 
 class L0Writers:
@@ -44,9 +43,9 @@ class L0Writers:
     """
 
     @staticmethod
-    def S3L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+    def S3L0Writer(source: DataTree, url: str | AnyPath) -> None:
         """
-        Statix S3 L0 writers
+        Static S3 L0 writers
 
         Parameters
         ----------
@@ -69,10 +68,10 @@ class L0Writers:
         )
         # verify mandatory variables
         packet_data_length = source["/conditions/packet_data_length"]
-        if not isinstance(packet_data_length, EOVariable):
+        if not isinstance(packet_data_length, DataArray):
             raise EOProductError("missing variable for l0 writer : packet_data_length")
         isp = source["/measurements/isp"]
-        if not isinstance(isp, EOVariable):
+        if not isinstance(isp, DataArray):
             raise EOProductError("missing variable for l0 writer")
         if "gps_time_days" not in isp.coords:
             raise EOProductError("missing coordinate for l0 writer")
@@ -126,9 +125,9 @@ class L0Writers:
             f.write(output)
 
     @staticmethod
-    def S1L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+    def S1L0Writer(source: DataTree, url: str | AnyPath) -> None:
         """
-        Staticx S1 L0 product writer
+        Static S1 L0 product writer
 
         Parameters
         ----------
@@ -186,7 +185,7 @@ class L0Writers:
             f.write(output)
 
     @staticmethod
-    def s1_handle_pola_writings(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
+    def s1_handle_pola_writings(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: DataTree) -> None:
         """
         Handle S1 polarisation dependent file (hh hv vv etc)
         Parameters
@@ -214,7 +213,7 @@ class L0Writers:
         file_name: str,
         out_dir: AnyPath,
         polarisation: str,
-        source: EOProduct,
+        source: DataTree,
     ) -> None:
         """
         Handle ISP dat files writing
@@ -230,41 +229,41 @@ class L0Writers:
 
         """
 
-        list_to_extract: dict[str, EOVariable] = {
+        list_to_extract: dict[str, DataArray] = {
             "packet_data_length": cast(
-                EOVariable,
+                DataArray,
                 source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"],
             ),
             "packet_sequence_count": cast(
-                EOVariable,
+                DataArray,
                 source[f"/conditions/{polarisation}/packet_sequence_count_{polarisation}"],
             ),
-            "coarse_time": cast(EOVariable, source[f"/coordinates/coarse_time_{polarisation}"]),
-            "fine_time": cast(EOVariable, source[f"/coordinates/fine_time_{polarisation}"]),
-            "dataword_index": cast(EOVariable, source[f"/coordinates/dataword_index_{polarisation}"]),
+            "coarse_time": cast(DataArray, source[f"/coordinates/coarse_time_{polarisation}"]),
+            "fine_time": cast(DataArray, source[f"/coordinates/fine_time_{polarisation}"]),
+            "dataword_index": cast(DataArray, source[f"/coordinates/dataword_index_{polarisation}"]),
             "space_packet_count": cast(
-                EOVariable,
+                DataArray,
                 source[f"/conditions/{polarisation}/space_packet_count_{polarisation}"],
             ),
-            "pri_count": cast(EOVariable, source[f"/conditions/{polarisation}/pri_count_{polarisation}"]),
-            "error_flag": cast(EOVariable, source[f"/quality/error_flag_{polarisation}"]),
-            "baq_mode": cast(EOVariable, source[f"/conditions/{polarisation}/baq_mode"]),
-            "baq_length": cast(EOVariable, source[f"/conditions/{polarisation}/baq_length"]),
-            "range_decimation": cast(EOVariable, source[f"/conditions/{polarisation}/range_decimation"]),
-            "rx_gain": cast(EOVariable, source[f"/conditions/{polarisation}/rx_gain"]),
-            "tx_ramp_rate": cast(EOVariable, source[f"/conditions/{polarisation}/tx_ramp_rate"]),
-            "tx_pulse_start_freq": cast(EOVariable, source[f"/conditions/{polarisation}/tx_pulse_start_freq"]),
-            "tx_pulse_length": cast(EOVariable, source[f"/conditions/{polarisation}/tx_pulse_length"]),
-            "rank": cast(EOVariable, source[f"/conditions/{polarisation}/rank"]),
-            "pri": cast(EOVariable, source[f"/conditions/{polarisation}/pri"]),
-            "swst": cast(EOVariable, source[f"/conditions/{polarisation}/swst"]),
-            "swl": cast(EOVariable, source[f"/conditions/{polarisation}/swl"]),
-            "ssb_message": cast(EOVariable, source[f"/conditions/{polarisation}/ssb_message"]),
-            "number_of_quads": cast(EOVariable, source[f"/conditions/{polarisation}/number_of_quads"]),
-            "user_data": cast(EOVariable, source[f"/measurements/user_data_{polarisation}"]),
+            "pri_count": cast(DataArray, source[f"/conditions/{polarisation}/pri_count_{polarisation}"]),
+            "error_flag": cast(DataArray, source[f"/quality/error_flag_{polarisation}"]),
+            "baq_mode": cast(DataArray, source[f"/conditions/{polarisation}/baq_mode"]),
+            "baq_length": cast(DataArray, source[f"/conditions/{polarisation}/baq_length"]),
+            "range_decimation": cast(DataArray, source[f"/conditions/{polarisation}/range_decimation"]),
+            "rx_gain": cast(DataArray, source[f"/conditions/{polarisation}/rx_gain"]),
+            "tx_ramp_rate": cast(DataArray, source[f"/conditions/{polarisation}/tx_ramp_rate"]),
+            "tx_pulse_start_freq": cast(DataArray, source[f"/conditions/{polarisation}/tx_pulse_start_freq"]),
+            "tx_pulse_length": cast(DataArray, source[f"/conditions/{polarisation}/tx_pulse_length"]),
+            "rank": cast(DataArray, source[f"/conditions/{polarisation}/rank"]),
+            "pri": cast(DataArray, source[f"/conditions/{polarisation}/pri"]),
+            "swst": cast(DataArray, source[f"/conditions/{polarisation}/swst"]),
+            "swl": cast(DataArray, source[f"/conditions/{polarisation}/swl"]),
+            "ssb_message": cast(DataArray, source[f"/conditions/{polarisation}/ssb_message"]),
+            "number_of_quads": cast(DataArray, source[f"/conditions/{polarisation}/number_of_quads"]),
+            "user_data": cast(DataArray, source[f"/measurements/user_data_{polarisation}"]),
         }
         for s, f in list_to_extract.items():
-            if not isinstance(f, EOVariable):
+            if not isinstance(f, DataArray):
                 raise EOProductError(f"missing variable {s} for l0 writer")
 
         ispdat = MemMap(
@@ -275,7 +274,12 @@ class L0Writers:
             packet_length_stop_position_bytes=6,
         )
         ispdat.build_buffer(np.asarray(list_to_extract["packet_data_length"].data))
-        ispdat.write_key(0, 3, np.asarray(source.attrs["other_metadata"]["packet_version"]), "s_uint8")
+        ispdat.write_key(
+            0,
+            3,
+            np.asarray(source.attrs["other_metadata"]["packet_version"]),
+            "s_uint8",
+        )
         ispdat.write_key(3, 1, np.asarray(source.attrs["other_metadata"]["packet_type"]), "s_bool")
         ispdat.write_key(
             4,
@@ -289,8 +293,18 @@ class L0Writers:
             np.asarray(source.attrs["other_metadata"]["application_process_identifer"]),
             "s_uint8",
         )
-        ispdat.write_key(12, 4, np.asarray(source.attrs["other_metadata"]["packet_category"]), "s_uint8")
-        ispdat.write_key(16, 2, np.asarray(source.attrs["other_metadata"]["sequence_flag"]), "s_uint8")
+        ispdat.write_key(
+            12,
+            4,
+            np.asarray(source.attrs["other_metadata"]["packet_category"]),
+            "s_uint8",
+        )
+        ispdat.write_key(
+            16,
+            2,
+            np.asarray(source.attrs["other_metadata"]["sequence_flag"]),
+            "s_uint8",
+        )
         ispdat.write_key(
             18,
             14,
@@ -317,7 +331,12 @@ class L0Writers:
             np.asarray(source.attrs["stac_discovery"]["properties"]["eopf:data_take_id"]),
             "s_uint32",
         )
-        ispdat.write_key(160, 8, np.asarray(source.attrs["other_metadata"]["event_control_code"]), "s_uint8")
+        ispdat.write_key(
+            160,
+            8,
+            np.asarray(source.attrs["other_metadata"]["event_control_code"]),
+            "s_uint8",
+        )
         ispdat.write_key(169, 3, np.asarray(source.attrs["other_metadata"]["test_mode"]), "s_uint8")
         ispdat.write_key(
             172,
@@ -402,7 +421,7 @@ class L0Writers:
         file_name_pattern: str,
         out_dir: AnyPath,
         polarisation: str,
-        source: EOProduct,
+        source: DataTree,
     ) -> None:
         """
         Handle ISP annotation file writing
@@ -434,11 +453,11 @@ class L0Writers:
             "channel": f"/conditions/{polarisation}/channel",
         }
 
-        variables: dict[str, EOVariable] = {}
+        variables: dict[str, DataArray] = {}
 
         for name, path in variable_paths.items():
             var = source[path]
-            if not isinstance(var, EOVariable):
+            if not isinstance(var, DataArray):
                 raise EOProductError(f"missing variable for l0 writer: {name}")
             variables[name] = var
 
@@ -507,7 +526,7 @@ class L0Writers:
         ispann.reset()
 
     @staticmethod
-    def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
+    def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: DataTree) -> None:
         """
         Handles S1 ISP index idx files
         Parameters
@@ -522,25 +541,25 @@ class L0Writers:
 
         """
         date_time = source[f"/conditions/index/{polarisation}/date_time"]
-        if not isinstance(date_time, EOVariable):
+        if not isinstance(date_time, DataArray):
             raise EOProductError("missing variable for l0 writer")
         date_time = source[f"/conditions/index/{polarisation}/date_time"]
-        if not isinstance(date_time, EOVariable):
+        if not isinstance(date_time, DataArray):
             raise EOProductError("missing variable for l0 writer")
         delta_time = source[f"/conditions/index/{polarisation}/delta_time"]
-        if not isinstance(delta_time, EOVariable):
+        if not isinstance(delta_time, DataArray):
             raise EOProductError("missing variable for l0 writer")
         delta_size = source[f"/conditions/index/{polarisation}/delta_size"]
-        if not isinstance(delta_size, EOVariable):
+        if not isinstance(delta_size, DataArray):
             raise EOProductError("missing variable for l0 writer")
         data_offset = source[f"/conditions/index/{polarisation}/data_offset"]
-        if not isinstance(data_offset, EOVariable):
+        if not isinstance(data_offset, DataArray):
             raise EOProductError("missing variable for l0 writer")
         byte_offset = source[f"/conditions/index/{polarisation}/byte_offset"]
-        if not isinstance(byte_offset, EOVariable):
+        if not isinstance(byte_offset, DataArray):
             raise EOProductError("missing variable for l0 writer")
         var_size_flag = source[f"/conditions/index/{polarisation}/var_size_flag"]
-        if not isinstance(var_size_flag, EOVariable):
+        if not isinstance(var_size_flag, DataArray):
             raise EOProductError("missing variable for l0 writer")
 
         file_name = file_name_pattern.replace("{polarisation}", polarisation) + "-index.dat"
@@ -587,7 +606,7 @@ class L0Writers:
 
     # TODO move to EOProduct directly !!!
     @staticmethod
-    def exists(product: EOProduct, the_path: str) -> bool:
+    def exists(product: DataTree, the_path: str) -> bool:
         """
         test if exist in product
         Parameters

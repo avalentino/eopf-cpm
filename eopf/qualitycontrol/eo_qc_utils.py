@@ -24,7 +24,8 @@ Provides utility function to the quality control modules
 from dataclasses import dataclass, field
 from typing import Any
 
-from eopf import EOContainer, EOProduct
+from xarray import DataTree
+
 from eopf.common.functions_utils import resolve_path_in_dict, safe_eval
 
 
@@ -64,12 +65,12 @@ class EOQCFormulaEvaluator:
     attributes: list[dict[str, Any]] = field(default_factory=list)
 
     # docstr-coverage: inherited
-    def evaluate(self, eo_object: EOProduct | EOContainer) -> Any:
+    def evaluate(self, eo_object: DataTree) -> Any:
         """
 
         Parameters
         ----------
-        eo_object : the eo_object to evaluate ( product or container
+        eo_object : the eo_object to evaluate DataTree
 
         Returns
         -------
@@ -77,9 +78,8 @@ class EOQCFormulaEvaluator:
         """
         # Getting and defining variables/attributes from eoproduct
         local_var = {}
-        if isinstance(eo_object, EOProduct):
-            for variable in self.variables:
-                local_var[variable["name"]] = eo_object[variable["path"]]
+        for variable in self.variables:
+            local_var[variable["name"]] = eo_object.cpm.get_item(variable["path"])
         for attribute in self.attributes:
             local_var[attribute["name"]] = resolve_path_in_dict(eo_object.attrs, attribute["path"])
         # Getting and defining thresholds

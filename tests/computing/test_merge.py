@@ -11,8 +11,7 @@ from xarray import DataArray, Dataset, DataTree, open_datatree
 
 from eopf.computing import merge
 from eopf.computing.merge import (
-    OPEN_DATASET_KWARGS,
-    open_and_combine_tiles,
+    OPEN_DATASET_KWARGS, open_and_combine_tiles,
     sanity_check,
 )
 
@@ -421,7 +420,7 @@ def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree
 @pytest.mark.unit
 def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
     stac_discovery = dt_to_update["/"].attrs["stac_discovery"]
-    assert stac_discovery["id"] == "S02MSIL1C_20210101T010101_0000_B128_T4AB"
+    assert stac_discovery["id"] == "S02MSIL1C_20210101T010101_0000_B128_TD59"
     assert stac_discovery["properties"]["eo:cloud_cover"] == 31.858407079646017
     assert stac_discovery["properties"]["eo:snow_cover"] == 17.699115044247787
     other_metadata = dt_to_update["/"].attrs["other_metadata"]

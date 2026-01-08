@@ -75,7 +75,7 @@ def convert(
         the product will be placed under the dir and named via the default_filename_convention
     target_format: EOProductFormat
         format in which the source product will be converted
-    mask_and_scale: Optional[bool]
+    mask_and_scale: bool
         mask and scale the output product
     direct_read: bool
         read source product directly from s3 and/or zip

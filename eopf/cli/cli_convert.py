@@ -91,8 +91,9 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         logger.info(f"CPM Version {__version__}")
         logger.info(f"Converting product {source_path} to {target_path}")
         logger.info(f"Target format {target_format}")
-        if mask_and_scale is not None:
-            logger.info(f"Mask and scale {mask_and_scale}")
+        if mask_and_scale is None:
+            mask_and_scale = False
+        logger.info(f"Mask and scale {mask_and_scale}")
         if mapping_folder is not None:
             EOConfiguration()["mapping__folder"] = mapping_folder
         try:

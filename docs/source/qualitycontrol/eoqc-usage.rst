@@ -260,7 +260,7 @@ Usage
 -------
 
 
-.. code-block:: python
+.. jupyter-execute::
 
     from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
     import os
@@ -334,6 +334,7 @@ The inspection definition :
     import os
     from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
     my_checklist_file = os.path.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_checklist.json'))
+    DIR_TO_WRITE_YOUR_REPORT  = os.path.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
     with open(my_checklist_file,"w") as f:
         json.dump({"identifier": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
                 "inspection_list": ["check_datatake_type","always_true"]},f)

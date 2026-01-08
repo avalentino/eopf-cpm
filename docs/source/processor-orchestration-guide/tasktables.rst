@@ -1,24 +1,63 @@
 .. _tasktables:
 
 #########################
-TaskTables
+Task Tables
 #########################
 
-In this whole section 'orchestrator' means the system that is integrating the EOPF Processors in a global ecosystem with a STAC Catalog, resources management ( Kube, SLURM)...
-It is in charge of orchestrating a whole production service. For example reference system is an orchestrator : https://github.com/RS-PYTHON
-This orchestrator will then need an CQL engine to perform the queries and inject the needed variables either at a global scope or from the
-STAC properties of the STAC Catalog. In Reference System this is done using :  https://github.com/RS-PYTHON/pygeofilter
+In the Earth Observation (EO) cloud processing domain, the terms workflow, task, payload, and job
+are used with fairly consistent meanings across platforms (e.g., ESA EOPF, DIAS environments,
+Kubernetes-based processors, Airflow/Argo, and commercial EO clouds).
+The definitions below reflect standard usage, with emphasis on scalable, automated EO production systems.
 
+**Definitions**
 
-In order to select the correct products and orchestrate them Master processors (L0 Processor for example) provides Tasktables associated with their running mode available.
-These tasktables will provide the list of requested inputs and Adfs to run a processing unit in the selected mode.
+A **workflow** is an orchestrated, ordered set of processing steps that together implement
+a complete EO processing or production logic. It is a logical processing chain describing
+how EO products are generated through multiple processing steps.
+In EOPF, a workflow is a declarative description of an ordered and possibly branching set
+of processing tasks that together implement an end-to-end Earth Observation processing logic.
+
+A **task** is a single processing unit within a workflow, performing a well-defined operation,
+typically corresponding to one processor or algorithm, with specified input types, output types,
+and some parameters.
+
+A **payload** is the data and parameters provided to a task or workflow instance at execution time.
+It is the execution-specific context supplied to a workflow or task.
+In EOPF, the payload is the set of input data references, configuration parameters,
+and contextual information provided at execution time to a workflow or task.
+
+A **job** is a concrete time execution instance of a workflow or a task,
+created when process is triggered with a specific payload.
+
+•	A Workflow defines the processing logic and the ordered Tasks required to generate an EO product.
+•	A Task represents a single processing operation with defined interfaces.
+•	A Job is created for each execution of a Workflow or Task.
+•	A Payload provides all execution-specific inputs and parameters required by a Job.
+•	A Workflow aggregates Tasks, together they define how and what the process generates.
+•	A Job instantiates a Workflow or a Task, and provides execution and traceability.
+•	A Job is bound to a Payload at submission time.
+•	Tasks encapsulate algorithms and are executed by Jobs.
+
+In this whole section, **orchestrator** means the system that integrates the EOPF Processors
+with a STAC catalog and resources management (Kube, SLURM, etc).
+It is in charge of orchestrating a whole production service. For example, Copernicus Reference System
+is an orchestrator : https://github.com/RS-PYTHON
+This orchestrator needs a CQL engine to perform the queries and inject the needed variables either
+at a global scope or from the STAC properties of the STAC Catalog.
+In Reference System this is done using :  https://github.com/RS-PYTHON/pygeofilter
+
+In order to select the correct products and orchestrate them, Master processors (L0 Processor for example)
+provides Task Tables (TT) associated with their available execution modes.
+The TT provide the list of requested inputs and ADFs to execute a processing unit in the selected mode.
 Selection rules are expressed in cql2-json as in STAC catalog requests.
 
-This tasktable is made to fill the corresponding processing unit `workflow` part of the triggering payload (see :ref:`triggering-usage`)
+This TT is made to fill the corresponding processing unit `workflow` part of the triggering payload
+(see :ref:`triggering-usage`)
 
-All the other section of the payload are in charge of the orchestration to fill. For example the dask and logging configuration.
+All the other sections of the payload are in charge of the orchestration to fill,
+for example, the dask and logging configuration.
 
-For the I/O section the orchestrator has to fill it with the data location and access configuration.
+For the I/O section, the orchestrator has to fill it with the data location and access configuration.
 
 
 
@@ -45,10 +84,10 @@ A command line is also available:
         >>   pu_name = python ProcessingUnit
         >>   --output-file = File to write tasktable to
         >>   --mode = Processing mode to request the tasktable
-        >>   --list-mode = List the available mode for the ProcessingUnit and exit ( no
-        >>                 Tasktable in this case)
-        >>   --list-params = List the parameters for the ProcessingUnit and exit ( no
-        >>                 Tasktable in this case)
+        >>   --list-mode = List the available modes for the ProcessingUnit and exit (no
+        >>                 tasktable in this case)
+        >>   --list-params = List the parameters for the ProcessingUnit and exit (no
+        >>                 tasktable in this case)
         >> Options:
         >> --output-file PATH
         >> --mode TEXT
@@ -56,7 +95,7 @@ A command line is also available:
         >> --list-params
         >> --help              Show this message and exit.
 
-Here is a description of the tasktable content:
+Here is a description of the TT content:
 
 .. code-block::
 
@@ -68,20 +107,21 @@ Here is a description of the tasktable content:
         # Input products selection rules to fill the input section of payload file for this processor
         "input_products": [
             {
-                # Mode in witch this input will be needed, "always" is a special value
+                # Mode in witch this input is needed, "always" is a special value
                 "mode": "always",
-                # The processor can not be run without this input. This reflect the get_mandatory_input() function of
-                # processing unit
+                # The processor cannot be executed without this input.
+                # This reflects the get_mandatory_input() function of the processing unit.
                 "mandatory": true,
                 # The name in the input section of the processing unit
                 "name": "l0",
-                # These are the list of alternatives request to a STAC CATALOG to retrieve the actual input product
+                # These are the list of alternative requests to a STAC catalog to retrieve
+                # the actual input product.
                 "alternatives": [
                     {
-                        # Priority order of the input in the stack or requests 1 -> 2 -> 3 ...
+                        # Priority order of the input in the stack of requests 1 -> 2 -> 3 ...
                         "order": "1",
                         # The actual CQL2-JSON query
-                        # Any non standard CQL function have to be registered to the engine
+                        # Any non standard CQL function has to be registered to the engine
                         "stac_query": {
                             "filter-lang": "cql2-json",
                             "filter": {
@@ -122,10 +162,10 @@ Here is a description of the tasktable content:
                                     }
                                 ]
                             },
-                            # Sorting of stac results
+                            # Sorting rules for STAC results
                             "sortby": [
                                 {
-                                    # STAC property to use for sorting
+                                    # STAC property to use for sort
                                     "field": "start_datetime",
                                     # Direction of sort
                                     "direction": "desc"
@@ -151,22 +191,22 @@ Here is a description of the tasktable content:
                 ]
             }
         ],
-        # ADF input section to fill the ADF input section of the processing unit paylod
+        # ADF input section to fill the ADF input section of the processing unit payload
         "input_adfs": [
             {
                 # Mode in which it is requested
                 "mode": "always",
                 # Mandatory to run the processor ? Should reflect processor.get_mandatory_adf_list()
                 "mandatory": true,
-                # Name of the adf in the payload
+                # Name of the ADF in the payload
                 "name": "ecmwf",
-                # These are the list of alternatives request to a STAC CATALOG to retrieve the actual input ADF
+                # List of alternative requests to a STAC catalog to retrieve the actual input ADF
                 "alternatives": [
                     {
-                        # Priority order of the input in the stack or requests 1 -> 2 -> 3 ...
+                        # Priority order of the input in the stack of requests 1 -> 2 -> 3 ...
                         "order": "1",
                         # The actual CQL2-JSON query
-                        # Any non standard CQL function have to be registered to the engine
+                        # Any non standard CQL function has to be registered to the engine
                         "stac_query": {
                             "filter-lang": "cql2-json",
                             "filter": {
@@ -234,15 +274,15 @@ Here is a description of the tasktable content:
                 "mode": "always",
                 # Mandatory to run the processor ? Should reflect processor.get_mandatory_adf_list()
                 "mandatory": true,
-                # Name of the adf in the payload
+                # Name of the ADF in the payload
                 "name": "mpl_orbpre",
-                # These are the list of alternatives request to a STAC CATALOG to retrieve the actual input ADF
+                # List of alternative requests to a STAC catalog to retrieve the actual input ADF
                 "alternatives": [
                     {
-                        # Priority order of the input in the stack or requests 1 -> 2 -> 3 ...
+                        # Priority order of the input in the stack of requests 1 -> 2 -> 3 ...
                         "order": "1",
                         # The actual CQL2-JSON query
-                        # Any non standard CQL function have to be registered to the engine
+                        # Any non standard CQL function has to be registered to the engine
                         "stac_query": {
                             "filter-lang": "cql2-json",
                             "filter":
@@ -317,33 +357,33 @@ Here is a description of the tasktable content:
                 ]
             }
         ],
-        # Global variable list to provide to run this tasktable queries, informational for the query engine
+        # Global variable list to provide to execute this TT queries, informational for the query engine
         "global_variables": [
             "start_datetime",
             "end_datetime"
         ],
-        # Output products that will be provided by the processing unit to use in the triggering payload
-        # This is informational to be able to build th workflow triggering part
+        # Output products that are generated by the processing unit to use in the triggering payload
+        # This is informational to be able to build the workflow triggering part.
         "output_products": [
             {
                 # Name of the output to get from the processing unit
                 "name": "olcefr",
                 "product_type": "S03OLCEFR"
-                # Mode in which it will be provided
+                # Mode in which it is provided
                 "mode": "always",
             }
         ]
     }
 
 
-Them after processing the tasktable the orchestrator should generate the corresponding workflow part :
+Then after processing the TT, the orchestrator should generate the corresponding workflow part :
 
 
 .. code-block:: yaml
 
     workflow:
     - name: S03OLCEFR
-      # Activate or not this unit, if not active its outputs will not be available
+      # Activate or not this unit, if not active its outputs are not available
       active : true # Optional
       # Validate or not the outputs when triggering__validate_run is activated
       validate : false
@@ -354,10 +394,11 @@ Them after processing the tasktable the orchestrator should generate the corresp
       # input products identifications
       inputs:
         l0: l0_4545665734
-      # Input auxiliary files
+      # auxiliary files (ADF)
       adfs:
         ecmwf: ecmwf_131321321
         mpl_orbpre:  mpl_orbpre_54541983
+      # output products identifications
       outputs:
         olcefr : output_olcefr_1231315468
 
@@ -381,7 +422,7 @@ l0_4545665734, ecmwf_131321321 and output_olcefr_1231315468 have to be provided 
             client_kwargs :
               endpoint_url : $S3_URL
               region_name : $S3_REGION
-      # Adf inputs are not opened by the triggering, the info is just passed to the ProcessingUnit
+      # ADF inputs are not opened by the triggering function, the info is just passed to the Processing Unit.
       adfs: # Optional
       - id: ecmwf_131321321
         path: /shared/exec_context/4546541321/ecmwf_131321321

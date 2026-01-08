@@ -954,6 +954,138 @@
             }
         },
         {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:coordinateConversion/coordinateConversionList/coordinateConversion#azimuthTime",
+                "target_path": "coords:coordinate_conversion_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time of coordinate conversion measurement",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:coordinateConversion/coordinateConversionList/coordinateConversion#slantRangeTime",
+                "target_path": "{{product_name}}/conditions/coordinate_conversion/slant_range_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
+                },
+                "coords_namespace": "coordinate_conversion_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "slant range time / two-way delay",
+                        "units": "m",
+                        "dtype": "<f8",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:coordinateConversion/coordinateConversionList/coordinateConversion#sr0",
+                "target_path": "{{product_name}}/conditions/coordinate_conversion/sr0",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
+                },
+                "coords_namespace": "coordinate_conversion_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "slant range origin for ground range calculation",
+                        "units": "m",
+                        "dtype": "<f8",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:coordinateConversion/coordinateConversionList/coordinateConversion#srgrCoefficients",
+                "target_path": "{{product_name}}/conditions/coordinate_conversion/srgr_coefficients",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
+                },
+                "coords_namespace": "coordinate_conversion_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "polynomial to convert from slant range to ground range",
+                        "units": "m",
+                        "dtype": "<f8",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "count"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:coordinateConversion/coordinateConversionList/coordinateConversion#gr0",
+                "target_path": "{{product_name}}/conditions/coordinate_conversion/gr0",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
+                },
+                "coords_namespace": "coordinate_conversion_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "ground range origin for slant range calculation",
+                        "units": "m",
+                        "dtype": "<f8",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:coordinateConversion/coordinateConversionList/coordinateConversion#grsrCoefficients",
+                "target_path": "{{product_name}}/conditions/coordinate_conversion/grsr_coefficients",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/double]>'}#@"
+                },
+                "coords_namespace": "coordinate_conversion_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "polynomial to convert from ground range to slant range",
+                        "units": "m",
+                        "dtype": "<f8",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "count"
+                    ]
+                }
+            }
+        },
+        {
             "source_path": "annotation/s1*001.xml:generalAnnotation/terrainHeightList/terrainHeight#azimuthTime",
             "target_path": "coords:terrain_height:azimuth_time",
             "accessor_id": "xmlsinglefile",

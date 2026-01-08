@@ -87,7 +87,6 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
     annotations_metadata = {}
     for annotation in annotations:
         with open(annotation, "r") as fp:
-            coordinate_conversion = parse_tag(fp, schema, "coordinateConversion")
             quality_information = parse_tag(fp, schema, "qualityInformation")
             general_annotation = parse_tag(fp, schema, "generalAnnotation")
             image_information = parse_tag(fp, schema, "imageAnnotation")
@@ -97,7 +96,6 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
         annotations_metadata.update(
             {
                 annotation: {
-                    "coordinate_conversion": filter_metadata_dict(coordinate_conversion),
                     "quality_information": filter_metadata_dict(quality_information),
                     "general_annotation": filter_metadata_dict(general_annotation),
                     "image_annotation": filter_metadata_dict(image_information),

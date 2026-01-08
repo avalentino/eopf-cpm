@@ -80,6 +80,7 @@ cluster-plugin = [
     "dask-gateway",
 ]
 tests = [
+    "pyproj",
     "pytest ==7.4.3",
     "pytest-cov ==4.1.0",
     "hypothesis ==6.88.4",
@@ -125,6 +126,7 @@ notebook = [
 # (https://gitlab.eopf.copernicus.eu/sde/python-build-environment/)
 # Please insert new dependencies respecting the order.
 doc = [
+    "urllib3 >= 2.5.0", # deps-sec
     "GitPython >= 3.1.41", # deps-sec
     "urllib3 >= 2.6.3", # deps-sec
     "breathe == 4.35.0",

@@ -4,29 +4,29 @@
 Task Tables
 #########################
 
-In the Earth Observation (EO) cloud processing domain, the terms workflow, task, payload, and job 
-are used with fairly consistent meanings across platforms (e.g., ESA EOPF, DIAS environments, 
-Kubernetes-based processors, Airflow/Argo, and commercial EO clouds). 
+In the Earth Observation (EO) cloud processing domain, the terms workflow, task, payload, and job
+are used with fairly consistent meanings across platforms (e.g., ESA EOPF, DIAS environments,
+Kubernetes-based processors, Airflow/Argo, and commercial EO clouds).
 The definitions below reflect standard usage, with emphasis on scalable, automated EO production systems.
 
 **Definitions**
 
-A **workflow** is an orchestrated, ordered set of processing steps that together implement 
-a complete EO processing or production logic. It is a logical processing chain describing 
+A **workflow** is an orchestrated, ordered set of processing steps that together implement
+a complete EO processing or production logic. It is a logical processing chain describing
 how EO products are generated through multiple processing steps.
-In EOPF, a workflow is a declarative description of an ordered and possibly branching set 
+In EOPF, a workflow is a declarative description of an ordered and possibly branching set
 of processing tasks that together implement an end-to-end Earth Observation processing logic.
 
-A **task** is a single processing unit within a workflow, performing a well-defined operation, 
-typically corresponding to one processor or algorithm, with specified input types, output types, 
+A **task** is a single processing unit within a workflow, performing a well-defined operation,
+typically corresponding to one processor or algorithm, with specified input types, output types,
 and some parameters.
 
-A **payload** is the data and parameters provided to a task or workflow instance at execution time. 
+A **payload** is the data and parameters provided to a task or workflow instance at execution time.
 It is the execution-specific context supplied to a workflow or task.
-In EOPF, the payload is the set of input data references, configuration parameters, 
+In EOPF, the payload is the set of input data references, configuration parameters,
 and contextual information provided at execution time to a workflow or task.
 
-A **job** is a concrete time execution instance of a workflow or a task, 
+A **job** is a concrete time execution instance of a workflow or a task,
 created when process is triggered with a specific payload.
 
 •	A Workflow defines the processing logic and the ordered Tasks required to generate an EO product.
@@ -38,23 +38,23 @@ created when process is triggered with a specific payload.
 •	A Job is bound to a Payload at submission time.
 •	Tasks encapsulate algorithms and are executed by Jobs.
 
-In this whole section, **orchestrator** means the system that integrates the EOPF Processors 
+In this whole section, **orchestrator** means the system that integrates the EOPF Processors
 with a STAC catalog and resources management (Kube, SLURM, etc).
-It is in charge of orchestrating a whole production service. For example, Copernicus Reference System 
-is an orchestrator : https://github.com/RS-PYTHON 
-This orchestrator needs a CQL engine to perform the queries and inject the needed variables either 
-at a global scope or from the STAC properties of the STAC Catalog. 
+It is in charge of orchestrating a whole production service. For example, Copernicus Reference System
+is an orchestrator : https://github.com/RS-PYTHON
+This orchestrator needs a CQL engine to perform the queries and inject the needed variables either
+at a global scope or from the STAC properties of the STAC Catalog.
 In Reference System this is done using :  https://github.com/RS-PYTHON/pygeofilter
 
-In order to select the correct products and orchestrate them, Master processors (L0 Processor for example) 
+In order to select the correct products and orchestrate them, Master processors (L0 Processor for example)
 provides Task Tables (TT) associated with their available execution modes.
 The TT provide the list of requested inputs and ADFs to execute a processing unit in the selected mode.
 Selection rules are expressed in cql2-json as in STAC catalog requests.
 
-This TT is made to fill the corresponding processing unit `workflow` part of the triggering payload 
+This TT is made to fill the corresponding processing unit `workflow` part of the triggering payload
 (see :ref:`triggering-usage`)
 
-All the other sections of the payload are in charge of the orchestration to fill, 
+All the other sections of the payload are in charge of the orchestration to fill,
 for example, the dask and logging configuration.
 
 For the I/O section, the orchestrator has to fill it with the data location and access configuration.
@@ -109,12 +109,12 @@ Here is a description of the TT content:
             {
                 # Mode in witch this input is needed, "always" is a special value
                 "mode": "always",
-                # The processor cannot be executed without this input. 
+                # The processor cannot be executed without this input.
                 # This reflects the get_mandatory_input() function of the processing unit.
                 "mandatory": true,
                 # The name in the input section of the processing unit
                 "name": "l0",
-                # These are the list of alternative requests to a STAC catalog to retrieve 
+                # These are the list of alternative requests to a STAC catalog to retrieve
                 # the actual input product.
                 "alternatives": [
                     {

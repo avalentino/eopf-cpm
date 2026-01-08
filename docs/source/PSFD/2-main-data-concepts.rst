@@ -20,7 +20,7 @@ that is segregated into items of certain temporal length (e.g. 3
 minutes) or spatial extent (the Sentinel-2 granules) in a later step
 after downlink. This segregation provides units easier to manage than
 the complete stream, in particular for identification, for transfer, and
-for processing purpose. It may be a disadvantage in other cases, often 
+for processing purpose. It may be a disadvantage in other cases, often
 mitigated by providing some overlap between adjacent items.
 
 The term commonly used for these data items is "Earth Observation data
@@ -131,7 +131,7 @@ products follows the CF convention [NetCDF CF v1.9]. Depending on the
 spatial projection, coordinate variables may be 1D for regular grids,
 may be with metric units instead of degrees, and a projection may be
 specified as coordinate reference system (CRS) with a name and certain
-parameters usually at the product type level. 
+parameters usually at the product type level.
 For other dimensions, there may be coordinate variables as
 well. Coordinate variables provide meaning to dimensions.
 
@@ -237,9 +237,9 @@ chunk sizes could be considered for specific collections.
 
 EOPF processors can select the adequate Dask chunk size.
 
-Note that the minimum data unit and the chunk size are different. 
-The minimum data unit is the minimum area or time amount of data required for the correct execution 
-of the processor, while the optimum chunk size is the best chunk size 
+Note that the minimum data unit and the chunk size are different.
+The minimum data unit is the minimum area or time amount of data required for the correct execution
+of the processor, while the optimum chunk size is the best chunk size
 regarding the processor performance depending on the available computing power and the cloud configuration.
 
 2.6 Attributes
@@ -274,7 +274,7 @@ In EOPF, attributes are used in two places:
   features of variables like name, unit, value range, scale and offset.
   They are flat. An example is shown in Figure 2‑6.
 
-* Product attributes, called metadata, are structured depending on each 
+* Product attributes, called metadata, are structured depending on each
   product type. The value of an attribute may be either a string
   of characters, a single value or a structure of attributes again.
   Among the product attributes there is one structured tree with discovery

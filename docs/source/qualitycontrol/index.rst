@@ -9,7 +9,7 @@ It executes series of checks to verify the quality and provide a report containi
 check along with the global quality status and related information.
 
 In this user guide, one can find detailed descriptions and
-examples that describe how to use the EOQC Processor, how to define check list and 
+examples that describe how to use the EOQC Processor, how to define check list and
 how to write additional checks.
 
 .. toctree::

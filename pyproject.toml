@@ -126,6 +126,7 @@ notebook = [
 # Please insert new dependencies respecting the order.
 doc = [
     "GitPython >= 3.1.41", # deps-sec
+    "urllib3 >= 2.6.3", # deps-sec
     "breathe == 4.35.0",
     "eopf[cluster-plugin]",
     "eopf[notebook]",
@@ -149,7 +150,6 @@ doc = [
     "sphinx-togglebutton == 0.3.2",
     "sqlalchemy >= 2.0.0b1",
     "tomark == 0.1.4",
-    "urllib3 >= 1.26.17", # deps-sec
     "python-gitlab == 4.4.0",
     "rstcheck == 6.2.5",
     "rstcheck-core == 1.2.2",

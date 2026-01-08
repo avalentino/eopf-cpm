@@ -13,11 +13,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """
-eo_vartiable.py
+eo_variable.py
 
 EOVariable implementation file
 
 """
+
 import ast
 import copy
 import os
@@ -92,10 +93,16 @@ XARRAY_TO_EOV_ATTRS = [
 ]
 
 # Conversion from xarray names to eovar names
-XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
+XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {
+    DIMENSIONS_NAME: DIMENSIONS,
+    XARRAY_FILL_VALUE: FILL_VALUE,
+}
 
 # Conversion from xarray names to eovar names
-EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
+EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {
+    FILL_VALUE: XARRAY_FILL_VALUE,
+    DIMENSIONS: DIMENSIONS_NAME,
+}
 
 
 class EOVariable(
@@ -177,7 +184,7 @@ class EOVariable(
         **kwargs: Any,
     ) -> dict[str, Any]:
         """
-        Initialize the internal data from incomming data
+        Initialize the internal data from incoming data
 
         Parameters
         ----------
@@ -779,7 +786,6 @@ class EOVariable(
         level: int,
         detailed: bool,
     ) -> None:
-
         style = Style()
         if isinstance(obj, tuple):
             variable = obj[1]

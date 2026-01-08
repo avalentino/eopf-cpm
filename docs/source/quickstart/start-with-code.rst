@@ -280,7 +280,7 @@ Open a legacy product
       we only support local storage. Thus, the user will need to retrieve to local storage the Sentinel-2 products before opening them.
 
 .. warning::
-      The EOSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
+      The EOSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unzipping of the products before
       opening them with the EOSafeStore.
 
 

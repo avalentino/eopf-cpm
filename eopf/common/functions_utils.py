@@ -21,6 +21,7 @@ Utility functions iteration, dict search etc
 """
 
 import ast
+import copy
 import json
 import os.path
 import re
@@ -28,10 +29,13 @@ import threading
 import zlib
 from contextlib import contextmanager
 from enum import Flag
+from hashlib import md5
+from json import dumps
 from queue import Queue
 from typing import (
     Any,
     Callable,
+    Dict,
     Generator,
     Iterable,
     Iterator,
@@ -76,14 +80,14 @@ def not_none(obj: Optional[T]) -> T:
 
 def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
     """
-    Recursively go throuth the dict to expand the env vars in it
+    Recursively go through the dict to expand the env vars in it
     Parameters
     ----------
     indict
 
     Returns
     -------
-    resolvec env var dict
+    resolved env var dict
 
     """
     out_dict = {}
@@ -228,6 +232,13 @@ def compute_crc(data: Any, digits: int = 8) -> str:
     all_values = "".join(flatten_values(data))
     crc_value = zlib.crc32(all_values.encode("utf-8"))
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
+
+
+def compute_dict_crc(attrs_dict: Dict[str, Any], nb_digits: int = 3) -> str:
+    attrs = copy.deepcopy(attrs_dict)
+    # processing history is removed as it changes during conversion
+    _ = attrs.pop("processing_history", None)
+    return md5(dumps(attrs, sort_keys=True).encode(), usedforsecurity=False).hexdigest()[0:nb_digits].upper()
 
 
 class SafeAstEvaluator(ast.NodeVisitor):
@@ -397,7 +408,7 @@ FlagLike = TypeVar("FlagLike", bound=Flag)
 
 def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
     """
-    Parse a fladLike expression to the corresponding flagLike
+    Parse a FlagLike expression to the corresponding flagLike
 
     "PAUSED | STUCK_SPILL" -> TestFlags.PAUSED | TestFlags.STUCK_SPILL
 
@@ -515,7 +526,9 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
     raise ExceptionWithExitCode("Unexpected behaviour")
 
 
-def catch_and_raise(custom_exception: Type[ExceptionWithExitCode]) -> Callable[[...], Any]:
+def catch_and_raise(
+    custom_exception: Type[ExceptionWithExitCode],
+) -> Callable[[...], Any]:
     """
     Decorator to catch an exception and re-brand it
     Parameters

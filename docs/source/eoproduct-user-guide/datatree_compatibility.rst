@@ -383,7 +383,7 @@ Loading a Zarr EOProduct as DataTree
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 It is possible to load a Zarr EOProduct as DataTree. For sure you will not have the EOProduct capabilities such
-as shortnames and specific scale and mask mecanism. It will still do the standard xarray scaling and masking.
+as shortnames and specific scale and mask mechanism. It will still do the standard xarray scaling and masking.
 
 .. jupyter-execute::
 

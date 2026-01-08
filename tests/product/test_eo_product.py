@@ -335,11 +335,11 @@ def test_get_getattr(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
-    assert product.get_default_file_name_no_extension() == "S02MSIL1C_20210101T010101_0000_B128_T38E"
+    assert product.get_default_file_name_no_extension() == "S02MSIL1C_20210101T010101_0000_B128_T5EB"
     assert not product.get_default_file_name_no_extension().endswith("_")
-    assert product.get_default_file_name_no_extension(mission_specific="T248").endswith("_T248")
-    product.mission_specific = "T248"
-    assert product.get_default_file_name_no_extension().endswith("_T248")
+    assert product.get_default_file_name_no_extension(mission_specific="T5EB").endswith("_T5EB")
+    product.mission_specific = "T5EB"
+    assert product.get_default_file_name_no_extension().endswith("_T5EB")
 
 
 @pytest.mark.unit

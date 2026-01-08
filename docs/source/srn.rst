@@ -71,9 +71,9 @@ Product related:
     - replace of STAC processing:expression with processing:lineage
 
 
-Dask iprovements:
+Dask improvements:
 
-- fix dask_gateway dependecy
+- fix dask_gateway dependency
 
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.

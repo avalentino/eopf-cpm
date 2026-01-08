@@ -19,6 +19,7 @@ Utilities for processor implementation
 
 
 """
+
 import ast
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -130,7 +131,7 @@ class EORechunkingUnit(EOProcessingUnit):
 
     def rechunk_product(self, prod: DataType, chunks: Dict[str, int]) -> None:
         """
-        Rechunk a whole procut by iterating through variables
+        Rechunk a whole product by iterating through variables
         Parameters
         ----------
         prod : product to rechunk
@@ -202,7 +203,7 @@ class EOConstantUnit(EOProcessingUnit):
             path to the variable in the eoproduct
 
         variable_name: str
-            name of he variable
+            name of the variable
 
         shape: Tuple[int,...]
             shape of the new variable

@@ -208,7 +208,14 @@ class EOProduct(EOGroup):
             other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-            exclude_paths=["root['stac_discovery']['id']", "root['processing_history']"],
+            ignore_string_type_changes=True,
+            ignore_numeric_type_changes=True,
+            exclude_paths=[
+                "root['processing_history']",
+                "root['']",
+                "root['stac_discovery']['properties']['processing:version']",
+                "root['stac_discovery']['id']",
+            ],
         ):  # True when DeepDiff returns not empty dict
             return False
 

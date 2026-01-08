@@ -24,7 +24,7 @@ from collections import namedtuple
 from typing import TYPE_CHECKING, Any, Optional, Union
 
 from eopf.common import date_utils
-from eopf.common.functions_utils import compute_crc
+from eopf.common.functions_utils import compute_dict_crc
 from eopf.exceptions import StoreMissingAttr
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -161,7 +161,7 @@ def get_product_id(
         raise StoreMissingAttr(
             "Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC",
         )
-    crc = compute_crc(attributes_dict, digits=3)
+    crc = compute_dict_crc(attributes_dict)
     if mission_specific is not None:
         mission_specific = f"_{mission_specific}"
     else:

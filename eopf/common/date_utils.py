@@ -32,7 +32,7 @@ import pytz
 
 def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     """
-    Extracr a datetime.datetime from an UTC formatted string
+    Extract a datetime.datetime from a UTC formatted string
     Parameters
     ----------
     utcstr
@@ -123,7 +123,7 @@ def get_julianday_as_double(datet: datetime.datetime) -> float:
 
     Returns
     -------
-    julien day in float
+    julian day in float
     """
     year = datet.year
     month = datet.month
@@ -183,14 +183,14 @@ def get_average_julian_day(ptimestartutc: str, ptimestoputc: str) -> float:
 
 def get_date_yyyymmdd_from_tm(datet: datetime.datetime) -> str:
     """
-    get yyyymmdd formatted str from a datettime
+    get yyyymmdd formatted str from a datetime
     Parameters
     ----------
     datet
 
     Returns
     -------
-    str formatted yyymmdd
+    str formatted yyyymmdd
     """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
     return "{:04d}{:02d}{:02d}".format(datet.year, datet.month, datet.day)
@@ -198,7 +198,7 @@ def get_date_yyyymmdd_from_tm(datet: datetime.datetime) -> str:
 
 def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
     """
-    get yyyymmddthhmmss formatted str from a datettime
+    get yyyymmddthhmmss formatted str from a datetime
     Parameters
     ----------
     datet
@@ -220,7 +220,7 @@ def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
 
 def get_date_hhmmss_from_tm(datet: datetime.datetime) -> str:
     """
-    get hhmmss formatted str from a datettime
+    get hhmmss formatted str from a datetime
     Parameters
     ----------
     datet
@@ -277,7 +277,6 @@ def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
         return int(date.timestamp() * 1000000)  # microseconds
 
     if isinstance(date, str):
-
         start = pd.to_datetime(datetime.datetime.fromtimestamp(0, tz=pytz.UTC))
         try:
             end = pd.to_datetime(date)

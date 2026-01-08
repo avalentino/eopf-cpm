@@ -15,9 +15,10 @@
 """
 breakpoint.py
 
-Breakpoin data exporter implementation
+Breakpoint data exporter implementation
 
 """
+
 import logging
 import os
 from functools import wraps

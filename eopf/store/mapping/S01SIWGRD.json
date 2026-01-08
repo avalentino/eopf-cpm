@@ -1053,7 +1053,7 @@
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "count"
+                        "degree"
                     ]
                 }
             }
@@ -1098,7 +1098,7 @@
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "count"
+                        "degree"
                     ]
                 }
             }

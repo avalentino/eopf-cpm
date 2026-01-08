@@ -1031,7 +1031,7 @@
                         "long_name": "polynomial to convert from slant range to ground range",
                         "units": "m",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "azimuth_time degree"
                     },
                     "dimensions": [
                         "azimuth_time",
@@ -1076,7 +1076,7 @@
                         "long_name": "polynomial to convert from ground range to slant range",
                         "units": "m",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "azimuth_time degree"
                     },
                     "dimensions": [
                         "azimuth_time",

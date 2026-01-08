@@ -332,6 +332,7 @@ The inspection definition :
 
     import json
     import os
+    from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
     my_checklist_file = os.path.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_checklist.json'))
     with open(my_checklist_file,"w") as f:
         json.dump({"identifier": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",

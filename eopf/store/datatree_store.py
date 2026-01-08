@@ -119,7 +119,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             raise EOStoreInvalidPathError(f"The url: {url} does not exist.")
 
         super().__init__(url, *args, **kwargs)
-        self._futures_list: list[Future | FutureLike] = []
+        self._futures_list: list[Future[Any] | FutureLike] = []
         self._xarray_read_kwargs: dict[str, Any] = self._get_default_xarray_read_kwargs()
         self._xarray_write_kwargs: dict[str, Any] = self._get_default_xarray_write_kwargs()
         self.LOGGER = EOLogging().get_logger("eopf.store.datatree")

@@ -65,9 +65,6 @@ def pytest_addoption(parser):
     parser.addoption(
         "--s3", action="store_true", default=False, help="run real s3 tests",
     )
-    parser.addoption(
-        "--ci", action="store_true", default=False, help="run tests only possible on CI",
-    )
 
 
 def pytest_configure(config):
@@ -78,17 +75,10 @@ def pytest_configure(config):
 
 def pytest_collection_modifyitems(config, items):
     s3_opt = config.getoption("--s3")
-    ci_opt = config.getoption("--ci")
-    if s3_opt and ci_opt:
-        # options given: do not skip  tests
-        return
     skip_s3 = pytest.mark.skip(reason="need --s3 option to run")
-    skip_ci = pytest.mark.skip(reason="need --ci option to run")
     for item in items:
         if "real_s3" in item.keywords and not s3_opt:
             item.add_marker(skip_s3)
-        if "only_ci" in item.keywords and not ci_opt:
-            item.add_marker(skip_ci)
 
 
 # ----------------------------------#

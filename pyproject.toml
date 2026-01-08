@@ -123,6 +123,7 @@ notebook = [
 # Please insert new dependencies respecting the order.
 doc = [
     "GitPython >= 3, <4", # deps-sec
+    "urllib3 >= 2.6.3", # deps-sec
     "breathe >=4, <5",
     "eopf[cluster-plugin]",
     "eopf[notebook]",

@@ -227,8 +227,8 @@
         },
         {
             "target_path": "coords:tie_point:pressure_level",
-            "source_path": "tie_meteo.nc:tie_pressure_levels",
-            "accessor_id": "netcdf-dimension",
+            "source_path": "tie_meteo.nc:reference_pressure_level",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "pressure_level"

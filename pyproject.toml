@@ -22,6 +22,7 @@ classifiers = [
 requires-python = ">=3.11"
 dependencies = [
     "setuptools >=78.1.1", # deps-sec
+    "urllib3 >= 2.6.3", # deps-sec
     "pydantic >=2.5.0",
     "numcodecs == 0.15.1", # asgard
     "Jinja2 ==3.1.6",
@@ -127,7 +128,6 @@ notebook = [
 # Please insert new dependencies respecting the order.
 doc = [
     "GitPython >= 3.1.41", # deps-sec
-    "urllib3 >= 2.6.3", # deps-sec
     "breathe == 4.35.0",
     "eopf[cluster-plugin]",
     "eopf[notebook]",

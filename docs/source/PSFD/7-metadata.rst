@@ -284,7 +284,7 @@ satellite data, a single time stamp is not sufficient to describe the
 acquisition process, so this field is required to be set to the middle
 of **start_datetime** and **end_datetime**.
 
-The metadata item should contain creation and optionnaly update
+The metadata item should contain creation and optionally update
 timestamps, named **created** and **updated**.
 
 All time information fields must be formatted according to the ISO8601
@@ -363,7 +363,7 @@ level as **stac_discovery** in the EOPF product.
 Both the **other_metadata** and the **stac_discovery** are stored
 as ZARR attributes in JSON format.
 
-The other_metadata element **eopf_category** is recommanded to differentiate
+The other_metadata element **eopf_category** is recommended to differentiate
 EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer".
 If it is not provided, the EOPF-CPM considers an EOProduct by default.
 
@@ -661,8 +661,8 @@ be included when the processor relies on EOPF-CPM.
 
 To maximise compatibility with different platforms and software, the JSON object should only
 have values of type string, array of strings and/or sub-objects with the same restrictions.
-The time value should be the string representaton of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
-For the facility value, it is recommended specifying the organistion name followed by a dash and the facility, e.g. "ESA-ESRIN".
+The time value should be the string representation of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
+For the facility value, it is recommended specifying the organisation name followed by a dash and the facility, e.g. "ESA-ESRIN".
 
 Figure 7‑1-3 defines the JSON schema of the **processing history entry**, further mentioned as PHE_Type.
 
@@ -737,7 +737,7 @@ Figure 7‑1-5 presents the json schema of the **processing history level**, fur
     }
    }
 
-Figure 7‑1-6 depics a PHL example.
+Figure 7‑1-6 depicts a PHL example.
 
 .. code-block:: json
 
@@ -774,7 +774,7 @@ Figure 7‑1-6 depics a PHL example.
 
 
 The processing history levels are defined in the top-level JSON object of the processing history.
-The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel-2 spefic level names, such as
+The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel-2 specific level names, such as
 "Level-1B Product", are valid. Moreover, the levels are ordered in ascending manner, i.e. from the oldest
 to the newest level, according to the PHE times.
 

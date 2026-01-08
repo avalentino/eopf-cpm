@@ -450,6 +450,13 @@ class ToProcessingHistoryS01(ToProcessingHistory):
         return PROCESSING_HISTORY_UNKNOWN_MARKER
 
 
+class ToProcessingHistoryS01L0(ToProcessingHistoryS01):
+    """Extract processing history from legacy S01 products"""
+
+    name = "to_processing_history_s01l0"
+    _safe_namespace = "s0"
+
+
 class ToProcessingHistoryS03(ToProcessingHistory):
     """Extract processing history from legacy S03 products"""
 

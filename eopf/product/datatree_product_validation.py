@@ -153,7 +153,7 @@ OPTIONAL_VARIABLE_ATTRS = (
 #     add_offset, valid_min,
 #     valid_max, fill_value, coordinates, dimensions
 
-# ---------- Validation for top-level attributes in an EOPRoduct
+# ---------- Validation for top-level attributes in an EOProduct
 
 # * STAC metadata:
 #   - Generic validation:
@@ -254,7 +254,7 @@ def check_eoproduct_groups(
     logger: Optional[Logger],
 ) -> None:
     """
-    Check if the product groups contains the mandatory and allowed optionan and nothing else
+    Check if the product groups contains the mandatory and allowed optional and nothing else
     Parameters
     ----------
     product
@@ -978,7 +978,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     model.attrs = new_attrs
 
     if model.variables is not None:
-        for k, vv in model.variables.items():
+        for _, vv in model.variables.items():
             new_attrs = {}
             if vv.attrs is None:
                 return model

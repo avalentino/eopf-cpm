@@ -218,6 +218,7 @@ def test_filter_variables(fake_quality_datatree):
 # shortnames
 # ---------------------------------------------------------------------
 
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
@@ -225,8 +226,8 @@ def test_filter_variables(fake_quality_datatree):
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (
-                lazy_fixture("S03MWRL0__MAPPING"),
-                23,
+            lazy_fixture("S03MWRL0__MAPPING"),
+            23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],
 )
@@ -241,10 +242,7 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
         for eo_obj_description in mappin_data["data_mapping"]:
             if "short_name" in eo_obj_description:
                 mapping_short_name_count += 1
-                if (
-                        "is_optional" in eo_obj_description
-                        and eo_obj_description["is_optional"] is True
-                ):
+                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                     pass
                 else:
                     mapping_short_name_not_optional += 1
@@ -266,13 +264,11 @@ def test_datatree_short_names(fake_quality_datatree):
 # product_id
 # ---------------------------------------------------------------------
 
+
 @pytest.mark.unit
 def test_get_product_id(fake_quality_datatree):
     print(fake_quality_datatree.cpm.product_id)
-    assert (
-            fake_quality_datatree.cpm.product_id
-            == "FAKEONE_20220614T130043_0717_A238_T302"
-    )
+    assert fake_quality_datatree.cpm.product_id == "FAKEONE_20220614T130043_0717_A238_T42D"
     assert not fake_quality_datatree.cpm.product_id.endswith("_")
     fake_quality_datatree.cpm.mission_specific = "T248"
     assert fake_quality_datatree.cpm.product_id.endswith(

@@ -15,7 +15,7 @@
 """
 breakpoint.py
 
-Breakpoin data exporter implementation
+Breakpoint data exporter implementation
 
 """
 

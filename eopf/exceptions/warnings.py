@@ -15,7 +15,7 @@
 """
 warnings.py
 
-CPm warnings definitions
+CPM warnings definitions
 """
 
 
@@ -75,7 +75,7 @@ class ScalingWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
 
 
-class EODataTreeStoreWarning(Warning):
+class EOZarrStoreWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
 
 

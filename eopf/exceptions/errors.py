@@ -70,7 +70,12 @@ class RecoverableException(ExceptionWithExitCode):
 
     """
 
-    def __init__(self, *args: Any, context: Any = None, policy: Optional[BaseRecoveryPolicy] = None) -> None:
+    def __init__(
+        self,
+        *args: Any,
+        context: Any = None,
+        policy: Optional[BaseRecoveryPolicy] = None,
+    ) -> None:
         """
         Constructor
         Parameters
@@ -553,3 +558,16 @@ class ProcessingHistoryInvalidEntry(ProcessingHistoryError):
 
 class MergingError(ExceptionWithExitCode):
     """Base Exception gfor all merging tool errors"""
+
+
+########################
+# Mapping Manager Exceptions
+########################
+
+
+class MappingManagerError(ExceptionWithExitCode):
+    """Base Exception for MappingManager"""
+
+
+class MappingManagerPreProcessingError(ExceptionWithExitCode):
+    """When preprocessing required by a mapping can not be carried"""

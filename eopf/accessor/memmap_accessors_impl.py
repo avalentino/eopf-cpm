@@ -202,7 +202,7 @@ class MultipleFileMemMap:
 
     def load_buffer_infos(self) -> None:
         """
-        Loop accross packet to build the buffer infos to read the file
+        Loop across packet to build the buffer infos to read the file
 
         Returns
         -------
@@ -278,7 +278,7 @@ class MultipleFileMemMap:
 
         output type has special trigger:
         - var_bytearray : will get all the data as bits type starting from offset to the end of each packet
-        - bytearray : same as var_bytearray but this time don't extract all but to the given lenght
+        - bytearray : same as var_bytearray but this time don't extract all but to the given length
         - s_'type' : extract a single element formatted as 'type' from each packet using the params
         - Any other type : extract the data using the params given
 
@@ -721,7 +721,7 @@ class MemMap(MultipleFileMemMap):
 
 class FixedMemMap(MultipleFileMemMap):
     """
-    Speicalized multiple file memap for data with fixed lenght packets
+    Specialized multiple file memmap for data with fixed length packets
 
     """
 

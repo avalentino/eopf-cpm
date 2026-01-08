@@ -581,7 +581,7 @@ def check_coherent_dimension_container(
     logger: Optional[Logger],
 ) -> None:
     """
-    Chack that the dimensions of the container are coherent together
+    Check that the dimensions of the container are coherent together
 
     Parameters
     ----------

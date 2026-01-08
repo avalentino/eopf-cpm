@@ -32,7 +32,7 @@ Input data
 If one wants to start from a legacy or non-eoproduct (eoproduct is eopf-cpm homogeneous formatted product based on Xarray DataTree) data, one has to
 provide two kinds of inputs in eopf-cpm:
 
-* **The legacy (SAFE) data:** european format of a product provided by one of the Sentinel-1, 2 or 3 missions. Once provided in input of eopf-cpm,
+* **The legacy (SAFE) data:** European format of a product provided by one of the Sentinel-1, 2 or 3 missions. Once provided in input of eopf-cpm,
   this format is converted to an Xarray DataTree valid against EOProduct constraints
 * **Mapping models:** these json files are the link between the legacy/old format and the new one for EOPF DataTree product: it mainly allows to do the mapping between
   variables of the old product and variables of the new one.

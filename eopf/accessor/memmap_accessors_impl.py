@@ -202,7 +202,7 @@ class MultipleFileMemMap:
 
     def load_buffer_infos(self) -> None:
         """
-        Loop accross packet to build the buffer infos to read the file
+        Loop across packet to build the buffer infos to read the file
 
         Returns
         -------
@@ -278,7 +278,7 @@ class MultipleFileMemMap:
 
         output type has special trigger:
         - var_bytearray : will get all the data as bits type starting from offset to the end of each packet
-        - bytearray : same as var_bytearray but this time don't extract all but to the given lenght
+        - bytearray : same as var_bytearray but this time don't extract all but to the given length
         - s_'type' : extract a single element formatted as 'type' from each packet using the params
         - Any other type : extract the data using the params given
 
@@ -583,7 +583,7 @@ class MultipleFileMemMap:
                 if output_type == "float":
                     self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                         int(
-                            np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift,  # type: ignore # noqa
+                            np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift,
                         ).to_bytes(
                             count_byte,
                             "big",
@@ -595,7 +595,7 @@ class MultipleFileMemMap:
                 elif output_type == "double":
                     self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                         int(
-                            np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift,  # type: ignore # noqa
+                            np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift,
                         ).to_bytes(
                             count_byte,
                             "big",
@@ -607,7 +607,7 @@ class MultipleFileMemMap:
                 elif output_type == "uint64":
                     self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                         int(
-                            np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift,  # type: ignore # noqa
+                            np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift,
                         ).to_bytes(
                             count_byte,
                             "big",
@@ -648,13 +648,13 @@ class MultipleFileMemMap:
 
         """
         if output_type == "float":
-            arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")  # type: ignore
+            arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")
         elif output_type == "double":
-            arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")  # type: ignore
+            arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")
             if shift:
                 raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
         elif output_type == "uint64":
-            arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])  # type: ignore
+            arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])
             if shift:
                 raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
         else:
@@ -721,7 +721,7 @@ class MemMap(MultipleFileMemMap):
 
 class FixedMemMap(MultipleFileMemMap):
     """
-    Speicalized multiple file memap for data with fixed lenght packets
+    Specialized multiple file memmap for data with fixed length packets
 
     """
 

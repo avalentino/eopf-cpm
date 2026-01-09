@@ -26,7 +26,7 @@ from typing import Any, Hashable, Optional
 from xarray import DataTree
 
 from eopf.common import date_utils
-from eopf.common.functions_utils import compute_crc
+from eopf.common.functions_utils import compute_dict_crc
 from eopf.exceptions import InvalidProductError
 
 
@@ -99,6 +99,7 @@ def get_product_id(
     attributes_dict["stac_discovery"] = attributes_dict["stac_discovery"].copy()
     # We remove id as it is the default file name no extension
     attributes_dict["stac_discovery"].pop("id", None)
+    attributes_dict.pop("processing_history", None)
     properties = _get_properties_for_product_id(attributes_dict)
 
     # get the product type
@@ -130,7 +131,7 @@ def get_product_id(
         raise InvalidProductError(
             "Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC",
         )
-    crc = compute_crc(attributes_dict, digits=3)
+    crc = compute_dict_crc(attributes_dict)
     if mission_specific is not None:
         mission_specific = f"_{mission_specific}"
     else:

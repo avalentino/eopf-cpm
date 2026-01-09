@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
 class AutoGCPlugin(WorkerPlugin):
     """
-    Dask worker plugin to automaticcaly garbage collect at end of processing
+    Dask worker plugin to automatically garbage collect at end of processing
     """
 
     def transition(

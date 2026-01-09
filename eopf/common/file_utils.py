@@ -26,7 +26,7 @@ import re
 from collections.abc import Hashable
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
-from typing import Any, MutableMapping, Optional, Self, Tuple, Union, cast, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, MutableMapping, Optional, Self, Tuple, Union, cast
 
 import fsspec
 import s3fs
@@ -37,7 +37,7 @@ from fsspec.implementations.reference import ReferenceFileSystem
 from eopf.exceptions import JSONParsingError
 
 if TYPE_CHECKING:
-    from eopf.store.datatree_store import ZarrStoreLike
+    from eopf.common.types import ZarrStoreLike
 
 PROTOCOL_MARK = "://"
 
@@ -52,13 +52,13 @@ class AnyPath:
     """
 
     def __init__(
-            self,
-            url: str,
-            *,
-            parent: Self | None = None,
-            trim_archive_component: bool = True,
-            auto_open_archives: bool = True,
-            **kwargs: dict[str, Any],
+        self,
+        url: str,
+        *,
+        parent: Self | None = None,
+        trim_archive_component: bool = True,
+        auto_open_archives: bool = True,
+        **kwargs: dict[str, Any],
     ):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
@@ -136,10 +136,10 @@ class AnyPath:
         return prefix_size, protocol, protocol_length, protocol_list
 
     def _init_fs_and_path(
-            self,
-            path: str,
-            protocol: str,
-            **kwargs: dict[str, Any],
+        self,
+        path: str,
+        protocol: str,
+        **kwargs: dict[str, Any],
     ) -> None:
         if protocol == "s3":
             if "key" not in kwargs:
@@ -247,10 +247,10 @@ class AnyPath:
 
         # automatically detect zip filename and add a zip filesystem to it if it is not a zip fs already
         if (
-                self.protocol != "zip"
-                and self._auto_open_archives
-                and self._path.endswith(".zip")
-                and self._fs.isfile(self._path)
+            self.protocol != "zip"
+            and self._auto_open_archives
+            and self._path.endswith(".zip")
+            and self._fs.isfile(self._path)
         ):
             source_fs = self._fs
             source_url = self._path
@@ -631,7 +631,7 @@ class AnyPath:
 
     def get(self, recursive: bool = False) -> Self:
         """
-        Copy files to local storage (if needed) and return a Local Anypath Posix path
+        Copy files to local storage (if needed) and return a Local AnyPath Posix path
         Will unzip files also
         :param recursive: Recursively copy directory content
         :return: Path to local files
@@ -658,17 +658,35 @@ class AnyPath:
 
     def to_zarr_store(self) -> "ZarrStoreLike":
         """
-        Convert this path object to a zarr.storage.FSStore encapsulated in LRU store to optimize S3 access
-        """
-        from eopf.store.datatree_store import zarr_v3
-        if not zarr_v3():
-            # FSStore is zarr V2 only
-            from zarr.storage import FSStore
-            return FSStore(self._path, fs=self._fs)
-        else:
-            from zarr.storage import FsspecStore
+        Convert this path object to a Zarr store.
 
-            return FsspecStore(self._path, fs=self._fs)
+        Returns a store suitable for Zarr v2 and v3.
+        Local paths → LocalStore
+        fsspec mappers / remote FS → FsspecStore
+        Kerchunk references → mapping-compatible
+        """
+        from eopf.common.type_utils import zarr_v3
+
+        if not zarr_v3():
+            # Zarr v2 → FSStore for all cases
+            from zarr.storage import FSStore  # type: ignore[attr-defined,unused-ignore]
+
+            return FSStore(self._path, fs=self._fs)
+
+        # Zarr v3
+        from zarr.storage import FsspecStore, LocalStore  # type: ignore[attr-defined,unused-ignore]
+
+        # Local filesystem → LocalStore
+        is_local = getattr(self._fs, "protocol", None) in ("file", "local") or isinstance(
+            self._fs,
+            fsspec.implementations.local.LocalFileSystem,
+        )
+        if is_local:
+            return LocalStore(self._path)
+
+        # Otherwise (S3, remote FS, Kerchunk) → FsspecStore
+        # Pass self._fs to preserve all credentials / options
+        return FsspecStore(path=self._path, fs=self._fs)
 
     @classmethod
     def cast(cls, url: Any, **kwargs: dict[str, Any]) -> Self:
@@ -702,10 +720,10 @@ class AnyPath:
         obj = self.cast(other)
 
         return (
-                self._path == obj._path
-                and self._fs == obj._fs
-                and self._original_url == obj._original_url
-                and self._parent == obj._parent
+            self._path == obj._path
+            and self._fs == obj._fs
+            and self._original_url == obj._original_url
+            and self._parent == obj._parent
         )
 
     def __hash__(self) -> int:

@@ -29,3 +29,7 @@ NONE_Array: DataArray = DataArray(name="None")
 def is_None_Array(ar: DataArray) -> bool:
     """DataArray used as replacement for None"""
     return ar.name == "None"
+
+
+def is_attrs_only(da: DataArray) -> bool:
+    return da.equals(DataArray(attrs=da.attrs))

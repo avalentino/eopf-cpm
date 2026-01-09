@@ -29,15 +29,28 @@ import zlib
 from collections.abc import Hashable
 from contextlib import contextmanager
 from enum import Flag
+from hashlib import md5
+from json import dumps
 from queue import Queue
-from typing import Any, Callable, Generator, Iterable, Iterator, Literal, Mapping, Optional, Sized, Type, TypeVar
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Generator,
+    Iterable,
+    Iterator,
+    Literal,
+    Mapping,
+    Optional,
+    Sized,
+    Type,
+    TypeVar,
+)
 
 import cloudpickle
 
 from eopf import AnyPath
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
-
-T = TypeVar("T")
 
 
 def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
@@ -50,6 +63,9 @@ def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
             out_list.append(nested_apply(t, func))
         return out_list
     return func(nested_dict)
+
+
+T = TypeVar("T")
 
 
 def not_none(obj: Optional[T]) -> T:
@@ -65,14 +81,14 @@ def not_none(obj: Optional[T]) -> T:
 
 def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
     """
-    Recursively go throuth the dict to expand the env vars in it
+    Recursively go through the dict to expand the env vars in it
     Parameters
     ----------
     indict
 
     Returns
     -------
-    resolvec env var dict
+    resolved env var dict
 
     """
     out_dict = {}
@@ -219,6 +235,10 @@ def compute_crc(data: Any, digits: int = 8) -> str:
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
 
 
+def compute_dict_crc(attrs_dict: Dict[Hashable, Any], nb_digits: int = 3) -> str:
+    return md5(dumps(attrs_dict, sort_keys=True).encode(), usedforsecurity=False).hexdigest()[0:nb_digits].upper()
+
+
 class SafeAstEvaluator(ast.NodeVisitor):
     """
     Safe evaluator for security reason we can't let an eval() to be freely done
@@ -228,8 +248,6 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.Expression,
         ast.BinOp,
         ast.UnaryOp,
-        ast.Num,
-        ast.Str,
         ast.Name,
         ast.Load,
         ast.List,
@@ -277,6 +295,15 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.In,
         ast.NotIn,
     }
+    if not hasattr(ast, "Num"):
+        SAFE_NODES.add(ast.Constant)
+    else:
+        SAFE_NODES.add(ast.Num)
+        SAFE_NODES.add(ast.Str)
+        SAFE_NODES.add(ast.Bytes)
+        SAFE_NODES.add(ast.NameConstant)
+        SAFE_NODES.add(ast.Ellipsis)
+
     SAFE_OPERATORS = {
         ast.Add,
         ast.Sub,
@@ -386,7 +413,7 @@ FlagLike = TypeVar("FlagLike", bound=Flag)
 
 def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
     """
-    Parse a fladLike expression to the corresponding flagLike
+    Parse a FlagLike expression to the corresponding flagLike
 
     "PAUSED | STUCK_SPILL" -> TestFlags.PAUSED | TestFlags.STUCK_SPILL
 
@@ -504,7 +531,9 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
     raise ExceptionWithExitCode("Unexpected behaviour")
 
 
-def catch_and_raise(custom_exception: Type[ExceptionWithExitCode]) -> Callable[[...], Any]:
+def catch_and_raise(
+    custom_exception: Type[ExceptionWithExitCode],
+) -> Callable[[...], Any]:
     """
     Decorator to catch an exception and re-brand it
     Parameters

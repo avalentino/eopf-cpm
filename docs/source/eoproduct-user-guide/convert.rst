@@ -60,6 +60,13 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
    the converted product to a custom name it will have to provide a target_path with supported extensions; Otherwise, the conversion will
    name the output product and place it under the target_path.
 
+.. note::
+
+   With the exception of Sentinel 1 and Sentinel 2 L0 products, the conversion is done entirely via EOPF-CPM; no need for
+   external dependencies. Nevertheless, for the aforementioned product types one needs to install the L0 Processor
+   `L0 Processor <https://gitlab.eopf.copernicus.eu/L0/l0>`__ together with EOPF-CPM. The version L0 Processor should
+   be greater than 1.4.2 or at least commit a2ca54c5755de61fe401a09f112a69c1c2f98fde.
+
 .. jupyter-execute::
 
     import os

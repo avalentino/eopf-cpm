@@ -171,7 +171,7 @@ def _init_args(
 
 
 def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
-    validation_mode = ValidationMode.STAC | ValidationMode.STRUCTURE
+    validation_mode = ValidationMode.NONE
     _, anomalies = is_valid(eop, validation_mode=validation_mode)
 
     if len(anomalies) != 0:

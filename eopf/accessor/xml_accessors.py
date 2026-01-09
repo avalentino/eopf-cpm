@@ -16,7 +16,7 @@
 """
 xml_accessors.py
 
-XML acessors implementations
+XML accessors implementations
 
 """
 
@@ -40,7 +40,7 @@ from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions import MissingConfigurationParameterError, XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
@@ -254,7 +254,11 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
         self._source_order = kwargs.get("source_order", self._source_order)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        ndarray = nd_xml_elem.to_ndarray(
+            decode_function,
+            self._target_type["name"],
+            self._target_type["default_value"],
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"No values found for {key} in {self.urls}")
         return DataArray(data=ndarray)
@@ -337,7 +341,11 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         self._target_type = kwargs.get("target_type", self._target_type)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        ndarray = nd_xml_elem.to_ndarray(
+            decode_function,
+            self._target_type["name"],
+            self._target_type["default_value"],
+        )
         if len(ndarray.shape) == 0:
             raise KeyError(f"No values found for {key} in {self.urls}")
         ndarray = ndarray[0]
@@ -653,7 +661,9 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
         return DataArray(data=data)
 
     @staticmethod
-    def _xml_values_list_to_numpy_list(values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
+    def _xml_values_list_to_numpy_list(
+        values_elem: lxml.etree._Element,
+    ) -> np.ndarray[Any, Any]:
         array = []
         try:
             for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
@@ -1122,7 +1132,7 @@ class XMLManifestAccessor(EOAccessor):
         attributes_dict: dict
             dictionary containing metadata
         stac_only: bool
-            Alays apply stac_mapper, don't test for formatter regex
+            Always apply stac_mapper, don't test for formatter regex
 
         Returns
         ----------
@@ -1297,7 +1307,10 @@ class XMLManifestAccessor(EOAccessor):
             # If formatter is not defined, just read xpath and return data
             if formatter_name is None or formatter is None:
                 return self._get_single_xml_data(xpath)
-            if formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
+            if formatter_name in [
+                ToProcessingHistoryS03.name,
+                ToProcessingHistoryS01.name,
+            ]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
@@ -1406,7 +1419,7 @@ class PatternWriter:
         url: AnyPath
             url of the written file
         templates_path: str
-            path to the pattenr folder
+            path to the pattern folder
         template_name: str
             name of the pattern file used (in the pattern folder)
 

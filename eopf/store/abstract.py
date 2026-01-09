@@ -65,7 +65,7 @@ class EOAbstractDataTreeStore(ABC):
     EXTENSION = ""
 
     sep: str = "/"
-    # attrs used for conveting form zarr to safe
+    # attrs used for converting form zarr to safe
     _reconversion_attrs: Any = None
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -185,10 +185,10 @@ class EOAbstractDataTreeStore(ABC):
     def close(self, cancel_flush: bool = False) -> None:
         """
         Close the store
-        cancel_flush: cancel any ongoing operations, used on case of crash on dak for example to cancel the futures
+        cancel_flush: cancel any ongoing operations, used on case of crash on dask for example to cancel the futures
         """
         if hasattr(self, "_status"):
-            # errors might araise before the initialisation
+            # errors might arise before the initialisation
             # thus we need to check for the _status existence
             self._status = StorageStatus.CLOSE
 

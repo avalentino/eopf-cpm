@@ -129,7 +129,7 @@ class Graph:
 
         Returns
         -------
-        True if yes, Flase if not
+        True if yes, False if not
         """
         # Colors to mark the status of each vertex during DFS
         WHITE = 0  # Not visited
@@ -426,7 +426,7 @@ class EOProcessorWorkFlow:
 
         # Instance EOQCProcessor
         if eoqc is not None:
-            self._logger.debug("Instanciating EOQCProcessor")
+            self._logger.debug("Instantiating EOQCProcessor")
             _eoqc_processor: EOQCProcessor = EOQCProcessor(
                 config_folders=cast("List[AnyPath | str]", eoqc.config_folders),
                 parameters=eoqc.parameters,
@@ -538,7 +538,10 @@ class EOProcessorWorkFlow:
             available_store_instances.clear()
             try:
                 # Close the store, cancel if failures detected
-                self._close_store_instances(store_instances, cancel_flush=len(self._error_policy_handler.errors) != 0)
+                self._close_store_instances(
+                    store_instances,
+                    cancel_flush=len(self._error_policy_handler.errors) != 0,
+                )
             except Exception as e:
                 self._error_policy_handler.handle(e)
             self._error_policy_handler.finalize()
@@ -554,7 +557,10 @@ class EOProcessorWorkFlow:
             cluster_state = self._dask_monitor.check()
             if (
                 EOConfiguration().triggering__dask_monitor__cancel
-                and parse_flag_expr(EOConfiguration().triggering__dask_monitor__cancel_state, ClusterState)
+                and parse_flag_expr(
+                    EOConfiguration().triggering__dask_monitor__cancel_state,
+                    ClusterState,
+                )
                 == cluster_state
             ):
                 self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")

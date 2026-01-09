@@ -18,8 +18,8 @@ import pytest
 from pytest_lazyfixture import lazy_fixture
 
 from eopf import convert
-from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import zarr_v3
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.datatree_safe import EODataTreeSafeStore
 from eopf.store.datatree_store import EODataTreeStore
@@ -38,22 +38,22 @@ from tests.data_retrieval import (
     ],
 )
 def test_convert(
-    input_path: str,
-    glob_pattern,
-    OUTPUT_DIR: str,
+        input_path: str,
+        glob_pattern,
+        OUTPUT_DIR: str,
 ):
     convert(input_path, os.path.join(OUTPUT_DIR, "convert"))
     products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert")).glob(glob_pattern)
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1
-    #products[0].rm(recursive=True)
+    # products[0].rm(recursive=True)
 
 
 @pytest.mark.unit
 @pytest.mark.real_s3
 def test_convert_s3(
-    OUTPUT_DIR: str,
+        OUTPUT_DIR: str,
 ):
     input_path = AnyPath(
         f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
@@ -78,8 +78,8 @@ def test_convert_s3(
     ],
 )
 def test_create_already_exists(
-    input_path: str,
-    OUTPUT_DIR: str,
+        input_path: str,
+        OUTPUT_DIR: str,
 ):
     read_store = EODataTreeSafeStore(input_path)
     read_store.open()
@@ -93,6 +93,10 @@ def test_create_already_exists(
     assert product.exists() is True
     write_store = EODataTreeStore(OUTPUT_DIR)
     write_store.open(mode="w-")
-    with pytest.raises(EOStoreProductAlreadyExistsError):
-        write_store.write("sample_product", eop)
+    if zarr_v3():
+        with pytest.raises(FileExistsError):
+            write_store.write("sample_product", eop)
+    else:
+        with pytest.raises(EOStoreProductAlreadyExistsError):
+            write_store.write("sample_product", eop)
     product.rm(recursive=True)

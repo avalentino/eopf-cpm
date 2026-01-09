@@ -33,7 +33,7 @@ import yaml
 
 from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.functions_utils import expand_env_var_in_dict
-from eopf.common.type_utils import Singleton
+from eopf.common.types import Singleton
 from eopf.exceptions.errors import InvalidConfigurationError, MissingConfigurationParameterError
 
 

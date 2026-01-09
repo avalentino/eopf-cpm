@@ -162,9 +162,9 @@ Let's try to understand the purpose of each of these attributes:
 
 Other attributes that can be defined in the JSON mapping files are:
 
-- **init_function:** Initializing class to initialise your eoproduct or eocontainer before mapping execution.
-  This function shall implement the EOSafeInit class functions. It will receive the attributes dict and other infos
-  usefully to initialize the structure.
+- **init_function:** Initialize class to initialise your eoproduct or eocontainer before mapping execution.
+  This function shall implement the EOSafeInit class functions. It will receive the attributes dict and other info
+  useful to initialize the structure.
 
   .. code-block:: json
 
@@ -175,9 +175,9 @@ Other attributes that can be defined in the JSON mapping files are:
        }
     }
 
-- **finalize_function:** Finalizing class to finalize your eoproduct or eocontainer.
+- **finalize_function:** Finalize class to finalize your eoproduct or eocontainer.
   This function shall implement the EOSafeFinalize class functions. It will receive the eoproduct/eocontainer
-  after the init_function (if any) and after the mapping execution. Usefull to compute some elements that can not be
+  after the init_function (if any) and after the mapping execution. Useful to compute some elements that can not be
   retrieved using the mappings.
 
   .. code-block:: json

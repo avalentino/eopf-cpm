@@ -111,7 +111,7 @@ class EOQCFactory:
     @classmethod
     def get_eoqc_available(cls) -> dict[str, Type[EOQC]]:
         """
-        Get the dict of the available eoqc registrered in the factory
+        Get the dict of the available eoqc registered in the factory
         Returns
         -------
         the dict[name, EOQC] of registered factory

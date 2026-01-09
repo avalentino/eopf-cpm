@@ -35,15 +35,15 @@ from eopf.exceptions.errors import (
 @pytest.fixture
 def dask_local(OUTPUT_DIR):
     with DaskContext(
-        cluster_type=ClusterType.LOCAL,
-        cluster_config={
-            "memory_limit": "1GiB",
-            "n_workers": 2,
-            "threads_per_worker": 1,
-            "processes": True,
-        },
-        client_config={"timeout": "320s"},
-        performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
+            cluster_type=ClusterType.LOCAL,
+            cluster_config={
+                "memory_limit": "1GiB",
+                "n_workers": 2,
+                "threads_per_worker": 1,
+                "processes": True,
+            },
+            client_config={"timeout": "320s"},
+            performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
     ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
@@ -58,15 +58,15 @@ def test_nominal(dask_local):
 @pytest.mark.unit
 def test_performance_report(OUTPUT_DIR):
     with DaskContext(
-        cluster_type=ClusterType.LOCAL,
-        cluster_config={
-            "memory_limit": "1GiB",
-            "n_workers": 2,
-            "threads_per_worker": 1,
-            "processes": True,
-        },
-        client_config={"timeout": "320s"},
-        performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
+            cluster_type=ClusterType.LOCAL,
+            cluster_config={
+                "memory_limit": "1GiB",
+                "n_workers": 2,
+                "threads_per_worker": 1,
+                "processes": True,
+            },
+            client_config={"timeout": "320s"},
+            performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
     ) as ctx:
         print(f"DASK Context : {ctx}")
         # some dask computation
@@ -77,7 +77,6 @@ def test_performance_report(OUTPUT_DIR):
     (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
 
 
-@pytest.mark.unit
 @pytest.mark.only_ci
 def test_gateway():
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
@@ -85,19 +84,19 @@ def test_gateway():
     if dask_gateway_address is None or jupyterhub_api_token is None:
         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
     with DaskContext(
-        cluster_type=ClusterType.GATEWAY,
-        cluster_config={
-            "address": dask_gateway_address,
-            "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-            "worker_memory": 2,
-            "n_workers": 1,
-            "connect_timeout": 60,
-            "wait_for_workers": True,
-            "wait_timeout": 120,
-            "wait_raises": True,
-        },
-        client_config={"timeout": "320s"},
+            cluster_type=ClusterType.GATEWAY,
+            cluster_config={
+                "address": dask_gateway_address,
+                "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+                "worker_memory": 2,
+                "n_workers": 1,
+                "connect_timeout": 60,
+                "wait_for_workers": True,
+                "wait_timeout": 120,
+                "wait_raises": True,
+            },
+            client_config={"timeout": "320s"},
     ) as ctx:
         print(f"DASK Context : {ctx}")
 
@@ -209,55 +208,55 @@ def test_gateway_mock():
     with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
         with mock.patch("dask_gateway.Gateway", return_value=mock_gateway):
             with mock.patch(
-                "eopf.dask_utils.dask_helpers.get_distributed_client",
-                return_value=client,
+                    "eopf.dask_utils.dask_helpers.get_distributed_client",
+                    return_value=client,
             ):
                 with DaskContext(
-                    cluster_type=ClusterType.GATEWAY,
-                    cluster_config={
-                        "address": "dummy_address",
-                        "auth": {"type": "jupyterhub", "api_token": "dummy_token"},
-                        "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-                        "worker_memory": 4,
-                        "n_workers": 4,
-                        "connect_timeout": 60,
-                    },
-                    client_config={"timeout": "320s"},
+                        cluster_type=ClusterType.GATEWAY,
+                        cluster_config={
+                            "address": "dummy_address",
+                            "auth": {"type": "jupyterhub", "api_token": "dummy_token"},
+                            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+                            "worker_memory": 4,
+                            "n_workers": 4,
+                            "connect_timeout": 60,
+                        },
+                        client_config={"timeout": "320s"},
                 ) as ctx:
                     print(f"DASK Context : {ctx}")
 
                 with pytest.raises(DaskClusterNotFound):
                     with DaskContext(
-                        cluster_type=ClusterType.GATEWAY,
-                        cluster_config={
-                            "address": "dummy_address",
-                            "reuse_cluster": "dummy_address",
-                        },
-                        client_config={"timeout": "320s"},
+                            cluster_type=ClusterType.GATEWAY,
+                            cluster_config={
+                                "address": "dummy_address",
+                                "reuse_cluster": "dummy_address",
+                            },
+                            client_config={"timeout": "320s"},
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
 
                 with pytest.raises(DaskClusterTimeout):
                     with DaskContext(
-                        cluster_type=ClusterType.GATEWAY,
-                        cluster_config={
-                            "address": "dummy_address",
-                            "connect_timeout": 1,
-                        },
-                        client_config={"timeout": "320s"},
+                            cluster_type=ClusterType.GATEWAY,
+                            cluster_config={
+                                "address": "dummy_address",
+                                "connect_timeout": 1,
+                            },
+                            client_config={"timeout": "320s"},
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
 
                 with pytest.raises(DaskClusterTimeout):
                     with DaskContext(
-                        cluster_type=ClusterType.GATEWAY,
-                        cluster_config={
-                            "address": "dummy_address",
-                            "wait_for_workers": True,
-                            "wait_timeout": 1,
-                            "n_workers": 400,
-                        },
-                        client_config={"timeout": "320s"},
+                            cluster_type=ClusterType.GATEWAY,
+                            cluster_config={
+                                "address": "dummy_address",
+                                "wait_for_workers": True,
+                                "wait_timeout": 1,
+                                "n_workers": 400,
+                            },
+                            client_config={"timeout": "320s"},
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
 

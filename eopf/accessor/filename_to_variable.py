@@ -28,7 +28,7 @@ from xarray import DataArray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common.constants import OpeningMode
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions.errors import AccessorInvalidRequestError
 
 

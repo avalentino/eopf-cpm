@@ -4,12 +4,13 @@
 EOQC User guide
 ##################################
 
-The EOQC Processor is responsible of the Online Quality Checks of the products.
-It will execute a series of checks to validate the quality and provide a report containing the results of each
-check along with the global status and other info.
+The EOQC Processor is responsible of the Quality Control of the output products.
+It executes series of checks to verify the quality and provide a report containing the results of each
+check along with the global quality status and related information.
 
-In this user guide, you will find detailed descriptions and
-examples that describe how to use the EOQC Processor, how to define checklist and how to write additional checks.
+In this user guide, one can find detailed descriptions and
+examples that describe how to use the EOQC Processor, how to define check list and
+how to write additional checks.
 
 .. toctree::
    :maxdepth: 2

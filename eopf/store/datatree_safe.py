@@ -94,7 +94,7 @@ COORDS_WITH_NAMESPACE_PATTERN = rf"^{COORDS_TAG}(\w+){TARGET_PATH_SEPARATOR}(\w+
 COORDS_WITHOUT_NAMESPACE_PATTERN = rf"^{COORDS_TAG}(\w+)$"
 DEFAULT_COORDS_NAMESPACE = "global"
 EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
-ATTRS_TARGET_PATH_PATTERN = rf"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+\./]+)$"
+ATTRS_TARGET_PATH_PATTERN = rf"^{ATTRS_TAG}([\w\./]+){TARGET_PATH_SEPARATOR}([\w+\./]+)$"
 DEFAULT_ATTRS_TARGET = "/"
 ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
 DICT_PATH_DELIMITER = "/"
@@ -341,7 +341,6 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         self._data_map: dict[str, Any] = {}
         self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: []}
         self._root: Optional[DataTree] = None
-        self._eov_kwargs: dict[str, Any] = {}
         self._accessors_cache: dict[int, EOAccessor] = {}
         self._accessors_data_cache: dict[int, Union[DataArray | Dataset]] = {}
         self._eo_init_function: Optional[EODataTreeSafeInit] = None
@@ -961,42 +960,42 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         EOAbstractDataTreeStore
         """
         super().open(mode=mode, **kwargs)
-        if self._mode == "r":
-            if not self.url.exists():
-                raise FileNotFoundError("{self.url} does not exist")
-
-            if not self.guess_can_read(self.url):
-                raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
-
-            # in order read the product we need the mapping
-            self._mapping, _ = self._mapping_manager.parse_mapping(self.url)
-
-            if self._mapping is None:
-                raise MappingMissingError(f"No mapping found for url : {self.url}")
-
-            # get EOVariable kwargs
-            if "eov_kwargs" in kwargs:
-                self._eov_kwargs = kwargs.pop("eov_kwargs", {})
-
-            try:
-                # handle special cases where you need to do additional stuff such as s3 files handling etc
-                self._handle_special_cases(mode)
-
-                # Extract internal data structures
-                if self._mapping is not None:
-                    for eo_obj_description in self._mapping["data_mapping"]:
-                        self._extract_internal_data_structure(eo_obj_description)
-                # detect external accessor to load
-                self._detect_external_accessors()
-                # Detect init and finalize functions
-                self._detect_init_function()
-                self._detect_finalize_function()
-
-            except Exception as err:
-                raise StoreOpenFailure(f"{err}") from err
-
-        else:
+        if self._mode != "r":
             raise StoreInvalidMode(f"EOSafeStore does not support mode: {self._mode}")
+        if not self.url.exists():
+            raise FileNotFoundError("{self.url} does not exist")
+
+        if not self.guess_can_read(self.url):
+            raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
+
+        # in order read the product we need the mapping
+        self._mapping, _, new_url = self._mapping_manager.parse_mapping(self.url)
+
+        if new_url is not None:
+            # mapping might require some pre-processing to be done on the input products
+            # to avoid modifying the input pre-processing operations will carry the necessary changes
+            # in a temporary directory, constructed from the original input
+            self._url = new_url
+
+        if self._mapping is None:
+            raise MappingMissingError(f"No mapping found for url : {self.url}")
+
+        try:
+            # handle special cases where you need to do additional stuff such as s3 files handling etc
+            self._handle_special_cases(mode)
+
+            # Extract internal data structures
+            if self._mapping is not None:
+                for eo_obj_description in self._mapping["data_mapping"]:
+                    self._extract_internal_data_structure(eo_obj_description)
+            # detect external accessor to load
+            self._detect_external_accessors()
+            # Detect init and finalize functions
+            self._detect_init_function()
+            self._detect_finalize_function()
+
+        except Exception as err:
+            raise StoreOpenFailure(f"{err}") from err
 
         return self
 
@@ -1561,7 +1560,6 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
             super().close(cancel_flush=cancel_flush)
             self._is_loaded = False
             self._mapping = {}
-            self._eov_kwargs = {}
             self._attrs_map = {}
             self._data_map = {}
             self._coords_dict = {}

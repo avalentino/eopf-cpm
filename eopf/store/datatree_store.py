@@ -24,6 +24,7 @@ from collections.abc import Hashable
 from copy import copy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, Self, Sequence, Union
 
+import numcodecs.blosc
 import xarray as xr
 import yaml
 from dask.delayed import Delayed
@@ -35,7 +36,8 @@ from zarr.errors import ContainsGroupError
 from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.type_utils import get_blosc_codec_v2_or_v3
+from eopf.common.type_utils import get_blosc_codec, zarr_v3
+from eopf.common.types import ZarrFormat
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions.errors import EOStoreInvalidPathError, EOStoreProductAlreadyExistsError, StoreLoadFailure
@@ -45,7 +47,7 @@ from eopf.store.store_factory import EOStoreFactory
 
 EOConfiguration().register_requested_parameter(
     "zarr__format",
-    default_value=2,
+    default_value=3,
     description="Set the zarr version to use",
 )
 
@@ -54,11 +56,6 @@ ZARR_PRODUCT_FORMAT = "zarr"
 DEFAULT_COMPRESSION_ALGORITHM = "zstd"
 DEFAULT_COMPRESSION_LEVEL = 3
 DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
-DEFAULT_COMPRESSOR = get_blosc_codec_v2_or_v3(
-    cname=DEFAULT_COMPRESSION_ALGORITHM,
-    clevel=DEFAULT_COMPRESSION_LEVEL,
-    shuffle=DEFAULT_SHUFFLE,
-)
 
 
 def compressor_cstr(loader: Any, node: Any) -> Blosc:
@@ -66,7 +63,8 @@ def compressor_cstr(loader: Any, node: Any) -> Blosc:
     data = loader.construct_mapping(node, deep=True)
 
     # now construct a Blosc from the YAML data
-    return get_blosc_codec_v2_or_v3(
+    return get_blosc_codec(
+        zarr_format=data.get("zarr_format", int(EOConfiguration().zarr__format)),
         cname=data.get("cname", DEFAULT_COMPRESSION_ALGORITHM),
         clevel=data.get("clevel", DEFAULT_COMPRESSION_LEVEL),
         shuffle=data.get("shuffle", DEFAULT_SHUFFLE),
@@ -75,19 +73,28 @@ def compressor_cstr(loader: Any, node: Any) -> Blosc:
 
 def compressor_repr(dumper: Any, obj: Any) -> Any:
     # convert back to YAML as a mapping
-    return dumper.represent_mapping(
-        "!ZarrCompressor",
-        {
-            "cname": obj.cname,
-            "clevel": obj.clevel,
-            "shuffle": obj.shuffle,
-            "blocksize": obj.blocksize,
-        },
-    )
+    mapping: dict[str, Any] = {}
+
+    # Zarr v2 attributes
+    for attr in ("cname", "clevel", "shuffle", "blocksize"):
+        if hasattr(obj, attr):
+            mapping[attr] = getattr(obj, attr)
+
+    # Zarr v3 attributes
+    if hasattr(obj, "codec_name"):
+        mapping["codec_name"] = obj.codec_name
+    if hasattr(obj, "codec_config"):
+        mapping.update(obj.codec_config)
+
+    return dumper.represent_mapping("!ZarrCompressor", mapping)
 
 
 yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
-yaml.Dumper.add_representer(Blosc, compressor_repr)
+yaml.SafeDumper.add_representer(numcodecs.blosc.Blosc, compressor_repr)
+if zarr_v3():
+    from zarr.codecs import Blosc as BloscV3
+
+    yaml.SafeDumper.add_representer(BloscV3, compressor_repr)
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -100,10 +107,10 @@ class EODataTreeStore(EOAbstractDataTreeStore):
     EXTENSION = ".zarr"
 
     def __init__(
-            self,
-            url: str | AnyPath,
-            *args: Any,
-            **kwargs: dict[str, Any],
+        self,
+        url: str | AnyPath,
+        *args: Any,
+        **kwargs: dict[str, Any],
     ) -> None:
         """
         Initializes the XarrayStore
@@ -127,7 +134,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             raise EOStoreInvalidPathError(f"The url: {url} does not exist.")
 
         super().__init__(url, *args, **kwargs)
-        self._futures_list: list[Future | FutureLike] = []
+        self._futures_list: list[Future[Any] | FutureLike] = []
         self._xarray_read_kwargs: dict[str, Any] = self._get_default_xarray_read_kwargs()
         self._xarray_write_kwargs: dict[str, Any] = self._get_default_xarray_write_kwargs()
         self.LOGGER = EOLogging().get_logger("eopf.store.datatree")
@@ -157,7 +164,11 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         }
 
     @classmethod
-    def _get_default_xarray_encoding_kwargs(cls, dtree: Union[DataTree, DataArray]) -> dict[Hashable, Any]:
+    def _get_default_xarray_encoding_kwargs(
+        cls,
+        dtree: Union[DataTree, DataArray],
+        zarr_format: ZarrFormat,
+    ) -> dict[Hashable, Any]:
         """
         Returns an encoding dict suitable for xarray.to_zarr().
 
@@ -172,6 +183,12 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         DataTree.to_zarr() requires:
             encoding = { "path/to/group": {"varname": {...}, ...}, ... }
         """
+        default_compressor = get_blosc_codec(
+            zarr_format=zarr_format,
+            cname=DEFAULT_COMPRESSION_ALGORITHM,
+            clevel=DEFAULT_COMPRESSION_LEVEL,
+            shuffle=DEFAULT_SHUFFLE,
+        )
         # ---------------------------------------------------------------
         # CASE 1 — DataArray encoding
         # ---------------------------------------------------------------
@@ -180,7 +197,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
                 raise ValueError("DataArray must have a .name to build encoding.")
             return {
                 dtree.name: {
-                    "compressor": DEFAULT_COMPRESSOR,
+                    "compressor": default_compressor,
                     # optionally: "dtype": str(dtree.dtype), "chunks": ...
                 },
             }
@@ -191,10 +208,10 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             encoding: dict[Hashable, Any] = {}
             # root-level variables (dtree.data_vars)
             if dtree.data_vars:
-                encoding[dtree.path] = {var_name: {"compressor": DEFAULT_COMPRESSOR} for var_name in dtree.data_vars}
+                encoding[dtree.path] = {var_name: {"compressor": default_compressor} for var_name in dtree.data_vars}
             # children groups
             for child_name, child in dtree.children.items():
-                child_enc = cls._get_default_xarray_encoding_kwargs(child)
+                child_enc = cls._get_default_xarray_encoding_kwargs(child, zarr_format=zarr_format)
                 encoding.update(child_enc)
             return encoding
 
@@ -220,9 +237,9 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         ]
 
     def open(
-            self,
-            mode: OpeningMode = "r",
-            **kwargs: Any,
+        self,
+        mode: OpeningMode = "r",
+        **kwargs: Any,
     ) -> Self:
         """
         Opens the store
@@ -385,7 +402,12 @@ class EODataTreeStore(EOAbstractDataTreeStore):
         used_write_kwargs = copy(self._xarray_write_kwargs)
         try:
             zarr_store = group_fspath.to_zarr_store()
-            used_write_kwargs.setdefault("encoding", self._get_default_xarray_encoding_kwargs(value))
+            used_write_kwargs.setdefault(
+                "encoding",
+                self._get_default_xarray_encoding_kwargs(value, zarr_format=used_write_kwargs["zarr_format"]),
+            )
+            self._logger.info("used_write_kwargs")
+            self._logger.info(used_write_kwargs)
 
             wrt_res = value.to_zarr(store=zarr_store, **used_write_kwargs)
             if isinstance(wrt_res, Delayed) or not used_write_kwargs["compute"]:

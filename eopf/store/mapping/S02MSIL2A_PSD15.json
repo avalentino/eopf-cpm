@@ -399,7 +399,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -430,7 +430,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -461,7 +461,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -492,7 +492,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -523,7 +523,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -554,7 +554,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -585,7 +585,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -616,7 +616,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -647,7 +647,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -678,7 +678,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -709,7 +709,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -740,7 +740,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -770,7 +770,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -801,7 +801,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -831,7 +831,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -862,7 +862,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -893,7 +893,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -924,7 +924,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -955,7 +955,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -986,7 +986,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1017,7 +1017,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1048,7 +1048,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1079,7 +1079,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1110,7 +1110,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1141,7 +1141,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1172,7 +1172,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1202,7 +1202,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1233,7 +1233,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1263,7 +1263,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1293,7 +1293,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1324,7 +1324,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1355,7 +1355,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1386,7 +1386,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "dimensions": [
                     "y",
@@ -1417,7 +1417,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "mask_and_scale": {
                     "valid_min": 0,
@@ -1446,7 +1446,7 @@
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "mask_and_scale": {
                     "valid_min": 0,
@@ -1968,7 +1968,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -2006,7 +2006,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -2044,7 +2044,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -2082,7 +2082,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -2120,7 +2120,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -2158,7 +2158,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -2196,7 +2196,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -2234,7 +2234,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -2272,7 +2272,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -2310,7 +2310,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -2348,7 +2348,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -2386,7 +2386,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -2424,7 +2424,7 @@
                     "x"
                 ],
                 "sub_array": {
-                    "dim_0": 0
+                    "band": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },

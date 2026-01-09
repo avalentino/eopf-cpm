@@ -34,7 +34,7 @@ from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccesso
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,

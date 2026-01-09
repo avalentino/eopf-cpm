@@ -36,7 +36,7 @@ from eopf.product.conveniences import get_product_id
 def general_treatment(key: str, values_key: list[Any]) -> Any | None:
     """
     Get merged output from a list a values
-    - if all values arer the same, return this
+    - if all values are the same, return this
     - if values are numbers: mean of the values
     - if values are dates: mean of the date
     - if other: no merge

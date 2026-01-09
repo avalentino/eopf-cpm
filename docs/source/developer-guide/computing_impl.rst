@@ -642,7 +642,7 @@ See :ref:`tasktables` for more details on how to build your tasktable.
 The main request language is the CQL2-json. See this module for an implementation used in reference system : https://github.com/RS-PYTHON/pygeofilter
 
 For each mode implemented in Class.MODES for a processor a dedicated tasktable should be provided. The default implementation of `MyNewProcessor.get_tasktable_description(mode)` is getting the file
-`<MyNewProcessorPyFileFolder>/taskables/<camel_to_snake(PROCESSOR_NAME)>_<mode>.json` but you are free to implement your own versionof this accessor if needed.
+`<MyNewProcessorPyFileFolder>/taskables/<camel_to_snake(PROCESSOR_NAME)>_<mode>.json` but you are free to implement your own version of this accessor if needed.
 
 For example for the NOMINAL mode of the L0 processor you should provide this file : `L0_module/taskables/L0_NOMINAL.json`
 

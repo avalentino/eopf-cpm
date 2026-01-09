@@ -36,7 +36,8 @@ from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import FILL_VALUE, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
-from eopf.common.type_utils import Chunk
+from eopf.common.type_utils import zarr_v3
+from eopf.common.types import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorError,
@@ -238,7 +239,14 @@ class EONetCDFAccessor(EOAccessor):
 
                 return self._open_with_netcdf4py(mode, **kwargs)
 
-            zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
+            if zarr_v3():
+                zarr_path_obj = AnyPath(
+                    "reference://",
+                    parent=self.url,
+                    **{"fo": zarr_compatible_data, "asynchronous": True},
+                )
+            else:
+                zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
             zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
             zarr_store_r.open(mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs)
         return zarr_store_r

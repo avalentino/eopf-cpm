@@ -24,7 +24,7 @@ mostly used in kerchunk for netcdf parsing
 """
 
 import pathlib
-from typing import Any, Iterator, MutableMapping, Optional
+from typing import Any, Iterator, MutableMapping, Optional, TYPE_CHECKING
 
 import netCDF4 as nc
 import zarr
@@ -35,15 +35,19 @@ from xarray import DataArray
 from eopf import EOLogging
 from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
+from eopf.common.dtree_utils import is_attrs_only
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import Chunk, convert_to_native_python_type, get_blosc_codec_v2_or_v3
-from eopf.common.type_utils import ZarrStoreLike
+from eopf.common.type_utils import convert_to_native_python_type, get_blosc_codec, zarr_v3
+from eopf.common.types import Chunk, ZarrFormat
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions import AccessorNotOpenError
 
 ZARR_FORMAT = 2
+
+if TYPE_CHECKING:
+    from eopf.common.types import ZarrStoreLike
 
 
 class EOZarrAccessor(EOAccessor):
@@ -67,6 +71,7 @@ class EOZarrAccessor(EOAccessor):
 
     Examples
     --------
+    >>> storage_options = {}
     >>> zarr_store = EOZarrAccessor(AnyPath("zip::s3://eopf_store/S3A_OL_1_EFR___LN1_O_NT_002.zarr",**storage_options))
 
     Notes
@@ -82,21 +87,20 @@ class EOZarrAccessor(EOAccessor):
     default_alg = "zstd"
     default_comp = 3
     default_shuffle = 2
-    DEFAULT_COMPRESSOR = get_blosc_codec_v2_or_v3(cname=default_alg, clevel=default_comp, shuffle=default_shuffle)
 
     # docstr-coverage: inherited
-    def __init__(self, url: str | AnyPath | ZarrStoreLike, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, url: "str | AnyPath | ZarrStoreLike", *args: Any, **kwargs: Any) -> None:
         # recover the original url to be used with netCDF store if needed
         self._original_url = url
         self._scale_apply = True
         self._mask_apply = True
-        self._root: Optional[zarr.Group | zarr.Array[Any]] = None
-        self._zstore: Optional[ZarrStoreLike] = None
+        self._root: Optional[Any] = None
+        self._zstore: Optional["ZarrStoreLike"] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._delayed_writing: bool = True
-        self._futures_list: list[Future | FutureLike] = []
-        self._zarr_kwargs: dict[str, Any] = {}
-        self._dask_kwargs: dict[str, Any] = {}
+        self._futures_list: list[Future[Any] | FutureLike] = []
+        self._open_kwargs: dict[str, Any] = {}
+        self._xarray_kwargs: dict[str, Any] = {}
         self._waiting_attrs: dict[str, Any] = {}
 
         if isinstance(url, (str, AnyPath)):
@@ -105,24 +109,19 @@ class EOZarrAccessor(EOAccessor):
         else:
             self._zstore = url
             super().__init__("", *args, **kwargs)
-        if not hasattr(self._zstore, "__getitem__"):
-            raise RuntimeError(
-                "EOZarrAccessor requires a mapping-style Zarr v2 store "
-                "(FSStore/FsspecStore). Zarr v3 stores are not supported."
-            )
 
     def open(
-            self,
-            mode: OpeningMode = "r",
-            chunk_sizes: Optional[Chunk] = None,
-            *,
-            consolidated: bool = True,
-            delayed_writing: bool = True,
-            zarr_kwargs: Optional[dict[str, Any]] = None,
-            dask_kwargs: Optional[dict[str, Any]] = None,
-            scale_apply: bool = True,
-            mask_apply: bool = True,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode = "r",
+        chunk_sizes: Optional[Chunk] = None,
+        *,
+        consolidated: bool = True,
+        delayed_writing: bool = True,
+        open_kwargs: Optional[dict[str, Any]] = None,
+        dask_kwargs: Optional[dict[str, Any]] = None,
+        scale_apply: bool = True,
+        mask_apply: bool = True,
+        **kwargs: Any,
     ) -> "EOZarrAccessor":
         """Open the file in the given mode
 
@@ -134,13 +133,13 @@ class EOZarrAccessor(EOAccessor):
         mask_apply
             Apply or not the mask
         chunk_sizes
-        mode: str, optional
+        mode: OpeningMode
             mode to open the store
         consolidated: bool
             in reading mode, indicate if consolidate metadata file should be use or not
         delayed_writing: bool
             writing should be made when closing or when setting an item
-        zarr_kwargs: dict
+        open_kwargs: dict
             kwargs for zarr library
         dask_kwargs: dict
             kwargs for dask
@@ -155,16 +154,21 @@ class EOZarrAccessor(EOAccessor):
         # dask can take specific kwargs (and probably zarr too).
 
         # set dask kwargs
-        self._dask_kwargs = self._set_dask_kwargs(**kwargs)
+        self._xarray_kwargs = self._set_xarray_kwargs(**kwargs)
 
         # set zarr kwargs
-        if zarr_kwargs is None:
-            self._zarr_kwargs = {}
+        if open_kwargs is None:
+            self._open_kwargs = {}
         else:
-            self._zarr_kwargs = dict(zarr_kwargs)
+            self._open_kwargs = dict(open_kwargs)
 
+        is_kerchunk = getattr(self._zstore, "protocol", None) == "reference"
         # get default zarr format
-        self._zarr_kwargs.setdefault("zarr_format", ZARR_FORMAT)
+        if zarr_v3():
+            if not is_kerchunk:
+                self._open_kwargs.setdefault("zarr_format", ZARR_FORMAT)
+            else:
+                self._open_kwargs["zarr_format"] = 2
 
         self._delayed_writing = delayed_writing
         # ~ self._zarr_kwargs.update(**kwargs)
@@ -178,19 +182,25 @@ class EOZarrAccessor(EOAccessor):
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not found")
 
-        # call zarr.open_group which does not support reading with a chunk parameters
-        if self._mode == "r" and consolidated:
-            self._root = zarr.open_consolidated(
-                store=self._zstore,
-                mode=self._mode,
-                zarr_format=self._zarr_kwargs.get("zarr_format", ZARR_FORMAT),
-            )
+        # ---------------------------
+        # Open root
+        # ---------------------------
+        if is_kerchunk:
+            # Kerchunk only supports Zarr v2
+            self._root = zarr.open_consolidated(store=self._zstore, mode="r", **self._open_kwargs)
+        elif self._mode == "r" and consolidated:
+            self._root = zarr.open_consolidated(store=self._zstore, mode=self._mode)
         else:
-            self._root = zarr.open(store=self._zstore, mode=self._mode, **self._zarr_kwargs)
+            self._root = zarr.open(store=self._zstore, mode=self._mode, **self._open_kwargs)
 
         return self
 
-    def _set_dask_kwargs(self, dask_kwargs: Optional[dict[str, Any]] = None, **kwargs: Any) -> dict[str, Any]:
+    def _set_xarray_kwargs(
+        self,
+        xarray_kwargs: Optional[dict[str, Any]] = None,
+        zarr_format: ZarrFormat = 2,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
         """Set dask kwargs based on given dask kwargs and other kwargs
 
         library specifics parameters :
@@ -198,7 +208,7 @@ class EOZarrAccessor(EOAccessor):
 
         Parameters
         ----------
-        dask_kwargs: dict
+        xarray_kwargs: dict
             kwargs for dask
         **kwargs: Any
             extra kwargs of open on library used.
@@ -207,22 +217,34 @@ class EOZarrAccessor(EOAccessor):
         ----------
         dict[str, Any]
         """
-        if dask_kwargs is None:
-            dask_kwargs = {}
+        if xarray_kwargs is None:
+            xarray_kwargs = {}
 
         if self._mode not in ["r", "r+"]:
-            dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
-            dask_kwargs.setdefault("compute", False)
-            dask_kwargs.setdefault("overwrite", True)
+            xarray_kwargs.setdefault(
+                "compressor",
+                get_blosc_codec(
+                    zarr_format=zarr_format,
+                    cname=EOZarrAccessor.default_alg,
+                    clevel=EOZarrAccessor.default_comp,
+                    shuffle=EOZarrAccessor.default_shuffle,
+                ),
+            )
+            xarray_kwargs.setdefault("compute", False)
+            xarray_kwargs.setdefault("overwrite", True)
             if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
                 compressor_alg = kwargs.pop("dask_compression", self.default_alg)
                 compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
                 compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
-                custom_compressor = get_blosc_codec_v2_or_v3(cname=compressor_alg, clevel=compressor_level,
-                                                             shuffle=compressor_shuffle)
-                dask_kwargs["compressor"] = custom_compressor
+                custom_compressor = get_blosc_codec(
+                    zarr_format=zarr_format,
+                    cname=compressor_alg,
+                    clevel=compressor_level,
+                    shuffle=compressor_shuffle,
+                )
+                xarray_kwargs["compressor"] = custom_compressor
 
-        return dask_kwargs
+        return xarray_kwargs
 
     def _compute(self) -> None:
         if len(self._futures_list) > 0:
@@ -239,6 +261,7 @@ class EOZarrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def close(self) -> None:
         self.check_is_opened()
+
         root = not_none(self._root)
         self._compute()
 
@@ -255,14 +278,14 @@ class EOZarrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
-        if self._root is not None and isinstance(self._root[path], zarr.Group):  # type: ignore
+        if self._root is not None and isinstance(self._root[path], zarr.Group):
             return True
         return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
-        if self._root is not None and isinstance(self._root[path], zarr.Array):  # type: ignore
+        if self._root is not None and isinstance(self._root[path], zarr.Array):
             return True
         return False
 
@@ -279,7 +302,7 @@ class EOZarrAccessor(EOAccessor):
 
         """
         self.check_is_opened()
-        root: zarr.Group | zarr.Array[Any] = not_none(self._root)
+        root = not_none(self._root)
         self._logger.debug("Starting write")
         self._compute()
 
@@ -325,8 +348,7 @@ class EOZarrAccessor(EOAccessor):
             return DataArray(attrs=obj.attrs)
 
         # Use dask to read lazily / in parallel (kerchunk-friendly)
-        z_array = zarr.Array(self._zstore, read_only=True, path=key)
-        var_data = da.from_zarr(z_array)
+        var_data = da.from_zarr(obj)
         return DataArray(data=var_data, attrs=obj.attrs)
 
     def __setitem__(self, key: str, value: "DataArray") -> None:
@@ -343,12 +365,10 @@ class EOZarrAccessor(EOAccessor):
         """
 
         self.check_is_opened()
-        root = not_none(self._root)
-
         if not isinstance(value, DataArray):
             raise TypeError("Only DataArray accepted")
-
-        if value.size == 0:
+        root: Any = not_none(self._root)
+        if is_attrs_only(value):
             root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
             if not self._delayed_writing:
@@ -362,16 +382,16 @@ class EOZarrAccessor(EOAccessor):
             # Keep your existing special-case path for graphs that break to_zarr (0-dim/divide-by-zero etc.)
             if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
                 out = value.data.compute()
-                store = (self.url + key).to_zarr_store()
-                zarr_data = zarr.array(
-                    out,
-                    chunks=dask_array.chunksize,
-                    shape=dask_array.shape,
+                # Use create_array for v3 (also works in v2)
+                root.create_array(
+                    name=key,
+                    shape=out.shape,
+                    chunks=out.shape,
+                    dtype=out.dtype,
                     fill_value=fill_value,
-                    zarr_format=ZARR_FORMAT,  # 🔒 force format 2
+                    overwrite=True,
                 )
-                zarr_data.attrs.put(convert_to_native_python_type(value.attrs))
-                zarr.save(store, zarr_data)
+                root[key].attrs.update(convert_to_native_python_type(value.attrs))
             else:
                 self.write_attrs(key, value.attrs)
                 delayed_val = dask_array.to_zarr(
@@ -379,7 +399,7 @@ class EOZarrAccessor(EOAccessor):
                     component=key,
                     fill_value=fill_value,
                     zarr_format=ZARR_FORMAT,  # 🔒 force format 2
-                    **self._dask_kwargs,
+                    **self._xarray_kwargs,
                 )
                 if delayed_val is not None:
                     self._futures_list.extend(dask_helpers.compute(delayed_val))

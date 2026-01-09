@@ -38,7 +38,7 @@ from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -164,10 +164,10 @@ class EORasterIOAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode = "r",
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode = "r",
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         """TBD"""
         super().open(mode=mode, chunk_sizes=chunk_sizes)
@@ -192,9 +192,9 @@ class EORasterIOAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def write_attrs(
-            self,
-            group_path: str,
-            attrs: Optional[MutableMapping[str, Any]] = None,
+        self,
+        group_path: str,
+        attrs: Optional[MutableMapping[str, Any]] = None,
     ) -> None:  # pragma: no cover
         raise NotImplementedError
 
@@ -302,10 +302,10 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
 
     # docstr-coverage: inherited
     def open(
-            self,
-            mode: OpeningMode = "r",
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode = "r",
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EORasterIOAccessorToAttr":
         """TBD"""
         super().open(mode=mode, chunk_sizes=chunk_sizes)
@@ -421,10 +421,10 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         self._stores: List[EORasterIOAccessor] = []
 
     def open(
-            self,
-            mode: OpeningMode = "r",
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode = "r",
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         """
         Open the files
@@ -586,10 +586,10 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         self._dimension_to_fold: int = 0
 
     def open(
-            self,
-            mode: OpeningMode = "r",
-            chunk_sizes: Optional[Chunk] = None,
-            **kwargs: Any,
+        self,
+        mode: OpeningMode = "r",
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)
         try:
@@ -651,9 +651,9 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
         ndarray_shape = list(ndarray.shape)
         folded_shape = (
-                ndarray_shape[: self._dimension_to_fold]
-                + [-1, folded_dimension_size]
-                + ndarray_shape[self._dimension_to_fold + 1:]
+            ndarray_shape[: self._dimension_to_fold]
+            + [-1, folded_dimension_size]
+            + ndarray_shape[self._dimension_to_fold + 1 :]
         )
         reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
 

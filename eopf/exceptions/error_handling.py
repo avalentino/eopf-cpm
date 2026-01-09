@@ -15,7 +15,7 @@
 """
 error_handling.py
 
-Provide an hiogher level error handler to allow errors not to stop the processing
+Provide a higher level error handler to allow errors not to stop the processing
 
 Mostly used in triggering
 

@@ -23,14 +23,13 @@ Numpy etc
 """
 
 import datetime
-from typing import Any, Callable, Literal, Mapping, Optional, Sequence, Union
+from typing import Any, Callable, Optional, Sequence
 
 import numpy as np
 from xarray.namedarray.utils import module_available
 
 from eopf.common import date_utils
-
-ZarrFormat = Literal[2, 3]
+from eopf.common.types import ZarrFormat
 
 
 def zarr_v3() -> bool:
@@ -47,34 +46,43 @@ def ensure_blosc2_available() -> None:
         import blosc2  # noqa: F401
     except ImportError as e:
         raise RuntimeError(
-            "Blosc codec for Zarr v3 requires the 'blosc2' package. "
-            "Install it with: pip install blosc2"
+            "Blosc codec for Zarr v3 requires the 'blosc2' package. Install it with: pip install blosc2",
         ) from e
 
 
-try:
-    # this is V3 only
-    from zarr.storage import StoreLike as ZarrStoreLike
-except ImportError:
-    ZarrStoreLike = Any  # type: ignore[misc, assignment, unused-ignore]
+def get_blosc_codec(*, zarr_format: ZarrFormat, cname: str = "zstd", clevel: int = 5, shuffle: int = 1) -> Any:
+    """
+    Return the correct Blosc codec depending on the target Zarr format.
 
+    Parameters
+    ----------
+    zarr_format : ZarrFormat
+        2 or 3, the Zarr format to write
+    cname : str
+        Compression algorithm name (zstd, lz4, etc.)
+    clevel : int
+        Compression level
+    shuffle : int
+        Shuffle type (0=no, 1=bytes, 2=bit)
 
-def get_blosc_codec_v2_or_v3(
-        *,
-        cname: str = "zstd",
-        clevel: int = 5,
-        shuffle: int = 1,
-) -> Any:
-    if not zarr_v3():
+    Returns
+    -------
+    Blosc codec instance compatible with the chosen Zarr format
+    """
+    if zarr_format == 2:
         from numcodecs import Blosc
 
         return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
 
-    # Zarr v3
-    ensure_blosc2_available()
-    from zarr.codecs import Blosc
+    elif zarr_format == 3:
+        # Ensure blosc2 backend is installed for Zarr v3
+        ensure_blosc2_available()
+        from zarr.codecs import Blosc
 
-    return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
+        return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
+
+    else:
+        raise ValueError(f"Unsupported zarr_format={zarr_format}")
 
 
 def convert_to_native_python_type(obj: Any) -> Any:
@@ -171,47 +179,12 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
 
 
-Chunk = Union[
-    None,
-    int,
-    Literal["auto"],
-    tuple[int, ...],
-    Mapping[Any, int | Literal["auto"] | tuple[int, ...] | None],
-]
-
-
-class Singleton(type):
-    """
-    Singleton pattern holder to use as metaclass
-
-    Can hold multiple singleton in the same
-
-    """
-
-    _instances: dict[Any, Any] = {}
-
-    def __call__(cls, *args: Any, **kwargs: Any) -> Any:
-        if cls not in cls._instances:
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
-        return cls._instances[cls]
-
-    def clear(cls, *, gc_collect: bool = False) -> None:
-        cls._instances.pop(cls, None)
-        if gc_collect:
-            import gc
-
-            gc.collect()
-
-    def is_instantiated(cls) -> bool:
-        return cls in cls._instances
-
-
 def format_bytes(nbytes: int) -> str:
     """Human-readable bytes formatter"""
     if nbytes < 1024:
         return f"{nbytes} B"
-    if nbytes < 1024 ** 2:
+    if nbytes < 1024**2:
         return f"{nbytes / 1024:.1f} KB"
-    if nbytes < 1024 ** 3:
-        return f"{nbytes / 1024 ** 2:.1f} MB"
-    return f"{nbytes / 1024 ** 3:.1f} GB"
+    if nbytes < 1024**3:
+        return f"{nbytes / 1024**2:.1f} MB"
+    return f"{nbytes / 1024**3:.1f} GB"

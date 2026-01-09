@@ -33,7 +33,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.store.abstract import EOAbstractDataTreeStore, StorageStatus
 

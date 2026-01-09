@@ -20,21 +20,22 @@ import numpy as np
 import pyproj
 import pytest
 import xarray
-from xarray import DataArray, Dataset
 from rioxarray.crs import crs_from_user_input
 from rioxarray.raster_array import RasterArray
+from xarray import DataArray, Dataset
 
-from eopf.accessor.rasterio import EORasterIOAccessor, EORasterIOAccessorToAttr
 from eopf.accessor.conveniences import open_accessor
-from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
+from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor, EORasterIOAccessor, EORasterIOAccessorToAttr
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorInvalidRequestError,
-    AccessorNotOpenError, MissingArgumentError,
+    AccessorNotOpenError,
+    MissingArgumentError,
 )
 from tests.data_retrieval import (
-    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
@@ -187,7 +188,6 @@ def test_read_multi_rasters_errors():
 def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
-    OpeningMode.CREATE
     with patch("rioxarray.open_rasterio") as mock_function:
         data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
         coord_a = [1, 2, 4]
@@ -278,7 +278,6 @@ def test_rasterio_to_attr_accessor():
     array = array.assign_coords(dict(spatial_ref=xarray.DataArray(0, attrs=attrs)))
 
     with patch("rioxarray.open_rasterio") as mock_function:
-
         mock_function.return_value = array
 
         accessor = EORasterIOAccessorToAttr("fakepath")

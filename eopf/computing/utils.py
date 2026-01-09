@@ -178,7 +178,7 @@ class EOConstantUnit(EOProcessingUnit):
             path to the variable in the eoproduct
 
         variable_name: str
-            name of he variable
+            name of the variable
 
         shape: Tuple[int,...]
             shape of the new variable

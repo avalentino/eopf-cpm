@@ -29,7 +29,7 @@ SPECIFIC_ATTRS_HANDLERS_DICT = {
 
 def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) -> list[Any] | Any | None:
     """
-    Customized fonction to merge attributes
+    Customized function to merge attributes
 
     Parameters
     ----------

@@ -54,3 +54,8 @@ __all__ = [
     "MultipleFilesMemMapAccessor",
     "EONetCDFDAttrAccessor",
 ]
+
+try:
+    from l0.common.eopf_converters.l0_accessors import L0Accessor  # noqa: F401
+except ImportError:
+    pass

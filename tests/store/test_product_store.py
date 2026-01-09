@@ -69,12 +69,16 @@ def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.fixture
 def zarr_file(OUTPUT_DIR: str):
-    file_name = f"file://{os.path.join(OUTPUT_DIR, _FILES['zarr'])}"
+    file_name = f"{os.path.join(OUTPUT_DIR, _FILES['zarr'])}"
+    any = AnyPath(os.path.join(OUTPUT_DIR, _FILES['zarr']))
+    any.mkdir(exist_ok=True)
+    assert any.exists()
+
     dims = "_ARRAY_DIMENSIONS"
     shn = SHORT_NAME
     eova = ZARR_EOV_ATTRS
 
-    root = zarr.open(file_name, mode="w")
+    root = zarr.open_group(file_name, mode="w")
     root.attrs["top_level"] = True
     root.attrs["other_metadata"] = {"eopf_category": "eoproduct"}
     root.create_group("coordinates")
@@ -144,6 +148,7 @@ def zarr_file(OUTPUT_DIR: str):
         },
     ).to_zarr(store=f"{file_name}/measurements/geo_position/longitude", mode="a")
     zarr.consolidate_metadata(root.store)
+    assert AnyPath(file_name).exists()
     return file_name
 
 
@@ -456,7 +461,7 @@ def test_load_container_from_zarr_2(
 
 
 @pytest.mark.unit
-def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
+def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR):
     # Build custom product
     product = DataTree(name="MY_CUSTOM_PRODUCT")
     product["/measurements/group1"] = DataTree(
@@ -495,9 +500,9 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
     # for key in ref_short_names:
     #     assert SHORT_NAME in product[key].attrs
 
-    assert isinstance(ds.measurements.group1.variable_a, zarr.core.Array)
-    assert isinstance(ds.measurements.group1.group2.variable_b, zarr.core.Array)
-    assert isinstance(ds.measurements.group1.group2.variable_c, zarr.core.Array)
+    assert isinstance(ds["measurements"]["group1"]["variable_a"], zarr.Array)
+    assert isinstance(ds["measurements"]["group1"]["group2"]["variable_b"], zarr.Array)
+    assert isinstance(ds["measurements"]["group1"]["group2"]["variable_c"], zarr.Array)
     st = EODataTreeStore(url=os.path.join(OUTPUT_DIR, out_name)).open(mode="r")
     newt = st.load()
     print(newt)

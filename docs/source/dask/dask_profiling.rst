@@ -95,7 +95,7 @@ Memory usage
 ~~~~~~~~~~~~~
 
 Memory usage is also tied to your code but with a Dask nuance : chunks.
-Indeed since the computation is split accross chunks your code will be likely to treat one chunk at a time.
+Indeed since the computation is split across chunks your code will be likely to treat one chunk at a time.
 
 Thus the work to do is to minimize the memory overhead introduced by your code to compute a chunk. Dask will also
 add a memory overhead that will be discussed later.

@@ -45,7 +45,7 @@ conf.register_requested_parameter(
 
 
 project = "EOPF Core Python Modules"
-copyright = "2025, ESA"
+copyright = "2026, ESA"
 author = "CS GROUP"
 
 # The full version, including alpha/beta/rc tags
@@ -96,7 +96,6 @@ latex_documents = [
     ("index", f"eopf-cpm-{release}.tex", "CPM Documentation", "ESA", "manual"),
 ]
 
-
 # Jupyter notebooks options
 # MyST markdown features
 myst_enable_extensions = ["colon_fence", "dollarmath", "amsmath", "deflist"]
@@ -109,7 +108,6 @@ nb_mime_priority_overrides = [
     ("latex", "application/vnd.jupyter.stderr", 0),
     ("latex", "text/plain", 10),
 ]
-
 
 source_suffix = [".rst", ".md"]
 # Add any paths that contain templates here, relative to this directory.
@@ -218,8 +216,8 @@ release = "3.0.0"
 # More variables
 python_supported_version = sys.version.split(" ")[0]
 python_name_and_supported_version = "python=" + python_supported_version
-python_tested_version = "3.11.4"
-pip_supported_version = "23.3.1"
+python_tested_version = "3.13.3"
+pip_supported_version = "25.3.0"
 supported_cpm_version_for_prototypes = __version__
 
 rst_prolog = """

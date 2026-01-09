@@ -164,7 +164,7 @@ unit test data
 
 unit test data are kept in a private s3 bucket.
 
-However a public copy is available in this public bucker:
+However a public copy is available in this public bucket:
 dpr-common (URL : https://dpr-common.s3.sbg.io.cloud.ovh.net/cpm/unit_test_data/)
 Region: sbg
 

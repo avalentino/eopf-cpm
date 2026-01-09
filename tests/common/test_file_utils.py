@@ -660,7 +660,7 @@ def test_any_path_reference(EMBEDED_TEST_DATA_FOLDER):
     path_obj = AnyPath("reference://", parent=first_obj, fo=zarr_compatible_data)
     assert path_obj.protocol == "reference"
     ds = zarr.open(path_obj.to_zarr_store())
-    assert isinstance(ds["x_an"], zarr.core.Array)
+    assert isinstance(ds["x_an"], zarr.Array)
 
 
 @pytest.mark.unit

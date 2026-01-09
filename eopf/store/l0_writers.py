@@ -45,7 +45,7 @@ class L0Writers:
     @staticmethod
     def S3L0Writer(source: DataTree, url: str | AnyPath) -> None:
         """
-        Statix S3 L0 writers
+        Static S3 L0 writers
 
         Parameters
         ----------
@@ -127,7 +127,7 @@ class L0Writers:
     @staticmethod
     def S1L0Writer(source: DataTree, url: str | AnyPath) -> None:
         """
-        Staticx S1 L0 product writer
+        Static S1 L0 product writer
 
         Parameters
         ----------
@@ -274,7 +274,12 @@ class L0Writers:
             packet_length_stop_position_bytes=6,
         )
         ispdat.build_buffer(np.asarray(list_to_extract["packet_data_length"].data))
-        ispdat.write_key(0, 3, np.asarray(source.attrs["other_metadata"]["packet_version"]), "s_uint8")
+        ispdat.write_key(
+            0,
+            3,
+            np.asarray(source.attrs["other_metadata"]["packet_version"]),
+            "s_uint8",
+        )
         ispdat.write_key(3, 1, np.asarray(source.attrs["other_metadata"]["packet_type"]), "s_bool")
         ispdat.write_key(
             4,
@@ -288,8 +293,18 @@ class L0Writers:
             np.asarray(source.attrs["other_metadata"]["application_process_identifer"]),
             "s_uint8",
         )
-        ispdat.write_key(12, 4, np.asarray(source.attrs["other_metadata"]["packet_category"]), "s_uint8")
-        ispdat.write_key(16, 2, np.asarray(source.attrs["other_metadata"]["sequence_flag"]), "s_uint8")
+        ispdat.write_key(
+            12,
+            4,
+            np.asarray(source.attrs["other_metadata"]["packet_category"]),
+            "s_uint8",
+        )
+        ispdat.write_key(
+            16,
+            2,
+            np.asarray(source.attrs["other_metadata"]["sequence_flag"]),
+            "s_uint8",
+        )
         ispdat.write_key(
             18,
             14,
@@ -316,7 +331,12 @@ class L0Writers:
             np.asarray(source.attrs["stac_discovery"]["properties"]["eopf:data_take_id"]),
             "s_uint32",
         )
-        ispdat.write_key(160, 8, np.asarray(source.attrs["other_metadata"]["event_control_code"]), "s_uint8")
+        ispdat.write_key(
+            160,
+            8,
+            np.asarray(source.attrs["other_metadata"]["event_control_code"]),
+            "s_uint8",
+        )
         ispdat.write_key(169, 3, np.asarray(source.attrs["other_metadata"]["test_mode"]), "s_uint8")
         ispdat.write_key(
             172,

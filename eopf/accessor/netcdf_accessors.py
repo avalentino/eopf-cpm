@@ -243,10 +243,10 @@ class EONetCDFAccessor(EOAccessor):
                 zarr_path_obj = AnyPath(
                     "reference://",
                     parent=self.url,
-                    **{"fo": zarr_compatible_data, "asynchronous": True},
+                    **{"fo": zarr_compatible_data, "asynchronous": False},
                 )
             else:
-                zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
+                zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data, asynchronous=False)
             zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
             zarr_store_r.open(mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs)
         return zarr_store_r

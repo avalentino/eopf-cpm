@@ -34,6 +34,7 @@ import yaml
 from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 
+from eopf.common.type_utils import zarr_v3
 from eopf.exceptions import JSONParsingError
 
 if TYPE_CHECKING:
@@ -58,7 +59,7 @@ class AnyPath:
         parent: Self | None = None,
         trim_archive_component: bool = True,
         auto_open_archives: bool = True,
-        **kwargs: dict[str, Any],
+        **kwargs: Any,
     ):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
@@ -76,7 +77,10 @@ class AnyPath:
         self._path: str = ""
         self._original_url = url
         self._parent: Self | None = None
-        self._fs = fsspec.filesystem("file")
+
+        self._fs_kwargs = dict(kwargs)
+        self._fs_kwargs.setdefault("asynchronous", zarr_v3())
+        self._fs = fsspec.filesystem("file", **self._fs_kwargs)
         self._auto_open_archives = auto_open_archives
         self._trim_archive_component = trim_archive_component
         self._tmp_dir: Self | None = None
@@ -101,7 +105,7 @@ class AnyPath:
             path = path[protocol_length:]
 
         # resolve current protocol
-        self._init_fs_and_path(path, protocol, **kwargs)
+        self._init_fs_and_path(path, protocol)
 
         # detect if any sub filesystem has to be done, for example zips
         self._detect_sub_filesystems()
@@ -139,10 +143,9 @@ class AnyPath:
         self,
         path: str,
         protocol: str,
-        **kwargs: dict[str, Any],
     ) -> None:
         if protocol == "s3":
-            if "key" not in kwargs:
+            if "key" not in self._fs_kwargs:
                 # Try to get credentials from bindings
                 from eopf import EOConfiguration
 
@@ -151,11 +154,13 @@ class AnyPath:
                 else:
                     credentials = {}
                 # Merge credentials into kwargs
-                kwargs.update(credentials)
-            self._fs = s3fs.S3FileSystem(**kwargs)
+                self._fs_kwargs.update(credentials)
+            s3fs.S3FileSystem.clear_instance_cache()
+
+            self._fs = s3fs.S3FileSystem(**self._fs_kwargs, skip_instance_cache=True)
 
         elif protocol == "reference":
-            path = self._init_reference_fs(path, **kwargs)
+            path = self._init_reference_fs(path)
 
         elif protocol == "zip":
             path = self._init_zip_fs(path)
@@ -165,24 +170,24 @@ class AnyPath:
             path = os.path.normpath(path)
 
         elif protocol == "https":
-            self._fs = fsspec.filesystem("https")
+            self._fs = fsspec.filesystem("https", **self._fs_kwargs)
 
         elif protocol == "http":
-            self._fs = fsspec.filesystem("http")
+            self._fs = fsspec.filesystem("http", **self._fs_kwargs)
 
         # remove trailing / etc
         self._path = self._clean_path(path)
 
     def _init_zip_fs(self, path: str) -> str:
         if self._parent is None:
-            source_fs = fsspec.filesystem("file")
+            source_fs = fsspec.filesystem("file", **self._fs_kwargs)
             source_url = make_path_posix(path)
         else:
             source_fs = self._parent.filesystem
             source_url = self._parent.path
         if source_fs.isfile(source_url):
             # Open archive
-            self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url))
+            self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url), **self._fs_kwargs)
             path = ""
             if self._trim_archive_component:
                 path = self._get_archive_component()
@@ -196,19 +201,19 @@ class AnyPath:
                 self._parent = next_parent
         return path
 
-    def _init_reference_fs(self, path: str, **kwargs: dict[str, Any]) -> str:
+    def _init_reference_fs(self, path: str) -> str:
         if self._parent is None:
-            source_fs = fsspec.filesystem("file")
+            source_fs = fsspec.filesystem("file", **self._fs_kwargs)
             source_url = make_path_posix(path)
             path = ""
         else:
             source_fs = self._parent.filesystem
             source_url = self._parent.path
-        if "fo" in kwargs:
-            fo = kwargs.pop("fo")
+        if "fo" in self._fs_kwargs:
+            fo = self._fs_kwargs.pop("fo")
         else:
             fo = source_fs.open(source_url, mode="rb")
-        self._fs = ReferenceFileSystem(fo=fo, fs=source_fs, **kwargs)
+        self._fs = ReferenceFileSystem(fo=fo, fs=source_fs, **self._fs_kwargs)
         return path
 
     def _clean_path(self, path: str) -> str:

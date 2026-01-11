@@ -351,8 +351,9 @@ class EODataTreeStore(EOAbstractDataTreeStore):
             # if no name is given use the basename of the url
             if name is None:
                 name = self.url.basename
-            zarr_store = self.url.filesystem.get_mapper(self.url.path)
-            data_tree = xr.open_datatree(zarr_store, **self._xarray_read_kwargs)
+            zarr_store = self.url.to_zarr_store()
+            # ignore type : xarray doesn't know about zarr storage type
+            data_tree = xr.open_datatree(zarr_store, **self._xarray_read_kwargs)  # type: ignore[arg-type]
             data_tree.name = name
             return data_tree
 

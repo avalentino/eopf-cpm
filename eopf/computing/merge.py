@@ -221,7 +221,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
     allow_missing_tiles : bool
         Whether to allow missing data and fill with defaults.
     update_mode: bool
-        Whether or not recompute the attributes
+        Whether recompute the attributes
 
 
     Returns

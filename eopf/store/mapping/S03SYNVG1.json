@@ -12,7 +12,7 @@
         {
             "target_path": "coords:longitude",
             "source_path": "B0.nc:longitude",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "longitude"
@@ -37,7 +37,7 @@
         {
             "target_path": "coords:latitude",
             "source_path": "B0.nc:latitude",
-            "accessor_id": "netcdf-dimension",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "latitude"
@@ -802,7 +802,8 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "tg"
+            "short_name": "tg",
+            "coords_namespace": "tg"
         },
         {
             "target_path": "/conditions/time/lat_bnds",
@@ -821,10 +822,11 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds"
+            "short_name": "lat_bnds",
+            "coords_namespace": "tg"
         },
         {
-            "target_path": "/conditions/time/latitude",
+            "target_path": "coords:tg:latitude",
             "source_path": "tg.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -865,10 +867,11 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds"
+            "short_name": "lon_bnds",
+            "coords_namespace": "tg"
         },
         {
-            "target_path": "/conditions/time/longitude",
+            "target_path": "coords:tg:longitude",
             "source_path": "tg.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {

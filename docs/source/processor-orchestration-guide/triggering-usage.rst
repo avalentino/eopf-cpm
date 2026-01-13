@@ -188,15 +188,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
         path: output.zarr
         # Type can be filename or folder, in case of folder the product name depends on the triggering__use_default_filename EOConfiguration
         type: filename
-        # Opening mode should be one of : CREATE CREATE or UPDATE (not supported by all stores)
-        opening_mode: "CREATE"
+        # Opening mode should be one of : w,a,w- (See store supported list)
+        opening_mode: "w"
         # The store type to use
         store_type: zarr
         # Any access parameters
         store_params: {}
       - id: outputs_l1c
         path: "./finals_l1c/"
-        opening_mode: "CREATE"
+        opening_mode: "w"
         type: folder
         store_type: zarr
         store_params: {}

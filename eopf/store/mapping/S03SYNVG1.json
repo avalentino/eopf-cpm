@@ -524,7 +524,7 @@
                 ],
                 "attributes": {
                     "standard_name": "total_column_water_vapor",
-                    "long_name": "Total Column Water Vapor",
+                    "long_name": "Total column water vapor",
                     "units": "g cm-2",
                     "short_name": "wvg",
                     "dimensions": "latitude longitude",

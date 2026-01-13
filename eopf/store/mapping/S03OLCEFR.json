@@ -65,9 +65,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -75,7 +75,11 @@
                     "long_name": "DEM corrected latitude",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -90,9 +94,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -100,7 +104,11 @@
                     "long_name": "DEM corrected longitude",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -115,9 +123,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -1000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -32768,
-                    "valid_max": 9000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
@@ -125,7 +133,10 @@
                     "long_name": "DEM corrected altitude",
                     "standard_name": "altitude",
                     "dtype": "<i2",
-                    "units": "m"
+                    "units": "m",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -198,7 +209,8 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01 00:00:00"
+                    "units": "microseconds since 2000-01-01 00:00:00",
+                    "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -234,9 +246,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -244,7 +256,11 @@
                     "long_name": "latitude of tie points",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -295,9 +311,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -305,7 +321,11 @@
                     "long_name": "longitude of tie points",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -321,9 +341,9 @@
                     "removed_pixels"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -331,7 +351,11 @@
                     "long_name": "DEM corrected latitude for removed pixels",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -347,9 +371,9 @@
                     "removed_pixels"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -357,7 +381,11 @@
                     "long_name": "DEM corrected longitude for removed pixels",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -373,9 +401,9 @@
                     "removed_pixels"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -1000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -32768,
-                    "valid_max": 9000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
@@ -383,7 +411,10 @@
                     "long_name": "altitude above reference ellipsoid for removed pixels",
                     "standard_name": "altitude",
                     "dtype": "<i2",
-                    "units": "m"
+                    "units": "m",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2807,7 +2838,11 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "add_offset": "from_legacy_attr:add_offset"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "dimensions": [
+                    "rows",
+                    "removed_pixels"
+                ]
             },
             "coords_namespace": "orphans",
             "short_name": "oa04_radiance_unc_orphans"
@@ -3177,7 +3212,11 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "add_offset": "from_legacy_attr:add_offset"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "dimensions": [
+                    "rows",
+                    "removed_pixels"
+                ]
             },
             "coords_namespace": "orphans",
             "short_name": "oa15_radiance_unc_orphans"

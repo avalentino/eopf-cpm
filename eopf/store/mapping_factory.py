@@ -313,7 +313,8 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             else:
                 # if the mapping_folder path is not absolute consider it as relative to EOPF-CPM
                 path = AnyPath(EOPF_CPM_PATH) / config_mapping_folder
-
+        elif mapping_path is None:
+            raise FileNotFoundError("The mapping folder can not be None")
         else:
             # use mappings under a dir provided by user
             path = AnyPath.cast(mapping_path, kwargs=kwargs)

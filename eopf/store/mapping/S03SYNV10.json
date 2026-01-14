@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SY_2_V10.*SEN3|S3SYNV10.*",
         "product_type": "S03SYNV10",
-        "processing_version": "001"
+        "processing_version": "2026"
     },
     "chunk_sizes": {
         "latitude": 10080,
@@ -20,7 +20,12 @@
                 "attributes": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "bounds": "lat_bnds",
+                    "long_name": "latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "dimensions": "latitude"
                 },
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
@@ -39,7 +44,12 @@
                 "attributes": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "bounds": "lon_bnds",
+                    "long_name": "longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "dimensions": "longitude"
                 },
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
@@ -614,7 +624,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -639,7 +650,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -658,7 +670,8 @@
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "standard_name": "latitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude vertices"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -684,7 +697,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -703,7 +717,8 @@
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "standard_name": "longitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude vertices"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -729,7 +744,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -753,7 +769,8 @@
                     "standard_name": "time",
                     "units": "minutes elapsed from start_time",
                     "fill_value": 4294967295,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude longitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -773,7 +790,8 @@
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "standard_name": "latitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude vertices"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -799,7 +817,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -818,7 +837,8 @@
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "standard_name": "longitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude vertices"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -844,7 +864,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -863,7 +884,8 @@
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "standard_name": "latitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude vertices"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -889,7 +911,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "latitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -908,7 +931,8 @@
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "standard_name": "longitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude vertices"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -934,7 +958,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "dimensions": "longitude"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -961,7 +986,7 @@
             "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
-            "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
+            "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
             "instruments": [
                 "olci",
                 "slstr"

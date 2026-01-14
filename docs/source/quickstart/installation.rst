@@ -314,7 +314,7 @@ To update eopf-cpm, type the following:
 
 
 Dependencies management
---------------
+---------------------------
 
 Starting with eopf-cpm version 3.0, the dependencies versions' are relaxed to allow more flexibility in the usage of
 eopf-cpm. Thus, dependencies specified under `pyproject.toml` are now only restricted to major version

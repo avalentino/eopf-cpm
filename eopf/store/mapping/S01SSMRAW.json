@@ -82,7 +82,7 @@
             "constellation": "Text(sentinel-1)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
+            "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
             "product:type": "Text(S01SSMRAW)",
             "eopf:datatake_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(128,160):scalar_uint32",
             "providers": [

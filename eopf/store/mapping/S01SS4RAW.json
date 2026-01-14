@@ -81,7 +81,7 @@
             ],
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
-            "eopf:instrument_mode": "Text(s4)",
+            "sar:instrument_mode": "Text(s4)",
             "processing:level": "Text(L0)",
             "product:type": "Text(S01SS4RAW)",
             "instruments": [

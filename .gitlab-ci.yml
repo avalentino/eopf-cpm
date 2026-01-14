@@ -21,8 +21,8 @@ stages:
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   BRANCH_NAME: $CI_COMMIT_REF_NAME
-  # V2 version is still maintained
-  V2_DEFAULT_BRANCH: "v2.X.Y"
+  # V3 version is still under the hood
+  V3_DEFAULT_BRANCH: "v3.X.Y"
   SOURCES: eopf
   TESTS: tests
   REPORTS: .reports
@@ -42,7 +42,7 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       variables:
         BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-    - if: $CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH
       variables:
         BRANCH_NAME: $CI_COMMIT_BRANCH
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -536,9 +536,9 @@ deliver-image:
       if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
         tag=""
         echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
-      elif [[ "${CI_COMMIT_BRANCH}" == "${V2_DEFAULT_BRANCH}" ]]; then
-        tag="2"
-        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = '2'"
+      elif [[ "${CI_COMMIT_BRANCH}" == "${V3_DEFAULT_BRANCH}" ]]; then
+        tag="3"
+        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = '3'"
       else
         tag="${CI_COMMIT_REF_SLUG}"
         echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"
@@ -553,7 +553,7 @@ deliver-image:
       --destination "${CI_REGISTRY_IMAGE}:${tag}"
   rules:
     # The job is only run for the "main" branch and for tags
-    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
+    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH)
 
 upload-documentation:
   # This job uploads the generation documentation for tags and
@@ -600,7 +600,7 @@ upload-documentation:
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --request PUT --upload-file ${PACKAGE_FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${BRANCH_NAME}/${PACKAGE_FILENAME}"'
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
 
 pages:
@@ -652,7 +652,7 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH)
 
 #############################################
 ############### SONARQUBE ###################
@@ -698,7 +698,7 @@ sonar-job:
       - .scannerwork/report-task.txt
     expire_in: 1 hour
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH)
   allow_failure: true
 
 sonar-quality-gate:
@@ -744,7 +744,7 @@ sonar-quality-gate:
         exit 1
       fi
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH)
   allow_failure: true
 
 

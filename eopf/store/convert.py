@@ -139,8 +139,7 @@ def convert(
         output_dir, product_name, target_store_class = _resolve_target(eop, target_format, target_fspath)
 
         LOGGER.info(
-            f"EOProduct {eop.name} successfully loaded, starting to write to "
-            f"{output_dir}/{product_name}{target_store_class.EXTENSION}",
+            f"EOProduct {eop.name} successfully loaded, starting to write to " f"{output_dir}/{product_name}",
         )
 
         # when writing the eop the data should be kept as on disk

@@ -88,7 +88,7 @@ def test_gateway():
             cluster_config={
                 "address": dask_gateway_address,
                 "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:v3",
                 "worker_memory": 2,
                 "n_workers": 1,
                 "connect_timeout": 60,

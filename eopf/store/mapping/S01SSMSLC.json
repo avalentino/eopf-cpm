@@ -1692,7 +1692,6 @@
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sar:frequency_band": "Text(C)",
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
-            "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
             "sar:observation_direction": "",
             "sar:beam_ids": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath"
         },
@@ -1755,7 +1754,6 @@
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sar:frequency_band": "Text(C)",
-            "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
             "sar:observation_direction": "",
             "sar:beam_ids": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath"
         }

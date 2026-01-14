@@ -23,7 +23,7 @@ Table of contents
 =================
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: V3
 
    Roadmap <v3/roadmap>

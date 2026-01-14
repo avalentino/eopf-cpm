@@ -984,8 +984,8 @@
                 "coords_namespace": "coordinate_conversion_{{product_name}}",
                 "transform": {
                     "attributes": {
-                        "long_name": "slant range time / two-way delay",
-                        "units": "m",
+                        "long_name": "Two way slant range time to first range sample",
+                        "units": "s",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
                     },
@@ -1028,7 +1028,7 @@
                 "coords_namespace": "coordinate_conversion_{{product_name}}",
                 "transform": {
                     "attributes": {
-                        "long_name": "polynomial to convert from slant range to ground range",
+                        "long_name": "polynomial coefficients to convert from slant range to ground range",
                         "units": "m",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time degree"
@@ -1073,7 +1073,7 @@
                 "coords_namespace": "coordinate_conversion_{{product_name}}",
                 "transform": {
                     "attributes": {
-                        "long_name": "polynomial to convert from ground range to slant range",
+                        "long_name": "polynomial coefficients to convert from ground range to slant range",
                         "units": "m",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time degree"

@@ -39,9 +39,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -49,7 +49,11 @@
                     "long_name": "DEM corrected latitude",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -64,9 +68,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -74,7 +78,11 @@
                     "long_name": "DEM corrected longitude",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -89,15 +97,18 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1,
-                    "valid_max": 3699,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<i2"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "long_name": "detector index for each pixel",
-                    "dtype": "<i2"
+                    "dtype": "<i2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -119,22 +130,23 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01 00:00:00"
+                    "units": "microseconds since 2000-01-01 00:00:00",
+                    "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "target_path": "coords:tie_point:pressure_level",
-            "source_path": "tie_meteo.nc:tie_pressure_levels",
-            "accessor_id": "netcdf-dimension",
+            "source_path": "tie_meteo.nc:reference_pressure_level",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "pressure_level"
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "dtype": "<i8"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -155,9 +167,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -165,9 +177,12 @@
                     "long_name": "latitude of tie points",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
-                "coords_namespace": "tie_point",
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
@@ -187,9 +202,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -197,11 +212,14 @@
                     "long_name": "longitude of tie points",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "tie_point"
+            }
         },
         {
             "target_path": "/measurements/rc681",
@@ -222,7 +240,10 @@
                     "coordinates": "latitude longitude",
                     "long_name": "rectified reflectance for the band 10 on the current land pixel",
                     "dtype": "<u2",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -248,7 +269,10 @@
                     "coordinates": "latitude longitude",
                     "long_name": "rectified reflectance for the band 17 on the current land pixel",
                     "dtype": "<u2",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -273,7 +297,10 @@
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -298,7 +325,10 @@
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -324,7 +354,10 @@
                     "coordinates": "latitude longitude",
                     "long_name": "integrated water vapour column above the current pixel",
                     "dtype": "<u1",
-                    "units": "kg.m-2"
+                    "units": "kg.m-2",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -373,7 +406,8 @@
                     "long_name": "classification, quality and science flags for land pixels",
                     "dtype": "<u4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {}
             },
             "coords_namespace": "image",
             "short_name": "lqsf"
@@ -399,9 +433,11 @@
                     ],
                     "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag tci_flag",
                     "long_name": "OLCI terrestrial chlorophyll index quality flags",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "flag_descriptions": "Soil flag bit 1\\tSoil flag bit 2\\tAngle flag bit 1\\tAngle flag bit 2\\tRadiometry flag\\tTCI flag"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {}
             },
             "coords_namespace": "image",
             "short_name": "otci_quality_flags"
@@ -424,7 +460,10 @@
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -449,7 +488,10 @@
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -475,7 +517,10 @@
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
                     "dtype": "<u2",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -501,7 +546,10 @@
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
                     "dtype": "<u2",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -527,7 +575,10 @@
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
                     "dtype": "<u1",
-                    "units": "kg.m-2"
+                    "units": "kg.m-2",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -550,9 +601,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -560,7 +611,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) azimuth angle",
                     "dtype": "<i4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -583,9 +638,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": 4294967295,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -593,7 +648,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) zenith angle",
                     "dtype": "<u4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 4294967295,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -616,9 +675,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -626,7 +685,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun azimuth angle",
                     "dtype": "<i4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -649,9 +712,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": 4294967295,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -659,7 +722,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun zenith angle",
                     "dtype": "<u4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 4294967295,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -676,9 +743,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -1000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -32768,
-                    "valid_max": 9000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
@@ -686,7 +753,10 @@
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                     "standard_name": "altitude",
                     "dtype": "<i2",
-                    "units": "m"
+                    "units": "m",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -736,21 +806,25 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 400.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "coordinates": "pressure_level tp_latitude tp_longitude",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dtype": "<f4",
-                    "units": "K"
+                    "units": "K",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "tie_point",
-            "short_name": "temperature_profile"
+            "short_name": "temperature_profile",
+            "is_optional": true
         },
         {
             "target_path": "/conditions/meteorology/horizontal_wind",
@@ -782,15 +856,18 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": 9.969209968386869e+36,
-                    "valid_max": 100.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dtype": "<f4",
-                    "units": "m.s-1"
+                    "units": "m.s-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -814,16 +891,19 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 100.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
                     "dtype": "<f4",
-                    "units": "%"
+                    "units": "%",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -847,16 +927,19 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 1500.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
                     "dtype": "<f4",
-                    "units": "hPa"
+                    "units": "hPa",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -880,16 +963,19 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 100.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "total column water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "dtype": "<f4",
-                    "units": "kg.m-2"
+                    "units": "kg.m-2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -913,16 +999,19 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 100.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
-                    "units": "kg.m-2"
+                    "units": "kg.m-2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -970,18 +1059,20 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 0.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 650.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
                     "dtype": "<f4",
-                    "units": "nm"
+                    "units": "nm",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "fwhm"
         },
         {
@@ -994,14 +1085,17 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -15,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -128,
-                    "valid_max": 15,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<i1"
                 },
                 "attributes": {
                     "long_name": "resampling along-track frame offset",
-                    "dtype": "<i1"
+                    "dtype": "<i1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -128
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1018,18 +1112,20 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 390.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 1040.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "long_name": "OLCI characterised central wavelength",
                     "dtype": "<f4",
-                    "units": "nm"
+                    "units": "nm",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "lambda0"
         },
         {
@@ -1041,16 +1137,16 @@
                     "bands",
                     "bands2"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 0
-                },
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "fill_value": NaN
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": NaN
+                }
             },
-            "coords_namespace": "image",
             "short_name": "relative_spectral_covariance"
         },
         {
@@ -1063,18 +1159,20 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 500.0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1.0,
-                    "valid_max": 2500.0
+                    "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "dtype": "<f4",
-                    "units": "mW.m-2.nm-1"
+                    "units": "mW.m-2.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "image",
             "short_name": "solar_flux"
         },
         {
@@ -1134,7 +1232,7 @@
                 "olci"
             ],
             "constellation": "Text(sentinel-3)",
-            "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+            "gsd": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name)",
@@ -1151,7 +1249,7 @@
             ],
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+            "product:acquisition_type": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "product:type": "Text(S03OLCLRR)",
             "proj:shape": [
                 {

@@ -260,6 +260,155 @@ class EORasterIOAccessor(EOAccessor):
             raise NotImplementedError
 
 
+@EOAccessorFactory.register_accessor("jp2metadata")
+class EORasterIOAccessorToAttr(EORasterIOAccessor):
+    """
+    Accessor representation to access Raster like jpg2000 or tiff of the given URL to extract attributes.
+
+    Supported keys are:
+        - jp2metadata:bounds
+        - jp2metadata:transform
+        - jp2metadata:shape
+        - jp2metadata:epgs
+        - jp2metadata:crs_wkt
+
+    Example of use in mapping
+
+    ```json
+    {
+    "stac_discovery": {
+        "properties": {
+            "proj:bbox": "jp2metadata:bounds"
+        }
+    },
+    "data_mapping": [
+        {
+            "target_path": "attrs:/:stac_discovery",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
+            "accessor_id": "jp2metadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+            }
+       }
+    ]
+    }
+
+    Parameters
+    ----------
+    url: str | AnyPath
+        path or url to access
+    """
+
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
+
+        self.extractors = {
+            "jp2metadata:bounds": self._extract_jp2_bounds,
+            "jp2metadata:epgs": self._extract_jp2_epsg,
+            "jp2metadata:transform": self._extract_jp2_transform,
+            "jp2metadata:shape": self._extract_jp2_shape,
+            "jp2metadata:crs_wkt": self._extract_jp2_crs_wkt,
+        }
+
+        self._raster: Optional[Any] = None
+        self._translated_attrs: dict[str, Any] = {}
+
+    # docstr-coverage: inherited
+    def open(
+        self,
+        mode: OpeningMode | str = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        """TBD"""
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
+        # If no chunks specified only do one
+        if chunk_sizes is None:
+            self._chunk_sizes = -1
+        if self._mode == OpeningMode.OPEN:
+            if self.url.islocal():
+                self._raster = rioxarray.open_rasterio(
+                    self.url.path,
+                    chunks=self._chunk_sizes,  # type: ignore
+                )
+            else:
+                # source: https://github.com/corteva/rioxarray/issues/440
+                # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
+                with self.url.open() as fsh:
+                    self._raster = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes)  # type: ignore
+
+        if "mapping" in kwargs:
+            self._attrs_mapping = kwargs["mapping"]
+        else:
+            raise MissingArgumentError("Missing attribute mapping")
+
+        return self
+
+    def _extract_jp2_bounds(self) -> List[float]:
+        if self._raster is None:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+        return [k for k in self._raster.rio.bounds()]
+
+    def _extract_jp2_epsg(self) -> int | None:
+        if self._raster is None:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+        return int(self._raster.rio.crs.to_epsg())
+
+    def _extract_jp2_transform(self) -> list[float]:
+        if self._raster is None:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+        return list(self._raster.rio.transform())
+
+    def _extract_jp2_shape(self) -> tuple[int, int]:
+        if self._raster is None:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+        return (self._raster["y"].size, self._raster["x"].size)
+
+    def _extract_jp2_crs_wkt(self) -> str | None:
+        if self._raster is None:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+        return self._raster.spatial_ref.attrs["crs_wkt"]
+
+    def _translate_dict(self, dic: dict[str, Any], translated_dic: dict[str, Any]) -> None:
+        for k, v in dic.items():
+            if isinstance(v, dict):
+                self._translate_dict(v, translated_dic.setdefault(k, {}))
+            elif isinstance(v, str) and v.startswith("jp2metadata:") and self._raster is not None:
+                try:
+                    extractor = self.extractors[v]
+                except KeyError:
+                    raise NotImplementedError(f"jp2metadata accessor doesn't support key {v!r}")
+                else:
+                    translated_dic[k] = extractor()
+
+    def __getitem__(self, key: str) -> "EOObject":
+        if not self.status == AccessorStatus.OPEN:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+
+        self._translated_attrs = {}
+        if self._attrs_mapping is not None:
+            self._translate_dict(self._attrs_mapping, self._translated_attrs)
+
+        eog: EOGroup = EOGroup("product_metadata", attrs=self._translated_attrs)
+        return eog
+
+    # docstr-coverage: inherited
+    def __len__(self) -> int:
+        if not self.status == AccessorStatus.OPEN:
+            raise AccessorNotOpenError("Accessor must be open before access ")
+        return len(self._translated_attrs)
+
+    # docstr-coverage: inherited
+
+    def is_group(self, path: str) -> bool:
+        return True
+
+    # docstr-coverage: inherited
+
+    def is_variable(self, path: str) -> bool:
+        return False
+
+
 @EOAccessorFactory.register_accessor("multi_source_raster")
 class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
     """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.

@@ -350,7 +350,7 @@ install-asgard:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - pip install .
-    - pip install asgard-eopf>=1.3.0
+    - pip install "asgard-eopf>=1.3.0"
     - pip check
 
 install-asgard-legacy:
@@ -359,8 +359,8 @@ install-asgard-legacy:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - pip install .
-    - pip install sxgeo --index-url https://eopf:_jmbcgF-zLdkFDXd-5kG@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - pip install asgard-legacy --index-url https://eopf:_jmbcgF-zLdkFDXd-5kG@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - pip install sxgeo --index-url https://gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - pip install asgard-legacy --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
     - pip check
 
 

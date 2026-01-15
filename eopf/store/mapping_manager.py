@@ -18,6 +18,7 @@ mapping_manager.py
 mapping manager implementation
 
 """
+
 import copy
 import re
 from abc import ABC, abstractmethod
@@ -47,7 +48,7 @@ from eopf.store.mapping_factory import (
 
 class EOPreprocess(ABC):
     """
-    Preprcess class to run before any initialisation of the mappings
+    Preprocess class to run before any initialization of the mappings
 
     .. code-block:: JSON
       :emphasize-lines: 6,7,8
@@ -92,7 +93,6 @@ class EOPreprocess(ABC):
 
 
 class AbstractMappingFormatter(ABC):
-
     @abstractmethod
     def format(self, **kwargs: Any) -> Any:
         pass
@@ -125,7 +125,9 @@ class MappingFormatterFactory:
 
         """
 
-        def inner_register(wrapped: Type[AbstractMappingFormatter]) -> Type[AbstractMappingFormatter]:
+        def inner_register(
+            wrapped: Type[AbstractMappingFormatter],
+        ) -> Type[AbstractMappingFormatter]:
             cls.formatters[name] = wrapped
             return wrapped
 
@@ -507,7 +509,6 @@ class BurstFormatter(FindUnrollFormatter):
         product_burst_eo_obj_templates = []  # eo_obj_templates with products and bursts unrolled
 
         for product_eo_obj_template in product_eo_obj_templates:
-
             source_path = product_eo_obj_template["source_path"].partition(":")[0]
             product_name = re.match(SAFE_DATA_RE, source_path).groups()[0]  # type: ignore
             swath = product_name.split("-")[1].upper()
@@ -776,7 +777,6 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         return short_names
 
     def _detect_preprocess(self, mapping: dict[str, Any] | None) -> Tuple[Any, Any]:
-
         # detect preprocessing function and run it
         if mapping is not None and "preprocess_function" in mapping:
             module_name: str = mapping["preprocess_function"]["module"]

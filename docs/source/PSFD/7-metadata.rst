@@ -214,12 +214,10 @@ catalogue-functionality and can be left empty for EOPF purposes.
 ============================
 
 Strictly following the GeoJSON specification, all additional information
-stored in the metadata record has to be added to the object properties.
-This is also the location where the STAC extension points fit into the
-core STAC Item.
-
-This section only covers the STAC specification fields of the properties
-object. All tags marked with ER, ES or EO are part of the EOPF extension.
+stored in the STAC metadata has to be added to the object properties.
+This is also the location where the STAC extensions elements are provided.
+This section only covers the STAC specification of the properties
+object.
 
 
 Table 7‑1-1-2: STAC properties and EOPF extension
@@ -285,7 +283,7 @@ satellite data, a single time stamp is not sufficient to describe the
 acquisition process, so this field is required to be set to the middle
 of **start_datetime** and **end_datetime**.
 
-The metadata item should contain creation and optionnaly update
+The metadata item should contain creation and optionally update
 timestamps, named **created** and **updated**.
 
 All time information fields must be formatted according to the ISO8601
@@ -333,15 +331,58 @@ Other existing STAC extensions are used as much as possible:
 
 The mandatory elements are:
 
- - processing:version
- - processing:software
- - processing:datetime
- - processing:level
- - product:type (necessary for the product name and product structure)
- - product:timeliness (necessary for the product name)
- - sat:relative_orbit (necessary for the product name)
- - sat:absolute_orbit
- - sat:orbit_state
+- processing:version
+- processing:software (versions management)
+- processing:datetime
+- processing:level
+- product:type (necessary for the product name and product structure)
+- product:timeliness (necessary for the product name)
+- sat:relative_orbit (necessary for the product name)
+- sat:absolute_orbit
+- sat:orbit_state
+
+
+The processing:software is important for the versions management
+between the common PFSD (this doc), the EOPF CPM gitlab version, the mapping model version
+and the specific PFSD of each product type. A table linking all versions for all product types
+is provided and maintained in the first chapter of this document (the common PFSD).
+Here is a short dummy example:
+
+Table 7‑1-1-4: Example Table of Version Correspondence for Product Type S02MSIL2A:
+
+.. list-table:: Table Example
+   :widths: 10 10 10 10
+   :header-rows: 1
+
+   * - S02MSIL2A type version
+     - EOPF CPM version
+     - S02MSIL2A PFSD version
+     - common PFSD version
+   * - 1.0.0
+     - 3.0.0
+     - 1.2.0
+     - 3.0.0
+   * - 1.1.0
+     - 3.1.5
+     - 1.3.0
+     - 3.1.0
+
+Note that the product type version corresponds to the mapping model version.
+
+This information is provided in processing:software; a dummy example is provided below:
+
+.. code-block:: json
+
+    {
+       "processing:software": {
+         "sentinel-1 level-1": "2.0.1",
+         "EOPF CPM": "3.0.0",
+         "EOPF SLC mapping model": "1.0.0",
+         "EOPF GRD mapping model": "1.0.0"
+       }
+    }
+
+
 
 
 7.1.2 Product type-specific and non-discovery metadata
@@ -364,7 +405,7 @@ level as **stac_discovery** in the EOPF product.
 Both the **other_metadata** and the **stac_discovery** are stored
 as ZARR attributes in JSON format.
 
-The other_metadata element **eopf_category** is recommanded to differentiate
+The other_metadata element **eopf_category** is recommended to differentiate
 EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer".
 If it is not provided, the EOPF-CPM considers an EOProduct by default.
 
@@ -645,7 +686,7 @@ with the following fields:
 - processor [mandatory]: name of the software processor
 - version [mandatory]: version of the software processor
 - facility [mandatory]: name of the organisation and/or facility
-- time [mandatory]: UTC time stamp
+- time [mandatory]: UTC time stamp (processing end time)
 - inputs [mandatory]: list of input product file names
 - outputs [mandatory]: list of output product file names
 - adfs [optional]: list of auxiliary data file names
@@ -662,10 +703,10 @@ be included when the processor relies on EOPF-CPM.
 
 To maximise compatibility with different platforms and software, the JSON object should only
 have values of type string, array of strings and/or sub-objects with the same restrictions.
-The time value should be the string representaton of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
-For the facility value, it is recommended specifying the organistion name followed by a dash and the facility, e.g. "ESA-ESRIN".
+The time value should be the string representation of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
+For the facility value, it is recommended specifying the organisation name followed by a dash and the facility, e.g. "ESA-ESRIN".
 
-Figure 7‑1-3 defines the JSON schema of the **processing history entry**, further mentioned as PHE_Type.
+Figure 7‑1-3 defines the JSON schema of the **processing history entry**, further mentioned as PHE.
 
 .. code-block:: json
 
@@ -724,21 +765,22 @@ Figure 7‑1-4 depics a PHE example.
     ]
    }
 
-Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be sorted
-in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step performed.
+Each PHE is placed in an array of PHE, specific for each processing history level (PHL). The array is to be
+sorted in ascending manner by the time field of each PHE; i.e. from the oldest to the newest processing step
+performed.
 
-Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL_Type.
+Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL.
 
 .. code-block:: json
 
    {
     "type": "array",
     "items": {
-       "type": "PHE_Type"
+       "type": "PHE_type"
     }
    }
 
-Figure 7‑1-6 depics a PHL example.
+Figure 7‑1-6 depicts a PHL example.
 
 .. code-block:: json
 
@@ -775,7 +817,7 @@ Figure 7‑1-6 depics a PHL example.
 
 
 The processing history levels are defined in the top-level JSON object of the processing history.
-The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel-2 spefic level names, such as
+The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel-2 specific level names, such as
 "Level-1B Product", are valid. Moreover, the levels are ordered in ascending manner, i.e. from the oldest
 to the newest level, according to the PHE times.
 
@@ -786,9 +828,9 @@ Figure 7‑1-7 presents the JSON schema of the **processing history**.
 
    {
     "type": "object",
-    "Level-0... Product": {"type": "PHL_Type"},
-    "Level-1... Product": {"type": "PHL_Type"},
-    "Level-2... Product": {"type": "PHL_Type"}
+    "Level-0... Product": {"type": "PHL_type"},
+    "Level-1... Product": {"type": "PHL_type"},
+    "Level-2... Product": {"type": "PHL_type"}
    }
 
 Figure 7‑1-8: presents the JSON schema for the detailed processing history level
@@ -836,11 +878,11 @@ Figure 7‑1-8: presents the JSON schema for the detailed processing history lev
 7.2 Other metadata attributes of Sentinel products
 ################################################
 
-**Level-0**
+The single-scalar variables (dimension “one”) are now placed into the "other_metadata".
 
-The single-scalar variables (dimension “one”) are now
-placed into the "other_metadata" and the basic "stac_discovery" elements
-are present.
+The product must be self-explanatory, the user should not be obliged to
+read a document to understand the data, that is why all possible details
+are given in the metadata attribute name.
 
 **Sentinel-2**
 
@@ -865,15 +907,3 @@ processing history as Auxiliary Data Files, as well as the
 
 The list of used processing parameters file names is available in the
 processing history as Auxiliary Data Files.
-
-The product must be self-explanatory, the user should not be obliged to
-read a document to understand the data, that is why all possible details
-are given in the metadata attribute name.
-
-**Sentinel-3**
-
-OLCI and SLSTR product items contain the common STAC metadata
-including some mission-specific discovery STAC extensions metadata attributes, other
-metadata with band characteristics, detectors temperatures and orbit information,
-and a processing history with all auxiliary and input files and steps to
-generate the product.

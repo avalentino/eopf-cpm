@@ -18,6 +18,7 @@ eo_container_validation.py
 EOContainer validation implementation
 
 """
+
 import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -283,7 +284,15 @@ def _validate_container_elements(
                         logger,
                     )
         else:
-            if not _validate_sub_container(element, model, mode, out_anomalies, logger, name, container_regex_matched):
+            if not _validate_sub_container(
+                element,
+                model,
+                mode,
+                out_anomalies,
+                logger,
+                name,
+                container_regex_matched,
+            ):
                 if mode == "EXACT":
                     append_to_anomalies(
                         out_anomalies,
@@ -428,7 +437,12 @@ def check_container_model_validity(
 
     models_folder = EOConfiguration().get("model__folder")
     if container.container_type is None:
-        append_to_anomalies(out_anomalies, "MODEL", f"No container type found in container '{container.name}'", logger)
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No container type found in container '{container.name}'",
+            logger,
+        )
         return
     model_local = AnyPath.cast(models_folder) / f"{container.container_type}.json"
     if not model_local.exists():
@@ -562,7 +576,7 @@ def check_coherent_dimension_container(
     logger: Optional[Logger],
 ) -> None:
     """
-    Chack that the dimensions of the container are coherent together
+    Check that the dimensions of the container are coherent together
 
     Parameters
     ----------

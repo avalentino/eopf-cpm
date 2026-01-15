@@ -8,20 +8,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r60m/b09": {
@@ -31,20 +73,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r60m/b10": {
@@ -54,20 +138,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r10m/b02": {
@@ -77,20 +203,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r10m/b03": {
@@ -100,20 +268,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r10m/b04": {
@@ -123,20 +333,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r10m/b08": {
@@ -146,20 +398,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r20m/b05": {
@@ -169,20 +463,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r20m/b06": {
@@ -192,20 +528,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r20m/b07": {
@@ -215,20 +593,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r20m/b8a": {
@@ -238,20 +658,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r20m/b11": {
@@ -261,20 +723,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/measurements/reflectance/r20m/b12": {
@@ -284,20 +788,62 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "fill_value": {},
-                "valid_min": {},
-                "valid_max": {},
-                "eopf_is_masked": {},
-                "scale_factor": {},
-                "add_offset": {},
-                "eopf_target_dtype": {},
-                "eopf_is_scaled": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/l1c_classification/r60m/b00": {
@@ -307,13 +853,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r60m/b01": {
@@ -323,13 +890,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r60m/b09": {
@@ -339,13 +927,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r60m/b10": {
@@ -355,13 +964,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r10m/b02": {
@@ -371,13 +1001,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r10m/b03": {
@@ -387,13 +1038,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r10m/b04": {
@@ -403,13 +1075,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r10m/b08": {
@@ -419,13 +1112,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r20m/b05": {
@@ -435,13 +1149,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r20m/b06": {
@@ -451,13 +1186,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r20m/b07": {
@@ -467,13 +1223,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r20m/b8a": {
@@ -483,13 +1260,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r20m/b11": {
@@ -499,13 +1297,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/mask/detector_footprint/r20m/b12": {
@@ -515,13 +1334,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_values": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/geometry/sun_angles": {
@@ -532,12 +1372,30 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/geometry/viewing_incidence_angles": {
@@ -550,12 +1408,30 @@
                 "x"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/geometry/mean_viewing_incidence_angles": {
@@ -565,12 +1441,30 @@
                 "angle"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/geometry/mean_sun_angles": {
@@ -579,12 +1473,30 @@
                 "angle"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/ecmwf/tcwv": {
@@ -594,13 +1506,34 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "standard_name": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/ecmwf/msl": {
@@ -610,13 +1543,34 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "standard_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/ecmwf/tco3": {
@@ -626,13 +1580,34 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "standard_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/ecmwf/u10": {
@@ -642,12 +1617,30 @@
                 "longitude"
             ],
             "attrs": {
-                "units": {},
-                "dtype": {},
-                "long_name": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/ecmwf/v10": {
@@ -657,12 +1650,30 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/ecmwf/r": {
@@ -672,12 +1683,30 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/z": {
@@ -687,12 +1716,30 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "units": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/aod469": {
@@ -702,11 +1749,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/aod550": {
@@ -716,11 +1778,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/aod670": {
@@ -730,11 +1807,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/aod865": {
@@ -744,11 +1836,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/aod1240": {
@@ -758,11 +1865,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/bcaod550": {
@@ -772,11 +1894,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/duaod550": {
@@ -786,11 +1923,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/omaod550": {
@@ -800,11 +1952,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/ssaod550": {
@@ -814,11 +1981,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/conditions/meteorology/cams/suaod550": {
@@ -828,11 +2010,26 @@
                 "longitude"
             ],
             "attrs": {
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r60m/b01": {
@@ -842,13 +2039,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r60m/b09": {
@@ -858,13 +2076,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r60m/b10": {
@@ -874,13 +2113,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r10m/b02": {
@@ -890,13 +2150,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r10m/b03": {
@@ -906,13 +2187,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r10m/b04": {
@@ -922,13 +2224,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r10m/b08": {
@@ -938,13 +2261,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r20m/b05": {
@@ -954,13 +2298,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r20m/b06": {
@@ -970,13 +2335,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r20m/b07": {
@@ -986,13 +2372,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r20m/b8a": {
@@ -1002,13 +2409,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r20m/b11": {
@@ -1018,13 +2446,34 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         },
         "/quality/mask/r20m/b12": {
@@ -1034,20 +2483,39 @@
                 "x"
             ],
             "attrs": {
-                "flag_masks": {},
-                "flag_meanings": {},
-                "long_name": {},
-                "dtype": {},
-                "short_name": {},
-                "dimensions": {},
-                "coordinates": {}
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
             }
         }
     },
     "attrs": {
-        "stac_discovery/type": {},
-        "stac_discovery/stac_version": {},
-        "stac_discovery/stac_extensions": {},
+        "stac_discovery/properties/proj:bbox": {},
         "stac_discovery/properties/instruments": {},
         "stac_discovery/properties/constellation": {},
         "stac_discovery/properties/providers": {},
@@ -1061,7 +2529,7 @@
         "stac_discovery/properties/eo:cloud_cover": {},
         "stac_discovery/properties/eo:snow_cover": {},
         "stac_discovery/properties/bands": {},
-        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/properties/proj:code": {},
         "stac_discovery/properties/sat:absolute_orbit": {},
         "stac_discovery/properties/sat:orbit_state": {},
         "stac_discovery/properties/datetime": {},
@@ -1071,11 +2539,11 @@
         "stac_discovery/properties/platform": {},
         "stac_discovery/properties/gsd": {},
         "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/processing:version": {},
         "stac_discovery/properties/eopf:datatake_id": {},
         "stac_discovery/properties/eopf:datastrip_id": {},
         "stac_discovery/properties/sat:relative_orbit": {},
         "stac_discovery/properties/sci:doi": {},
-        "stac_discovery/links": {},
         "stac_discovery/assets/b01_60m/href": {},
         "stac_discovery/assets/b01_60m/title": {},
         "stac_discovery/assets/b02_10m/href": {},
@@ -1198,20 +2666,24 @@
         "stac_discovery/assets/ssaod550/title": {},
         "stac_discovery/assets/suaod550/href": {},
         "stac_discovery/assets/suaod550/title": {},
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/links": {},
         "stac_discovery/geometry/type": {},
         "stac_discovery/geometry/coordinates": {},
         "stac_discovery/bbox": {},
         "stac_discovery/id": {},
         "other_metadata/eopf_category": {},
-        "other_metadata/UTM_zone_identification": {},
-        "other_metadata/horizontal_CRS_name": {},
-        "other_metadata/horizontal_CRS_code": {},
+        "other_metadata/utm_zone_identification": {},
+        "other_metadata/horizontal_crs_name": {},
+        "other_metadata/horizontal_crs_code": {},
         "other_metadata/mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": {},
         "other_metadata/mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": {},
-        "other_metadata/L0_ephemeris_data_quality": {},
-        "other_metadata/L0_ancillary_data_quality": {},
-        "other_metadata/absolute_location_assessment_from_AOCS": {},
-        "other_metadata/planimetric_stability_assessment_from_AOCS": {},
+        "other_metadata/l0_ephemeris_data_quality": {},
+        "other_metadata/l0_ancillary_data_quality": {},
+        "other_metadata/absolute_location_assessment_from_aocs": {},
+        "other_metadata/planimetric_stability_assessment_from_aocs": {},
         "other_metadata/multispectral_registration_assessment": {},
         "other_metadata/spectral_band_of_reference": {},
         "other_metadata/band_description/01/units": {},
@@ -1347,7 +2819,7 @@
         "other_metadata/meteo/source": {},
         "other_metadata/meteo/type": {},
         "other_metadata/onboard_equalization_flag": {},
-        "other_metadata/SWIR_rearrangement_flag": {},
+        "other_metadata/swir_rearrangement_flag": {},
         "other_metadata/optical_crosstalk_correction_flag": {},
         "other_metadata/electronic_crosstalk_correction_flag": {},
         "other_metadata/geometric_refinement/spacecraft_rotation/X/degree": {},
@@ -1360,16 +2832,18 @@
         "other_metadata/geometric_refinement/mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m/y_mean": {},
         "other_metadata/geometric_refinement/standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m/x_stdv": {},
         "other_metadata/geometric_refinement/standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m/y_stdv": {},
-        "other_metadata/NUC_table_ID": {},
+        "other_metadata/nuc_table_id": {},
         "other_metadata/onboard_compression_flag": {},
-        "other_metadata/reflectance_correction_factor_from_the_Sun_Earth_distance_variation_computed_using_the_acquisition_date": {},
-        "other_metadata/percentage_of_degraded_MSI_data": {},
+        "other_metadata/reflectance_correction_factor_from_the_sun_earth_distance_variation_computed_using_the_acquisition_date": {},
+        "other_metadata/percentage_of_degraded_msi_data": {},
         "other_metadata/product_quality_status": {},
         "processing_history": {
-            "required": false
+            "required": false,
+            "dont_look_under": true
         },
         "stac_discovery/properties/processing:software": {
-            "required": false
+            "required": false,
+            "dont_look_under": true
         }
     }
 }

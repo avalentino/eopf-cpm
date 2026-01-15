@@ -12,7 +12,7 @@ All the checks types are implemented using the EOQC interface :
 
 .. autoclass:: eopf.qualitycontrol.eo_qc.EOQC
 
-They are dataclasses. CPM use the from_dict dacite functionality to instanciate them from the inspection definitions.
+They are dataclasses. CPM use the from_dict dacite functionality to instance them from the inspection definitions.
 
 Checks are usually done on a single EOProduct attribute or EOVariable but the functionality can be extended.
 

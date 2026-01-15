@@ -61,7 +61,7 @@ Scaling/unscaling and masking can also be applied manually by the user, via call
 
 The coordinates are also scaled (or un-scaled) based on their ``scale_factor`` and ``add_offset`` attributes, if either is present.
 The coordinates are also masked as per their ``fill_value``, ``valid_min`` and ``valid_max`` attributes, if attributes are present. If not, the fill_value is automatically set to numpy default fill value for coordinate data type.
-Masking is applied on all coordinates asociated to an EOVariable except index coordinates, at EOVariable masking.
+Masking is applied on all coordinates associated to an EOVariable except index coordinates, at EOVariable masking.
 
 One can check if an EOVariable is masked or scaled via the following functions:
 - ``is_masked`` : return True if ``eopf_is_scaled`` is among EOVariable.attrs else False

@@ -463,6 +463,7 @@ class EOVariableEqualMixin(ABC):
         if DeepDiff(
             self.attrs,
             other.attrs,
+            other.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
             exclude_paths=[XARRAY_FILL_VALUE, FILL_VALUE],
@@ -627,28 +628,28 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
     def _scale_coordinates(self: EOV_MASK_SCALE_TYPE, scale_applied: bool) -> bool:
         # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
         for coord_name in self._data.coords:
-            if coord_name not in self._data.coords.indexes.dims:
-                coord = self._data.coords[coord_name]
-                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
-                add_offset = coord.attrs.get(ADD_OFFSET, None)
-                if TARGET_DTYPE in coord.attrs:
-                    target_dtype = np.dtype(coord.attrs[TARGET_DTYPE])
-                elif scale_factor is not None:
-                    # use the target_dtype of scale factor if it exists and target_dtype was not specified
-                    target_dtype = np.dtype(type(scale_factor))
-                    coord.attrs[TARGET_DTYPE] = np.dtype(target_dtype).str
-                else:
-                    target_dtype = None
+            coord = self._data.coords[coord_name]
+            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+            add_offset = coord.attrs.get(ADD_OFFSET, None)
+            if TARGET_DTYPE in coord.attrs:
+                target_dtype = np.dtype(coord.attrs[TARGET_DTYPE])
+            elif scale_factor is not None:
+                # use the target_dtype of scale factor if it exists and target_dtype was not specified
+                target_dtype = np.dtype(type(scale_factor))
+                coord.attrs[TARGET_DTYPE] = np.dtype(target_dtype).str
+            else:
+                target_dtype = None
 
-                coord.data, scale_applied_on_coord = scale_dask_array(
-                    coord.data,
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                )
-                if scale_applied_on_coord is True:
-                    scale_applied = True
-                    coord.attrs[EOV_IS_SCALED] = True
+            coord_data_scaled, scale_applied_on_coord = scale_dask_array(
+                coord.data,
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+            )
+            self._data.assign_coords({coord_name: coord_data_scaled})
+            if scale_applied_on_coord is True:
+                scale_applied = True
+                coord.attrs[EOV_IS_SCALED] = True
         return scale_applied
 
     def unscale(
@@ -737,26 +738,25 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
         """
         # unscale coordinates: coordinates with SCALE_FACTOR or ADD_OFFSET attribute
         for coord_name in self._data.coords:
-            if coord_name not in self._data.coords.indexes.dims:
-                coord = self._data.coords[coord_name]
-                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
-                add_offset = coord.attrs.get(ADD_OFFSET, None)
-                target_dtype = coord.attrs.get(DTYPE, None)
-                fill_value = coord.attrs.get(FILL_VALUE, None)
-                if target_dtype is None:
-                    target_dtype = coord.data.dtype
-                    # use scale_factor/add_offset type as target_dtype
+            coord = self._data.coords[coord_name]
+            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+            add_offset = coord.attrs.get(ADD_OFFSET, None)
+            target_dtype = coord.attrs.get(DTYPE, None)
+            fill_value = coord.attrs.get(FILL_VALUE, None)
+            if target_dtype is None:
+                target_dtype = coord.data.dtype
+                # use scale_factor/add_offset type as target_dtype
 
-                coord.data, unscale_applied_on_coord = unscale_array(
-                    coord.data,
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                    fill_value=fill_value,
-                )
-                if unscale_applied_on_coord is True:
-                    unscale_applied = True
-                    coord.attrs.pop(EOV_IS_SCALED, None)
+            coord.data, unscale_applied_on_coord = unscale_array(
+                coord.data,
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+                fill_value=fill_value,
+            )
+            if unscale_applied_on_coord is True:
+                unscale_applied = True
+                coord.attrs.pop(EOV_IS_SCALED, None)
         return unscale_applied
 
     def _resolve_unscale_params(
@@ -965,24 +965,25 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
     def _mask_coords(self: EOV_MASK_SCALE_TYPE, mask_applied: bool) -> bool:
         # mask the coordinates: all except index coordinates
         for coord_name in self._data.coords:
-            if coord_name not in self._data.coords.indexes.dims:
-                coord = self._data.coords[coord_name]
-                coord_valid_min = coord.attrs.get(VALID_MIN, None)
-                coord_valid_max = coord.attrs.get(VALID_MAX, None)
-                coord_fill_value = coord.attrs.get(FILL_VALUE, None)
-                coord.data, mask_applied_on_coord = mask_array(
-                    coord.data,
-                    valid_min=coord_valid_min,
-                    valid_max=coord_valid_max,
-                    fill_value=coord_fill_value,
-                )
-                if mask_applied_on_coord is True:
-                    if coord_fill_value is None:
-                        coord_fill_value = np.ma.default_fill_value(coord.data)
-                    mask_applied = True
-                    coord.attrs[FILL_VALUE] = coord_fill_value
-                    coord.attrs[XARRAY_FILL_VALUE] = coord_fill_value
-                    coord.attrs[EOV_IS_MASKED] = True
+            # not index coords
+            coord = self._data.coords[coord_name]
+            coord_valid_min = coord.attrs.get(VALID_MIN, None)
+            coord_valid_max = coord.attrs.get(VALID_MAX, None)
+            coord_fill_value = coord.attrs.get(FILL_VALUE, None)
+            coord_data_masked, mask_applied_on_coord = mask_array(
+                coord.data,
+                valid_min=coord_valid_min,
+                valid_max=coord_valid_max,
+                fill_value=coord_fill_value,
+            )
+            self.data.assign_coords({coord_name: coord_data_masked})
+            if mask_applied_on_coord is True:
+                if coord_fill_value is None:
+                    coord_fill_value = np.ma.default_fill_value(coord.data)
+                mask_applied = True
+                coord.attrs[FILL_VALUE] = coord_fill_value
+                coord.attrs[XARRAY_FILL_VALUE] = coord_fill_value
+                coord.attrs[EOV_IS_MASKED] = True
         return mask_applied
 
     @property

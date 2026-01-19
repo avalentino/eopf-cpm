@@ -27,13 +27,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -54,13 +56,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -82,13 +86,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -109,13 +115,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -137,13 +145,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -164,13 +174,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -192,13 +204,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -219,13 +233,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -247,13 +263,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -274,13 +292,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -302,13 +322,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -329,13 +351,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -357,13 +381,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -385,13 +411,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -32768,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -32768,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -413,13 +441,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -441,13 +471,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -468,13 +500,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -497,13 +531,15 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
                     "bandwidth": 10.0,
-                    "wavelength": 440.0
+                    "wavelength": 440.0,
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -524,13 +560,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -553,13 +591,15 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
                     "bandwidth": 20.0,
-                    "wavelength": 550.0
+                    "wavelength": 550.0,
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -580,13 +620,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -609,13 +651,15 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
                     "bandwidth": 20.0,
-                    "wavelength": 670.0
+                    "wavelength": 670.0,
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -636,13 +680,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -665,13 +711,15 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
                     "bandwidth": 20.0,
-                    "wavelength": 865.0
+                    "wavelength": 865.0,
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -692,13 +740,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -721,13 +771,15 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
                     "bandwidth": 60.0,
-                    "wavelength": 1600.0
+                    "wavelength": 1600.0,
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -748,13 +800,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -777,13 +831,15 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
                     "bandwidth": 50.0,
-                    "wavelength": 2250.0
+                    "wavelength": 2250.0,
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -803,10 +859,14 @@
                     "short_name": "time_reference",
                     "calendar": "proleptic_gregorian",
                     "fill_value": -9223372036854775808,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808
+                    "fill_value": -9223372036854775808,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -827,12 +887,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             },
             "short_name": "latitude_geometry"
@@ -854,12 +918,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             },
             "short_name": "longitude_geometry"
@@ -882,12 +950,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -909,12 +981,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -936,12 +1012,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -963,12 +1043,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -990,12 +1074,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1017,12 +1105,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1044,12 +1136,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1071,12 +1167,16 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -999.0,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1099,13 +1199,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1128,13 +1230,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1156,13 +1260,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1183,13 +1289,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1210,13 +1318,15 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1253,10 +1363,14 @@
                     "flag_meanings": "land oblq_missing cloudy_n cloudy_o dual_view glint_n glint_o sdr_neg aod_zero fm_clim unc_failed invalid outlier low_ndvi clean_air_est high_sza",
                     "short_name": "aod_quality_flags",
                     "fill_value": 65535,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 }
             }
         },
@@ -1286,9 +1400,14 @@
                     ],
                     "flag_meanings": "olc_summary_saturated olc_dubious olc_sun_glint_risk olc_cosmetic olc_invalid olc_bright olc_tidal_region olc_fresh_inland_water olc_coastline olc_land",
                     "short_name": "olci_l1b_quality_flags",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
+                }
             }
         },
         {
@@ -1327,9 +1446,14 @@
                     ],
                     "flag_meanings": "sln_summary_isp_absent sln_summary_pixel_absent sln_summary_not_decompressed sln_summary_no_signal sln_summary_saturation sln_summary_invalid_radiance sln_summary_no_parameters sln_summary_unfilled_pixel sln_coastline sln_ocean sln_tidal sln_land sln_inland_water sln_cosmetic sln_day sln_twilight sln_sun_glint sln_snow sln_summary_cloud sln_summary_pointing",
                     "short_name": "slstrn_l1b_quality_flags",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
+                }
             }
         },
         {
@@ -1368,9 +1492,14 @@
                     ],
                     "flag_meanings": "slo_summary_isp_absent slo_summary_pixel_absent slo_summary_not_decompressed slo_summary_no_signal slo_summary_saturation slo_summary_invalid_radiance slo_summary_no_parameters slo_summary_unfilled_pixel slo_coastline slo_ocean slo_tidal slo_land slo_inland_water slo_cosmetic slo_day slo_twilight slo_sun_glint slo_snow slo_summary_cloud slo_summary_pointing",
                     "short_name": "slstro_l1b_quality_flags",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
+                }
             }
         },
         {

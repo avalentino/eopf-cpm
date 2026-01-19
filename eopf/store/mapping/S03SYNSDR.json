@@ -2101,14 +2101,14 @@
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_nadir_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2128,14 +2128,14 @@
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_nadir_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2155,14 +2155,14 @@
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_oblique_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2182,14 +2182,14 @@
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_oblique_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2309,7 +2309,8 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -2147483648
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2318,7 +2319,8 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2335,7 +2337,8 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -2147483648
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2344,7 +2347,8 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2361,7 +2365,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2369,7 +2373,7 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2387,7 +2391,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2395,7 +2399,7 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2413,7 +2417,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2421,7 +2425,7 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2439,7 +2443,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2447,7 +2451,7 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

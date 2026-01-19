@@ -23,7 +23,6 @@
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "dtype": "<i4",
-                    "dimensions": "rows columns",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
@@ -52,7 +51,6 @@
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "dtype": "<i4",
-                    "dimensions": "rows columns",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
@@ -82,7 +80,6 @@
                     "standard_name": "altitude",
                     "units": "meters",
                     "dtype": "<i2",
-                    "dimensions": "rows columns",
                     "positive": "up",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -103,14 +100,14 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows",
                     "long_name": "time of row measurement",
-                    "standard_name": "time_of_measurement",
+                    "standard_name": "time",
                     "units": "microseconds elapsed from 2000-01-01 00:00:00",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1,
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "calendar": "proleptic_gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -134,7 +131,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 01 (400.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 15.0,
@@ -165,7 +161,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 02 (412.5 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -196,7 +191,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 03 (442.5 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -227,7 +221,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 04 (490.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -258,7 +251,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 05 (510.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -289,7 +281,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 06 (560.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -320,7 +311,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 07 (620.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -351,7 +341,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 08 (665.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -382,7 +371,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 09 (673.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 7.5,
@@ -413,7 +401,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 10 (681.25 nm)",
                     "dtype": "<u2",
                     "bandwidth": 7.5,
@@ -444,7 +431,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 11 (708.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -475,7 +461,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 12 (753.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 7.5,
@@ -506,7 +491,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 16 (778.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 15.0,
@@ -537,7 +521,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 17 (865.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -568,7 +551,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 18 (885.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -599,7 +581,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with OLCI channel 21 (1020.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 40.0,
@@ -630,7 +611,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -661,7 +641,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -692,7 +671,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -723,7 +701,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 60.0,
@@ -754,7 +731,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 50.0,
@@ -785,7 +761,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -816,7 +791,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -847,7 +821,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -878,7 +851,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 60.0,
@@ -909,7 +881,6 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 50.0,
@@ -936,7 +907,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "aerosol model index number",
                     "dtype": "<u1",
                     "standard_name": "aerosol_model_index_number",
@@ -963,7 +933,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "aerosol angstrom exponent at 550 nm",
                     "dtype": "<u1",
                     "standard_name": "atmosphere_angstrom_exponent",
@@ -995,7 +964,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "aerosol optical thickness at 550 nm",
                     "dtype": "<u2",
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
@@ -1025,7 +993,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         1,
                         2,
@@ -1041,7 +1008,8 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {}
             }
         },
         {
@@ -1051,7 +1019,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         4096,
                         2048,
@@ -1073,7 +1040,8 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {}
             }
         },
         {
@@ -1083,7 +1051,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         8388608,
                         4194304,
@@ -1125,7 +1092,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         8388608,
                         4194304,
@@ -1167,7 +1133,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         32768,
                         16384,
@@ -1205,7 +1170,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 01 (400.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 15.0,
@@ -1236,7 +1200,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 02 (412.5 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1267,7 +1230,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 03 (442.5 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1298,7 +1260,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 04 (490.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1329,7 +1290,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 05 (510.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1360,7 +1320,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 06 (560.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1391,7 +1350,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 07 (620.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1422,7 +1380,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 08 (665.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1453,7 +1410,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 09 (673.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 7.5,
@@ -1484,7 +1440,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 10 (681.25 nm)",
                     "dtype": "<u2",
                     "bandwidth": 7.5,
@@ -1515,7 +1470,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 11 (708.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1546,7 +1500,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 12 (753.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 7.5,
@@ -1577,7 +1530,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 16 (778.75 nm)",
                     "dtype": "<u2",
                     "bandwidth": 15.0,
@@ -1609,7 +1561,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 17 (865.0 nm)",
-                    "dimensions": "rows columns",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
                     "standard_name": "surface_directional_reflectance_error_estimate",
@@ -1639,7 +1590,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 18 (885.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 10.0,
@@ -1670,7 +1620,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 21 (1020.0 nm)",
                     "dtype": "<u2",
                     "bandwidth": 40.0,
@@ -1701,7 +1650,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -1732,7 +1680,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -1763,7 +1710,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -1794,7 +1740,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -1825,7 +1770,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -1856,7 +1800,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 20.0,
@@ -1887,7 +1830,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 60.0,
@@ -1918,7 +1860,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 60.0,
@@ -1949,7 +1890,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                     "dtype": "<u2",
                     "bandwidth": 50.0,
@@ -1980,7 +1920,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                     "dtype": "<u2",
                     "bandwidth": 50.0,
@@ -2011,7 +1950,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "standard error of aerosol optical thickness at 550 nm",
                     "dtype": "<u2",
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol_standard_error",
@@ -2041,7 +1979,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "sun azimuth angle",
                     "standard_name": "solar_azimuth_angle",
                     "units": "degrees",
@@ -2071,7 +2008,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "sun zenith angle",
                     "standard_name": "solar_zenith_angle",
                     "units": "degrees",
@@ -2101,7 +2037,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "olci viewing incidence azimuth angle",
                     "standard_name": "olci_view_azimuth_angle",
                     "units": "degrees",
@@ -2131,7 +2066,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "olci viewing incidence zenith angle",
                     "standard_name": "OLCI_view_zenith_angle",
                     "units": "degrees",
@@ -2161,21 +2095,20 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_nadir_tp",
                     "long_name": "slstr nadir viewing incidence azimuth angle",
                     "standard_name": "sensor_azimuth_angle",
                     "units": "degrees",
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_nadir_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2189,21 +2122,20 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_nadir_tp",
                     "long_name": "slstr nadir viewing incidence zenith angle",
                     "standard_name": "sensor_zenith_angle",
                     "units": "degrees",
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_nadir_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2217,21 +2149,20 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_oblique_tp",
                     "long_name": "slstr oblique viewing incidence azimuth angle",
                     "standard_name": "slstr_oblique_view_azimuth_angle",
                     "units": "degrees",
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_oblique_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2245,21 +2176,20 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_oblique_tp",
                     "long_name": "slstr oblique viewing incidence zenith angle",
                     "standard_name": "slstr_oblique_view_zenith_angle",
                     "units": "degrees",
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_oblique_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": NaN,
+                    "fill_value": 9.969209968386869e+36,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
@@ -2273,7 +2203,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "air pressure at mean sea level",
                     "standard_name": "air_pressure_at_sea_level",
                     "units": "hPa",
@@ -2301,7 +2230,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "total atmospheric columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "units": "Kg.m-2",
@@ -2325,7 +2253,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "total atmospheric columnar water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "units": "g.cm-2",
@@ -2382,8 +2309,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor"
+                    "fill_value": -2147483648
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2392,9 +2318,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "dtype": "<f8",
-                    "dimensions": "olci_tp",
-                    "scale_factor": "from_legacy_attr:scale_factor"
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2411,8 +2335,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor"
+                    "fill_value": -2147483648
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2421,9 +2344,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "dtype": "<f8",
-                    "dimensions": "olci_tp",
-                    "scale_factor": "from_legacy_attr:scale_factor"
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2440,7 +2361,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2448,9 +2369,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
-                    "dtype": "<f8",
-                    "dimensions": "slstr_nadir_tp"
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2467,7 +2387,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2475,9 +2395,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
-                    "dtype": "<f8",
-                    "dimensions": "slstr_nadir_tp"
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2494,7 +2413,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2502,9 +2421,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
-                    "dtype": "<f8",
-                    "dimensions": "slstr_oblique_tp"
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2521,7 +2439,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2529,9 +2447,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": NaN,
-                    "dtype": "<f8",
-                    "dimensions": "slstr_oblique_tp"
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

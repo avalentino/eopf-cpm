@@ -83,17 +83,13 @@
                     "positive": "up",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
                     "fill_value": -32768,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
@@ -111,9 +107,7 @@
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1,
                     "dtype": "<f8",
-                    "calendar": "proleptic_gregorian",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "calendar": "proleptic_gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -122,9 +116,7 @@
                 "mask_and_scale": {
                     "fill_value": -1,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
@@ -1010,19 +1002,14 @@
                     "flag_meanings": "cloud cloud_ambiguous cloud_margin snow_ice",
                     "long_name": "synergy cloud flag",
                     "dtype": "<u1",
-                    "standard_name": "synergy_cloud_flags",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "standard_name": "synergy_cloud_flags"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
                 ],
-                "mask_and_scale": {
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
-                }
+                "mask_and_scale": {}
             }
         },
         {
@@ -1047,19 +1034,14 @@
                     "flag_meanings": "olc_land olc_coastline olc_fresh_inland_water olc_tidal_region olc_bright olc_invalid olc_cosmetic olc_sun_glint_risk olc_dubious olc_summary_saturated",
                     "long_name": "selected quality and classification flags for OLCI SYN channels",
                     "dtype": "<u2",
-                    "standard_name": "Selected_quality_and_classification_flags_for_olci_syn_channels",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "standard_name": "Selected_quality_and_classification_flags_for_olci_syn_channels"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
                 ],
-                "mask_and_scale": {
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
-                }
+                "mask_and_scale": {}
             }
         },
         {
@@ -1975,8 +1957,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1987,8 +1968,7 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
@@ -2006,8 +1986,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2017,8 +1996,7 @@
                     "fill_value": -2147483648,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             },
             "coords_namespace": "olci"
@@ -2037,8 +2015,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2048,8 +2025,7 @@
                     "fill_value": -2147483648,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             },
             "coords_namespace": "olci"
@@ -2068,8 +2044,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2079,8 +2054,7 @@
                     "fill_value": -2147483648,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             },
             "coords_namespace": "olci"
@@ -2099,8 +2073,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2110,8 +2083,7 @@
                     "fill_value": -2147483648,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             },
             "coords_namespace": "olci"
@@ -2237,9 +2209,7 @@
                     "dtype": "<f4",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -1.0,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2248,9 +2218,7 @@
                 "mask_and_scale": {
                     "fill_value": -1.0,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             },
             "is_optional": true
@@ -2266,18 +2234,14 @@
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "units": "Kg.m-2",
                     "dtype": "<f4",
-                    "fill_value": -1.0,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": -1.0,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "fill_value": -1.0
                 }
             },
             "is_optional": true
@@ -2345,9 +2309,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "fill_value": -2147483648
                 },
                 "attributes": {
                     "long_name": "Latitude (WGS-84)",
@@ -2356,9 +2318,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "dtype": "<f8",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2375,9 +2335,7 @@
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "fill_value": -2147483648
                 },
                 "attributes": {
                     "long_name": "Longitude (WGS-84)",
@@ -2386,9 +2344,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
-                    "dtype": "<f8",
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "add_offset": "from_legacy_attr:add_offset"
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

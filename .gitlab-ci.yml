@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:python3.11
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:python3.13
 
 stages:
   - test

@@ -14,6 +14,7 @@
 # limitations under the License.
 import multiprocessing
 import os
+import tempfile
 import time
 import weakref
 from enum import Flag, auto
@@ -21,13 +22,20 @@ from typing import Any, Sized
 
 import pytest
 
+from eopf import AnyPath
 from eopf.common import functions_utils
 from eopf.common.functions_utils import (
-    AllowedMultiplicity, compute_crc,
-    expand_env_var_in_dict, is_last,
-    nested_apply, not_none,
-    parse_flag_expr, resolve_path_in_dict,
-    safe_eval, verify_multiplicity,
+    AllowedMultiplicity,
+    change_working_dir,
+    compute_crc,
+    expand_env_var_in_dict,
+    is_last,
+    nested_apply,
+    not_none,
+    parse_flag_expr,
+    resolve_path_in_dict,
+    safe_eval,
+    verify_multiplicity,
 )
 from eopf.exceptions.errors import TimeOutError
 
@@ -119,13 +127,11 @@ class TestFlags(Flag):
     ],
 )
 def test_parse_flag_expr(data, expected):
-
     assert parse_flag_expr(data, TestFlags) == expected
 
 
 @pytest.mark.unit
 def test_crc():
-
     nested_dict = {
         "properties": {
             "product:type": "S02MSIL1C",
@@ -226,3 +232,27 @@ def test_verify_multiplicity(value: Sized, multiplicity: AllowedMultiplicity | i
 def test_verify_multiplicity_error(value: Sized, multiplicity: AllowedMultiplicity | int):
     with pytest.raises(ValueError):
         verify_multiplicity(value, multiplicity)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "payload_file",
+    [
+        "./payload.yaml",
+        "payload.yaml",
+        tempfile.gettempdir(),
+        "truc/payload.yaml",
+    ],
+)
+def test_change_working_dir(payload_file: str):
+    payload_dir = AnyPath.cast(payload_file).dirname()
+    print("dirname:")
+    payload_dir.mkdir(exist_ok=True)
+    os.path.dirname(payload_file)
+    print("payload:")
+    print(payload_file)
+    print(payload_dir)
+    working_dir = payload_dir
+    expected = working_dir.absolute.path
+    with change_working_dir(working_dir):
+        assert os.getcwd() == expected

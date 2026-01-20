@@ -5,14 +5,50 @@
             "dtype": "uint16",
             "dims": [
                 "packet_number"
-            ]
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
         },
         "/measurements/isp": {
             "dtype": "uint8",
             "dims": [
                 "packet_number",
                 "max_data_length"
-            ]
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
         }
     },
     "attrs": {
@@ -38,6 +74,7 @@
         "stac_discovery/properties/eopf:instrument_mode": {},
         "stac_discovery/properties/processing:lineage": {},
         "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:orbit_cycle": {},
         "stac_discovery/properties/sat:relative_orbit": {},
         "stac_discovery/properties/sat:orbit_state": {},
         "stac_discovery/properties/sat:platform_international_designator": {},
@@ -62,7 +99,6 @@
         "other_metadata/receiving_stop_time": {},
         "other_metadata/absolute_pass_number": {},
         "other_metadata/relative_pass_number": {},
-        "other_metadata/cycle_number": {},
         "other_metadata/phase_identifier": {},
         "other_metadata/ephemeris/start/TAI": {},
         "other_metadata/ephemeris/start/UTC": {},
@@ -85,10 +121,12 @@
         "other_metadata/product_unit/type": {},
         "other_metadata/product_unit/duration": {},
         "processing_history": {
-            "required": false
+            "required": false,
+            "dont_look_under": true
         },
         "stac_discovery/properties/processing:software": {
-            "required": false
+            "required": false,
+            "dont_look_under": true
         }
     }
 }

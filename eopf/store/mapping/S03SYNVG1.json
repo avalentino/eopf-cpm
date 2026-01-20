@@ -25,11 +25,13 @@
                     "short_name": "longitude",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 }
             }
         },
@@ -49,11 +51,13 @@
                     "short_name": "latitude",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 }
             }
         },
@@ -71,9 +75,12 @@
                     "standard_name": "latitude_cell_boundaries",
                     "long_name": "latitude cell boundaries",
                     "short_name": "lat_bnds",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                }
             }
         },
         {
@@ -90,9 +97,12 @@
                     "standard_name": "longitude_cell_boundaries",
                     "long_name": "longitude cell boundaries",
                     "short_name": "lon_bnds",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                }
             }
         },
         {
@@ -109,9 +119,12 @@
                     "standard_name": "latitude_cell_boundaries",
                     "long_name": "latitude cell boundaries",
                     "short_name": "lat_bnds_geometry",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                }
             },
             "coords_namespace": "ag"
         },
@@ -129,9 +142,12 @@
                     "standard_name": "longitude_cell_boundaries",
                     "long_name": "longitude cell boundaries",
                     "short_name": "lon_bnds_geometry",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                }
             },
             "coords_namespace": "ag"
         },
@@ -634,7 +650,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lat_bnds",
@@ -643,7 +660,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -659,7 +677,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lon_bnds",
@@ -668,7 +687,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -683,11 +703,14 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {},
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "standard_name": "latitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -704,7 +727,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lat_bnds",
@@ -713,7 +737,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -728,11 +753,14 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {},
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "standard_name": "longitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -749,7 +777,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lon_bnds",
@@ -758,7 +787,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -798,11 +828,14 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {},
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "standard_name": "latitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -819,7 +852,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lat_bnds",
@@ -828,7 +862,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -843,11 +878,14 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {},
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "standard_name": "longitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -864,7 +902,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lon_bnds",
@@ -873,7 +912,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -888,11 +928,14 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {},
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "standard_name": "latitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -909,7 +952,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lat_bnds",
@@ -918,7 +962,8 @@
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -933,11 +978,14 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {},
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "standard_name": "longitude_cell_boundaries",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -954,7 +1002,8 @@
                 ],
                 "mask_and_scale": {
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "bounds": "lon_bnds",
@@ -963,7 +1012,8 @@
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8"
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

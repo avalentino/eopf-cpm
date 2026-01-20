@@ -1002,14 +1002,17 @@
                     "flag_meanings": "cloud cloud_ambiguous cloud_margin snow_ice",
                     "long_name": "synergy cloud flag",
                     "dtype": "<u1",
-                    "standard_name": "synergy_cloud_flags"
+                    "standard_name": "synergy_cloud_flags",
+                    "fill_value": 255
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
                 ],
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "fill_value": 255
+                }
             }
         },
         {
@@ -1034,14 +1037,17 @@
                     "flag_meanings": "olc_land olc_coastline olc_fresh_inland_water olc_tidal_region olc_bright olc_invalid olc_cosmetic olc_sun_glint_risk olc_dubious olc_summary_saturated",
                     "long_name": "selected quality and classification flags for OLCI SYN channels",
                     "dtype": "<u2",
-                    "standard_name": "Selected_quality_and_classification_flags_for_olci_syn_channels"
+                    "standard_name": "Selected_quality_and_classification_flags_for_olci_syn_channels",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
                 ],
-                "mask_and_scale": {}
+                "mask_and_scale": {
+                    "fill_value": 65535
+                }
             }
         },
         {
@@ -1154,13 +1160,17 @@
                     "flag_meanings": "syn_high_error syn_too_low syn_negative_curvature syn_success syn_aerosol_filled syn_border syn_partly_water syn_partly_cloudy syn_no_slo syn_no_sln syn_no_olc syn_land syn_aot_climato syn_sdr_oor syn_snow_risk syn_cloud",
                     "long_name": "synergy classification and aerosol retrieval flags",
                     "dtype": "<u2",
-                    "standard_name": "synergy_classification_and_aerosol_retrieval_flags"
+                    "standard_name": "synergy_classification_and_aerosol_retrieval_flags",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "fill_value": 65535
+                }
             }
         },
         {

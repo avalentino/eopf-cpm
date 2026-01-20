@@ -64,9 +64,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -74,7 +74,11 @@
                     "long_name": "DEM corrected latitude",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -89,9 +93,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -99,7 +103,11 @@
                     "long_name": "DEM corrected longitude",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -114,14 +122,17 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -15,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -128,
-                    "valid_max": 15,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<i1"
                 },
                 "attributes": {
                     "long_name": "resampling along-track frame offset",
-                    "dtype": "<i1"
+                    "dtype": "<i1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -128
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -138,15 +149,18 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 0,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -1,
-                    "valid_max": 3699,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<i2"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "long_name": "detector index for each pixel",
-                    "dtype": "<i2"
+                    "dtype": "<i2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -168,7 +182,8 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01 00:00:00"
+                    "units": "microseconds since 2000-01-01 00:00:00",
+                    "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -204,9 +219,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -90000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 90000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -214,22 +229,26 @@
                     "long_name": "latitude of tie points",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "target_path": "coords:tie_point:pressure_level",
-            "source_path": "tie_meteo.nc:tie_pressure_levels",
-            "accessor_id": "netcdf-dimension",
+            "source_path": "tie_meteo.nc:reference_pressure_level",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "pressure_level"
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "dtype": "<i8"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -250,9 +269,9 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -2147483648,
-                    "valid_max": 180000000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "eopf_target_dtype": "<f8"
                 },
@@ -260,7 +279,11 @@
                     "long_name": "longitude of tie points",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -278,8 +301,8 @@
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
@@ -287,7 +310,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 01",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -306,8 +334,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -316,7 +344,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 02",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -335,8 +368,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -345,7 +378,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 03",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -364,8 +402,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -374,7 +412,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 04",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -393,8 +436,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -403,7 +446,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 05",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -422,8 +470,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -432,7 +480,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 06",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -451,8 +504,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -461,7 +514,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 07",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -480,8 +538,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -490,7 +548,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 08",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -509,8 +572,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -519,7 +582,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 09",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -538,8 +606,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -548,7 +616,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 10",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -567,8 +640,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -577,7 +650,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 11",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -596,8 +674,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -606,7 +684,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 12",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -625,8 +708,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -635,7 +718,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 13",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -654,8 +742,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -664,7 +752,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 14",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -683,8 +776,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -693,7 +786,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 15",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -712,8 +810,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -722,7 +820,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 16",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -741,8 +844,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -751,7 +854,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 17",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -770,8 +878,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -780,7 +888,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 18",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -799,8 +912,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -809,7 +922,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 19",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -828,8 +946,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -838,7 +956,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 20",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -857,8 +980,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 65534,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
                     "eopf_target_dtype": "<f4"
                 },
@@ -867,7 +990,12 @@
                     "long_name": "TOA radiance for OLCI acquisition band 21",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -904,7 +1032,8 @@
                     "long_name": "classification and quality flags",
                     "dtype": "<u4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {}
             },
             "coords_namespace": "image",
             "short_name": "quality_flags"
@@ -922,8 +1051,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -931,7 +1060,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 01",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -951,8 +1085,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -960,7 +1094,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 02",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -980,8 +1119,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -989,7 +1128,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 03",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1009,8 +1153,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1018,7 +1162,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 04",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1038,8 +1187,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1047,7 +1196,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 05",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1067,8 +1221,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1076,7 +1230,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 06",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1096,8 +1255,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1105,7 +1264,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 07",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1125,8 +1289,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1134,7 +1298,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 08",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1154,8 +1323,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1163,7 +1332,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 09",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1183,8 +1357,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1192,7 +1366,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 10",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1212,8 +1391,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1221,7 +1400,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 11",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1241,8 +1425,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1250,7 +1434,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 12",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1270,8 +1459,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1279,7 +1468,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 13",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1299,8 +1493,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1308,7 +1502,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 14",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1328,8 +1527,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1337,7 +1536,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 15",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1357,8 +1561,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1366,7 +1570,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 16",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1386,8 +1595,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1395,7 +1604,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 17",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1415,8 +1629,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1424,7 +1638,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 18",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1444,8 +1663,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1453,7 +1672,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 19",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1473,8 +1697,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1482,7 +1706,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 20",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1502,8 +1731,8 @@
                 "mask_and_scale": {
                     "add_offset": "from_legacy_attr:add_offset",
                     "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 254,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
                     "eopf_target_dtype": "<f4"
                 },
@@ -1511,7 +1740,12 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 21",
                     "dtype": "<u1",
-                    "units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1534,8 +1768,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "fill_value": -2147483648,
                     "eopf_target_dtype": "<f8"
@@ -1544,7 +1778,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) azimuth angle",
                     "dtype": "<i4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1567,8 +1805,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "fill_value": 4294967295,
                     "eopf_target_dtype": "<f8"
@@ -1577,7 +1815,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) zenith angle",
                     "dtype": "<u4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 4294967295,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1600,8 +1842,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "fill_value": -2147483648,
                     "eopf_target_dtype": "<f8"
@@ -1610,7 +1852,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun azimuth angle",
                     "dtype": "<i4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1633,8 +1879,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 180000000,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "fill_value": 4294967295,
                     "eopf_target_dtype": "<f8"
@@ -1643,7 +1889,11 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun zenith angle",
                     "dtype": "<u4",
-                    "units": "degrees"
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 4294967295,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1660,9 +1910,9 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "valid_min": -1000,
+                    "valid_min": "from_legacy_attr:valid_min",
                     "fill_value": -32768,
-                    "valid_max": 9000,
+                    "valid_max": "from_legacy_attr:valid_max",
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
@@ -1670,7 +1920,10 @@
                     "standard_name": "altitude",
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                     "dtype": "<i2",
-                    "units": "m"
+                    "units": "m",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1705,8 +1958,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
-                    "valid_max": 400.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
@@ -1714,7 +1967,10 @@
                     "standard_name": "air_temperature",
                     "long_name": "air temperature vertical profile",
                     "dtype": "<f4",
-                    "units": "K"
+                    "units": "K",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1752,15 +2008,18 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": -100.0,
-                    "valid_max": 100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
                     "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dtype": "<f4",
-                    "units": "m.s-1"
+                    "units": "m.s-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1784,8 +2043,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
-                    "valid_max": 100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
@@ -1793,7 +2052,10 @@
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
                     "dtype": "<f4",
-                    "units": "%"
+                    "units": "%",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1817,8 +2079,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
-                    "valid_max": 1500.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
@@ -1826,7 +2088,10 @@
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
                     "dtype": "<f4",
-                    "units": "hPa"
+                    "units": "hPa",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1850,8 +2115,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
-                    "valid_max": 100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
@@ -1859,7 +2124,10 @@
                     "standard_name": "atmosphere_water_vapor_content",
                     "long_name": "total column water vapour content",
                     "dtype": "<f4",
-                    "units": "kg.m-2"
+                    "units": "kg.m-2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1883,8 +2151,8 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0.0,
-                    "valid_max": 100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
@@ -1892,7 +2160,10 @@
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
-                    "units": "kg.m-2"
+                    "units": "kg.m-2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1910,14 +2181,17 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 0.0,
-                    "valid_max": 650.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
                     "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
                     "dtype": "<f4",
-                    "units": "nm"
+                    "units": "nm",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1933,14 +2207,17 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 390.0,
-                    "valid_max": 1040.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
                     "long_name": "OLCI characterised central wavelength",
                     "dtype": "<f4",
-                    "units": "nm"
+                    "units": "nm",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1956,11 +2233,12 @@
                     "bands2"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 0
+                    "fill_value": NaN
                 },
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "fill_value": NaN
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1976,14 +2254,17 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "valid_min": 500.0,
-                    "valid_max": 2500.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0
                 },
                 "attributes": {
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "dtype": "<f4",
-                    "units": "mW.m-2.nm-1"
+                    "units": "mW.m-2.nm-1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2065,7 +2346,7 @@
             ],
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+            "product:acquisition_type": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "product:type": "Text(S03OLCERR)",
             "proj:shape": [
                 {

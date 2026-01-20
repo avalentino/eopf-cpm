@@ -75,8 +75,10 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name : math # Name of the module
       alias : m # Optional, alias for example import numpy as "np"
       nested : true # Import all sub attributes/functions from the lib from module import "*"
+      # For example to load an external store with @EOStoreFactory.register_store("<name>") decorator
+      # Or an external accessor
     - name: empty_test_store
-      folder: ./tests/store # Optional, add this folder in sys.path to import
+      folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
     # Breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
@@ -305,7 +307,7 @@ external_modules:
 breakpoints:
     (``optional``) Configure the breakpoint component :ref:`breakpoint-usage`
 
-    * **"activate_all"**: activate all breakpoints
+    * **"all"**: bool, activate all breakpoints, default to False
     * **"folder"**: folder to put the breakpoints
     * **"store_params"**: S3 options
     * **"ids"**: list of activated breakpoint ids
@@ -313,7 +315,7 @@ breakpoints:
 
 workflow:
     can be an item or a list of
-        * **"active"**: (optional) Allows to deactivate this step
+        * **"active"**: (optional) Allows to deactivate this step for testing other execution path
         * **"validate"**: (optional) Allows to deactivate the validation of this unit outputs
         * **"step"**: (information) Step number information, not used during processing
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**

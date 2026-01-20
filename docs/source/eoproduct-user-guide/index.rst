@@ -19,3 +19,4 @@ examples that describe many common tasks that you can accomplish when using a Da
    Supported product formats <supported_formats>
    Converting products <convert>
    Scaling and masking <scale_mask>
+   Product Merge <product_merge>

@@ -129,6 +129,7 @@ def invalid_product() -> DataTree:
         product[group]["image/b02"].attrs["short_name"] = "truc"
         product[group]["image/b02"].attrs["standard_name"] = "unknown"
         product[group]["image/b02"].attrs["dtype"] = "truc"
+        product[group]["image/b02"].attrs["truc"] = "truc"
 
         # --- Empty group variable ---
         empty = xr.DataArray(

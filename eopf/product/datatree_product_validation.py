@@ -413,7 +413,7 @@ def check_variable_attributes(
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"""{variable.path}/{attr} not in optional variable attributes list:"""
+                f"""{variable.name}/{attr} not in optional variable attributes list:"""
                 f"""{list(OPTIONAL_VARIABLE_ATTRS)}""",
                 logger,
             )

@@ -445,7 +445,23 @@ eccodes==2.45.0 \
     --hash=sha256:08fe1544e6fa597a416bde9a630af4b6e34a021bc3c209f0ece4f7ed5990f992 \
     --hash=sha256:0ba61dbd2844843f1fd466c8ca24107932cc40088338f6176428cf38c533c08c \
     --hash=sha256:2f07d8892cca722cf67528d3f82d25c851f298cb9b9c6de4c79cb8698857a8ef
-    # via cfgrib
+    # via
+    #   cfgrib
+    #   eopf
+eccodeslib==2.44.1.8 ; sys_platform != 'win32' \
+    --hash=sha256:0f0b899b259d2ca8938407d29df22f016eee10d1e20543b97d7a3e800ef8d551 \
+    --hash=sha256:577adfe79ef0e8e2c9c2be8dcc51db6023930033c9b2f886cca152dec718e33b \
+    --hash=sha256:94832f1af9620d38ef59194a73cc7d52398e435724fb70ce97c46ba5822f14be \
+    --hash=sha256:f89f86b655960d95cceaefdfda704e94e272194c105c1227b330ec1791fce78b
+    # via eopf
+eckitlib==1.32.4.8 ; sys_platform != 'win32' \
+    --hash=sha256:72f6db669b5fe3b42a158073753786951803544d38810f64fd5909237784fa4e \
+    --hash=sha256:ada849224db8e9ad82a359450220145c49e10befad53988e5f8c81a82494625d \
+    --hash=sha256:d865becc32190021715052ebc3d5b93ccc0cb4c74c10afc4c9d95717e12917af \
+    --hash=sha256:f2fa4dfe63b163ca625c54d18b95d5712d18b3050fc91bd70fe7fdffdd212df4
+    # via
+    #   eccodeslib
+    #   fckitlib
 elementpath==5.1.0 \
     --hash=sha256:41aa6f08f1e7b02f3ae3f8ab56f84d0a564e9214a56e63fc34e6fd03f3c8f01d \
     --hash=sha256:61618f64686ce73cf6f191b17298e2568e9a1763b125fc7f2cb796ad0eacfd1e
@@ -466,6 +482,12 @@ fastjsonschema==2.21.2 \
     --hash=sha256:1c797122d0a86c5cace2e54bf4e819c36223b552017172f32c5c024a6b77e463 \
     --hash=sha256:b1eb43748041c880796cd077f1a07c3d94e93ae84bba5ed36800a33554ae05de
     # via nbformat
+fckitlib==0.14.1.8 ; sys_platform != 'win32' \
+    --hash=sha256:05e3f1190c4bbef4942d6b4088d6eb9e3248b1d4f18f33bebdf88e28b82786d2 \
+    --hash=sha256:241a1d1ae517ada7b29713b72a8a1fe72b0c45c1e145bb48f4aae1a5e2070256 \
+    --hash=sha256:b637a1481192bc0d0377f9551872b9ce8e9e529c9c6ef13bf39ca25b738ae7b1 \
+    --hash=sha256:c1cd719b1efea18c4fe5456254238f8c647116d684f2a045ead7016833688dfd
+    # via eccodeslib
 filelock==3.20.3 \
     --hash=sha256:18c57ee915c7ec61cff0ecf7f0f869936c7c30191bb0cf406f1341778d0834e1 \
     --hash=sha256:4b0dda527ee31078689fc205ec4f1c1bf7d56cf88b6dc9426c4f230e46c2dce1

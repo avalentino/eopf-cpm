@@ -220,7 +220,23 @@ eccodes==2.45.0 \
     --hash=sha256:08fe1544e6fa597a416bde9a630af4b6e34a021bc3c209f0ece4f7ed5990f992 \
     --hash=sha256:0ba61dbd2844843f1fd466c8ca24107932cc40088338f6176428cf38c533c08c \
     --hash=sha256:2f07d8892cca722cf67528d3f82d25c851f298cb9b9c6de4c79cb8698857a8ef
-    # via cfgrib
+    # via
+    #   cfgrib
+    #   eopf
+eccodeslib==2.44.1.8 ; sys_platform != 'win32' \
+    --hash=sha256:0f0b899b259d2ca8938407d29df22f016eee10d1e20543b97d7a3e800ef8d551 \
+    --hash=sha256:577adfe79ef0e8e2c9c2be8dcc51db6023930033c9b2f886cca152dec718e33b \
+    --hash=sha256:94832f1af9620d38ef59194a73cc7d52398e435724fb70ce97c46ba5822f14be \
+    --hash=sha256:f89f86b655960d95cceaefdfda704e94e272194c105c1227b330ec1791fce78b
+    # via eopf
+eckitlib==1.32.4.8 ; sys_platform != 'win32' \
+    --hash=sha256:72f6db669b5fe3b42a158073753786951803544d38810f64fd5909237784fa4e \
+    --hash=sha256:ada849224db8e9ad82a359450220145c49e10befad53988e5f8c81a82494625d \
+    --hash=sha256:d865becc32190021715052ebc3d5b93ccc0cb4c74c10afc4c9d95717e12917af \
+    --hash=sha256:f2fa4dfe63b163ca625c54d18b95d5712d18b3050fc91bd70fe7fdffdd212df4
+    # via
+    #   eccodeslib
+    #   fckitlib
 elementpath==5.1.0 \
     --hash=sha256:41aa6f08f1e7b02f3ae3f8ab56f84d0a564e9214a56e63fc34e6fd03f3c8f01d \
     --hash=sha256:61618f64686ce73cf6f191b17298e2568e9a1763b125fc7f2cb796ad0eacfd1e
@@ -233,6 +249,12 @@ fasteners==0.20 ; sys_platform != 'emscripten' \
     --hash=sha256:55dce8792a41b56f727ba6e123fcaee77fd87e638a6863cec00007bfea84c8d8 \
     --hash=sha256:9422c40d1e350e4259f509fb2e608d6bc43c0136f79a00db1b49046029d0b3b7
     # via zarr
+fckitlib==0.14.1.8 ; sys_platform != 'win32' \
+    --hash=sha256:05e3f1190c4bbef4942d6b4088d6eb9e3248b1d4f18f33bebdf88e28b82786d2 \
+    --hash=sha256:241a1d1ae517ada7b29713b72a8a1fe72b0c45c1e145bb48f4aae1a5e2070256 \
+    --hash=sha256:b637a1481192bc0d0377f9551872b9ce8e9e529c9c6ef13bf39ca25b738ae7b1 \
+    --hash=sha256:c1cd719b1efea18c4fe5456254238f8c647116d684f2a045ead7016833688dfd
+    # via eccodeslib
 findlibs==0.1.2 \
     --hash=sha256:1f56d220c69686392ebdc4c65b32ee344818bca633643a8c97592957d1728122 \
     --hash=sha256:5348bbc7055d2a505962576c2e285b6c0aae6d749f82ba71296e7d41336e66e8

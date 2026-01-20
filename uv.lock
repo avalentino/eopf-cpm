@@ -875,6 +875,32 @@ wheels = [
 ]
 
 [[package]]
+name = "eccodeslib"
+version = "2.44.1.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "eckitlib" },
+    { name = "fckitlib" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ff/f3/79e72d92bc67db325571a3e9c1f2ec4a4a76441f13a46f7e4d1e6015941d/eccodeslib-2.44.1.8-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:577adfe79ef0e8e2c9c2be8dcc51db6023930033c9b2f886cca152dec718e33b", size = 8922201, upload-time = "2025-12-09T07:58:47.937Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/9f/f00de64aaa1473e0a93451aaae0c0569f5c68190c3399374366ff38b64bb/eccodeslib-2.44.1.8-cp313-cp313-macosx_13_0_x86_64.whl", hash = "sha256:94832f1af9620d38ef59194a73cc7d52398e435724fb70ce97c46ba5822f14be", size = 8724227, upload-time = "2025-12-09T07:57:16.07Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/63/fd3c78288940f41ab6ecb617c0ba72f47e7899c3ea724ff73c10c6d61ad0/eccodeslib-2.44.1.8-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:f89f86b655960d95cceaefdfda704e94e272194c105c1227b330ec1791fce78b", size = 21086798, upload-time = "2025-12-09T07:58:48.793Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/84/719acdb4f5fd8146e2a5d8b9064be53179119e43e894b588f564a7b2ceaf/eccodeslib-2.44.1.8-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:0f0b899b259d2ca8938407d29df22f016eee10d1e20543b97d7a3e800ef8d551", size = 20955497, upload-time = "2025-12-09T08:02:54.361Z" },
+]
+
+[[package]]
+name = "eckitlib"
+version = "1.32.4.8"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c5/97/412af32b15025395280fe3202ee853d00e0d2d60eff0df16ea8e11587522/eckitlib-1.32.4.8-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:d865becc32190021715052ebc3d5b93ccc0cb4c74c10afc4c9d95717e12917af", size = 2925916, upload-time = "2025-12-09T07:58:54.297Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/3f/b6ded601c24c4c68d85a8fd04a9b0523ae08b7bba6682ffb8bb2b77e1735/eckitlib-1.32.4.8-cp313-cp313-macosx_13_0_x86_64.whl", hash = "sha256:f2fa4dfe63b163ca625c54d18b95d5712d18b3050fc91bd70fe7fdffdd212df4", size = 3029106, upload-time = "2025-12-09T07:57:23.933Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/2b/d0c121f3865cfab217af47f12107992dffd911ac7379f9b4d07417c4e623/eckitlib-1.32.4.8-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ada849224db8e9ad82a359450220145c49e10befad53988e5f8c81a82494625d", size = 44307678, upload-time = "2025-12-09T07:58:59.98Z" },
+    { url = "https://files.pythonhosted.org/packages/87/7c/3e97f50f9d1abeab9b573c5896fd8e58cc1488907323fb4778278362353e/eckitlib-1.32.4.8-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:72f6db669b5fe3b42a158073753786951803544d38810f64fd5909237784fa4e", size = 44948779, upload-time = "2025-12-09T08:03:09.508Z" },
+]
+
+[[package]]
 name = "elementpath"
 version = "5.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -898,6 +924,8 @@ dependencies = [
     { name = "dask-image" },
     { name = "deepdiff" },
     { name = "distributed" },
+    { name = "eccodes" },
+    { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "fastapi" },
     { name = "fsspec" },
     { name = "future" },
@@ -1084,7 +1112,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4" },
     { name = "bokeh", marker = "extra == 'notebook'", specifier = ">=3,<4" },
     { name = "breathe", marker = "extra == 'doc'", specifier = ">=4,<5" },
-    { name = "cfgrib", specifier = ">=0" },
+    { name = "cfgrib", specifier = ">=0.9.15.1" },
     { name = "click", specifier = ">=8" },
     { name = "cloudpickle", specifier = ">=3" },
     { name = "configparser", specifier = ">=7" },
@@ -1097,6 +1125,8 @@ requires-dist = [
     { name = "deepdiff", specifier = ">=8.6.1" },
     { name = "distributed", specifier = ">=2024" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2,<3" },
+    { name = "eccodes", specifier = ">=2.43.0" },
+    { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'doc'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'tests'" },
@@ -1228,6 +1258,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/20/b5/23b216d9d985a956623b6bd12d4086b60f0059b27799f23016af04a74ea1/fastjsonschema-2.21.2.tar.gz", hash = "sha256:b1eb43748041c880796cd077f1a07c3d94e93ae84bba5ed36800a33554ae05de", size = 374130, upload-time = "2025-08-14T18:49:36.666Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/cb/a8/20d0723294217e47de6d9e2e40fd4a9d2f7c4b6ef974babd482a59743694/fastjsonschema-2.21.2-py3-none-any.whl", hash = "sha256:1c797122d0a86c5cace2e54bf4e819c36223b552017172f32c5c024a6b77e463", size = 24024, upload-time = "2025-08-14T18:49:34.776Z" },
+]
+
+[[package]]
+name = "fckitlib"
+version = "0.14.1.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "eckitlib" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9d/2e/5807874ce8c1b27b7483e50b9ca20ceb7b4ce6694090a4d86a97b4957800/fckitlib-0.14.1.8-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:c1cd719b1efea18c4fe5456254238f8c647116d684f2a045ead7016833688dfd", size = 411478, upload-time = "2025-12-09T07:58:59.041Z" },
+    { url = "https://files.pythonhosted.org/packages/14/cb/3f4893fce4609076e1db5acb80e782a942c355839916f2dd471c5d5839e6/fckitlib-0.14.1.8-cp313-cp313-macosx_13_0_x86_64.whl", hash = "sha256:241a1d1ae517ada7b29713b72a8a1fe72b0c45c1e145bb48f4aae1a5e2070256", size = 417149, upload-time = "2025-12-09T07:57:27.005Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/ea/a2e205c7050d94da6926d1a70680fc7b16ced563af7e40802bdfc8871233/fckitlib-0.14.1.8-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:b637a1481192bc0d0377f9551872b9ce8e9e529c9c6ef13bf39ca25b738ae7b1", size = 1393874, upload-time = "2025-12-09T07:59:06.021Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/46/6a7f4f92e811db5c108e2268aa0bdc5eaad21c1fa46648b146b5b18ba685/fckitlib-0.14.1.8-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:05e3f1190c4bbef4942d6b4088d6eb9e3248b1d4f18f33bebdf88e28b82786d2", size = 12810355, upload-time = "2025-12-09T08:03:16.9Z" },
 ]
 
 [[package]]

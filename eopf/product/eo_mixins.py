@@ -646,7 +646,8 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
                 add_offset=add_offset,
                 target_dtype=target_dtype,
             )
-            self._data.assign_coords({coord_name: coord_data_scaled})
+            self._data.drop({coord_name: coord.dims})
+            self._data.assign_coords({coord_name: (coord.dims, coord_data_scaled)})
             if scale_applied_on_coord is True:
                 scale_applied = True
                 coord.attrs[EOV_IS_SCALED] = True
@@ -747,13 +748,15 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
                 target_dtype = coord.data.dtype
                 # use scale_factor/add_offset type as target_dtype
 
-            coord.data, unscale_applied_on_coord = unscale_array(
+            coord_data_unscaled, unscale_applied_on_coord = unscale_array(
                 coord.data,
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,
                 fill_value=fill_value,
             )
+            self._data.drop({coord_name: coord.dims})
+            self._data.assign_coords({coord_name: (coord.dims, coord_data_unscaled)})
             if unscale_applied_on_coord is True:
                 unscale_applied = True
                 coord.attrs.pop(EOV_IS_SCALED, None)
@@ -976,7 +979,8 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
                 valid_max=coord_valid_max,
                 fill_value=coord_fill_value,
             )
-            self.data.assign_coords({coord_name: coord_data_masked})
+            self._data.drop({coord_name: coord.dims})
+            self._data.assign_coords({coord_name: (coord.dims, coord_data_masked)})
             if mask_applied_on_coord is True:
                 if coord_fill_value is None:
                     coord_fill_value = np.ma.default_fill_value(coord.data)

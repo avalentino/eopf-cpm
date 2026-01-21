@@ -26,7 +26,7 @@
 #   docker build -t cpm:multi-stage --cache-from cpm:multi-stage --build-arg BUILDKIT_INLINE_CACHE=1 .
 
 # Build stage
-FROM python:3.11.7-bullseye as build
+FROM python:3.13.7-bookworm AS build
 
 # Install the EOPF CPM from source.
 #
@@ -54,7 +54,13 @@ LABEL org.opencontainers.image.url="https://gitlab.eopf.copernicus.eu/cpm/eopf-c
 LABEL org.opencontainers.image.revision="$CI_COMMIT_SHA"
 LABEL org.opencontainers.image.vendor="ESA"
 LABEL org.opencontainers.image.authors="CS Group"
-LABEL org.opencontainers.image.base.name="registry.eopf.copernicus.eu/sde/dask-container-images/dask-scheduler-worker:latest"
+LABEL org.opencontainers.image.base.name="python:3.13.7-bookworm"
 
 # Copy all installed Python packages into the final image
 COPY --from=build --chown=dask:dask /root/.local /home/dask/.local/
+
+# Create a non-root user to run as
+RUN useradd --create-home --user-group --uid 1000 dask
+USER dask:dask
+ENV PATH=/home/dask/.local/bin:$PATH
+WORKDIR /home/dask/

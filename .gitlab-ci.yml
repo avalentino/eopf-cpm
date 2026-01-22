@@ -496,7 +496,7 @@ deploy-package:
   before_script:
     - pip install uv
   script:
-    - >-
+    - |
       export UV_PUBLISH_USERNAME=${CI_REGISTRY_USER}
       export UV_PUBLISH_PASSWORD=${CI_REGISTRY_PASSWORD}
       export UV_PUBLISH_URL=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi

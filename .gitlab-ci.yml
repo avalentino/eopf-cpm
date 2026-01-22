@@ -95,7 +95,7 @@ freeze-environment:
   before_script:
     # Install required tools
     - pip install --upgrade flit-core # Build backend
-    - pip install pip-tools==7.5.1 pip==25.2 # Issue with latest pip 25.3
+    - pip install pip-tools pip --upgrade
   script:
     # Generate pinned dependency list
     # Generate to plain file to ease the use of the artifact by

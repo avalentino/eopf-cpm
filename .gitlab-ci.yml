@@ -536,7 +536,7 @@ deliver-image:
         echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
       elif [[ "${CI_COMMIT_BRANCH}" == "${V3_DEFAULT_BRANCH}" ]]; then
         tag="3"
-        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = '3'"
+        echo "Running on default branch '${V3_DEFAULT_BRANCH}': tag = '3'"
       else
         tag="${CI_COMMIT_REF_SLUG}"
         echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"

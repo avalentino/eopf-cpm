@@ -1,51 +1,31 @@
-# Copyright 2022 ESA
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#   http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Build stage (build wheel + export locked deps)
+FROM python:3.13.7-bookworm AS build
 
-# This Dockerfile relies on Docker's multi-stage build feature:
-# https://docs.docker.com/build/building/multi-stage/
-#
-# Currently, there is a known problem with pre-stages not being cached.
-# See this link for more information: https://snyk.io/blog/best-practices-containerizing-python-docker/
-# and the section "Known issues with multi-stage builds for containerized Python applications".
-#
-# Thus, please run the following commands to build the image:
-#
-#   export DOCKER_BUILDKIT=1
-#   export BUILDKIT_PROGRESS=plain
-#   docker build -t cpm:multi-stage --cache-from cpm:multi-stage --build-arg BUILDKIT_INLINE_CACHE=1 .
+WORKDIR /opt/eopf-cpm
+COPY pyproject.toml uv.lock ./
+COPY . .
 
-# Build stage
-FROM python:3.11.7-bullseye as build
+# Install uv (recommended for containers)
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH=/root/.local/bin:/root/.cargo/bin:$PATH
 
-# Install the EOPF CPM from source.
-#
-# This solution has been chosen to allow building an image for the latest state
-# of the "main" branch without previously uploading a fixed version of the
-# corresponding Python package into the package registry,
-# thus simplifying the testing of the "main" branch.
-COPY . /opt/eopf-cpm
-# Skip the "bin not on PATH" warning: This is only a build container.
-RUN pip install --user --no-cache-dir --no-warn-script-location /opt/eopf-cpm[cluster-plugin]
+# Build a wheel for the project (non-editable install later)
+RUN uv build --wheel --out-dir /opt/dist
 
-# Final stage
-#
-# Use the EOPF Dask image to assure that the Dask dependencies
-# are aligned with the Dask version actually deployed.
-FROM registry.eopf.copernicus.eu/sde/dask-container-images/dask-scheduler-worker:latest
+# Export locked, runtime-only requirements from uv.lock
+RUN uv export \
+    --frozen \
+    --no-dev \
+    --no-editable \
+    --no-emit-workspace \
+    -o /opt/requirements.txt
 
-# OCI annotations
-# See https://github.com/opencontainers/image-spec/blob/main/annotations.md#pre-defined-annotation-keys
+
+# Final stage (install into system Python)
+FROM python:3.13.7-bookworm
+
 ARG CI_COMMIT_SHA
 LABEL org.opencontainers.image.title="EOPF CPM Dask runtime"
 LABEL org.opencontainers.image.description="Dask runtime environment including the EOPF CPM library"
@@ -54,7 +34,26 @@ LABEL org.opencontainers.image.url="https://gitlab.eopf.copernicus.eu/cpm/eopf-c
 LABEL org.opencontainers.image.revision="$CI_COMMIT_SHA"
 LABEL org.opencontainers.image.vendor="ESA"
 LABEL org.opencontainers.image.authors="CS Group"
-LABEL org.opencontainers.image.base.name="registry.eopf.copernicus.eu/sde/dask-container-images/dask-scheduler-worker:latest"
+LABEL org.opencontainers.image.base.name="python:3.13.7-bookworm"
 
-# Copy all installed Python packages into the final image
-COPY --from=build --chown=dask:dask /root/.local /home/dask/.local/
+# Install uv (runtime only needed for install step; you can remove it after if you want)
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH=/root/.local/bin:/root/.cargo/bin:$PATH
+
+# Install deps + install your wheel into system site-packages
+COPY --from=build /opt/requirements.txt /opt/requirements.txt
+COPY --from=build /opt/dist /opt/dist
+
+WORKDIR /tmp
+RUN set -eux; \
+    uv pip install --system -r /opt/requirements.txt; \
+    WHEEL="$(ls -1 /opt/dist/*.whl | head -n 1)"; \
+    uv pip install --system --no-deps "$WHEEL"
+
+
+# Non-root user
+RUN useradd --create-home --user-group --uid 1000 dask
+USER dask:dask
+WORKDIR /home/dask

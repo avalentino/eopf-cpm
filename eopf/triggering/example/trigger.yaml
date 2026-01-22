@@ -169,7 +169,9 @@ io:
       # The store type to use
       store_type: zarr
       # Any access parameters
-      store_params: { }
+      store_params:
+        # Setting it to null disable compression
+        compressor: null
     - id: output_folder
       path: "./finals/"
       opening_mode: "CREATE_OVERWRITE"

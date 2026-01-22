@@ -549,9 +549,9 @@ deliver-image:
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
       --build-arg CI_COMMIT_SHA
       --destination "${CI_REGISTRY_IMAGE}:${tag}"
-    #rules:
+  rules:
     # The job is only run for the "main" branch and for tags
-  #  - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH)
+    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V3_DEFAULT_BRANCH)
 
 upload-documentation:
   # This job uploads the generation documentation for tags and

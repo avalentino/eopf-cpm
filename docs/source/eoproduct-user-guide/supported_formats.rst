@@ -24,7 +24,7 @@ Product support status:
 
 .. note::
 
-  We only support products under the responsibility of ESA; hence, marine products are not supported as they are under the responsibility of EUMETSAT.
+   CPM library only support products under the responsibility of ESA; hence, marine products and NRT FRP products are not supported as they are under the responsibility of EUMETSAT.
 
 .. note::
 

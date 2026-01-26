@@ -902,7 +902,7 @@
         },
         {
             "short_name": "amin",
-            "target_path": "/measurements/meteo/amin",
+            "target_path": "/measurements/meteorology/amin",
             "source_path": "Syn_AMIN.nc:AMIN",
             "accessor_id": "netcdf",
             "transform": {
@@ -928,7 +928,7 @@
         },
         {
             "short_name": "aae550",
-            "target_path": "/measurements/meteo/aae550",
+            "target_path": "/measurements/meteorology/aae550",
             "source_path": "Syn_Angstrom_exp550.nc:A550",
             "accessor_id": "netcdf",
             "transform": {
@@ -959,7 +959,7 @@
         },
         {
             "short_name": "aot550",
-            "target_path": "/measurements/meteo/aot550",
+            "target_path": "/measurements/meteorology/aot550",
             "source_path": "Syn_AOT550.nc:T550",
             "accessor_id": "netcdf",
             "transform": {
@@ -2258,7 +2258,7 @@
         },
         {
             "short_name": "water_vapour",
-            "target_path": "/conditions/meteo/water_vapour",
+            "target_path": "/conditions/meteorology/water_vapour",
             "source_path": "tiepoints_meteo.nc:water_vapour",
             "accessor_id": "netcdf",
             "transform": {
@@ -2276,7 +2276,8 @@
                 "mask_and_scale": {
                     "fill_value": -1.0
                 }
-            }
+            },
+            "is_optional": true
         },
         {
             "source_path": "xfdumanifest.xml",

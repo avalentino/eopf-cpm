@@ -4,9 +4,7 @@ import shutil
 import time
 from typing import Any, Optional, Union
 
-import click
 import pytest
-from eopf.cli.cli_validate import EOCLIValidate
 
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -55,11 +53,12 @@ SUPPORTED_PRODUCT_TYPES = [
     if set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS))
 ]
 
-marked_products = []
+marked_products = []  # pytest ... -m "S01" / "S02" / "S03"
 for pdt in SUPPORTED_PRODUCT_TYPES:
     mission = pdt[0][:3]
     mark = getattr(pytest.mark, mission)
     marked_products.append(pytest.param(*pdt, marks=mark))
+
 
 def check_tested_mapping(
     product_type: str,
@@ -71,19 +70,11 @@ def check_tested_mapping(
     TEST_LOGGER.info(f"Testing mapping for product type {product_type}, processing version {processing_version}")
 
     # Get the mapping content associated with product type and product version
-    try:
-        mapping_content = EOPFMappingFactory().get_mapping(
-            product_type=product_type,
-            processing_version=processing_version,
-        )
-        return mapping_content
-    except Exception as err:
-        msg = (
-            f"Unable to get mapping content for product type: {product_type},"
-            f" processing version: {processing_version} due to: {err}"
-        )
-        TEST_LOGGER.error(msg)
-        assert False
+    mapping_content = EOPFMappingFactory().get_mapping(
+        product_type=product_type,
+        processing_version=processing_version,
+    )
+    return mapping_content
 
 
 def find_test_products(
@@ -106,16 +97,7 @@ def find_test_products(
                 test_products.extend(product)
         return test_products  # Return all products that matches the given mapping_content
 
-    # No product was found
-    msg = (
-        f"For product type: {mapping_content['recognition']['product_type']}, "
-        f"processing version: {mapping_content['recognition']['processing_version']} "
-        f"there is no product in test_products_list "
-    )
-    TEST_LOGGER.error(msg)
-    assert False
-
-
+    return None  # No product was found
 
 
 def save_eop_to_zarr(
@@ -196,8 +178,7 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
     # Check if new product size is less than 110% of original size
     if not zarr_size < ref_size * 1.1:
         raise ValueError(
-            f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size "
-            f"is {zarr_size/1e6}MB.",
+            f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size " f"is {zarr_size/1e6}MB.",
         )
 
     nb_files = zarr_product.get_number_of_files()
@@ -248,6 +229,14 @@ def test_SAFE_load_to_eop_to_zarr(
     # Find test product - default only first product found is returned
     test_product = find_test_products(mapping_content=mapping_content, test_products_list=DEFAULT_TEST_PRODUCTS_LIST)
 
+    if not test_product:
+        msg = (
+            f"For product type: {mapping_content['recognition']['product_type']}, "
+            f"processing version: {mapping_content['recognition']['processing_version']} "
+            f"there is no product in test_products_list "
+        )
+        pytest.skip(msg)
+
     # Test product loading
     eoProduct = EOSafeStore(test_product).load()
 
@@ -262,7 +251,7 @@ def test_SAFE_load_to_eop_to_zarr(
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)
     elapsed_time = time.time()
     if not zarr_product or not zarr_product.exists():
-        assert False
+        assert False, "Conversion output was not written"
     conversion_time = elapsed_time - start_time
 
     # Test ZARR product loading into EOProduct

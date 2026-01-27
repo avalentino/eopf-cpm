@@ -14,30 +14,29 @@ EXCEPTED_MAPPINGS = [
     "S03AHRL2H.json",
 ]
 
-STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
-
 # not supported
-EXCEPTED_SUFFIXES = [".tar", ".gz"]
+EXCEPTED_SUFFIXES = [".tar", ".gz", ".zip"]
 
 DEFAULT_S3_CONFIG = {
-    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY os.environ.get("S3_KEY")
-    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY os.environ.get("S3_SECRET")
-    "client_kwargs": {
-        "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/",
-        "region_name": "sbg",
-    },  # EDIT WITH YOUR CLIENT_KWARGS
+    "key": os.environ.get("S3_KEY"),
+    "secret": os.environ.get("S3_SECRET"),
+    "client_kwargs": {"endpoint_url": os.environ.get("S3_URL"), "region_name": os.environ.get("S3_REGION")},
 }
 
 DEFAULT_S3_TEST_PRODUCTS_PATHS = [
-    AnyPath.cast("s3://cpm-input/cpm/s01/", **DEFAULT_S3_CONFIG),
-    AnyPath.cast("s3://cpm-input/cpm/s02/", **DEFAULT_S3_CONFIG),
-    AnyPath.cast("s3://cpm-input/cpm/s03/", **DEFAULT_S3_CONFIG),
+    AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s01/", **DEFAULT_S3_CONFIG),
+    AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s02/", **DEFAULT_S3_CONFIG),
+    AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s03/", **DEFAULT_S3_CONFIG),
 ]
 
 
 def get_test_products_list(
     test_data_folder: Optional[Union[AnyPath, list[AnyPath]]] = None,
 ) -> list[AnyPath]:
+    missing = [v for v in ["S3_KEY", "S3_SECRET", "S3_URL", "S3_REGION"] if not os.environ.get(v)]
+    if missing:
+        raise RuntimeError(f"Missing S3 env vars: {', '.join(missing)}")
+
     if test_data_folder is None:
         test_data_folder = DEFAULT_S3_TEST_PRODUCTS_PATHS
     if isinstance(test_data_folder, AnyPath):

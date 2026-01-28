@@ -629,6 +629,12 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
         # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
         for coord_name in self._data.coords:
             coord = self._data.coords[coord_name]
+            coord_attrs = coord.attrs
+            if EOV_IS_SCALED in coord.attrs and coord.attrs[EOV_IS_SCALED] is True:
+                # do not scale already scaled coordinates
+                # do not scale already scaled coordinates
+                continue
+            coord_dims = self._data.coords[coord_name].dims
             scale_factor = coord.attrs.get(SCALE_FACTOR, None)
             add_offset = coord.attrs.get(ADD_OFFSET, None)
             if TARGET_DTYPE in coord.attrs:
@@ -646,11 +652,12 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
                 add_offset=add_offset,
                 target_dtype=target_dtype,
             )
-            self._data.drop({coord_name: coord.dims})
-            self._data.assign_coords({coord_name: (coord.dims, coord_data_scaled)})
+            self._data = self._data.drop({coord_name: coord_dims})
+            self._data = self._data.assign_coords({coord_name: (coord_dims, coord_data_scaled)})
+            self._data.coords[coord_name].attrs = coord_attrs
             if scale_applied_on_coord is True:
                 scale_applied = True
-                coord.attrs[EOV_IS_SCALED] = True
+                self._data.coords[coord_name].attrs[EOV_IS_SCALED] = True
         return scale_applied
 
     def unscale(
@@ -755,11 +762,17 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
                 target_dtype=target_dtype,
                 fill_value=fill_value,
             )
-            self._data.drop({coord_name: coord.dims})
-            self._data.assign_coords({coord_name: (coord.dims, coord_data_unscaled)})
+            self._data = self._data.drop({coord_name: coord.dims})
+            self._data = self._data.assign_coords({coord_name: (coord.dims, coord_data_unscaled)})
             if unscale_applied_on_coord is True:
                 unscale_applied = True
-                coord.attrs.pop(EOV_IS_SCALED, None)
+                self._data.coords[coord_name].attrs.pop(EOV_IS_SCALED, None)
+                if scale_factor is not None:
+                    # add scale factor back in the attributes to allow scaling back
+                    self._data.coords[coord_name].attrs[SCALE_FACTOR] = scale_factor
+                if add_offset is not None:
+                    # add add_offset  back in the attributes to allow scalling back
+                    self._data.coords[coord_name].attrs[ADD_OFFSET] = add_offset
         return unscale_applied
 
     def _resolve_unscale_params(
@@ -970,6 +983,10 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
         for coord_name in self._data.coords:
             # not index coords
             coord = self._data.coords[coord_name]
+            coord_attrs = coord.attrs
+            if EOV_IS_MASKED in coord_attrs and coord_attrs[EOV_IS_MASKED]:
+                continue
+            coord_dims = coord.dims
             coord_valid_min = coord.attrs.get(VALID_MIN, None)
             coord_valid_max = coord.attrs.get(VALID_MAX, None)
             coord_fill_value = coord.attrs.get(FILL_VALUE, None)
@@ -979,15 +996,17 @@ class EOVariableScaleMaskMixin(Generic[EOV_MASK_SCALE_TYPE], ABC):
                 valid_max=coord_valid_max,
                 fill_value=coord_fill_value,
             )
-            self._data.drop({coord_name: coord.dims})
-            self._data.assign_coords({coord_name: (coord.dims, coord_data_masked)})
+            self._data = self._data.drop({coord_name: coord_dims})
+            self._data = self._data.assign_coords({coord_name: (coord_dims, coord_data_masked)})
+            self._data.coords[coord_name].attrs = coord_attrs
             if mask_applied_on_coord is True:
                 if coord_fill_value is None:
                     coord_fill_value = np.ma.default_fill_value(coord.data)
                 mask_applied = True
-                coord.attrs[FILL_VALUE] = coord_fill_value
-                coord.attrs[XARRAY_FILL_VALUE] = coord_fill_value
-                coord.attrs[EOV_IS_MASKED] = True
+                self._data.coords[coord_name].attrs[FILL_VALUE] = coord_fill_value
+                self._data.coords[coord_name].attrs[XARRAY_FILL_VALUE] = coord_fill_value
+                self._data.coords[coord_name].attrs[EOV_IS_MASKED] = True
+
         return mask_applied
 
     @property

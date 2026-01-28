@@ -96,11 +96,25 @@ class ToBands(EOAbstractXMLFormatter):
         for element in xpath_input:
             band_id = str(element.attrib["bandId"])
             if len(band_id) == 1:
-                bands_set.add(f"b0{band_id}")
+                band_id = int(band_id) + 1
+                if band_id == 9:
+                    bands_set.add(f"b8a")
+                else:
+                    if band_id == 10:
+                        band_id -= 1
+                    bands_set.add(f"b0{band_id}")
             else:
                 bands_set.add(f"b{band_id}")
 
-        return sorted(bands_set)
+        def sort_key(band: str) -> float:
+            """Custom sort key to place 'b8a' between 'b08' and 'b09'"""
+            if band == "b8a":
+                return 8.5  # Place between 8 and 9
+            # Extract numeric part from band name (e.g., "b01" -> 1, "b10" -> 10)
+            numeric_part = band[1:].rstrip("a")
+            return float(numeric_part)
+
+        return sorted(bands_set, key=sort_key)
 
 
 class ToPosList(EOAbstractXMLFormatter):

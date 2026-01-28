@@ -33,6 +33,7 @@ from typing import (
     cast,
 )
 
+import numpy as np
 import xarray as xr
 
 from eopf.accessor import EOAccessorFactory
@@ -68,10 +69,113 @@ class EOGribAccessor(EOReadOnlyAccessor):
     _COORDINATE_0_KEY = "distinctLatitudes"
     _COORDINATE_1_KEY = "distinctLongitudes"
 
+    # Known longitude coordinate names in GRIB files
+    _LONGITUDE_COORD_NAMES = ["longitude", "lon", "distinctLongitudes", "x"]
+
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
+
+    @staticmethod
+    def _crosses_antimeridian(longitudes: np.ndarray) -> bool:
+        """
+        Detect if longitude array crosses the antimeridian.
+
+        This checks for:
+        1. Large jumps in longitude values indicating crossing (values near both 180 and -180)
+        2. Mixed conventions (some values in 0-360 range, some in -180-180 range)
+
+        Parameters
+        ----------
+        longitudes : np.ndarray
+            Array of longitude values
+
+        Returns
+        -------
+        bool
+            True if antimeridian crossing is detected
+        """
+        # Check if we have both large positive (near 180) and large negative (near -180) values
+        has_large_positive = np.any(longitudes > 170)
+        has_large_negative = np.any(longitudes < -170)
+
+        # If using -180 to 180 range and crossing the antimeridian
+        if has_large_positive and has_large_negative:
+            return True
+
+        # Check for mixed conventions (some in 0-360, some in -180-180)
+        has_negative = np.any(longitudes < 0)
+        has_above_180 = np.any(longitudes > 180)
+        if has_negative and has_above_180:
+            return True
+
+        return False
+
+    @staticmethod
+    def _normalize_longitudes_to_360(longitudes: np.ndarray) -> np.ndarray:
+        """
+        Convert longitudes to [0, 360] range.
+
+        Values in [-180, 180] are converted to [0, 360].
+        Values already in [0, 360] are kept as-is.
+
+        Parameters
+        ----------
+        longitudes : np.ndarray
+            Array of longitude values
+
+        Returns
+        -------
+        np.ndarray
+            Longitude values normalized to [0, 360] range
+        """
+        return np.mod(longitudes, 360.0)
+
+    def _fix_antimeridian_crossing(self, ds: xr.Dataset) -> xr.Dataset:
+        """
+        Check for antimeridian crossing and fix longitude coordinates if needed.
+
+        If crossing is detected:
+        1. Normalize all longitudes to [0, 360] range
+        2. Reindex the dataset with corrected, sorted longitudes
+
+        Parameters
+        ----------
+        ds : xr.Dataset
+            The xarray dataset to check and fix
+
+        Returns
+        -------
+        xr.Dataset
+            The dataset with fixed longitude coordinates (if crossing was detected),
+            or the original dataset unchanged
+        """
+        # Find the longitude coordinate name
+        lon_coord_name = None
+        for name in self._LONGITUDE_COORD_NAMES:
+            if name in ds.coords:
+                lon_coord_name = name
+                break
+
+        if lon_coord_name is None:
+            return ds  # No longitude coordinate found
+
+        lon_values = ds.coords[lon_coord_name].values
+
+        if not self._crosses_antimeridian(lon_values):
+            return ds  # No crossing, return unchanged
+
+        # Normalize longitudes to 0-360 range
+        new_lon_values = self._normalize_longitudes_to_360(lon_values)
+
+        # Create a new dataset with updated longitude coordinate
+        ds = ds.assign_coords({lon_coord_name: new_lon_values})
+
+        # Sort/reindex by the new longitude values to ensure proper ordering
+        ds = ds.sortby(lon_coord_name)
+
+        return ds
 
     def open(
         self,
@@ -97,6 +201,10 @@ class EOGribAccessor(EOReadOnlyAccessor):
         local_path: AnyPath = self.url.get()
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
         self._ds = xr.open_dataset(local_path.path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
+
+        # Fix antimeridian crossing if present (normalize longitudes to 0-360 and reindex)
+        self._ds = self._fix_antimeridian_crossing(self._ds)
+
         # Declare it opened when we know all ressources are allocated
         super().open(mode, chunk_sizes, **kwargs)
         return self

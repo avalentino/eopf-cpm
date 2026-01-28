@@ -96,13 +96,13 @@ class ToBands(EOAbstractXMLFormatter):
         for element in xpath_input:
             band_id = str(element.attrib["bandId"])
             if len(band_id) == 1:
-                band_id = int(band_id) + 1
-                if band_id == 9:
-                    bands_set.add(f"b8a")
+                band_num = int(band_id) + 1
+                if band_num == 9:
+                    bands_set.add("b8a")
                 else:
-                    if band_id == 10:
-                        band_id -= 1
-                    bands_set.add(f"b0{band_id}")
+                    if band_num == 10:
+                        band_num -= 1
+                    bands_set.add(f"b0{band_num}")
             else:
                 bands_set.add(f"b{band_id}")
 

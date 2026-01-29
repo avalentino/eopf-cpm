@@ -1513,7 +1513,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1545,7 +1545,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1577,7 +1577,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1609,7 +1609,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1641,7 +1641,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1673,7 +1673,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1705,7 +1705,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1737,7 +1737,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1769,7 +1769,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1801,7 +1801,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1833,7 +1833,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1865,7 +1865,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1897,7 +1897,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"

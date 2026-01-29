@@ -29,7 +29,7 @@ ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
 TEST_LOGGER = get_test_logger()
 
 # Get the default test products
-DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(LOCAL_PRODUCTS_DIR)
+DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list()
 
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)

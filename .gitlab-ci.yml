@@ -146,8 +146,8 @@ unit-tests:
 
 integration-tests-s1:
   stage: test
-  only:
-    - schedules
+#  only:  # todo: un-comment before merging
+#    - schedules
   before_script:
     - pip install .[tests] .[notebook]
   needs:
@@ -172,8 +172,8 @@ integration-tests-s1:
 
 integration-tests-s2:
   stage: test
-  only:
-    - schedules
+#  only:  # todo: un-comment before merging
+#    - schedules
   before_script:
     - pip install .[tests] .[notebook]
   needs:
@@ -198,8 +198,8 @@ integration-tests-s2:
 
 integration-tests-s3:
   stage: test
-  only:
-    - schedules
+#  only:  # todo: un-comment before merging
+#    - schedules
   before_script:
     - pip install .[tests] .[notebook]
   needs:

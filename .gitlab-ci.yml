@@ -155,8 +155,8 @@ integration-tests-s1:
 #  dependencies:
 #    - unit-tests
   script:
-    - >-
-      python tests/data_retrieval.py S1
+#    - >-
+#      python tests/data_retrieval.py S1
     - >-
       python -m pytest
       --cov=${SOURCES}
@@ -180,8 +180,8 @@ integration-tests-s2:
 #  dependencies:
 #    - unit-tests
   script:
-    - >-
-      python tests/data_retrieval.py S2
+#    - >-
+#      python tests/data_retrieval.py S2
     - >-
       python -m pytest
       --cov=${SOURCES}
@@ -205,8 +205,8 @@ integration-tests-s3:
 #  dependencies:
 #    - unit-tests
   script:
-    - >-
-      python tests/data_retrieval.py S3
+#    - >-
+#      python tests/data_retrieval.py S3
     - >-
       python -m pytest
       --cov=${SOURCES}

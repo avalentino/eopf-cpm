@@ -1481,7 +1481,7 @@
                         4,
                         128
                     ],
-                    "flag_meanings": ["OPAQUE", "CIRRUS", "SNOW_ICE", "NOVALUE"],
+                    "flag_meanings": ["opaque", "cirrus", "snow_ice", "novalue"],
                     "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1513,7 +1513,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1545,7 +1545,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1577,7 +1577,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1609,7 +1609,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1641,7 +1641,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1673,7 +1673,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1705,7 +1705,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1737,7 +1737,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1769,7 +1769,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1801,7 +1801,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1833,7 +1833,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1865,7 +1865,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1897,7 +1897,7 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["ANC_LOST", "ANC_DEG", "MSI_LOST", "MSI_DEG", "DEFECTIVE_PIXELS", "NO_DATA_PIXELS", "PARTIALLY_CORRECTED_PIXELS", "SATURATED_PIXELS"],
+                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixels", "no_data_pixels", "partially_corrected_pixels", "saturated_pixels"],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -2981,107 +2981,107 @@
             "eo:bands": [
                 {
                     "name": "Text(b01)",
-                    "common_name": "Text(coastal)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
+                    "eo:common_name": "Text(coastal)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
                 },
                 {
                     "name": "Text(b02)",
-                    "common_name": "Text(blue)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.065)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION"
+                    "eo:common_name": "Text(blue)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.065)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION"
                 },
                 {
                     "name": "Text(b03)",
-                    "common_name": "Text(green)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.035)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/RESOLUTION"
+                    "eo:common_name": "Text(green)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.035)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/RESOLUTION"
                 },
                 {
                     "name": "Text(b04)",
-                    "common_name": "Text(red)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.030)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/RESOLUTION"
+                    "eo:common_name": "Text(red)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.030)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/RESOLUTION"
                 },
                 {
                     "name": "Text(b05)",
-                    "common_name": "Text(rededge)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.015)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION"
+                    "eo:common_name": "Text(rededge)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.015)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION"
                 },
                 {
                     "name": "Text(b06)",
-                    "common_name": "Text(rededge)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.015)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/RESOLUTION"
+                    "eo:common_name": "Text(rededge)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.015)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/RESOLUTION"
                 },
                 {
                     "name": "Text(b07)",
-                    "common_name": "Text(rededge)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/RESOLUTION"
+                    "eo:common_name": "Text(rededge)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/RESOLUTION"
                 },
                 {
                     "name": "Text(b08)",
-                    "common_name": "Text(nir)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.105)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/RESOLUTION"
+                    "eo:common_name": "Text(nir)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.105)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/RESOLUTION"
                 },
                 {
                     "name": "Text(b8a)",
-                    "common_name": "Text(nir08)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/RESOLUTION"
+                    "eo:common_name": "Text(nir08)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/RESOLUTION"
                 },
                 {
                     "name": "Text(b09)",
-                    "common_name": "Text(nir09)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/RESOLUTION"
+                    "eo:common_name": "Text(nir09)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.020)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/RESOLUTION"
                 },
                 {
                     "name": "Text(b10)",
-                    "common_name": "Text(cirrus)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.030)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/RESOLUTION"
+                    "eo:common_name": "Text(cirrus)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.030)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/RESOLUTION"
                 },
                 {
                     "name": "Text(b11)",
-                    "common_name": "Text(swir16)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.090)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/RESOLUTION"
+                    "eo:common_name": "Text(swir16)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.090)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/RESOLUTION"
                 },
                 {
                     "name": "Text(b12)",
-                    "common_name": "Text(swir22)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.180)",
-                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])",
-                    "spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION"
+                    "eo:common_name": "Text(swir22)",
+                    "eo:center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
+                    "eo:full_width_half_max": "to_float(0.180)",
+                    "eo:solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])",
+                    "raster:spatial_resolution": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION"
                 }
             ],
             "proj:code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",

@@ -150,10 +150,10 @@ integration-tests-s1:
 #    - schedules
   before_script:
     - pip install .[tests] .[notebook]
-  needs:
-    - unit-tests
-  dependencies:
-    - unit-tests
+#  needs:
+#    - unit-tests
+#  dependencies:
+#    - unit-tests
   script:
     - >-
       python tests/data_retrieval.py S1
@@ -175,10 +175,10 @@ integration-tests-s2:
 #    - schedules
   before_script:
     - pip install .[tests] .[notebook]
-  needs:
-    - unit-tests
-  dependencies:
-    - unit-tests
+#  needs:
+#    - unit-tests
+#  dependencies:
+#    - unit-tests
   script:
     - >-
       python tests/data_retrieval.py S2
@@ -200,10 +200,10 @@ integration-tests-s3:
 #    - schedules
   before_script:
     - pip install .[tests] .[notebook]
-  needs:
-    - unit-tests
-  dependencies:
-    - unit-tests
+#  needs:
+#    - unit-tests
+#  dependencies:
+#    - unit-tests
   script:
     - >-
       python tests/data_retrieval.py S3

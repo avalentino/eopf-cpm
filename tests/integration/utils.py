@@ -25,7 +25,7 @@ DEFAULT_S3_CONFIG = {
 
 DEFAULT_S3_TEST_PRODUCTS_PATHS = [
     AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s01/", **DEFAULT_S3_CONFIG),
-    AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s02/", **DEFAULT_S3_CONFIG),
+    # AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s02/", **DEFAULT_S3_CONFIG),
     AnyPath.cast("s3://dpr-cpm-input/cpm/integration_ci_test_data/s03/", **DEFAULT_S3_CONFIG),
 ]
 

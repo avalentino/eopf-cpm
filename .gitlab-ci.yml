@@ -150,6 +150,7 @@ integration-tests-s1:
 #    - schedules
   before_script:
     - pip install .[tests] .[notebook]
+    - pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
 #  needs:
 #    - unit-tests
 #  dependencies:

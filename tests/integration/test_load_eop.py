@@ -201,6 +201,13 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
             f"seconds, it now takes {conversion_time} seconds.",
         )
 
+    raise RuntimeError(  # tmp workaround to print perfs in CI, to be removed
+        f"Product: {product_name}\n"
+        f"Size: {zarr_size}\n"
+        f"Files: {nb_files}\n"
+        f"Time: {conversion_time}\n"
+    )
+
 
 @pytest.mark.integration
 @pytest.mark.need_files

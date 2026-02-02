@@ -16,8 +16,8 @@
   },
   "S03GNSL0_": {
     "zarr_size": 5400000,
-    "nb_files": 39,
-    "conversion_time": 9999999999
+    "nb_files": 47,
+    "conversion_time": 1.43
   },
   "S03MWRL0_": {
     "zarr_size": 1920000,
@@ -115,9 +115,9 @@
     "conversion_time": 9999999999
   },
   "S03ALTL1R": {
-    "zarr_size": 3285138,
+    "zarr_size": 37065539,
     "nb_files": 913,
-    "conversion_time": 9999999999
+    "conversion_time": 391.98
   },
   "S03ALTL2L":  {
     "zarr_size": 37077525,
@@ -223,5 +223,8 @@
     "zarr_size": 710011695,
     "nb_files": 613,
     "conversion_time": 9999999999
+  },
+  "S01AISRAW": {
+
   }
 }

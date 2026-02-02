@@ -160,7 +160,8 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
 
     Raises
     ------
-        ValueError if
+    ValueError
+        If a performance is worse than before, with a 10% margin
     """
     zarr_size = zarr_product.get_size()
 
@@ -252,7 +253,7 @@ def test_SAFE_load_to_eop_to_zarr(
     start_time = time.time()
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)
     elapsed_time = time.time()
-    if not zarr_product or not zarr_product.exists():
+    if not zarr_product.exists():
         assert False, "Conversion output was not written"
     conversion_time = elapsed_time - start_time
 

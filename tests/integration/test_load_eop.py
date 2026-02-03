@@ -238,7 +238,7 @@ def test_SAFE_load_to_eop_to_zarr(
             f"processing version: {mapping_content['recognition']['processing_version']} "
             f"there is no product in test_products_list "
         )
-        pytest.skip(msg)
+        raise RuntimeError(msg)
 
     # Test product loading
     eoProduct = EOSafeStore(test_product).load()

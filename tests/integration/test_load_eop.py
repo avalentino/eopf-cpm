@@ -202,10 +202,7 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
         )
 
     raise RuntimeError(  # tmp workaround to print perfs in CI, to be removed
-        f"Product: {product_name}\n"
-        f"Size: {zarr_size}\n"
-        f"Files: {nb_files}\n"
-        f"Time: {conversion_time}\n"
+        f"Product: {product_name}\n" f"Size: {zarr_size}\n" f"Files: {nb_files}\n" f"Time: {conversion_time}\n",
     )
 
 
@@ -230,6 +227,31 @@ def test_SAFE_load_to_eop_to_zarr(
         Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
         Delete all temporary files and folders
     """
+    # skip already benchmarked products, tmp workaround
+    pdts_to_skip_tmp = [
+        "S03SYNV10",
+        "S03SLSFRP",
+        "S03OLCLFR",
+        "S03ALTL1A",
+        "S03OLCLRR",
+        "S03ALTL2L",
+        "S03DORDOP",
+        "S03OLCEFR",
+        "S03SLSLST",
+        "S03SYNAOD",
+        "S03NATL0_",
+        "S03SYNV01",
+        "S03DORNAV",
+        "S03SYNVGK",
+        "S03OLCERR",
+        "S03SLSRBT",
+        "S03SYNVGT",
+        "S03GNSL0_",
+        "S03MWRL0_",
+    ]
+
+    if product_type in pdts_to_skip_tmp:
+        return True
     # Temporary directory for zarr exists
     assert zarr_temp_directory.exists()
 

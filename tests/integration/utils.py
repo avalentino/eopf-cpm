@@ -15,7 +15,7 @@ EXCEPTED_MAPPINGS = [
 ]
 
 # not supported
-EXCEPTED_SUFFIXES = [".tar", ".gz", ".zip"]
+EXCEPTED_SUFFIXES = [".tar", ".gz", ".zip", ".json"]
 
 DEFAULT_S3_CONFIG = {
     "key": os.environ.get("S3_KEY"),

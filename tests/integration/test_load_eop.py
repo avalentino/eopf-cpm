@@ -109,17 +109,13 @@ def save_eop_to_zarr(
     """
     Save the received EOProduct to ZARR storage format and return its AnyPath.
     """
-    zarr_product = None
-    try:
-        # Save to ZARR
-        zarr_name = f"{product_type}_test_product_{eop.name}"
-        write_store = EOZarrStore(ZARR_TMP_DIR)
-        write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
-        write_store[zarr_name] = eop
-        write_store.close()
-        zarr_product = write_store.url / zarr_name + write_store.EXTENSION
-    except Exception as e:
-        TEST_LOGGER.error(f"ERROR {e}")
+    # Save to ZARR
+    zarr_name = f"{product_type}_test_product_{eop.name}"
+    write_store = EOZarrStore(ZARR_TMP_DIR)
+    write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
+    write_store[zarr_name] = eop
+    write_store.close()
+    zarr_product = write_store.url / zarr_name + write_store.EXTENSION
 
     return zarr_product
 
@@ -201,9 +197,9 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
             f"seconds, it now takes {conversion_time} seconds.",
         )
 
-    raise RuntimeError(  # tmp workaround to print perfs in CI, to be removed
-        f"Product: {product_name}\n" f"Size: {zarr_size}\n" f"Files: {nb_files}\n" f"Time: {conversion_time}\n",
-    )
+    # raise RuntimeError(  # tmp workaround to print perfs in CI, to be removed
+    #     f"Product: {product_name}\n" f"Size: {zarr_size}\n" f"Files: {nb_files}\n" f"Time: {conversion_time}\n",
+    # )
 
 
 @pytest.mark.integration
@@ -227,31 +223,6 @@ def test_SAFE_load_to_eop_to_zarr(
         Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
         Delete all temporary files and folders
     """
-    # skip already benchmarked products, tmp workaround
-    pdts_to_skip_tmp = [
-        "S03SYNV10",
-        "S03SLSFRP",
-        "S03OLCLFR",
-        "S03ALTL1A",
-        "S03OLCLRR",
-        "S03ALTL2L",
-        "S03DORDOP",
-        "S03OLCEFR",
-        "S03SLSLST",
-        "S03SYNAOD",
-        "S03NATL0_",
-        "S03SYNV01",
-        "S03DORNAV",
-        "S03SYNVGK",
-        "S03OLCERR",
-        "S03SLSRBT",
-        "S03SYNVGT",
-        "S03GNSL0_",
-        "S03MWRL0_",
-    ]
-
-    if product_type in pdts_to_skip_tmp:
-        return True
     # Temporary directory for zarr exists
     assert zarr_temp_directory.exists()
 
@@ -282,9 +253,9 @@ def test_SAFE_load_to_eop_to_zarr(
     start_time = time.time()
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)
     elapsed_time = time.time()
-    if not zarr_product.exists():
-        assert False, "Conversion output was not written"
     conversion_time = elapsed_time - start_time
+
+    assert zarr_product.exists(), "Conversion output was not written"
 
     # Test ZARR product loading into EOProduct
     z_eoProduct = EOZarrStore(zarr_product).load()

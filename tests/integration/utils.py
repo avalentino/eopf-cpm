@@ -12,6 +12,16 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 EXCEPTED_MAPPINGS = [
     "S03AHRL1B.json",
     "S03AHRL2H.json",
+    # Unavailable mappings on s3 bucket
+    "S01SN1RAW.json",
+    "S01SN4RAW.json",
+    "S01SENRAW.json",
+    "S01SN2RAW.json",
+    "S01SN6RAW.json",
+    "S01SS2RAW.json",
+    "S01SS5RAW.json",
+    "S01SS6RAW.json",
+    "S01SN5RAW.json",
 ]
 
 # not supported

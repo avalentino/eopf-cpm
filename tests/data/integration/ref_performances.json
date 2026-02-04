@@ -229,5 +229,24 @@
     "nb_files": 613,
     "conversion_time": 0
   },
-  "S01AISRAW": {}
+  "S01AISRAW": {
+    "zarr_size": 0,
+    "nb_files": 0,
+    "conversion_time": 0
+  },
+  "S01SS4RAW": {
+    "zarr_size": 0,
+    "nb_files": 0,
+    "conversion_time": 0
+  },
+  "S01SS1RAW": {
+    "zarr_size": 0,
+    "nb_files": 0,
+    "conversion_time": 0
+  },
+  "S01HKMRAW": {
+    "zarr_size": 0,
+    "nb_files": 0,
+    "conversion_time": 0
+  }
 }

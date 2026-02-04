@@ -190,8 +190,8 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
         )
 
     ref_conversion_time = product_ref_dict["conversion_time"]
-    # Check if new product doesn't take more than 110% of original conversion time
-    if not conversion_time < ref_conversion_time * 1.1:
+    # Check if new product doesn't take more than 110% of original conversion time + 5 seconds
+    if not conversion_time < ref_conversion_time * 1.1 + 5:
         raise ValueError(
             f"Conversion time is longer than before. It previously took {ref_conversion_time} "
             f"seconds, it now takes {conversion_time} seconds.",

@@ -38,8 +38,10 @@ external_modules: # Optional
   - name: math # Name of the module
     alias: m # Optional, alias for example import numpy as "np"
     nested: true # Optional, Import all sub attributes/functions from the lib from module import "*"
+  # For example to load an external store with @EOStoreFactory.register_store("<name>")
+  # Or an external accessor
   - name: empty_test_store
-    folder: ./tests/store # Optional, add this folder in sys.path to import
+    folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
 breakpoints: # Optional
@@ -167,7 +169,9 @@ io:
       # The store type to use
       store_type: zarr
       # Any access parameters
-      store_params: { }
+      store_params:
+        # Setting it to null disable compression
+        compressor: null
     - id: output_folder
       path: "./finals/"
       opening_mode: "CREATE_OVERWRITE"

@@ -18,6 +18,7 @@ xml_formatters.py
 WML data formatters
 
 """
+import datetime
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -365,10 +366,15 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 # make sure the time has the UTC marker
                 if not time.endswith("Z"):
                     time += "Z"
-                if match(time, PROCESSING_HISTORY_TIME_FORMAT) is not None:
-                    node_data[PROCESSING_HISTORY_TIME_FIELD] = time
-                else:
+                try:
+                    # check the extracted time respects the PROCESSING_HISTORY_TIME_FORMAT
+                    _ = datetime.datetime.strptime(time, PROCESSING_HISTORY_TIME_FORMAT)
+                except Exception as err:
+                    # replace the time with a default time
+                    self._logger.warning(f"{err}: {time} is not in standard format {PROCESSING_HISTORY_TIME_FORMAT}")
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
+                else:
+                    node_data[PROCESSING_HISTORY_TIME_FIELD] = time
 
             # extract adfs and inputs
             self._retrieve_adfs_and_inputs(node, node_data)

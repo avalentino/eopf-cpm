@@ -20,3 +20,4 @@ examples that describe many common tasks that you can accomplish when using EOPr
    Converting products <convert>
    Scaling and masking EOVariables <scale_mask>
    DataTree compatibility <datatree_compatibility>
+   Product Merge <product_merge>

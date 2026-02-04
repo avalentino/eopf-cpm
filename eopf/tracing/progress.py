@@ -24,7 +24,7 @@ from typing import Any, Callable, Optional
 from dask.diagnostics import ProgressBar
 from dask.distributed import progress
 
-from eopf.exceptions import ProgressConfigurationError, ProgressStepProgress
+from eopf.exceptions import ProgressConfigurationError
 from eopf.exceptions.errors import TriggeringInternalError
 from eopf.logging import EOLogging
 
@@ -104,11 +104,8 @@ class EOProgress:
 
         self._end_time = datetime.now()
         elapsed_time = self._end_time - self._start_time
-        if self._progress != self._max_progress:
-            raise ProgressStepProgress(
-                f"Update your step loads, the sum of the step_progress must be {self._max_progress}",
-            )
-        self.logger.info(f" Finished in {elapsed_time}")
+        progress_percent = 100.0 * self._progress / self._max_progress
+        self.logger.info(f" Finished {progress_percent:.2f} in {elapsed_time}")
         self._progress = 0
         self._max_progress = 1
         self._cfg_set = False

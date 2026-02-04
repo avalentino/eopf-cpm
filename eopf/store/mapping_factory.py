@@ -21,6 +21,7 @@ mapping factory pattern for EOSafeStore conversion
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from os.path import isabs
 from typing import Any, Callable, Optional, Type, TypeAlias, Union
 
 from lxml import etree
@@ -304,12 +305,23 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         self.mapping_set: set[MapDescription] = set()
         if mapping_path == "default":
             # use the default mappings
-            dir_path = AnyPath(EOPF_CPM_PATH) / EOConfiguration().get("mapping__folder")
-            self.register_mapping(dir_path)
-        elif mapping_path is not None:
+            config_mapping_folder = EOConfiguration().get("mapping__folder")
+            if not isinstance(config_mapping_folder, str):
+                raise TypeError("The mapping__folder under config must be a string")
+            if isabs(config_mapping_folder):
+                path = AnyPath.cast(config_mapping_folder, kwargs=kwargs)
+            else:
+                # if the mapping_folder path is not absolute consider it as relative to EOPF-CPM
+                path = AnyPath(EOPF_CPM_PATH) / config_mapping_folder
+        elif mapping_path is None:
+            raise FileNotFoundError("The mapping folder can not be None")
+        else:
             # use mappings under a dir provided by user
             path = AnyPath.cast(mapping_path, kwargs=kwargs)
-            self.register_mapping(path)
+
+        if not path.exists():
+            raise FileNotFoundError(f"The mapping folder {str(path)} does not exist")
+        self.register_mapping(path)
 
     def _register_dir(self, mapping_dir: AnyPath) -> None:
         """

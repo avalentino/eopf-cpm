@@ -902,7 +902,7 @@
         },
         {
             "short_name": "amin",
-            "target_path": "/measurements/meteorology/amin",
+            "target_path": "/measurements/aerosol/amin",
             "source_path": "Syn_AMIN.nc:AMIN",
             "accessor_id": "netcdf",
             "transform": {
@@ -928,7 +928,7 @@
         },
         {
             "short_name": "aae550",
-            "target_path": "/measurements/meteorology/aae550",
+            "target_path": "/measurements/aerosol/angstrom_550",
             "source_path": "Syn_Angstrom_exp550.nc:A550",
             "accessor_id": "netcdf",
             "transform": {
@@ -959,7 +959,7 @@
         },
         {
             "short_name": "aot550",
-            "target_path": "/measurements/meteorology/aot550",
+            "target_path": "/measurements/aerosol/aot550",
             "source_path": "Syn_AOT550.nc:T550",
             "accessor_id": "netcdf",
             "transform": {
@@ -1175,7 +1175,7 @@
         },
         {
             "short_name": "sdr_oa01_err",
-            "target_path": "/quality/uncertainties/olci/oa01_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa01_sdr_unc",
             "source_path": "Syn_Oa01_reflectance.nc:SDR_Oa01_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1205,7 +1205,7 @@
         },
         {
             "short_name": "sdr_oa02_err",
-            "target_path": "/quality/uncertainties/olci/oa02_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa02_sdr_unc",
             "source_path": "Syn_Oa02_reflectance.nc:SDR_Oa02_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1235,7 +1235,7 @@
         },
         {
             "short_name": "sdr_oa03_err",
-            "target_path": "/quality/uncertainties/olci/oa03_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa03_sdr_unc",
             "source_path": "Syn_Oa03_reflectance.nc:SDR_Oa03_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1265,7 +1265,7 @@
         },
         {
             "short_name": "sdr_oa04_err",
-            "target_path": "/quality/uncertainties/olci/oa04_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa04_sdr_unc",
             "source_path": "Syn_Oa04_reflectance.nc:SDR_Oa04_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1295,7 +1295,7 @@
         },
         {
             "short_name": "sdr_oa05_err",
-            "target_path": "/quality/uncertainties/olci/oa05_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa05_sdr_unc",
             "source_path": "Syn_Oa05_reflectance.nc:SDR_Oa05_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1325,7 +1325,7 @@
         },
         {
             "short_name": "sdr_oa06_err",
-            "target_path": "/quality/uncertainties/olci/oa06_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa06_sdr_unc",
             "source_path": "Syn_Oa06_reflectance.nc:SDR_Oa06_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1355,7 +1355,7 @@
         },
         {
             "short_name": "sdr_oa07_err",
-            "target_path": "/quality/uncertainties/olci/oa07_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa07_sdr_unc",
             "source_path": "Syn_Oa07_reflectance.nc:SDR_Oa07_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1385,7 +1385,7 @@
         },
         {
             "short_name": "sdr_oa08_err",
-            "target_path": "/quality/uncertainties/olci/oa08_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa08_sdr_unc",
             "source_path": "Syn_Oa08_reflectance.nc:SDR_Oa08_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1415,7 +1415,7 @@
         },
         {
             "short_name": "sdr_oa09_err",
-            "target_path": "/quality/uncertainties/olci/oa09_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa09_sdr_unc",
             "source_path": "Syn_Oa09_reflectance.nc:SDR_Oa09_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1445,7 +1445,7 @@
         },
         {
             "short_name": "sdr_oa10_err",
-            "target_path": "/quality/uncertainties/olci/oa10_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa10_sdr_unc",
             "source_path": "Syn_Oa10_reflectance.nc:SDR_Oa10_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1475,7 +1475,7 @@
         },
         {
             "short_name": "sdr_oa11_err",
-            "target_path": "/quality/uncertainties/olci/oa11_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa11_sdr_unc",
             "source_path": "Syn_Oa11_reflectance.nc:SDR_Oa11_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1505,7 +1505,7 @@
         },
         {
             "short_name": "sdr_oa12_err",
-            "target_path": "/quality/uncertainties/olci/oa12_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa12_sdr_unc",
             "source_path": "Syn_Oa12_reflectance.nc:SDR_Oa12_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1535,7 +1535,7 @@
         },
         {
             "short_name": "sdr_oa16_err",
-            "target_path": "/quality/uncertainties/olci/oa16_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa16_sdr_unc",
             "source_path": "Syn_Oa16_reflectance.nc:SDR_Oa16_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1565,7 +1565,7 @@
         },
         {
             "short_name": "sdr_oa17_err",
-            "target_path": "/quality/uncertainties/olci/oa17_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa17_sdr_unc",
             "source_path": "Syn_Oa17_reflectance.nc:SDR_Oa17_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1595,7 +1595,7 @@
         },
         {
             "short_name": "sdr_oa18_err",
-            "target_path": "/quality/uncertainties/olci/oa18_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa18_sdr_unc",
             "source_path": "Syn_Oa18_reflectance.nc:SDR_Oa18_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1625,7 +1625,7 @@
         },
         {
             "short_name": "sdr_oa21_err",
-            "target_path": "/quality/uncertainties/olci/oa21_sdr_err",
+            "target_path": "/quality/uncertainties/olci/oa21_sdr_unc",
             "source_path": "Syn_Oa21_reflectance.nc:SDR_Oa21_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1655,7 +1655,7 @@
         },
         {
             "short_name": "sdr_s1n_err",
-            "target_path": "/quality/uncertainties/slstr/nadir/s1_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/nadir/s1_sdr_unc",
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1685,7 +1685,7 @@
         },
         {
             "short_name": "sdr_s1o_err",
-            "target_path": "/quality/uncertainties/slstr/oblique/s1_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/oblique/s1_sdr_unc",
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1715,7 +1715,7 @@
         },
         {
             "short_name": "sdr_s2n_err",
-            "target_path": "/quality/uncertainties/slstr/nadir/s2_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/nadir/s2_sdr_unc",
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1745,7 +1745,7 @@
         },
         {
             "short_name": "sdr_s2o_err",
-            "target_path": "/quality/uncertainties/slstr/oblique/s2_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/oblique/s2_sdr_unc",
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1775,7 +1775,7 @@
         },
         {
             "short_name": "sdr_s3n_err",
-            "target_path": "/quality/uncertainties/slstr/nadir/s3_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/nadir/s3_sdr_unc",
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1805,7 +1805,7 @@
         },
         {
             "short_name": "sdr_s3o_err",
-            "target_path": "/quality/uncertainties/s3_sdr_err",
+            "target_path": "/quality/uncertainties/s3_sdr_unc",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1835,7 +1835,7 @@
         },
         {
             "short_name": "sdr_s5n_err",
-            "target_path": "/quality/uncertainties/slstr/nadir/s5_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/nadir/s5_sdr_unc",
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1865,7 +1865,7 @@
         },
         {
             "short_name": "sdr_s5o_err",
-            "target_path": "/quality/uncertainties/slstr/oblique/s5_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/oblique/s5_sdr_unc",
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1895,7 +1895,7 @@
         },
         {
             "short_name": "sdr_s6n_err",
-            "target_path": "/quality/uncertainties/slstr/nadir/s6_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/nadir/s6_sdr_unc",
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1925,7 +1925,7 @@
         },
         {
             "short_name": "sdr_s6o_err",
-            "target_path": "/quality/uncertainties/slstr/oblique/s6_sdr_err",
+            "target_path": "/quality/uncertainties/slstr/oblique/s6_sdr_unc",
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -1955,7 +1955,7 @@
         },
         {
             "short_name": "aot550_err",
-            "target_path": "/quality/uncertainties/aot550_err",
+            "target_path": "/quality/uncertainties/aerosol/aot550_unc",
             "source_path": "Syn_AOT550.nc:T550_err",
             "accessor_id": "netcdf",
             "transform": {
@@ -2009,7 +2009,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "olci"
+            "coords_namespace": "olci_tp"
         },
         {
             "short_name": "sza",
@@ -2038,7 +2038,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "olci"
+            "coords_namespace": "olci_tp"
         },
         {
             "short_name": "vaa_olci",
@@ -2067,7 +2067,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "olci"
+            "coords_namespace": "olci_tp"
         },
         {
             "short_name": "vza_olci",
@@ -2096,7 +2096,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "olci"
+            "coords_namespace": "olci_tp"
         },
         {
             "short_name": "vaa_slstr_n",
@@ -2123,7 +2123,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "slstr_nadir"
+            "coords_namespace": "slstr_nadir_tp"
         },
         {
             "short_name": "vza_slstr_n",
@@ -2150,7 +2150,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "slstr_nadir"
+            "coords_namespace": "slstr_nadir_tp"
         },
         {
             "short_name": "vaa_slstr_o",
@@ -2177,7 +2177,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "slstr_oblique"
+            "coords_namespace": "slstr_oblique_tp"
         },
         {
             "short_name": "vza_slstr_o",
@@ -2204,7 +2204,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "slstr_oblique"
+            "coords_namespace": "slstr_oblique_tp"
         },
         {
             "short_name": "air_pressure",
@@ -2310,7 +2310,7 @@
             }
         },
         {
-            "target_path": "coords:olci:latitude",
+            "target_path": "coords:olci_tp:latitude",
             "source_path": "tiepoints_olci.nc:OLC_TP_lat",
             "accessor_id": "netcdf",
             "transform": {
@@ -2338,7 +2338,7 @@
             "short_name": "latitude"
         },
         {
-            "target_path": "coords:olci:longitude",
+            "target_path": "coords:olci_tp:longitude",
             "source_path": "tiepoints_olci.nc:OLC_TP_lon",
             "accessor_id": "netcdf",
             "transform": {
@@ -2366,7 +2366,7 @@
             "short_name": "longitude"
         },
         {
-            "target_path": "coords:slstr_nadir:latitude",
+            "target_path": "coords:slstr_nadir_tp:latitude",
             "source_path": "tiepoints_slstr_n.nc:SLN_TP_lat",
             "accessor_id": "netcdf",
             "transform": {
@@ -2392,7 +2392,7 @@
             "short_name": "latitude"
         },
         {
-            "target_path": "coords:slstr_nadir:longitude",
+            "target_path": "coords:slstr_nadir_tp:longitude",
             "source_path": "tiepoints_slstr_n.nc:SLN_TP_lon",
             "accessor_id": "netcdf",
             "transform": {
@@ -2418,7 +2418,7 @@
             "short_name": "longitude"
         },
         {
-            "target_path": "coords:slstr_oblique:latitude",
+            "target_path": "coords:slstr_oblique_tp:latitude",
             "source_path": "tiepoints_slstr_o.nc:SLO_TP_lat",
             "accessor_id": "netcdf",
             "transform": {
@@ -2444,7 +2444,7 @@
             "short_name": "latitude"
         },
         {
-            "target_path": "coords:slstr_oblique:longitude",
+            "target_path": "coords:slstr_oblique_tp:longitude",
             "source_path": "tiepoints_slstr_o.nc:SLO_TP_lon",
             "accessor_id": "netcdf",
             "transform": {

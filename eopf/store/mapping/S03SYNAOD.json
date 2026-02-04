@@ -41,7 +41,7 @@
         },
         {
             "short_name": "aod_440_uncertainty",
-            "target_path": "/quality/aod_440_uncertainty",
+            "target_path": "/quality/aod_440_unc",
             "source_path": "NTC_AOD.nc:AOD_440_uncertainty",
             "accessor_id": "netcdf",
             "transform": {
@@ -100,7 +100,7 @@
         },
         {
             "short_name": "aod_550_uncertainty",
-            "target_path": "/quality/aod_550_uncertainty",
+            "target_path": "/quality/aod_550_unc",
             "source_path": "NTC_AOD.nc:AOD_550_uncertainty",
             "accessor_id": "netcdf",
             "transform": {
@@ -159,7 +159,7 @@
         },
         {
             "short_name": "aod_670_uncertainty",
-            "target_path": "/quality/aod_670_uncertainty",
+            "target_path": "/quality/aod_670_unc",
             "source_path": "NTC_AOD.nc:AOD_670_uncertainty",
             "accessor_id": "netcdf",
             "transform": {
@@ -218,7 +218,7 @@
         },
         {
             "short_name": "aod_865_uncertainty",
-            "target_path": "/quality/aod_865_uncertainty",
+            "target_path": "/quality/aod_865_unc",
             "source_path": "NTC_AOD.nc:AOD_865_uncertainty",
             "accessor_id": "netcdf",
             "transform": {
@@ -277,7 +277,7 @@
         },
         {
             "short_name": "aod_1600_uncertainty",
-            "target_path": "/quality/aod_1600_uncertainty",
+            "target_path": "/quality/aod_1600_unc",
             "source_path": "NTC_AOD.nc:AOD_1600_uncertainty",
             "accessor_id": "netcdf",
             "transform": {
@@ -336,7 +336,7 @@
         },
         {
             "short_name": "aod_2250_uncertainty",
-            "target_path": "/quality/aod_2250_uncertainty",
+            "target_path": "/quality/aod_2250_unc",
             "source_path": "NTC_AOD.nc:AOD_2250_uncertainty",
             "accessor_id": "netcdf",
             "transform": {

@@ -46,8 +46,8 @@
   },
   "S03SLSL0_": {
     "zarr_size": 118000000,
-    "nb_files": 39,
-    "conversion_time": 0
+    "nb_files": 47,
+    "conversion_time": 32.700019121170044
   },
   "S03SLSFRP": {
     "zarr_size": 76867096,
@@ -127,7 +127,7 @@
   "S03ALTL1R": {
     "zarr_size": 37065539,
     "nb_files": 1787,
-    "conversion_time": 437.3281464576721
+    "conversion_time": 491.2096679210663
   },
   "S03ALTL2L": {
     "zarr_size": 3312013,
@@ -137,7 +137,7 @@
   "S03ALTL2H": {
     "zarr_size": 21038755,
     "nb_files": 1571,
-    "conversion_time": 119.46899032592773
+    "conversion_time": 139.48364853858948
   },
   "S03OLCERR": {
     "zarr_size": 82414717,
@@ -241,22 +241,22 @@
   },
   "S01AISRAW": {
     "zarr_size": 211340182,
-    "nb_files": 0,
-    "conversion_time": 0
+    "nb_files": 43,
+    "conversion_time": 4.7105138301849365
   },
   "S01SS4RAW": {
-    "zarr_size": 371737,
+    "zarr_size": 1403961667,
     "nb_files": 0,
-    "conversion_time": 0
+    "conversion_time": 148.07902121543884
   },
   "S01SS1RAW": {
-    "zarr_size": 0,
+    "zarr_size": 1366756611,
     "nb_files": 0,
-    "conversion_time": 0
+    "conversion_time": 135.81826281547546
   },
   "S01HKMRAW": {
-    "zarr_size": 0,
+    "zarr_size": 371737,
     "nb_files": 0,
-    "conversion_time": 0
+    "conversion_time": 1.2037253379821777
   }
 }

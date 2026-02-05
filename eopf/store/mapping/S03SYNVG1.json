@@ -163,7 +163,7 @@
                 ],
                 "attributes": {
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
-                    "long_name": "Aerosol optical thickness at 550 nm",
+                    "long_name": "aerosol optical thickness at 550 nm",
                     "short_name": "ag",
                     "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -193,7 +193,7 @@
                 ],
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b0_channel",
-                    "long_name": "Surface reflectance for B0 channel",
+                    "long_name": "surface reflectance for B0 channel",
                     "short_name": "b0",
                     "bandwidth": 20.0,
                     "grid_mapping": "crs",
@@ -224,7 +224,7 @@
                 ],
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b2_channel",
-                    "long_name": "Surface reflectance for B2 channel",
+                    "long_name": "surface reflectance for B2 channel",
                     "short_name": "b2",
                     "bandwidth": 35.0,
                     "grid_mapping": "crs",
@@ -255,7 +255,7 @@
                 ],
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b3_channel",
-                    "long_name": "Surface reflectance for B3 channel",
+                    "long_name": "surface reflectance for B3 channel",
                     "short_name": "b3",
                     "bandwidth": 55.0,
                     "grid_mapping": "crs",
@@ -286,7 +286,7 @@
                 ],
                 "attributes": {
                     "standard_name": "surface_reflectance_for_mir_channel",
-                    "long_name": "Surface reflectance for MIR channel",
+                    "long_name": "surface reflectance for MIR channel",
                     "short_name": "mir",
                     "bandwidth": 85.0,
                     "grid_mapping": "crs",
@@ -317,7 +317,7 @@
                 ],
                 "attributes": {
                     "standard_name": "total_column_ozone",
-                    "long_name": "Total column ozone",
+                    "long_name": "total column ozone",
                     "units": "atm.cm",
                     "short_name": "og",
                     "grid_mapping": "crs",
@@ -348,7 +348,7 @@
                 ],
                 "attributes": {
                     "standard_name": "solar_azimuth_angle",
-                    "long_name": "Solar azimuth angle",
+                    "long_name": "solar azimuth angle",
                     "units": "degrees",
                     "short_name": "saa",
                     "grid_mapping": "crs",
@@ -379,7 +379,7 @@
                 ],
                 "attributes": {
                     "standard_name": "status_flag",
-                    "long_name": "Status flag",
+                    "long_name": "status flag",
                     "flag_masks": [
                         1024,
                         512,
@@ -434,7 +434,7 @@
                 ],
                 "attributes": {
                     "standard_name": "solar_zenith_angle",
-                    "long_name": "Solar zenith angle",
+                    "long_name": "solar zenith angle",
                     "units": "degrees",
                     "short_name": "sza",
                     "grid_mapping": "crs",
@@ -465,7 +465,7 @@
                 ],
                 "attributes": {
                     "standard_name": "view_azimuth_angle",
-                    "long_name": "View azimuth angle",
+                    "long_name": "view azimuth angle",
                     "units": "degrees",
                     "short_name": "vaa",
                     "grid_mapping": "crs",
@@ -527,7 +527,7 @@
                 ],
                 "attributes": {
                     "standard_name": "total_column_water_vapor",
-                    "long_name": "Total column water vapor",
+                    "long_name": "total column water vapor",
                     "units": "g cm-2",
                     "short_name": "wvg",
                     "grid_mapping": "crs",
@@ -558,7 +558,7 @@
                 ],
                 "attributes": {
                     "standard_name": "normalized_difference_vegetation_index",
-                    "long_name": "Normalized difference vegetation index, computed from surface reflectances",
+                    "long_name": "normalized difference vegetation index, computed from surface reflectances",
                     "short_name": "ndvi",
                     "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -590,7 +590,7 @@
                 ],
                 "attributes": {
                     "standard_name": "normalized_difference_vegetation_index",
-                    "long_name": "Normalized difference vegetation index, computed from TOA reflectances",
+                    "long_name": "normalized difference vegetation index, computed from TOA reflectances",
                     "short_name": "toa_ndvi",
                     "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -808,7 +808,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Synthesis time",
+                    "long_name": "synthesis time",
                     "standard_name": "time",
                     "units": "minutes elapsed from start_time",
                     "fill_value": 4294967295,

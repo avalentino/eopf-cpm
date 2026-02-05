@@ -268,7 +268,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Aerosol optical thickness at 550 nm",
+                    "long_name": "aerosol optical thickness at 550 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -398,7 +398,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Total column ozone",
+                    "long_name": "total column ozone",
                     "standard_name": "total_column_ozone",
                     "units": "atm.cm",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -429,7 +429,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Solar azimuth angle",
+                    "long_name": "solar azimuth angle",
                     "standard_name": "solar_azimuth_angle",
                     "units": "degrees",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -488,7 +488,7 @@
                         0
                     ],
                     "grid_mapping": "crs",
-                    "long_name": "Status flag",
+                    "long_name": "status flag",
                     "standard_name": "status_flag",
                     "fill_value": 1,
                     "dtype": "<f8"
@@ -615,7 +615,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Solar zenith angle",
+                    "long_name": "solar zenith angle",
                     "standard_name": "solar_zenith_angle",
                     "units": "degrees",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -646,7 +646,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "View azimuth angle",
+                    "long_name": "view azimuth angle",
                     "standard_name": "view_azimuth_angle",
                     "units": "degrees",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -808,7 +808,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Total Column Water Vapor",
+                    "long_name": "total Column Water Vapor",
                     "standard_name": "total_column_water_vapor",
                     "units": "g cm-2",
                     "valid_min": "from_legacy_attr:valid_min",

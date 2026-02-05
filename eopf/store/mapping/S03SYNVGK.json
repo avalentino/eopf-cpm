@@ -778,7 +778,7 @@
                 },
                 "attributes": {
                     "grid_mapping": "crs",
-                    "long_name": "Synthesis time",
+                    "long_name": "synthesis time",
                     "standard_name": "time",
                     "units": "minutes elapsed from start_time",
                     "fill_value": 4294967295,

@@ -845,7 +845,7 @@
         },
         {
             "short_name": "time_reference",
-            "target_path": "/conditions/time_reference_a",
+            "target_path": "/conditions/time_reference",
             "source_path": "NTC_AOD.nc:time_reference_a",
             "accessor_id": "netcdf",
             "transform": {
@@ -922,7 +922,7 @@
         },
         {
             "short_name": "pixel_corner_1_latitude",
-            "target_path": "/conditions/pixel_corner_latitude_corner_1",
+            "target_path": "/conditions/pixel_corner_1_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_1",
             "accessor_id": "netcdf",
             "transform": {
@@ -949,7 +949,7 @@
         },
         {
             "short_name": "pixel_corner_1_longitude",
-            "target_path": "/conditions/pixel_corner_longitude_corner_1",
+            "target_path": "/conditions/pixel_corner_1_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_1",
             "accessor_id": "netcdf",
             "transform": {
@@ -976,7 +976,7 @@
         },
         {
             "short_name": "pixel_corner_2_latitude",
-            "target_path": "/conditions/pixel_corner_latitude_corner_2",
+            "target_path": "/conditions/pixel_corner_2_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_2",
             "accessor_id": "netcdf",
             "transform": {
@@ -1003,7 +1003,7 @@
         },
         {
             "short_name": "pixel_corner_2_longitude",
-            "target_path": "/conditions/pixel_corner_longitude_corner_2",
+            "target_path": "/conditions/pixel_corner_2_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_2",
             "accessor_id": "netcdf",
             "transform": {
@@ -1030,7 +1030,7 @@
         },
         {
             "short_name": "pixel_corner_3_latitude",
-            "target_path": "/conditions/pixel_corner_latitude_corner_3",
+            "target_path": "/conditions/pixel_corner_3_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_3",
             "accessor_id": "netcdf",
             "transform": {
@@ -1057,7 +1057,7 @@
         },
         {
             "short_name": "pixel_corner_3_longitude",
-            "target_path": "/conditions/pixel_corner_longitude_corner_3",
+            "target_path": "/conditions/pixel_corner_3_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_3",
             "accessor_id": "netcdf",
             "transform": {
@@ -1084,7 +1084,7 @@
         },
         {
             "short_name": "pixel_corner_4_latitude",
-            "target_path": "/conditions/pixel_corner_latitude_corner_4",
+            "target_path": "/conditions/pixel_corner_4_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_4",
             "accessor_id": "netcdf",
             "transform": {
@@ -1111,7 +1111,7 @@
         },
         {
             "short_name": "pixel_corner_4_longitude",
-            "target_path": "/conditions/pixel_corner_longitude_corner_4",
+            "target_path": "/conditions/pixel_corner_4_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_4",
             "accessor_id": "netcdf",
             "transform": {
@@ -1328,7 +1328,7 @@
         },
         {
             "short_name": "olci_l1b_quality_flags",
-            "target_path": "/quality/ol_l1b_quality_flags",
+            "target_path": "/quality/olci_l1b_quality_flags",
             "source_path": "NTC_AOD.nc:OL_L1b_quality_flags",
             "accessor_id": "netcdf",
             "transform": {
@@ -1356,13 +1356,14 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
+                    "fill_value": 9.969209968386869e+36,
+                    "eopf_target_dtype": "uint32"
                 }
             }
         },
         {
             "short_name": "slstrn_l1b_quality_flags",
-            "target_path": "/quality/sln_l1b_quality_flags",
+            "target_path": "/quality/slstrn_l1b_quality_flags",
             "source_path": "NTC_AOD.nc:SLN_L1b_quality_flags",
             "accessor_id": "netcdf",
             "transform": {
@@ -1400,13 +1401,14 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
+                    "fill_value": 9.969209968386869e+36,
+                    "eopf_target_dtype": "uint32"
                 }
             }
         },
         {
             "short_name": "slstro_l1b_quality_flags",
-            "target_path": "/quality/slo_l1b_quality_flags",
+            "target_path": "/quality/slstro_l1b_quality_flags",
             "source_path": "NTC_AOD.nc:SLO_L1b_quality_flags",
             "accessor_id": "netcdf",
             "transform": {
@@ -1444,7 +1446,8 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
+                    "fill_value": 9.969209968386869e+36,
+                    "eopf_target_dtype": "uint32"
                 }
             }
         },

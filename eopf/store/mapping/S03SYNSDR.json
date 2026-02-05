@@ -78,7 +78,7 @@
                 "attributes": {
                     "long_name": "DEM corrected altitude",
                     "standard_name": "altitude",
-                    "units": "meters",
+                    "units": "m",
                     "dtype": "<i2",
                     "positive": "up",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -2324,7 +2324,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "attributes": {
-                    "long_name": "Latitude (WGS-84)",
+                    "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -2352,7 +2352,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "attributes": {
-                    "long_name": "Longitude (WGS-84)",
+                    "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -2379,7 +2379,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "Latitude (WGS-84)",
+                    "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -2405,7 +2405,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "Longitude (WGS-84)",
+                    "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -2431,7 +2431,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "Latitude (WGS-84)",
+                    "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -2457,7 +2457,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "Longitude (WGS-84)",
+                    "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": "from_legacy_attr:valid_min",

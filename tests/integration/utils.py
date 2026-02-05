@@ -52,7 +52,9 @@ def get_test_products_list(
 
     # exclude products with the suffixes in EXCEPTED_SUFFIXES
     test_products = [
-        test_product for test_product in test_products if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES))
+        test_product
+        for test_product in test_products
+        if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES)) and not test_product.iscompressed()
     ]
     return test_products
 

@@ -100,7 +100,6 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "latitude_cell_boundaries",
                     "long_name": "latitude cell boundaries",
                     "short_name": "lat_bnds_geometry",
                     "dtype": "<f8",
@@ -123,7 +122,6 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "longitude_cell_boundaries",
                     "long_name": "longitude cell boundaries",
                     "short_name": "lon_bnds_geometry",
                     "dtype": "<f8",
@@ -146,7 +144,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_b0_channel",
                     "long_name": "surface reflectance for VGT B0 channel",
                     "short_name": "b0",
                     "bandwidth": 20.0,
@@ -177,7 +174,6 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "latitude_cell_boundaries",
                     "long_name": "latitude cell boundaries",
                     "short_name": "lat_bnds",
                     "dtype": "<f8",
@@ -199,7 +195,6 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "longitude_cell_boundaries",
                     "long_name": "longitude cell boundaries",
                     "short_name": "lon_bnds",
                     "dtype": "<f8",
@@ -221,7 +216,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_b2_channel",
                     "long_name": "surface reflectance for VGT B2 channel",
                     "short_name": "b2",
                     "bandwidth": 35.0,
@@ -252,7 +246,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_b3_channel",
                     "long_name": "surface reflectance for VGT B3 channel",
                     "short_name": "b3",
                     "bandwidth": 55.0,
@@ -283,7 +276,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_mir_channel",
                     "long_name": "surface reflectance for VGT MIR channel",
                     "short_name": "mir",
                     "bandwidth": 85.0,
@@ -314,7 +306,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "total_column_ozone",
                     "long_name": "total column ozone",
                     "units": "atm.cm",
                     "short_name": "og",
@@ -462,7 +453,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "view_azimuth_angle",
                     "long_name": "view azimuth angle",
                     "units": "degrees",
                     "short_name": "vaa",
@@ -493,7 +483,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "view_zenith_angle",
                     "long_name": "view zenith angle",
                     "units": "degrees",
                     "short_name": "vza",
@@ -524,7 +513,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "total_column_water_vapor",
                     "long_name": "total Column Water Vapor",
                     "units": "g cm-2",
                     "short_name": "wvg",
@@ -674,7 +662,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -724,7 +711,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -799,7 +785,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -849,7 +834,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -899,7 +883,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -949,7 +932,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },

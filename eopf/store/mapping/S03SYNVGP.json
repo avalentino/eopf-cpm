@@ -48,7 +48,6 @@
                     "bandwidth": 20.0,
                     "grid_mapping": "crs",
                     "long_name": "TOA reflectance for VGT B0 channel",
-                    "standard_name": "toa_reflectance_for_b0_channel",
                     "wavelength": 450.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -74,7 +73,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -123,7 +121,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -177,7 +174,6 @@
                     "bandwidth": 35.0,
                     "grid_mapping": "crs",
                     "long_name": "TOA reflectance for VGT B2 channel",
-                    "standard_name": "toa_reflectance_for_b2_channel",
                     "wavelength": 645.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -208,7 +204,6 @@
                     "bandwidth": 55.0,
                     "grid_mapping": "crs",
                     "long_name": "TOA reflectance for VGT B3 channel",
-                    "standard_name": "toa_reflectance_for_b3_channel",
                     "wavelength": 835.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -239,7 +234,6 @@
                     "bandwidth": 85.0,
                     "grid_mapping": "crs",
                     "long_name": "TOA reflectance for VGT MIR channel",
-                    "standard_name": "toa_reflectance_for_mir_channel",
                     "wavelength": 1665.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -295,7 +289,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -345,7 +338,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -399,7 +391,6 @@
                 "attributes": {
                     "grid_mapping": "crs",
                     "long_name": "total column ozone",
-                    "standard_name": "total_column_ozone",
                     "units": "atm.cm",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -512,7 +503,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -562,7 +552,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -647,7 +636,6 @@
                 "attributes": {
                     "grid_mapping": "crs",
                     "long_name": "view azimuth angle",
-                    "standard_name": "view_azimuth_angle",
                     "units": "degrees",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -674,7 +662,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -724,7 +711,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -778,7 +764,6 @@
                 "attributes": {
                     "grid_mapping": "crs",
                     "long_name": "view zenith angle",
-                    "standard_name": "view_zenith_angle",
                     "units": "degrees",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -809,7 +794,6 @@
                 "attributes": {
                     "grid_mapping": "crs",
                     "long_name": "total Column Water Vapor",
-                    "standard_name": "total_column_water_vapor",
                     "units": "g cm-2",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",

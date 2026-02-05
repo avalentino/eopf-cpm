@@ -106,7 +106,6 @@
                     "short_name": "b0",
                     "bandwidth": 20.0,
                     "grid_mapping": "crs",
-                    "standard_name": "surface_reflectance_for_b0_channel",
                     "wavelength": 450.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -137,7 +136,6 @@
                     "units": "degrees_north",
                     "bounds": "lat_bnds",
                     "short_name": "lat_bnds",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -159,7 +157,6 @@
                 "attributes": {
                     "long_name": "longitude of cell boundaries",
                     "short_name": "lon_bnds",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -181,7 +178,6 @@
                 "attributes": {
                     "long_name": "latitude of cell boundaries",
                     "short_name": "lat_bnds_geometry",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -204,7 +200,6 @@
                 "attributes": {
                     "long_name": "longitude of cell boundaries",
                     "short_name": "lon_bnds_geometry",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -229,7 +224,6 @@
                     "short_name": "b2",
                     "bandwidth": 35.0,
                     "grid_mapping": "crs",
-                    "standard_name": "surface_reflectance_for_b2_channel",
                     "wavelength": 645.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -256,7 +250,6 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_b3_channel",
                     "long_name": "surface reflectance for VGT B3 channel",
                     "short_name": "b3",
                     "bandwidth": 55.0,
@@ -291,7 +284,6 @@
                     "short_name": "mir",
                     "bandwidth": 85.0,
                     "grid_mapping": "crs",
-                    "standard_name": "surface_reflectance_for_mir_channel",
                     "wavelength": 1665.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -322,7 +314,6 @@
                     "units": "atm.cm",
                     "short_name": "og",
                     "grid_mapping": "crs",
-                    "standard_name": "total_column_ozone",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -470,7 +461,6 @@
                     "units": "degrees",
                     "short_name": "vaa",
                     "grid_mapping": "crs",
-                    "standard_name": "view_azimuth_angle",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -128,
@@ -501,7 +491,6 @@
                     "units": "degrees",
                     "short_name": "vza",
                     "grid_mapping": "crs",
-                    "standard_name": "view_zenith_angle",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -532,7 +521,6 @@
                     "units": "g cm-2",
                     "short_name": "wvg",
                     "grid_mapping": "crs",
-                    "standard_name": "total_column_water_vapor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -678,7 +666,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -728,7 +715,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -803,7 +789,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -853,7 +838,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -903,7 +887,6 @@
                 },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "standard_name": "latitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -953,7 +936,6 @@
                 },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "standard_name": "longitude_cell_boundaries",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },

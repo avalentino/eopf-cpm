@@ -854,7 +854,6 @@
                 ],
                 "attributes": {
                     "long_name": "acquisition time of the sub-satellite point for each line",
-                    "standard_name": "time_reference_a",
                     "units": "microseconds elapsed from 2000-01-01T00:00:00Z",
                     "short_name": "time_reference",
                     "calendar": "proleptic_gregorian",

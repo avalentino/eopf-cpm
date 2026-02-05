@@ -1,12 +1,9 @@
 import logging
 import os
 import sys
-from json import load
-from re import match
-from typing import Any, Optional, Union
+from typing import Optional, Union
 
 from eopf.common.file_utils import AnyPath
-from eopf.store.mapping_factory import EOPFMappingFactory
 
 # these mappings are under development, hence should not be tested
 EXCEPTED_MAPPINGS = [
@@ -61,77 +58,6 @@ def get_test_products_list(
         test_product for test_product in test_products if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES))
     ]
     return test_products
-
-
-def get_test_products_per_map(
-    test_data_folder: Optional[AnyPath] = None,
-    product_type: str = "SAFE",
-    maps_set: Optional[set[str]] = None,
-    maps_filter: Optional[str] = None,
-) -> dict[str, list[AnyPath]]:
-
-    if maps_set is None:
-        maps_set = EOPFMappingFactory().mapping_set
-
-    if maps_filter is not None:
-        tmp_list = []
-        for map in maps_set:
-            if match(maps_filter, map):
-                tmp_list.append(map)
-        filtered_maps_set = set(tmp_list)
-    else:
-        filtered_maps_set = maps_set
-
-    test_products = get_test_products_list(test_data_folder)
-    products_per_map: dict[str, Any] = dict()
-
-    for map_path in filtered_maps_set:
-        map_fspath = AnyPath(map_path)
-        with map_fspath.open(mode="r") as map_obj:
-            map = load(map_obj)
-            map_recognition = map["recognition"]["filename_pattern"]
-        products_per_map[map_path] = []
-        for product in test_products:
-            product_name = product.basename
-            if match(map_recognition, product_name):
-                products_per_map[map_path].append(product)
-
-    return products_per_map
-
-
-def get_legacy_products() -> list[AnyPath]:
-    test_folder_path = os.environ.get("TEST_DATA_FOLDER")
-    test_folder_fspath = AnyPath.cast(test_folder_path)
-
-    legacy_products: list[AnyPath] = test_folder_fspath.ls()
-    return legacy_products
-
-
-def get_legacy_products_per_map() -> dict[str, list[AnyPath]]:
-
-    legacy_products = get_legacy_products()
-
-    legacy_products_per_map: dict[str, Any] = dict()
-    maps_set = EOPFMappingFactory().mapping_set
-    for map_path in maps_set:
-        map_fspath = AnyPath(map_path)
-        with map_fspath.open(mode="r") as map_obj:
-            map = load(map_obj)
-            map_recognition = map["recognition"]["filename_pattern"]
-        legacy_products_per_map[map_path] = []
-        for product in legacy_products:
-            product_name = product.basename
-            if match(map_recognition, product_name):
-                legacy_products_per_map[map_path].append(product)
-        if len(legacy_products_per_map[map_path]) == 0:
-            excepted = False
-            for excepted_map in EXCEPTED_MAPPINGS:
-                if excepted_map in map_path:
-                    excepted = True
-            if excepted is False:
-                assert False, f"for {map_path} there is no product in TEST_DATA_FOLDER"
-
-    return legacy_products_per_map
 
 
 # Create a test logger

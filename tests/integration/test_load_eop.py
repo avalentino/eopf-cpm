@@ -52,7 +52,7 @@ S03_PRODUCT_TYPES = [
 SUPPORTED_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS))
+    if item.path.basename not in set(EXCEPTED_MAPPINGS)
 ]
 
 marked_products = []  # pytest ... -m "S01" / "S02" / "S03"

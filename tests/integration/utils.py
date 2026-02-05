@@ -5,11 +5,8 @@ from typing import Optional, Union
 
 from eopf.common.file_utils import AnyPath
 
-# these mappings are under development, hence should not be tested
+# Mappings corresponding to unavailable products on s3 bucket
 EXCEPTED_MAPPINGS = [
-    "S03AHRL1B.json",
-    "S03AHRL2H.json",
-    # Unavailable mappings on s3 bucket
     "S01SN1RAW.json",
     "S01SN4RAW.json",
     "S01SENRAW.json",

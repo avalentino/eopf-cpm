@@ -24,7 +24,6 @@ from typing import Any
 
 import click
 import yaml
-from aiokafka import AIOKafkaConsumer
 
 from eopf.cli.cli import EOPFPluginCommandCLI, async_cmd
 from eopf.triggering.runner import EORunner
@@ -61,6 +60,12 @@ class EOKafkaServer(EOPFPluginCommandCLI):
     async def callback_function(kafka_server: str, kafka_topic: str, *args: Any, **kwargs: Any) -> None:
         warnings.warn("Kafka call is deprecated, no guarantee to work", DeprecationWarning)
         """Run the EOTrigger.run for each message found in the topic"""
+        # Lazy import to avoir need for Kafka
+        try:
+            from aiokafka import AIOKafkaConsumer
+        except ImportError:
+            logger.error("Can't use KafKa command without aiokafka installed")
+            raise
         consumer = AIOKafkaConsumer(kafka_topic, bootstrap_servers=kafka_server)
         await consumer.start()
         try:

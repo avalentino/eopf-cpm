@@ -110,6 +110,7 @@ def compressor_repr(dumper: Any, obj: Any) -> Any:
 
 yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
 yaml.Dumper.add_representer(Blosc, compressor_repr)
+yaml.SafeDumper.add_representer(Blosc, compressor_repr)
 
 
 # Warning : do not remove this is the factory registry mecanism

@@ -27,12 +27,14 @@ from eopf.common.file_utils import (
     AnyPath,
     check_for_substring,
     file_md5,
+    format_s3_cloud_config,
     load_json_file,
     load_yaml_file,
     replace_text_in_json,
 )
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from eopf.common.temp_utils import EOLocalTemporaryFolder
+from eopf.exceptions import MissingConfigurationParameterError
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -363,6 +365,82 @@ def test_any_path_glob_zips(EMBEDED_TEST_DATA_FOLDER):
     ]
     for item, ref in zip(results_str, ref_str):
         assert os.path.normpath(item) == os.path.normpath(ref)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "base, rhs, expected",
+    [
+        ("a", "b", "a/b"),
+        ("a/", "b", "a/b"),
+        ("a", "b/", "a/b/"),
+        ("a/", "b/", "a/b/"),
+        ("/a", "b", "/a/b"),
+        ("/a/", "b", "/a/b"),
+        ("/a", "b/c", "/a/b/c"),
+        ("a/b", "c", "a/b/c"),
+        ("/a/b", "/a/c", "/a/c"),
+    ],
+)
+def test_anypath_truediv_basic_joins(base: str, rhs: str, expected: str):
+    out = AnyPath(base) / rhs
+    assert str(out) == expected
+
+
+@pytest.mark.unit
+def test_anypath_truediv_chain_joins():
+    out = AnyPath("root") / "a" / "b" / "file.nc"
+    assert str(out) == "root/a/b/file.nc"
+
+
+@pytest.mark.unit
+def test_anypath_truediv_with_absolute_rhs_overrides_base_if_supported():
+    """
+    Many path implementations treat an absolute RHS as overriding the base:
+      AnyPath("a/b") / "/c" -> "/c"
+    If your AnyPath intentionally behaves differently, change the expectation.
+    """
+    out = AnyPath("a/b") / "/c"
+    assert str(out) == "/c"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "rhs",
+    [""],
+)
+def test_anypath_truediv_ignores_empty_rhs(rhs):
+    """
+    If your AnyPath ignores empty RHS, this should hold.
+    If you prefer it to raise, change this test accordingly.
+    """
+    base = AnyPath("a/b")
+    out = base / rhs  # type: ignore[operator]
+    assert str(out) == "a/b"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "rhs, expected_exc",
+    [
+        (None, TypeError),
+        (123, TypeError),
+        (object(), TypeError),
+    ],
+)
+def test_anypath_truediv_error_cases(rhs, expected_exc):
+    with pytest.raises(expected_exc):
+        _ = AnyPath("a/b") / rhs  # type: ignore[operator]
+
+
+@pytest.mark.unit
+def test_anypath_truediv_preserves_trailing_slash_from_base_when_joining():
+    """
+    Decide your contract here. Most joiners normalize "a/" + "b" -> "a/b".
+    This test asserts normalization (no double slashes).
+    """
+    out = AnyPath("a///") / "b"
+    assert str(out) == "a/b"
 
 
 @pytest.mark.unit
@@ -869,3 +947,123 @@ def test_file_md5(EMBEDED_TEST_DATA_FOLDER):
     expected_output = "351f7f1e0dd24a485e8642cb1f476ced"
     file_path = AnyPath.cast(EMBEDED_TEST_DATA_FOLDER) / "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc"
     assert file_md5(file_path) == expected_output
+
+
+@pytest.mark.unit
+def test_valid_config_with_client_kwargs():
+    cfg = {
+        "key": "my-key",
+        "secret": "my-secret",
+        "client_kwargs": {
+            "endpoint_url": "https://s3.example.com",
+            "region_name": "eu-west-1",
+        },
+    }
+
+    result = format_s3_cloud_config(cfg)
+
+    assert result == cfg
+    assert result is not cfg  # defensive copy
+
+
+@pytest.mark.unit
+def test_valid_flat_config_is_normalized():
+    cfg = {
+        "key": "my-key",
+        "secret": "my-secret",
+        "endpoint_url": "https://s3.example.com",
+        "region_name": "eu-west-1",
+    }
+
+    result = format_s3_cloud_config(cfg)
+
+    assert result["key"] == "my-key"
+    assert result["secret"] == "my-secret"
+    assert result["client_kwargs"] == {
+        "endpoint_url": "https://s3.example.com",
+        "region_name": "eu-west-1",
+    }
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "cfg, missing",
+    [
+        (
+            {"secret": "s"},
+            ["s3_cloud.key", "s3_cloud.endpoint_url", "s3_cloud.region_name"],
+        ),
+        (
+            {"key": "k"},
+            ["s3_cloud.secret", "s3_cloud.endpoint_url", "s3_cloud.region_name"],
+        ),
+        (
+            {"key": "k", "secret": "s"},
+            ["s3_cloud.endpoint_url", "s3_cloud.region_name"],
+        ),
+    ],
+)
+def test_missing_top_level_parameters(cfg, missing):
+    with pytest.raises(MissingConfigurationParameterError) as exc:
+        format_s3_cloud_config(cfg)
+
+    msg = str(exc.value)
+    for m in missing:
+        assert m in msg
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "cfg, missing",
+    [
+        (
+            {
+                "key": "k",
+                "secret": "s",
+                "client_kwargs": {"endpoint_url": "url"},
+            },
+            ["s3_cloud.client_kwargs.region_name"],
+        ),
+        (
+            {
+                "key": "k",
+                "secret": "s",
+                "client_kwargs": {"region_name": "r"},
+            },
+            ["s3_cloud.client_kwargs.endpoint_url"],
+        ),
+        (
+            {
+                "key": "k",
+                "secret": "s",
+                "client_kwargs": {},
+            },
+            [
+                "s3_cloud.client_kwargs.endpoint_url",
+                "s3_cloud.client_kwargs.region_name",
+            ],
+        ),
+    ],
+)
+def test_missing_client_kwargs_parameters(cfg, missing):
+    with pytest.raises(MissingConfigurationParameterError) as exc:
+        format_s3_cloud_config(cfg)
+
+    msg = str(exc.value)
+    for m in missing:
+        assert m in msg
+
+
+@pytest.mark.unit
+def test_original_input_is_not_modified():
+    cfg = {
+        "key": "k",
+        "secret": "s",
+        "endpoint_url": "url",
+        "region_name": "r",
+    }
+
+    original = cfg.copy()
+    format_s3_cloud_config(cfg)
+
+    assert cfg == original

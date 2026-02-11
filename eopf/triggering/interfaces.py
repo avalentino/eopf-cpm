@@ -20,7 +20,6 @@ dataclasses interfaces between parsers and runner
 
 """
 
-
 import enum
 from dataclasses import dataclass
 from typing import Any, List, Optional, Self, Type
@@ -107,11 +106,11 @@ class EOInputProductParserResult:
 @dataclass
 class EOADFStoreParserResult:
     id: str
-    path: AnyPath
+    path: AnyPath | str
     store_params: dict[str, Any]
 
     def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
-        self.path = self.path.make_absolute(reference)
+        self.path = self.path.make_absolute(reference) if isinstance(self.path, AnyPath) else self.path
         return self
 
 

@@ -29,7 +29,7 @@ from tempfile import TemporaryDirectory
 from typing import Any, Optional
 
 from eopf import EOConfiguration, EOLogging
-from eopf.common.file_utils import AnyPath
+from eopf.common.file_utils import AnyPath, format_s3_cloud_config
 from eopf.common.type_utils import Singleton
 
 EOConfiguration().register_requested_parameter(
@@ -189,7 +189,9 @@ class EOTemporaryFolder(metaclass=Singleton):
             if EOConfiguration().has_value("temporary__folder_s3_secret")
             else None
         )
-        self._s3_storage = EOConfiguration().secrets(self._s3_secret) if self._s3_secret is not None else {}
+        self._s3_storage = (
+            format_s3_cloud_config(EOConfiguration().secrets(self._s3_secret)) if self._s3_secret is not None else {}
+        )
         self._base_anypath = AnyPath.cast(EOConfiguration().temporary__folder, **self._s3_storage)
         if not self._base_anypath.isdir():
             if not bool(EOConfiguration().temporary__folder_create_folder):

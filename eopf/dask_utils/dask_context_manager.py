@@ -21,6 +21,7 @@ Dask context manager implementation
 import importlib
 import math
 import warnings
+from importlib.util import find_spec
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
@@ -156,6 +157,22 @@ class DaskContext:
         setup_dict[self._cluster_type]()
 
         self._logger.info(f"DASK Cluster : {str(self._cluster)}")
+
+    def _init_performance_report(self) -> None:
+        if not self._performance_report_file:
+            return
+
+        # if bokeh is missing disable reports
+        if find_spec("bokeh") is None:
+            self._logger.warning(
+                "Performance report requested but 'bokeh' is not installed. "
+                "Install it with pip or use the eopf[visualize] target",
+            )
+            self._performance_report = None
+            return
+
+        self._performance_report = performance_report(filename=self._performance_report_file)
+        self._logger.info(f"Performance report file requested: {self._performance_report_file}")
 
     def _detect_existing_client(self) -> None:
         """

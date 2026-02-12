@@ -137,7 +137,7 @@
   "S03ALTL2H": {
     "zarr_size": 21038755,
     "nb_files": 1571,
-    "conversion_time": 139.48364853858948
+    "conversion_time": 183.1592812538147
   },
   "S03OLCERR": {
     "zarr_size": 82414717,
@@ -246,7 +246,7 @@
   },
   "S01SS4RAW": {
     "zarr_size": 1403961667,
-    "nb_files": 0,
+    "nb_files": 847,
     "conversion_time": 148.07902121543884
   },
   "S01SS1RAW": {
@@ -256,7 +256,7 @@
   },
   "S01HKMRAW": {
     "zarr_size": 3717370,
-    "nb_files": 0,
+    "nb_files": 34,
     "conversion_time": 1.2037253379821777
   }
 }

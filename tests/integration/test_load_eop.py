@@ -115,7 +115,10 @@ def save_eop_to_zarr(
     write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
     write_store[zarr_name] = eop
     write_store.close()
-    zarr_product = write_store.url / zarr_name + write_store.EXTENSION
+    zarr_product = write_store.url / zarr_name
+
+    if not zarr_product.suffixes:
+        zarr_product = write_store.url / zarr_name + write_store.EXTENSION
 
     return zarr_product
 

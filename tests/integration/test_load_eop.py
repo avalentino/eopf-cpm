@@ -163,6 +163,7 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
         If a performance is worse than before, with a 10% margin
     """
     zarr_size = zarr_product.get_size()
+    nb_files = zarr_product.get_number_of_files()
 
     ref_json_path = INTEGRATION_DIR / "ref_performances.json"
     with open(str(ref_json_path), "r") as ref_file:
@@ -171,9 +172,12 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
 
     # Check if product has a ref size
     if product_ref_dict is None:
+        product_ref_dict = {
+            product_name: {"zarr_size": zarr_size, "nb_files": nb_files, "conversion_time": conversion_time},
+        }
         raise ValueError(
-            "Missing product ref performances json (located here: "
-            "eopf-cpm/tests/data/integration/ref_performances.json)",
+            "Missing product ref performances json (located here: eopf-cpm/tests/data/integration/"
+            f"ref_performances.json). Add the following: {product_ref_dict}",
         )
 
     ref_size = product_ref_dict["zarr_size"]
@@ -183,7 +187,6 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
             f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size " f"is {zarr_size/1e6}MB.",
         )
 
-    nb_files = zarr_product.get_number_of_files()
     ref_nb_files = product_ref_dict["nb_files"]
     # Check if new product has less than 110% of original number of files
     if not nb_files < ref_nb_files * 1.1:

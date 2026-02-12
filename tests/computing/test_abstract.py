@@ -48,6 +48,7 @@ from eopf.product.conveniences import init_product
 from eopf.product.eo_validation import ValidationMode
 from eopf.product.eo_variable import EOVariable
 
+from ..data_retrieval import S3_CONFIG_REAL, S3_TEST_DATA_PATH, S3_TEST_DATA_PROTOCOL
 from ..utils import assert_is_subeocontainer
 
 
@@ -716,7 +717,6 @@ class TestHistoryProcessor(EOProcessingUnit):
     ],
 )
 def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcessingUnit]):
-
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
     results = processing_unit_type().run_validating(
@@ -742,3 +742,29 @@ def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcess
     assert "eopf_asgard_version" in history_entry
     print(history_entry["execution_parameters"])
     assert kwargs.keys() <= history_entry["execution_parameters"].keys()
+
+
+@pytest.mark.unit
+def test_adf_construct_from_str():
+    adf = AuxiliaryDataFile(name="ADF", path="truc", store_params={"machin": "42"})
+    assert isinstance(adf.path, AnyPath)
+    assert isinstance(adf.name, str)
+    assert adf.path.path == "truc"
+    assert adf.store_params == {"machin": "42"}
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "url, result",
+    [
+        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", True),
+        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_not_found.zip", False),
+        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", True),
+    ],
+    ids=["real_file", "fake_file", "real_dir"],
+)
+def test_adf_file_exists_s3(url, result):
+    adf = AuxiliaryDataFile(name="ADF", path=url, store_params={"storage_options": {**dict(S3_CONFIG_REAL)}})
+    print(EOConfiguration().secrets())
+    assert adf.path.exists() == result

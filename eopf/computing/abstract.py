@@ -58,7 +58,7 @@ EOConfiguration().register_requested_parameter(
 )
 
 
-@dataclass
+@dataclass(slots=True)
 class AuxiliaryDataFile:
     """
     AuxiliaryDataFile
@@ -68,14 +68,28 @@ class AuxiliaryDataFile:
     """
 
     name: str
-    path: AnyPath
+    _path: AnyPath
     store_params: Optional[dict[str, Any]] = None
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
 
-    def __post_init__(self) -> None:
+    def __init__(
+        self,
+        name: str,
+        path: str | AnyPath,
+        store_params: Optional[dict[str, Any]] = None,
+        data_ptr: Any = None,
+    ) -> None:
+        self.name = name
+        self.store_params = store_params
+        storage_options = store_params.get("storage_options", {}) if store_params is not None else {}
         # Force Anypath, if path is already Anypath does nothing
-        self.path = AnyPath.cast(self.path)
+        self._path = AnyPath.cast(path, **storage_options)
+        self.data_ptr = data_ptr
+
+    @property
+    def path(self) -> AnyPath:
+        return self._path
 
     def __repr__(self) -> str:
         """

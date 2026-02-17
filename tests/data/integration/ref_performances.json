@@ -184,6 +184,11 @@
     "nb_files": 381,
     "conversion_time": 0
   },
+  "S01SSMRAW": {
+    "zarr_size": 0,
+    "nb_files": 0,
+    "conversion_time": 0
+  },
   "S01SWVOCN": {
     "zarr_size": 53651531,
     "nb_files": 14650,

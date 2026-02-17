@@ -21,8 +21,6 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "setuptools >=78.1.1", # deps-sec
-    "urllib3 >= 2.6.3", # deps-sec
     "pydantic >=2.5.0",
     "numcodecs == 0.15.1", # asgard
     "Jinja2 ==3.1.6",
@@ -79,6 +77,7 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 cluster-plugin = [
     "dask-jobqueue",
     "dask-gateway",
+    "eopf[visualize]", # neede to have performance report and dashboard on gateway run
 ]
 tests = [
     "pyproj",
@@ -116,10 +115,13 @@ security = [
 notebook = [
     "IPython",
     "fonttools >=4.43.0", # deps-sec
-    "bokeh ==3.4.1",
-    "graphviz ==0.20.3",
     "jupyter ==1.1.1",
-    "matplotlib ==3.10.1",
+    "matplotlib == 3.10.1",
+    "eopf[visualize]",
+]
+visualize = [
+    "bokeh == 3.4.1",
+    "graphviz == 0.20.3",
 ]
 # The documentation dependencies are sorted in alphabetical
 # order to be easily compared with the dependency of the
@@ -127,7 +129,6 @@ notebook = [
 # (https://gitlab.eopf.copernicus.eu/sde/python-build-environment/)
 # Please insert new dependencies respecting the order.
 doc = [
-    "GitPython >= 3.1.41", # deps-sec
     "breathe == 4.35.0",
     "eopf[cluster-plugin]",
     "eopf[notebook]",

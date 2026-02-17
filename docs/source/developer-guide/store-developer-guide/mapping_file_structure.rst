@@ -359,32 +359,32 @@ In the example above, the data type will be ``<u4`` (uint32), when scalling not 
 
 .. note::
 
-   For datetime data type conversion, please do not specify the ``units`` under the attributes, this will be automatically inferred from the ``dtype``. This is due to some Xarray issue
-   upon writin the zarr files.
-
-.. note::
-
    Due to Xarray issues on the support of various datetime formats, it was decided that all datetime conversions should have as target data type nano-secods (<M8[ns]).
-   This also has the benefit to
+   This also has the benefit the benefit of using one sigle date time format for all Sentinel products.
 
 
   .. code-block:: json
 
-    {
-        "short_name": "oa01_radiance",
-        "target_path": "/measurements/image/oa01_radiance",
-        "source_path": "Oa01_radiance.nc:Oa01_radiance",
-        "accessor_id": "custom_accessor",
-        "transform": {
-            "dimensions": [
-                "rows",
-                "columns"
-            ],
-            "attributes": {
-                "long_name": "TOA radiance for OLCI acquisition band 01",
-                "dtype": "<M8[ns]"
+        {
+            "target_path": "coords:image:time_stamp",
+            "source_path": "time_coordinates.nc:time_stamp",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows"
+                ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
+                "attributes": {
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "dtype": "<M8[ns]",
+                    "units": "microseconds since 2000-01-01 00:00:00",
+                    "fill_value": -1
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
-        }
-    }
+        },
 
 Above their is an example on a propper datetime conversion.

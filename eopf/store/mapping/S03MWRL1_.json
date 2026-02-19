@@ -14,7 +14,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "adc gain"
+                    "long_name": "analog-to-digital converter gain"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -39,7 +39,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "adc offset"
+                    "long_name": "analog-to-digital converter offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -117,14 +117,14 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "error_voltage_mwr_l1b_mode_obs",
+            "short_name": "error_voltage",
             "target_path": "/conditions/error_voltage_mwr_l1b_mode_obs",
             "source_path": "measurement.nc:error_voltage_mwr_l1b_mode_obs",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "error voltage in observation mode",
+                    "long_name": "voltage error in observation mode",
                     "units": "V"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -234,7 +234,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp coarse time for observation mode",
-                    "units": "seconds"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -255,7 +255,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp coarse time for observation mode",
-                    "units": "seconds"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -276,7 +276,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp coarse time for observation mode",
-                    "units": "seconds"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -536,8 +536,8 @@
                     "mwr_chan"
                 ],
                 "attributes": {
-                    "dtype": "|i1",
-                    "long_name": "number of MWR channels"
+                    "dtype": "|u1",
+                    "long_name": "mwr channel number"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -551,8 +551,8 @@
                     "mwr_chan"
                 ],
                 "attributes": {
-                    "dtype": "|i1",
-                    "long_name": "number of MWR channels"
+                    "dtype": "|u1",
+                    "long_name": "mwr channel number"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -566,8 +566,8 @@
                     "mwr_chan"
                 ],
                 "attributes": {
-                    "dtype": "|i1",
-                    "long_name": "number of MWR channels"
+                    "dtype": "|u1",
+                    "long_name": "mwr channel number"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -640,7 +640,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "noise pulse length for both channels"
+                    "long_name": "noise pulse length"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -669,7 +669,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the calibration waveguides",
+                    "long_name": "physical temperature of the calibration wave guide",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -699,7 +699,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the dickie loads",
+                    "long_name": "physical temperature of the dicke load",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -729,7 +729,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the feeders",
+                    "long_name": "physical temperature of the feeder",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -845,7 +845,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "physical temperature of the switch assemblies",
+                    "long_name": "physical temperature of the switch assembly",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -954,7 +954,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag of brightness temperature based on calibration",
                     "flag_values": "0b, 1b, 2b",
                     "flag_meanings": "nominal, limits, out of limits"
@@ -983,7 +983,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag of brightness temperature based on thresholds",
                     "flag_values": "0b, 1b",
                     "flag_meanings": "valid, invalid"
@@ -1014,7 +1014,7 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "time delay between observation and dicke non-balanced calibration ",
-                    "units": "seconds"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
@@ -1037,7 +1037,7 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "time delay between observation and near-infrared calibration",
-                    "units": "seconds"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
@@ -1066,9 +1066,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for observation mode in gregorian calendar",
+                    "long_name": "utc seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
-                    "units": "seconds since 2000-01-01 00:00:00.0"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1088,9 +1088,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for observation mode in gregorian calendar",
+                    "long_name": "utc seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
-                    "units": "seconds since 2000-01-01 00:00:00.0"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1110,9 +1110,9 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for observation mode in gregorian calendar",
+                    "long_name": "utc seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
-                    "units": "seconds since 2000-01-01 00:00:00.0"
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1131,13 +1131,13 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<i2",
-                    "long_name": "day utc for observation mode",
-                    "units": "seconds since 2000-01-01 00:00:00.0"
+                    "dtype": "<u2",
+                    "long_name": "days utc since 2000-01-01",
+                    "units": "days"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 32762
+                    "fill_value": 0
                 }
             }
         },
@@ -1155,13 +1155,13 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<i2",
-                    "long_name": "day utc for observation mode",
-                    "units": "seconds since 2000-01-01 00:00:00.0"
+                    "dtype": "<u2",
+                    "long_name": "days utc since 2000-01-01",
+                    "units": "days"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 32762
+                    "fill_value": 0
                 }
             }
         },
@@ -1179,13 +1179,13 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<i2",
-                    "long_name": "day utc for observation mode",
-                    "units": "seconds since 2000-01-01 00:00:00.0"
+                    "dtype": "<u2",
+                    "long_name": "days utc since 2000-01-01",
+                    "units": "days"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 32762
+                    "fill_value": 0
                 }
             }
         },
@@ -1350,8 +1350,6 @@
                 "mwr"
             ],
             "constellation": "Text(sentinel-3)",
-            "altm:instrument_type": "Text(sar)",
-            "altm:instrument_mode": "Text(sar)",
             "product:type": "Text(S03MWRL1_)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",

@@ -147,7 +147,7 @@
             "coords_namespace": "conditions"
         },
         {
-            "target_path": "coords:conditions:gps_time",
+            "target_path": "/conditions/gps_time",
             "source_path": "measurement.nc:GPS_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -168,10 +168,11 @@
                 "mask_and_scale": {
                     "fill_value": 1.84467440737096e+19
                 }
-            }
+            },
+            "coords_namespace":"conditions"
         },
         {
-            "target_path": "coords:measurements:gps_time",
+            "target_path": "/measurements/gps_time",
             "source_path": "measurement.nc:GPS_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -192,10 +193,11 @@
                 "mask_and_scale": {
                     "fill_value": 1.84467440737096e+19
                 }
-            }
+            },
+            "coords_namespace":"measurements"
         },
         {
-            "target_path": "coords:quality:gps_time",
+            "target_path": "/quality/gps_time",
             "source_path": "measurement.nc:GPS_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -216,10 +218,11 @@
                 "mask_and_scale": {
                     "fill_value": 1.84467440737096e+19
                 }
-            }
+            },
+            "coords_namespace":"quality"
         },
         {
-            "target_path": "coords:conditions:isp_coarse_time",
+            "target_path": "/conditions/isp_coarse_time",
             "source_path": "measurement.nc:isp_coarse_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -237,10 +240,11 @@
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace":"conditions"
         },
         {
-            "target_path": "coords:measurements:isp_coarse_time",
+            "target_path": "/measurements/isp_coarse_time",
             "source_path": "measurement.nc:isp_coarse_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -258,10 +262,11 @@
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace":"measurements"
         },
         {
-            "target_path": "coords:quality:isp_coarse_time",
+            "target_path": "/quality/isp_coarse_time",
             "source_path": "measurement.nc:isp_coarse_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -279,10 +284,11 @@
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace":"quality"
         },
         {
-            "target_path": "coords:conditions:isp_fine_time",
+            "target_path": "/conditions/isp_fine_time",
             "source_path": "measurement.nc:isp_fine_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -303,10 +309,11 @@
                 "mask_and_scale": {
                     "fill_value": 2147483647
                 }
-            }
+            },
+            "coords_namespace":"conditions"
         },
         {
-            "target_path": "coords:measurements:isp_fine_time",
+            "target_path": "/measurements/isp_fine_time",
             "source_path": "measurement.nc:isp_fine_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -327,10 +334,11 @@
                 "mask_and_scale": {
                     "fill_value": 2147483647
                 }
-            }
+            },
+            "coords_namespace":"measurements"
         },
         {
-            "target_path": "coords:quality:isp_fine_time",
+            "target_path": "/quality/isp_fine_time",
             "source_path": "measurement.nc:isp_fine_time_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -351,7 +359,8 @@
                 "mask_and_scale": {
                     "fill_value": 2147483647
                 }
-            }
+            },
+            "coords_namespace":"quality"
         },
         {
             "target_path": "coords:conditions:lat",
@@ -1118,7 +1127,7 @@
             }
         },
         {
-            "target_path": "coords:conditions:utc_day",
+            "target_path": "/conditions/utc_day",
             "source_path": "measurement.nc:UTC_day_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1139,10 +1148,11 @@
                 "mask_and_scale": {
                     "fill_value": 0
                 }
-            }
+            },
+            "coords_namespace":"conditions"
         },
         {
-            "target_path": "coords:measurements:utc_day",
+            "target_path": "/measurements/utc_day",
             "source_path": "measurement.nc:UTC_day_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1163,10 +1173,11 @@
                 "mask_and_scale": {
                     "fill_value": 0
                 }
-            }
+            },
+            "coords_namespace":"measurements"
         },
         {
-            "target_path": "coords:quality:utc_day",
+            "target_path": "/quality/utc_day",
             "source_path": "measurement.nc:UTC_day_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1187,10 +1198,11 @@
                 "mask_and_scale": {
                     "fill_value": 0
                 }
-            }
+            },
+            "coords_namespace":"quality"
         },
         {
-            "target_path": "coords:conditions:utc_sec",
+            "target_path": "/conditions/utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1211,10 +1223,11 @@
                 "mask_and_scale": {
                     "fill_value": 1.84467440737096e+19
                 }
-            }
+            },
+            "coords_namespace":"conditions"
         },
         {
-            "target_path": "coords:measurements:utc_sec",
+            "target_path": "/measurements/utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1235,10 +1248,11 @@
                 "mask_and_scale": {
                     "fill_value": 1.84467440737096e+19
                 }
-            }
+            },
+            "coords_namespace":"measurements"
         },
         {
-            "target_path": "coords:quality:utc_sec",
+            "target_path": "/quality/utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -1259,7 +1273,8 @@
                 "mask_and_scale": {
                     "fill_value": 1.84467440737096e+19
                 }
-            }
+            },
+            "coords_namespace":"quality"
         },
         {
             "short_name": "yaw",

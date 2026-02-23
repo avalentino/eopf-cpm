@@ -76,7 +76,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -106,7 +106,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -136,7 +136,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -370,7 +370,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -399,7 +399,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -428,7 +428,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -457,7 +457,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -486,7 +486,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -515,7 +515,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -537,12 +537,12 @@
             }
         },
         {
-            "target_path": "coords:conditions:mwr_chan",
+            "target_path": "coords:conditions:mwr_channel",
             "source_path": "measurement.nc:mwr_chan",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "mwr_chan"
+                    "mwr_channel"
                 ],
                 "attributes": {
                     "dtype": "|u1",
@@ -552,12 +552,12 @@
             }
         },
         {
-            "target_path": "coords:measurements:mwr_chan",
+            "target_path": "coords:measurements:mwr_channel",
             "source_path": "measurement.nc:mwr_chan",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "mwr_chan"
+                    "mwr_channel"
                 ],
                 "attributes": {
                     "dtype": "|u1",
@@ -567,12 +567,12 @@
             }
         },
         {
-            "target_path": "coords:quality:mwr_chan",
+            "target_path": "coords:quality:mwr_channel",
             "source_path": "measurement.nc:mwr_chan",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
-                    "mwr_chan"
+                    "mwr_channel"
                 ],
                 "attributes": {
                     "dtype": "|u1",
@@ -601,7 +601,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -631,7 +631,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -660,7 +660,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -690,7 +690,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -720,7 +720,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -750,7 +750,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -780,7 +780,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -866,7 +866,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -921,7 +921,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -975,7 +975,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",
@@ -1004,7 +1004,7 @@
                 "dimensions": {
                     "eopf": [
                         "time",
-                        "mwr_chan"
+                        "mwr_channel"
                     ],
                     "safe": [
                         "time_mwr_l1b",

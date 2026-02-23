@@ -72,7 +72,6 @@ path_subv = "/group/subgroup/variable"
 def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
-
             product: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
 
             product.attrs["stac_discovery"] = {
@@ -144,7 +143,6 @@ def product() -> EOProduct:
 def product_bis() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
-
             product_bis: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
 
             product_bis.attrs["stac_discovery"] = {
@@ -533,7 +531,6 @@ def test_create_product_on_memory():
 
 @pytest.mark.unit
 def test_write_product(product):
-
     def print_key_val(key, value):
         print(key, value)
 
@@ -546,7 +543,6 @@ def test_write_product(product):
 
 @pytest.mark.unit
 def test_load_product(product):
-
     with patch.object(EmptyTestStore, "load", return_value=(init_product("test"))) as mock_method:
         st = EmptyTestStore(url="").open(mode=OpeningMode.CREATE)
         product = st.load()  # noqa: F841
@@ -781,65 +777,6 @@ def test_eovariable_graph(product, OUTPUT_DIR):
     assert len(output_graph_dir.ls()) != 0
 
 
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "mapping_filename, expected_invalid",
-    [
-        #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
-        # todo: temporary : until S2 mapping fix
-        (
-            lazy_fixture("S03MWRL0__MAPPING"),
-            23,
-        ),  # invalid for other_metadata, processing_history and stac_discovery
-    ],
-)
-def test_short_name(product, mapping_filename, expected_invalid):
-    # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
-    # short name colision on different target_path  are the main other cause of real invalid short_names
-
-    type = ""
-    with open(mapping_filename) as f:
-        mappin_data = json.load(f)
-        mapping_short_name_count = 0
-        mapping_short_name_not_optional = 0
-        for eo_obj_description in mappin_data["data_mapping"]:
-            if "short_name" in eo_obj_description:
-                mapping_short_name_count += 1
-                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
-                    pass
-                else:
-                    mapping_short_name_not_optional += 1
-        type = mappin_data["recognition"]["product_type"]
-        version = mappin_data["recognition"]["processing_version"]
-
-    assert len(product.short_names) >= mapping_short_name_not_optional
-    assert len(product.short_names) <= mapping_short_name_count
-
-    # remove previous short_names to allow automatic detection from mapping and type
-    product.short_names = MappingProxyType(dict())
-    product.set_type_and_version(type, version)
-    for short_name, path in product.short_names.items():
-        print(f"Shortname : {short_name} {path}")
-        if path in product:
-            del product[short_name]
-        assert short_name not in product
-        if "/" in path.strip("/"):
-            # can't add variable to top level
-            product[short_name] = EOVariable()
-            assert product[short_name].path == path
-            assert short_name in product
-            assert product[short_name].path == path
-            product[short_name] = EOGroup()
-            assert product[short_name].path == path
-            del product[short_name]
-        product[short_name] = EOGroup()
-        assert product[short_name].path.strip("/") == path.strip("/")
-        del product[short_name]
-        if "/" in path.strip("/"):
-            product[short_name] = EOVariable()
-            assert product[short_name].path == path
-
-
 @pytest.fixture
 def indexable_eoproduct():
     product = init_product("product")
@@ -1017,43 +954,6 @@ def test_to_datatree(product: EOProduct):
     assert product.to_datatree() == expected_datatree
 
 
-@pytest.mark.unit
-def test_custom_short_names():
-    # Build custom product
-    product = EOProduct("MY_CUSTOM_PRODUCT")
-    product["measurements/group1"] = EOGroup(
-        "measurements/group1",
-        dims=("c1", "c2", "group2"),
-    )
-    product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
-
-    product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
-    product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
-        "/measurements/group1/group2/variable_c",
-        np.array([[1, 2, 3], [4, 5, 6]]),
-        dims=("c1", "c2"),
-    )
-    product.measurements.group1.group2.assign_dims(["c1"])
-
-    # Set custom short names
-    ref_short_names = {
-        "var_a": "/measurements/group1/variable_a",
-        "var_b": "/measurements/group1/group2/variable_b",
-        "var_c": "/measurements/group1/group2/variable_c",
-    }
-    product_shortnames = dict(product.short_names)
-    product_shortnames.update(ref_short_names)
-    product.short_names = MappingProxyType(product_shortnames)
-
-    for key, target in product.short_names.items():
-        assert ref_short_names[key] == target
-
-    # Set product type
-    product.set_type_and_version("S02MSIL1C", "4.00")
-    for key, target in product.short_names.items():
-        assert ref_short_names[key] == target
-
-
 # TMP FIX the short name mechanism will be changed
 # the possibility of recovering short names based solely on mappings
 # is no longer suitablate due to dynamic mappings
@@ -1079,45 +979,6 @@ def test_custom_short_names():
 #     product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S03MWRL0_", processing_version="TODO")
 #     assert len(product.short_names) > 0
 #     assert product.short_names == tmp_dict
-
-
-@pytest.mark.unit
-def test_short_names_with_non_standard_eop():
-    # custom EOP built in memory
-    eop = EOProduct("test1")
-    assert eop.short_names == {}
-
-    # add some EOVariables and EOGroups
-    eop["g1/v1"] = EOVariable("v1")
-    eop["g2/v2"] = EOVariable("v2")
-    eop["g1/g3/v3"] = EOVariable("v3")
-
-    # add short_names with custom dictionary
-    eop.short_names = MappingProxyType({"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"})
-
-    # test short_names created by add
-    # When retrieved the sortnames will be updated with the correct path of variable starting with /
-    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3"}
-
-    # check propagation of short_names in variables
-    assert eop["v1"].attrs["short_name"] == "v1"
-    assert eop.v2.attrs["short_name"] == "v2"
-    assert eop.g1.g3.v3.attrs["short_name"] == "v3"
-
-    # check clean of short_names variables
-    eop._clean_short_names_in_variables()
-    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3"}
-    with pytest.raises(KeyError):
-        eop.g1.g3.v3.attrs["short_name"]
-
-    eop["g1/g3/v4"] = EOVariable("v4")
-    eop["g1/g3/v4"].attrs["short_name"] = "v4"
-    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3", "v4": "/g1/g3/v4"}
-
-    # When short_names are removed variable should not be able to be accessed with them
-    eop.short_names = {}
-    with pytest.raises(KeyError):
-        eop["v1"]
 
 
 @pytest.mark.unit
@@ -1226,3 +1087,312 @@ def test_from_datatree():
     datatree = xr.DataTree.from_dict({"measurements": A})
     eo_product = EOProduct.from_datatree(datatree)
     assert "short_name" in eo_product["measurements/A"].attrs
+
+
+# ------------------------------------------------------------
+#  Shortname part
+# ------------------------------------------------------------
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "mapping_filename, expected_invalid",
+    [
+        #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
+        # todo: temporary : until S2 mapping fix
+        (
+            lazy_fixture("S03MWRL0__MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
+    ],
+)
+def test_short_name(product, mapping_filename, expected_invalid):
+    # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
+    # short name colision on different target_path  are the main other cause of real invalid short_names
+
+    type = ""
+    with open(mapping_filename) as f:
+        mappin_data = json.load(f)
+        mapping_short_name_count = 0
+        mapping_short_name_not_optional = 0
+        for eo_obj_description in mappin_data["data_mapping"]:
+            if "short_name" in eo_obj_description:
+                mapping_short_name_count += 1
+                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
+                    pass
+                else:
+                    mapping_short_name_not_optional += 1
+        type = mappin_data["recognition"]["product_type"]
+        version = mappin_data["recognition"]["processing_version"]
+
+    assert len(product.short_names) >= mapping_short_name_not_optional
+    assert len(product.short_names) <= mapping_short_name_count
+
+    # remove previous short_names to allow automatic detection from mapping and type
+    product.short_names = MappingProxyType(dict())
+    product.set_type_and_version(type, version)
+    for short_name, path in product.short_names.items():
+        print(f"Shortname : {short_name} {path}")
+        if path in product:
+            del product[short_name]
+        assert short_name not in product
+        if "/" in path.strip("/"):
+            # can't add variable to top level
+            product[short_name] = EOVariable()
+            assert product[short_name].path == path
+            assert short_name in product
+            assert product[short_name].path == path
+            product[short_name] = EOGroup()
+            assert product[short_name].path == path
+            del product[short_name]
+        product[short_name] = EOGroup()
+        assert product[short_name].path.strip("/") == path.strip("/")
+        del product[short_name]
+        if "/" in path.strip("/"):
+            product[short_name] = EOVariable()
+            assert product[short_name].path == path
+
+
+@pytest.mark.unit
+def test_custom_short_names():
+    # Build custom product
+    product = EOProduct("MY_CUSTOM_PRODUCT")
+    product["measurements/group1"] = EOGroup(
+        "measurements/group1",
+        dims=("c1", "c2", "group2"),
+    )
+    product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
+
+    product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+    product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
+        "/measurements/group1/group2/variable_c",
+        np.array([[1, 2, 3], [4, 5, 6]]),
+        dims=("c1", "c2"),
+    )
+    product.measurements.group1.group2.assign_dims(["c1"])
+
+    # Set custom short names
+    ref_short_names = {
+        "var_a": "/measurements/group1/variable_a",
+        "var_b": "/measurements/group1/group2/variable_b",
+        "var_c": "/measurements/group1/group2/variable_c",
+    }
+    product_shortnames = dict(product.short_names)
+    product_shortnames.update(ref_short_names)
+    product.short_names = MappingProxyType(product_shortnames)
+
+    for key, target in product.short_names.items():
+        assert ref_short_names[key] == target
+
+    # Set product type
+    product.set_type_and_version("S02MSIL1C", "4.00")
+    for key, target in product.short_names.items():
+        assert ref_short_names[key] == target
+
+
+@pytest.mark.unit
+def test_short_names_with_non_standard_eop():
+    # custom EOP built in memory
+    eop = EOProduct("test1")
+    assert eop.short_names == {}
+
+    # add some EOVariables and EOGroups
+    eop["g1/v1"] = EOVariable("v1")
+    eop["g2/v2"] = EOVariable("v2")
+    eop["g1/g3/v3"] = EOVariable("v3")
+
+    # add short_names with custom dictionary
+    eop.short_names = MappingProxyType({"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"})
+
+    # test short_names created by add
+    # When retrieved the sortnames will be updated with the correct path of variable starting with /
+    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3"}
+
+    # check propagation of short_names in variables
+    assert eop["v1"].attrs["short_name"] == "v1"
+    assert eop.v2.attrs["short_name"] == "v2"
+    assert eop.g1.g3.v3.attrs["short_name"] == "v3"
+
+    # check clean of short_names variables
+    eop._clean_short_names_in_variables()
+    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3"}
+    with pytest.raises(KeyError):
+        eop.g1.g3.v3.attrs["short_name"]
+
+    eop["g1/g3/v4"] = EOVariable("v4")
+    eop["g1/g3/v4"].attrs["short_name"] = "v4"
+    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3", "v4": "/g1/g3/v4"}
+
+    # When short_names are removed variable should not be able to be accessed with them
+    eop.short_names = {}
+    with pytest.raises(KeyError):
+        eop["v1"]
+
+
+@pytest.mark.unit
+def test_ticket_shortname_devel_points_to_same_root_name_no_recursion_on_getattr():
+    """
+    Ticket regression:
+
+    mapping:
+      {
+        "short_name": "devel",
+        "target_path": "/devel"
+      }
+
+    Historically: eop.devel could recurse (via getattr -> getitem -> short_names update -> ...).
+
+    Expected:
+    - No RecursionError
+    - Both attribute and item access resolve to the same object
+    """
+    eop = EOProduct("p")
+
+    devel_group = EOGroup("devel")
+    eop["devel"] = devel_group
+
+    # Short name pointing to the same name at root (absolute-like path)
+    eop.short_names = MappingProxyType({"devel": "/devel"})
+
+    # Attribute access must not recurse
+    try:
+        got = eop.devel
+    except RecursionError as err:
+        pytest.fail(f"RecursionError on eop.devel: {err}")
+
+    assert got is devel_group
+
+    # Item access forms should agree too
+    assert eop["devel"] is devel_group
+    assert eop["/devel"] is devel_group
+
+    # contains should also agree
+    assert "devel" in eop
+    assert "/devel" in eop
+
+
+@pytest.mark.unit
+def test_ticket_shortname_devel_points_to_same_root_name_no_recursion_on_delitem():
+    """
+    Same as ticket but for deletion: must not recurse, regardless of which key form is used.
+    """
+    eop = EOProduct("p")
+    eop["devel"] = EOGroup("devel")
+    eop.short_names = MappingProxyType({"devel": "/devel"})
+
+    # Delete using short name form
+    try:
+        del eop["devel"]
+    except RecursionError as err:
+        pytest.fail(f"RecursionError on del eop['devel']: {err}")
+
+    assert "devel" not in eop
+    assert "/devel" not in eop
+
+    # Recreate and delete using absolute-like form
+    eop["devel"] = EOGroup("devel")
+    try:
+        del eop["/devel"]
+    except RecursionError as err:
+        pytest.fail(f"RecursionError on del eop['/devel']: {err}")
+
+    assert "devel" not in eop
+    assert "/devel" not in eop
+
+
+@pytest.mark.unit
+def test_shortname_must_not_shadow_real_group_direct_access_wins():
+    """
+    Regression for the 'group becomes unreachable' report.
+
+    Example:
+      short_name: group -> /group/var1
+
+      eop.group     (should resolve to the real 'group' object if it exists)
+      eop["group"]  (should resolve to the real 'group' object if it exists)
+
+    The EOProduct implementation states the desired priority:
+      1) if the raw key exists, keep it
+      2) else resolve short_names/absolute paths
+
+    This test locks that behavior in.
+    """
+    eop = EOProduct("p")
+
+    group = EOGroup("group")
+    group["var1"] = EOGroup("var1")
+    eop["group"] = group
+
+    # Alias that would shadow "group" if alias resolution had priority
+    eop.short_names = MappingProxyType({"group": "/group/var1"})
+
+    # "group" must still refer to the group itself (direct key wins)
+    assert eop["group"] is group
+    assert eop.group is group
+
+    # And /group/var1 must remain reachable via path access
+    assert isinstance(eop["/group/var1"], EOGroup)
+    assert eop["/group/var1"].name == "var1"
+
+
+@pytest.mark.unit
+def test_shortname_resolution_only_applies_when_direct_key_missing():
+    """
+    Ensure alias resolution happens when the direct key does NOT exist.
+    """
+    eop = EOProduct("p")
+
+    group = EOGroup("group")
+    group["var1"] = EOGroup("var1")
+    eop["group"] = group
+
+    eop.short_names = MappingProxyType({"alias_var1": "/group/var1"})
+
+    # direct key "alias_var1" does not exist, so it should resolve via short_names
+    assert isinstance(eop["alias_var1"], EOGroup)
+    assert eop["alias_var1"].name == "var1"
+
+    # getattr form should also resolve via short_names (and not recurse)
+    try:
+        got = eop.alias_var1
+    except RecursionError as err:
+        pytest.fail(f"RecursionError on getattr alias_var1: {err}")
+    assert got.name == "var1"
+
+
+@pytest.mark.unit
+def test_absolute_and_relative_forms_equivalent_at_root_for_shortname_target():
+    """
+    If a short name resolves to '/x', it should be equivalent to 'x' and '/x' access.
+    """
+    eop = EOProduct("p")
+    eop["x"] = EOGroup("x")
+    eop.short_names = MappingProxyType({"alias_x": "/x"})
+
+    assert eop["alias_x"].name == "x"
+    assert eop.alias_x.name == "x"
+    assert eop["/x"].name == "x"
+    assert eop["x"].name == "x"
+
+
+@pytest.mark.unit
+def test_ipython_probe_private_attribute_does_not_recurse():
+    """
+    We don't enforce a specific behavior (raise AttributeError vs return None),
+    but we DO enforce:
+      - no RecursionError
+      - does not unexpectedly crash
+
+    This is important because your earlier note mentions IPython probing.
+    """
+    eop = EOProduct("p")
+
+    try:
+        val = getattr(eop, "_ipython_canary_method_should_not_exist_")
+    except AttributeError:
+        return
+    except RecursionError as err:
+        pytest.fail(f"RecursionError during IPython probe getattr: {err}")
+    else:
+        # If your EOObject/EOGroup code returns None for private probe attrs, that's acceptable here.
+        assert val is None

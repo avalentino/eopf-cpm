@@ -377,6 +377,8 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:
+        if key == "":
+            raise KeyError("Invalid key")
         direct_key, subkey = downsplit_eo_path(key)
         if direct_key in self._variables:
             return subkey is None

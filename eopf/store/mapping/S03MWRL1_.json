@@ -363,7 +363,7 @@
             "coords_namespace":"quality"
         },
         {
-            "target_path": "coords:conditions:lat",
+            "target_path": "coords:conditions:latitude",
             "source_path": "measurement.nc:lat_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -392,7 +392,7 @@
             }
         },
         {
-            "target_path": "coords:measurements:lat",
+            "target_path": "coords:measurements:latitude",
             "source_path": "measurement.nc:lat_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -421,7 +421,7 @@
             }
         },
         {
-            "target_path": "coords:quality:lat",
+            "target_path": "coords:quality:latitude",
             "source_path": "measurement.nc:lat_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -450,7 +450,7 @@
             }
         },
         {
-            "target_path": "coords:conditions:lon",
+            "target_path": "coords:conditions:longitude",
             "source_path": "measurement.nc:lon_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -479,7 +479,7 @@
             }
         },
         {
-            "target_path": "coords:measurements:lon",
+            "target_path": "coords:measurements:longitude",
             "source_path": "measurement.nc:lon_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -508,7 +508,7 @@
             }
         },
         {
-            "target_path": "coords:quality:lon",
+            "target_path": "coords:quality:longitude",
             "source_path": "measurement.nc:lon_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {

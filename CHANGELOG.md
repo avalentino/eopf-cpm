@@ -19,7 +19,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 1023 | opened | Add mappings for S03OLCSPC and S03OLCRAC |
+| 1023 | closed | Add mappings for S03OLCSPC and S03OLCRAC |
 | 1017 | closed | S03MWRL1_ mapping corrections |
 | 1010 | closed | Add working dir option in trigger local cli |
 | 1009 | closed | CPM 2.6.3 kafka import error |

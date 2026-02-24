@@ -120,7 +120,7 @@ notebook = [
     "eopf[visualize]",
 ]
 visualize = [
-    "bokeh == 3.4.1",
+    "bokeh == 3.8.2",
     "graphviz == 0.20.3",
 ]
 # The documentation dependencies are sorted in alphabetical

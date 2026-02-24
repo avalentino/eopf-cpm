@@ -172,56 +172,6 @@
             "coords_namespace":"conditions"
         },
         {
-            "target_path": "/measurements/gps_time",
-            "source_path": "measurement.nc:GPS_time_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<f8",
-                    "long_name": "gps time for observation mode in gregorian calendar",
-                    "units": "seconds since 1980-01-06 00:00:00.0"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 1.84467440737096e+19
-                }
-            },
-            "coords_namespace":"measurements"
-        },
-        {
-            "target_path": "/quality/gps_time",
-            "source_path": "measurement.nc:GPS_time_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<f8",
-                    "long_name": "gps time for observation mode in gregorian calendar",
-                    "units": "seconds since 1980-01-06 00:00:00.0"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 1.84467440737096e+19
-                }
-            },
-            "coords_namespace":"quality"
-        },
-        {
             "target_path": "/conditions/isp_coarse_time",
             "source_path": "measurement.nc:isp_coarse_time_mwr_l1b",
             "accessor_id": "netcdf",
@@ -242,50 +192,6 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace":"conditions"
-        },
-        {
-            "target_path": "/measurements/isp_coarse_time",
-            "source_path": "measurement.nc:isp_coarse_time_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<i4",
-                    "long_name": "isp coarse time for observation mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace":"measurements"
-        },
-        {
-            "target_path": "/quality/isp_coarse_time",
-            "source_path": "measurement.nc:isp_coarse_time_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<i4",
-                    "long_name": "isp coarse time for observation mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace":"quality"
         },
         {
             "target_path": "/conditions/isp_fine_time",
@@ -311,56 +217,6 @@
                 }
             },
             "coords_namespace":"conditions"
-        },
-        {
-            "target_path": "/measurements/isp_fine_time",
-            "source_path": "measurement.nc:isp_fine_time_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<i4",
-                    "long_name": "isp fine time for observation mode",
-                    "units": "2^-24 seconds"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                }
-            },
-            "coords_namespace":"measurements"
-        },
-        {
-            "target_path": "/quality/isp_fine_time",
-            "source_path": "measurement.nc:isp_fine_time_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<i4",
-                    "long_name": "isp fine time for observation mode",
-                    "units": "2^-24 seconds"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 2147483647
-                }
-            },
-            "coords_namespace":"quality"
         },
         {
             "target_path": "coords:conditions:latitude",
@@ -546,7 +402,7 @@
                 ],
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "mwr channel number"
+                    "long_name": "mwr channel number (23.8 GHz and 36.5 GHz, with a channel bandwidth of 200 MHz)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -561,7 +417,7 @@
                 ],
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "mwr channel number"
+                    "long_name": "mwr channel number (23.8 GHz and 36.5 GHz, with a channel bandwidth of 200 MHz)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -576,7 +432,7 @@
                 ],
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "mwr channel number"
+                    "long_name": "mwr channel number (23.8 GHz and 36.5 GHz, with a channel bandwidth of 200 MHz)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1152,56 +1008,6 @@
             "coords_namespace":"conditions"
         },
         {
-            "target_path": "/measurements/utc_day",
-            "source_path": "measurement.nc:UTC_day_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<u2",
-                    "long_name": "days utc since 2000-01-01",
-                    "units": "days"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 0
-                }
-            },
-            "coords_namespace":"measurements"
-        },
-        {
-            "target_path": "/quality/utc_day",
-            "source_path": "measurement.nc:UTC_day_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<u2",
-                    "long_name": "days utc since 2000-01-01",
-                    "units": "days"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 0
-                }
-            },
-            "coords_namespace":"quality"
-        },
-        {
             "target_path": "/conditions/utc_sec",
             "source_path": "measurement.nc:UTC_sec_mwr_l1b",
             "accessor_id": "netcdf",
@@ -1225,56 +1031,6 @@
                 }
             },
             "coords_namespace":"conditions"
-        },
-        {
-            "target_path": "/measurements/utc_sec",
-            "source_path": "measurement.nc:UTC_sec_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<f8",
-                    "long_name": "second in the day utc for observation mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 1.84467440737096e+19
-                }
-            },
-            "coords_namespace":"measurements"
-        },
-        {
-            "target_path": "/quality/utc_sec",
-            "source_path": "measurement.nc:UTC_sec_mwr_l1b",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "time"
-                    ],
-                    "safe": [
-                        "time_mwr_l1b"
-                    ]
-                },
-                "attributes": {
-                    "dtype": "<f8",
-                    "long_name": "second in the day utc for observation mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "fill_value": 1.84467440737096e+19
-                }
-            },
-            "coords_namespace":"quality"
         },
         {
             "short_name": "yaw",

@@ -109,8 +109,9 @@ formatter = [
 ]
 security = [
     "Authlib >=1.6.5", # deps-sec
+    "cryptography >=46.0.5", # deps-sec
     "bandit ==1.8.5",
-    "safety ==3.5.2",
+    "safety ==3.7.0",
 ]
 notebook = [
     "IPython",
@@ -169,7 +170,9 @@ doc-check = [
     "rstcheck-core == 1.2.2",
 ]
 dev = [
-    "pre-commit ==3.5.0",
+    "pre-commit ==4.5.1",
+    "filelock >=3.20.1", #deps-sec
+    "virtualenv >=20.36.1", #deps-sec
     "eopf[complexity,tests,doc-cov]",
     "eopf[linter,typing,formatter]",
     "eopf[security,doc,notebook]",

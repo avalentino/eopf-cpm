@@ -137,7 +137,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b8a", "b09", "b10", "b11", "b12"]
+                    "flag_meanings": [
+                        "b01",
+                        "b02",
+                        "b03",
+                        "b04",
+                        "b05",
+                        "b06",
+                        "b07",
+                        "b08",
+                        "b8a",
+                        "b09",
+                        "b10",
+                        "b11",
+                        "b12"
+                    ]
                 }
             }
         },
@@ -327,7 +341,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b8a", "b09", "b10", "b11", "b12"]
+                    "flag_meanings": [
+                        "b01",
+                        "b02",
+                        "b03",
+                        "b04",
+                        "b05",
+                        "b06",
+                        "b07",
+                        "b08",
+                        "b8a",
+                        "b09",
+                        "b10",
+                        "b11",
+                        "b12"
+                    ]
                 }
             }
         },
@@ -818,7 +846,12 @@
                         4,
                         128
                     ],
-                    "flag_meanings": ["opaque", "cirrus", "snow_ice", "novalue"],
+                    "flag_meanings": [
+                        "opaque",
+                        "cirrus",
+                        "snow_ice",
+                        "novalue"
+                    ],
                     "long_name": "cloud classification bitmask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -850,7 +883,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -882,7 +924,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -914,7 +965,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -946,7 +1006,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -978,7 +1047,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1010,7 +1088,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1042,7 +1129,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1074,7 +1170,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1106,7 +1211,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1138,7 +1252,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1170,7 +1293,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1202,7 +1334,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1234,7 +1375,16 @@
                         64,
                         128
                     ],
-                    "flag_meanings": ["anc_lost", "anc_deg", "msi_lost", "msi_deg", "defective_pixel", "no_data_pixel", "partially_corrected_pixel", "saturated_pixel"],
+                    "flag_meanings": [
+                        "anc_lost",
+                        "anc_deg",
+                        "msi_lost",
+                        "msi_deg",
+                        "defective_pixel",
+                        "no_data_pixel",
+                        "partially_corrected_pixel",
+                        "saturated_pixel"
+                    ],
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1271,7 +1421,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1310,7 +1474,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1349,7 +1527,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1388,7 +1580,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1427,7 +1633,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1466,7 +1686,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1505,7 +1739,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1544,7 +1792,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1583,7 +1845,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1622,7 +1898,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1661,7 +1951,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1700,7 +2004,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -1739,7 +2057,21 @@
                         11,
                         12
                     ],
-                    "flag_meanings": ["no_detector", "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
+                    "flag_meanings": [
+                        "no_detector",
+                        "d01",
+                        "d02",
+                        "d03",
+                        "d04",
+                        "d05",
+                        "d06",
+                        "d07",
+                        "d08",
+                        "d09",
+                        "d10",
+                        "d11",
+                        "d12"
+                    ],
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y x"
@@ -2334,7 +2666,7 @@
             "processing:level": "Text(L1C)",
             "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
             "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
-            "eo:bands": [
+            "bands": [
                 {
                     "name": "Text(b01)",
                     "eo:common_name": "Text(coastal)",

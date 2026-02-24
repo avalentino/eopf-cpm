@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.6.4 - Due date: 08/01/2026
+## Release 2.7.0 - Due date: 24/02/2026
 
 ### Description
 
@@ -19,7 +19,114 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 770 | closed | need of mapping code for S1 and S2 L0 product conversion |
+| 1023 | opened | Add mappings for S03OLCSPC and S03OLCRAC |
+| 1017 | closed | S03MWRL1_ mapping corrections |
+| 1010 | closed | Add working dir option in trigger local cli |
+| 1009 | closed | CPM 2.6.3 kafka import error |
+| 1008 | closed | No traceback with the triggering |
+| 1003 | closed | Incorrect handling of payload path |
+| 1001 | closed | Secrets for object storage in the triggering |
+| 1000 | closed | Unclear MissingConfigurationParameterError in secrets handling |
+| 998 | closed | AnyPath concatenation |
+| 997 | closed | Use of store_params in AuxiliaryDataFile |
+| 995 | closed | sentinel-3-olci-l1-efr: /quality/orphans contains variables with inconsistent dimension names (dim_0/dim_1 vs rows/removed_pixels) |
+| 992 | closed | recursion error for root variable with short name |
+| 979 | closed | Progress bar raises exception 'not 100%' when processor fails |
+| 977 | closed | Remaining issues in the S2 L1C/L2A mapping |
+| 974 | closed | orbit number should refer to the start time of the product |
+| 972 | closed | EOInputSection fails to recognize CADU store type in EOPF 2.6.4 (cadu not recognized, should be one of (zarr, safe)) |
+| 970 | closed | EOConfiguration mapping_folder should not be relative to CPM install if absolute path given |
+| 969 | closed | Activating all breakpoints in the triggering file |
+| 955 | closed | Documentation / status of type conversion in mappings |
+| 946 | closed | Sentinel-3 product conversion: OLCI conditions/meteorology/pressure_level values not copied from SAFE |
+| 939 | closed | Processing history is failing in parsing time info correctly |
+| 929 | closed | Sentinel-3 products missleading geolocation since v.2.6.2 |
+| 876 | closed | Add support for scalling and masking Xarray index Coordinates |
+| 848 | closed | instrument_mode metadata corrections |
+| 796 | closed | CPM needs bokeh library for dask report to be generated |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 2.7.1 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 980 | opened | L0 very long conversion time |
+| 948 | opened | Converting an SLSTR SAFE orbit to Zarr |
+| 894 | opened | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
+| 851 | opened | Fields not found in the provided new .zarr L0 format |
+| 845 | opened | Re activate integration tests |
+| 816 | opened | Sentinel-1 SLC missing burst geometry polygon |
+| 815 | opened | Additional guidance required for accessing test data |
+
+
+
+## Milestone 3.0.0rc2 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 982 | opened | Separate secrets from EOConfiguration |
+| 966 | opened | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
+| 962 | opened | NetCDF 1.7.3 and beyond compatiblity issue |
+| 942 | opened | Refactor stores |
+| 924 | opened | Converting product with eopf convert outputs invalid NRT FRP products |
+| 828 | opened | Test obstore instead of s3fs |
+| 614 | opened | Zarr V3 switch |
+| 252 | opened | Refactor netcdfaccessor |
+| 973 | closed | Deactivate delayed computing in Zarr if target folder is not worker reachable |
+
+# Past releases
+
+## Release 2.6.4 - Release date: 08/01/2026
+
+### Description
+
+
+Evolutions of 2.6.4
+
+- Sentinel 1 and Sentinel 2 L0 mappings have been updated/created
+- PDF generation of documentation
+- Zarr store now handles relative paths
+- Triggering payload parser was refactored
+- EOContainers can be walked/browsed
+- EOProcessing unit validation refactoring
+
+Product related:
+- multiple minor corrections for the majority of products
+- S01:
+    - add support for old Level-0 products
+    - Level-1 product corrections
+- S02:
+    - add support for old Level-0 products
+    - L1C product corrections
+    - L2A product corrections
+- S03:
+    - fix error on EOSafeStore
+    - fix incorrect fill_value attribute
+    - fix Altimetry mappings anomalies
+    - fix slant_range_time coordinates
+    - update of SLSTR mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
 | 952 | closed | EOSafeStore error for Sentinel-3 (EOPF 2.6.4) |
 | 950 | closed | method AnyPath.get creates temporary folder in a not secure way |
 | 944 | closed | Automatic Gateway in Jupyter env |
@@ -53,46 +160,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 762 | closed | PDF generation of documentation |
 
 
-
-# Future/unreleased milestones
-
-## Milestone 3.0.0rc1 - Due date: 2026-01-30
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 967 | opened | Add V3 roadmap to V3.X.Y branch |
-| 966 | opened | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
-| 965 | opened | Release CPM V3 |
-| 963 | opened | V3 Migration Guide |
-| 962 | opened | NetCDF 1.7.3 and beyond compatiblity issue |
-| 956 | opened | UV documentation |
-| 942 | opened | Drop the concept of store |
-| 934 | opened | EOQC and triggering module adaptation for Datatree in CPM V3 |
-| 846 | opened | Release version 3.0.0 |
-| 838 | opened | RecursionError when writing performance_report_file |
-| 828 | opened | Test obstore instead of s3fs |
-| 614 | opened | Zarr V3 switch |
-| 954 | closed | add EOPF definitions of task, payload, job in CPM triggering documentation |
-| 827 | closed | Replace safety |
-| 826 | closed | Move to Ruff |
-| 810 | closed | Add information on product type format version in the common PSFD |
-| 802 | closed | pip-tools version 7.5.0 issues |
-| 788 | closed | Improve profiling/tracing within CPM |
-| 753 | closed | New strategy for CPM dependencies' versioning |
-| 585 | closed | Python 3.13 update |
-| 456 | closed | Arbitrary number of input products for the same triggering.yaml file |
-
-
-
-
-# Past releases
 
 ## Release 2.6.3 - Release date: 28/10/2025
 

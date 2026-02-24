@@ -115,6 +115,7 @@ security = [
 notebook = [
     "IPython",
     "fonttools >=4.43.0", # deps-sec
+    "nbconvert >7.16.6", # deps-sec
     "jupyter ==1.1.1",
     "matplotlib == 3.10.1",
     "eopf[visualize]",

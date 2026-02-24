@@ -247,7 +247,7 @@ def test_SAFE_load_to_eop_to_zarr(
         raise RuntimeError(msg)
 
     # Test product loading
-    eoProduct = EOSafeStore(test_product).load()
+    eoProduct = EOSafeStore(test_product, mask_and_scale=False).load()
 
     # # Check if model is valid against pydantic model
     # try:
@@ -264,7 +264,7 @@ def test_SAFE_load_to_eop_to_zarr(
     assert zarr_product.exists(), "Conversion output was not written"
 
     # Test ZARR product loading into EOProduct
-    z_eoProduct = EOZarrStore(zarr_product).load()
+    z_eoProduct = EOZarrStore(zarr_product, mask_and_scale=False).load()
 
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct

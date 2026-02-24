@@ -169,7 +169,7 @@
                     "fill_value": 1.84467440737096e+19
                 }
             },
-            "coords_namespace":"conditions"
+            "coords_namespace": "conditions"
         },
         {
             "target_path": "/conditions/isp_coarse_time",
@@ -191,7 +191,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace":"conditions"
+            "coords_namespace": "conditions"
         },
         {
             "target_path": "/conditions/isp_fine_time",
@@ -216,7 +216,7 @@
                     "fill_value": 2147483647
                 }
             },
-            "coords_namespace":"conditions"
+            "coords_namespace": "conditions"
         },
         {
             "target_path": "coords:conditions:latitude",
@@ -1005,7 +1005,7 @@
                     "fill_value": 0
                 }
             },
-            "coords_namespace":"conditions"
+            "coords_namespace": "conditions"
         },
         {
             "target_path": "/conditions/utc_sec",
@@ -1030,7 +1030,7 @@
                     "fill_value": 1.84467440737096e+19
                 }
             },
-            "coords_namespace":"conditions"
+            "coords_namespace": "conditions"
         },
         {
             "short_name": "yaw",

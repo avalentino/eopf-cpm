@@ -142,7 +142,7 @@ def test_xml_manifest(
         ),
         (
             (2,),
-            numpy.array(["b00", "b01"]),
+            numpy.array(["b01", "b02"]),
             "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             False,
             False,
@@ -226,7 +226,7 @@ def test_xml_angles_accessor(
         ),
         (
             (2,),
-            numpy.array(["b00", "b01"]),
+            numpy.array(["b01", "b02"]),
             "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             False,
             False,

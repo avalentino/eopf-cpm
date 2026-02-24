@@ -194,11 +194,11 @@ def _validate_converted(eop: EOProduct | EOContainer, logger: logging.Logger) ->
     _, anomalies = is_valid(eop, validation_mode=validation_mode)
 
     if len(anomalies) != 0:
-        logger.error(f"Product {eop.name} is not valid !!!")
+        logger.warning(f"Product {eop.name} is not valid !!!")
     else:
         logger.info(f"Product {eop.name} is valid")
     for anom in anomalies:
-        logger.error(f"** {anom.description}")
+        logger.warning(f"** {anom.description}")
 
 
 def _resolve_target(

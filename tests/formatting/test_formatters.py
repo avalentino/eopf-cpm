@@ -246,7 +246,7 @@ xml formatters
     [
         (
             "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
-            ["b00", "b01"],
+            ["b01", "b02"],
         ),
         (
             "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",

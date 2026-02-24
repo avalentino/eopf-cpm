@@ -17,6 +17,7 @@ import os.path
 import random
 import shutil
 import tempfile
+import uuid
 from typing import Any, Type
 
 import numpy as np
@@ -238,8 +239,7 @@ def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
 
 
 @pytest.mark.unit
-def test_update_product_from_local_workers(dask_context, OUTPUT_DIR, zarr_file: str):
-
+def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
     # define fake processing step storing to zarr
     def worker_step(zarr_file: str, idx: int):
         # set delayed_writing to False
@@ -342,7 +342,6 @@ def test_append_product_from_zarr(OUTPUT_DIR, zarr_file: str):
 
 @pytest.mark.unit
 def test_append_product_with_chunks(OUTPUT_DIR, zarr_file: str):
-
     rand_value = random.random()
     data_array = xarray.DataArray(
         data=np.full((1, 6, 3), rand_value, dtype="float64"),
@@ -784,7 +783,7 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
     [
         (
             EOZarrStore,
-            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
+            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/{str(uuid.uuid4())}",
             S3_OUTPUT_CONFIG_REAL,
         ),
     ],
@@ -799,12 +798,14 @@ def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[
     eop = in_store.load()
     in_store.close()
     out_path = AnyPath(w_path, **w_kwargs)
+    out_path.mkdir(exist_ok=True)
     out_store = w_store(out_path)
     out_store.open(mode=OpeningMode.CREATE_OVERWRITE)
     out_store["olci_zarr_test_cpy"] = eop
     out_store.close()
     copied_olci_path = out_path / "olci_zarr_test_cpy.zarr"
     assert copied_olci_path.exists() is True
+    out_path.rm(recursive=True)
 
 
 # should be moved to product

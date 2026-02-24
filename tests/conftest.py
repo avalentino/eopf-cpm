@@ -15,6 +15,7 @@
 import json
 import os
 import shutil
+import uuid
 from datetime import timedelta
 
 import dask.config
@@ -1287,7 +1288,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     data["io"]["input_products"][0]["store_type"] = "zarr"
     data["io"]["output_products"][0][
         "path"
-    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
+    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/{str(uuid.uuid4())}/olci_zarr_test_cpy_trigg.zarr"
     data["breakpoints"]["folder"] = os.path.join(
         used_output_dir,
         data["breakpoints"]["folder"],
@@ -1398,7 +1399,13 @@ def dask_context_processes(
 ):
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
-        cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+        cluster_config={
+            "processes": True,
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
+        },
     ) as ctx:
         print(f"DASK Context : {ctx}")
         print_dask_client_cluster_info(ctx.client)
@@ -1429,6 +1436,8 @@ def dask_gateway_context(
             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
             "worker_memory": 4,
             "n_workers": 8,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
         },
         client_config={"timeout": "320s"},
     ) as ctx:

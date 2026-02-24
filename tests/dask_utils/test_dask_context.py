@@ -42,6 +42,8 @@ def dask_local(OUTPUT_DIR):
             "n_workers": 2,
             "threads_per_worker": 1,
             "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
         },
         client_config={"timeout": "320s"},
         performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
@@ -65,6 +67,8 @@ def test_performance_report(OUTPUT_DIR):
             "n_workers": 2,
             "threads_per_worker": 1,
             "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
         },
         client_config={"timeout": "320s"},
         performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
@@ -97,6 +101,8 @@ def test_gateway():
             "wait_for_workers": True,
             "wait_timeout": 120,
             "wait_raises": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
         },
         client_config={"timeout": "320s"},
     ) as ctx:

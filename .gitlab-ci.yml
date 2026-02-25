@@ -250,10 +250,9 @@ deps-sec-safety:
   before_script:
     # Use the latest version of pip to avoid security warnings
     # on pip itslef
-    - pip install --upgrade pip
-    - pip install uv
+    - pip install .[security]
   script:
-    - uv run --extra security --link-mode=copy --frozen pip-audit
+    - pip-audit
   allow_failure: true
 
 # Data processor projects rely on trivy to detect security

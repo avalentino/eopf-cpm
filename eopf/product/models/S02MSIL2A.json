@@ -3882,6 +3882,8 @@
     },
     "attrs": {
         "stac_discovery/properties/proj:bbox": {},
+        "stac_discovery/properties/proj:transform": {},
+        "stac_discovery/properties/proj:wkt2": {},
         "stac_discovery/properties/instruments": {},
         "stac_discovery/properties/constellation": {},
         "stac_discovery/properties/providers": {},
@@ -4087,6 +4089,7 @@
         "other_metadata/utm_zone_identification": {},
         "other_metadata/horizontal_crs_name": {},
         "other_metadata/horizontal_crs_code": {},
+        "other_metadata/mean_sensing_time": {},
         "other_metadata/mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": {},
         "other_metadata/mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": {},
         "other_metadata/declared_accuracy_of_radiative_transfer_model": {},

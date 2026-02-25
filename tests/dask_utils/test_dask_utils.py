@@ -13,22 +13,41 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+import time
 
+import dask.array as da
 import pytest
 
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
 from eopf.dask_utils.dask_helpers import (
+    FutureLike,
+    cancel_futures,
+    compute,
     get_distributed_client,
     is_distributed,
     is_worker_reachable,
+    scatter,
+    wait_and_get_results,
 )
-from eopf.exceptions.errors import DaskClusterTimeout
+from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
 from tests.data_retrieval import (
     S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
     S3_OUTPUT_TEST_DATA_PROTOCOL,
 )
+
+
+@pytest.fixture
+def distributed_context():
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "n_workers": 1,
+            "threads_per_worker": 1,
+        },
+    ) as ctx:
+        yield ctx
 
 
 @pytest.mark.unit
@@ -147,3 +166,101 @@ def test_not_enough_workers():
         with pytest.raises(DaskClusterTimeout):
             dask_helpers.wait_for_workers(10, 4)
         dask_helpers.wait_for_workers(1, 4)
+
+
+@pytest.mark.unit
+def test_compute_without_client_returns_futurelike_list():
+    x = da.arange(10).sum()  # dask collection
+    futures = compute(x)
+
+    assert isinstance(futures, list)
+    assert len(futures) == 1
+    assert isinstance(futures[0], FutureLike)
+
+    # NOTE: current implementation does dask.compute([x]) => ([result],)
+    # so FutureLike.value is the *list* of results
+    assert futures[0].result() == [45]
+
+
+@pytest.mark.unit
+def test_wait_and_get_results_without_client_keeps_order():
+    futures = [FutureLike("a"), FutureLike("b"), FutureLike("c")]
+    assert wait_and_get_results(futures) == ["a", "b", "c"]
+
+
+@pytest.mark.unit
+def test_scatter_without_client_returns_data():
+    arr = da.ones((3, 3), chunks=(3, 3))
+    out = scatter(arr)
+    # no distributed client => returns data itself
+    assert out is arr
+
+
+@pytest.mark.unit
+def test_worker_reachable_without_client(
+    tmp_path,
+):
+    p = tmp_path / "file.txt"
+    assert is_worker_reachable(p) is False
+    p.write_text("x")
+    assert is_worker_reachable(p) is True
+
+
+@pytest.mark.unit
+def test_compute_with_client_returns_real_futures(distributed_context):
+    x = da.arange(10).sum()
+    futures = compute(x)
+
+    assert isinstance(futures, list)
+    assert len(futures) == 1
+    # Distributed Future has .key attribute (FutureLike doesn't)
+    assert hasattr(futures[0], "key")
+
+    res = wait_and_get_results(futures)
+    assert res == [45]
+
+
+@pytest.mark.unit
+def test_wait_and_get_results_mixed_futurelike_and_future_keeps_order(distributed_context):
+    f1 = FutureLike("local")
+    f2 = distributed_context.client.submit(lambda: "remote")
+    f3 = FutureLike("local2")
+
+    res = wait_and_get_results([f1, f2, f3])
+    assert res == ["local", "remote", "local2"]
+
+
+@pytest.mark.unit
+def test_wait_and_get_results_raises_on_future_error(distributed_context):
+    ok = distributed_context.client.submit(lambda: 123)
+    boom = distributed_context.client.submit(lambda: 1 / 0)
+
+    with pytest.raises(DaskComputingError):
+        wait_and_get_results([ok, boom], cancel_at_first_error=True)
+
+
+@pytest.mark.unit
+def test_cancel_futures_with_client(distributed_context):
+    # Create a "long" task so it can be cancelled deterministically
+    def sleepy():
+        time.sleep(5)
+        return 1
+
+    fut = distributed_context.client.submit(sleepy)
+    cancel_futures([fut], force=True)
+
+    # Depending on timing, it may end as "cancelled" or sometimes "error"/"finished" if too fast,
+    # but in practice with sleep it should cancel.
+    assert fut.cancelled() or fut.status in {"cancelled", "error"}
+
+
+@pytest.mark.unit
+def test_scatter_with_client_returns_future(distributed_context):
+    arr = da.ones((4, 4), chunks=(2, 2))
+    out = scatter(arr)
+
+    # With client => should be a distributed future
+    assert hasattr(out, "result")
+    # Make sure it's usable
+    got = out.result()
+    assert got.shape == (4, 4)

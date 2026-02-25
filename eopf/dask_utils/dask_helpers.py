@@ -120,7 +120,7 @@ def wait_and_get_results(
         enumerate(futures),
     )  # Store index-future mapping to return the results in the same order as input
     results = [None] * len(futures)  # Pre-allocate results list
-    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future[Any])}
+    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
     fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
     # No real found
     if len(real_futures) != 0:

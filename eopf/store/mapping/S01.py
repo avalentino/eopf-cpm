@@ -190,15 +190,19 @@ def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
         first_range_sample=noise_azimuth.first_range_sample,
         last_range_sample=noise_azimuth.last_range_sample,
     )
-    product.quality["noise_azimuth"] = EOGroup(
-        variables=dict(
-            noise_azimuth_lut=EOVariable(
-                data=noise_azimuth_lut_with_coords,
-                attrs=noise_azimuth.noise_azimuth_lut.attrs,
+    for swath in noise_azimuth_lut_with_coords.swath.values:
+        product.quality["noise_azimuth"][swath] = EOGroup(
+            variables=dict(
+                noise_azimuth_lut=EOVariable(
+                    data=noise_azimuth_lut_with_coords.sel(swath=swath),
+                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
+                ),
             ),
-        ),
-        attrs=noise_azimuth.attrs,
-    )
+            attrs=noise_azimuth.attrs,
+        )
+    var_names = [v for v, _ in product.quality["noise_azimuth"].variables]
+    for var_name in var_names:
+        product.quality["noise_azimuth"].pop(var_name)
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:

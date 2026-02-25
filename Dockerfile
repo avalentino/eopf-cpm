@@ -26,7 +26,7 @@
 #   docker build -t cpm:multi-stage --cache-from cpm:multi-stage --build-arg BUILDKIT_INLINE_CACHE=1 .
 
 # Build stage
-FROM python:3.11.7-bullseye as build
+FROM python:3.11.13-bullseye as build
 
 # Install the EOPF CPM from source.
 #
@@ -42,7 +42,7 @@ RUN pip install --user --no-cache-dir --no-warn-script-location /opt/eopf-cpm[cl
 #
 # Use the EOPF Dask image to assure that the Dask dependencies
 # are aligned with the Dask version actually deployed.
-FROM registry.eopf.copernicus.eu/sde/dask-container-images/dask-scheduler-worker:latest
+FROM python:3.11.13-bullseye
 
 # OCI annotations
 # See https://github.com/opencontainers/image-spec/blob/main/annotations.md#pre-defined-annotation-keys
@@ -54,7 +54,15 @@ LABEL org.opencontainers.image.url="https://gitlab.eopf.copernicus.eu/cpm/eopf-c
 LABEL org.opencontainers.image.revision="$CI_COMMIT_SHA"
 LABEL org.opencontainers.image.vendor="ESA"
 LABEL org.opencontainers.image.authors="CS Group"
-LABEL org.opencontainers.image.base.name="registry.eopf.copernicus.eu/sde/dask-container-images/dask-scheduler-worker:latest"
+LABEL org.opencontainers.image.base.name="python:3.11.13-bullseye"
+
+
+# Create a non-root user to run as
+RUN useradd --create-home --user-group --uid 1000 dask
+USER dask:dask
+ENV PATH=/home/dask/.local/bin:$PATH
+WORKDIR /home/dask/
+
 
 # Copy all installed Python packages into the final image
 COPY --from=build --chown=dask:dask /root/.local /home/dask/.local/

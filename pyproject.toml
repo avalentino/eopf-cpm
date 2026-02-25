@@ -28,10 +28,11 @@ dependencies = [
     "cloudpickle == 3.1.1",
     "future == 1.0.0",
     "dacite == 1.9.2",
-    "dask[distributed] ==2024.5.2",
-    "dask[array] ==2024.5.2",
-    "dask_image ==2024.5.2",
-    "distributed ==2024.5.2",
+    "dask[distributed] ==2026.1.2",
+    "dask-expr ==2.0.0",
+    "dask[array] ==2026.1.2",
+    "dask_image ==2025.11.0",
+    "distributed ==2026.1.2",
     "xarray ==2025.9.0",
     "netcdf4 ==1.7.2",
     "numpy >= 2.1.0, <= 2.3.5",
@@ -109,18 +110,20 @@ formatter = [
 ]
 security = [
     "Authlib >=1.6.5", # deps-sec
+    "cryptography >=46.0.5", # deps-sec
     "bandit ==1.8.5",
-    "safety ==3.5.2",
+    "pip-audit == 2.10.0",
 ]
 notebook = [
     "IPython",
     "fonttools >=4.43.0", # deps-sec
+    "nbconvert >=7.17.0", # deps-sec
     "jupyter ==1.1.1",
     "matplotlib == 3.10.1",
     "eopf[visualize]",
 ]
 visualize = [
-    "bokeh == 3.4.1",
+    "bokeh == 3.8.2",
     "graphviz == 0.20.3",
 ]
 # The documentation dependencies are sorted in alphabetical
@@ -168,7 +171,9 @@ doc-check = [
     "rstcheck-core == 1.2.2",
 ]
 dev = [
-    "pre-commit ==3.5.0",
+    "pre-commit ==4.5.1",
+    "filelock >=3.20.1", #deps-sec
+    "virtualenv >=20.36.1", #deps-sec
     "eopf[complexity,tests,doc-cov]",
     "eopf[linter,typing,formatter]",
     "eopf[security,doc,notebook]",

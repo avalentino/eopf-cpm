@@ -80,7 +80,7 @@ class FutureLike:
         return f"FutureLike({self.value})"
 
 
-def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
+def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future[Any]]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
@@ -105,7 +105,7 @@ def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
 
 
 def wait_and_get_results(
-    futures: list[FutureLike | Future],
+    futures: list[FutureLike | Future[Any]],
     cancel_at_first_error: Optional[bool] = True,
     **kwargs: Any,
 ) -> list[Any]:
@@ -120,7 +120,7 @@ def wait_and_get_results(
         enumerate(futures),
     )  # Store index-future mapping to return the results in the same order as input
     results = [None] * len(futures)  # Pre-allocate results list
-    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future[Any])}
     fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
     # No real found
     if len(real_futures) != 0:
@@ -139,7 +139,7 @@ def wait_and_get_results(
 
 def _wait_and_get_results_dask(
     client: Client,
-    real_futures: dict[int, Future],
+    real_futures: dict[int, Future[Any]],
     results: list[Any],
     cancel_at_first_error: Optional[bool] = True,
     **kwargs: Any,
@@ -189,7 +189,7 @@ def _wait_and_get_results_dask(
 
 
 def cancel_futures(
-    futures: list[FutureLike | Future],
+    futures: list[FutureLike | Future[Any]],
     **kwargs: Any,
 ) -> None:
     """
@@ -213,7 +213,7 @@ def cancel_futures(
         gc.collect()
 
 
-def scatter(data: Array, **kwargs: Any) -> Future | Array:
+def scatter(data: Array, **kwargs: Any) -> Future[Any] | Array:
     """
     Generalized scatter function
     works also in case no distributed client is available

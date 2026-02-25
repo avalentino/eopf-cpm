@@ -158,7 +158,7 @@ class EOZarrStore(EOProductStore):
 
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None
-        self._futures_list: list[Future | FutureLike] = []
+        self._futures_list: list[Future[Any] | FutureLike] = []
         self._delayed_list: list[Delayed] = []
         self._consolidate_list: list[FSStore] = []
         self._cache: dict[str, EOProduct | EOContainer] = {}

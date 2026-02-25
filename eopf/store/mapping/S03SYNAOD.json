@@ -394,8 +394,8 @@
             }
         },
         {
-            "short_name": "ang550_865",
-            "target_path": "/measurements/ang550_865",
+            "short_name": "aa_550_865",
+            "target_path": "/measurements/aa_550_865",
             "source_path": "NTC_AOD.nc:ANG550_865",
             "accessor_id": "netcdf",
             "transform": {
@@ -406,7 +406,7 @@
                 "attributes": {
                     "long_name": "aerosol angstrom exponent between 550 and 865 nm",
                     "standard_name": "angstrom_exponent_of_ambient_aerosol_in_air",
-                    "short_name": "ang550_865",
+                    "short_name": "aa_550_865",
                     "valid_min": -30000,
                     "valid_max": 30000,
                     "fill_value": -32768,
@@ -930,7 +930,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "latitude at pixel corner 1 (top-right)",
+                    "long_name": "latitude at corner pixel 1 (top-right)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "short_name": "pixel_corner_1_latitude",
@@ -957,7 +957,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "longitude at pixel corner 1 (top-right)",
+                    "long_name": "longitude at corner pixel 1 (top-right)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "short_name": "pixel_corner_1_longitude",
@@ -984,7 +984,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "latitude at pixel corner 2 (top-left)",
+                    "long_name": "latitude at corner pixel 2 (top-left)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "short_name": "pixel_corner_2_latitude",
@@ -1011,7 +1011,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "longitude at pixel corner 2 (top-left)",
+                    "long_name": "longitude at corner pixel 2 (top-left)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "short_name": "pixel_corner_2_longitude",
@@ -1038,7 +1038,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "latitude at pixel corner 3 (bottom-left)",
+                    "long_name": "latitude at corner pixel 3 (bottom-left)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "short_name": "pixel_corner_3_latitude",
@@ -1065,7 +1065,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "longitude at pixel corner 3 (bottom-left)",
+                    "long_name": "longitude at corner pixel 3 (bottom-left)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "short_name": "pixel_corner_3_longitude",
@@ -1092,7 +1092,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "latitude at pixel corner 4 (bottom-right)",
+                    "long_name": "latitude at corner pixel 4 (bottom-right)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "short_name": "pixel_corner_4_latitude",
@@ -1119,7 +1119,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "longitude at pixel corner 4 (bottom-right)",
+                    "long_name": "longitude at corner pixel 4 (bottom-right)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "short_name": "pixel_corner_4_longitude",

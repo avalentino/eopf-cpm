@@ -38,7 +38,7 @@ from tests.data_retrieval import (
 )
 
 
-@pytest.fixture
+@pytest.fixture(scope="function")
 def distributed_context():
     with DaskContext(
         cluster_type=ClusterType.LOCAL,

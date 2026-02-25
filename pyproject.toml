@@ -112,7 +112,7 @@ security = [
     "Authlib >=1.6.5", # deps-sec
     "cryptography >=46.0.5", # deps-sec
     "bandit ==1.8.5",
-    "safety ==3.7.0",
+    "pip-audit == 2.10.0",
 ]
 notebook = [
     "IPython",

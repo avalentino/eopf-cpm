@@ -21,7 +21,6 @@
                     "standard_name": "longitude",
                     "long_name": "longitude",
                     "units": "degrees_east",
-                    "bounds": "lon_bnds",
                     "short_name": "longitude",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -47,7 +46,6 @@
                     "standard_name": "latitude",
                     "long_name": "latitude",
                     "units": "degrees_north",
-                    "bounds": "lat_bnds",
                     "short_name": "latitude",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -161,7 +159,6 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
                     "long_name": "aerosol optical thickness at 550 nm",
                     "short_name": "ag",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -190,9 +187,6 @@
                 "attributes": {
                     "long_name": "surface reflectance for B0 channel",
                     "short_name": "b0",
-                    "bandwidth": 20.0,
-                    "grid_mapping": "crs",
-                    "wavelength": 450.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -10000,
@@ -220,9 +214,6 @@
                 "attributes": {
                     "long_name": "surface reflectance for B2 channel",
                     "short_name": "b2",
-                    "bandwidth": 35.0,
-                    "grid_mapping": "crs",
-                    "wavelength": 645.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -10000,
@@ -250,9 +241,6 @@
                 "attributes": {
                     "long_name": "surface reflectance for B3 channel",
                     "short_name": "b3",
-                    "bandwidth": 55.0,
-                    "grid_mapping": "crs",
-                    "wavelength": 835.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -10000,
@@ -280,9 +268,6 @@
                 "attributes": {
                     "long_name": "surface reflectance for MIR channel",
                     "short_name": "mir",
-                    "bandwidth": 85.0,
-                    "grid_mapping": "crs",
-                    "wavelength": 1665.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -10000,
@@ -311,7 +296,6 @@
                     "long_name": "total column ozone",
                     "units": "atm.cm",
                     "short_name": "og",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -342,7 +326,6 @@
                     "long_name": "solar azimuth angle",
                     "units": "degrees",
                     "short_name": "saa",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -128,
@@ -360,7 +343,7 @@
         },
         {
             "short_name": "sm",
-            "target_path": "/quality/sm",
+            "target_path": "/quality/status_flags",
             "source_path": "sm.nc:SM",
             "accessor_id": "netcdf",
             "transform": {
@@ -403,12 +386,12 @@
                     ],
                     "flag_meanings": "ag_saturated toa_ndvi_saturated ndvi_saturated b0_good b2_good b3_good mir_good land ice_or_snow cloud uncertain unfilled clear",
                     "short_name": "sm",
-                    "grid_mapping": "crs",
                     "fill_value": 1,
-                    "dtype": "<f8"
+                    "dtype": "<u2"
                 },
                 "mask_and_scale": {
-                    "fill_value": 1
+                    "fill_value": 1,
+                    "eopf_target_dtype": "uint16"
                 }
             },
             "coords_namespace": "sm"
@@ -428,7 +411,6 @@
                     "long_name": "solar zenith angle",
                     "units": "degrees",
                     "short_name": "sza",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -458,7 +440,6 @@
                     "long_name": "view azimuth angle",
                     "units": "degrees",
                     "short_name": "vaa",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -128,
@@ -488,7 +469,6 @@
                     "long_name": "view zenith angle",
                     "units": "degrees",
                     "short_name": "vza",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -518,7 +498,6 @@
                     "long_name": "total column water vapor",
                     "units": "g cm-2",
                     "short_name": "wvg",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -548,7 +527,6 @@
                     "standard_name": "normalized_difference_vegetation_index",
                     "long_name": "normalized difference vegetation index, computed from surface reflectances",
                     "short_name": "ndvi",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -580,7 +558,6 @@
                     "standard_name": "normalized_difference_vegetation_index",
                     "long_name": "normalized difference vegetation index, computed from TOA reflectances",
                     "short_name": "toa_ndvi",
-                    "grid_mapping": "crs",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -642,7 +619,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lat_bnds",
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
@@ -669,7 +645,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lon_bnds",
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
@@ -718,7 +693,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lat_bnds",
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
@@ -767,7 +741,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lon_bnds",
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
@@ -790,10 +763,10 @@
                     "longitude"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 4294967295
+                    "fill_value": 4294967295,
+                    "eopf_target_dtype": "uint32"
                 },
                 "attributes": {
-                    "grid_mapping": "crs",
                     "long_name": "synthesis time",
                     "standard_name": "time",
                     "units": "minutes elapsed from start_time",
@@ -841,7 +814,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lat_bnds",
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
@@ -890,7 +862,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lon_bnds",
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
@@ -939,7 +910,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lat_bnds",
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
@@ -988,7 +958,6 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "bounds": "lon_bnds",
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
@@ -1044,7 +1013,7 @@
                     ]
                 }
             ],
-            "product:type": "Text(S03SYNVG1)",
+            "product:type": "Text(S03SYNV01)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "product:acquisition_type": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",

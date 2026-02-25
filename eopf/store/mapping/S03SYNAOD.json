@@ -530,8 +530,6 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
-                    "bandwidth": 10.0,
-                    "wavelength": 440.0,
                     "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
@@ -590,8 +588,6 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
-                    "bandwidth": 20.0,
-                    "wavelength": 550.0,
                     "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
@@ -650,8 +646,6 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
-                    "bandwidth": 20.0,
-                    "wavelength": 670.0,
                     "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
@@ -710,8 +704,6 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
@@ -770,8 +762,6 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
-                    "bandwidth": 60.0,
-                    "wavelength": 1600.0,
                     "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
@@ -830,8 +820,6 @@
                     "fill_value": 65535,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "dtype": "<f8",
-                    "bandwidth": 50.0,
-                    "wavelength": 2250.0,
                     "add_offset": "from_legacy_attr:add_offset"
                 },
                 "mask_and_scale": {
@@ -856,7 +844,6 @@
                     "long_name": "acquisition time of the sub-satellite point for each line",
                     "units": "microseconds elapsed from 2000-01-01T00:00:00Z",
                     "short_name": "time_reference",
-                    "calendar": "proleptic_gregorian",
                     "fill_value": -9223372036854775808,
                     "dtype": "<f8"
                 },
@@ -1321,7 +1308,8 @@
                     "dtype": "<f8"
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "eopf_target_dtype": "uint16"
                 }
             }
         },

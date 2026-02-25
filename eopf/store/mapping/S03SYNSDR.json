@@ -80,7 +80,6 @@
                     "standard_name": "altitude",
                     "units": "m",
                     "dtype": "<i2",
-                    "positive": "up",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -32768
@@ -106,8 +105,7 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1,
-                    "dtype": "<f8",
-                    "calendar": "proleptic_gregorian"
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -116,7 +114,8 @@
                 "mask_and_scale": {
                     "fill_value": -1,
                     "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max"
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "eopf_target_dtype": "int64"
                 }
             }
         },
@@ -133,8 +132,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 01 (400.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 15.0,
-                    "wavelength": 400.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -162,8 +159,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 02 (412.5 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 412.5,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -191,8 +186,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 03 (442.5 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 442.5,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -220,8 +213,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 04 (490.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 490.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -249,8 +240,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 05 (510.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 510.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -278,8 +267,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 06 (560.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 560.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -307,8 +294,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 07 (620.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 620.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -336,8 +321,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 08 (665.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 665.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -365,8 +348,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 09 (673.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 7.5,
-                    "wavelength": 673.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -394,8 +375,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 10 (681.25 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 7.5,
-                    "wavelength": 681.25,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -423,8 +402,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 11 (708.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 708.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -452,8 +429,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 12 (753.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 7.5,
-                    "wavelength": 753.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -481,8 +456,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 16 (778.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 15.0,
-                    "wavelength": 778.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -510,8 +483,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 17 (865.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -539,8 +510,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 18 (885.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 885.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -568,8 +537,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with OLCI channel 21 (1020.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 40.0,
-                    "wavelength": 1020.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -597,8 +564,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 555.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -626,8 +591,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 659.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -655,8 +618,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -684,8 +645,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 60.0,
-                    "wavelength": 1610.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -713,8 +672,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 50.0,
-                    "wavelength": 2250.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -742,8 +699,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 555.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -771,8 +726,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 659.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -800,8 +753,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -829,8 +780,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 60.0,
-                    "wavelength": 1610.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -858,8 +807,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 50.0,
-                    "wavelength": 2250.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -908,7 +855,6 @@
                 "attributes": {
                     "long_name": "aerosol angstrom exponent at 550 nm",
                     "dtype": "<u1",
-                    "wavelength": 550.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 0,
@@ -939,7 +885,6 @@
                     "long_name": "aerosol optical thickness at 550 nm",
                     "dtype": "<u2",
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
-                    "wavelength": 550.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1051,13 +996,18 @@
                     ],
                     "flag_meanings": "sln_summary_pointing sln_summary_cloud sln_snow sln_sun_glint sln_twilight sln_day sln_cosmetic sln_inland_water sln_land sln_tidal sln_ocean sln_coastline sln_summary_unfilled_pixel sln_summary_no_parameters sln_summary_invalid_radiance sln_summary_saturation sln_summary_no_signal sln_summary_not_decompressed sln_summary_pixel_absent sln_summary_isp_absent",
                     "long_name": "exception summary and confidence flags for SLSTR nadir-view SYN channels",
-                    "dtype": "<U3"
+                    "dtype": "<u4",
+                    "fill_value": 4294967295
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "eopf_target_dtype": "uint32",
+                    "fill_value": 4294967295
+                }
             }
         },
         {
@@ -1091,13 +1041,18 @@
                     ],
                     "flag_meanings": "slo_summary_pointing slo_summary_cloud slo_snow slo_sun_glint slo_twilight slo_day slo_cosmetic slo_inland_water slo_land slo_tidal slo_ocean slo_coastline slo_summary_unfilled_pixel slo_summary_no_parameters slo_summary_invalid_radiance slo_summary_saturation slo_summary_no_signal slo_summary_not_decompressed slo_summary_pixel_absent slo_summary_isp_absent",
                     "long_name": "exception summary and confidence flags for SLSTR oblique-view SYN channels",
-                    "dtype": "<U3"
+                    "dtype": "<u4",
+                    "fill_value": 4294967295
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "eopf_target_dtype": "uint32",
+                    "fill_value": 4294967295
+                }
             }
         },
         {
@@ -1149,8 +1104,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 01 (400.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 15.0,
-                    "wavelength": 400.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1178,8 +1131,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 02 (412.5 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 412.5,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1207,8 +1158,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 03 (442.5 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 442.5,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1236,8 +1185,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 04 (490.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 490.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1265,8 +1212,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 05 (510.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 510.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1294,8 +1239,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 06 (560.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 560.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1323,8 +1266,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 07 (620.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 620.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1352,8 +1293,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 08 (665.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 665.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1381,8 +1320,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 09 (673.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 7.5,
-                    "wavelength": 673.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1410,8 +1347,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 10 (681.25 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 7.5,
-                    "wavelength": 681.25,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1439,8 +1374,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 11 (708.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 708.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1468,8 +1401,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 12 (753.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 7.5,
-                    "wavelength": 753.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1497,8 +1428,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 16 (778.75 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 15.0,
-                    "wavelength": 778.75,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1526,8 +1455,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 17 (865.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1555,8 +1482,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 18 (885.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 10.0,
-                    "wavelength": 885.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1584,8 +1509,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 21 (1020.0 nm)",
                     "dtype": "<u2",
-                    "bandwidth": 40.0,
-                    "wavelength": 1020.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1613,8 +1536,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 555.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1642,8 +1563,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 555.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1671,8 +1590,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 659.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1700,8 +1617,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 659.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1729,8 +1644,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1758,8 +1671,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 20.0,
-                    "wavelength": 865.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1787,8 +1698,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 60.0,
-                    "wavelength": 1610.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1816,8 +1725,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 60.0,
-                    "wavelength": 1610.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1845,8 +1752,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                     "dtype": "<u2",
-                    "bandwidth": 50.0,
-                    "wavelength": 2250.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1874,8 +1779,6 @@
                 "attributes": {
                     "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                     "dtype": "<u2",
-                    "bandwidth": 50.0,
-                    "wavelength": 2250.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,
@@ -1903,7 +1806,6 @@
                 "attributes": {
                     "long_name": "standard error of aerosol optical thickness at 550 nm",
                     "dtype": "<u2",
-                    "wavelength": 550.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 65535,

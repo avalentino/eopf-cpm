@@ -1664,7 +1664,7 @@
         },
         {
             "short_name": "sdr_s3o_err",
-            "target_path": "/quality/uncertainties/s3_sdr_unc",
+            "target_path": "/quality/uncertainties/slstr/oblique/s3_sdr_unc",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O_err",
             "accessor_id": "netcdf",
             "transform": {

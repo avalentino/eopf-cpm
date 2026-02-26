@@ -29,6 +29,21 @@
     "nb_files": 164,
     "conversion_time": 0.1
   },
+  "S03OLCRAC": {
+    "zarr_size": 932740,
+    "nb_files": 70,
+    "conversion_time": 1.3605155944824219
+  },
+  "S03OLCSPC": {
+    "zarr_size": 4082226,
+    "nb_files": 41,
+    "conversion_time": 1.417433261871338
+  },
+  "S03ALTL2S": {
+    "zarr_size": 15873732,
+    "nb_files": 1564,
+    "conversion_time": 85.77445578575134
+  },
   "S03OLCCR0": {
     "zarr_size": 86000000,
     "nb_files": 31,
@@ -107,10 +122,10 @@
   "S03SYNSDR": {
     "zarr_size": 647000000,
     "nb_files": 1778,
-    "conversion_time": 0
+    "conversion_time": 21.506399631500244
   },
   "S03SYNAOD": {
-    "zarr_size": 1120000,
+    "zarr_size": 1946368,
     "nb_files": 173,
     "conversion_time": 3.4394030570983887
   },

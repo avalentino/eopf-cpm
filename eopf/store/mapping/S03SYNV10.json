@@ -59,54 +59,6 @@
             }
         },
         {
-            "target_path": "coords:conditions:latitude",
-            "source_path": "B0.nc:latitude",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": [
-                    "latitude"
-                ],
-                "attributes": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8",
-                    "long_name": "latitude",
-                    "standard_name": "latitude",
-                    "units": "degrees_north",
-                    "fill_value": 9.969209968386869e+36
-                },
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                }
-            }
-        },
-        {
-            "target_path": "coords:conditions:longitude",
-            "source_path": "B0.nc:longitude",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": [
-                    "longitude"
-                ],
-                "attributes": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8",
-                    "long_name": "longitude",
-                    "standard_name": "longitude",
-                    "units": "degrees_east",
-                    "fill_value": 9.969209968386869e+36
-                },
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                }
-            }
-        },
-        {
             "short_name": "ag",
             "target_path": "/conditions/auxiliary/ag",
             "source_path": "ag.nc:AG",
@@ -133,7 +85,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "conditions"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "lat_bnds_geometry",
@@ -155,7 +107,7 @@
                     "fill_value": 9.969209968386869e+36
                 }
             },
-            "coords_namespace": "conditions"
+            "coords_namespace": "auxiliary"
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
@@ -177,7 +129,7 @@
                     "fill_value": 9.969209968386869e+36
                 }
             },
-            "coords_namespace": "conditions"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "b0",
@@ -226,7 +178,8 @@
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "lon_bnds",
@@ -247,7 +200,8 @@
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "b2",

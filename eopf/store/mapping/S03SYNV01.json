@@ -10,7 +10,7 @@
     },
     "data_mapping": [
         {
-            "target_path": "coords:longitude",
+            "target_path": "coords:measurements:longitude",
             "source_path": "B0.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -35,7 +35,7 @@
             }
         },
         {
-            "target_path": "coords:latitude",
+            "target_path": "coords:measurements:latitude",
             "source_path": "B0.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -78,7 +78,8 @@
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "lon_bnds",
@@ -99,7 +100,8 @@
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "lat_bnds_geometry",
@@ -121,7 +123,7 @@
                     "fill_value": 9.969209968386869e+36
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
@@ -143,7 +145,7 @@
                     "fill_value": 9.969209968386869e+36
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "ag",
@@ -172,7 +174,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "b0",
@@ -199,7 +201,8 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "b2",
@@ -226,7 +229,8 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "b3",
@@ -253,7 +257,8 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "mir",
@@ -280,7 +285,8 @@
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "og",
@@ -309,7 +315,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "saa",
@@ -339,7 +345,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "vaa"
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "sm",
@@ -394,7 +400,7 @@
                     "eopf_target_dtype": "uint16"
                 }
             },
-            "coords_namespace": "sm"
+            "coords_namespace": "quality"
         },
         {
             "short_name": "sza",
@@ -424,7 +430,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "vaa"
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "vaa",
@@ -453,7 +459,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "vaa"
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "vza",
@@ -482,7 +488,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "vaa"
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "wvg",
@@ -496,7 +502,7 @@
                 ],
                 "attributes": {
                     "long_name": "total column water vapor",
-                    "units": "g cm-2",
+                    "units": "g.cm-2",
                     "short_name": "wvg",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
@@ -511,7 +517,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "ndvi",
@@ -542,7 +548,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "toa_ndvi",
@@ -573,7 +579,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "ag"
+            "coords_namespace": "auxiliary"
         },
         {
             "source_path": "xfdumanifest.xml",
@@ -606,7 +612,7 @@
             }
         },
         {
-            "target_path": "coords:ag:latitude",
+            "target_path": "coords:auxiliary:latitude",
             "source_path": "ag.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -632,7 +638,7 @@
             "short_name": "latitude"
         },
         {
-            "target_path": "coords:ag:longitude",
+            "target_path": "coords:auxiliary:longitude",
             "source_path": "ag.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -677,10 +683,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "lat_bnds",
-            "coords_namespace": "sm"
+            "coords_namespace": "quality"
         },
         {
-            "target_path": "coords:sm:latitude",
+            "target_path": "coords:quality:latitude",
             "source_path": "sm.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -725,10 +731,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "lon_bnds",
-            "coords_namespace": "sm"
+            "coords_namespace": "quality"
         },
         {
-            "target_path": "coords:sm:longitude",
+            "target_path": "coords:quality:longitude",
             "source_path": "sm.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -776,7 +782,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "tg",
-            "coords_namespace": "tg"
+            "coords_namespace": "time"
         },
         {
             "target_path": "/conditions/time/lat_bnds",
@@ -798,10 +804,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "lat_bnds",
-            "coords_namespace": "tg"
+            "coords_namespace": "time"
         },
         {
-            "target_path": "coords:tg:latitude",
+            "target_path": "coords:time:latitude",
             "source_path": "tg.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -846,10 +852,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "lon_bnds",
-            "coords_namespace": "tg"
+            "coords_namespace": "time"
         },
         {
-            "target_path": "coords:tg:longitude",
+            "target_path": "coords:time:longitude",
             "source_path": "tg.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -894,10 +900,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "lat_bnds",
-            "coords_namespace": "vaa"
+            "coords_namespace": "geometry"
         },
         {
-            "target_path": "coords:vaa:latitude",
+            "target_path": "coords:geometry:latitude",
             "source_path": "vaa.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -942,10 +948,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "short_name": "lon_bnds",
-            "coords_namespace": "vaa"
+            "coords_namespace": "geometry"
         },
         {
-            "target_path": "coords:vaa:longitude",
+            "target_path": "coords:geometry:longitude",
             "source_path": "vaa.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {

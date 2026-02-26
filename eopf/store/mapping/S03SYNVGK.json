@@ -349,7 +349,7 @@
             "coords_namespace": "geometry"
         },
         {
-            "short_name": "sm",
+            "short_name": "status_flags",
             "target_path": "/quality/status_flags",
             "source_path": "sm.nc:SM",
             "accessor_id": "netcdf",
@@ -359,7 +359,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "long_name": "status flag",
+                    "long_name": "status flags",
                     "flag_masks": [
                         1024,
                         512,
@@ -391,7 +391,6 @@
                         0
                     ],
                     "flag_meanings": "ag_saturated toa_ndvi_saturated ndvi_saturated b0_good b2_good b3_good mir_good land ice_or_snow cloud uncertain unfilled clear",
-                    "short_name": "sm",
                     "standard_name": "status_flag",
                     "fill_value": 1,
                     "dtype": "<u2"
@@ -604,8 +603,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "latitude"
+            }
         },
         {
             "target_path": "coords:auxiliary:longitude",
@@ -630,8 +628,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "longitude"
+            }
         },
         {
             "target_path": "/quality/lat_bnds",
@@ -678,8 +675,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "latitude"
+            }
         },
         {
             "target_path": "/quality/lon_bnds",
@@ -726,8 +722,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "longitude"
+            }
         },
         {
             "target_path": "/conditions/time/tg",
@@ -799,8 +794,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "latitude"
+            }
         },
         {
             "target_path": "/conditions/time/lon_bnds",
@@ -847,8 +841,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "longitude"
+            }
         },
         {
             "target_path": "/conditions/geometry/lat_bnds",
@@ -895,8 +888,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "latitude"
+            }
         },
         {
             "target_path": "/conditions/geometry/lon_bnds",
@@ -943,8 +935,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "short_name": "longitude"
+            }
         }
     ],
     "stac_discovery": {
@@ -1112,7 +1103,7 @@
             "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
             "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
         },
-        "horizontal_CRS_name": "Text(WGS84)",
+        "horizontal_CRS_name": "Text(WGS-84)",
         "horizontal_CRS_code": "Text(EPSG:4326)"
     },
     "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",

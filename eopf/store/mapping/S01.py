@@ -349,6 +349,27 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
             )
 
 
+def build_burst_attrs(burst_data):
+    corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
+    gcp = burst_data["conditions"]["gcp"]
+    latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    longitude = gcp["longitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    geojson = {
+        'coordinates': [[
+            [longitude[0][0], latitude[0][0]],
+            [longitude[0][1], latitude[0][1]],
+            [longitude[1][1], latitude[1][1]],
+            [longitude[1][0], latitude[1][0]],
+            [longitude[0][0], latitude[0][0]]
+        ]],
+        'type': 'Polygon'
+    }
+    attrs = copy.deepcopy(burst_data["attributes"])
+    attrs["stac_discovery"]["geometry"] = geojson
+    attrs["stac_discovery"]["properties"]["burts"] = burst_data["attributes"]["other_metadata"]["burst_id"]
+    return attrs
+
+
 class S01GRHSafeFinalize(EOSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
@@ -628,7 +649,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
             product = EOProduct(name=product_burst_name)
-            product.attrs = product_burst_data["attributes"]
+            product.attrs = build_burst_attrs(product_burst_data)
             for var_name, var in product_burst_data["measurements"].items():
                 product[f"measurements/{var_name}"] = var
             for group_name, group in product_burst_data["conditions"].items():
@@ -636,7 +657,11 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     product[f"conditions/{group_name}/{var_name}"] = var
             for group_name, group in product_burst_data["quality"].items():
                 for var_name, var in group.items():
-                    product[f"quality/{group_name}/{var_name}"] = var
+                    if var.__class__.__name__ == "DataArray":
+                        product[f"quality/{group_name}/{var_name}"] = var
+                    else:
+                        for v_name, v in var.items():
+                            product[f"quality/{group_name}/{v_name}"] = v
             container[product_burst_name] = product
 
     @staticmethod

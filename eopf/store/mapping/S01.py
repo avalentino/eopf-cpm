@@ -349,7 +349,7 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
             )
 
 
-def build_burst_attrs(burst_data):
+def build_burst_polygon(burst_data):
     corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
     gcp = burst_data["conditions"]["gcp"]
     latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
@@ -649,7 +649,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
             product = EOProduct(name=product_burst_name)
-            product.attrs = build_burst_attrs(product_burst_data)
+            product.attrs = build_burst_polygon(product_burst_data)
             for var_name, var in product_burst_data["measurements"].items():
                 product[f"measurements/{var_name}"] = var
             for group_name, group in product_burst_data["conditions"].items():

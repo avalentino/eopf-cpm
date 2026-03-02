@@ -1,0 +1,610 @@
+{
+    "product_type_regex": "S03OLCSPC",
+    "variables": {
+        "/quality/rows_index": {
+            "dtype": "uint16",
+            "dims": [
+                "selected_rows"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/quality/quality_flags": {
+            "dtype": "uint8",
+            "dims": [
+                "selected_rows",
+                "diffuser_acquisitions",
+                "detectors"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/instrument/shutter_ccd_temperature": {
+            "dtype": "float32",
+            "dims": [
+                "orbit",
+                "modules",
+                "min_mean_max"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/instrument/diffuser_ccd_temperature": {
+            "dtype": "float32",
+            "dims": [
+                "orbit",
+                "modules",
+                "min_mean_max"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/absolute_central_wavelength": {
+            "dtype": "float32",
+            "dims": [
+                "selected_rows",
+                "diffuser_acquisitions",
+                "detectors"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/shutter_mean_dark_pixels": {
+            "dtype": "float32",
+            "dims": [
+                "orbit",
+                "bands_total",
+                "dark_pixels"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/shutter_mean_blank_pixels": {
+            "dtype": "float32",
+            "dims": [
+                "orbit",
+                "bands_total",
+                "blank_pixels"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/diffuser_mean_dark_pixels": {
+            "dtype": "float32",
+            "dims": [
+                "orbit",
+                "bands_total",
+                "dark_pixels"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/diffuser_mean_blank_pixels": {
+            "dtype": "float32",
+            "dims": [
+                "orbit",
+                "bands_total",
+                "blank_pixels"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/time_stamp": {
+            "dtype": "int64",
+            "dims": [
+                "diffuser_acquisitions"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        }
+    },
+    "attrs": {
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/id": {},
+        "stac_discovery/geometry/type": {},
+        "stac_discovery/geometry/coordinates": {},
+        "stac_discovery/bbox": {},
+        "stac_discovery/collection": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/properties/product:timeliness_category": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/proj:shape": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:orbit_cycle": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:orbit_state": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/processing:lineage": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/mission": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/links": {},
+        "stac_discovery/assets/rows_index/href": {},
+        "stac_discovery/assets/rows_index/title": {},
+        "stac_discovery/assets/quality_flags/href": {},
+        "stac_discovery/assets/quality_flags/title": {},
+        "stac_discovery/assets/shutter_ccd_temperature/href": {},
+        "stac_discovery/assets/shutter_ccd_temperature/title": {},
+        "stac_discovery/assets/diffuser_ccd_temperature/href": {},
+        "stac_discovery/assets/diffuser_ccd_temperature/title": {},
+        "stac_discovery/assets/absolute_central_wavelength/href": {},
+        "stac_discovery/assets/absolute_central_wavelength/title": {},
+        "stac_discovery/assets/shutter_mean_dark_pixels/href": {},
+        "stac_discovery/assets/shutter_mean_dark_pixels/title": {},
+        "stac_discovery/assets/shutter_mean_blank_pixels/href": {},
+        "stac_discovery/assets/shutter_mean_blank_pixels/title": {},
+        "stac_discovery/assets/diffuser_mean_dark_pixels/href": {},
+        "stac_discovery/assets/diffuser_mean_dark_pixels/title": {},
+        "stac_discovery/assets/diffuser_mean_blank_pixels/href": {},
+        "stac_discovery/assets/diffuser_mean_blank_pixels/title": {},
+        "stac_discovery/assets/time_stamp/href": {},
+        "stac_discovery/assets/time_stamp/title": {},
+        "other_metadata/eopf_category": {},
+        "other_metadata/data_information/ocl_status": {},
+        "other_metadata/absolute_pass_number": {},
+        "other_metadata/relative_pass_number": {},
+        "other_metadata/phase_identifier": {},
+        "other_metadata/ephemeris/start/TAI": {},
+        "other_metadata/ephemeris/start/UTC": {},
+        "other_metadata/ephemeris/start/UT1": {},
+        "other_metadata/ephemeris/start/position/x": {},
+        "other_metadata/ephemeris/start/position/y": {},
+        "other_metadata/ephemeris/start/position/z": {},
+        "other_metadata/ephemeris/start/velocity/x": {},
+        "other_metadata/ephemeris/start/velocity/y": {},
+        "other_metadata/ephemeris/start/velocity/z": {},
+        "other_metadata/ephemeris/stop/TAI": {},
+        "other_metadata/ephemeris/stop/UTC": {},
+        "other_metadata/ephemeris/stop/UT1": {},
+        "other_metadata/ephemeris/stop/position/x": {},
+        "other_metadata/ephemeris/stop/position/y": {},
+        "other_metadata/ephemeris/stop/position/z": {},
+        "other_metadata/ephemeris/stop/velocity/x": {},
+        "other_metadata/ephemeris/stop/velocity/y": {},
+        "other_metadata/ephemeris/stop/velocity/z": {},
+        "other_metadata/product_unit/type": {},
+        "other_metadata/product_unit/duration": {},
+        "other_metadata/product_unit/alongtrack_coordinate": {},
+        "other_metadata/quality/online_check": {},
+        "other_metadata/quality/degradation_flags": {},
+        "other_metadata/calibration/invalid_wavelengths": {},
+        "other_metadata/calibration/too_many_invalid_wavelengths": {},
+        "other_metadata/calibration/too_many_invalid_wavelengths_threshold": {},
+        "other_metadata/calibration/successive_orbit_consistency": {},
+        "other_metadata/calibration/band_sets": {},
+        "other_metadata/calibration/diffuser/frames": {},
+        "other_metadata/calibration/shutter/frames": {},
+        "other_metadata/calibration/ocl_status": {},
+        "processing_history": {
+            "required": false,
+            "dont_look_under": true
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
+    }
+}

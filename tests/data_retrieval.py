@@ -79,7 +79,7 @@ def load_data(mission: str = ""):
             concurrent.futures.wait(pool)
 
         end = time.time()
-        print(f"Finished S3 data retrieval {end-start}")
+        print(f"Finished S3 data retrieval {end - start}")
     else:
         print("No Data folder configuration for S3 storage.")
 

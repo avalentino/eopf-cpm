@@ -59,54 +59,6 @@
             }
         },
         {
-            "target_path": "coords:conditions:latitude",
-            "source_path": "B0.nc:latitude",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": [
-                    "latitude"
-                ],
-                "attributes": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8",
-                    "long_name": "latitude",
-                    "standard_name": "latitude",
-                    "units": "degrees_north",
-                    "fill_value": 9.969209968386869e+36
-                },
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                }
-            }
-        },
-        {
-            "target_path": "coords:conditions:longitude",
-            "source_path": "B0.nc:longitude",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": [
-                    "longitude"
-                ],
-                "attributes": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "dtype": "<f8",
-                    "long_name": "longitude",
-                    "standard_name": "longitude",
-                    "units": "degrees_east",
-                    "fill_value": 9.969209968386869e+36
-                },
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                }
-            }
-        },
-        {
             "short_name": "ag",
             "target_path": "/conditions/auxiliary/ag",
             "source_path": "ag.nc:AG",
@@ -133,7 +85,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 }
             },
-            "coords_namespace": "conditions"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "lat_bnds_geometry",
@@ -155,7 +107,7 @@
                     "fill_value": 9.969209968386869e+36
                 }
             },
-            "coords_namespace": "conditions"
+            "coords_namespace": "auxiliary"
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
@@ -177,7 +129,7 @@
                     "fill_value": 9.969209968386869e+36
                 }
             },
-            "coords_namespace": "conditions"
+            "coords_namespace": "auxiliary"
         },
         {
             "short_name": "b0",
@@ -226,7 +178,8 @@
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "lon_bnds",
@@ -247,7 +200,8 @@
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "b2",
@@ -576,8 +530,40 @@
                 ],
                 "attributes": {
                     "standard_name": "normalized_difference_vegetation_index",
-                    "long_name": "normalized difference vegetation index",
+                    "long_name": "normalized difference vegetation index, computed from surface reflectances",
                     "short_name": "ndvi",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "dtype": "<f8"
+                },
+                "mask_and_scale": {
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
+                }
+            },
+            "coords_namespace": "auxiliary"
+        },
+        {
+            "short_name": "toa_ndvi",
+            "is_optional": true,
+            "target_path": "/conditions/auxiliary/toa_ndvi",
+            "source_path": "TOA_NDVI.nc:TOA_NDVI",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "attributes": {
+                    "standard_name": "normalized_difference_vegetation_index",
+                    "long_name": "normalized difference vegetation index, computed from toa reflectances",
+                    "short_name": "toa_ndvi",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 255,
@@ -1084,22 +1070,22 @@
             ],
             "eo:bands": [
                 {
-                    "name": "Text(b0-oa02,oa03)",
+                    "name": "Text(b0:oa02,oa03)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B0']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B0']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "Text(b2-oa06,oa07,oa08,oa09,oa10)",
+                    "name": "Text(b2:oa06,oa07,oa08,oa09,oa10)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B2']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B2']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "Text(b3-oa16,oa17,oa18,oa21)",
+                    "name": "Text(b3:oa16,oa17,oa18,oa21)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B3']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B3']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "Text(mir-s5,s6)",
+                    "name": "Text(mir:s5,s6)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='MIR']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='MIR']/sentinel3:bandwidth)"
                 }
@@ -1158,7 +1144,7 @@
             "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
             "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
         },
-        "horizontal_CRS_name": "Text(WGS 84)",
+        "horizontal_CRS_name": "Text(WGS-84)",
         "horizontal_CRS_code": "Text(EPSG:4326)"
     },
     "manifest_template_path": {

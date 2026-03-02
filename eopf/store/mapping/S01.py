@@ -364,7 +364,7 @@ def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
                 [longitude[0][0], latitude[0][0]],
             ]
         ],
-        "type": "Polygon"
+        "type": "Polygon",
     }
     attrs = copy.deepcopy(burst_data["attributes"])
     attrs["stac_discovery"]["geometry"] = geojson

@@ -349,7 +349,7 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
             )
 
 
-def build_burst_polygon(burst_data: Dict[Any, Any]):
+def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
     corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
     gcp = burst_data["conditions"]["gcp"]
     latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values

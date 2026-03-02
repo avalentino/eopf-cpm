@@ -207,7 +207,11 @@ trigger
 
     Trigger a specific EOProcessingUnit locally from the given json data
 
+    If working dir is not provided the working directory will be set to the YAML_DATA_FILE.parent.
+    Thus all relative path in the YAML_DATA_FILE will be resolved using the working dir.
+
     Options:
+        --working-dir PATH
         --help  Show this message and exit.
 
 

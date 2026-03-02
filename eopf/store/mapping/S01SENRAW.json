@@ -82,6 +82,7 @@
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
             "sar:instrument_mode": "Text(en)",
+            "eopf:instrument_mode": "Text(en)",
             "processing:level": "Text(L0)",
             "product:type": "Text(S01SENRAW)",
             "instruments": [

@@ -75,6 +75,8 @@ S03OLCCR1                  R               R W                                  
 S03OLCEFR                  R               R W                                          2
 S03OLCERR                  R               R W                                          2
 S03OLCLRR                  R               R W                                          2
+S03OLCRAC                  R               R W                                          1
+S03OLCSPC                  R               R W                                          1
 S03SLSRBT                  R               R W                                          2
 S03SLSFRP                  R               R W                                          2
 S03OLCLFR                  R               R W                                          2

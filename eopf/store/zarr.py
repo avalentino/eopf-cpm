@@ -110,6 +110,7 @@ def compressor_repr(dumper: Any, obj: Any) -> Any:
 
 yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
 yaml.Dumper.add_representer(Blosc, compressor_repr)
+yaml.SafeDumper.add_representer(Blosc, compressor_repr)
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -157,7 +158,7 @@ class EOZarrStore(EOProductStore):
 
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None
-        self._futures_list: list[Future | FutureLike] = []
+        self._futures_list: list[Future[Any] | FutureLike] = []
         self._delayed_list: list[Delayed] = []
         self._consolidate_list: list[FSStore] = []
         self._cache: dict[str, EOProduct | EOContainer] = {}
@@ -752,8 +753,8 @@ class EOZarrStore(EOProductStore):
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
             # apply mask and scale when writing
-            if self._mask_and_scale is True and var.is_scaled is True:
-                var.unscale(scale_apply=self._mask_and_scale)
+            # if self._mask_and_scale is True and var.is_scaled is True:
+            #     var.unscale(scale_apply=self._mask_and_scale)
             # serialise eov as xarray.dataarray
             data_vars[var_name] = copy.deepcopy(var.data)
             data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs

@@ -355,7 +355,7 @@ def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
     latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
     longitude = gcp["longitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
     geojson = {
-        'coordinates': [
+        "coordinates": [
             [
                 [longitude[0][0], latitude[0][0]],
                 [longitude[0][1], latitude[0][1]],
@@ -364,7 +364,7 @@ def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
                 [longitude[0][0], latitude[0][0]],
             ]
         ],
-        'type': 'Polygon'
+        "type": "Polygon"
     }
     attrs = copy.deepcopy(burst_data["attributes"])
     attrs["stac_discovery"]["geometry"] = geojson

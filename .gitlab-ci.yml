@@ -149,8 +149,8 @@ integration-tests-s1:
 #  only:  # todo: un-comment before merging
 #    - schedules
   before_script:
-    - pip install .[tests] .[notebook]
     - pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
+    - pip install .[tests] .[notebook]
 #  needs:
 #    - unit-tests
 #  dependencies:
@@ -175,8 +175,8 @@ integration-tests-s2:
 #  only:  # todo: un-comment before merging
 #    - schedules
   before_script:
-    - pip install .[tests] .[notebook]
     - pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
+    - pip install .[tests] .[notebook]
 #  needs:
 #    - unit-tests
 #  dependencies:

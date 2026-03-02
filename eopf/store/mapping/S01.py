@@ -355,13 +355,15 @@ def build_burst_polygon(burst_data: Dict[Any, Any]):
     latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
     longitude = gcp["longitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
     geojson = {
-        'coordinates': [[
-            [longitude[0][0], latitude[0][0]],
-            [longitude[0][1], latitude[0][1]],
-            [longitude[1][1], latitude[1][1]],
-            [longitude[1][0], latitude[1][0]],
-            [longitude[0][0], latitude[0][0]]
-        ]],
+        'coordinates': [
+            [
+                [longitude[0][0], latitude[0][0]],
+                [longitude[0][1], latitude[0][1]],
+                [longitude[1][1], latitude[1][1]],
+                [longitude[1][0], latitude[1][0]],
+                [longitude[0][0], latitude[0][0]],
+            ]
+        ],
         'type': 'Polygon'
     }
     attrs = copy.deepcopy(burst_data["attributes"])

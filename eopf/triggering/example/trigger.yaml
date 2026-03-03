@@ -50,13 +50,8 @@ breakpoints: # Optional
     - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
   folder: ./breakpoints # define the breakpoint folder
   store_params:
-    # storage options directly in the payload ( not recommended )
-    storage_options:
-      key: <key>
-      secret: <secret>
-      client_kwargs:
-        endpoint_url: <url>
-        region_name: <region>
+    # storage options from the secret file
+    s3_secret_alias: common
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:
@@ -169,7 +164,9 @@ io:
       # The store type to use
       store_type: zarr
       # Any access parameters
-      store_params: { }
+      store_params:
+        # Setting it to null disable compression
+        compressor: null
     - id: output_folder
       path: "./finals/"
       opening_mode: "w"

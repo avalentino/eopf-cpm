@@ -1,5 +1,5 @@
 # Build stage (build wheel + export locked deps)
-FROM python:3.13.7-bookworm AS build
+FROM python:3.13-bookworm AS build
 
 WORKDIR /opt/eopf-cpm
 COPY pyproject.toml uv.lock ./
@@ -24,7 +24,7 @@ RUN uv export \
 
 
 # Final stage (install into system Python)
-FROM python:3.13.7-bookworm
+FROM python:3.13.12-bookworm
 
 ARG CI_COMMIT_SHA
 LABEL org.opencontainers.image.title="EOPF CPM Dask runtime"
@@ -34,7 +34,7 @@ LABEL org.opencontainers.image.url="https://gitlab.eopf.copernicus.eu/cpm/eopf-c
 LABEL org.opencontainers.image.revision="$CI_COMMIT_SHA"
 LABEL org.opencontainers.image.vendor="ESA"
 LABEL org.opencontainers.image.authors="CS Group"
-LABEL org.opencontainers.image.base.name="python:3.13.7-bookworm"
+LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"
 
 # Install uv (runtime only needed for install step; you can remove it after if you want)
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
@@ -42,18 +42,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 ENV PATH=/root/.local/bin:/root/.cargo/bin:$PATH
 
+# Create a non-root user to run as
+RUN useradd --create-home --user-group --uid 1000 dask
+USER dask:dask
+ENV PATH=/home/dask/.local/bin:$PATH
+WORKDIR /home/dask/
+
 # Install deps + install your wheel into system site-packages
-COPY --from=build /opt/requirements.txt /opt/requirements.txt
-COPY --from=build /opt/dist /opt/dist
+COPY --from=build --chown=dask:dask /opt/requirements.txt /opt/requirements.txt
+COPY --from=build --chown=dask:dask /opt/dist /opt/dist
 
 WORKDIR /tmp
 RUN set -eux; \
     uv pip install --system -r /opt/requirements.txt; \
     WHEEL="$(ls -1 /opt/dist/*.whl | head -n 1)"; \
     uv pip install --system --no-deps "$WHEEL"
-
-
-# Non-root user
-RUN useradd --create-home --user-group --uid 1000 dask
-USER dask:dask
-WORKDIR /home/dask
+LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"

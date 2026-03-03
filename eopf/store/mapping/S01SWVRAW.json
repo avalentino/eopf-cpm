@@ -82,6 +82,7 @@
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
             "sar:instrument_mode": "Text(wv)",
+            "eopf:instrument_mode": "Text(wv)",
             "processing:level": "Text(L0)",
             "product:type": "Text(S01SWVRAW)",
             "instruments": [

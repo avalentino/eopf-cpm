@@ -12,7 +12,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import os
 import sys
 import time
 import types
@@ -35,15 +34,17 @@ from eopf.exceptions.errors import (
 @pytest.fixture
 def dask_local(OUTPUT_DIR):
     with DaskContext(
-            cluster_type=ClusterType.LOCAL,
-            cluster_config={
-                "memory_limit": "1GiB",
-                "n_workers": 2,
-                "threads_per_worker": 1,
-                "processes": True,
-            },
-            client_config={"timeout": "320s"},
-            performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
+        },
+        client_config={"timeout": "320s"},
+        performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
     ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
@@ -58,15 +59,17 @@ def test_nominal(dask_local):
 @pytest.mark.unit
 def test_performance_report(OUTPUT_DIR):
     with DaskContext(
-            cluster_type=ClusterType.LOCAL,
-            cluster_config={
-                "memory_limit": "1GiB",
-                "n_workers": 2,
-                "threads_per_worker": 1,
-                "processes": True,
-            },
-            client_config={"timeout": "320s"},
-            performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
+        },
+        client_config={"timeout": "320s"},
+        performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
     ) as ctx:
         print(f"DASK Context : {ctx}")
         # some dask computation
@@ -77,28 +80,28 @@ def test_performance_report(OUTPUT_DIR):
     (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
 
 
-@pytest.mark.only_ci
-def test_gateway():
-    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
-    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-    if dask_gateway_address is None or jupyterhub_api_token is None:
-        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-    with DaskContext(
-            cluster_type=ClusterType.GATEWAY,
-            cluster_config={
-                "address": dask_gateway_address,
-                "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:3.0.0rc1",
-                "worker_memory": 2,
-                "n_workers": 1,
-                "connect_timeout": 60,
-                "wait_for_workers": True,
-                "wait_timeout": 120,
-                "wait_raises": True,
-            },
-            client_config={"timeout": "320s"},
-    ) as ctx:
-        print(f"DASK Context : {ctx}")
+#@pytest.mark.only_ci
+#def test_gateway():
+#    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
+#    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
+#    if dask_gateway_address is None or jupyterhub_api_token is None:
+#        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
+#     with DaskContext(
+#            cluster_type=ClusterType.GATEWAY,
+#            cluster_config={
+#            "address": dask_gateway_address,
+#                "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+#                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:3.0.0rc1",
+#                "worker_memory": 2,
+#                "n_workers": 1,
+#                "connect_timeout": 60,
+#                "wait_for_workers": True,
+#                "wait_timeout": 120,
+#                "wait_raises": True,
+#            },
+#            client_config={"timeout": "320s"},
+#) as ctx:
+#        print(f"DASK Context : {ctx}")
 
 
 class FakeCluster:

@@ -33,6 +33,7 @@ dependencies = [
     "dask[array] >=2024",
     "dask_image >=2024",
     "distributed >=2024",
+    "dask-expr >= 2.0.0",
     "xarray >=2024",
     "netcdf4 >=1, != 1.7.3, != 1.7.4", # huge issue with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
     "numpy >=2, <2.4.0",
@@ -65,6 +66,7 @@ dependencies = [
     "geopandas >=1",
     "overrides >=7",
     "xmlschema >=4",
+    "json5",
 ]
 license = { file = "LICENSE" }
 
@@ -79,6 +81,7 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 cluster-plugin = [
     "dask-jobqueue >=0",
     "dask-gateway >=2024",
+    "eopf[visualize]", # neede to have performance report and dashboard on gateway run
 ]
 tests = [
     "pytest >=7, <8",
@@ -113,11 +116,15 @@ security = [
 notebook = [
     "IPython >=9, <10",
     "fonttools >=4, <5", # deps-sec
-    "bokeh >=3, <4",
-    "graphviz >=0, <1",
     "jupyter >=1, <2",
     "matplotlib >=3, <4",
+    "eopf[visualize]",
 ]
+visualize = [
+    "bokeh >=3, <4",
+    "graphviz >=0, <1",
+]
+
 # The documentation dependencies are sorted in alphabetical
 # order to be easily compared with the dependency of the
 # EOPF Python build environment

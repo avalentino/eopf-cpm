@@ -707,6 +707,7 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
         ----------
         DataArray
         """
+        self.check_is_opened()  # kept for test_xml_angles_accessor
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self.xpath(xpath)
         if len(xpath_result) == 0:

@@ -21,6 +21,16 @@ The main necessary parameters are:
 The triggering module is related to the component that executes (in one way or another) the computing component.
 The base class :py:class:`~eopf.triggering.runner.EORunner` provides a method that parses a payload and executes the processing unit from the payload.
 
+.. warning::
+
+    All relative paths in the payload file will be resolved using the working directory.
+
+.. note::
+
+    If not provided in the 'eopf trigger local' command the working directory will be set to the payload file parent directory automatically.
+    Thus all relative path will be resolved using the payload directory.
+
+
 Payload definition
 ------------------
 
@@ -253,20 +263,20 @@ store_params:
       # or
       store_params:
       # storage options taken from env vars
-      - storage_options :
-        - key : $S3_KEY
+        storage_options :
+          key : $S3_KEY
           secret : $S3_SECRET
           client_kwargs :
-          - endpoint_url : $S3_URL
+            endpoint_url : $S3_URL
             region_name : $S3_REGION
       # or
       store_params:
       # storage options directly in the payload ( not recommended )
-      - storage_options :
-        - key : <key>
+        storage_options :
+          key : <key>
           secret : <secret>
           client_kwargs :
-          - endpoint_url : <url>
+            endpoint_url : <url>
             region_name : <region>
 
 

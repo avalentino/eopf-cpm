@@ -195,9 +195,14 @@ dask==2026.1.1 \
     --hash=sha256:12b1dbb0d6e92f287feb4076871600b2fba3a843d35ff214776ada5e9e7a1529 \
     --hash=sha256:146b0ef2918eb581e06139183a88801b4a8c52d7c37758a91f8c3b75c54b0e15
     # via
+    #   dask-expr
     #   dask-image
     #   distributed
     #   eopf
+dask-expr==2.0.0 \
+    --hash=sha256:8840da136aadd2c4d672990744c4b82179b69ecaba991db767c62a855a31852f \
+    --hash=sha256:e6d5a7bdff927aa4a1754a76cad79c5925254c525f568038df7832fcd558fc11
+    # via eopf
 dask-image==2025.11.0 \
     --hash=sha256:45cf1a9c3a8a1c143c75d43f1494e4fe0827564d3ec6efb93618fb04603ba0b3 \
     --hash=sha256:4834ece8d7133f8cd7d4e672f7f5a598c9057e687b20f14f3121360e3e1690b4
@@ -381,6 +386,10 @@ jmespath==1.0.1 \
     # via
     #   aiobotocore
     #   botocore
+json5==0.13.0 \
+    --hash=sha256:9a08e1dd65f6a4d4c6fa82d216cf2477349ec2346a38fd70cc11d2557499fbcc \
+    --hash=sha256:b1edf8d487721c0bf64d83c28e91280781f6e21f4a797d3261c7c828d4c165bf
+    # via eopf
 jsonschema==4.26.0 \
     --hash=sha256:0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326 \
     --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce

@@ -36,7 +36,7 @@ file = "/path/to/logfile.txt"
 packet_cache_size = 20000
 
 [store.convert]
-use_multithreading=true
+use_multithreading = true
 
 [dask_context]
 cluster_type = "local"
@@ -46,10 +46,12 @@ threads_per_worker = 1
 #n_workers = 1
 processes = true
 memory_limit = "4GiB"
+scheduler_port = 0
+dashboard_address = 0
 
 [product]
-mask_apply=true
-scale_apply=true
+mask_apply = true
+scale_apply = true
 mask_and_scale = true
 
 [users]

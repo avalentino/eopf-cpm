@@ -132,8 +132,7 @@ def convert(
         output_dir, product_name, target_store_class = _resolve_target(eop, target_format, target_fspath)
 
         LOGGER.info(
-            f"EOProduct {eop.name} successfully loaded, starting to write to "
-            f"{output_dir}/{product_name}{target_store_class.EXTENSION}",
+            f"EOProduct {eop.name} successfully loaded, starting to write to {output_dir}/{product_name}",
         )
 
         # add to processing history cpm entry
@@ -175,11 +174,11 @@ def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
     _, anomalies = is_valid(eop, validation_mode=validation_mode)
 
     if len(anomalies) != 0:
-        logger.error(f"Product {eop.name} is not valid !!!")
+        logger.warning(f"Product {eop.name} is not valid !!!")
     else:
         logger.info(f"Product {eop.name} is valid")
     for anom in anomalies:
-        logger.error(f"** {anom.description}")
+        logger.warning(f"** {anom.description}")
 
 
 def _resolve_target(

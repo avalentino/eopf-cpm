@@ -17,11 +17,11 @@ from tempfile import TemporaryDirectory
 
 import dask.array as da
 import pytest
-from numpy import arange
 from xarray import DataArray, DataTree
+from numpy import arange
 
 from eopf import EODataTreeStore
-from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
+from eopf.common.constants import EOPF_CPM_PATH,
 from eopf.common.file_utils import AnyPath
 
 INPUT_DIR = AnyPath(EOPF_CPM_PATH) / "../docs/source/_data/"

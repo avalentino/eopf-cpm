@@ -92,14 +92,16 @@ Let's try to understand the purpose of each of these attributes:
                 "rows",
                 "columns"
             ],
-            "attributes": {
+            "mask_and_scale": {
                 "fill_value": 65535,
-                "add_offset": 0.0,
-                "long_name": "TOA radiance for OLCI acquisition band 01",
                 "scale_factor": 0.01394646,
-                "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "add_offset": 0.0
+            },
+            "attributes": {
+                "units": "mW.m-2.sr-1.nm-1",
+                "long_name": "TOA radiance for OLCI acquisition band 01"
             }
         }
     }
@@ -140,6 +142,7 @@ Let's try to understand the purpose of each of these attributes:
 
     * **dimensions:** Change dimensions names to the passed list. Applied after pack_bits/sub_array. Must have the same dimension
       count as the value after all the others transformations.
+    * **mask_and_scale:** Mask and scale operations, based on provided attributes.
     * **pack_bits:** Pack the bits in the passed dimension. The dimension is removed. Aka replace a dimension of bit by an integer.
     * **sub_array:** Index the key dimensions in the passed dictionary with the dictionary values indexes. If this result in a size
         1 dimension it is removed. In the example it's used to remove a dims by only taking it's first line.
@@ -224,14 +227,16 @@ Other attributes that can be defined in the JSON mapping files are:
                 "rows",
                 "columns"
             ],
-            "attributes": {
+            "mask_and_scale": {
                 "fill_value": 65535,
                 "add_offset": 0.0,
-                "long_name": "TOA radiance for OLCI acquisition band 01",
                 "scale_factor": 0.01394646,
-                "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0
+            },
+            "attributes": {
+                "long_name": "TOA radiance for OLCI acquisition band 01",
+                "units": "mW.m-2.sr-1.nm-1"
             }
         }
     }
@@ -291,3 +296,99 @@ Here is an example:
 The *source_path* and *accessor_id* are not relevant at this moment, but they should be defined with valid values.
 This section is mandatory in a mapping file, and if is missing will raise an exception *'KeyError: attributes' eo_path: /; is not defined in the mapping'*
 More on adding metadata to an EOProduct (via *attrs:/:other_metadata* or *attrs:/:stac_discovery*) in :ref:`Adding metadata to an EOProduct <mapping_file_samples_g>`.
+
+
+Masking and scalling of EOVariables
+===================================
+
+For masking and scalling of EOVariables please use the ``mask_and_scale`` transformation. This is separated from the attributes since its actions have a direct impact on the data.
+
+The following attributes can be for masking, none are mandatory:
+- fill_value, value to be used as mask for data which is invalid or outside the valid interval. If not provided it will automatically be inferred based on the data type.
+- valid_min, the minimum value which is valid, lower values will be masked
+- valid_max. the maximym value which is valid, higher values will be masked
+
+.. note::
+
+   The data types of the fill_value, valid_min and valid_max must be compatible with the data type of the data.
+
+The following attributes can be for scalling, none are mandatory:
+- add_offset, offset to be added when scalling, or substracted when unscalling
+- scale_factor, multiplication factor when scalling, or division factor when unscalling
+- eopf_target_dtype, when scalling the data type after conversion can be forced with this attribute. Normally the data type is inferred from the scale scale_factor and/or add_offset
+
+
+Data type conversion of EOVariables
+===================================
+
+Data type conversion can be carried via two attribuytes, ``dtype`` and ``eopf_target_dtype``, as follows:
+- ``dtype`` under transform attributes, will convert the the data type to the one specified (using numpy data type conventions). This will be the data type of the data on disk.
+- ``eopf_target_dtype`` under transform mask_and_scale, converts the data type only when scalling is applied.
+
+.. note::
+
+   When both ``dtype`` and ``eopf_target_dtype`` are present, ``dtype`` specifies the data type of the packed data (data on disk), while ``eopf_target_dtype`` specifies the
+   data type of unpacked data (data in memory) when mask_and_scale is applied.
+
+
+  .. code-block:: json
+
+    {
+        "short_name": "oa01_radiance",
+        "target_path": "/measurements/image/oa01_radiance",
+        "source_path": "Oa01_radiance.nc:Oa01_radiance",
+        "accessor_id": "custom_accessor",
+        "transform": {
+            "dimensions": [
+                "rows",
+                "columns"
+            ],
+            "mask_and_scale": {
+                "fill_value": 65535,
+                "add_offset": 0.0,
+                "scale_factor": 0.01394646,
+                "valid_max": 65534,
+                "valid_min": 0
+                "eopf_target_dtype": "<f2"
+            }
+            "attributes": {
+                "long_name": "TOA radiance for OLCI acquisition band 01",
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<u4"
+            }
+        }
+    }
+
+In the example above, the data type will be ``<u4`` (uint32), when scalling not applied. However, when scalling is applied the data type will ``<f2`` (float32).
+
+.. note::
+
+   Due to Xarray issues on the support of various datetime formats, it was decided that all datetime conversions should have as target data type nano-secods (<M8[ns]).
+   This also has the benefit the benefit of using one sigle date time format for all Sentinel products.
+
+
+  .. code-block:: json
+
+        {
+            "target_path": "coords:image:time_stamp",
+            "source_path": "time_coordinates.nc:time_stamp",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows"
+                ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
+                "attributes": {
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "dtype": "<M8[ns]",
+                    "units": "microseconds since 2000-01-01 00:00:00",
+                    "fill_value": -1
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+
+Above their is an example on a propper datetime conversion.

@@ -511,7 +511,7 @@ class EOProcessorWorkFlow:
                     self._check_cluster_health()
 
                     self._logger.debug(f"Available product {available_products.keys()}")
-                    unit_outputs: MappingDataType = self.run_processing_unit(
+                    unit_outputs: MappingDataType = self._run_processing_unit(
                         available_adfs,
                         available_products,
                         available_store_instances,
@@ -531,6 +531,7 @@ class EOProcessorWorkFlow:
                     del unit_outputs
                     gc.collect()
                 except Exception as e:
+                    self._logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
                     self._error_policy_handler.handle(e)
         finally:
             # No longer needed at this point
@@ -760,7 +761,7 @@ class EOProcessorWorkFlow:
         store_instances.clear()
         gc.collect()
 
-    def run_processing_unit(
+    def _run_processing_unit(
         self,
         available_adfs: MappingAuxiliary,
         available_products: dict[str, DataType | Iterable[DataType]],

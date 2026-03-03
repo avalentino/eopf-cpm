@@ -19,6 +19,7 @@ WML data formatters
 
 """
 
+import datetime
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -96,11 +97,25 @@ class ToBands(EOAbstractXMLFormatter):
         for element in xpath_input:
             band_id = str(element.attrib["bandId"])
             if len(band_id) == 1:
-                bands_set.add(f"b0{band_id}")
+                band_num = int(band_id) + 1
+                if band_num == 9:
+                    bands_set.add("b8a")
+                else:
+                    if band_num == 10:
+                        band_num -= 1
+                    bands_set.add(f"b0{band_num}")
             else:
                 bands_set.add(f"b{band_id}")
 
-        return sorted(bands_set)
+        def sort_key(band: str) -> float:
+            """Custom sort key to place 'b8a' between 'b08' and 'b09'"""
+            if band == "b8a":
+                return 8.5  # Place between 8 and 9
+            # Extract numeric part from band name (e.g., "b01" -> 1, "b10" -> 10)
+            numeric_part = band[1:].rstrip("a")
+            return float(numeric_part)
+
+        return sorted(bands_set, key=sort_key)
 
 
 class ToPosList(EOAbstractXMLFormatter):
@@ -363,10 +378,15 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 # make sure the time has the UTC marker
                 if not time.endswith("Z"):
                     time += "Z"
-                if match(time, PROCESSING_HISTORY_TIME_FORMAT) is not None:
-                    node_data[PROCESSING_HISTORY_TIME_FIELD] = time
-                else:
+                try:
+                    # check the extracted time respects the PROCESSING_HISTORY_TIME_FORMAT
+                    _ = datetime.datetime.strptime(time, PROCESSING_HISTORY_TIME_FORMAT)
+                except Exception as err:
+                    # replace the time with a default time
+                    self._logger.warning(f"{err}: {time} is not in standard format {PROCESSING_HISTORY_TIME_FORMAT}")
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
+                else:
+                    node_data[PROCESSING_HISTORY_TIME_FIELD] = time
 
             # extract adfs and inputs
             self._retrieve_adfs_and_inputs(node, node_data)
@@ -677,3 +697,33 @@ class ToS02Adfs(EOAbstractGenericXMLFormatter):
                             adf_list.append(sub_elem.text)
 
         return adf_list
+
+
+class ToBandSets(EOAbstractGenericXMLFormatter):
+    """Formatter for S03OLCSPC bandSetConfiguration extraction"""
+
+    name = "to_band_sets"
+
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
+        if xpath_input:
+            if xpath_input[0].tag.endswith("bandSetConfiguration"):
+                xpath_input = [elem for elem in xpath_input[0]]
+        band_sets = []
+
+        if not isinstance(xpath_input, list):
+            return band_sets
+
+        for band_set in xpath_input:
+            if not isinstance(band_set, lxml.etree._Element):
+                continue
+
+            elems = {node.tag.split("}")[-1]: node.text if node.text else 0 for node in band_set}
+            band_sets.append(
+                {
+                    "first_row_index": int(elems["firstRowIndex"]),
+                    "row_count": int(elems["rowCount"]),
+                    "first_row_wavelength": float(elems["firstRowWavelength"]),
+                },
+            )
+
+        return band_sets

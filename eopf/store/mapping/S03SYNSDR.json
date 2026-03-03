@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SY_2_SYN.*SEN3|S03SYNSDR.*",
         "product_type": "S03SYNSDR",
-        "processing_version": "TODO"
+        "processing_version": "2026"
     },
     "chunk_sizes": {
         "rows": 1024,
@@ -10,7 +10,7 @@
     },
     "data_mapping": [
         {
-            "target_path": "coords:latitude",
+            "target_path": "coords:measurements:latitude",
             "source_path": "geolocation.nc:lat",
             "accessor_id": "netcdf",
             "transform": {
@@ -19,23 +19,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "DEM corrected latitude",
+                    "long_name": "dem corrected latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "dtype": "<i4",
-                    "dimensions": "rows columns"
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
                     "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": -90000000,
-                    "valid_max": 90000000
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 }
             }
         },
         {
-            "target_path": "coords:longitude",
+            "target_path": "coords:measurements:longitude",
             "source_path": "geolocation.nc:lon",
             "accessor_id": "netcdf",
             "transform": {
@@ -44,24 +47,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "DEM corrected longitude",
+                    "long_name": "dem corrected longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "dtype": "<i4",
-                    "dimensions": "rows columns"
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
                     "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": -180000000,
-                    "valid_max": 180000000
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 }
             }
         },
         {
-            "short_name": "altitude",
-            "target_path": "/conditions/image_grid/altitude",
+            "target_path": "coords:measurements:altitude",
             "source_path": "geolocation.nc:altitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -70,153 +75,19 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "DEM corrected altitude",
+                    "long_name": "dem corrected altitude",
                     "standard_name": "altitude",
                     "units": "m",
                     "dtype": "<i2",
-                    "dimensions": "rows columns"
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
                     "fill_value": -32768,
-                    "valid_min": -1000,
-                    "valid_max": 9000
-                }
-            }
-        },
-        {
-            "target_path": "coords:latitude",
-            "source_path": "tiepoints_olci.nc:OLC_TP_lat",
-            "accessor_id": "netcdf",
-            "transform": {
-                "attributes": {
-                    "long_name": "latitude (WGS-84)",
-                    "dimensions": "olci_tp",
-                    "standard_name": "latitude",
-                    "units": "degrees_north",
-                    "dtype": "<i4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "olci_tp"
-                ],
-                "mask_and_scale": {
-                    "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": -90000000,
-                    "valid_max": 90000000
-                }
-            }
-        },
-        {
-            "target_path": "coords:longitude",
-            "source_path": "tiepoints_olci.nc:OLC_TP_lon",
-            "accessor_id": "netcdf",
-            "transform": {
-                "attributes": {
-                    "long_name": "longitude (WGS-84)",
-                    "dimensions": "olci_tp",
-                    "standard_name": "longitude",
-                    "units": "degrees_east",
-                    "dtype": "<i4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "olci_tp"
-                ],
-                "mask_and_scale": {
-                    "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": -180000000,
-                    "valid_max": 180000000
-                }
-            }
-        },
-        {
-            "target_path": "coords:latitude",
-            "source_path": "tiepoints_slstr_n.nc:SLN_TP_lat",
-            "accessor_id": "netcdf",
-            "transform": {
-                "attributes": {
-                    "dimensions": "slstr_nadir_tp",
-                    "long_name": "latitude (WGS-84)",
-                    "standard_name": "latitude",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "slstr_nadir_tp"
-                ],
-                "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": -90.0,
-                    "valid_max": 90.0
-                }
-            }
-        },
-        {
-            "target_path": "coords:longitude",
-            "source_path": "tiepoints_slstr_n.nc:SLN_TP_lon",
-            "accessor_id": "netcdf",
-            "transform": {
-                "attributes": {
-                    "dimensions": "slstr_nadir_tp",
-                    "long_name": "longitude (WGS-84)",
-                    "standard_name": "longitude",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "slstr_nadir_tp"
-                ],
-                "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
-                }
-            }
-        },
-        {
-            "target_path": "coords:latitude",
-            "source_path": "tiepoints_slstr_o.nc:SLO_TP_lat",
-            "accessor_id": "netcdf",
-            "transform": {
-                "attributes": {
-                    "dimensions": "slstr_oblique_tp",
-                    "long_name": "latitude (WGS-84)",
-                    "standard_name": "latitude",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "slstr_oblique_tp"
-                ],
-                "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": -90.0,
-                    "valid_max": 90.0
-                }
-            }
-        },
-        {
-            "target_path": "coords:longitude",
-            "source_path": "tiepoints_slstr_o.nc:SLO_TP_lon",
-            "accessor_id": "netcdf",
-            "transform": {
-                "attributes": {
-                    "dimensions": "slstr_oblique_tp",
-                    "long_name": "longitude (WGS-84)",
-                    "standard_name": "longitude",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "dimensions": [
-                    "slstr_oblique_tp"
-                ],
-                "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
@@ -227,10 +98,13 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows",
                     "long_name": "time of row measurement",
                     "standard_name": "time",
-                    "units": "microseconds since 2000-01-01 00:00:00"
+                    "units": "microseconds elapsed from 2000-01-01 00:00:00",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1,
+                    "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -238,8 +112,9 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": -1,
-                    "valid_min": 0,
-                    "valid_max": 4294967295
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "eopf_target_dtype": "int64"
                 }
             }
         },
@@ -254,18 +129,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 01 (400.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 01 (400.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa02",
@@ -278,18 +157,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 02 (412.5 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 02 (412.5 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa03",
@@ -302,18 +185,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 03 (442.5 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 03 (442.5 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa04",
@@ -326,18 +213,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 04 (490.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 04 (490.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa05",
@@ -350,18 +241,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 05 (510.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 05 (510.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa06",
@@ -374,18 +269,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 06 (560.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 06 (560.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa07",
@@ -398,18 +297,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 07 (620.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 07 (620.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa08",
@@ -422,18 +325,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 08 (665.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 08 (665.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa09",
@@ -446,18 +353,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 09 (673.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 09 (673.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa10",
@@ -470,18 +381,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 10 (681.25 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 10 (681.25 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa11",
@@ -494,18 +409,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 11 (708.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 11 (708.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa12",
@@ -518,18 +437,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 12 (753.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 12 (753.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa16",
@@ -542,18 +465,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 16 (778.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 16 (778.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa17",
@@ -566,18 +493,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 17 (865.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 17 (865.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa18",
@@ -590,18 +521,22 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 18 (885.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 18 (885.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "sdr_oa21",
@@ -614,22 +549,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with OLCI channel 21 (1020.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with olci channel 21 (1020.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s1n",
-            "target_path": "/measurements/slstr_n/sdr_s1n",
+            "short_name": "sdr_s1_nadir",
+            "target_path": "/measurements/slstr/nadir/sdr_s1",
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N",
             "accessor_id": "netcdf",
             "transform": {
@@ -638,22 +577,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 01 (555.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s2n",
-            "target_path": "/measurements/slstr_n/sdr_s2n",
+            "short_name": "sdr_s2_nadir",
+            "target_path": "/measurements/slstr/nadir/sdr_s2",
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N",
             "accessor_id": "netcdf",
             "transform": {
@@ -662,22 +605,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 02 (659.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s3n",
-            "target_path": "/measurements/slstr_n/sdr_s3n",
+            "short_name": "sdr_s3_nadir",
+            "target_path": "/measurements/slstr/nadir/sdr_s3",
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N",
             "accessor_id": "netcdf",
             "transform": {
@@ -686,22 +633,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 03 (865.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s5n",
-            "target_path": "/measurements/slstr_n/sdr_s5n",
+            "short_name": "sdr_s5_nadir",
+            "target_path": "/measurements/slstr/nadir/sdr_s5",
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N",
             "accessor_id": "netcdf",
             "transform": {
@@ -710,22 +661,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 05 (1610.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s6n",
-            "target_path": "/measurements/slstr_n/sdr_s6n",
+            "short_name": "sdr_s6_nadir",
+            "target_path": "/measurements/slstr/nadir/sdr_s6",
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N",
             "accessor_id": "netcdf",
             "transform": {
@@ -734,22 +689,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 06 (2250.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s1o",
-            "target_path": "/measurements/slstr_o/sdr_s1o",
+            "short_name": "sdr_s1_oblique",
+            "target_path": "/measurements/slstr/oblique/sdr_s1",
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O",
             "accessor_id": "netcdf",
             "transform": {
@@ -758,22 +717,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 01 (555.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s2o",
-            "target_path": "/measurements/slstr_o/sdr_s2o",
+            "short_name": "sdr_s2_oblique",
+            "target_path": "/measurements/slstr/oblique/sdr_s2",
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O",
             "accessor_id": "netcdf",
             "transform": {
@@ -782,22 +745,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 02 (659.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s3o",
-            "target_path": "/measurements/slstr_o/sdr_s3o",
+            "short_name": "sdr_s3_oblique",
+            "target_path": "/measurements/slstr/oblique/sdr_s3",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O",
             "accessor_id": "netcdf",
             "transform": {
@@ -806,22 +773,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 03 (865.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s5o",
-            "target_path": "/measurements/slstr_o/sdr_s5o",
+            "short_name": "sdr_s5_oblique",
+            "target_path": "/measurements/slstr/oblique/sdr_s5",
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O",
             "accessor_id": "netcdf",
             "transform": {
@@ -830,22 +801,26 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 05 (1610.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s6o",
-            "target_path": "/measurements/slstr_o/sdr_s6o",
+            "short_name": "sdr_s6_oblique",
+            "target_path": "/measurements/slstr/oblique/sdr_s6",
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O",
             "accessor_id": "netcdf",
             "transform": {
@@ -854,29 +829,35 @@
                     "columns"
                 ],
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance associated with slstr channel 06 (2250.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "amin",
-            "target_path": "/measurements/meteo/amin",
+            "target_path": "/measurements/aerosol/amin",
             "source_path": "Syn_AMIN.nc:AMIN",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "aerosol model index number",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -885,21 +866,26 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": 0,
-                    "valid_min": 1,
-                    "valid_max": 40
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "aae550",
-            "target_path": "/measurements/meteo/aae550",
+            "target_path": "/measurements/aerosol/aae550",
             "source_path": "Syn_Angstrom_exp550.nc:A550",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "aerosol angstrom exponent at 550 nm",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 0,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "add_offset": "from_legacy_attr:add_offset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -907,24 +893,29 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "add_offset": -1.0,
+                    "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": 0,
-                    "scale_factor": 0.015,
-                    "valid_min": 1,
-                    "valid_max": 255
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "aot550",
-            "target_path": "/measurements/meteo/aot550",
+            "target_path": "/measurements/aerosol/aot550",
             "source_path": "Syn_AOT550.nc:T550",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "aerosol optical thickness at 550 nm",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -932,12 +923,13 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 33333,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 32767
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "measurements"
         },
         {
             "short_name": "cloud_flags",
@@ -946,22 +938,25 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         1,
                         2,
                         4,
                         8
                     ],
-                    "flag_meanings": "CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE",
-                    "long_name": "synergy cloud flag",
-                    "dtype": "<u1"
+                    "flag_meanings": "cloud cloud_ambiguous cloud_margin snow_ice",
+                    "long_name": "synergy cloud flags",
+                    "dtype": "<u1",
+                    "fill_value": 255
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "fill_value": 255
+                }
             }
         },
         {
@@ -971,7 +966,6 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         4096,
                         2048,
@@ -984,25 +978,28 @@
                         2,
                         1
                     ],
-                    "flag_meanings": "OLC_land OLC_coastline OLC_fresh_water OLC_tidal_region OLC_bright OLC_invalid OLC_cosmetic OLC_sun_glint_risk OLC_dubious OLC_saturated",
-                    "long_name": "selected quality and classification flags for OLCI SYN channels",
-                    "dtype": "<u2"
+                    "flag_meanings": "olc_land olc_coastline olc_fresh_inland_water olc_tidal_region olc_bright olc_invalid olc_cosmetic olc_sun_glint_risk olc_dubious olc_summary_saturated",
+                    "long_name": "selected quality and classification flags for olci synergy channels",
+                    "dtype": "<u2",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "fill_value": 65535
+                }
             }
         },
         {
             "short_name": "slstr_n_flags",
-            "target_path": "/quality/flags/slstr_n_flags",
+            "target_path": "/quality/flags/slstr_nadir_flags",
             "source_path": "flags.nc:SLN_flags",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         8388608,
                         4194304,
@@ -1025,25 +1022,29 @@
                         2,
                         1
                     ],
-                    "flag_meanings": "SLN_summary_pointing SLN_summary_cloud SLN_snow SLN_sun_glint SLN_twilight SLN_day SLN_cosmetic SLN_inland_water SLN_land SLN_tidal SLN_ocean SLN_coastline SLN_summary_unfilled_pixel SLN_summary_no_parameters SLN_summary_invalid_radiance SLN_summary_saturation SLN_summary_no_signal SLN_summary_not_decompressed SLN_summary_pixel_absent SLN_summary_ISP_absent",
-                    "long_name": "exception summary and confidence flags for SLSTR nadir-view SYN channels",
-                    "dtype": "<U3"
+                    "flag_meanings": "sln_summary_pointing sln_summary_cloud sln_snow sln_sun_glint sln_twilight sln_day sln_cosmetic sln_inland_water sln_land sln_tidal sln_ocean sln_coastline sln_summary_unfilled_pixel sln_summary_no_parameters sln_summary_invalid_radiance sln_summary_saturation sln_summary_no_signal sln_summary_not_decompressed sln_summary_pixel_absent sln_summary_isp_absent",
+                    "long_name": "exception summary and confidence flags for slstr nadir-view synergy channels",
+                    "dtype": "<u4",
+                    "fill_value": 4294967295
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "eopf_target_dtype": "uint32",
+                    "fill_value": 4294967295
+                }
             }
         },
         {
             "short_name": "slstr_o_flags",
-            "target_path": "/quality/flags/slstr_o_flags",
+            "target_path": "/quality/flags/slstr_oblique_flags",
             "source_path": "flags.nc:SLO_flags",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         8388608,
                         4194304,
@@ -1066,25 +1067,29 @@
                         2,
                         1
                     ],
-                    "flag_meanings": "SLO_summary_pointing SLO_summary_cloud SLO_snow SLO_sun_glint SLO_twilight SLO_day SLO_cosmetic SLO_inland_water SLO_land SLO_tidal SLO_ocean SLO_coastline SLO_summary_unfilled_pixel SLO_summary_no_parameters SLO_summary_invalid_radiance SLO_summary_saturation SLO_summary_no_signal SLO_summary_not_decompressed SLO_summary_pixel_absent SLO_summary_ISP_absent",
-                    "long_name": "exception summary and confidence flags for SLSTR oblique-view SYN channels",
-                    "dtype": "<U3"
+                    "flag_meanings": "slo_summary_pointing slo_summary_cloud slo_snow slo_sun_glint slo_twilight slo_day slo_cosmetic slo_inland_water slo_land slo_tidal slo_ocean slo_coastline slo_summary_unfilled_pixel slo_summary_no_parameters slo_summary_invalid_radiance slo_summary_saturation slo_summary_no_signal slo_summary_not_decompressed slo_summary_pixel_absent slo_summary_isp_absent",
+                    "long_name": "exception summary and confidence flags for slstr oblique-view synergy channels",
+                    "dtype": "<u4",
+                    "fill_value": 4294967295
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "eopf_target_dtype": "uint32",
+                    "fill_value": 4294967295
+                }
             }
         },
         {
             "short_name": "syn_flags",
-            "target_path": "/quality/flags/syn_flags",
+            "target_path": "/quality/flags/synergy_flags",
             "source_path": "flags.nc:SYN_flags",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "flag_masks": [
                         32768,
                         16384,
@@ -1103,27 +1108,34 @@
                         2,
                         1
                     ],
-                    "flag_meanings": "SYN_high_error SYN_too_low SYN_negative_curvature SYN_success SYN_aerosol_filled SYN_border SYN_partly_water SYN_partly_cloudy SYN_no_slo SYN_no_sln SYN_no_olc SYN_land SYN_AOT_climato SYN_SDR_OOR SYN_snow_risk SYN_cloud",
+                    "flag_meanings": "syn_high_error syn_too_low syn_negative_curvature syn_success syn_aerosol_filled syn_border syn_partly_water syn_partly_cloudy syn_no_slo syn_no_sln syn_no_olc syn_land syn_aot_climato syn_sdr_oor syn_snow_risk syn_cloud",
                     "long_name": "synergy classification and aerosol retrieval flags",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
+                ],
+                "mask_and_scale": {
+                    "fill_value": 65535
+                }
             }
         },
         {
-            "short_name": "sdr_oa01_err",
-            "target_path": "/quality/uncertainties/sdr_oa01_err",
+            "short_name": "sdr_oa01_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa01_unc",
             "source_path": "Syn_Oa01_reflectance.nc:SDR_Oa01_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 01 (400.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 01 (400.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1131,23 +1143,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa02_err",
-            "target_path": "/quality/uncertainties/sdr_oa02_err",
+            "short_name": "sdr_oa02_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa02_unc",
             "source_path": "Syn_Oa02_reflectance.nc:SDR_Oa02_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 02 (412.5 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 02 (412.5 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1155,23 +1170,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa03_err",
-            "target_path": "/quality/uncertainties/sdr_oa03_err",
+            "short_name": "sdr_oa03_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa03_unc",
             "source_path": "Syn_Oa03_reflectance.nc:SDR_Oa03_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 03 (442.5 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 03 (442.5 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1179,23 +1197,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa04_err",
-            "target_path": "/quality/uncertainties/sdr_oa04_err",
+            "short_name": "sdr_oa04_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa04_unc",
             "source_path": "Syn_Oa04_reflectance.nc:SDR_Oa04_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 04 (490.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 04 (490.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1203,23 +1224,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa05_err",
-            "target_path": "/quality/uncertainties/sdr_oa05_err",
+            "short_name": "sdr_oa05_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa05_unc",
             "source_path": "Syn_Oa05_reflectance.nc:SDR_Oa05_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 05 (510.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 05 (510.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1227,23 +1251,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa06_err",
-            "target_path": "/quality/uncertainties/sdr_oa06_err",
+            "short_name": "sdr_oa06_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa06_unc",
             "source_path": "Syn_Oa06_reflectance.nc:SDR_Oa06_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 06 (560.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 06 (560.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1251,23 +1278,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa07_err",
-            "target_path": "/quality/uncertainties/sdr_oa07_err",
+            "short_name": "sdr_oa07_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa07_unc",
             "source_path": "Syn_Oa07_reflectance.nc:SDR_Oa07_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 07 (620.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 07 (620.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1275,23 +1305,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa08_err",
-            "target_path": "/quality/uncertainties/sdr_oa08_err",
+            "short_name": "sdr_oa08_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa08_unc",
             "source_path": "Syn_Oa08_reflectance.nc:SDR_Oa08_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 08 (665.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 08 (665.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1299,23 +1332,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa09_err",
-            "target_path": "/quality/uncertainties/sdr_oa09_err",
+            "short_name": "sdr_oa09_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa09_unc",
             "source_path": "Syn_Oa09_reflectance.nc:SDR_Oa09_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 09 (673.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 09 (673.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1323,23 +1359,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa10_err",
-            "target_path": "/quality/uncertainties/sdr_oa10_err",
+            "short_name": "sdr_oa10_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa10_unc",
             "source_path": "Syn_Oa10_reflectance.nc:SDR_Oa10_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 10 (681.25 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 10 (681.25 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1347,23 +1386,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa11_err",
-            "target_path": "/quality/uncertainties/sdr_oa11_err",
+            "short_name": "sdr_oa11_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa11_unc",
             "source_path": "Syn_Oa11_reflectance.nc:SDR_Oa11_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 11 (708.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 11 (708.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1371,23 +1413,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa12_err",
-            "target_path": "/quality/uncertainties/sdr_oa12_err",
+            "short_name": "sdr_oa12_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa12_unc",
             "source_path": "Syn_Oa12_reflectance.nc:SDR_Oa12_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 12 (753.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 12 (753.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1395,23 +1440,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa16_err",
-            "target_path": "/quality/uncertainties/sdr_oa16_err",
+            "short_name": "sdr_oa16_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa16_unc",
             "source_path": "Syn_Oa16_reflectance.nc:SDR_Oa16_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 16 (778.75 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 16 (778.75 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1419,23 +1467,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa17_err",
-            "target_path": "/quality/uncertainties/sdr_oa17_err",
+            "short_name": "sdr_oa17_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa17_unc",
             "source_path": "Syn_Oa17_reflectance.nc:SDR_Oa17_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 17 (865.0 nm)",
-                    "dimensions": "rows columns",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 17 (865.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1443,23 +1494,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa18_err",
-            "target_path": "/quality/uncertainties/sdr_oa18_err",
+            "short_name": "sdr_oa18_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa18_unc",
             "source_path": "Syn_Oa18_reflectance.nc:SDR_Oa18_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 18 (885.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 18 (885.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1467,23 +1521,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_oa21_err",
-            "target_path": "/quality/uncertainties/sdr_oa21_err",
+            "short_name": "sdr_oa21_unc",
+            "target_path": "/quality/uncertainties/olci/sdr_oa21_unc",
             "source_path": "Syn_Oa21_reflectance.nc:SDR_Oa21_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with OLCI channel 21 (1020.0 nm)",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with olci channel 21 (1020.0 nm)",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1491,23 +1548,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s1n_err",
-            "target_path": "/quality/uncertainties/sdr_s1n_err",
+            "short_name": "sdr_s1n_unc",
+            "target_path": "/quality/uncertainties/slstr/nadir/sdr_s1_unc",
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 01 (555.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1515,23 +1575,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s1o_err",
-            "target_path": "/quality/uncertainties/sdr_s1o_err",
+            "short_name": "sdr_s1o_unc",
+            "target_path": "/quality/uncertainties/slstr/oblique/sdr_s1_unc",
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 01 (555.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1539,23 +1602,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s2n_err",
-            "target_path": "/quality/uncertainties/sdr_s2n_err",
+            "short_name": "sdr_s2n_unc",
+            "target_path": "/quality/uncertainties/slstr/nadir/sdr_s2_unc",
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 02 (659.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1563,23 +1629,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s2o_err",
-            "target_path": "/quality/uncertainties/sdr_s2o_err",
+            "short_name": "sdr_s2o_unc",
+            "target_path": "/quality/uncertainties/slstr/oblique/sdr_s2_unc",
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 02 (659.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1587,23 +1656,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s3n_err",
-            "target_path": "/quality/uncertainties/sdr_s3n_err",
+            "short_name": "sdr_s3n_unc",
+            "target_path": "/quality/uncertainties/slstr/nadir/sdr_s3_unc",
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 03 (865.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1611,23 +1683,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s3o_err",
-            "target_path": "/quality/uncertainties/sdr_s3o_err",
+            "short_name": "sdr_s3o_unc",
+            "target_path": "/quality/uncertainties/slstr/oblique/sdr_s3_unc",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 03 (865.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1635,23 +1710,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s5n_err",
-            "target_path": "/quality/uncertainties/sdr_s5n_err",
+            "short_name": "sdr_s5n_unc",
+            "target_path": "/quality/uncertainties/slstr/nadir/sdr_s5_unc",
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 05 (1610.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1659,23 +1737,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s5o_err",
-            "target_path": "/quality/uncertainties/sdr_s5o_err",
+            "short_name": "sdr_s5o_unc",
+            "target_path": "/quality/uncertainties/slstr/oblique/sdr_s5_unc",
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 05 (1610.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1683,23 +1764,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s6n_err",
-            "target_path": "/quality/uncertainties/sdr_s6n_err",
+            "short_name": "sdr_s6n_unc",
+            "target_path": "/quality/uncertainties/slstr/nadir/sdr_s6_unc",
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 06 (2250.0 nm) acquired in nadir view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1707,23 +1791,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "sdr_s6o_err",
-            "target_path": "/quality/uncertainties/sdr_s6o_err",
+            "short_name": "sdr_s6o_unc",
+            "target_path": "/quality/uncertainties/slstr/oblique/sdr_s6_unc",
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
-                    "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
-                    "dtype": "<u2"
+                    "long_name": "surface directional reflectance error estimate associated with slstr channel 06 (2250.0 nm) acquired in oblique view",
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1731,23 +1818,26 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 10001,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 10000
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "aot550_err",
-            "target_path": "/quality/uncertainties/aot550_err",
+            "short_name": "aot550_unc",
+            "target_path": "/quality/uncertainties/aerosol/aot550_unc",
             "source_path": "Syn_AOT550.nc:T550_err",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "rows columns",
                     "long_name": "standard error of aerosol optical thickness at 550 nm",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1755,25 +1845,28 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 33333,
-                    "scale_factor": 0.0001,
-                    "valid_min": 0,
-                    "valid_max": 32767
+                    "fill_value": 65535,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
             }
         },
         {
-            "short_name": "saa",
-            "target_path": "/conditions/geometry/saa",
+            "short_name": "saa_olci",
+            "target_path": "/conditions/geometry/olci/saa",
             "source_path": "tiepoints_olci.nc:SAA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "sun azimuth angle",
                     "standard_name": "solar_azimuth_angle",
                     "units": "degrees",
-                    "dtype": "<i4"
+                    "dtype": "<i4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1781,24 +1874,28 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": -180000000,
-                    "valid_max": 180000000
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci"
         },
         {
-            "short_name": "sza",
-            "target_path": "/conditions/geometry/sza",
+            "short_name": "sza_olci",
+            "target_path": "/conditions/geometry/olci/sza",
             "source_path": "tiepoints_olci.nc:SZA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "sun zenith angle",
                     "standard_name": "solar_zenith_angle",
                     "units": "degrees",
-                    "dtype": "<i4"
+                    "dtype": "<i4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1806,11 +1903,12 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": 0,
-                    "valid_max": 90000000
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci"
         },
         {
             "short_name": "vaa_olci",
@@ -1819,11 +1917,13 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "olci viewing incidence azimuth angle",
-                    "standard_name": "sensor_azimuth_angle",
                     "units": "degrees",
-                    "dtype": "<i4"
+                    "dtype": "<i4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1831,11 +1931,12 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": -180000000,
-                    "valid_max": 180000000
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci"
         },
         {
             "short_name": "vza_olci",
@@ -1844,11 +1945,13 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "olci viewing incidence zenith angle",
-                    "standard_name": "sensor_zenith_angle",
                     "units": "degrees",
-                    "dtype": "<i4"
+                    "dtype": "<i4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1856,107 +1959,118 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "valid_min": 0,
-                    "valid_max": 90000000
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci"
         },
         {
             "short_name": "vaa_slstr_n",
-            "target_path": "/conditions/geometry/slstr_n/vaa",
+            "target_path": "/conditions/geometry/slstr/nadir/vaa",
             "source_path": "tiepoints_slstr_n.nc:SLN_VAA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_nadir_tp",
                     "long_name": "slstr nadir viewing incidence azimuth angle",
                     "standard_name": "sensor_azimuth_angle",
                     "units": "degrees",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "slstr_n_tp"
+                    "slstr_nadir_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
+                    "fill_value": 9.969209968386869e+36,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_slstr_n"
         },
         {
             "short_name": "vza_slstr_n",
-            "target_path": "/conditions/geometry/slstr_n/vza",
+            "target_path": "/conditions/geometry/slstr/nadir/vza",
             "source_path": "tiepoints_slstr_n.nc:SLN_VZA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_nadir_tp",
                     "long_name": "slstr nadir viewing incidence zenith angle",
                     "standard_name": "sensor_zenith_angle",
                     "units": "degrees",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "slstr_n_tp"
+                    "slstr_nadir_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": 0.0,
-                    "valid_max": 90.0
+                    "fill_value": 9.969209968386869e+36,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_slstr_n"
         },
         {
             "short_name": "vaa_slstr_o",
-            "target_path": "/conditions/geometry/slstr_o/vaa",
+            "target_path": "/conditions/geometry/slstr/oblique/vaa",
             "source_path": "tiepoints_slstr_o.nc:SLO_VAA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_oblique_tp",
                     "long_name": "slstr oblique viewing incidence azimuth angle",
-                    "standard_name": "sensor_azimuth_angle",
                     "units": "degrees",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "slstr_o_tp"
+                    "slstr_oblique_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
+                    "fill_value": 9.969209968386869e+36,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_slstr_o"
         },
         {
             "short_name": "vza_slstr_o",
-            "target_path": "/conditions/geometry/slstr_o/vza",
+            "target_path": "/conditions/geometry/slstr/oblique/vza",
             "source_path": "tiepoints_slstr_o.nc:SLO_VZA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "slstr_oblique_tp",
                     "long_name": "slstr oblique viewing incidence zenith angle",
-                    "standard_name": "sensor_zenith_angle",
                     "units": "degrees",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "slstr_o_tp"
+                    "slstr_oblique_tp"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 999,
-                    "valid_min": 0.0,
-                    "valid_max": 90.0
+                    "fill_value": 9.969209968386869e+36,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_slstr_o"
         },
         {
             "short_name": "air_pressure",
@@ -1965,11 +2079,13 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "air pressure at mean sea level",
                     "standard_name": "air_pressure_at_sea_level",
                     "units": "hPa",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -1977,10 +2093,12 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": -1.0,
-                    "valid_min": 850.0,
-                    "valid_max": 1100.0
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max"
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci",
+            "is_optional": true
         },
         {
             "short_name": "ozone",
@@ -1989,11 +2107,11 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "total atmospheric columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "units": "kg.m-2",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2002,20 +2120,22 @@
                 "mask_and_scale": {
                     "fill_value": -1.0
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci",
+            "is_optional": true
         },
         {
             "short_name": "water_vapour",
-            "target_path": "/conditions/meteo/water_vapour",
+            "target_path": "/conditions/meteorology/water_vapour",
             "source_path": "tiepoints_meteo.nc:water_vapour",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dimensions": "olci_tp",
                     "long_name": "total atmospheric columnar water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "units": "g.cm-2",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "fill_value": -1.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -2024,7 +2144,9 @@
                 "mask_and_scale": {
                     "fill_value": -1.0
                 }
-            }
+            },
+            "coords_namespace": "geometry_olci",
+            "is_optional": true
         },
         {
             "source_path": "xfdumanifest.xml",
@@ -2054,6 +2176,160 @@
                 "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry_olci:latitude",
+            "source_path": "tiepoints_olci.nc:OLC_TP_lat",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "olci_tp"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "latitude (WGS-84)",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry_olci:longitude",
+            "source_path": "tiepoints_olci.nc:OLC_TP_lon",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "olci_tp"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "longitude (WGS-84)",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -2147483648,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry_slstr_n:latitude",
+            "source_path": "tiepoints_slstr_n.nc:SLN_TP_lat",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "slstr_nadir_tp"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude (WGS-84)",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry_slstr_n:longitude",
+            "source_path": "tiepoints_slstr_n.nc:SLN_TP_lon",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "slstr_nadir_tp"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude (WGS-84)",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry_slstr_o:latitude",
+            "source_path": "tiepoints_slstr_o.nc:SLO_TP_lat",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "slstr_oblique_tp"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude (WGS-84)",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry_slstr_o:longitude",
+            "source_path": "tiepoints_slstr_o.nc:SLO_TP_lon",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "slstr_oblique_tp"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude (WGS-84)",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36,
+                    "dtype": "<f8"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         }
     ],
@@ -2104,7 +2380,7 @@
             "product:type": "Text(S03SYNSDR)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+            "product:acquisition_type": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -2277,7 +2553,8 @@
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='SYN26']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='SYN26']/sentinel3:bandwidth)"
                 }
-            ]
+            ],
+            "mission": "Text(copernicus)"
         }
     },
     "other_metadata": {

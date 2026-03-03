@@ -128,7 +128,7 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 )
 def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
     data = run_cli_trigger(
-        TRIGGER_YAML_RELATIVE_FILLED[0], args, TRIGGER_YAML_RELATIVE_FILLED[1]
+        TRIGGER_YAML_RELATIVE_FILLED[0], args, TRIGGER_YAML_RELATIVE_FILLED[1],
     )
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"]).make_absolute(
         AnyPath.cast(TRIGGER_YAML_RELATIVE_FILLED[1]),
@@ -180,7 +180,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     print(r.exception)
     if r.exception is not None:
         traceback.print_exception(
-            type(r.exception), r.exception, r.exception.__traceback__
+            type(r.exception), r.exception, r.exception.__traceback__,
         )
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
@@ -192,7 +192,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     print(output_product)
     if used_output_dir is not None:
         output_product = AnyPath.cast(
-            data["io"]["output_products"][0]["path"]
+            data["io"]["output_products"][0]["path"],
         ).make_absolute(
             AnyPath.cast(used_output_dir),
         )
@@ -205,7 +205,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     output_product.rm(recursive=True)
     if used_output_dir is not None:
         outputs_product = AnyPath.cast(
-            data["io"]["output_products"][1]["path"]
+            data["io"]["output_products"][1]["path"],
         ).make_absolute(
             AnyPath.cast(used_output_dir),
         )
@@ -229,7 +229,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     ],
 )
 def test_cli_trigger_exception_missing_input(
-    TRIGGER_YAML_FILE_FILLED, args, match_output
+    TRIGGER_YAML_FILE_FILLED, args, match_output,
 ):
     runner = CliRunner()
     with mock.patch(
@@ -237,12 +237,12 @@ def test_cli_trigger_exception_missing_input(
     ) as mmand:
         mmand.return_value = ["in1", "in2"]
         r = runner.invoke(
-            EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED])
+            EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]),
         )
 
     if r.exception is not None:
         traceback.print_exception(
-            type(r.exception), r.exception, r.exception.__traceback__
+            type(r.exception), r.exception, r.exception.__traceback__,
         )
     print(match_output)
     print(r.exception)
@@ -259,11 +259,11 @@ def test_cli_trigger_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED):
 def cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, args, exit_code):
     runner = CliRunner()
     r = runner.invoke(
-        EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_ERROR_FILE_FILLED])
+        EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_ERROR_FILE_FILLED]),
     )
     if r.exception is not None:
         traceback.print_exception(
-            type(r.exception), r.exception, r.exception.__traceback__
+            type(r.exception), r.exception, r.exception.__traceback__,
         )
     print(r.exception)
     assert r.exception is not None
@@ -303,7 +303,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     # assert re.match(match_output, r.output) is not None, r.output
     if r.exception is not None:
         traceback.print_exception(
-            type(r.exception), r.exception, r.exception.__traceback__
+            type(r.exception), r.exception, r.exception.__traceback__,
         )
     assert r.exception is None
     assert r.exit_code == 0
@@ -324,6 +324,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     assert "measurements" in loaded_prod
     assert "quality" in loaded_prod
     assert loaded_prod["quality"].attrs["qc"]["global_status"] == "PASSED"
+    output_product.rm(recursive=True)
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()
@@ -358,7 +359,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
     print(r.exception)
     if r.exception is not None:
         traceback.print_exception(
-            type(r.exception), r.exception, r.exception.__traceback__
+            type(r.exception), r.exception, r.exception.__traceback__,
         )
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
@@ -403,7 +404,7 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
         ),
     ):
         runner.invoke(
-            EOCLITriggeringTrigger(), args=f"kafka {TRIGGER_YAML_FILE_FILLED}"
+            EOCLITriggeringTrigger(), args=f"kafka {TRIGGER_YAML_FILE_FILLED}",
         )
     assert start.call_count == 1
     assert send.call_count == 1
@@ -421,7 +422,7 @@ def test_kafka_consume(fake_kafka_consumer):
     with (
         mock.patch("aiokafka.AIOKafkaConsumer.start") as start,
         mock.patch(
-            "aiokafka.AIOKafkaConsumer.__aiter__", return_value=fake_kafka_consumer
+            "aiokafka.AIOKafkaConsumer.__aiter__", return_value=fake_kafka_consumer,
         ) as retrieve,
         mock.patch("aiokafka.AIOKafkaConsumer.stop") as stop,
         mock.patch("aiokafka.AIOKafkaConsumer._closed", return_value=True),
@@ -511,7 +512,7 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
                         "path": "output.zarr",
                         "store_type": "zarr",
                         "store_params": {},
-                    }
+                    },
                 ],
             },
             "logging": ["$EOPF_ROOT/logging/conf/default.json"],
@@ -543,7 +544,7 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
                     },
                 ],
                 "output_products": [
-                    {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                    {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 ],
             },
         },
@@ -591,7 +592,7 @@ def test_extract_payload(trigger_class, payload):
             == AnyPath.cast(input_product_data.get("path")).make_absolute()
         )
         assert product.store_params == parse_store_params(
-            input_product_data.get("store_params", {})
+            input_product_data.get("store_params", {}),
         )
 
     output_product_data = payload["io"].get("output_products")
@@ -639,10 +640,10 @@ def test_extract_payload(trigger_class, payload):
                             "id": "OLCI",
                             "path": ".product_path.SAFE",
                             "store_type": "safe",
-                        }
+                        },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                     ],
                 },
             },
@@ -664,10 +665,10 @@ def test_extract_payload(trigger_class, payload):
                             "id": "OLCI",
                             "path": ".product_path.SAFE",
                             "store_type": "safe",
-                        }
+                        },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                     ],
                 },
             },
@@ -689,10 +690,10 @@ def test_extract_payload(trigger_class, payload):
                             "id": "OLCI",
                             "path": ".product_path.SAFE",
                             "store_type": "safe",
-                        }
+                        },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                     ],
                 },
             },
@@ -715,10 +716,10 @@ def test_extract_payload(trigger_class, payload):
                             "id": "OLCI",
                             "path": ".product_path.SAFE",
                             "store_type": "safe",
-                        }
+                        },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                     ],
                 },
             },
@@ -741,10 +742,10 @@ def test_extract_payload(trigger_class, payload):
                             "id": "OLCI",
                             "path": ".product_path.SAFE",
                             "store_type": "safe",
-                        }
+                        },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "store_type": "zarr"}
+                        {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                     ],
                 },
             },

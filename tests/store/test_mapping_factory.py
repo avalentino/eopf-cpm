@@ -53,10 +53,8 @@ def test_init_dir_mappings():
 @pytest.mark.unit
 def test_init_none_mappings():
     """Test init with no mappings registered"""
-    expected_maps = set()
-    mf = EOPFMappingFactory(mapping_path=None)
-    mf_maps = mf.mapping_set
-    assert expected_maps == mf_maps
+    with pytest.raises(FileNotFoundError):
+        _ = EOPFMappingFactory(mapping_path=None)
 
 
 @pytest.mark.unit
@@ -73,7 +71,7 @@ def test_init_one_mapping():
 def test_register_non_existing_dir():
     """Test error is raised when trying to register an non existing dir"""
     dir_path = TEST_DATA_FOLDER / "DOES_NOT_EXIST"
-    mf = EOPFMappingFactory(mapping_path=None)
+    mf = EOPFMappingFactory()
     with pytest.raises(FileNotFoundError):
         mf._register_dir(dir_path)
 
@@ -82,7 +80,7 @@ def test_register_non_existing_dir():
 def test_register_non_existing_file():
     """Test error is raised when trying to register an non existing file"""
     file_path = TEST_DATA_FOLDER / "DOES_NOT_EXIST.json"
-    mf = EOPFMappingFactory(mapping_path=None)
+    mf = EOPFMappingFactory()
     with pytest.raises(FileNotFoundError):
         mf._register_file(file_path)
 
@@ -92,7 +90,7 @@ def test_register_empty_dir():
     """Test error is raised when trying to register an non existing dir"""
     with TemporaryDirectory() as empty_dir:
         empty_dir_path = AnyPath.cast(empty_dir)
-        mf = EOPFMappingFactory(mapping_path=None)
+        mf = EOPFMappingFactory()
         with pytest.raises(MappingRegistrationError):
             mf._register_dir(empty_dir_path)
 
@@ -101,7 +99,7 @@ def test_register_empty_dir():
 def test_register_map_with_no_recognition_section():
     """Test error is raised when trying to register a map without recognition section"""
     map_path = TEST_DATA_FOLDER / "map_without_recognition.json"
-    mf = EOPFMappingFactory(mapping_path=None)
+    mf = EOPFMappingFactory()
     with pytest.raises(MappingRegistrationError):
         mf._register_file(map_path)
 
@@ -110,7 +108,7 @@ def test_register_map_with_no_recognition_section():
 def test_register_map_with_no_recognition_methods():
     """Test error is raised when trying to register a map that does not have any recognition methods"""
     map_path = TEST_DATA_FOLDER / "map_without_recognition_methods.json"
-    mf = EOPFMappingFactory(mapping_path=None)
+    mf = EOPFMappingFactory()
     with pytest.raises(MappingRegistrationError):
         mf._register_file(map_path)
 

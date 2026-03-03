@@ -74,6 +74,7 @@ class EOFormatterFactory:
             from eopf.formatting.misc_formatters import Text, ToImageSize
             from eopf.formatting.xml_formatters import (
                 ToBands,
+                ToBandSets,
                 ToBoolInt,
                 ToDatetime,
                 ToDegradationFlags,
@@ -139,6 +140,7 @@ class EOFormatterFactory:
             self.register_formatter(TomissingElements)
             self.register_formatter(ToDegradationFlags)
             self.register_formatter(ToS02Adfs)
+            self.register_formatter(ToBandSets)
         else:
             # to implement another logic of importing formatters
             pass

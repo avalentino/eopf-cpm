@@ -15,8 +15,23 @@ It is providing features such as:
 - Processors triggering and workflows definition.
 
 
+**Welcome to the V3 version of CPM**
+
+
+
 Table of contents
 =================
+
+.. toctree::
+   :maxdepth: 1
+   :caption: V3
+
+   Roadmap <v3/roadmap>
+   Datatree migration guide <v3/migration_v3_product>
+   OpeningInfo migration guide <v3/opening_mode_migration>
+
+
+
 .. toctree::
    :maxdepth: 3
    :caption: For users
@@ -58,5 +73,9 @@ License
 -------
 
 EOPF CPM is available under the open source `Apache License`__.
+
+
+
+*CPM V3 — Building on standards. Designed for the future.*
 
 __ https://www.apache.org/licenses/LICENSE-2.0.html

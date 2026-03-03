@@ -156,6 +156,8 @@ Write your new product on disk (zarr format)
 
     # The first thing to do is importing the desired Store
     from eopf.store.datatree_store import EODataTreeStore
+    from pathlib import Path
+    import json
     import eopf.common.constants
     from eopf.common.file_utils import AnyPath
     from eopf.common.temp_utils import EOTemporaryFolder
@@ -173,6 +175,31 @@ Write your new product on disk (zarr format)
     st.write("new_zarr_product",new_eoproduct)
     # the store will be automatically closed as it is a context manager
     st.close()
+
+-  In case you want to deactivate/control the compression of the output data you can provide a compressor param:
+
+  .. jupyter-execute::
+
+       with EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT, compressor=None).open(
+        mode="w", compressor=None
+       ) as st:
+         # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product_uncomp.zarr
+         st["new_zarr_product_uncomp"] = new_eoproduct
+        # Path to the .zarray metadata file of the radiance variable
+       zarray_path = (
+         DIR_TO_WRITE_YOUR_PRODUCT
+          / "new_zarr_product_uncomp.zarr"
+          / "measurements"
+          / "image"
+          / "oa1_radiance"
+          / ".zarray"
+       )
+       # Load and display the metadata
+       with zarray_path.open() as f:
+          zarray_metadata = json.load(f)
+       zarray_metadata
+
+
 
 
 Open an existing product

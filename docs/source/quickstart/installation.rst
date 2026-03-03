@@ -314,7 +314,7 @@ To update eopf-cpm, type the following:
 
 
 Dependencies management
---------------
+---------------------------
 
 Starting with eopf-cpm version 3.0, the dependencies versions' are relaxed to allow more flexibility in the usage of
 eopf-cpm. Thus, dependencies specified under `pyproject.toml` are now only restricted to major version
@@ -331,6 +331,17 @@ For the users who require stability and all functionalities, the precise version
 Thus, depending on the package managers you are working with, you can use either requirements... or uv.
 This installation option is called the eopf-cpm **production version**.
 Some examples on how to use these files to install eopf-cpm are
+
+.. note::
+
+   As an alternative to pip, conda, or poetry, users may choose to use **uv** as a dependency
+   manager and installer. `uv <https://docs.astral.sh/uv/>`_ is a fast, modern Python package
+   manager that supports lock files and reproducible environments.
+   Using uv is entirely optional and does not change the supported installation workflows
+   described above; it is mainly provided for advanced users who are already familiar with it
+   or who want to rely on the provided ``uv.lock`` file for fully reproducible installations.
+
+
 presented below:
 
 .. code-block:: bash

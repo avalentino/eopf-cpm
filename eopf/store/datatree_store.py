@@ -353,7 +353,7 @@ class EODataTreeStore(EOAbstractDataTreeStore):
                 name = self.url.basename
             zarr_store = self.url.to_zarr_store()
             # ignore type : xarray doesn't know about zarr storage type
-            data_tree = xr.open_datatree(zarr_store, **self._xarray_read_kwargs)  # type: ignore[arg-type]
+            data_tree = xr.open_datatree(zarr_store, **self._xarray_read_kwargs)
             data_tree.name = name
             return data_tree
 

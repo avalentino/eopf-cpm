@@ -639,13 +639,18 @@ def is_serializable(obj: object, method: str = "pickle") -> bool:
 
 
 @contextmanager
-def change_working_dir(destination: AnyPath | str) -> Generator[None, Any, None]:
+def change_working_dir(destination: None | AnyPath | str) -> Generator[None, Any, None]:
     """
     Temporarily change the working directory if destination is local.
     Automatically returns to the previous directory afterward.
     """
+    if destination is None:
+        yield
+        return
     destination = AnyPath.cast(destination)
-    if destination.islocal():
+    if not destination.path:
+        yield
+    elif destination.islocal():
         prev_dir = os.getcwd()
         try:
             os.chdir(destination.path)

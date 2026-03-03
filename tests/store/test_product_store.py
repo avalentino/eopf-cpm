@@ -16,6 +16,7 @@ import os
 import os.path
 import shutil
 import tempfile
+import uuid
 from typing import Any, Type
 
 import numpy as np
@@ -818,7 +819,7 @@ def test_read_real_s3_not_found(
     [
         (
                 EODataTreeStore,
-                f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
+                f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/{str(uuid.uuid4())}",
                 S3_OUTPUT_CONFIG_REAL,
         ),
     ],
@@ -835,12 +836,14 @@ def test_write_real_s3(
     eop = in_store.load()
     in_store.close()
     out_path = AnyPath(w_path, **w_kwargs)
+    out_path.mkdir(exist_ok=True)
     out_store = w_store(out_path)
     out_store.open(mode="w")
     out_store.write("olci_zarr_test_cpy", eop)
     out_store.close()
     copied_olci_path = out_path / "olci_zarr_test_cpy.zarr"
     assert copied_olci_path.exists() is True
+    out_path.rm(recursive=True)
 
 # should be moved to product
 # @pytest.mark.need_files

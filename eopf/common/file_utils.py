@@ -22,7 +22,9 @@ file handling utilities
 import glob as gl
 import json
 import os
+import posixpath
 import re
+import warnings
 from collections.abc import Hashable
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
@@ -35,7 +37,7 @@ from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 
 from eopf.common.type_utils import zarr_v3
-from eopf.exceptions import JSONParsingError
+from eopf.exceptions import JSONParsingError, MissingConfigurationParameterError
 
 if TYPE_CHECKING:
     from eopf.common.types import ZarrStoreLike
@@ -150,7 +152,7 @@ class AnyPath:
                 from eopf import EOConfiguration
 
                 if (new_secret := EOConfiguration().resolve_secret(path)) is not None:
-                    credentials: dict[str, Any] = EOConfiguration().secrets(new_secret)
+                    credentials: dict[str, Any] = format_s3_cloud_config(EOConfiguration().secrets(new_secret))
                 else:
                     credentials = {}
                 # Merge credentials into kwargs
@@ -431,27 +433,34 @@ class AnyPath:
         """
         self._fs.rm(self._path, recursive=recursive)
 
-    def _join(self, *args: str) -> str:
+    def _join(self, *parts: str) -> str:
         """
-        Join the given arguments using the filesystem separator. Takes care of trailing separators
-        in the arguments.
+        Join the given arguments using the filesystem separator depending on whether the filesystem is local or remote.
 
-        :return: Joined path
+        Behaviour
+        ---------
+        As Fsspec is uniform in path handling and always using posix like we are using posixpath module
+
+
+        Parameters
+        -----------
+        *parts : str
+            Components to join. Empty are ignored
+
+        Returns
+        ---------
+        str : Joined path posix style
+
+        Raises
+        ------
+        RuntimeError if no parts are provided
         """
 
-        parts = [item for item in args if item]
-        if len(parts) == 0:
+        parts = tuple(p for p in parts if p)
+        if not parts:
             raise RuntimeError("No arguments to join")
-        output = parts[0]
-        sep = self.sep
-        for item in parts[1:]:
-            clean_item = item.strip("/")
-            if not clean_item:
-                continue
-            if not output.endswith(sep):
-                output += sep
-            output += clean_item
-        return output
+
+        return str(posixpath.join(*parts))
 
     @property
     def sep(self) -> str:
@@ -526,6 +535,7 @@ class AnyPath:
         if isinstance(other, str):
             out = self.copy()
             out._path = self._join(self._path, other)
+            out._original_url = self._join(self._original_url, other)
             return out
         return NotImplemented
 
@@ -853,3 +863,62 @@ def file_md5(file_path: AnyPath | str) -> str:
             md5_hash.update(byte_block)
 
     return md5_hash.hexdigest()
+
+
+def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
+    """
+    Validate and format the S3 cloud configuration
+    Parameters
+    ----------
+    s3_cloud :
+           key: <key>
+           secret: <secret>
+           client_kwargs:
+            endpoint_url: <url>
+            region_name: <region>
+    or deprecated:
+    s3_cloud :
+           key: <key>
+           secret: <secret>
+           endpoint_url: <url>
+           region_name: <region>
+
+    Returns
+    -------
+    Formatted S3 cloud configuration
+
+    Raises
+    ------
+    MissingConfigurationParameterError if missing a requested param for S3 filesystem creation
+    """
+    retval = s3_cloud.copy()
+
+    required_top_level = ["key", "secret"]
+    required_client_kwargs = ["endpoint_url", "region_name"]
+
+    missing = []
+
+    for key in required_top_level:
+        if key not in s3_cloud:
+            missing.append(f"s3_cloud.{key}")
+
+    client_kwargs = s3_cloud.get("client_kwargs")
+    if client_kwargs is None:
+        warnings.warn("endpoint_url and region_name should be provided in client_kwargs", DeprecationWarning)
+        retval["client_kwargs"] = {}
+        for key in required_client_kwargs:
+            if key not in s3_cloud:
+                missing.append(f"s3_cloud.{key}")
+            else:
+                retval["client_kwargs"][key] = s3_cloud[key]
+                retval.pop(key)
+    else:
+        for key in required_client_kwargs:
+            if key not in client_kwargs:
+                missing.append(f"s3_cloud.client_kwargs.{key}")
+
+    if missing:
+        raise MissingConfigurationParameterError(
+            "Missing required S3 configuration parameter(s): " + ", ".join(missing),
+        )
+    return retval

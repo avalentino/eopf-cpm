@@ -299,7 +299,7 @@ class EOADFSection(YamlAdapter):
         store_params = parse_store_params(raw_obj.store_params)
         return EOADFStoreParserResult(
             id=raw_obj.id,
-            path=AnyPath.cast(raw_obj.path, **store_params["storage_options"]),
+            path=raw_obj.path,  # Cast to AnyPath will be handled inside ADF directly
             store_params=store_params,
         )
 

@@ -21,6 +21,16 @@ The main necessary parameters are:
 The triggering module is related to the component that executes (in one way or another) the computing component.
 The base class :py:class:`~eopf.triggering.runner.EORunner` provides a method that parses a payload and executes the processing unit from the payload.
 
+.. warning::
+
+    All relative paths in the payload file will be resolved using the working directory.
+
+.. note::
+
+    If not provided in the 'eopf trigger local' command the working directory will be set to the payload file parent directory automatically.
+    Thus all relative path will be resolved using the payload directory.
+
+
 Payload definition
 ------------------
 
@@ -75,8 +85,10 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name : math # Name of the module
       alias : m # Optional, alias for example import numpy as "np"
       nested : true # Import all sub attributes/functions from the lib from module import "*"
+      # For example to load an external store with @EOStoreFactory.register_store("<name>") decorator
+      # Or an external accessor
     - name: empty_test_store
-      folder: ./tests/store # Optional, add this folder in sys.path to import
+      folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
     # Breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
@@ -188,15 +200,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
         path: output.zarr
         # Type can be filename or folder, in case of folder the product name depends on the triggering__use_default_filename EOConfiguration
         type: filename
-        # Opening mode should be one of : CREATE CREATE or UPDATE (not supported by all stores)
-        opening_mode: "CREATE"
+        # Opening mode should be one of : w,a,w- (See store supported list)
+        opening_mode: "w"
         # The store type to use
         store_type: zarr
         # Any access parameters
         store_params: {}
       - id: outputs_l1c
         path: "./finals_l1c/"
-        opening_mode: "CREATE"
+        opening_mode: "w"
         type: folder
         store_type: zarr
         store_params: {}
@@ -251,20 +263,20 @@ store_params:
       # or
       store_params:
       # storage options taken from env vars
-      - storage_options :
-        - key : $S3_KEY
+        storage_options :
+          key : $S3_KEY
           secret : $S3_SECRET
           client_kwargs :
-          - endpoint_url : $S3_URL
+            endpoint_url : $S3_URL
             region_name : $S3_REGION
       # or
       store_params:
       # storage options directly in the payload ( not recommended )
-      - storage_options :
-        - key : <key>
+        storage_options :
+          key : <key>
           secret : <secret>
           client_kwargs :
-          - endpoint_url : <url>
+            endpoint_url : <url>
             region_name : <region>
 
 
@@ -305,7 +317,7 @@ external_modules:
 breakpoints:
     (``optional``) Configure the breakpoint component :ref:`breakpoint-usage`
 
-    * **"activate_all"**: activate all breakpoints
+    * **"all"**: bool, activate all breakpoints, default to False
     * **"folder"**: folder to put the breakpoints
     * **"store_params"**: S3 options
     * **"ids"**: list of activated breakpoint ids
@@ -313,7 +325,7 @@ breakpoints:
 
 workflow:
     can be an item or a list of
-        * **"active"**: (optional) Allows to deactivate this step
+        * **"active"**: (optional) Allows to deactivate this step for testing other execution path
         * **"validate"**: (optional) Allows to deactivate the validation of this unit outputs
         * **"step"**: (information) Step number information, not used during processing
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**

@@ -850,7 +850,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
             return subpath
 
         subpath.mkdir()
-        for elem_path in self._tmp_download_dir.glob("/**/*"):
+        for elem_path in self._tmp_download_dir.glob("**/*"):
             # iterate over all downloaded products
             if elem_path.path.endswith("manifest.safe"):
                 # manifest will not be moved directly

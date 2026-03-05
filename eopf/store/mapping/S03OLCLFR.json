@@ -6,7 +6,8 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024
+        "columns": 1024,
+        "bands": 21
     },
     "data_mapping": [
         {
@@ -137,7 +138,7 @@
             }
         },
         {
-            "target_path": "coords:tie_point:pressure_level",
+            "target_path": "coords:geometry:pressure_level",
             "source_path": "tie_meteo.nc:reference_pressure_level",
             "accessor_id": "netcdf",
             "transform": {
@@ -146,13 +147,14 @@
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:tie_point:latitude",
+            "target_path": "coords:geometry:latitude",
             "source_path": "tie_geo_coordinates.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -187,7 +189,7 @@
             }
         },
         {
-            "target_path": "coords:tie_point:longitude",
+            "target_path": "coords:geometry:longitude",
             "source_path": "tie_geo_coordinates.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -432,9 +434,9 @@
                         128
                     ],
                     "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag tci_flag",
-                    "long_name": "OLCI terrestrial chlorophyll index quality flags",
+                    "long_name": "optical terrestrial chlorophyll index quality flags",
                     "dtype": "<u1",
-                    "flag_descriptions": "Soil flag bit 1\\tSoil flag bit 2\\tAngle flag bit 1\\tAngle flag bit 2\\tRadiometry flag\\tTCI flag"
+                    "flag_descriptions": "poor soil; good soil; fair geometry; good geometry; good radiometry; good tci"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {}
@@ -608,7 +610,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "observation (viewing) azimuth angle",
                     "dtype": "<i4",
                     "units": "degrees",
@@ -619,7 +621,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "oaa"
         },
         {
@@ -645,7 +647,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "observation (viewing) zenith angle",
                     "dtype": "<u4",
                     "units": "degrees",
@@ -656,7 +658,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "oza"
         },
         {
@@ -682,7 +684,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "sun azimuth angle",
                     "dtype": "<i4",
                     "units": "degrees",
@@ -693,7 +695,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "saa"
         },
         {
@@ -719,7 +721,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "sun zenith angle",
                     "dtype": "<u4",
                     "units": "degrees",
@@ -730,7 +732,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "sza"
         },
         {
@@ -749,7 +751,6 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "coordinates": "latitude longitude",
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                     "standard_name": "altitude",
                     "dtype": "<i2",
@@ -762,7 +763,7 @@
             }
         },
         {
-            "target_path": "coords:tie_point:wind_vector",
+            "target_path": "coords:geometry:wind_vector",
             "source_path": "tie_meteo.nc:wind_vectors",
             "accessor_id": "netcdf-dimension",
             "transform": {
@@ -770,8 +771,8 @@
                     "wind_vector"
                 ],
                 "attributes": {
-                    "long_name": "dimensions of horizontal wind vector",
-                    "dtype": "<i8"
+                    "long_name": "x and y dimensions of horizontal wind velocity vector",
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -811,7 +812,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "pressure_level tp_latitude tp_longitude",
+                    "coordinates": "pressure_level latitude longitude",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dtype": "<f4",
@@ -822,7 +823,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "temperature_profile",
             "is_optional": true
         },
@@ -861,7 +862,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "wind_vector tp_latitude tp_longitude",
+                    "coordinates": "wind_vector latitude longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dtype": "<f4",
                     "units": "m.s-1",
@@ -871,7 +872,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "horizontal_wind",
             "is_optional": true
         },
@@ -896,7 +897,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
                     "dtype": "<f4",
@@ -907,7 +908,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "humidity",
             "is_optional": true
         },
@@ -932,7 +933,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
                     "dtype": "<f4",
@@ -943,7 +944,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "sea_level_pressure",
             "is_optional": true
         },
@@ -968,7 +969,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "total column water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "dtype": "<f4",
@@ -979,7 +980,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "total_columnar_water_vapour",
             "is_optional": true
         },
@@ -1004,7 +1005,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
@@ -1015,7 +1016,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "total_ozone",
             "is_optional": true
         },
@@ -1029,7 +1030,7 @@
                 ],
                 "attributes": {
                     "long_name": "spectral bands",
-                    "dtype": "<i8"
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1044,7 +1045,7 @@
                 ],
                 "attributes": {
                     "long_name": "spectral bands",
-                    "dtype": "<i8"
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1140,11 +1141,11 @@
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
                     "dtype": "<f4",
-                    "fill_value": NaN
+                    "fill_value": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": NaN
+                    "fill_value": 0
                 }
             },
             "short_name": "relative_spectral_covariance"

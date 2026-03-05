@@ -209,6 +209,11 @@
     "nb_files": 14650,
     "conversion_time": 0
   },
+  "S01SWVRAW": {
+    "zarr_size": 179394625,
+    "nb_files": 456,
+    "conversion_time": 13.452507734298706
+  },
   "S01SIWGRH": {
     "zarr_size": 680000000,
     "nb_files": 805,
@@ -251,7 +256,7 @@
   },
   "S01SEWRAW": {
     "zarr_size": 578031635,
-    "nb_files": 763,
+    "nb_files": 2710,
     "conversion_time": 0
   },
   "S01SIWGRD": {

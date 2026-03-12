@@ -170,21 +170,24 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
         ref_dict_dict = json.load(ref_file)
         product_ref_dict = ref_dict_dict.get(product_name)
 
+    actual_perfs = {
+        product_name: {"zarr_size": zarr_size, "nb_files": nb_files, "conversion_time": conversion_time},
+    }
+
     # Check if product has a ref size
     if product_ref_dict is None:
-        product_ref_dict = {
-            product_name: {"zarr_size": zarr_size, "nb_files": nb_files, "conversion_time": conversion_time},
-        }
+
         raise ValueError(
             "Missing product ref performances json (located here: eopf-cpm/tests/data/integration/"
-            f"ref_performances.json). Add the following: {product_ref_dict}",
+            f"ref_performances.json). Add the following: {actual_perfs}",
         )
 
     ref_size = product_ref_dict["zarr_size"]
     # Check if new product size is less than 110% of original size
     if not zarr_size < ref_size * 1.1:
         raise ValueError(
-            f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size " f"is {zarr_size/1e6}MB.",
+            f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size "
+            f"is {zarr_size/1e6}MB. Full performances dictionnary is: {actual_perfs}.",
         )
 
     ref_nb_files = product_ref_dict["nb_files"]
@@ -192,7 +195,7 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
     if not nb_files < ref_nb_files * 1.1:
         raise ValueError(
             f"Number of sub-files changed too much. Previous file had {ref_nb_files} sub-files, "
-            f"new file has {nb_files} files.",
+            f"new file has {nb_files} files. Full performances dictionnary is: {actual_perfs}",
         )
 
     ref_conversion_time = product_ref_dict["conversion_time"]
@@ -200,12 +203,9 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
     if not conversion_time < ref_conversion_time * 1.1 + 5:
         raise ValueError(
             f"Conversion time is longer than before. It previously took {ref_conversion_time} "
-            f"seconds, it now takes {conversion_time} seconds.",
+            f"seconds, it now takes {conversion_time} seconds. Full performances dictionnary "
+            f"is: {actual_perfs}",
         )
-
-    # raise RuntimeError(  # tmp workaround to print perfs in CI, to be removed
-    #     f"Product: {product_name}\n" f"Size: {zarr_size}\n" f"Files: {nb_files}\n" f"Time: {conversion_time}\n",
-    # )
 
 
 @pytest.mark.integration

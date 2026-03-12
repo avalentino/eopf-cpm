@@ -146,15 +146,15 @@ unit-tests:
 
 integration-tests-s1:
   stage: test
-#  only:  # todo: un-comment before merging
-#    - schedules
+  only:
+    - schedules
   before_script:
     - pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
     - pip install .[tests] .[notebook]
-#  needs:
-#    - unit-tests
-#  dependencies:
-#    - unit-tests
+  needs:
+    - unit-tests
+  dependencies:
+    - unit-tests
   script:
 #    - >-
 #      python tests/data_retrieval.py S1
@@ -172,15 +172,15 @@ integration-tests-s1:
 
 integration-tests-s2:
   stage: test
-#  only:  # todo: un-comment before merging
-#    - schedules
+  only:
+    - schedules
   before_script:
     - pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
     - pip install .[tests] .[notebook]
-#  needs:
-#    - unit-tests
-#  dependencies:
-#    - unit-tests
+  needs:
+    - unit-tests
+  dependencies:
+    - unit-tests
   script:
 #    - >-
 #      python tests/data_retrieval.py S2
@@ -198,14 +198,14 @@ integration-tests-s2:
 
 integration-tests-s3:
   stage: test
-#  only:  # todo: un-comment before merging
-#    - schedules
+  only:
+   - schedules
   before_script:
     - pip install .[tests] .[notebook]
-#  needs:
-#    - unit-tests
-#  dependencies:
-#    - unit-tests
+  needs:
+    - unit-tests
+  dependencies:
+    - unit-tests
   script:
 #    - >-
 #      python tests/data_retrieval.py S3

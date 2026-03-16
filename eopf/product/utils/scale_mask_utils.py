@@ -18,6 +18,7 @@ scale_mask_utils.py
 utilities for mask and scale on eoproducts
 
 """
+
 from typing import Any, Optional
 
 import dask.array as da

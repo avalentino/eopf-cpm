@@ -17,6 +17,7 @@ log.py
 
 overall logging setup management
 """
+
 import logging
 import re
 from json import load

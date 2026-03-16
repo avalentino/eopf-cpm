@@ -66,7 +66,7 @@ MANDATORY_STAC_ATTR = (
 # STAC CONSTANTS
 STAC_ITEM_SCHEMA = "stac_item_schema_v1.1.0.json"
 MANDATORY_STAC_EXTENSIONS = ["eopf-stac-extension"]
-KEYWORD_TO_EXTENSION = {"eopf": "eopf-stac-extension"}
+KEYWORD_TO_EXTENSION = {"eopf": "eopf-stac-extension", "proj": "projection"}
 
 ################################
 #  Generic functions

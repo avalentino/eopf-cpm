@@ -21,6 +21,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "tornado >= 6.5.5", #deps-sec CVE-2026-31958
     "pydantic >=2.5.0",
     "numcodecs == 0.15.1", # asgard
     "Jinja2 ==3.1.6",
@@ -105,7 +106,7 @@ typing = [
     "eopf[cluster-plugin]",
 ]
 formatter = [
-    "black ==25.1.0",
+    "black ==26.3.1",
     "isort ==6.0.1",
 ]
 security = [

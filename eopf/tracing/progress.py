@@ -18,6 +18,7 @@ progress.py
 progress bar implementation including dask one
 
 """
+
 from datetime import datetime
 from typing import Any, Callable, Optional
 

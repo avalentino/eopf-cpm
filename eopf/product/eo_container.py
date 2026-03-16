@@ -18,6 +18,7 @@ eo_container.py
 EOContainer implementation
 
 """
+
 import copy
 import warnings
 from pathlib import PurePosixPath

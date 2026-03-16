@@ -26,9 +26,7 @@ def test_cli(opts):
     r = runner.invoke(eopf_cli, args=opts)
     assert r.exit_code == 0
     print(r.output)
-    assert (
-        r.output
-        == f"""Usage: eopf [OPTIONS] COMMAND [ARGS]...
+    assert r.output == f"""Usage: eopf [OPTIONS] COMMAND [ARGS]...
 
   CPM Command line tools
 
@@ -48,4 +46,3 @@ Commands:
   validate        Validate a product
   web-server      Run web services to run EOTrigger with post payload
 """
-    )

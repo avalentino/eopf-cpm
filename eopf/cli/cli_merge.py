@@ -19,6 +19,7 @@ Merging CLI command implementation
 
 
 """
+
 from typing import Any
 
 import click

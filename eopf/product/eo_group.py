@@ -18,6 +18,7 @@ eo_group.py
 EOGroup implementation
 
 """
+
 import copy
 import pprint
 from collections.abc import MutableMapping

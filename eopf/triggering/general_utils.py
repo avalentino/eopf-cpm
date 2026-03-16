@@ -18,6 +18,7 @@ general_utils.py
 Utilities for triggering parsing
 
 """
+
 from typing import Any, Optional
 
 from eopf.common.file_utils import format_s3_cloud_config

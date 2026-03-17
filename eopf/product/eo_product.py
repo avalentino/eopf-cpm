@@ -18,6 +18,7 @@ eo_product.py
 EOProduct implementation
 
 """
+
 import copy
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType

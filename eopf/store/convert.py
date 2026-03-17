@@ -19,6 +19,7 @@ convert.py
 EOProduct format conversion function
 
 """
+
 import contextlib
 import logging
 import time

@@ -19,6 +19,7 @@ Overall singleton configuration implementation
 
 
 """
+
 import configparser
 import enum
 import json

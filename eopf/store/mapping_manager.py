@@ -679,7 +679,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         for var_description in data_mapping:
             # we expect formatter of entire description dicts to have only one key
             if len(var_description) == 1:
-                (k, v) = var_description.popitem()
+                k, v = var_description.popitem()
                 match = re.match(self.FORMATTER_PATTERN, k)
                 if not match:
                     # a var description should have multiple keys, however in the future it

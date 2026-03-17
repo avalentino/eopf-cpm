@@ -752,6 +752,19 @@ class AnyPath:
             return out
         return NotImplemented
 
+    def get_size(self) -> float:
+        if self.isfile():
+            return self.info()["size"]
+        else:
+            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
+
+    def get_number_of_files(self) -> int:
+        if self.isfile():
+            raise NotADirectoryError(
+                f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
+            )
+        return len(self.find())
+
 
 def load_json_file(json_path: Union[str, AnyPath]) -> Any:
     """

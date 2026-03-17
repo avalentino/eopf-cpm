@@ -6,7 +6,10 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024
+        "columns": 1024,
+        "latitude": 10080,
+        "longitude": 10080,
+        "vertices": 10080
     },
     "data_mapping": [
         {

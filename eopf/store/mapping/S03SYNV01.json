@@ -5,9 +5,9 @@
         "processing_version": "2026"
     },
     "chunk_sizes": {
-        "latitude": 2048,
-        "longitude": 2048,
-        "vertices": 2
+        "latitude": 10080,
+        "longitude": 10080,
+        "vertices": 10080
     },
     "data_mapping": [
         {

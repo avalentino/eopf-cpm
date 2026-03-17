@@ -7,7 +7,7 @@
     "chunk_sizes": {
         "latitude": 10080,
         "longitude": 10080,
-        "vertices": 1024
+        "vertices": 10080
     },
     "data_mapping": [
         {

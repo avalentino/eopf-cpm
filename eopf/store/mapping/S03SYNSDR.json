@@ -9,7 +9,10 @@
         "columns": 1024,
         "slstr_nadir_tp": 1024,
         "slstr_oblique_tp": 1024,
-        "olci_tp": 1024
+        "olci_tp": 1024,
+        "latitude": 10080,
+        "longitude": 10080,
+        "vertices": 10080
     },
     "data_mapping": [
         {

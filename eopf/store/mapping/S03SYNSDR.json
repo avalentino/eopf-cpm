@@ -125,7 +125,7 @@
             }
         },
         {
-            "short_name": "sdr_oa01",
+            "short_name": "oa01_sdr",
             "target_path": "/measurements/olci/oa01_sdr",
             "source_path": "Syn_Oa01_reflectance.nc:SDR_Oa01",
             "accessor_id": "netcdf",
@@ -153,7 +153,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa02",
+            "short_name": "oa02_sdr",
             "target_path": "/measurements/olci/oa02_sdr",
             "source_path": "Syn_Oa02_reflectance.nc:SDR_Oa02",
             "accessor_id": "netcdf",
@@ -181,7 +181,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa03",
+            "short_name": "oa03_sdr",
             "target_path": "/measurements/olci/oa03_sdr",
             "source_path": "Syn_Oa03_reflectance.nc:SDR_Oa03",
             "accessor_id": "netcdf",
@@ -209,7 +209,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa04",
+            "short_name": "oa04_sdr",
             "target_path": "/measurements/olci/oa04_sdr",
             "source_path": "Syn_Oa04_reflectance.nc:SDR_Oa04",
             "accessor_id": "netcdf",
@@ -237,7 +237,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa05",
+            "short_name": "oa05_sdr",
             "target_path": "/measurements/olci/oa05_sdr",
             "source_path": "Syn_Oa05_reflectance.nc:SDR_Oa05",
             "accessor_id": "netcdf",
@@ -265,7 +265,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa06",
+            "short_name": "oa06_sdr",
             "target_path": "/measurements/olci/oa06_sdr",
             "source_path": "Syn_Oa06_reflectance.nc:SDR_Oa06",
             "accessor_id": "netcdf",
@@ -293,7 +293,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa07",
+            "short_name": "oa07_sdr",
             "target_path": "/measurements/olci/oa07_sdr",
             "source_path": "Syn_Oa07_reflectance.nc:SDR_Oa07",
             "accessor_id": "netcdf",
@@ -321,7 +321,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa08",
+            "short_name": "oa08_sdr",
             "target_path": "/measurements/olci/oa08_sdr",
             "source_path": "Syn_Oa08_reflectance.nc:SDR_Oa08",
             "accessor_id": "netcdf",
@@ -349,7 +349,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa09",
+            "short_name": "oa09_sdr",
             "target_path": "/measurements/olci/oa09_sdr",
             "source_path": "Syn_Oa09_reflectance.nc:SDR_Oa09",
             "accessor_id": "netcdf",
@@ -377,7 +377,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa10",
+            "short_name": "oa10_sdr",
             "target_path": "/measurements/olci/oa10_sdr",
             "source_path": "Syn_Oa10_reflectance.nc:SDR_Oa10",
             "accessor_id": "netcdf",
@@ -405,7 +405,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa11",
+            "short_name": "oa11_sdr",
             "target_path": "/measurements/olci/oa11_sdr",
             "source_path": "Syn_Oa11_reflectance.nc:SDR_Oa11",
             "accessor_id": "netcdf",
@@ -433,7 +433,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa12",
+            "short_name": "oa12_sdr",
             "target_path": "/measurements/olci/oa12_sdr",
             "source_path": "Syn_Oa12_reflectance.nc:SDR_Oa12",
             "accessor_id": "netcdf",
@@ -461,7 +461,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa16",
+            "short_name": "oa16_sdr",
             "target_path": "/measurements/olci/oa16_sdr",
             "source_path": "Syn_Oa16_reflectance.nc:SDR_Oa16",
             "accessor_id": "netcdf",
@@ -489,7 +489,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa17",
+            "short_name": "oa17_sdr",
             "target_path": "/measurements/olci/oa17_sdr",
             "source_path": "Syn_Oa17_reflectance.nc:SDR_Oa17",
             "accessor_id": "netcdf",
@@ -517,7 +517,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa18",
+            "short_name": "oa18_sdr",
             "target_path": "/measurements/olci/oa18_sdr",
             "source_path": "Syn_Oa18_reflectance.nc:SDR_Oa18",
             "accessor_id": "netcdf",
@@ -545,7 +545,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_oa21",
+            "short_name": "oa21_sdr",
             "target_path": "/measurements/olci/oa21_sdr",
             "source_path": "Syn_Oa21_reflectance.nc:SDR_Oa21",
             "accessor_id": "netcdf",
@@ -573,7 +573,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s1_nadir",
+            "short_name": "s1_sdr_nadir",
             "target_path": "/measurements/slstr/nadir/s1_sdr",
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N",
             "accessor_id": "netcdf",
@@ -601,7 +601,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s2_nadir",
+            "short_name": "s2_sdr_nadir",
             "target_path": "/measurements/slstr/nadir/s2_sdr",
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N",
             "accessor_id": "netcdf",
@@ -629,7 +629,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s3_nadir",
+            "short_name": "s3_sdr_nadir",
             "target_path": "/measurements/slstr/nadir/s3_sdr",
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N",
             "accessor_id": "netcdf",
@@ -657,7 +657,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s5_nadir",
+            "short_name": "s5_sdr_nadir",
             "target_path": "/measurements/slstr/nadir/s5_sdr",
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N",
             "accessor_id": "netcdf",
@@ -685,7 +685,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s6_nadir",
+            "short_name": "s6_sdr_nadir",
             "target_path": "/measurements/slstr/nadir/s6_sdr",
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N",
             "accessor_id": "netcdf",
@@ -713,7 +713,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s1_oblique",
+            "short_name": "s1_sdr_oblique",
             "target_path": "/measurements/slstr/oblique/s1_sdr",
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O",
             "accessor_id": "netcdf",
@@ -741,7 +741,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s2_oblique",
+            "short_name": "s2_sdr_oblique",
             "target_path": "/measurements/slstr/oblique/s2_sdr",
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O",
             "accessor_id": "netcdf",
@@ -769,7 +769,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s3_oblique",
+            "short_name": "s3_sdr_oblique",
             "target_path": "/measurements/slstr/oblique/s3_sdr",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O",
             "accessor_id": "netcdf",
@@ -797,7 +797,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s5_oblique",
+            "short_name": "s5_sdr_oblique",
             "target_path": "/measurements/slstr/oblique/s5_sdr",
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O",
             "accessor_id": "netcdf",
@@ -825,7 +825,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "sdr_s6_oblique",
+            "short_name": "s6_sdr_oblique",
             "target_path": "/measurements/slstr/oblique/s6_sdr",
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O",
             "accessor_id": "netcdf",

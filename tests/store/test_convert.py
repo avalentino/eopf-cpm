@@ -15,7 +15,7 @@
 import os
 
 import pytest
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf import EOSafeStore, EOZarrStore, convert
 from eopf.common.constants import OpeningMode
@@ -33,7 +33,7 @@ from tests.data_retrieval import (
 @pytest.mark.parametrize(
     "input_path, glob_pattern",
     [
-        (lazy_fixture("S3_OL_1"), "S03OLCERR*"),
+        (lf("S3_OL_1"), "S03OLCERR*"),
     ],
 )
 def test_convert(
@@ -73,7 +73,7 @@ def test_convert_s3(
 @pytest.mark.parametrize(
     "input_path",
     [
-        (lazy_fixture("S3_OL_1")),
+        (lf("S3_OL_1")),
     ],
 )
 def test_create_already_exists(

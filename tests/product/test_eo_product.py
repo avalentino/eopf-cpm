@@ -26,7 +26,7 @@ import pytest
 import xarray
 from dask.array import Array
 from lxml import etree
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 from xarray.core.datatree import DataTree
 
 from eopf.common.constants import (
@@ -806,29 +806,29 @@ def indexable_geo_eoproduct():
     "container, region, reference",
     [
         # Region
-        (lazy_fixture("indexable_eoproduct"), (0, 0, 10, 10), None),
-        (lazy_fixture("indexable_eoproduct"), (3, 3, 10, 17), None),
+        (lf("indexable_eoproduct"), (0, 0, 10, 10), None),
+        (lf("indexable_eoproduct"), (3, 3, 10, 17), None),
         (
-            lazy_fixture("indexable_eoproduct"),
+            lf("indexable_eoproduct"),
             (3, 1, 10, 17),
             "/measurements/image/01",
         ),
-        (lazy_fixture("indexable_eoproduct"), (3, 1, 10, 17), "/measurements/image/01"),
+        (lf("indexable_eoproduct"), (3, 1, 10, 17), "/measurements/image/01"),
         (
-            lazy_fixture("indexable_eoproduct"),
+            lf("indexable_eoproduct"),
             (3, 1, 10, 17),
             None,
         ),
         # GeoRegion
-        (lazy_fixture("indexable_geo_eoproduct"), (12, 12, 3, 3), None),
+        (lf("indexable_geo_eoproduct"), (12, 12, 3, 3), None),
         (
-            lazy_fixture("indexable_geo_eoproduct"),
+            lf("indexable_geo_eoproduct"),
             (12, 12, 3, 3),
             "/measurements/image/01",
         ),
-        (lazy_fixture("indexable_geo_eoproduct"), (12, 12, 3, 3), "/measurements/image/01"),
+        (lf("indexable_geo_eoproduct"), (12, 12, 3, 3), "/measurements/image/01"),
         (
-            lazy_fixture("indexable_geo_eoproduct"),
+            lf("indexable_geo_eoproduct"),
             (12, 12, 3, 3),
             None,
         ),
@@ -864,7 +864,7 @@ def test_subset(
 @pytest.mark.parametrize(
     "input_data, region",
     [
-        (lazy_fixture("S3_OL_1_ZARR"), (2420, 2314, 110, 128)),
+        (lf("S3_OL_1_ZARR"), (2420, 2314, 110, 128)),
     ],
 )
 def test_subset_product(input_data, region):
@@ -892,7 +892,7 @@ def S3_VARIABLES():
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "input_data, geo_region, variables",
-    [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
+    [(lf("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), lf("S3_VARIABLES"))],
 )
 def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore
@@ -1098,10 +1098,10 @@ def test_from_datatree():
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
     [
-        #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
+        #    (lf("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (
-            lazy_fixture("S03MWRL0__MAPPING"),
+            lf("S03MWRL0__MAPPING"),
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],

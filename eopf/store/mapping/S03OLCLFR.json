@@ -10,7 +10,6 @@
         "wind_vector": 2,
         "bands": 21,
         "pressure_level": 25
-
     },
     "data_mapping": [
         {

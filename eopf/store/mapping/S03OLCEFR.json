@@ -210,7 +210,7 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "nanoseconds since 2000-01-01 00:00:00",
+                    "units": "microseconds since 2000-01-01 00:00:00",
                     "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -491,7 +491,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -525,7 +525,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -559,7 +559,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -593,7 +593,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -627,7 +627,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -661,7 +661,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -695,7 +695,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -729,7 +729,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -763,7 +763,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -797,7 +797,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -831,7 +831,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -865,7 +865,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -899,7 +899,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -933,7 +933,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -967,7 +967,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1001,7 +1001,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1035,7 +1035,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1069,7 +1069,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1103,7 +1103,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1137,7 +1137,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1171,7 +1171,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1206,7 +1206,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1241,7 +1241,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1276,7 +1276,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1311,7 +1311,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1346,7 +1346,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1381,7 +1381,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1416,7 +1416,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1451,7 +1451,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1486,7 +1486,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1521,7 +1521,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1556,7 +1556,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1591,7 +1591,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1626,7 +1626,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1661,7 +1661,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1696,7 +1696,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1731,7 +1731,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1766,7 +1766,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1801,7 +1801,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1836,7 +1836,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1871,7 +1871,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -1906,7 +1906,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2014,7 +2014,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2048,7 +2048,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2082,7 +2082,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2116,7 +2116,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2150,7 +2150,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2184,7 +2184,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2218,7 +2218,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2252,7 +2252,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2286,7 +2286,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2320,7 +2320,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2354,7 +2354,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2388,7 +2388,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2422,7 +2422,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2456,7 +2456,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2490,7 +2490,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2524,7 +2524,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2558,7 +2558,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2592,7 +2592,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2626,7 +2626,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2660,7 +2660,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2694,7 +2694,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2728,7 +2728,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2762,7 +2762,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2796,7 +2796,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2826,7 +2826,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2864,7 +2864,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2898,7 +2898,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2932,7 +2932,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -2966,7 +2966,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3000,7 +3000,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3034,7 +3034,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3068,7 +3068,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3102,7 +3102,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3136,7 +3136,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3170,7 +3170,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3200,7 +3200,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3238,7 +3238,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3272,7 +3272,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3306,7 +3306,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3340,7 +3340,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3374,7 +3374,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -3408,7 +3408,7 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",

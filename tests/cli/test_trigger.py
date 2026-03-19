@@ -297,6 +297,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         assert "measurements" in loaded_prod
         assert "quality" in loaded_prod
         assert loaded_prod["quality"].attrs["qc"]["global_status"] == "PASSED"
+    output_product.rm(recursive=True)
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()

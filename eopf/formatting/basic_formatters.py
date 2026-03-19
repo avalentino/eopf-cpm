@@ -18,6 +18,7 @@ basic_formatters.py
 basic formatter : float etc
 
 """
+
 from ast import literal_eval
 from typing import Any, List, Union
 
@@ -183,7 +184,13 @@ class ToBool(EOAbstractSingleValueFormatter):
             When formatting can not be carried out
         """
         try:
-            return bool(xpath_input)
+            value = str(xpath_input).lower()
+            if value in ("0", "false", "off"):
+                return False
+            elif value in ("1", "true", "on"):
+                return True
+            else:
+                return bool(xpath_input)
         except Exception as e:
             raise FormattingError(f"{e}") from e
 

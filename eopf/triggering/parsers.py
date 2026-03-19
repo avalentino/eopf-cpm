@@ -19,6 +19,7 @@ parsers for all
 
 
 """
+
 import importlib
 import os
 from contextlib import nullcontext
@@ -155,7 +156,6 @@ class EnvVarsSection:
 
 @dataclass
 class ExternalModulesSection:
-
     external_modules: Optional[list[EOExternalModuleImportParserResult]] = field(default_factory=list)
 
 
@@ -303,14 +303,13 @@ class EOADFSection(YamlAdapter):
         store_params = parse_store_params(raw_obj.store_params)
         return EOADFStoreParserResult(
             id=raw_obj.id,
-            path=AnyPath.cast(raw_obj.path, **store_params["storage_options"]),
+            path=raw_obj.path,  # Cast to AnyPath will be handled inside ADF directly
             store_params=store_params,
         )
 
 
 @dataclass
 class EOIOSection(YamlAdapter):
-
     io: EOIOParserResult
 
     KEY = "io"
@@ -336,7 +335,6 @@ class LoggingFilesSection:
 
 @dataclass
 class QualityControlSection:
-
     eoqc: Optional[EOQCTriggeringConf] = None
 
 

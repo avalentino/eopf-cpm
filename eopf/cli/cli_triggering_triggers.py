@@ -19,6 +19,7 @@ Triggering CLI command implementation
 
 
 """
+
 import importlib
 import json
 import sys
@@ -208,15 +209,21 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
             ["yaml-data-file"],
             type=click.Path(exists=True, file_okay=True, dir_okay=False),
         ),
+        click.Option(["--working-dir"], type=click.Path(), help="Working directory to use"),
     ]
-    help = "Trigger a specific EOProcessingUnit locally from the given json data"
+    help = (
+        "Trigger a specific EOProcessingUnit locally from the given json data\n\n"
+        "If working dir is not provided the working directory will be set to the YAML_DATA_FILE.parent.\n"
+        "Thus all relative path in the YAML_DATA_FILE will be resolved using the working dir.\n"
+    )
 
     @staticmethod
-    def callback_function(yaml_data_file: str, *args: Any, **kwargs: Any) -> Any:
+    def callback_function(yaml_data_file: str, working_dir: None | str, *args: Any, **kwargs: Any) -> Any:
         """Run the EOTrigger.run with the json data
 
         Parameters
         ----------
+        working_dir : optional working dirr
         yaml_data_file: dict
             json data used as payload
         """
@@ -227,7 +234,7 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
         exit_code = 0
         runner = EORunner()
         try:
-            runner.run_from_file(yaml_data_file)
+            runner.run_from_file(yaml_data_file, working_dir=working_dir)
         except ExceptionWithExitCode as err:
             logger.error(f"Error running {yaml_data_file} : {err}")
             exit_code = err.exit_code

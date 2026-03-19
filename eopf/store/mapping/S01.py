@@ -846,12 +846,10 @@ class S01SL0_SafePreprocess(EOPreprocess):
         logger.info(f"Pre-processing START of S01 L0 product {url.path}")
 
         # make sure we have the product locally
-        self._tmp_download_dir = url.get()
         if not url.islocal():
-            logger.info(f"Downloading {url.path} to {self._tmp_download_dir.path}")
             # download the product locally if stored remote
             self._tmp_download_dir = url.get(recursive=True)
-            logger.info("Downloading finished")
+            logger.info(f"Downloaded {url.path} to {self._tmp_download_dir.path}")
         else:
             self._tmp_download_dir = url
 
@@ -865,7 +863,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
             return subpath
 
         subpath.mkdir()
-        for elem_path in self._tmp_download_dir.glob("/**/*"):
+        for elem_path in self._tmp_download_dir.glob("**/*"):
             # iterate over all downloaded products
             if elem_path.path.endswith("manifest.safe"):
                 # manifest will not be moved directly

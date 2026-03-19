@@ -26,6 +26,7 @@ git checkout --track origin/feat/my_feature_name
 ./scripts/cpm_attrs_to_json.py
 diff -U2 tmp/main tmp/feat
 """
+
 import json
 import pathlib
 import sys

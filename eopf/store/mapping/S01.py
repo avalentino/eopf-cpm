@@ -676,7 +676,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     burst_info["lines_per_burst"] * (burst_idx + 1),
                 )
                 stop = datetime.datetime.strptime(
-                    first_azimuth_time_burst, "%Y-%m-%dT%H:%M:%S.%f"
+                    first_azimuth_time_burst,
+                    "%Y-%m-%dT%H:%M:%S.%f",
                 ) + datetime.timedelta(seconds=burst_info["lines_per_burst"] * burst_info["azimuth_time_interval"])
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,

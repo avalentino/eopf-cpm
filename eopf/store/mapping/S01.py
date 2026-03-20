@@ -123,7 +123,7 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
         start=additional_info["product_first_line_utc_time"],
         end=additional_info["product_last_line_utc_time"],
         periods=additional_info["number_of_lines"],
-    )
+    ).astype("<M8[ns]")
     pixel = np.arange(0, additional_info["number_of_samples"], dtype=int)
     line = np.arange(0, additional_info["number_of_lines"], dtype=int)
     ground_range = np.linspace(

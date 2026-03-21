@@ -18,12 +18,13 @@ import tempfile
 import time
 import weakref
 from enum import Flag, auto
+from pathlib import Path
 from typing import Any, Sized
 
 import pytest
 
-from eopf import AnyPath
 from eopf.common import functions_utils
+from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import (
     AllowedMultiplicity,
     change_working_dir,
@@ -162,7 +163,6 @@ def slow_func(cluster_name: str, **kwargs: Any):
 
 
 class ClassWithWeakRef:
-
     def __init__(self):
         self.closed = False
         self._finalizer = weakref.finalize(self, self.close)
@@ -245,7 +245,7 @@ def test_verify_multiplicity_error(value: Sized, multiplicity: AllowedMultiplici
     ],
 )
 def test_change_working_dir(payload_file: str):
-    payload_dir = AnyPath.cast(payload_file).dirname()
+    payload_dir = Path(payload_file).parent
     print("dirname:")
     payload_dir.mkdir(exist_ok=True)
     os.path.dirname(payload_file)
@@ -253,6 +253,6 @@ def test_change_working_dir(payload_file: str):
     print(payload_file)
     print(payload_dir)
     working_dir = payload_dir
-    expected = working_dir.absolute.path
+    expected = working_dir.resolve()
     with change_working_dir(working_dir):
-        assert os.getcwd() == expected
+        assert Path(os.getcwd()) == expected

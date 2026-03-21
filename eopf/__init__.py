@@ -17,21 +17,19 @@
 __version__ = "3.0.0rc2"
 
 from eopf.common import OpeningMode
-from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
 from eopf.logging import EOLogging
 from eopf.store.convert import convert
-from eopf.store.datatree_safe import EODataTreeSafeStore
-from eopf.store.datatree_store import EODataTreeStore
+from eopf.store.reader_dispatcher import open_datatree
+from eopf.store.writer_dispatcher import write_datatree
 
 # More features to be imported and listed here
 __all__ = [
     "__version__",
-    "EODataTreeSafeStore",
-    "EODataTreeStore",
+    "open_datatree",
+    "write_datatree",
     "convert",
     "EOConfiguration",
     "EOLogging",
     "OpeningMode",
-    "AnyPath",
 ]

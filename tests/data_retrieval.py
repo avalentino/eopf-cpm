@@ -45,13 +45,11 @@ S3_CONFIG_REAL = dict(
     key=os.environ.get("S3_KEY"),
     secret=os.environ.get("S3_SECRET"),
     client_kwargs=dict(endpoint_url=os.environ.get("S3_URL"), region_name=os.environ.get("S3_REGION")),
-    s3_additional_kwargs={"StorageClass": "EXPRESS_ONEZONE"},
 )
 S3_OUTPUT_CONFIG_REAL = dict(
     key=os.environ.get("S3_OUTPUT_KEY"),
     secret=os.environ.get("S3_OUTPUT_SECRET"),
     client_kwargs=dict(endpoint_url=os.environ.get("S3_OUTPUT_URL"), region_name=os.environ.get("S3_OUTPUT_REGION")),
-    s3_additional_kwargs={"StorageClass": "EXPRESS_ONEZONE"},
 )
 
 

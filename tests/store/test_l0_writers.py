@@ -32,54 +32,54 @@ def s3_l0_datatree():
     # Root node with metadata
     # -------------------------------
     root = DataTree(
-        name="",)
-    root.attrs={
-            "granule": [1],
-            "stac_discovery": {
-                "properties": {
-                    "providers": [{"name": "CS"}, {"name": "CS"}],
-                    "sat:platform_international_designator": "S2B",
-                    "platform": "S2B",
-                    "created": "20241021",
-                    "eopf:data_take_id": 255,
-                    "processing:software": {"IPF-0": "6.14"},
-                },
-                "geometry": {"coordinates": "1 1 1 1"},
-                "id": "product_id",
+        name="",
+    )
+    root.attrs = {
+        "granule": [1],
+        "stac_discovery": {
+            "properties": {
+                "providers": [{"name": "CS"}, {"name": "CS"}],
+                "sat:platform_international_designator": "S2B",
+                "platform": "S2B",
+                "created": "20241021",
+                "eopf:data_take_id": 255,
+                "processing:software": {"IPF-0": "6.14"},
             },
-            "other_metadata": {
-                "hh_receive_channel_id": 1,
-                "hv_receive_channel_id": 1,
-                "vv_receive_channel_id": 1,
-                "packet_version": 1,
-                "packet_type": 1,
-                "header_flag": 1,
-                "application_process_identifer": 1,
-                "packet_category": 1,
-                "sequence_flag": 1,
-                "synchronisation_marker": 1,
-                "event_control_code": 1,
-                "test_mode": 1,
-                "vh_receive_channel_id": 1,
-                "instrument_configuration_id": 1,
-                "PRODUCT": {"properties": {"providers": [{"name": "CS"}, {"name": "CS"}]}},
-                "product_unit": {"type": "L1C"},
-                "absolute_pass_number": 128,
-                "ephemeris": {
-                    "start": {
-                        "UTC": "2021-08-08T01:01:01.888Z",
-                        "position": {"x": 1, "y": 1},
-                        "velocity": {"x": 1, "y": 1},
-                    },
-                    "stop": {
-                        "UTC": "2021-08-08T01:01:01.888Z",
-                        "position": {"x": 1, "y": 1},
-                        "velocity": {"x": 1, "y": 1},
-                    },
+            "geometry": {"coordinates": "1 1 1 1"},
+            "id": "product_id",
+        },
+        "other_metadata": {
+            "hh_receive_channel_id": 1,
+            "hv_receive_channel_id": 1,
+            "vv_receive_channel_id": 1,
+            "packet_version": 1,
+            "packet_type": 1,
+            "header_flag": 1,
+            "application_process_identifer": 1,
+            "packet_category": 1,
+            "sequence_flag": 1,
+            "synchronisation_marker": 1,
+            "event_control_code": 1,
+            "test_mode": 1,
+            "vh_receive_channel_id": 1,
+            "instrument_configuration_id": 1,
+            "PRODUCT": {"properties": {"providers": [{"name": "CS"}, {"name": "CS"}]}},
+            "product_unit": {"type": "L1C"},
+            "absolute_pass_number": 128,
+            "ephemeris": {
+                "start": {
+                    "UTC": "2021-08-08T01:01:01.888Z",
+                    "position": {"x": 1, "y": 1},
+                    "velocity": {"x": 1, "y": 1},
+                },
+                "stop": {
+                    "UTC": "2021-08-08T01:01:01.888Z",
+                    "position": {"x": 1, "y": 1},
+                    "velocity": {"x": 1, "y": 1},
                 },
             },
-        }
-    
+        },
+    }
 
     # -------------------------------
     # CONDITIONS GROUP
@@ -118,15 +118,16 @@ def s3_l0_datatree():
             "gps_time_days": ("packet_number", gps_time_days),
             "gps_time_seconds": ("packet_number", gps_time_seconds),
             "gps_time_microseconds": ("packet_number", gps_time_microseconds),
-        }
+        },
     )
 
     root["measurements/isp"] = isp
 
     return root
 
+
 @pytest.mark.unit
-def test_s3_l0_writers(OUTPUT_DIR,s3_l0_datatree):
+def test_s3_l0_writers(OUTPUT_DIR, s3_l0_datatree):
     L0Writers.S3L0Writer(s3_l0_datatree, os.path.join(OUTPUT_DIR, "S3_L0.SAFE"))
 
 
@@ -206,31 +207,25 @@ def s1_l0_tree_multi_pol():
     # ------------------------------------------------------------------
 
     for pol in ("hh", "hv", "vv", "vh"):
-        root[f"conditions/{pol}/packet_data_length_{pol}"] = DataArray(
-            np.full(1, 26, np.uint32)
-        )
+        root[f"conditions/{pol}/packet_data_length_{pol}"] = DataArray(np.full(1, 26, np.uint32))
 
-
-    #root["conditions/fep"] = DataArray(np.full((1, 144 // 8), 1, np.uint8))
+    # root["conditions/fep"] = DataArray(np.full((1, 144 // 8), 1, np.uint8))
 
     for pol in ("hh", "hv", "vv", "vh"):
-        root[f"conditions/{pol}/ssb_message"] = DataArray(
-            np.full((1, 6), 1, np.uint8)
-        )
+        root[f"conditions/{pol}/ssb_message"] = DataArray(np.full((1, 6), 1, np.uint8))
 
     # ------------------------------------------------------------------
     # MEASUREMENTS GROUP
     # ------------------------------------------------------------------
     ensure_group(root, "measurements")
-    #root["measurements/user_data"] = DataArray(np.full((1, 12), 1, np.uint8))
+    # root["measurements/user_data"] = DataArray(np.full((1, 12), 1, np.uint8))
 
     for pol in ("hh", "hv", "vv", "vh"):
-        root[f"measurements/user_data_{pol}"] = DataArray(
-            np.full((1, 10), 1, np.uint8)
-        )
+        root[f"measurements/user_data_{pol}"] = DataArray(np.full((1, 10), 1, np.uint8))
 
     return root
 
+
 @pytest.mark.unit
 def test_s1_l0_writers(OUTPUT_DIR, s1_l0_tree_multi_pol):
-   L0Writers.S1L0Writer(s1_l0_tree_multi_pol, os.path.join(OUTPUT_DIR, "S1_L0.SAFE"))
+    L0Writers.S1L0Writer(s1_l0_tree_multi_pol, os.path.join(OUTPUT_DIR, "S1_L0.SAFE"))

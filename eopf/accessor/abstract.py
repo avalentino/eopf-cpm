@@ -25,9 +25,7 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Type, Union
-
-from xarray import DataArray
+from typing import TYPE_CHECKING, Any, Optional, Type, Union
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -46,7 +44,7 @@ class AccessorStatus(enum.Enum):
     CLOSE = "close"
 
 
-class EOAccessor(MutableMapping[str, Any]):
+class EOAccessor(ABC):
     """Abstract accessor representation to access to a data
 
 
@@ -73,62 +71,6 @@ class EOAccessor(MutableMapping[str, Any]):
         self._logger = EOLogging().get_logger("eopf.accessor.abstract")
         self._chunk_sizes: Optional[Chunk] = None
 
-    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
-        return self[key]
-
-    def __del__(self) -> None:
-        if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
-            try:
-                self.close()
-            except AccessorNotOpenError:
-                # Caused by deletion caused by exceptions in the init issues.
-                self._status = AccessorStatus.CLOSE
-
-    def __delitem__(self, key: str) -> None:  # pragma: no cover
-        raise NotImplementedError()
-
-    def __iter__(self) -> Iterator[str]:
-        return self.iter("")
-
-    def __enter__(self) -> "EOAccessor":
-        return self
-
-    def __len__(self) -> int:
-        return 0
-
-    def __exit__(
-        self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
-    ) -> None:
-        if self._status != AccessorStatus.CLOSE:
-            try:
-                self.close()
-            except AccessorNotOpenError:
-                # Caused by deletion caused by exceptions in the init issues.
-                self._status = AccessorStatus.CLOSE
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Iterate over the given path
-
-        Parameters
-        ----------
-        path: str
-            path to the object to iterate over
-
-        Returns
-        -------
-        Iterator[str]
-            An iterator of the paths inside the given path
-
-        Raises
-        ------
-        AccessorNotOpenError
-            If the store is closed
-        """
-        yield from ()
-
     def open(
         self,
         mode: OpeningMode = "r",
@@ -152,6 +94,75 @@ class EOAccessor(MutableMapping[str, Any]):
         self._mode = mode
         self._chunk_sizes = chunk_sizes
         return self
+
+    @abstractmethod
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
+        """
+        Get the data
+        Parameters
+        ----------
+        key
+        kwargs
+
+        Returns
+        -------
+
+        """
+
+    @abstractmethod
+    def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
+        """
+        Write this data at this key entry
+        Parameters
+        ----------
+        key
+        value
+
+        Returns
+        -------
+
+        """
+
+    @abstractmethod
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+        """Update attrs in the store
+
+        Parameters
+        ----------
+        group_path: str
+            path of the object to write attributes
+        attrs: MutableMapping[str, Any], optional
+            dict like representation of attributes to write
+
+        Raises
+        ------
+        AccessorNotOpenError
+            If the store is closed
+        """
+
+    def __del__(self) -> None:
+        if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
+            try:
+                self.close()
+            except AccessorNotOpenError:
+                # Caused by deletion caused by exceptions in the init issues.
+                self._status = AccessorStatus.CLOSE
+
+    def __enter__(self) -> "EOAccessor":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        if self._status != AccessorStatus.CLOSE:
+            try:
+                self.close()
+            except AccessorNotOpenError:
+                # Caused by deletion caused by exceptions in the init issues.
+                self._status = AccessorStatus.CLOSE
 
     @classmethod
     def trim_params(cls, params: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -197,24 +208,6 @@ class EOAccessor(MutableMapping[str, Any]):
             raise AccessorNotOpenError("Accessor must be open before close it")
         self._status = AccessorStatus.CLOSE
 
-    def write(self) -> None:
-        """
-        Write non synchronized subgroups, variables to the accessor
-
-        the accessor must be opened to work
-
-        Parameters
-        ----------
-
-        Raises
-        ------
-        AccessorNotOpenError
-            Trying to write in a closed store
-
-        See Also
-        --------
-        """
-
     @property
     def status(self) -> AccessorStatus:
         """AccessorStatus: give the current status (open or close) of this accessor"""
@@ -234,73 +227,6 @@ class EOAccessor(MutableMapping[str, Any]):
         bool
         """
         return False
-
-    @abstractmethod
-    def is_group(self, path: str) -> bool:
-        """Check if the given path under root corresponding to a group representation
-
-        Parameters
-        ----------
-        path: str
-            path to check
-
-        Returns
-        -------
-        bool
-            it is a group representation or not
-
-        Raises
-        ------
-        AccessorNotOpenError
-            If the store is closed
-        """
-
-    @abstractmethod
-    def is_variable(self, path: str) -> bool:
-        """Check if the given path under root corresponding to a variable representation
-
-        Parameters
-        ----------
-        path: str
-            path to check
-
-        Returns
-        -------
-        bool
-            it is a variable representation or not
-
-        Raises
-        ------
-        AccessorNotOpenError
-            If the store is closed
-        """
-
-    @property
-    def is_readable(self) -> bool:
-        """bool: this store can be read or not"""
-        return True
-
-    @property
-    def is_listable(self) -> bool:
-        """bool: this store can be list or not"""
-        return True
-
-    @abstractmethod
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        """Update attrs in the store
-
-        Parameters
-        ----------
-        group_path: str
-            path of the object to write attributes
-        attrs: MutableMapping[str, Any], optional
-            dict like representation of attributes to write
-
-        Raises
-        ------
-        AccessorNotOpenError
-            If the store is closed
-        """
 
     def set_config(self, conf: dict[str, Any]) -> None:
         """
@@ -345,13 +271,8 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
 
     """
 
-    def __setitem__(self, k: str, v: Union["DataArray", "Dataset"]) -> None:
+    def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         raise NotImplementedError()
-
-    @property
-    def is_erasable(self) -> bool:
-        """bool: this store can be erase or not"""
-        return False
 
     def open(
         self,

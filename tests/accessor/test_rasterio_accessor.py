@@ -29,14 +29,8 @@ from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor, EORasterIOAcce
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
-    AccessorInvalidRequestError,
     AccessorNotOpenError,
     MissingArgumentError,
-)
-from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
 )
 
 
@@ -62,43 +56,28 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
         )
 
         with open_accessor(raster, mode="r", **params):
-            value = raster[""]
+            value = raster.get_data("")
             print(value)
             assert isinstance(value, DataArray)
-            assert sum([1 for _ in raster]) == len(raster)
             assert np.array_equal(value, data_val)
 
             assert np.array_equal(value, data_val)
-            assert raster.is_variable("value")
-            assert not raster.is_group("value")
 
-            assert raster.is_group("coordinates")
-            assert not raster.is_variable("coordinates")
+            assert np.array_equal(raster.get_data("coordinates")["a"], coord_a)
+            assert np.array_equal(raster.get_data("coordinates/a"), coord_a)
 
-            assert np.array_equal(raster["coordinates"]["a"], coord_a)
-            assert np.array_equal(raster["coordinates/a"], coord_a)
-
-            assert np.array_equal(raster["coordinates"]["b"], coord_b)
-            assert np.array_equal(raster["coordinates/b"], coord_b)
-
-            assert len([i for i in raster.iter("coordinates")]) == 2
-            assert len([i for i in raster.iter("value")]) == 0
+            assert np.array_equal(raster.get_data("coordinates")["b"], coord_b)
+            assert np.array_equal(raster.get_data("coordinates/b"), coord_b)
 
             not_existing_key = "not_existing_key"
-            with pytest.raises(AccessorInvalidRequestError):
+            with pytest.raises(TypeError):
                 raster[not_existing_key]
-            assert not raster.is_group(not_existing_key)
-            assert not raster.is_variable(not_existing_key)
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
             with open_accessor(raster, mode="r", **params):
                 with pytest.raises(NotImplementedError):
-                    raster[""]
-                with pytest.raises(NotImplementedError):
-                    [i for i in raster.iter("")]
-                with pytest.raises(NotImplementedError):
-                    [i for i in raster.iter("not_implemeted")]
+                    raster.get_data("")
 
             with pytest.raises(AccessorNotOpenError):
                 raster.close()
@@ -122,17 +101,13 @@ def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, par
     with pytest.raises(MissingArgumentError):
         raster.open()
     with raster.open(mode="r", **params):
-        value = raster[""]
+        value = raster.get_data("")
         assert value.data.shape == shape
-        assert len(raster) == 0
+
         with pytest.raises(NotImplementedError):
-            raster[""] = DataArray()
+            raster.write_data("", DataArray())
         with pytest.raises(NotImplementedError):
             raster.write_attrs("", {})
-        assert not raster.is_group("")
-        assert not raster.is_group("truc")
-        assert not raster.is_variable("")
-        assert raster.is_variable("truc")
 
 
 @pytest.mark.unit
@@ -145,12 +120,12 @@ def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, par
         ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}, (32, 5490, 5490)),
     ],
 )
-def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: Any):
+def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: Any, s3_test_data, s3_config_real):
     file_pattern = AnyPath(
-        f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/rasterio/*.{format_file}",
-        **dict(S3_CONFIG_REAL),
+        f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/rasterio/*.{format_file}",
+        **dict(s3_config_real),
     )
-    print(S3_CONFIG_REAL)
+    print(s3_config_real)
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
     with pytest.raises(NotImplementedError):
@@ -158,17 +133,12 @@ def test_read_multi_rasters_s3(format_file: str, params: dict[str, Any], shape: 
     with pytest.raises(MissingArgumentError):
         raster.open()
     with raster.open(mode="r", **params):
-        value = raster[""]
+        value = raster.get_data("")
         assert value.data.shape == shape
-        assert len(raster) == 0
         with pytest.raises(NotImplementedError):
-            raster[""] = DataArray()
+            raster.write_data("", DataArray())
         with pytest.raises(NotImplementedError):
             raster.write_attrs("", {})
-        assert not raster.is_group("")
-        assert not raster.is_group("truc")
-        assert not raster.is_variable("")
-        assert raster.is_variable("truc")
 
 
 @pytest.mark.unit
@@ -200,44 +170,34 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
             },
         )
         with raster.open(mode="r", **params):
-            value = raster[""]
-            assert sum([1 for _ in raster]) == len(raster)
+            value = raster.get_data("")
             assert np.array_equal(value, data_val)
 
-            assert isinstance(raster["value"], DataArray)
+            assert isinstance(raster.get_data("value"), DataArray)
             assert np.array_equal(value, data_val)
-            assert raster.is_variable("value")
-            assert not raster.is_group("value")
 
-            assert isinstance(raster["coordinates"], Dataset)
-            assert raster.is_group("coordinates")
-            assert not raster.is_variable("coordinates")
+            assert isinstance(raster.get_data("coordinates"), Dataset)
 
-            assert isinstance(raster["coordinates"]["a"], DataArray)
-            assert np.array_equal(raster["coordinates"]["a"], coord_a)
-            assert np.array_equal(raster["coordinates/a"], coord_a)
+            assert isinstance(raster.get_data("coordinates")["a"], DataArray)
+            assert np.array_equal(raster.get_data("coordinates")["a"], coord_a)
+            assert np.array_equal(raster.get_data("coordinates/a"), coord_a)
 
-            assert isinstance(raster["coordinates"]["b"], DataArray)
-            assert np.array_equal(raster["coordinates"]["b"], coord_b)
-            assert np.array_equal(raster["coordinates/b"], coord_b)
-
-            assert len([i for i in raster.iter("coordinates")]) == 2
-            assert len([i for i in raster.iter("value")]) == 0
+            assert isinstance(raster.get_data("coordinates")["b"], DataArray)
+            assert np.array_equal(raster.get_data("coordinates")["b"], coord_b)
+            assert np.array_equal(raster.get_data("coordinates/b"), coord_b)
 
             not_existing_key = "not_existing_key"
-            with pytest.raises(AccessorInvalidRequestError):
+            with pytest.raises(TypeError):
                 raster[not_existing_key]
-            assert not raster.is_group(not_existing_key)
-            assert not raster.is_variable(not_existing_key)
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
             with raster.open(mode="r", **params):
                 with pytest.raises(NotImplementedError):
-                    raster[""]
-                with pytest.raises(NotImplementedError):
+                    raster.get_data("")
+                with pytest.raises(AttributeError):
                     [i for i in raster.iter("")]
-                with pytest.raises(NotImplementedError):
+                with pytest.raises(AttributeError):
                     [i for i in raster.iter("not_implemeted")]
 
             with pytest.raises(AccessorNotOpenError):

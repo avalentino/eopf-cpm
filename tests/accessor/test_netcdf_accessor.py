@@ -26,16 +26,11 @@ from eopf.accessor.netcdf_accessors import (
     EONetCDFDimensionAccessor,
     EONetCDFMetadataAccessor,
 )
-from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorInvalidRequestError,
     MissingArgumentError,
-)
-from tests.data_retrieval import (
-    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
 )
 
 """
@@ -84,12 +79,12 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
     netcdf_accessor.open()
 
     try:
-        accessors_attrs = netcdf_accessor[key].attrs
+        accessors_attrs = netcdf_accessor.get_data(key).attrs
         for k, v in attrs.items():
             assert k in accessors_attrs.keys()
             assert accessors_attrs[k] == v
 
-        val = netcdf_accessor[key].compute()
+        val = netcdf_accessor.get_data(key).compute()
         assert val[point[0], point[1]] == value
         assert EONetCDFAccessor.guess_can_read(
             os.path.join(
@@ -97,11 +92,6 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
                 "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
             ),
         )
-        assert len(netcdf_accessor) != 0
-        assert netcdf_accessor.is_group("")
-        assert not netcdf_accessor.is_variable("")
-        for g in netcdf_accessor:
-            assert isinstance(g, str)
     finally:
         netcdf_accessor.close()
 
@@ -137,37 +127,31 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
         ),
     ],
 )
-def test_netcdf_accessor_s3(key: str, point: Tuple, value: float, attrs: dict):
+def test_netcdf_accessor_s3(key: str, point: Tuple, value: float, attrs: dict, s3_test_data, s3_config_real):
     netcdf_accessor = EONetCDFAccessor(
         AnyPath(
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
-            f"/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-            **dict(S3_CONFIG_REAL),
+            f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
+            **dict(s3_config_real),
         ),
     )
 
     netcdf_accessor.open()
 
     try:
-        accessors_attrs = netcdf_accessor[key].attrs
+        accessors_attrs = netcdf_accessor.get_data(key).attrs
         for k, v in attrs.items():
             assert k in accessors_attrs.keys()
             assert accessors_attrs[k] == v
 
-        val = netcdf_accessor[key].compute()
+        val = netcdf_accessor.get_data(key).compute()
         assert val[point[0], point[1]] == value
         assert EONetCDFAccessor.guess_can_read(
             AnyPath(
-                f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
-                f"/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-                **dict(S3_CONFIG_REAL),
+                f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
+                **dict(s3_config_real),
             ),
         )
-        assert len(netcdf_accessor) != 0
-        assert netcdf_accessor.is_group("")
-        assert not netcdf_accessor.is_variable("")
-        for g in netcdf_accessor:
-            assert isinstance(g, str)
+
     finally:
         netcdf_accessor.close()
 
@@ -184,30 +168,12 @@ def test_netcdf_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         len(netcdf_accessor)
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.close()
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.is_group("")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.is_variable("")
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(TypeError):
         netcdf_accessor["x_an"] = DataArray()
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.write_attrs("/", {})
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(AttributeError):
         netcdf_accessor.iter("")
-
-
-@pytest.mark.unit
-def test_netcdf_accessor_write(OUTPUT_DIR):
-    netcdf_accessor = EONetCDFAccessor(
-        os.path.join(
-            OUTPUT_DIR,
-            "tmp_data.nc",
-        ),
-    )
-    netcdf_accessor.open(mode="w")
-    netcdf_accessor["x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
-    netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
-    del netcdf_accessor["x_an"]
 
 
 """
@@ -229,11 +195,12 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
     )
 
     netcdf_accessor.open()
-    val = netcdf_accessor[key].compute()
+    val = netcdf_accessor.get_data(key).compute()
 
     try:
         # Doesn't support register_requested_parameter
-        netcdf_accessor["truc"] = DataArray()
+        with pytest.raises(NotImplementedError):
+            netcdf_accessor.write_data("truc", DataArray())
         assert val[point] == value
         # see coment on the function
         assert not EONetCDFDimensionAccessor.guess_can_read(
@@ -242,12 +209,8 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
                 "S3B_SL_1_RBT____20230824T091058_cartesian_in.nc",
             ),
         )
-        assert len(netcdf_accessor) != 0
-        assert not netcdf_accessor.is_group("")
-        assert netcdf_accessor.is_variable("")
-        for g in netcdf_accessor:
-            assert isinstance(g, str)
-        with pytest.raises(KeyError):
+
+        with pytest.raises(TypeError):
             netcdf_accessor["machin"]
     finally:
         netcdf_accessor.close()
@@ -264,21 +227,19 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
     # Not supported, should raise an error ?
     with pytest.raises(NotImplementedError):
         netcdf_accessor.open(mode="w")
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(TypeError):
         len(netcdf_accessor)
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(TypeError):
         netcdf_accessor["x_an"]
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.close()
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.is_group("")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.is_variable("")
+
     # no effect
-    netcdf_accessor["x_an"] = DataArray()
+    with pytest.raises(NotImplementedError):
+        netcdf_accessor.write_data("x_an", DataArray())
     with pytest.raises(NotImplementedError):
         netcdf_accessor.write_attrs("/", {})
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(TypeError):
         for g in netcdf_accessor:
             assert isinstance(g, str)
 
@@ -311,18 +272,13 @@ def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, v
     netcdf_accessor = EONetCDFDAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER))
 
     netcdf_accessor.open(mapping=mapping)
-    val = netcdf_accessor[""]
+    val = netcdf_accessor.get_data("")
     assert isinstance(val, DataArray)
     try:
         for g in val.attrs.keys():
             assert values[g] == val.attrs[g]
         # see coment on the function
         assert not EONetCDFDAttrAccessor.guess_can_read(os.path.join(EMBEDED_TEST_DATA_FOLDER))
-        assert len(netcdf_accessor) != 0
-        assert netcdf_accessor.is_group("")
-        assert not netcdf_accessor.is_variable("")
-        for g in netcdf_accessor:
-            assert isinstance(g, str)
 
     finally:
         netcdf_accessor.close()
@@ -340,18 +296,20 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         netcdf_accessor.open()
     # Not implemented, should raise exception ?
     netcdf_accessor.open(mode="w")
-    netcdf_accessor["truc"] = DataArray()
-    netcdf_accessor.write_attrs("truc", {})
+    with pytest.raises(NotImplementedError):
+        netcdf_accessor.write_data("truc", DataArray())
+    with pytest.raises(NotImplementedError):
+        netcdf_accessor.write_attrs("truc", {})
     with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor["x_an"]
+        netcdf_accessor.get_data("x_an")
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.close()
     with pytest.raises(AccessorNotOpenError):
-        for g in netcdf_accessor[""]:
+        for g in netcdf_accessor.get_data(""):
             assert isinstance(g, str)
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(TypeError):
         len(netcdf_accessor)
-    with pytest.raises(AccessorNotOpenError):
+    with pytest.raises(AttributeError):
         netcdf_accessor.iter("")
 
 
@@ -379,7 +337,7 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
     )
 
     netcdf_accessor.open()
-    val = netcdf_accessor[key].compute()
+    val = netcdf_accessor.get_data(key).compute()
 
     try:
         print("valoute")
@@ -393,14 +351,7 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
                 "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
             ),
         )
-        assert len(netcdf_accessor) != 0
-        assert netcdf_accessor.is_group("")
-        assert not netcdf_accessor.is_variable("")
-        for g in netcdf_accessor:
-            assert isinstance(g, str)
-        for g in netcdf_accessor.iter(""):
-            assert isinstance(g, str)
-        with pytest.raises(KeyError):
+        with pytest.raises(TypeError):
             netcdf_accessor["machin"]
     finally:
         netcdf_accessor.close()
@@ -415,24 +366,13 @@ def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         ),
     )
     with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor["x_an"]
+        netcdf_accessor.get_data("x_an")
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.close()
     with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.is_group("")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.is_variable("")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor["x_an"] = DataArray()
+        netcdf_accessor.write_data("x_an", DataArray())
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.write_attrs("/", {})
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.iter("/")
-    with pytest.raises(AccessorNotOpenError):
-        for f in netcdf_accessor:
-            pass
-    with pytest.raises(AccessorNotOpenError):
-        len(netcdf_accessor)
     with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor = EONetCDFAccessorNCpy("s3:machin.nc")
         netcdf_accessor.open(mode="w")
@@ -447,12 +387,9 @@ def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
         ),
     )
     netcdf_accessor.open(mode="w")
-    netcdf_accessor["x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
-    netcdf_accessor["machin/x_an"] = DataArray(name="x_an", data=dask.array.zeros((500, 500)))
+    netcdf_accessor.write_data("x_an", DataArray(name="x_an", data=dask.array.zeros((500, 500))))
+    netcdf_accessor.write_data("machin/x_an", DataArray(name="x_an", data=dask.array.zeros((500, 500))))
     netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
-    del netcdf_accessor["x_an"]
-    with pytest.raises(AttributeError):
-        netcdf_accessor["x_an"] = ""
 
 
 @pytest.mark.unit
@@ -491,7 +428,7 @@ def test_netcdfMetadataAccessor(EMBEDED_TEST_DATA_FOLDER):
     }
 
     netcdf_accessor.open(mapping=mapping)
-    data = netcdf_accessor[""]
+    data = netcdf_accessor.get_data("")
     assert data is not None
     assert data.attrs
     assert data.attrs["processing_start_time"] == "2024-09-26T09:23:53.977516Z"

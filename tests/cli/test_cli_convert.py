@@ -34,7 +34,11 @@ def test_cli_convert(input_path, glob_pattern, OUTPUT_DIR):
     runner = CliRunner()
     output_sub_dir = os.path.join(OUTPUT_DIR, "cli_convert")
     AnyPath.cast(output_sub_dir).mkdir(exist_ok=True)
-    r = runner.invoke(EOCLIConvert(), args=" ".join([input_path, OUTPUT_DIR]))
+    r = runner.invoke(
+        EOCLIConvert(), args=" ".join(
+        [input_path, OUTPUT_DIR, "--target_format", "zarr", "--naming-strategy", "PRODUCT_ID"],
+        ),
+    )
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None

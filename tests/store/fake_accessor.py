@@ -13,10 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from eopf.accessor.accessor_factory import EOAccessorFactory
+from eopf.accessor.accessor_factory import EOAccessorRegistry
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 
 
-@EOAccessorFactory.register_accessor("gloubigoulba")
+@EOAccessorRegistry.register_accessor("gloubigoulba")
 class GloubiAccessor(EONetCDFAccessor):
     pass

@@ -21,12 +21,12 @@ dataclasses interfaces between parsers and runner
 """
 
 import enum
-from dataclasses import dataclass
-from typing import Any, List, Optional, Self, Type
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Optional, Self, Sequence
 
-from eopf import OpeningMode
-from eopf.common.file_utils import AnyPath
-from eopf.store import EOAbstractDataTreeStore
+from eopf.common.file_utils import is_local_path, local_url_to_path, make_absolute_path
+from eopf.common.functions_utils import AllowedMultiplicity
 
 
 class PathType(enum.Enum):
@@ -37,14 +37,18 @@ class PathType(enum.Enum):
 
 @dataclass
 class EOBreakPointParserResult:
+    """
+    Breakpoints descriptions
+    """
+
     ids: list[str]
     all: bool
-    store_params: dict[str, Any]
-    folder: Optional[AnyPath] = None
+    storage_options: dict[str, Any] = field(default_factory=dict)
+    folder: Optional[str] = None
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
-        if self.folder is not None:
-            self.folder = self.folder.make_absolute(reference)
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        if self.folder is not None and is_local_path(self.folder):
+            self.folder = str(make_absolute_path(local_url_to_path(self.folder), reference))
         return self
 
 
@@ -55,13 +59,13 @@ class EOExternalModuleImportParserResult:
     """
 
     name: str
-    nested: bool = False
+    star_import: bool = False
     alias: Optional[str] = None
-    folder: Optional[AnyPath] = None
+    folder: Optional[Path] = None
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
         if self.folder is not None:
-            self.folder = self.folder.make_absolute(reference)
+            self.folder = make_absolute_path(self.folder, reference)
         return self
 
 
@@ -72,16 +76,16 @@ class EOOutputProductParserResult:
     """
 
     id: str
-    store_class: Type[EOAbstractDataTreeStore]
-    path: AnyPath
-    type: PathType
-    opening_mode: OpeningMode
-    store_type: str
-    store_params: dict[str, Any]
+    path: str
+    path_type: PathType
     apply_eoqc: bool
+    engine: str | None = None
+    writer_params: dict[str, Any] = field(default_factory=dict)
+    reopen_params: dict[str, Any] | None = None
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
-        self.path = self.path.make_absolute(reference)
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        if self.path is not None and is_local_path(self.path):
+            self.path = str(make_absolute_path(local_url_to_path(self.path), reference))
         return self
 
 
@@ -92,25 +96,32 @@ class EOInputProductParserResult:
     """
 
     id: str
-    store_class: Type[EOAbstractDataTreeStore]
-    path: AnyPath
-    type: PathType
-    store_type: str
-    store_params: dict[str, Any]
+    path: str
+    path_type: PathType
+    engine: str | None
+    reader_params: dict[str, Any]
+    regex: str | None = None
+    multiplicity: AllowedMultiplicity | int | None = None
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
-        self.path = self.path.make_absolute(reference)
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        if self.path is not None and is_local_path(self.path):
+            self.path = str(make_absolute_path(local_url_to_path(self.path), reference))
         return self
 
 
 @dataclass
 class EOADFStoreParserResult:
-    id: str
-    path: AnyPath | str
-    store_params: dict[str, Any]
+    """
+    Adf description
+    """
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
-        self.path = self.path.make_absolute(reference) if isinstance(self.path, AnyPath) else self.path
+    id: str
+    path: str
+    adf_params: dict[str, Any]
+
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        if self.path is not None and is_local_path(self.path):
+            self.path = str(make_absolute_path(local_url_to_path(self.path), reference))
         return self
 
 
@@ -120,7 +131,7 @@ class EOIOParserResult:
     input_products: list[EOInputProductParserResult]
     adfs: list[EOADFStoreParserResult]
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
         for output in self.output_products:
             output.make_absolute(reference)
         for input_ in self.input_products:
@@ -132,15 +143,17 @@ class EOIOParserResult:
 
 @dataclass
 class EOQCTriggeringConf:
-    config_folders: List[AnyPath] | None = None
+    config_folders: Sequence[Path | str] | None = None
     parameters: dict[str, Any] | None = None
     update_attrs: bool = True
-    report_path: AnyPath | None = None
+    report_path: str | None = None
 
-    def make_absolute(self, reference: Optional[AnyPath] = None) -> Self:
-        if self.report_path is not None:
-            self.report_path = self.report_path.make_absolute(reference)
+    def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        if self.report_path is not None and is_local_path(self.report_path):
+            self.report_path = str(make_absolute_path(local_url_to_path(self.report_path), reference))
         if self.config_folders is not None:
+            resolver_config = []
             for f in self.config_folders:
-                f.make_absolute(reference)
+                resolver_config.append(make_absolute_path(f, reference))
+            self.config_folders = resolver_config
         return self

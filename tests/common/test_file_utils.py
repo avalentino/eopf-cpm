@@ -35,10 +35,6 @@ from eopf.common.file_utils import (
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from eopf.common.temp_utils import EOLocalTemporaryFolder
 from eopf.exceptions import MissingConfigurationParameterError
-from tests.data_retrieval import (
-    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-)
 
 SAMPLE_OL_1_EFR = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3.zip"
@@ -96,41 +92,68 @@ def test_file_exists(EMBEDED_TEST_DATA_FOLDER):
     assert not path_obj.exists()
 
 
-@pytest.mark.unit
-@pytest.mark.real_s3
 @pytest.mark.parametrize(
-    "url, result",
+    "suffix, result",
     [
-        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", True),
-        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_not_found.zip", False),
-        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", True),
+        ("olci_zarr_test.zip", True),
+        ("olci_zarr_test_not_found.zip", False),
+        ("olci_zarr_test.zarr", True),
     ],
     ids=["real_file", "fake_file", "real_dir"],
 )
-def test_file_exists_s3(url, result):
-    path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
+def test_file_exists_s3(
+    suffix: str,
+    result: bool,
+    s3_test_data: tuple[str | None, str],
+    s3_config_real: dict,
+):
+    protocol, base_path = s3_test_data
+
+    if suffix.endswith(".zip"):
+        url = f"zip::{protocol}://{base_path}/{suffix}"
+    else:
+        url = f"{protocol}://{base_path}/{suffix}"
+
+    path_obj = AnyPath(url, **s3_config_real)
     assert path_obj.exists() == result
 
 
 @pytest.mark.unit
 @pytest.mark.real_s3
 @pytest.mark.parametrize(
-    "url, result",
+    "suffix, is_zip, result",
     [
-        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", True),
-        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", True),
+        ("olci_zarr_test.zip", True, True),
+        ("olci_zarr_test.zarr", False, True),
     ],
     ids=["real_file", "real_dir"],
 )
-def test_any_path_get_s3(url, result):
+def test_any_path_get_s3(
+    suffix: str,
+    is_zip: bool,
+    result: bool,
+    s3_test_data: tuple[str | None, str],
+    s3_config_real: dict,
+) -> None:
+    protocol, base_path = s3_test_data
+
+    if protocol is None:
+        raise RuntimeError("S3_TEST_DATA_FOLDER must include a protocol")
+
+    url = f"zip::{protocol}://{base_path}/{suffix}" if is_zip else f"{protocol}://{base_path}/{suffix}"
+
     EOLocalTemporaryFolder.clear(gc_collect=True)
-    path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
+    path_obj = AnyPath(url, **s3_config_real)
     local_path = path_obj.get(recursive=True)
-    assert local_path.exists() == result
+
+    assert local_path.exists() is result
+
     local_tmp: AnyPath = EOLocalTemporaryFolder().get()
     local_tmp.rm(recursive=True)
+
     with pytest.raises(RuntimeError):
-        local_path = path_obj.get(recursive=True)
+        path_obj.get(recursive=True)
+
     EOLocalTemporaryFolder.clear(gc_collect=True)
 
 
@@ -160,7 +183,7 @@ def test_any_path_local(EMBEDED_TEST_DATA_FOLDER, prefix, path, exists, isfile, 
     assert path_obj.isdir() == isdir
     assert len(path_obj) == size
     assert path_obj.sep == "/"
-    assert path_obj.iscompressed() == iscompressed
+    assert path_obj.is_archive_candidate() == iscompressed
     assert path_obj.protocol == protocol
 
     ls_out = path_obj.ls()
@@ -537,19 +560,21 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
     ],
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_zip"],
 )
-def test_any_path_remote(path, auto_zip, exists, isfile, isdir, size, iscompressed, protocol):
+def test_any_path_remote(
+    path, auto_zip, exists, isfile, isdir, size, iscompressed, protocol, s3_test_data, s3_config_real,
+):
     """
     Unit test for AnyPath wrapper functions
     """
 
-    full_path = os.path.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", path)
-    path_obj = AnyPath(full_path, auto_open_archives=auto_zip, **S3_CONFIG_REAL)
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", path)
+    path_obj = AnyPath(full_path, auto_open_archives=auto_zip, **s3_config_real)
     assert path_obj.exists() == exists
     assert path_obj.isfile() == isfile
     assert path_obj.isdir() == isdir
     assert len(path_obj) == size
     assert path_obj.sep == "/"
-    assert path_obj.iscompressed() == iscompressed
+    assert path_obj.is_archive_candidate() == iscompressed
     assert path_obj.protocol == protocol
 
     ls_out = path_obj.ls()
@@ -560,13 +585,13 @@ def test_any_path_remote(path, auto_zip, exists, isfile, isdir, size, iscompress
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_any_path_glob_remote():
+def test_any_path_glob_remote(s3_test_data, s3_config_real):
     """
     Unit test for AnyPath.glob() on remote filesystem
     """
 
-    full_path = os.path.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR)
-    path_obj = AnyPath(full_path, **S3_CONFIG_REAL)
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", SAMPLE_OL_1_EFR)
+    path_obj = AnyPath(full_path, **s3_config_real)
 
     results = path_obj.glob("Oa12_*.nc")
     assert len(results) == 2
@@ -861,25 +886,41 @@ def test_any_path_info(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.unit
 @pytest.mark.real_s3
 @pytest.mark.parametrize(
-    "path, options, protocols",
+    "raw_path, use_real_s3_options, protocols",
     [
-        ("foo/bar/file.txt", {}, ["local"]),
-        ("s3://bucket/data", {}, ["s3"]),
-        ("s3:bucket/data", {}, ["s3"]),
-        ("EMBEDED_TEST_DATA_FOLDER/OLCI_COG_light.zip", {}, ["zip", "local"]),
-        (osp.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
-        (osp.join(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", SAMPLE_OL_1_EFR), S3_CONFIG_REAL, ["zip", "s3"]),
+        ("foo/bar/file.txt", False, ["local"]),
+        ("s3://bucket/data", False, ["s3"]),
+        ("s3:bucket/data", False, ["s3"]),
+        ("EMBEDED_TEST_DATA_FOLDER/OLCI_COG_light.zip", False, ["zip", "local"]),
+        ("S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR, True, ["zip", "s3"]),
+        ("zip::S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR, True, ["zip", "s3"]),
     ],
     ids=["file", "s3", "s3_short", "zip", "zip_s3", "zip::s3"],
 )
-def test_any_path_protocol_list(path, options, protocols, EMBEDED_TEST_DATA_FOLDER):
+def test_any_path_protocol_list(
+    raw_path: str,
+    use_real_s3_options: bool,
+    protocols: list[str],
+    EMBEDED_TEST_DATA_FOLDER: str,
+    s3_test_data: tuple[str | None, str],
+    s3_config_real: dict,
+) -> None:
     """
     Unit test for AnyPath.protocol_list()
     """
+    protocol, base_path = s3_test_data
 
-    clean_path = path.replace("EMBEDED_TEST_DATA_FOLDER", EMBEDED_TEST_DATA_FOLDER)
+    clean_path = raw_path.replace("EMBEDED_TEST_DATA_FOLDER", EMBEDED_TEST_DATA_FOLDER)
 
-    path_obj = AnyPath(clean_path, **options)
+    if "S3_TEST_DATA_FOLDER" in clean_path:
+        if protocol is None:
+            raise RuntimeError("S3_TEST_DATA_FOLDER must include a protocol")
+        clean_path = clean_path.replace(
+            "S3_TEST_DATA_FOLDER",
+            f"{protocol}://{base_path}",
+        )
+
+    path_obj = AnyPath(clean_path, **(s3_config_real if use_real_s3_options else {}))
 
     assert path_obj.protocol_list() == protocols
 

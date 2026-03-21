@@ -26,13 +26,13 @@ git checkout --track origin/feat/my_feature_name
 ./scripts/cpm_attrs_to_json.py
 diff -U2 tmp/main tmp/feat
 """
+
 import json
 import pathlib
 import sys
 
-import numpy as np
-
 import eopf.store.datatree_safe
+import numpy as np
 
 
 # https://stackoverflow.com/a/49677241
@@ -74,11 +74,10 @@ for path in DIR_CPM_INPUT.glob("s*/S*.S*"):  # s0[1-3]/S[1-3]*.S{AFE,EN3}
     if not valid(path):
         continue  # skip zip archives
     print(f"Loading '{path}' EOSafeStore attributes metadata")
-    eops = eopf.store.datatree_safe.EODataTreeSafeStore(str(path)).load(metadata_only=True)
+    eops = eopf.store.datatree_safe.EODataTreeSafeReader(str(path)).load(metadata_only=True)
     file = destination.joinpath(f"{path.stem}.json")
     with open(file, "tw", encoding="utf-8") as fp:
         # indent + sort_keys allow to compare files
         json.dump(eops.attrs, fp, indent=1, sort_keys=True, cls=NumpyEncoder)
-
 
 print("Done, you can now compare with: diff -U2 tmp/main tmp/feat")

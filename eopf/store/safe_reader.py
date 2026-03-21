@@ -20,37 +20,32 @@ EOSafeStore implementation
 """
 
 import copy
-import importlib
 import os
-from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
+from pathlib import Path
 from re import match
 from typing import (
     Any,
     Callable,
     Dict,
     Hashable,
-    Iterator,
-    List,
     Optional,
-    Sequence,
     Tuple,
     Union,
 )
 
 from xarray import DataArray, Dataset, DataTree
 
-from eopf import EOLogging, OpeningMode
-from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPRODUCT_CATEGORY,
     NO_PATH_MATCH,
-    get_product_kind,
 )
-from eopf.common.dtree_utils import NONE_Array, is_None_Array
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import deep_merge_dicts
+from eopf.common.xarray_utils import NONE_Array, is_None_Array
 from eopf.exceptions import InvalidProductError
 
 # Warning : do not remove this is the factory registry mechanism
@@ -62,12 +57,12 @@ from eopf.exceptions.errors import (
     EOVariableAssignCoordsError,
     MappingDefinitionError,
     MappingMissingError,
-    StoreInvalidMode,
     StoreLoadFailure,
     StoreOpenFailure,
     StoreReadFailure,
 )
 from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
+from eopf.logging.log import EOLogging
 from eopf.product.utils.dtree_transformers_utils import (
     transformation_apply_spacing,
     transformation_astype,
@@ -82,9 +77,16 @@ from eopf.product.utils.dtree_transformers_utils import (
     transformation_sub_array,
     transformation_transpose,
 )
-from eopf.store.abstract import EOAbstractDataTreeStore
+from eopf.store.abstract import EOReader
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
-from eopf.store.store_factory import EOStoreFactory
+from eopf.store.reader_registry import EOReaderRegistry
+from eopf.store.safe_reader_helpers import (
+    EODataTreeSafeFinalize,
+    EODataTreeSafeInit,
+    get_finalize_function,
+    get_init_function,
+    load_external_accessors,
+)
 
 TARGET_PATH_SEPARATOR = ":"
 EO_PATH_SEPARATOR = "/"
@@ -100,170 +102,8 @@ ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
 DICT_PATH_DELIMITER = "/"
 
 
-class EODataTreeSafeInit(ABC):
-    """
-    Init class abstract to fill the init_function section in the mappings
-
-    .. code-block:: JSON
-      :emphasize-lines: 6,7,8
-
-        {
-                "recognition": {
-                    "filename_pattern": "test_product.SEN3",
-                    "product_type": "new_product_type"
-                },
-                "init_function": {
-                    "module" : "tests.store.fake_init_function",
-                    "class" : "default_init_function"
-                },
-                "finalize_function": {
-                    "module" : "tests.store.fake_init_function",
-                    "function" : "default_finalize_function"
-                },
-                "data_mapping": [
-                    ]
-        }
-
-    """
-
-    @abstractmethod
-    def init_product(
-        self,
-        url: AnyPath,
-        name: str,
-        attrs: Dict[str, Any],
-        product_type: str,
-        processing_version: str,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        """
-
-        Parameters
-        ----------
-        url : AnyPath, path to the product on disc
-        name : name of the product
-        attrs : attribute dict loaded from the attr section in the mapping
-        product_type : product type
-        processing_version : processing version
-        mapping : Optional[dict[str, Any]] origin mapping
-        mapping_manager : EOPFMappingManager
-        eop_kwargs : other kwargs passed to the load call in eop_kwargs
-
-        Returns
-        -------
-        A datatree
-        """
-
-    @abstractmethod
-    def init_container(
-        self,
-        url: AnyPath,
-        name: str,
-        attrs: Dict[str, Any],
-        product_type: str,
-        processing_version: str,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        """
-
-        Parameters
-        ----------
-        url : AnyPath, path to the product on disc
-        name : name of the product
-        attrs : attribute dict loaded from the attr section in the mapping
-        product_type : product type
-        processing_version : processing version
-        mapping : Optional[dict[str, Any]] origin mapping
-        mapping_manager : EOPFMappingManager
-        eop_kwargs : other kwargs passed to the load call in eop_kwargs
-
-        Returns
-        -------
-        An DataTree
-        """
-
-
-class EODataTreeSafeFinalize(ABC):
-    """
-    Finalize class abstract to fill the finalize_function section in the mappings
-
-    .. code-block:: JSON
-      :emphasize-lines: 10,11,12
-
-        {
-                "recognition": {
-                    "filename_pattern": "test_product.SEN3",
-                    "product_type": "new_product_type"
-                },
-                "init_function": {
-                    "module" : "tests.store.fake_init_function",
-                    "class" : "default_init_function"
-                },
-                "finalize_function": {
-                    "module" : "tests.store.fake_init_function",
-                    "function" : "default_finalize_function"
-                },
-                "data_mapping": {
-                }
-        }
-
-    """
-
-    @abstractmethod
-    def finalize_product(
-        self,
-        eop: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        """
-
-        Parameters
-        ----------
-        eop: DataTree input eoproduct to finalize
-        url : AnyPath, path to the product on disc
-        mapping : Optional[dict[str, Any]] origin mapping
-        mapping_manager : EOPFMappingManager
-        eop_kwargs : other kwargs passed to the load call in eop_kwargs
-
-        Returns
-        -------
-        DataTree
-        """
-
-    @abstractmethod
-    def finalize_container(
-        self,
-        container: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        """
-
-        Parameters
-        ----------
-        container: EOContainer input EOContainer to finalize
-        url : AnyPath, path to the product on disc
-        mapping : Optional[dict[str, Any]] origin mapping
-        mapping_manager : EOPFMappingManager
-        eop_kwargs : other kwargs passed to the load call in eop_kwargs
-
-        Returns
-        -------
-        An DataTree
-        """
-
-
-@EOStoreFactory.register_store("safe")
-class EODataTreeSafeStore(EOAbstractDataTreeStore):
+@EOReaderRegistry.register("safe")
+class EODataTreeSafeReader(EOReader):
     """
     EOSafeStore implementation
     """
@@ -301,26 +141,12 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         ),  # dimensions should be after dimension dependant tranfo
     ]
 
-    def __init__(
-        self,
-        url: str | AnyPath,
-        *args: Any,
-        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
-        **kwargs: Any,
-    ) -> None:
+    def __init__(self) -> None:
         """
-        Initializes the EOSafeStore
+        Initializes the EOSafeStore internal state
 
         Parameters
         ----------
-        url: str|AnyPath
-            file system path to a product
-        mapping_manager: EOPFAbstractMappingManager,
-            mapping manager to be used upon mappings
-        args:
-            None
-        kwargs:
-            storage_options: dict[Any, Any] parameters for AnyPath
 
         Raises
         -------
@@ -328,15 +154,11 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         Returns
         -------
         """
-        super().__init__(url, *args, **kwargs)
+
         self._original_url: Optional[AnyPath] = None
-        self._accessor_factory = EOAccessorFactory()
+        self._accessor_factory = EOAccessorRegistry()
         self._logger = EOLogging().get_logger("eopf.store.safe")
-        self._mapping_manager: EOPFAbstractMappingManager = (
-            mapping_manager if mapping_manager is not None else EOPFMappingManager()
-        )
         self._mapping: Optional[dict[str, Any]] = None
-        self._is_loaded: bool = False
         self._attrs_map: dict[str, dict[str, Any]] = {}
         self._data_map: dict[str, Any] = {}
         self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: []}
@@ -345,6 +167,167 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         self._accessors_data_cache: dict[int, Union[DataArray | Dataset]] = {}
         self._eo_init_function: Optional[EODataTreeSafeInit] = None
         self._eo_finalize_function: Optional[EODataTreeSafeFinalize] = None
+        self._url: Optional[AnyPath] = None
+
+    def __reset(self) -> None:
+        self.close_accessors()
+        self._original_url = None
+        self._mapping = None
+        self._attrs_map = {}
+        self._data_map = {}
+        self._coords_dict = {DEFAULT_COORDS_NAMESPACE: []}
+        self._accessors_cache = {}
+        self._accessors_data_cache = {}
+        self._eo_init_function = None
+        self._eo_finalize_function = None
+        self._url = None
+
+    def open_datatree(
+        self,
+        filename_or_obj: str | Path | Any,
+        *,
+        mapping_manager: EOPFAbstractMappingManager | None = None,
+        name: str | None = None,
+        metadata_only: bool = False,
+        storage_options: dict[str, Any] | None = None,
+        eop_kwargs: dict[str, Any] | None = None,
+        **kwargs: Any,
+    ) -> DataTree:
+        if not self.guess_can_open(filename_or_obj):
+            raise StoreReadFailure(f"EOSafeStore can not read product at: {filename_or_obj}")
+        # reset state
+        self.__reset()
+        mapping_manager = mapping_manager or EOPFMappingManager()
+
+        storage_options = storage_options or {}
+
+        self._url = AnyPath.cast(filename_or_obj, **storage_options)
+
+        if not self.url.exists():
+            raise FileNotFoundError("{self.url} does not exist")
+
+        self._initialize_mapping(mapping_manager)
+
+        # Default name to basename no ext if not provided
+        if name is None:
+            name = os.path.splitext(self.url.basename)[0]
+
+        eop_kwargs = eop_kwargs or {}
+
+        processing_version, product_type = self._resolve_type_version()
+        self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
+
+        try:
+            self._root = self._initialize_root(
+                eop_kwargs,
+                mapping_manager,
+                metadata_only,
+                name,
+                processing_version,
+                product_type,
+            )
+            if self._root is None:
+                raise StoreLoadFailure(
+                    "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
+                )
+
+            self.__load_fill_root(
+                metadata_only,
+                processing_version,
+                product_type,
+            )
+
+            # Finalize the root
+            self._root = self._finalize_root(eop_kwargs, mapping_manager)
+            # Fill the stac id using the default filename convention
+            self._fill_stac_id(self._root)
+
+        except Exception as err:
+            raise StoreLoadFailure(f"{err}") from err
+        finally:
+            self.__reset()
+
+        return self._root
+
+    def _initialize_mapping(self, mapping_manager: EOPFAbstractMappingManager | EOPFMappingManager) -> None:
+        # in order read the product we need the mapping
+        self._mapping, _, new_url = mapping_manager.parse_mapping(self.url)
+
+        if new_url is not None:
+            # mapping might require some pre-processing to be done on the input products
+            # to avoid modifying the input pre-processing operations will carry the necessary changes
+            # in a temporary directory, constructed from the original input
+            self._url = new_url
+
+        if self._mapping is None:
+            raise MappingMissingError(f"No mapping found for url : {self.url}")
+
+        try:
+            # handle special cases where you need to do additional stuff such as s3 files handling etc
+            self._handle_special_cases()
+
+            # Extract internal data structures
+            if self._mapping is not None:
+                for eo_obj_description in self._mapping["data_mapping"]:
+                    self._extract_internal_data_structure(eo_obj_description)
+            # detect external accessor to load
+            load_external_accessors(self._mapping)
+            # Detect init and finalize functions
+            self._eo_init_function = get_init_function(self._mapping)
+            self._eo_finalize_function = get_finalize_function(self._mapping)
+
+        except Exception as err:
+            raise StoreOpenFailure(f"{err}") from err
+
+    @classmethod
+    def guess_can_open(cls, filename_or_obj: str | Path | Any) -> bool:
+        """The given file path is readable or not by this store
+
+        Parameters
+        ----------
+        filename_or_obj
+
+            File path to check
+
+        Returns
+        -------
+        bool
+        """
+        if not isinstance(filename_or_obj, (str, Path)):
+            raise ValueError("Only str and Path supported")
+        if Path(filename_or_obj).name.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
+            return True
+
+        # special case for Sentinel 2 L0
+        s2_l0_pattern = r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
+        if match(s2_l0_pattern, str(Path(filename_or_obj).name)):
+            return True
+        return False
+
+    def _handle_special_cases(self) -> None:
+        """
+        Handles special opening cases
+        Returns
+        -------
+
+        """
+
+        # S02 products are known not to be able to run from S3 filesystem
+        s02_pattern = r".*S2[A-D]_MSI.*"
+        if match(s02_pattern, self.url.path):
+            # not all accessors are able to read from s3 storage, i.e., s02 rasterio
+            # thus we download the product in a local tmp
+            if not self.url.islocal():
+                self._original_url = (
+                    self.url
+                )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
+                self._url = AnyPath.cast(self.url.get(recursive=True))
+
+    @property
+    def url(self) -> AnyPath:
+        if self._url is None:
+            raise ValueError("Url not set")
+        return self._url
 
     @staticmethod
     def _is_coord(eov_dims: tuple[Hashable, ...], coord_dims: list[Hashable]) -> bool:
@@ -764,6 +747,15 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
             return self._accessors_data_cache[data_key]
 
         eo_obj: Union[DataArray | Dataset] = accessor.get_data(var_path, **dynamic_params)
+
+        # remove legacy coords from data
+        if isinstance(eo_obj, DataArray):
+            if len(eo_obj.coords) > 0:
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = DataArray(data=eo_obj.data)
+        self._accessors_data_cache[data_key] = eo_obj
+
         # remove attrs from accessor not retrieving attrs data
         if not eo_obj_description["target_path"].startswith("attrs:"):
             self._parse_eo_obj_description_for_legacy_attributes(
@@ -773,13 +765,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
                 var_path=var_path,
             )
             eo_obj.attrs = {}
-        # remove legacy coords from data
-        if isinstance(eo_obj, DataArray):
-            if len(eo_obj.coords) > 0:
-                # we should drop all coordinates, however as reported
-                # in issue 555 drop does not really drop legacy coords
-                eo_obj = DataArray(data=eo_obj.data)
-        self._accessors_data_cache[data_key] = eo_obj
+
         return eo_obj
 
     def _get_data(self, key: str) -> Union[DataArray, Dataset]:
@@ -800,8 +786,6 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         -------
         Union[DataArray, Dataset]
         """
-
-        self.check_is_opened()
 
         if key.startswith(ATTRS_TAG):
             return DataArray(attrs=self._get_attrs_tag_item(key))
@@ -874,7 +858,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
             dict_path = eo_obj_description["target_path"].split(TARGET_PATH_SEPARATOR)[2]
             if dict_path == ATTRS_DICT_TOP_LEVEL_IDENTIFIER:
                 cur_attrs = self._get_eo_obj(eo_obj_description).attrs
-                _ = self._merge_dict_attrs(attrs, cur_attrs)
+                _ = deep_merge_dicts(attrs, cur_attrs)
                 continue
             cur_attrs = {}
             dict_path_keys = dict_path.split(DICT_PATH_DELIMITER)
@@ -888,7 +872,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
             eo_obj = self._get_eo_obj(eo_obj_description)
             for k in eo_obj.attrs:
                 reference[k] = eo_obj.attrs[k]
-            _ = self._merge_dict_attrs(attrs, cur_attrs)
+            _ = deep_merge_dicts(attrs, cur_attrs)
         return attrs
 
     def __resolve_attrs_paths(self, key: str) -> Tuple[str, str]:
@@ -920,195 +904,6 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
                 f"attributes' dict_path: {dict_path}; is not defined in the mapping",  # noqa: E501
             )
         return dict_path, eo_path
-
-    @classmethod
-    def allowed_mode(cls) -> Sequence[OpeningMode]:
-        """
-        Get the list of allowed mode for opening
-        Returns
-        -------
-        Sequence[OpeningMode]
-        """
-        return [
-            "r",
-        ]
-
-    def open(
-        self,
-        mode: OpeningMode = "r",
-        **kwargs: Any,
-    ) -> "EOAbstractDataTreeStore":
-        """
-        Creates any internal dictionaries needed depending on the mode
-
-        Parameters
-        ----------
-        mode: OpeningMode
-            opening mode of the store, default to open
-        mapping_manager: Optional[type[EOPFAbstractMappingManager]]
-            manager used to acquire mapping
-        kwargs:
-            eov_kwargs: EOVariable init kwargs
-
-        Raises
-        -------
-        MappingMissingError
-        StoreInvalidMode
-
-        Returns
-        -------
-        EOAbstractDataTreeStore
-        """
-        super().open(mode=mode, **kwargs)
-        if self._mode != "r":
-            raise StoreInvalidMode(f"EOSafeStore does not support mode: {self._mode}")
-        if not self.url.exists():
-            raise FileNotFoundError("{self.url} does not exist")
-
-        if not self.guess_can_read(self.url):
-            raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
-
-        # in order read the product we need the mapping
-        self._mapping, _, new_url = self._mapping_manager.parse_mapping(self.url)
-
-        if new_url is not None:
-            # mapping might require some pre-processing to be done on the input products
-            # to avoid modifying the input pre-processing operations will carry the necessary changes
-            # in a temporary directory, constructed from the original input
-            self._url = new_url
-
-        if self._mapping is None:
-            raise MappingMissingError(f"No mapping found for url : {self.url}")
-
-        try:
-            # handle special cases where you need to do additional stuff such as s3 files handling etc
-            self._handle_special_cases(mode)
-
-            # Extract internal data structures
-            if self._mapping is not None:
-                for eo_obj_description in self._mapping["data_mapping"]:
-                    self._extract_internal_data_structure(eo_obj_description)
-            # detect external accessor to load
-            self._detect_external_accessors()
-            # Detect init and finalize functions
-            self._detect_init_function()
-            self._detect_finalize_function()
-
-        except Exception as err:
-            raise StoreOpenFailure(f"{err}") from err
-
-        return self
-
-    def _handle_special_cases(self, mode: OpeningMode = "r") -> None:
-        """
-        Handles special opening cases
-        Returns
-        -------
-
-        """
-
-        # S02 products are known not to be able to run from S3 filesystem
-        s02_pattern = r".*S2[A-D]_MSI.*"
-        if mode == "r" and match(s02_pattern, self.url.path):
-            # not all accessors are able to read from s3 storage, i.e., s02 rasterio
-            # thus we download the product in a local tmp
-            if not self.url.islocal():
-                self._original_url = (
-                    self.url
-                )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
-                self._url = AnyPath.cast(self.url.get(recursive=True))
-
-    def _detect_init_function(self) -> None:
-        # detect eo init function
-        if self._mapping is not None and "init_function" in self._mapping:
-            module_name: str = self._mapping["init_function"]["module"]
-            # python function to import from the module
-            class_name: str = self._mapping["init_function"]["class"]
-            try:
-                module = importlib.import_module(module_name)
-                try:
-                    init_class = getattr(module, class_name)
-                except AttributeError as exc:
-                    raise StoreOpenFailure(
-                        f"Class {class_name} not found in module {module_name} for init function",
-                    ) from exc
-            except (
-                ImportError,
-                ModuleNotFoundError,
-                SyntaxError,
-                AttributeError,
-                PermissionError,
-                ValueError,
-                TypeError,
-                OSError,
-                NameError,
-            ) as e:
-                raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
-            if not issubclass(init_class, EODataTreeSafeInit):
-                raise StoreOpenFailure(f"{init_class} is not implementing EODataTreeSafeInit")
-
-            self._eo_init_function = init_class()
-
-    def _detect_finalize_function(self) -> None:
-        # detect eo finalize function
-        if self._mapping is not None and "finalize_function" in self._mapping:
-            module_name = self._mapping["finalize_function"]["module"]
-            # python function to import from the module
-            class_name = self._mapping["finalize_function"]["class"]
-            try:
-                module = importlib.import_module(module_name)
-                try:
-                    finalize_class = getattr(module, class_name)
-                except AttributeError as exc:
-                    raise StoreOpenFailure(
-                        f"Class {class_name} not found in module {module_name} for finalize function",
-                    ) from exc
-            except (
-                ImportError,
-                ModuleNotFoundError,
-                SyntaxError,
-                AttributeError,
-                PermissionError,
-                ValueError,
-                TypeError,
-                OSError,
-                NameError,
-            ) as e:
-                raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
-            if not issubclass(finalize_class, EODataTreeSafeFinalize):
-                raise StoreOpenFailure(f"{finalize_class} is not implementing EODataTreeSafeFinalize")
-            self._eo_finalize_function = finalize_class()
-
-    def _detect_external_accessors(self) -> None:
-        # detect external eoaccessor
-        if self._mapping is not None and "external_accessors" in self._mapping:
-            external_accessors: list[dict[str, str]] = self._mapping["external_accessors"]
-            for ext_accessor in external_accessors:
-                module_name: str = ext_accessor["module"]
-                # python function to import from the module
-                class_name: str = ext_accessor["class"]
-                try:
-                    module = importlib.import_module(module_name)
-                    try:
-                        accessor_class = getattr(module, class_name)
-                    except AttributeError as exc:
-                        raise StoreOpenFailure(
-                            f"Class {class_name} not found in module {module_name} for external accessors function",
-                        ) from exc
-                except (
-                    ImportError,
-                    ModuleNotFoundError,
-                    SyntaxError,
-                    AttributeError,
-                    PermissionError,
-                    ValueError,
-                    TypeError,
-                    OSError,
-                    NameError,
-                ) as e:
-                    raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
-                if not issubclass(accessor_class, EOAccessor):
-                    raise StoreOpenFailure(f"{accessor_class} is not implementing EOAccessor")
 
     def _extract_internal_data_structure(self, eo_obj_description: dict[str, Any]) -> None:
         """
@@ -1165,161 +960,8 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         else:
             self._data_map[target_path] = eo_obj_description
 
-    def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
-        """Function merging two list of eop attrs recursively.
-
-        Parameters
-        ----------
-        list_a: List[Any]
-            list of attributes
-        list_b: List[Any]
-            list of attributes
-
-        Returns
-        -------
-        List[Any]
-        """
-
-        len_a = len(list_a)
-        len_b = len(list_b)
-
-        # suppose list_a has fewer elements than list_a
-        max_common_index = len_a
-        if len_a > len_b:
-            # when list_b has fewer elements than list a
-            max_common_index = len_b
-
-        # update values of common indexes
-        for i in range(max_common_index):
-            if isinstance(list_a[i], dict) and isinstance(list_b[i], dict):
-                list_a[i] = self._merge_dict_attrs(list_a[i], list_b[i])
-            elif isinstance(list_a[i], list) and isinstance(list_b[i], list):
-                list_a[i] = self._merge_list_attrs(list_a[i], list_b[i])
-            else:
-                list_a[i] = list_b[i]
-
-        # when list_b has more elements than list_a
-        for i in range(max_common_index, len_b):
-            list_a.append(list_b[i])
-
-        return list_a
-
-    def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
-        """Function merging two dictionaries of eop attrs recursively.
-
-        Parameters
-        ----------
-        dict_a: Dict[str, Any]
-            dictionary of attributes
-        dict_b: Dict[str, Any]
-            dictionary of attributes
-
-        Returns
-        -------
-        Dict[str, Any]
-        """
-
-        for k in dict_b.keys():
-            if k in dict_a.keys():
-                if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
-                    dict_a[k] = self._merge_dict_attrs(dict_a[k], dict_b[k])
-                elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
-                    dict_a[k] = self._merge_list_attrs(dict_a[k], dict_b[k])
-                else:
-                    dict_a[k] = dict_b[k]
-            else:
-                dict_a[k] = dict_b[k]
-
-        return dict_a
-
-    def load(self, name: Optional[str] = None, **kwargs: Any) -> DataTree:
-        """
-        Loads an EOProduct or EOContainer as DataTree and returns it
-
-        Parameters
-        ----------
-        name: Optional[str]
-            name of the EOProduct or EOContainer loaded
-            default None, the EOProduct name is determined from disk storage
-        kwargs:
-            eop_kwargs: EOProduct init kwargs
-            eoc_kwargs: EOContainer init kwargs
-            open_kwargs: kwargs for the open function, if open is not called previously
-            metadata_only: only create EOProducts/EOContainers with no EOVariables -- in support of ACRI custom converts
-
-        Raises
-        -------
-        StoreLoadFailure
-
-        Note
-        -------
-        There is no need to call open function before load, load will do it automatically and pass the open_kwargs
-
-        Returns
-        -------
-        DataTree
-        """
-        # Default name to basename no ext if not provided
-        if name is None:
-            name = os.path.splitext(self.url.basename)[0]
-
-        if not self.is_open():
-            open_kwargs = kwargs.get("open_kwargs", {})
-            self.open(mode="r", **open_kwargs)
-
-        # if the EOProduct has already been loaded
-        if self._is_loaded is True and self._root is not None:
-            return self._root
-
-        # only to be used when You want just the EOProduct attrs and EOContainers
-        metadata_only: bool = kwargs.get("metadata_only", False)
-
-        eop_kwargs = kwargs.pop("eop_kwargs", {})
-
-        eop_mapping_manager = eop_kwargs.get("mapping_factory") or self._mapping_manager
-
-        processing_version, product_type = self._resolve_type_version()
-        self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
-
-        try:
-            self._root = self._initialize_root(
-                eop_kwargs,
-                eop_mapping_manager,
-                metadata_only,
-                name,
-                processing_version,
-                product_type,
-            )
-            if self._root is None:
-                raise StoreLoadFailure(
-                    "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
-                )
-
-            self.__load_fill_root(
-                eop_kwargs,
-                eop_mapping_manager,
-                metadata_only,
-                processing_version,
-                product_type,
-            )
-
-            # Finalize the root
-            self._root = self._finalize_root(eop_kwargs, eop_mapping_manager)
-            # Fill the stac id using the default filename convention
-            self._fill_stac_id(self._root)
-
-        except Exception as err:
-            raise StoreLoadFailure(f"{err}") from err
-        finally:
-            # mark product as being loaded
-            self._is_loaded = True
-        self.close_accessors()
-        return self._root
-
     def __load_fill_root(
         self,
-        eop_kwargs: dict[Any, Any],
-        eop_mapping_manager: EOPFAbstractMappingManager | None,
         metadata_only: bool,
         processing_version: str,
         product_type: str,
@@ -1368,7 +1010,7 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         if self._root is None:
             raise StoreLoadFailure("root object is None !!!!")
         # add each variable to the EOProduct
-        for var_path in self.iter(""):
+        for var_path in self._data_map:
             if self._root.get(var_path) is None:
                 eov = self._get_data(var_path)
                 if isinstance(eov, DataArray) and not is_None_Array(eov):
@@ -1397,62 +1039,26 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         product_type: str,
     ) -> DataTree:
         root_obj = self._get_data("attrs:/:/")
-        root_node_type = get_product_kind(root_obj.attrs)
+
         if self._eo_init_function is not None:
-            self._logger.info(f"Applying init {root_node_type} function from {self._eo_init_function}")
-            if root_node_type == "eocontainer":
-                dtree = self._eo_init_function.init_container(
-                    url=self.url,
-                    name=name,
-                    product_type=product_type,
-                    processing_version=processing_version,
-                    attrs=root_obj.attrs,
-                    mapping=self._mapping,
-                    mapping_manager=eop_mapping_manager,
-                    metadata_only=metadata_only,
-                    **eop_kwargs,
-                )
-                dtree.cpm.product_kind = EOCONTAINER_CATEGORY
-                dtree.cpm.product_type = product_type
-                dtree.cpm.processing_version = processing_version
-                return dtree
-            elif root_node_type == "eoproduct":
-                dtree = self._eo_init_function.init_product(
-                    url=self.url,
-                    name=name,
-                    attrs=root_obj.attrs,
-                    product_type=product_type,
-                    processing_version=processing_version,
-                    mapping=self._mapping,
-                    mapping_manager=eop_mapping_manager,
-                    metadata_only=metadata_only,
-                    parent=None,
-                    **eop_kwargs,
-                )
-                dtree.cpm.product_kind = EOPRODUCT_CATEGORY
-                dtree.cpm.product_type = product_type
-                dtree.cpm.processing_version = processing_version
-                return dtree
-            else:
-                raise StoreLoadFailure(
-                    "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
-                )
+            self._logger.info(f"Applying init function from {self._eo_init_function}")
+            dtree = self._eo_init_function.init(
+                url=self.url,
+                name=name,
+                product_type=product_type,
+                processing_version=processing_version,
+                attrs=root_obj.attrs,
+                mapping=self._mapping,
+                mapping_manager=eop_mapping_manager,
+                metadata_only=metadata_only,
+                **eop_kwargs,
+            )
         else:
             dtree = DataTree(name=name)
             dtree.cpm.product_type = product_type
             dtree.cpm.processing_version = processing_version
-            dtree.cpm.product_kind = EOCONTAINER_CATEGORY
             dtree.attrs = copy.copy(root_obj.attrs)
-            if root_node_type == "eocontainer":
-                dtree.cpm.product_kind = EOCONTAINER_CATEGORY
-                return dtree
-            elif root_node_type == "eoproduct":
-                dtree.cpm.product_kind = EOPRODUCT_CATEGORY
-                return dtree
-            else:
-                raise StoreLoadFailure(
-                    "The root must be an container or product and specified in other_metadata/eopf_category",
-                )
+        return dtree
 
     def _finalize_root(self, eop_kwargs: Any, eop_mapping_manager: EOPFAbstractMappingManager) -> DataTree:
         if self._root is None:
@@ -1460,24 +1066,15 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
         if self._eo_finalize_function is None:
             return self._root
         self._logger.info(
-            f"Applying finalizing {self._root.cpm.product_kind} function from {self._eo_finalize_function}",
+            f"Applying finalizing  function from {self._eo_finalize_function}",
         )
-        if self._root.cpm.product_kind == EOCONTAINER_CATEGORY:
-            return self._eo_finalize_function.finalize_container(
-                container=self._root,
-                url=self.url,
-                mapping=self._mapping,
-                mapping_manager=eop_mapping_manager,
-                **eop_kwargs,
-            )
-        else:
-            return self._eo_finalize_function.finalize_product(
-                eop=self._root,
-                url=self.url,
-                mapping=self._mapping,
-                mapping_manager=eop_mapping_manager,
-                **eop_kwargs,
-            )
+        return self._eo_finalize_function.finalize(
+            eop=self._root,
+            url=self.url,
+            mapping=self._mapping,
+            mapping_manager=eop_mapping_manager,
+            **eop_kwargs,
+        )
 
     def _fill_stac_id(self, eo_object: DataTree) -> None:
         """
@@ -1500,68 +1097,3 @@ class EODataTreeSafeStore(EOAbstractDataTreeStore):
                 eo_object.attrs["stac_discovery"]["id"] = stac_id
             except InvalidProductError as e:
                 self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
-
-    # docstr-coverage: inherited
-    def __len__(self) -> int:
-        self.check_is_opened()
-        return super().__len__()
-
-    def is_product(self, path: str) -> bool:
-        return (self.url / (path + self.EXTENSION)).isdir()
-
-    # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
-        """No functionality"""
-        return super().write_attrs(group_path, attrs)
-
-    def write(self, key: str, value: "DataTree", **kwargs: Dict[str, Any]) -> None:
-        raise NotImplementedError("Wrtting is not implemented in Safe store")
-
-    def iter(self, _: str) -> Iterator[str]:
-        """
-        Iterates over the eo_obj descriptions (future EOVariable)
-
-        Returns
-        -------
-        Iterator[str]
-        """
-        self.check_is_opened()
-        yield from self._data_map
-
-    @staticmethod
-    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
-        """The given file path is readable or not by this store
-
-        Parameters
-        ----------
-        file_path: str
-            File path to check
-        kwargs:
-            storage_options: dict arguments for AnyPath
-
-        Returns
-        -------
-        bool
-        """
-        url: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        if url.path.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
-            return True
-        # special case for Sentinel 2 L0
-        s2_l0_pattern = r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
-        if match(s2_l0_pattern, url.basename):
-            return True
-        return False
-
-    def close(self, cancel_flush: bool = False) -> None:
-        """
-        Closes the store
-        """
-        if self.is_open():
-            super().close(cancel_flush=cancel_flush)
-            self._is_loaded = False
-            self._mapping = {}
-            self._attrs_map = {}
-            self._data_map = {}
-            self._coords_dict = {}
-            self._root = None
-            self.close_accessors()

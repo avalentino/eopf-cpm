@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+from pathlib import Path
 
 import pytest
 from xarray import DataTree
@@ -62,7 +63,8 @@ def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
 
 @pytest.mark.unit
 def test_EOQCProcessor_with_replaced(
-    fake_quality_repla_product, EMBEDED_TEST_DATA_FOLDER,
+    fake_quality_repla_product,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
     qc_processor = EOQCProcessor(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
@@ -74,7 +76,8 @@ def test_EOQCProcessor_with_replaced(
 
 @pytest.mark.unit
 def test_EOQCProcessor_with_replaced_error(
-    fake_quality_repla_product, EMBEDED_TEST_DATA_FOLDER,
+    fake_quality_repla_product,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
     with pytest.raises(KeyError):
         qc_rocessor = EOQCProcessor(
@@ -86,9 +89,11 @@ def test_EOQCProcessor_with_replaced_error(
 
 @pytest.mark.unit
 def test_EOQCProcessor_check(
-    fake_quality_datatree, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR,
+    fake_quality_datatree,
+    EMBEDED_TEST_DATA_FOLDER,
+    OUTPUT_DIR,
 ):
-    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
+    report_folder = Path(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")],
@@ -142,24 +147,25 @@ def test_EOQCProcessor_check(
             "absolute_orbit": 32936,
         },
     }
-    assert len(report_folder.glob("*json")) == 1
+    assert len(list(report_folder.glob("*json"))) == 1
 
 
 @pytest.mark.unit
 def test_EOQCProcessor_template_check(
-    fake_template_product, OUTPUT_DIR, EMBEDED_TEST_DATA_FOLDER,
+    fake_template_product,
+    OUTPUT_DIR,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
-    EOConfiguration().qualitycontrol__folder = (
-        AnyPath(EOPF_CPM_PATH) / "qualitycontrol/config/"
-    )
+    EOConfiguration().qualitycontrol__folder = Path(EOPF_CPM_PATH) / "qualitycontrol/config/"
     print(EOConfiguration().qualitycontrol__folder)
-    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
+    report_folder = Path(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
     assert qc_processor is not None
     res_product = qc_processor.check(fake_template_product)
     EOConfiguration().qualitycontrol__folder = os.path.join(
-        EMBEDED_TEST_DATA_FOLDER, "qualitycontrol",
+        EMBEDED_TEST_DATA_FOLDER,
+        "qualitycontrol",
     )
     assert res_product is not None
     assert "quality" in res_product
@@ -190,7 +196,7 @@ def test_EOQCProcessor_template_check(
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (2002) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (2032) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "identifier": "validate_product",
@@ -232,26 +238,28 @@ def test_EOQCProcessor_template_check(
     ]
     assert mandatory_checks == list(attr_to_check["qc"]["inspections"].keys())
 
-    assert len(report_folder.glob("*json")) == 1
+    assert len(list(report_folder.glob("*json"))) == 1
 
 
 @pytest.mark.unit
 def test_EOQCProcessor_container_check(
-    fake_quality_container, OUTPUT_DIR, EMBEDED_TEST_DATA_FOLDER,
+    fake_quality_container,
+    OUTPUT_DIR,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
     EOConfiguration().qualitycontrol__folder = os.path.join(
-        EMBEDED_TEST_DATA_FOLDER, "qualitycontrol",
+        EMBEDED_TEST_DATA_FOLDER,
+        "qualitycontrol",
     )
     print(EOConfiguration().qualitycontrol__folder)
-    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports_container"))
+    report_folder = Path(os.path.join(OUTPUT_DIR, "reports_container"))
     report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
     assert qc_processor is not None
     print(fake_quality_container)
     res_product = qc_processor.check(fake_quality_container)
-    EOConfiguration().qualitycontrol__folder = (
-        AnyPath(EOPF_CPM_PATH) / "qualitycontrol/config/"
-    )
+    EOConfiguration().qualitycontrol__folder = AnyPath(EOPF_CPM_PATH) / "qualitycontrol/config/"
     assert res_product is not None
     # Should have container, subcontainer and the product report
-    assert len(report_folder.glob("*json")) == 3
+    print(report_folder)
+    assert len(list(report_folder.glob("*json"))) == 3

@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.common.constants import EOPF_CPM_PATH, EOPF_CPM_TESTS_PATH
+from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
@@ -25,6 +25,7 @@ from eopf.exceptions.errors import (
     MappingRegistrationError,
 )
 from eopf.store.mapping_factory import MAPPING_FILE_PATTERN, EOPFMappingFactory
+from tests.conftest import EOPF_CPM_TESTS_PATH
 
 TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
 

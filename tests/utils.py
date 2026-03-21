@@ -23,8 +23,6 @@ import pytest
 from hypothesis import strategies as st
 from xarray import DataArray, DataTree
 
-from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
-
 
 def assert_has_coords(obj: "DataTree", coords: list[Union[str, DataTree]]):
     """Assert that"""
@@ -184,11 +182,11 @@ def assert_datatree_distinct_equal(group1: "DataTree", group2: "DataTree"):
 
 
 def assert_eoobject_equal(
-        obj1: Union["DataTree", "DataArray"],
-        obj2: Union["DataTree", "DataArray"],
-        compare_privates_attr=False,
-        compare_eop_attrs=True,
-        check_history=True,
+    obj1: Union["DataTree", "DataArray"],
+    obj2: Union["DataTree", "DataArray"],
+    compare_privates_attr=False,
+    compare_eop_attrs=True,
+    check_history=True,
 ):
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
@@ -262,7 +260,7 @@ def assert_dataarray_equal(variable1: DataArray, variable2: DataArray):
                 compResult = np.array_equal(
                     source_data,
                     target_data,
-                    equal_nan=(source_data.dtype.type is not np.bytes_),
+                    equal_nan=(source_data.dtype.path_type is not np.bytes_),
                 )
         if isinstance(compResult, dask.array.Array):
             compResult = compResult.compute()
@@ -322,20 +320,24 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
     if len(matched_files) == 0:
         logging.exception(f"No files for pattern {file_name_pattern} found in the {input_dir}")
         return ""
+    from tests.conftest import TEST_ONLY_ONE_PRODUCT
 
-    protocols_string = f'{"::".join(protocols)}://' * with_protocol
+    protocols_string = f"{'::'.join(protocols)}://" * with_protocol
     if TEST_ONLY_ONE_PRODUCT:
         return [f"{protocols_string}{matched_files[0]}"]
     return [f"{protocols_string}{matched_file}" for matched_file in matched_files]
 
 
 def glob_fixture(
-        glob_pattern: str,
-        input_dir: str = TEST_DATA_PATH,
-        protocols: Optional[list[str]] = None,
-        with_protocol=True,
-        **kwargs: Any,
+    glob_pattern: str,
+    input_dir: str | None = None,
+    protocols: Optional[list[str]] = None,
+    with_protocol=True,
+    **kwargs: Any,
 ):
+    from tests.conftest import TEST_DATA_PATH
+
+    input_dir = input_dir if input_dir is not None else TEST_DATA_PATH
     params = kwargs.setdefault("params", [])
     params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))
     return pytest.fixture(**kwargs, scope="session")

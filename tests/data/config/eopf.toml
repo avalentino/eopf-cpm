@@ -36,7 +36,10 @@ file = "/path/to/logfile.txt"
 packet_cache_size = 20000
 
 [store.convert]
-use_multithreading = true
+use_multithreading = false
+
+#[zarr]
+#format = 3
 
 [dask_context]
 cluster_type = "local"

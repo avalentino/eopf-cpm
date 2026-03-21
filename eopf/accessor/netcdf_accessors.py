@@ -19,9 +19,8 @@ NetCDF EOAccessor implementation
 
 """
 
-import itertools
 from collections.abc import MutableMapping
-from typing import Any, Dict, Iterator, Optional, Union
+from typing import Any, Dict, Optional, Union
 
 import kerchunk.hdf
 import netCDF4
@@ -30,7 +29,7 @@ import numpy as np
 import xarray as xr
 from xarray import DataArray, Dataset
 
-from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import FILL_VALUE, OpeningMode
@@ -49,7 +48,7 @@ from eopf.formatting import EOFormatterFactory
 from eopf.logging.log import EOLogging
 
 
-@EOAccessorFactory.register_accessor("netcdf")
+@EOAccessorRegistry.register_accessor("netcdf")
 class EONetCDFAccessor(EOAccessor):
     """
     Accessor to access NetCDF files of the given URL.
@@ -86,11 +85,7 @@ class EONetCDFAccessor(EOAccessor):
         self._sub_accessor: Optional[EOAccessor] = None
         self._logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
-    def __delitem__(self, key: str) -> None:
-        if self._sub_accessor is not None:
-            del self._sub_accessor[key]
-
-    def __getitem__(self, key: str) -> Union["DataArray", "Dataset"]:
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         """
         Get the netcdf data at [key]
         Parameters
@@ -109,7 +104,7 @@ class EONetCDFAccessor(EOAccessor):
         return item
 
     # docstr-coverage: inherited
-    def __setitem__(self, key: str, value: "DataArray") -> None:
+    def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         """
 
         Parameters
@@ -123,13 +118,7 @@ class EONetCDFAccessor(EOAccessor):
         """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
-        self._sub_accessor[key] = value
-
-    # docstr-coverage: inherited
-    def __len__(self) -> int:
-        if self._sub_accessor is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return len(self._sub_accessor)
+        self._sub_accessor.write_data(key, value)
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -158,21 +147,6 @@ class EONetCDFAccessor(EOAccessor):
             raise AccessorError(f"Unsupported mode : {mode}")
         super().open(mode, chunk_sizes=chunk_sizes)
         return self
-
-    def is_group(self, path: str) -> bool:
-        if self._sub_accessor is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return self._sub_accessor.is_group(path)
-
-    def is_variable(self, path: str) -> bool:
-        if self._sub_accessor is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return self._sub_accessor.is_variable(path)
-
-    def iter(self, path: str) -> Iterator[str]:
-        if self._sub_accessor is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return self._sub_accessor.iter(path)
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
@@ -212,12 +186,13 @@ class EONetCDFAccessor(EOAccessor):
         -------
 
         """
+        self._logger.debug(f"Opening {self.url} with zarr")
         # kerchunk
         with self.url.open() as open_file:
             # kerchunk convert the netcdf metadata into a zarr compatible mapping.
             # It's obviously read only.
             try:
-                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(open_file, self.url.path).translate()
+                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(open_file, self.url.original_url).translate()
                 # remove prefix _nc4_non_coord_ automatiically appended by hdf5 library
                 # to keep the same key name
                 # see https://docs.unidata.ucar.edu/netcdf-c/current/file_format_specifications.html
@@ -243,16 +218,21 @@ class EONetCDFAccessor(EOAccessor):
                 zarr_path_obj = AnyPath(
                     "reference://",
                     parent=self.url,
-                    **{"fo": zarr_compatible_data, "asynchronous": False},
+                    **{"fo": zarr_compatible_data, "asynchronous": True},
                 )
             else:
-                zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data, asynchronous=False)
+                zarr_path_obj = AnyPath(
+                    "reference://",
+                    parent=self.url,
+                    fo=zarr_compatible_data,
+                    asynchronous=False,
+                )
             zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
             zarr_store_r.open(mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs)
         return zarr_store_r
 
 
-@EOAccessorFactory.register_accessor("netcdf-dimension")
+@EOAccessorRegistry.register_accessor("netcdf-dimension")
 class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
     """
     Accessor to access NetCDF format of the given URL.
@@ -274,7 +254,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         super().__init__(url, **kwargs)
         self._ds: Optional[netCDF4.Dataset] = None
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         if self._ds is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
 
@@ -284,16 +264,6 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
             eov_dim = DataArray(name=dim.name, data=list(range(dim.size)), **self._kwargs)
             return eov_dim
         raise KeyError(f"{key} not found in {self.url.path}")
-
-    def __setitem__(self, key: str, v: "DataArray | Dataset") -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return
-
-    # docstr-coverage: inherited
-    def __len__(self) -> int:
-        if self._ds is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return len(self._ds.dimensions)
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -318,24 +288,6 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         return self
 
     # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        if self._ds is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        if self._ds is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return True
-
-    # docstr-coverage: inherited
-    def iter(self, path: str) -> Iterator[str]:
-        if self._ds is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
-        return iter(self._ds.dimensions)
-
-    # docstr-coverage: inherited
     @staticmethod
     def guess_can_read(file_path: str) -> bool:
         """Determines if a given file path can be read with the current store
@@ -350,12 +302,9 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
-
-@EOAccessorFactory.register_accessor("NcToAttr")
-class EONetCDFDAttrAccessor(EOAccessor):
+@EOAccessorRegistry.register_accessor("NcToAttr")
+class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
     """
     Accessor representation to access NetCDF format of the given URL to extract attributes.
 
@@ -457,7 +406,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
         if self._attrs_mapping is not None:
@@ -466,12 +415,6 @@ class EONetCDFDAttrAccessor(EOAccessor):
             self.nc_attrs = {}
         eog: DataArray = DataArray(name="product_metadata", attrs=self.nc_attrs)
         return eog
-
-    # docstr-coverage: inherited
-    def __len__(self) -> int:
-        if not self.status == AccessorStatus.OPEN:
-            raise AccessorNotOpenError("Accessor must be open before access ")
-        return len(self.nc_attrs)
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -499,23 +442,6 @@ class EONetCDFDAttrAccessor(EOAccessor):
         return self
 
     # docstr-coverage: inherited
-
-    def is_group(self, path: str) -> bool:
-        return True
-
-    # docstr-coverage: inherited
-
-    def is_variable(self, path: str) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-
-    def iter(self, path: str) -> Iterator[str]:
-        if not self.status == AccessorStatus.OPEN:
-            raise AccessorNotOpenError("Accessor must be open before access ")
-        return iter([])
-
-    # docstr-coverage: inherited
     @staticmethod
     def guess_can_read(file_path: str | AnyPath) -> bool:
         """Determines if a given file path can be read with the current store
@@ -530,16 +456,8 @@ class EONetCDFDAttrAccessor(EOAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def __setitem__(self, key: str, value: "DataArray") -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        # FIXME this should be removed and safe store should not check write mode for writing
-        return
-
-
-@EOAccessorFactory.register_accessor("netcdf-netCDF4py")
+@EOAccessorRegistry.register_accessor("netcdf-netCDF4py")
 class EONetCDFAccessorNCpy(EOAccessor):
     """
     Accessor to access NetCDF format of the given URL with netCDF4
@@ -561,9 +479,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         enable/disable hdf5 shuffle
     """
 
-    def __delitem__(self, key: str) -> None:
-        pass
-
     RESTRICTED_ATTR_KEY = ("_FillValue",)
 
     # docstr-coverage: inherited
@@ -575,7 +490,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel: int = 4
         self.shuffle: bool = True
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
 
@@ -593,17 +508,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar
 
-    def __iter__(self) -> Iterator[str]:
-        if self._root is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        return itertools.chain(iter(self._root.groups), iter(self._root.variables))
-
-    def __len__(self) -> int:
-        if self._root is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        return len(self._root.groups) + len(self._root.variables)
-
-    def __setitem__(self, key: str, value: "DataArray") -> None:
+    def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         if value.size == 0:
@@ -616,6 +521,8 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 self._root.createGroup(key)
             self.write_attrs(key, value.attrs)
             return
+        if not isinstance(value, DataArray):
+            raise TypeError("Only DataArray is supported")
         # Convert to supported data type
         value_conv: DataArray = self.dtype_convert_to_netcdf4py(value)
         # Recover / create dimensions from target product
@@ -673,30 +580,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         Boolean
         """
         return False  # We don't want this store to be our default netcdf store.
-
-    # docstr-coverage: inherited
-
-    def is_group(self, path: str) -> bool:
-        if self._root is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        current_node = self._select_node(path)
-        return isinstance(current_node, (netCDF4.Group, netCDF4.Dataset))
-
-    # docstr-coverage: inherited
-
-    def is_variable(self, path: str) -> bool:
-        if self._root is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        current_node = self._select_node(path)
-        return isinstance(current_node, netCDF4.Variable)
-
-    # docstr-coverage: inherited
-
-    def iter(self, path: str) -> Iterator[str]:
-        if self._root is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        current_node = self._select_node(path)
-        return itertools.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
     def open(
@@ -815,7 +698,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return value
 
 
-@EOAccessorFactory.register_accessor("NcMetadata")
+@EOAccessorRegistry.register_accessor("NcMetadata")
 class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
     """
     Accessor representation to access NetCDF format of the given URL to extract attributes.
@@ -897,20 +780,13 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
             raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
 
     # docstr-coverage: inherited
-
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if not self.status == AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access ")
         if self._attrs_mapping is not None:
             self._parse_attr_dict(self._attrs_mapping)
         eog: DataArray = DataArray(name="product_metadata", attrs=self.nc_attrs)
         return eog
-
-    # docstr-coverage: inherited
-    def __len__(self) -> int:
-        if not self.status == AccessorStatus.OPEN:
-            raise AccessorNotOpenError("Accessor must be open before access ")
-        return len(self.nc_attrs)
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -933,14 +809,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
 
         super().open(mode, chunk_sizes)
         return self
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return True
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        return False
 
     # docstr-coverage: inherited
     @staticmethod

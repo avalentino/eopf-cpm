@@ -22,11 +22,12 @@ Accessor to transform the filename to an attribute
 
 import datetime
 import re
-from typing import Any, Iterator, MutableMapping, NamedTuple, Optional
+from typing import Any, NamedTuple, Optional
 
 from xarray import DataArray
 
-from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor import EOAccessor, EOAccessorRegistry
+from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.types import Chunk
 from eopf.exceptions.errors import AccessorInvalidRequestError
@@ -67,11 +68,11 @@ class FilePart(NamedTuple):
 # The accessor shall sort the files by time.
 
 
-@EOAccessorFactory.register_accessor("filename_to_subswath")
-class FilenameToVariableAccessor(EOAccessor):
+@EOAccessorRegistry.register_accessor("filename_to_subswath")
+class FilenameToVariableAccessor(EOReadOnlyAccessor):
     """Convert Filename in measurement of legacy product to a specific variable"""
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         self.check_node(key)
 
         target = self.url / key
@@ -80,36 +81,15 @@ class FilenameToVariableAccessor(EOAccessor):
         dim = len(data)
         return DataArray(data=data, dims=(str(dim),))
 
-    def __len__(self) -> int:
-        return 0
-
-    def __setitem__(self, key: str, value: "DataArray") -> None:
-        raise NotImplementedError()
-
-    def iter(self, path: str) -> Iterator[str]:
-        self.check_node(path)
-        return iter([])
-
-    def is_group(self, path: str) -> bool:
-        self.check_node(path)
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        self.check_node(path)
-        return True
-
     def check_node(self, path: str) -> None:
         self.check_is_opened()
         target = self.url / path
         if not target.isdir():
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
 
-
-@EOAccessorFactory.register_accessor("path_to_attr")
-class PathToAttrAccessor(EOAccessor):
+@EOAccessorRegistry.register_accessor("path_to_attr")
+class PathToAttrAccessor(EOReadOnlyAccessor):
     """Return granule name of S2 L0 products"""
 
     def __init__(self, url: str, **kwargs: Any):
@@ -124,7 +104,7 @@ class PathToAttrAccessor(EOAccessor):
         super().open(mode, **kwargs)
         return self
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         self._check_node(key)
 
         paths_found = sorted(self.url.glob(key))
@@ -147,29 +127,7 @@ class PathToAttrAccessor(EOAccessor):
 
         return DataArray(name=group_name, attrs={group_name: path_obj.basename})
 
-    def __setitem__(self, key: str, value: "DataArray") -> None:
-        raise NotImplementedError()
-
-    def __len__(self) -> int:
-        return 0
-
-    def iter(self, path: str) -> Iterator[str]:
-        self._check_node(path)
-        return iter([])
-
-    def is_group(self, path: str) -> bool:
-        self._check_node(path)
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        self._check_node(path)
-        return True
-
     def _check_node(self, path: str) -> None:
         self.check_is_opened()
         if path not in ["", self.url.sep]:
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        # this a read-only accessor
-        pass

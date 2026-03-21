@@ -18,16 +18,28 @@ from typing import Any, Dict, Optional
 import dask.array as da
 from xarray import DataArray, DataTree
 
-from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY, get_product_kind
 from eopf.common.file_utils import AnyPath
-from eopf.store.datatree_safe import EODataTreeSafeFinalize, EODataTreeSafeInit
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
+from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize, EODataTreeSafeInit
 
 
 class DefaultInitClass(EODataTreeSafeInit):
+    def init(self, url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs):
+        if get_product_kind(attrs) == EOPRODUCT_CATEGORY:
+            return self.init_product(
+                url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs,
+            )
+        elif get_product_kind(attrs) == EOCONTAINER_CATEGORY:
+            return self.init_container(
+                url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs,
+            )
+        raise ValueError("Unhandled product kind")
+
     def init_product(self, url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs):
         eop = DataTree(
-            name=name, )
+            name=name,
+        )
         eop.attrs = copy(attrs)
         eop.cpm.product_type = product_type
         eop.cpm.product_kind = EOPRODUCT_CATEGORY
@@ -38,19 +50,20 @@ class DefaultInitClass(EODataTreeSafeInit):
             dims=("x", "y"),
         )
         eop["/measurements/image/b01"] = eop["/measurements/image/b01"].assign_coords(
-            coords={"x": range(0, 1000), "y": range(0, 1000)})
+            coords={"x": range(0, 1000), "y": range(0, 1000)},
+        )
         return eop
 
     def init_container(
-            self,
-            url: AnyPath,
-            name: str,
-            attrs: Dict[str, Any],
-            product_type: str,
-            processing_version: str,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         eop = DataTree(name="p1")
         eop.cpm.product_type = product_type
@@ -62,7 +75,7 @@ class DefaultInitClass(EODataTreeSafeInit):
             dims=("x", "y"),
         )
         eop["/measurements/image/b01"] = eop["/measurements/image/b01"].assign_coords(
-            coords={"x": range(0, 1000), "y": range(0, 1000)}
+            coords={"x": range(0, 1000), "y": range(0, 1000)},
         )
 
         eoc = DataTree(name=name)
@@ -75,13 +88,39 @@ class DefaultInitClass(EODataTreeSafeInit):
 
 
 class DefaultFinalizeClass(EODataTreeSafeFinalize):
+    def finalize(
+        self,
+        eop,
+        url,
+        mapping,
+        mapping_manager,
+        **eop_kwargs,
+    ):
+        if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
+            return self.finalize_product(
+                eop,
+                url,
+                mapping,
+                mapping_manager,
+                **eop_kwargs,
+            )
+        elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            return self.finalize_container(
+                eop,
+                url,
+                mapping,
+                mapping_manager,
+                **eop_kwargs,
+            )
+        raise ValueError("Unhandled product kind")
+
     def finalize_product(
-            self,
-            eop,
-            url,
-            mapping,
-            mapping_manager,
-            **eop_kwargs,
+        self,
+        eop,
+        url,
+        mapping,
+        mapping_manager,
+        **eop_kwargs,
     ):
         eop["/measurements/image/b02"] = DataArray(
             name="b02_radiance",
@@ -91,16 +130,17 @@ class DefaultFinalizeClass(EODataTreeSafeFinalize):
 
         # eop["/measurements/image/b01"].assign_dims(("x", "y"))
         eop["/measurements/image/b02"] = eop["/measurements/image/b02"].assign_coords(
-            coords={"x": range(0, 1000), "y": range(0, 1000)})
+            coords={"x": range(0, 1000), "y": range(0, 1000)},
+        )
         return eop
 
     def finalize_container(
-            self,
-            container: DataTree,
-            url: AnyPath,
-            mapping: Optional[dict[str, Any]],
-            mapping_manager: EOPFAbstractMappingManager,
-            **eop_kwargs: Any,
+        self,
+        container: DataTree,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
     ) -> DataTree:
         container["/p1/measurements/image/b02"] = DataArray(
             name="b02_radiance",
@@ -108,5 +148,6 @@ class DefaultFinalizeClass(EODataTreeSafeFinalize):
             dims=("x", "y"),
         )
         container["/p1/measurements/image/b02"] = container["/p1/measurements/image/b02"].assign_coords(
-            coords={"x": range(0, 1000), "y": range(0, 1000)})
+            coords={"x": range(0, 1000), "y": range(0, 1000)},
+        )
         return container

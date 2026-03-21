@@ -8,14 +8,14 @@ import pandas as pd
 import xmlschema
 from defusedxml.ElementTree import fromstring, tostring
 from pydantic import alias_generators
-from xarray import DataArray, DataTree, Dataset
+from xarray import DataArray, Dataset, DataTree
 
 from eopf import EOLogging
+from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOLocalTemporaryFolder
-from eopf.store.mapping_manager import EOPreprocess
-from eopf.store.datatree_safe import EODataTreeSafeFinalize
-from eopf.store.mapping_manager import EOPFAbstractMappingManager
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPreprocess
+from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize
 
 # mypy: disable-error-code="union-attr"
 
@@ -180,6 +180,8 @@ def sanitize_quality_slant_range_coord(
 
 
 def prepare_noise_azimuth(product: DataTree) -> None:
+    if "noise_azimuth" not in product.quality:
+        return
     noise_azimuth = product.quality.noise_azimuth.compute()
     noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
         first_azimuth_time=noise_azimuth.first_azimuth_line,
@@ -353,7 +355,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
        }
     """
 
-    def finalize_product(
+    def finalize(
         self,
         eop: DataTree,
         url: AnyPath,
@@ -361,27 +363,19 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
-        return eop
-
-    def finalize_container(
-        self,
-        container: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
+        if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            raise ValueError("Only container kind allowed")
         annotations_metadata = parse_annotations(url.path)
 
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history", dict())
-        for _, product in container.children.items():
+        processing_history = eop.attrs.pop("processing_history", dict())
+        for _, product in eop.children.items():
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
             product.attrs.update(product_attrs)
@@ -413,8 +407,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             )
 
             # quality/noise_azimuth
-            if "noise_azimuth" in product.quality:
-                prepare_noise_azimuth(product)
+            prepare_noise_azimuth(product)
             # quality/noise_range
             if "noise_range" in product.quality:
                 sanitize_quality_ground_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
@@ -435,7 +428,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
                 additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
-        return container
+        return eop
 
 
 class S01OCNSafeFinalize(EODataTreeSafeFinalize):
@@ -447,7 +440,7 @@ class S01OCNSafeFinalize(EODataTreeSafeFinalize):
        }
     """
 
-    def finalize_product(
+    def finalize(
         self,
         eop: DataTree,
         url: AnyPath,
@@ -455,28 +448,20 @@ class S01OCNSafeFinalize(EODataTreeSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
-        return eop
-
-    def finalize_container(
-        self,
-        container: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
+        if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            raise ValueError("Only container kind allowed")
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history", dict())
+        processing_history = eop.attrs.pop("processing_history", dict())
         # duplicate and merge attributes into subproducts
-        for _, category in container.children.items():
+        for _, category in eop.children.items():
             for _, product in category.children.items():
                 product_attrs = {
-                    "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                    "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "processing_history": processing_history,
                 }
                 product.attrs.update(product_attrs)
-        return container
+        return eop
 
 
 class S01SLCSafeFinalize(EODataTreeSafeFinalize):
@@ -488,7 +473,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
        }
     """
 
-    def finalize_product(
+    def finalize(
         self,
         eop: DataTree,
         url: AnyPath,
@@ -496,27 +481,19 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
-        return eop
-
-    def finalize_container(
-        self,
-        container: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
+        if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            raise ValueError("Only container kind allowed")
         annotations_metadata = parse_annotations(url.path)
 
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history", dict())
-        for _, product in container.children.items():
+        processing_history = eop.attrs.pop("processing_history", dict())
+        for _, product in eop.children.items():
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
             product.attrs.update(product_attrs)
@@ -548,8 +525,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
             )
 
             # quality/noise_azimuth
-            if "noise_azimuth" in product.quality:
-                prepare_noise_azimuth(product)
+            prepare_noise_azimuth(product)
             # quality/noise_range
             if "noise_range" in product.quality:
                 sanitize_quality_slant_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
@@ -571,7 +547,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
                 additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
-        return container
+        return eop
 
 
 class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
@@ -583,7 +559,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
        }
     """
 
-    def finalize_product(
+    def finalize(
         self,
         eop: DataTree,
         url: AnyPath,
@@ -591,18 +567,10 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
-        return eop
-
-    def finalize_container(
-        self,
-        container: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        super().finalize_container(
-            container=container,
+        if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            raise ValueError("Only container kind allowed")
+        super().finalize(
+            eop=eop,
             url=url,
             mapping=mapping,
             mapping_manager=mapping_manager,
@@ -610,12 +578,12 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         )
 
         # Extract the container data
-        container_data = S01SXWSLCSafeFinalize._extract_container_data(container)
+        container_data = S01SXWSLCSafeFinalize._extract_container_data(eop)
 
         # empty the eocontainer
-        container_keys = list(container.keys())
+        container_keys = list(eop.keys())
         for product_name in container_keys:
-            del container[product_name]
+            del eop[product_name]
 
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
@@ -629,8 +597,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             for group_name, group in product_burst_data["quality"].items():
                 for var_name, var in group.items():
                     product[f"quality/{group_name}/{var_name}"] = var
-            container[product_burst_name] = product
-        return container
+            eop[product_burst_name] = product
+        return eop
 
     @staticmethod
     def _extract_container_data(container: DataTree) -> Dict[str, Any]:

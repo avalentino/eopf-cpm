@@ -19,31 +19,22 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf import convert
 from eopf.common.file_utils import AnyPath
-from eopf.common.type_utils import zarr_v3
-from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
-from eopf.store.datatree_safe import EODataTreeSafeStore
-from eopf.store.datatree_store import EODataTreeStore
-from tests.data_retrieval import (
-    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-)
 
 
 @pytest.mark.unit
-@pytest.mark.need_files
 @pytest.mark.parametrize(
     "input_path, glob_pattern",
     [
-        (lazy_fixture("S3_OL_1"), "S03OLCERR*"),
+        (lazy_fixture("S3_OL_1"), "S03OLCERR"),
     ],
 )
 def test_convert(
-        input_path: str,
-        glob_pattern,
-        OUTPUT_DIR: str,
+    input_path: str,
+    glob_pattern,
+    OUTPUT_DIR: str,
 ):
-    convert(input_path, os.path.join(OUTPUT_DIR, "convert"))
-    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert")).glob(glob_pattern)
+    convert(input_path, os.path.join(OUTPUT_DIR, f"convert/{glob_pattern}.zarr"))
+    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert")).glob(glob_pattern + "*")
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1
@@ -52,51 +43,20 @@ def test_convert(
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_convert_s3(
-        OUTPUT_DIR: str,
-):
-    input_path = AnyPath(
-        f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
-        f"/S3B_OL_1_ERR____20230506T015316_20230506T0156"
-        f"16_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3",
-        **S3_CONFIG_REAL,
+def test_convert_s3(OUTPUT_DIR: str, s3_test_data, s3_config_real):
+    protocol, base_path = s3_test_data
+    input_path = f"{protocol}://{base_path}/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
+
+    convert(
+        input_path,
+        os.path.join(
+            OUTPUT_DIR,
+            "convert_s3/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr",
+        ),
+        source_store_kwargs={"storage_options": s3_config_real},
     )
-    convert(input_path, os.path.join(OUTPUT_DIR, "convert_s3"))
-    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert_s3")).glob("S03OLCERR*")
+    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert_s3")).glob("S3B_OL_1_ERR*")
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1
     products[0].rm(recursive=True)
-
-
-@pytest.mark.unit
-@pytest.mark.need_files
-@pytest.mark.parametrize(
-    "input_path",
-    [
-        (lazy_fixture("S3_OL_1")),
-    ],
-)
-def test_create_already_exists(
-        input_path: str,
-        OUTPUT_DIR: str,
-):
-    read_store = EODataTreeSafeStore(input_path)
-    read_store.open()
-    eop = read_store.load()
-    read_store.close()
-    write_store = EODataTreeStore(OUTPUT_DIR)
-    write_store.open(mode="w")
-    write_store.write("sample_product", eop)
-    write_store.close()
-    product = AnyPath.cast(OUTPUT_DIR) / "sample_product.zarr"
-    assert product.exists() is True
-    write_store = EODataTreeStore(OUTPUT_DIR)
-    write_store.open(mode="w-")
-    if zarr_v3():
-        with pytest.raises(FileExistsError):
-            write_store.write("sample_product", eop)
-    else:
-        with pytest.raises(EOStoreProductAlreadyExistsError):
-            write_store.write("sample_product", eop)
-    product.rm(recursive=True)

@@ -1,0 +1,94 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+writer_dispatcher.py
+
+write_datatree
+
+"""
+
+from pathlib import Path
+from typing import Any, Optional
+
+from xarray import DataTree
+
+from eopf.exceptions.errors import EONoRegisteredWriterError
+from eopf.store.writer_registry import EOWriterRegistry
+from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter  # noqa
+
+
+def assert_writer_available(
+    path: Optional[str] = None,
+    engine: Optional[str] = None,
+) -> None:
+    """
+    Test if a writer is available to handle this file
+
+    Parameters
+    ----------
+    path: str
+        path to the corresponding product
+    engine: str
+        key for the EOStoreFactory to retrieve the correct type of store
+
+    Returns
+    -------
+    Type[EOProductStore]
+
+    See Also
+    --------
+    eopf.product.store.EOProductStore
+    eopf.product.store.store_factory.EOStoreFactory
+    """
+
+    if engine is not None:
+        writer = EOWriterRegistry.get_by_name(engine)
+        if not writer.guess_can_write(path):
+            raise EONoRegisteredWriterError(f"No writer  {engine} available to write {path}")
+        return
+    if path is not None:
+        EOWriterRegistry.get_by_target(path)
+        return
+
+    raise EONoRegisteredWriterError("Either path or engine requested")
+
+
+def write_datatree(
+    dtree: DataTree,
+    filename_or_obj: str | Path | Any,
+    *,
+    engine: str | None = None,
+    **kwargs: Any,
+) -> Any:
+    """
+    Write a DataTree using a registered EOWriter.
+
+    Parameters
+    ----------
+    dtree
+        DataTree to write.
+    filename_or_obj
+        Output target.
+    engine
+        Optional explicit writer name.
+    kwargs
+        Extra arguments forwarded to the writer.
+    """
+    writer_cls = (
+        EOWriterRegistry.get_by_name(engine) if engine is not None else EOWriterRegistry.get_by_target(filename_or_obj)
+    )
+
+    writer = writer_cls()
+    return writer.write(dtree=dtree, filename_or_obj=filename_or_obj, **kwargs)

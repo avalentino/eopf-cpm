@@ -24,16 +24,11 @@ from eopf.accessor.memmap_accessors import (
     MemMapToAttrAccessor,
     MultipleFilesMemMapAccessor,
 )
-from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorInvalidMappingParameters,
     AccessorRetrieveError,
     MissingArgumentError,
-)
-from tests.data_retrieval import (
-    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
 )
 
 
@@ -53,14 +48,11 @@ def test_fixed_memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = FixedMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
         ),
         packet_length_bytes=26,
     )
-
-    assert not memmap_accesssor.is_group("")
-    assert memmap_accesssor.is_variable("")
-    assert len(memmap_accesssor) == 0
 
     memmap_accesssor.set_config({"target_type": "uint16", "machin": "truc"})
     assert memmap_accesssor._target_type == "uint16"
@@ -73,6 +65,7 @@ def test_fixed_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = FixedMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             packet_length_bytes=26,
@@ -83,6 +76,7 @@ def test_fixed_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = FixedMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
         )
@@ -92,6 +86,7 @@ def test_fixed_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = FixedMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             packet_length_bytes=26,
@@ -102,6 +97,7 @@ def test_fixed_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = FixedMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             packet_length_bytes=26,
@@ -114,13 +110,14 @@ def test_fixed_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     fixed_memmap_accesssor = FixedMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
         ),
         packet_length_bytes=26,
     )
 
     fixed_memmap_accesssor.open(target_type="uint16")
-    numpy_array = fixed_memmap_accesssor["(0,16)"].compute()
+    numpy_array = fixed_memmap_accesssor.get_data("(0,16)").compute()
     assert numpy_array[0] == 8403
     assert numpy_array.shape[0] == 66808
     fixed_memmap_accesssor.close()
@@ -131,13 +128,14 @@ def test_fixed_memmap_open_scalar(EMBEDED_TEST_DATA_FOLDER: str):
     fixed_memmap_accesssor = FixedMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
         ),
         packet_length_bytes=26,
     )
 
     fixed_memmap_accesssor.open(target_type="s_uint8")
-    numpy_array = fixed_memmap_accesssor["(192,194)"].compute()
+    numpy_array = fixed_memmap_accesssor.get_data("(192,194)").compute()
     assert numpy_array[0] == 1
     assert numpy_array.shape[0] == 1  # scalar call
     fixed_memmap_accesssor.close()
@@ -145,19 +143,18 @@ def test_fixed_memmap_open_scalar(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_fixed_memmap_open_scalar_s3(EMBEDED_TEST_DATA_FOLDER: str):
-
+def test_fixed_memmap_open_scalar_s3(EMBEDED_TEST_DATA_FOLDER: str, s3_test_data, s3_config_real):
     fixed_memmap_accesssor = FixedMemMapAccessor(
         AnyPath(
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
+            f"{s3_test_data[0]}://{s3_test_data[1]}"
             f"/embedbed/FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
-            **dict(S3_CONFIG_REAL),
+            **dict(s3_config_real),
         ),
         packet_length_bytes=26,
     )
 
     fixed_memmap_accesssor.open(target_type="s_uint8")
-    numpy_array = fixed_memmap_accesssor["(192,194)"].compute()
+    numpy_array = fixed_memmap_accesssor.get_data("(192,194)").compute()
     assert numpy_array[0] == 1
     assert numpy_array.shape[0] == 1  # scalar call
     fixed_memmap_accesssor.close()
@@ -168,13 +165,14 @@ def test_fixed_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     fixed_memmap_accesssor = FixedMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "FixedMemMap_S3A_OL_0_EFR_ISPAnnotation.dat",
         ),
         packet_length_bytes=30,
     )
 
     fixed_memmap_accesssor.open(target_type="bytearray")
-    numpy_array = fixed_memmap_accesssor["(0,144)"].compute()
+    numpy_array = fixed_memmap_accesssor.get_data("(0,144)").compute()
     assert numpy_array.shape[1] == 18
     assert numpy_array.shape[0] == 13635
     print(numpy_array[0])
@@ -194,12 +192,12 @@ def test_fixed_memmap_write_uint16(OUTPUT_DIR):
     memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
-    memmap_accesssor["(0,16,16)"] = param
+    memmap_accesssor.write_data("(0,16,16)", param)
 
 
 @pytest.mark.unit
 def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+    memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
     memmap_kwargs = {
         "primary_header_length_bytes": 6,
@@ -214,18 +212,9 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
     }
 
     memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
-    assert len(memmap_to_att_accessor["/"].attrs) == 1
-    assert memmap_to_att_accessor["/"].attrs["hh_receive_channel_id"] == 0
+    assert len(memmap_to_att_accessor.get_data("/").attrs) == 1
+    assert memmap_to_att_accessor.get_data("/").attrs["hh_receive_channel_id"] == 0
     memmap_to_att_accessor.close()
-
-
-@pytest.mark.unit
-def test_memmap_to_attr_properties(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
-
-    assert not memmap_to_att_accessor.is_group("")
-    assert memmap_to_att_accessor.is_variable("")
-    assert len(memmap_to_att_accessor) == 0
 
 
 @pytest.mark.unit
@@ -250,7 +239,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing conf param primary_header_length_bytes
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "ancillary_header_length_bytes": 0,
@@ -267,7 +256,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing conf param ancillary_header_length_bytes
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -284,7 +273,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing conf param packet_length_start_position_bytes
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -301,7 +290,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing conf param packet_length_stop_position_bytes
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -318,7 +307,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing conf param mapping
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -332,7 +321,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing conf param types_mapping
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -349,7 +338,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing invalid open mode w
     with pytest.raises(NotImplementedError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -367,7 +356,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Mapping is missing params, i.e. dtype
     with pytest.raises(AccessorInvalidMappingParameters):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -382,11 +371,11 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         }
 
         memmap_to_att_accessor.open(**memmap_kwargs)
-        memmap_to_att_accessor["/"]
+        memmap_to_att_accessor.get_data("/")
 
     # File nothing.dat does not exist
     with pytest.raises(AccessorRetrieveError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -400,11 +389,11 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         }
 
         memmap_to_att_accessor.open(**memmap_kwargs)
-        memmap_to_att_accessor["/"]
+        memmap_to_att_accessor.get_data("/")
 
     # Data can not be retrieved due to invalid start and stop, i.e., -1 to 0
     with pytest.raises(AccessorRetrieveError):
-        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+        memmap_to_att_accessor = MemMapToAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "accessor"))
 
         memmap_kwargs = {
             "primary_header_length_bytes": 6,
@@ -419,7 +408,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         }
 
         memmap_to_att_accessor.open(**memmap_kwargs)
-        memmap_to_att_accessor["/"]
+        memmap_to_att_accessor.get_data("/")
 
 
 """
@@ -444,6 +433,7 @@ def test_memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
         ),
         primary_header_length_bytes=6,
@@ -451,10 +441,6 @@ def test_memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
         packet_length_start_position_bytes=4,
         packet_length_stop_position_bytes=6,
     )
-
-    assert not memmap_accesssor.is_group("")
-    assert memmap_accesssor.is_variable("")
-    assert len(memmap_accesssor) == 0
 
     memmap_accesssor.set_config({"target_type": "uint16", "machin": "truc"})
     assert memmap_accesssor._target_type == "uint16"
@@ -467,6 +453,7 @@ def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -480,6 +467,7 @@ def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -491,6 +479,7 @@ def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -504,6 +493,7 @@ def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -529,7 +519,7 @@ def test_memmap_write_uint16(OUTPUT_DIR):
     memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
-    memmap_accesssor["(0,16,16)"] = param
+    memmap_accesssor.write_data("(0,16,16)", param)
 
 
 @pytest.mark.unit
@@ -537,6 +527,7 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
         ),
         primary_header_length_bytes=6,
@@ -548,7 +539,7 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor.open(target_type="uint16")
     # open again
     memmap_accesssor.open(target_type="uint16")
-    numpy_array = memmap_accesssor["(352,368,16)"].compute()
+    numpy_array = memmap_accesssor.get_data("(352,368,16)").compute()
     assert numpy_array[0] == 16355
     assert numpy_array.shape[0] == 2
     memmap_accesssor.close()
@@ -556,12 +547,12 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_memmap_open_uint16_s3(dask_context_processes):
+def test_memmap_open_uint16_s3(dask_context_processes, s3_test_data, s3_config_real):
     memmap_accesssor = MemMapAccessor(
         AnyPath(
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
+            f"{s3_test_data[0]}://{s3_test_data[1]}"
             f"/embedbed/MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
-            **dict(S3_CONFIG_REAL),
+            **dict(s3_config_real),
         ),
         primary_header_length_bytes=6,
         ancillary_header_length_bytes=0,
@@ -572,7 +563,7 @@ def test_memmap_open_uint16_s3(dask_context_processes):
     memmap_accesssor.open(target_type="uint16")
     # open again
     memmap_accesssor.open(target_type="uint16")
-    numpy_array = memmap_accesssor["(352,368,16)"].compute()
+    numpy_array = memmap_accesssor.get_data("(352,368,16)").compute()
     print(numpy_array)
     assert numpy_array[0] == 16355
     assert numpy_array.shape[0] == 2
@@ -610,6 +601,7 @@ def test_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
         ),
         primary_header_length_bytes=6,
@@ -619,7 +611,7 @@ def test_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="bytearray")
-    numpy_array = memmap_accesssor["(472,520,48)"].compute()
+    numpy_array = memmap_accesssor.get_data("(472,520,48)").compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
     assert numpy.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
@@ -648,6 +640,7 @@ def test_s2memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
         ),
         primary_header_length_bytes=6,
@@ -655,10 +648,6 @@ def test_s2memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
         packet_length_start_position_bytes=4,
         packet_length_stop_position_bytes=6,
     )
-
-    assert not memmap_accesssor.is_group("")
-    assert memmap_accesssor.is_variable("")
-    assert len(memmap_accesssor) == 0
 
     memmap_accesssor.set_config({"target_type": "uint16", "machin": "truc"})
     assert memmap_accesssor._target_type == "uint16"
@@ -671,6 +660,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -684,6 +674,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -695,6 +686,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -708,6 +700,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
+                "accessor",
                 "Machinbidule.dat",
             ),
             primary_header_length_bytes=6,
@@ -726,6 +719,7 @@ def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
         ),
         primary_header_length_bytes=6,
@@ -735,7 +729,7 @@ def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="uint16")
-    dask_array = memmap_accesssor["178,192,14"]
+    dask_array = memmap_accesssor.get_data("178,192,14")
     print(dask_array)
     numpy_array = dask_array.compute()
     print(numpy_array)
@@ -753,6 +747,7 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
         ),
         primary_header_length_bytes=6,
@@ -762,7 +757,7 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="var_bytearray")
-    numpy_array = memmap_accesssor["544,None,-1"].compute()
+    numpy_array = memmap_accesssor.get_data("544,None,-1").compute()
     assert numpy_array.shape[1] == 11784
     assert numpy_array.shape[0] == 24
     # testing the first 18 elements only
@@ -775,6 +770,7 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
         ),
         primary_header_length_bytes=6,
@@ -784,7 +780,7 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="bytearray")
-    numpy_array = memmap_accesssor["472,520,48"].compute()
+    numpy_array = memmap_accesssor.get_data("472,520,48").compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 24
     assert numpy.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
@@ -796,6 +792,7 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
+            "accessor",
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
         ),
         primary_header_length_bytes=6,
@@ -805,7 +802,7 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="s_uint16")
-    numpy_array = memmap_accesssor["178,192,14"].compute()
+    numpy_array = memmap_accesssor.get_data("178,192,14").compute()
     # packet sequence count is from 0 to nb_packets
     assert numpy_array[0] == 0
     assert numpy_array.shape[0] == 1
@@ -827,4 +824,4 @@ def test_s2memmap_write_uint16(OUTPUT_DIR):
     memmap_accesssor.open(mode="w", target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
-    memmap_accesssor["0,16,16"] = param
+    memmap_accesssor.write_data("0,16,16", param)

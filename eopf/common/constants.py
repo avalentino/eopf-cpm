@@ -146,7 +146,6 @@ NO_PATH_MATCH = "NO FILE/DIR MATCH"
 # Path constants
 EOPF_CPM_PATH = eopf.__path__[0]
 EOPF_CPM_DEFAULT_CONFIG_FILE = os.path.join(EOPF_CPM_PATH, "config", "default", "eopf.toml")
-EOPF_CPM_TESTS_PATH = os.path.join(os.path.dirname(EOPF_CPM_PATH), "tests")
 
 ROOT_PATH_DATATREE = "/"
 

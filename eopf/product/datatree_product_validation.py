@@ -22,6 +22,7 @@ EOProduct validation implementation
 import os
 import re
 from logging import Logger
+from pathlib import Path
 from typing import Any, Callable, Dict, Hashable, List, Optional
 
 import dask.array as da
@@ -56,7 +57,7 @@ from eopf.common.constants import (
     XARRAY_FILL_VALUE,
     ZARR_EOV_ATTRS,
 )
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
@@ -319,9 +320,9 @@ def check_group_validity(
         # Validate variables in this node's dataset
         # ----------------------------------------------------
         if node.ds is not None:
-            for var_name, da in node.ds.data_vars.items():
+            for var_name, dar in node.ds.data_vars.items():
                 check_variable_validity(
-                    da,
+                    dar,
                     rel_path=rel_path,
                     var_name=str(var_name),
                     out_anomalies=out_anomalies,
@@ -850,7 +851,7 @@ def check_product_model_validity(
         validation_mode (str): selected validation mode: possible values
     """
 
-    models_folder = EOConfiguration().get("model__folder")
+    models_folder = str(EOConfiguration().get("model__folder"))
     if product.cpm.product_type is None:
         append_to_anomalies(
             out_anomalies,
@@ -859,30 +860,30 @@ def check_product_model_validity(
             logger,
         )
         return
-    model_local = AnyPath.cast(models_folder) / f"{product.cpm.product_type}.json"
+    product_type: str = product.cpm.product_type
+    model_local = Path(models_folder) / f"{product_type}.json"
     if not model_local.exists():
         # try alternative model folder:
         if EOConfiguration().has_value("model__alt_folder"):
-            models_alt_folder = EOConfiguration().get("model__alt_folder")
-            model_local = AnyPath.cast(models_alt_folder) / f"{product.cpm.product_type}.json"
+            models_alt_folder = str(EOConfiguration().get("model__alt_folder"))
+            model_local = Path(models_alt_folder) / f"{product_type}.json"
             if not model_local.exists():
                 append_to_anomalies(
                     out_anomalies,
                     "MODEL",
-                    f"No product type model {model_local.path} found in folder {models_alt_folder} "
-                    f"of in {models_folder}",
+                    f"No product type model {model_local} found in folder {models_alt_folder} of in {models_folder}",
                     logger,
                 )
         else:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"No product type model {model_local.path} found in folder {models_folder}",
+                f"No product type model {model_local} found in folder {models_folder}",
                 logger,
             )
         return
     if logger is not None:
-        logger.debug(f"Found model file : {model_local.path}")
+        logger.debug(f"Found model file : {model_local}")
     data = load_json_file(model_local)
     loaded = EOProductModel(**data)
     validate_product_against_model(product, loaded, "EXACT", out_anomalies, logger)
@@ -993,7 +994,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     return model
 
 
-def product_to_model_json_file(product: DataTree, filepath: AnyPath) -> None:
+def product_to_model_json_file(product: DataTree, filepath: Path) -> None:
     """
     Convert a product to a json model
 

@@ -1,4 +1,3 @@
-#
 # Copyright (C) 2025 ESA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -24,7 +23,7 @@ import os
 import pathlib
 import warnings
 from collections.abc import MutableMapping
-from typing import Any, Iterator, List, Optional, Union
+from typing import Any, List, Optional, Union
 
 import dask
 import numpy as np
@@ -33,7 +32,7 @@ import rioxarray
 import xarray
 from xarray import DataArray, Dataset
 
-from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
@@ -51,7 +50,7 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 os.environ["GDAL_PAM_ENABLED"] = "NO"
 
 
-@EOAccessorFactory.register_accessor("jp2")
+@EOAccessorRegistry.register_accessor("jp2")
 class EORasterIOAccessor(EOAccessor):
     """
     Accessor representation to access Raster like jpg2000 or tiff.
@@ -71,7 +70,7 @@ class EORasterIOAccessor(EOAccessor):
         super().__init__(url, *args, **kwargs)
         self._raster: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset]] = None
 
-    def __getitem__(self, key: str) -> Union[xarray.DataArray, xarray.Dataset]:
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         """
         Get the data from a raster file
         Parameters
@@ -90,12 +89,7 @@ class EORasterIOAccessor(EOAccessor):
             return xarray.DataArray(data=node)
         return node
 
-    def __len__(self) -> int:
-        if self._raster is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        return 2
-
-    def __setitem__(self, key: str, value: xarray.DataArray | xarray.Dataset) -> None:
+    def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         """
         Write a variable to a rasterio raster
         Parameters
@@ -125,42 +119,6 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         super().close()
         self._raster = None
-
-    # docstr-coverage: inherited
-    @property
-    def is_erasable(self) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        try:
-            node = self._select_node(path)
-            return isinstance(node, (xarray.Dataset, xarray.DataArray))
-        except AccessorInvalidRequestError:
-            return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        try:
-            node = self._select_node(path)
-            return isinstance(node, xarray.Variable)
-        except AccessorInvalidRequestError:
-            return False
-
-    # docstr-coverage: inherited
-    @property
-    def is_writeable(self) -> bool:
-        return True
-
-    # docstr-coverage: inherited
-    def iter(self, path: str) -> Iterator[str]:
-        node = self._select_node(path)
-        if path in ["", "/"]:
-            return iter(["value", "coordinates"])
-        if isinstance(node, xarray.Dataset):
-            return iter(node.keys())  # type: ignore
-
-        return iter([])
 
     # docstr-coverage: inherited
     def open(
@@ -196,7 +154,7 @@ class EORasterIOAccessor(EOAccessor):
         group_path: str,
         attrs: Optional[MutableMapping[str, Any]] = None,
     ) -> None:  # pragma: no cover
-        raise NotImplementedError
+        pass
 
     # docstr-coverage: inherited
     @staticmethod
@@ -247,7 +205,7 @@ class EORasterIOAccessor(EOAccessor):
             raise NotImplementedError
 
 
-@EOAccessorFactory.register_accessor("jp2metadata")
+@EOAccessorRegistry.register_accessor("jp2metadata")
 class EORasterIOAccessorToAttr(EORasterIOAccessor):
     """
     Accessor representation to access Raster like jpg2000 or tiff of the given URL to extract attributes.
@@ -379,24 +337,8 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
         eog: DataArray = DataArray(name="product_metadata", attrs=self._translated_attrs)
         return eog
 
-    # docstr-coverage: inherited
-    def __len__(self) -> int:
-        if not self.status == AccessorStatus.OPEN:
-            raise AccessorNotOpenError("Accessor must be open before access ")
-        return len(self._translated_attrs)
 
-    # docstr-coverage: inherited
-
-    def is_group(self, path: str) -> bool:
-        return True
-
-    # docstr-coverage: inherited
-
-    def is_variable(self, path: str) -> bool:
-        return False
-
-
-@EOAccessorFactory.register_accessor("multi_source_raster")
+@EOAccessorRegistry.register_accessor("multi_source_raster")
 class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
     """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.
 
@@ -414,7 +356,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url, *args, **kwargs)
-        self.urls: List[AnyPath] = [p for p in self.url.glob("")]
+        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.exists()]
         if not self.urls:
             raise FileNotFoundError(f"No file found in : {self.url} {self.urls}")
         self._source_order: List[str] = []
@@ -473,7 +415,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         super().close()
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
-        ndarray_list = [store["value"].data for store in self._stores]
+        ndarray_list = [store.get_data("value").data for store in self._stores]
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         # Shortcut with only one raster
         if len(ndarray_list) == 1:
@@ -505,7 +447,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             ],
         )
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         """
         This method is used to return eo_variables if parameters value match
 
@@ -531,39 +473,8 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
         self.urls = sorted_urls
 
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
 
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
-        raise NotImplementedError()
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        if path in ["", "/"]:
-            return False
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        if not self.is_variable(path):
-            raise KeyError(f"{path} is not iterable")
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError()
-
-
-@EOAccessorFactory.register_accessor("folded_multi_source_raster")
+@EOAccessorRegistry.register_accessor("folded_multi_source_raster")
 class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.
     Optionally, one of the dimensions of the N-dimensional raster can be folded to generate a N+1-dimensional raster.
@@ -625,7 +536,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}") from e
         return elem.text
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         """
         This method is used to return the data in an eo_variable with concatenated and folded data
 

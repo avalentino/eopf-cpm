@@ -23,7 +23,7 @@ Numpy etc
 """
 
 import datetime
-from typing import Any, Callable, Optional, Sequence
+from typing import Any, Callable, Optional, Sequence, Literal
 
 import numpy as np
 from xarray.namedarray.utils import module_available
@@ -34,6 +34,10 @@ from eopf.common.types import ZarrFormat
 
 def zarr_v3() -> bool:
     return module_available("zarr", minversion="3")
+
+
+def installed_zarr_format() -> int:
+    return 3 if zarr_v3() else 2
 
 
 def zarr_mode_check(zarr_format: ZarrFormat) -> None:
@@ -50,12 +54,23 @@ def ensure_blosc2_available() -> None:
         ) from e
 
 
-def get_blosc_codec(*, zarr_format: ZarrFormat, cname: str = "zstd", clevel: int = 5, shuffle: int = 1) -> Any:
+BloscCnameLiteral = Literal["blosclz", "lz4", "lz4hc", "snappy", "zlib", "zstd"]
+
+
+def get_blosc_codec(
+    *,
+    zarr_format: ZarrFormat,
+    cname: BloscCnameLiteral = "zstd",
+    clevel: int = 5,
+    shuffle: int = 1,
+    blocksize: int | None = None,
+) -> Any:
     """
     Return the correct Blosc codec depending on the target Zarr format.
 
     Parameters
     ----------
+    blocksize: codec blocksize, None -> auto
     zarr_format : ZarrFormat
         2 or 3, the Zarr format to write
     cname : str
@@ -63,7 +78,12 @@ def get_blosc_codec(*, zarr_format: ZarrFormat, cname: str = "zstd", clevel: int
     clevel : int
         Compression level
     shuffle : int
-        Shuffle type (0=no, 1=bytes, 2=bit)
+        shuffle meaning:
+           -1 = auto   (v2 only)
+           0 = no shuffle
+           1 = byte shuffle
+           2 = bit shuffle shuffle meaning:
+
 
     Returns
     -------
@@ -72,14 +92,52 @@ def get_blosc_codec(*, zarr_format: ZarrFormat, cname: str = "zstd", clevel: int
     if zarr_format == 2:
         from numcodecs import Blosc
 
-        return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
+        return Blosc(cname=cname, clevel=clevel, shuffle=shuffle, blocksize=0 if blocksize is None else blocksize)
 
     elif zarr_format == 3:
+        if not zarr_v3():
+            raise RuntimeError("Lib zarr v3 is not installed while requesting zarr format 3")
         # Ensure blosc2 backend is installed for Zarr v3
         ensure_blosc2_available()
-        from zarr.codecs import Blosc
+        from zarr.codecs import BloscCodec, BloscShuffle
 
-        return Blosc(cname=cname, clevel=clevel, shuffle=shuffle)
+        shuffle_map = {
+            0: BloscShuffle.noshuffle,
+            1: BloscShuffle.shuffle,
+            2: BloscShuffle.bitshuffle,
+        }
+        from zarr.codecs import BloscCname
+
+        cname_map = {
+            "blosclz": BloscCname.blosclz,
+            "lz4": BloscCname.lz4,
+            "lz4hc": BloscCname.lz4hc,
+            "snappy": BloscCname.snappy,
+            "zlib": BloscCname.zlib,
+            "zstd": BloscCname.zstd,
+        }
+
+        if shuffle == -1:
+            raise ValueError(
+                "shuffle=-1 (AUTOSHUFFLE) is supported by numcodecs Blosc for Zarr v2, not by Zarr v3 BloscCodec",
+            )
+
+        try:
+            v3_shuffle = shuffle_map[shuffle]
+        except KeyError as e:
+            raise ValueError(f"Unsupported shuffle={shuffle!r} for BloscCodec") from e
+
+        try:
+            v3_cname = cname_map[cname]
+        except KeyError as e:
+            raise ValueError(f"Unsupported cname={cname!r}") from e
+
+        return BloscCodec(
+            cname=v3_cname,
+            clevel=clevel,
+            shuffle=v3_shuffle,
+            blocksize=0 if blocksize is None else blocksize,
+        )
 
     else:
         raise ValueError(f"Unsupported zarr_format={zarr_format}")

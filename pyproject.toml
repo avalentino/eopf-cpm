@@ -191,8 +191,8 @@ convert = "eopf.cli.cli_convert:EOCLIConvert"
 model = "eopf.cli.cli_model:EOCLIModel"
 validate = "eopf.cli.cli_validate:EOCLIValidate"
 
-[project.entry-points."eopf.store.mapping_folder"]
-default = "eopf.store.mapping"
+[project.entry-points."eopf.io.mapping_folder"]
+default = "eopf.io.mapping"
 
 [tool.ruff]
 line-length = 120

@@ -24,7 +24,7 @@ mostly used in kerchunk for netcdf parsing
 """
 
 import pathlib
-from typing import Any, Iterator, MutableMapping, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Optional
 
 import netCDF4 as nc
 import zarr
@@ -32,17 +32,14 @@ from dask import array as da
 from distributed import Future
 from xarray import DataArray
 
-from eopf import EOLogging
-from eopf.accessor.abstract import EOAccessor
+from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
-from eopf.common.dtree_utils import is_attrs_only
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import convert_to_native_python_type, get_blosc_codec, zarr_v3
-from eopf.common.types import Chunk, ZarrFormat
-from eopf.dask_utils import dask_helpers
-from eopf.dask_utils.dask_helpers import FutureLike
-from eopf.exceptions import AccessorNotOpenError
+from eopf.common.type_utils import zarr_v3
+from eopf.common.types import Chunk
+from eopf.dask_utils.dask_helpers import ImmediateFuture
+from eopf.logging.log import EOLogging
 
 ZARR_FORMAT = 2
 
@@ -50,11 +47,12 @@ if TYPE_CHECKING:
     from eopf.common.types import ZarrStoreLike
 
 
-class EOZarrAccessor(EOAccessor):
+class EOZarrAccessor(EOReadOnlyAccessor):
     """
     Accessor representation to access to a Zarr file on the given URL.
 
     Url can be used to access to S3 and/or zip files.
+    ReadOnly, if you want to write zarr use direclty xarray or write_datatree
 
     .. warning::
         zip file on S3 is not available in writing mode.
@@ -98,10 +96,8 @@ class EOZarrAccessor(EOAccessor):
         self._zstore: Optional["ZarrStoreLike"] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._delayed_writing: bool = True
-        self._futures_list: list[Future[Any] | FutureLike] = []
+        self._futures_list: list[Future[Any] | ImmediateFuture] = []
         self._open_kwargs: dict[str, Any] = {}
-        self._xarray_kwargs: dict[str, Any] = {}
-        self._waiting_attrs: dict[str, Any] = {}
 
         if isinstance(url, (str, AnyPath)):
             super().__init__(url, *args, **kwargs)
@@ -153,9 +149,6 @@ class EOZarrAccessor(EOAccessor):
         super().open(mode, chunk_sizes)
         # dask can take specific kwargs (and probably zarr too).
 
-        # set dask kwargs
-        self._xarray_kwargs = self._set_xarray_kwargs(**kwargs)
-
         # set zarr kwargs
         if open_kwargs is None:
             self._open_kwargs = {}
@@ -170,9 +163,6 @@ class EOZarrAccessor(EOAccessor):
             else:
                 self._open_kwargs["zarr_format"] = 2
 
-        self._delayed_writing = delayed_writing
-        # ~ self._zarr_kwargs.update(**kwargs)
-        # ~ self._dask_kwargs.update(**kwargs)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
         self._chunk_sizes = chunk_sizes
@@ -195,128 +185,14 @@ class EOZarrAccessor(EOAccessor):
 
         return self
 
-    def _set_xarray_kwargs(
-        self,
-        xarray_kwargs: Optional[dict[str, Any]] = None,
-        zarr_format: ZarrFormat = 2,
-        **kwargs: Any,
-    ) -> dict[str, Any]:
-        """Set dask kwargs based on given dask kwargs and other kwargs
-
-        library specifics parameters :
-            - compressor : numcodecs compressor. ex : Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
-
-        Parameters
-        ----------
-        xarray_kwargs: dict
-            kwargs for dask
-        **kwargs: Any
-            extra kwargs of open on library used.
-
-        Returns
-        ----------
-        dict[str, Any]
-        """
-        if xarray_kwargs is None:
-            xarray_kwargs = {}
-
-        if self._mode not in ["r", "r+"]:
-            xarray_kwargs.setdefault(
-                "compressor",
-                get_blosc_codec(
-                    zarr_format=zarr_format,
-                    cname=EOZarrAccessor.default_alg,
-                    clevel=EOZarrAccessor.default_comp,
-                    shuffle=EOZarrAccessor.default_shuffle,
-                ),
-            )
-            xarray_kwargs.setdefault("compute", False)
-            xarray_kwargs.setdefault("overwrite", True)
-            if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
-                compressor_alg = kwargs.pop("dask_compression", self.default_alg)
-                compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
-                compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
-                custom_compressor = get_blosc_codec(
-                    zarr_format=zarr_format,
-                    cname=compressor_alg,
-                    clevel=compressor_level,
-                    shuffle=compressor_shuffle,
-                )
-                xarray_kwargs["compressor"] = custom_compressor
-
-        return xarray_kwargs
-
-    def _compute(self) -> None:
-        if len(self._futures_list) > 0:
-            self._logger.debug("Starting Dask delayed computation")
-            dask_helpers.wait_and_get_results(self._futures_list)
-            self._logger.debug("Dask delayed computation finished")
-        if self._root is None and len(self._waiting_attrs) > 0:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        for group_path, attrs in self._waiting_attrs.items():
-            self._root[group_path].attrs.update(convert_to_native_python_type(attrs))  # type: ignore
-        self._futures_list = []
-        self._waiting_attrs = {}
-
     # docstr-coverage: inherited
     def close(self) -> None:
         self.check_is_opened()
 
-        root = not_none(self._root)
-        self._compute()
-
-        if self._mode in ("w", "r+"):
-            zarr.consolidate_metadata(root.store)
-
         super().close()
         self._root = None
 
-    # ---------------------------------------------------------------------
-    # group / variable checks
-    # ---------------------------------------------------------------------
-
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        if self._root is not None and isinstance(self._root[path], zarr.Group):
-            return True
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        if self._root is not None and isinstance(self._root[path], zarr.Array):
-            return True
-        return False
-
-    # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        self.check_is_opened()
-        self._waiting_attrs[group_path] = attrs if attrs is not None else {}
-
-    def write(self) -> None:
-        """
-        Finalise the writing for asynchronous vars/groups ( delayed)
-        Returns
-        -------
-
-        """
-        self.check_is_opened()
-        root = not_none(self._root)
-        self._logger.debug("Starting write")
-        self._compute()
-
-        # only if we write
-        if self._mode in ["w", "r+"]:
-            zarr.consolidate_metadata(root.store)
-
-    # docstr-coverage: inherited
-    def iter(self, path: str) -> Iterator[str]:
-        self.check_is_opened()
-        root = not_none(self._root)
-        return iter(root.get(path, []))
-
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         Get the zarr data at key
         Parameters
@@ -350,77 +226,6 @@ class EOZarrAccessor(EOAccessor):
         # Use dask to read lazily / in parallel (kerchunk-friendly)
         var_data = da.from_zarr(obj)
         return DataArray(data=var_data, attrs=obj.attrs)
-
-    def __setitem__(self, key: str, value: "DataArray") -> None:
-        """
-        Wrtie the value to the zarr
-        Parameters
-        ----------
-        key : path to set to the zarr
-        value : variable or group to set
-
-        Returns
-        -------
-
-        """
-
-        self.check_is_opened()
-        if not isinstance(value, DataArray):
-            raise TypeError("Only DataArray accepted")
-        root: Any = not_none(self._root)
-        if is_attrs_only(value):
-            root.create_group(key, overwrite=True)
-            self.write_attrs(key, value.attrs)
-            if not self._delayed_writing:
-                self._compute()
-            return
-
-        dask_array = da.asarray(value.data, dtype=value.dtype)
-        fill_value = value.attrs.get("fill_value")
-
-        if dask_array.size > 0:
-            # Keep your existing special-case path for graphs that break to_zarr (0-dim/divide-by-zero etc.)
-            if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
-                out = value.data.compute()
-                # Use create_array for v3 (also works in v2)
-                root.create_array(
-                    name=key,
-                    shape=out.shape,
-                    chunks=out.shape,
-                    dtype=out.dtype,
-                    fill_value=fill_value,
-                    overwrite=True,
-                )
-                root[key].attrs.update(convert_to_native_python_type(value.attrs))
-            else:
-                self.write_attrs(key, value.attrs)
-                delayed_val = dask_array.to_zarr(
-                    self.url.to_zarr_store(),
-                    component=key,
-                    fill_value=fill_value,
-                    zarr_format=ZARR_FORMAT,  # 🔒 force format 2
-                    **self._xarray_kwargs,
-                )
-                if delayed_val is not None:
-                    self._futures_list.extend(dask_helpers.compute(delayed_val))
-        else:
-            root.create(key, shape=dask_array.shape)
-            self.write_attrs(key, value.attrs)
-
-        if not self._delayed_writing:
-            self._compute()
-
-    def __delitem__(self, key: str) -> None:
-        self.check_is_opened()
-        del not_none(self._root)[key]
-
-    def __len__(self) -> int:
-        self.check_is_opened()
-        return len(not_none(self._root))
-
-    def __iter__(self) -> Iterator[str]:
-        self.check_is_opened()
-        return iter(not_none(self._root))
 
     # docstr-coverage: inherited
     @staticmethod

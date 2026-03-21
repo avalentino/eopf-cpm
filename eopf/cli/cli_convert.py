@@ -28,7 +28,7 @@ import click
 from eopf import EOConfiguration, __version__, convert
 from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.logging import EOLogging
-from eopf.store.datatree_store import ZARR_PRODUCT_FORMAT
+from eopf.store.convert import NamingStrategy
 
 
 class EOCLIConvert(EOPFPluginCommandCLI):
@@ -48,8 +48,13 @@ class EOCLIConvert(EOPFPluginCommandCLI):
     cli_params: list[click.Parameter] = [
         click.Argument(["source_path"], type=click.Path()),
         click.Argument(["target_path"], type=click.Path()),
-        click.Option(["--target_format"], type=str, default=ZARR_PRODUCT_FORMAT),
+        click.Option(["--target_format"], type=str),
         click.Option(["--mapping-folder"], type=click.Path()),
+        click.Option(
+            ["--naming-strategy"],
+            type=str,
+            help="naming strategy; GIVEN : keep origin target_path, PRODUCT_NAME : target_path / product.name + engine extension, PRODUCT_ID: target_path / product.id + engine extension",
+        ),
     ]
     help = (
         "Convert a product to an other format\n\n\n"
@@ -57,16 +62,18 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         "Args:\n\n"
         "  source_path = Source product to convert\n\n"
         "  target_path = Product to write the result to or directory\n\n"
-        "  [--target_format] = specify the target format if directory given (ex: zarr)\n\n"
+        "  [--target_format] = specify the target format, mandatory with PRODUCT_NAME or PRODUCT_ID naming (ex: zarr)\n\n"
         "  [--mapping-folder] = specify alternative mapping folder\n\n"
+        "  [--naming_strategy] = specify naming strategy\n\n"
     )
 
     @staticmethod
     def callback_function(
         source_path: str,
         target_path: str,
-        target_format: str,
+        target_format: None | str,
         mapping_folder: None | str,
+        naming_strategy: None | NamingStrategy,
         *args: Any,
         **kwargs: Any,
     ) -> Any:
@@ -74,10 +81,10 @@ class EOCLIConvert(EOPFPluginCommandCLI):
 
         Parameters
         ----------
+        naming_strategy
         source_path
         target_path
         target_format
-        mask_and_scale
         mapping_folder
 
         Returns
@@ -96,7 +103,8 @@ class EOCLIConvert(EOPFPluginCommandCLI):
             _, name = convert(
                 source_path=source_path,
                 target_path=target_path,
-                target_format=target_format,
+                target_store_kwargs={"engine": target_format} if target_format else None,
+                naming_strategy=naming_strategy if naming_strategy is not None else "GIVEN",
             )
             logger.info(f"Converted to {name}")
         except Exception as e:

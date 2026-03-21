@@ -17,9 +17,10 @@ import os
 import pytest
 from xarray import DataArray
 
-from eopf import EODataTreeSafeStore
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
+from eopf.store.safe_reader import EODataTreeSafeReader
+
 
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
@@ -58,13 +59,9 @@ def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
     my_mapping_factory.register_mapping(from_legacy_attr_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
-    product = (
-        EODataTreeSafeStore(
-            url=custom_sen3_product,
-            mapping_manager=my_mapping_manager,
-        )
-        .open()
-        .load("test")
+    product = EODataTreeSafeReader().open_datatree(
+        filename_or_obj=custom_sen3_product,
+        mapping_manager=my_mapping_manager,
     )
     assert product is not None
     print(product)
@@ -92,11 +89,10 @@ def test_transfomer_mapping_scaled(custom_transformer_mapping, custom_sen3_produ
     my_mapping_factory.register_mapping(custom_transformer_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
-    product = (
-        EODataTreeSafeStore(url=custom_sen3_product, mapping_manager=my_mapping_manager, mask_and_scale=True)
-        .open()
-        .load("test_with_mask_and_scale")
+    product = EODataTreeSafeReader().open_datatree(
+        filename_or_obj=custom_sen3_product, mapping_manager=my_mapping_manager, mask_and_scale=True,
     )
+
     # test EOProduct was created
     assert product is not None
     # test variable total_ozone was created under conditions/meteo/
@@ -143,7 +139,7 @@ def test_transfomer_mapping_scaled(custom_transformer_mapping, custom_sen3_produ
 
 
 @pytest.mark.unit
-def test_transfomer_mapping_unscaled(custom_transformer_mapping, custom_sen3_product):
+def test_transformer_mapping_unscaled(custom_transformer_mapping, custom_sen3_product):
     """
     Test realistic transformer operations in one mapping whn scalling is not applies
     """
@@ -153,10 +149,8 @@ def test_transfomer_mapping_unscaled(custom_transformer_mapping, custom_sen3_pro
     my_mapping_factory.register_mapping(custom_transformer_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
-    product = (
-        EODataTreeSafeStore(url=custom_sen3_product, mapping_manager=my_mapping_manager)
-        .open()
-        .load("test_without_mask_and_scale")
+    product = EODataTreeSafeReader().open_datatree(
+        filename_or_obj=custom_sen3_product, mapping_manager=my_mapping_manager,
     )
 
     # test EOProduct was created
@@ -200,13 +194,9 @@ def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
     my_mapping_factory.register_mapping(custom_safe_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
-    product = (
-        EODataTreeSafeStore(
-            url=custom_sen3_product,
-            mapping_manager=my_mapping_manager,
-        )
-        .open()
-        .load("test")
+    product = EODataTreeSafeReader().open_datatree(
+        filename_or_obj=custom_sen3_product,
+        mapping_manager=my_mapping_manager,
     )
     assert product is not None
     print(product.attrs)
@@ -222,13 +212,9 @@ def test_custom_container_mapping(custom_safe_container_mapping, custom_sen3_pro
     my_mapping_factory.register_mapping(custom_safe_container_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
-    container = (
-        EODataTreeSafeStore(
-            url=custom_sen3_product,
-            mapping_manager=my_mapping_manager,
-        )
-        .open()
-        .load("test")
+    container = EODataTreeSafeReader().open_datatree(
+        filename_or_obj=custom_sen3_product,
+        mapping_manager=my_mapping_manager,
     )
     assert container is not None
     print(container.attrs)

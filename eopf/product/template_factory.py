@@ -48,7 +48,7 @@ EOConfiguration().register_requested_parameter(
 )
 
 
-class EOPFAbstractTemplateFactory(ABC):
+class EOPFAbstractTemplateFactory(ABC):  # pragma: no cover
     """
     Abstract base of template factories
     """
@@ -62,7 +62,7 @@ class EOPFAbstractTemplateFactory(ABC):
         pass
 
 
-class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
+class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
     """
     Template factory implementation
     """

@@ -6,8 +6,8 @@ from xarray import DataTree
 from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath
-from eopf.store.datatree_safe import EODataTreeSafeFinalize
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
+from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize
 
 logger = EOLogging().get_logger(__name__)
 
@@ -74,28 +74,7 @@ class L0GenericSafeFinalize(EODataTreeSafeFinalize):
     with new values.
     """
 
-    def finalize_container(
-        self,
-        container: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        """
-        Finalizes the container.
-
-        :param container: EOContainer to be finalized
-        :param url: File path or remote location of the data file
-        :param mapping: Optional mapping dictionary for auxiliary operations
-        :param mapping_manager: Instance of EOPFAbstractMappingManager to handle
-            metadata mappings
-        :param eop_kwargs: Additional keyword arguments
-        """
-        recursive_copy_attrs_to_products(container, copy.deepcopy(container.attrs))
-        return container
-
-    def finalize_product(
+    def finalize(
         self,
         eop: DataTree,
         url: AnyPath,
@@ -104,13 +83,16 @@ class L0GenericSafeFinalize(EODataTreeSafeFinalize):
         **eop_kwargs: Any,
     ) -> DataTree:
         """
-        Finalizes the eoproduct.
+        Finalizes the container.
 
-        :param eop: eoproduct to be finalized
+        :param eop: eop with container kind to be finalized
         :param url: File path or remote location of the data file
         :param mapping: Optional mapping dictionary for auxiliary operations
         :param mapping_manager: Instance of EOPFAbstractMappingManager to handle
             metadata mappings
         :param eop_kwargs: Additional keyword arguments
         """
+        if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            raise ValueError("Only container kind allowed")
+        recursive_copy_attrs_to_products(eop, copy.deepcopy(eop.attrs))
         return eop

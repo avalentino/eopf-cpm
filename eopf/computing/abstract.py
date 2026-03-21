@@ -32,7 +32,7 @@ from xarray.core.datatree import DataTree
 import eopf
 from eopf import EOConfiguration
 from eopf.common import date_utils, file_utils
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import camel_to_snake
 from eopf.computing.validation import (
     EOProcessingModel,
@@ -67,27 +67,25 @@ class AuxiliaryDataFile:
     """
 
     name: str
-    _path: AnyPath
-    store_params: Optional[dict[str, Any]] = None
+    _path: str
+    adf_params: Optional[dict[str, Any]] = None
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
 
     def __init__(
         self,
         name: str,
-        path: str | AnyPath,
-        store_params: Optional[dict[str, Any]] = None,
+        path: str,
+        adf_params: Optional[dict[str, Any]] = None,
         data_ptr: Any = None,
     ) -> None:
         self.name = name
-        self.store_params = store_params
-        storage_options = store_params.get("storage_options", {}) if store_params is not None else {}
-        # Force Anypath, if path is already Anypath does nothing
-        self._path = AnyPath.cast(path, **storage_options)
+        self.adf_params = adf_params
+        self._path = path
         self.data_ptr = data_ptr
 
     @property
-    def path(self) -> AnyPath:
+    def path(self) -> str:
         return self._path
 
     def __repr__(self) -> str:
@@ -169,7 +167,7 @@ def _load_processing_model(cls: Type[Any], processor_name: str, processor_versio
     if not processor_name and not processor_version:
         raise ValueError("PROCESSOR_NAME and PROCESSOR_VERSION can't be empty")
 
-    model_file_path = AnyPath(
+    model_file_path = Path(
         os.path.join(
             Path(inspect.getfile(cls)).parent,
             "models",
@@ -180,7 +178,7 @@ def _load_processing_model(cls: Type[Any], processor_name: str, processor_versio
         ),
     )
 
-    if model_file_path.exists():
+    if model_file_path.is_file():
         data = load_json_file(model_file_path)
         return EOProcessingModel(**data)
 
@@ -270,7 +268,7 @@ class EOProcessingUnit(EOProcessingBase):
         Dictionary describing the tasktable
         """
         mode = regularize_mode(cls.processing_model(), mode)
-        tasktable_file_path = AnyPath(
+        tasktable_file_path = Path(
             os.path.join(
                 Path(inspect.getfile(cls)).parent,
                 "tasktables",
@@ -302,15 +300,15 @@ class EOProcessingUnit(EOProcessingBase):
             return
         except OSError:
             return
-        conf_file_path = AnyPath(
+        conf_file_path = Path(
             os.path.join(
                 Path(source_file_path).parent,
                 "config",
                 camel_to_snake(cls.PROCESSOR_NAME) + ("_" if len(cls.PROCESSOR_NAME) != 0 else "") + mode + ".toml",
             ),
         )
-        if conf_file_path.exists() and conf_file_path.islocal():
-            EOConfiguration().load_file(conf_file_path.path)
+        if conf_file_path.is_file():
+            EOConfiguration().load_file(conf_file_path)
 
     @classmethod
     def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:

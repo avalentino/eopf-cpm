@@ -37,7 +37,6 @@ from xarray import DataArray, Dataset, DataTree
 
 from eopf.common import file_utils
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPF_CPM_PATH, EOPRODUCT_CATEGORY
-from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import get_all_paths_in_dict, resolve_path_in_dict
 from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
 
@@ -367,7 +366,7 @@ def check_stac_validity(
         return
 
     check_stac_mandatory_list(stac_discovery_data, out_anomalies, logger)
-    stac_item = AnyPath(stac_utils_folder) / STAC_ITEM_SCHEMA
+    stac_item = Path(stac_utils_folder) / STAC_ITEM_SCHEMA
     validate_against_jsonschema_file(stac_item, stac_discovery_data, out_anomalies, logger)
     extensions = extract_stac_extensions(stac_discovery_data, logger)
     check_stac_extensions_list(stac_discovery_data, extensions, out_anomalies, logger)
@@ -570,16 +569,16 @@ def check_stac_schemas_validity(
 
     # JSONSCHEMA STORE
     for name, version, url in extensions.values():
-        extension_local = AnyPath(path_to_stac_data) / "extensions" / f"{name}_{version}.json"
+        extension_local = Path(path_to_stac_data) / "extensions" / f"{name}_{version}.json"
         if not extension_local.exists():
             if logger is not None:
-                logger.warning(f"Extension {extension_local.path} doesn't exist in the CPM extension folder")
-            extension_local = AnyPath(url)
+                logger.warning(f"Extension {extension_local} doesn't exist in the CPM extension folder")
+            extension_local = Path(url)
         validate_against_jsonschema_file(extension_local, product_stac_dict, out_anomalies, logger)
 
 
 def validate_against_jsonschema_file(
-    extension_file_to_validate: AnyPath,
+    extension_file_to_validate: Path,
     attrs_dict: dict[str, Any],
     out_anomalies: list[AnomalyDescriptor],
     logger: Optional[Logger],
@@ -589,7 +588,7 @@ def validate_against_jsonschema_file(
 
     Parameters
     -----------
-    extension_file_to_validate: AnyPath
+    extension_file_to_validate: Path
     attrs_dict: dict[str, Any]
     out_anomalies: list[AnomalyDescriptor]
     logger: Logger
@@ -601,7 +600,7 @@ def validate_against_jsonschema_file(
         append_to_anomalies(
             out_anomalies,
             "STAC",
-            f"Extension {extension_file_to_validate.path} not found !!!",
+            f"Extension {extension_file_to_validate} not found !!!",
             logger,
         )
         return
@@ -615,7 +614,7 @@ def validate_against_jsonschema_file(
         append_to_anomalies(
             out_anomalies,
             "STAC",
-            f"Error validating STAC metadata with extension {extension_file_to_validate.path}: {e}",
+            f"Error validating STAC metadata with extension {extension_file_to_validate}: {e}",
             logger,
         )
 

@@ -24,6 +24,7 @@ env utils to set/get env variables etc
 
 import contextlib
 import os
+from pathlib import Path
 from typing import Any, ContextManager, Iterator
 
 
@@ -61,4 +62,6 @@ def resolve_env_vars(data: Any) -> Any:
         return [resolve_env_vars(it) for it in data]
     if isinstance(data, str):
         return os.path.expandvars(data)
+    if isinstance(data, Path):
+        return Path(os.path.expandvars(str(data)))
     return data

@@ -19,6 +19,8 @@ Extension for supporting CPM operation on xarray datatree
 
 """
 
+from pathlib import Path
+
 # ruff: noqa: F401
 from types import MappingProxyType
 from typing import (
@@ -50,7 +52,6 @@ from eopf.common.constants import (
 from eopf.common.date_utils import force_utc_iso8601
 
 # For HTML repr
-from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
@@ -192,12 +193,6 @@ class CPMProductAccessor:
         if kind == EOCONTAINER_CATEGORY:
             return EOCONTAINER_CATEGORY
 
-        # No category stored → assume single product if top level tree
-        if kind is None and (self.tree.parent is None or self.tree.parent.cpm.product_kind == EOCONTAINER_CATEGORY):
-            # Set the type
-            self.product_kind = EOPRODUCT_CATEGORY
-            return EOPRODUCT_CATEGORY
-
         # Something else
         return UNKNOWN_CATEGORY
 
@@ -208,11 +203,11 @@ class CPMProductAccessor:
 
     def declare_as_product(self) -> None:
         self._assert_container_child()
-        self.product_kind = "eoproduct"
+        self.product_kind = EOPRODUCT_CATEGORY
 
     def declare_as_container(self) -> None:
         self._assert_container_child()
-        self.product_kind = "eocontainer"
+        self.product_kind = EOCONTAINER_CATEGORY
 
     @property
     def processing_version(self) -> Optional[str]:
@@ -465,7 +460,7 @@ class CPMProductAccessor:
     # DASK stuffs
     # ======================================================================
 
-    def export_dask_graph(self, folder: Optional[str] = None) -> None:
+    def export_dask_graph(self, folder: Optional[str | Path] = None) -> None:
         """
         Export Dask graphs of ALL variables in the entire DataTree.
 
@@ -486,10 +481,10 @@ class CPMProductAccessor:
             if not cfg.has_value("dask__export_graphs"):
                 return
             folder_out = cfg.dask__export_graphs
+            folder_path = Path(folder_out)
         else:
-            folder_out = str(folder)
+            folder_path = Path(folder)
 
-        folder_path = AnyPath(folder_out)
         folder_path.mkdir(exist_ok=True)
 
         product_name = self.tree.name or "product"
@@ -514,7 +509,7 @@ class CPMProductAccessor:
 
                 # Visualize
                 try:
-                    xda.data.visualize(outfile.path)
+                    xda.data.visualize(str(outfile))
                 except Exception:
                     self._logger.warning(f"Can't export dask graph for {xda.name}")
 

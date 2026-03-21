@@ -22,12 +22,12 @@ GRIB data accessor implementation
 
 """
 
-from typing import TYPE_CHECKING, Any, Iterable, Iterator, KeysView, MutableMapping, Optional, Union, cast
+from typing import TYPE_CHECKING, Any, MutableMapping, Optional
 
 import xarray as xr
-from xarray import DataArray, Dataset
+from xarray import DataArray
 
-from eopf.accessor import EOAccessorFactory
+from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -39,7 +39,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor.abstract import EOAccessor
 
 
-@EOAccessorFactory.register_accessor("grib")
+@EOAccessorRegistry.register_accessor("grib")
 class EOGribAccessor(EOReadOnlyAccessor):
     """
      GRIB file accessor to extract data from Grib
@@ -94,36 +94,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         self._ds = None
         super().close()
 
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return path in [
-            "",
-            "/",
-            "coordinates",
-            "/coordinates",
-            "coordinates/",
-            "/coordinates/",
-        ]
-
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        group, sub_path = downsplit_eo_path(path)
-        if group == "coordinates":
-            return sub_path in not_none(self._ds).coords
-        return path in not_none(self._ds)
-
-    def iter(self, path: str) -> Iterator[str]:
-        self.check_is_opened()
-        keys: Iterable[str]
-        if path in ["", "/"]:
-            keys = ["coordinates", *cast(KeysView[str], not_none(self._ds).keys())]
-        elif path in ["coordinates", "/coordinates", "coordinates/", "/coordinates/"]:
-            keys = cast(KeysView[str], not_none(self._ds).coords.keys())
-        else:
-            raise KeyError(f"key {path} not exist")
-        return iter(keys)
-
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
 
         Parameters
@@ -137,9 +108,9 @@ class EOGribAccessor(EOReadOnlyAccessor):
 
         """
         self.check_is_opened()
-        if self.is_group(key):
+        if self._is_group(key):
             return DataArray()
-        if not self.is_variable(key):
+        if not self._is_variable(key):
             raise KeyError(f"{key} not found in {self.url}")
         group, sub_path = downsplit_eo_path(key)
         if group == "coordinates":
@@ -148,13 +119,23 @@ class EOGribAccessor(EOReadOnlyAccessor):
             data = not_none(self._ds)[key]
         return DataArray(data=data)
 
-    def __setitem__(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
-        raise NotImplementedError()
-
-    def __len__(self) -> int:
+    def _is_group(self, path: str) -> bool:
         self.check_is_opened()
-        # We have one group (coordinates).
-        return 1 + len(not_none(self._ds))
+        return path in [
+            "",
+            "/",
+            "coordinates",
+            "/coordinates",
+            "coordinates/",
+            "/coordinates/",
+        ]
+
+    def _is_variable(self, path: str) -> bool:
+        self.check_is_opened()
+        group, sub_path = downsplit_eo_path(path)
+        if group == "coordinates":
+            return sub_path in not_none(self._ds).coords
+        return path in not_none(self._ds)
 
     @staticmethod
     def guess_can_read(file_path: str) -> bool:

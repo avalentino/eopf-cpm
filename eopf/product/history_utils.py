@@ -321,6 +321,9 @@ def extend_history(
                 f"New level: {new_level} does not match the format: {PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN}",
             )
 
+    if root_eoobj.cpm.product_kind not in (EOPRODUCT_CATEGORY, EOCONTAINER_CATEGORY):
+        raise TypeError("Only product category and container category are supported")
+
     _extend_history(root_eoobj, new_entry, new_level)
 
 
@@ -555,6 +558,9 @@ def get_history(
     """
 
     try:
+        if root_eoobj.cpm.product_kind not in (EOPRODUCT_CATEGORY, EOCONTAINER_CATEGORY):
+            raise TypeError("Only product category and container category are supported")
+
         name = root_eoobj.name or root_eoobj.path or "unnamed"
         result: Dict[str, Any] = {}
         if root_eoobj.cpm.product_kind == EOPRODUCT_CATEGORY:

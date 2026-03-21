@@ -14,6 +14,7 @@
 # limitations under the License.
 import copy
 import gc
+from pathlib import Path
 from time import sleep
 from typing import Any, Optional, Type, cast
 from unittest import mock
@@ -37,16 +38,16 @@ from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import (
-    AuxiliaryDataFile, DataType,
-    MappingAuxiliary, MappingDataType,
+    AuxiliaryDataFile,
+    DataType,
+    MappingAuxiliary,
+    MappingDataType,
 )
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import history_utils
 from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_validation import ValidationMode
-from ..data_retrieval import S3_CONFIG_REAL, S3_TEST_DATA_PATH, S3_TEST_DATA_PROTOCOL
-from ..utils import assert_is_subeocontainer
 
 
 class TestAbstractProcessStep(EOProcessingStep):
@@ -64,7 +65,9 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self, inputs: dict[str, DataTree], **kwargs: Any,
+        self,
+        inputs: dict[str, DataTree],
+        **kwargs: Any,
     ) -> dict[str, DataTree]: ...
 
 
@@ -280,7 +283,9 @@ class TestAbstractProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any,
+        cls,
+        mode: Optional[str] = None,
+        **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -435,14 +440,15 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any,
+        cls,
+        mode: Optional[str] = None,
+        **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
 
 @pytest.mark.unit
 def test_abstract_heavy_processor(fake_quality_datatree, dask_context_threads):
-
     heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
         inputs={},
         size_x=5000,
@@ -480,7 +486,9 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any,
+        cls,
+        mode: Optional[str] = None,
+        **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
@@ -490,10 +498,7 @@ def test_abstract_sleep_processor(fake_quality_datatree):
     processing_unit = TestSleepProcessingProcessor("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert (
-        str(processing_unit)
-        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
-    )
+    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -701,7 +706,9 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls, mode: Optional[str] = None, **kwargs: Any,
+        cls,
+        mode: Optional[str] = None,
+        **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -711,10 +718,7 @@ def test_abstract_container_processor(fake_quality_datatree):
     processing_unit = TestAbstractContainerProcessor("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert (
-        str(processing_unit)
-        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
-    )
+    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -729,7 +733,9 @@ class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any,
+        self,
+        *inputs: np.ndarray[Any, np.dtype[Any]],
+        **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -737,7 +743,9 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any,
+        self,
+        *inputs: np.ndarray[Any, np.dtype[Any]],
+        **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -798,7 +806,8 @@ def fake_product(variable_paths):
     for path in variable_paths:
         xda = xr.DataArray(np.array([15]), dims=("dummy",))
         product[path] = DataTree(
-            dataset=xr.Dataset({path.split("/")[-1]: xda}), name=path.split("/")[-1],
+            dataset=xr.Dataset({path.split("/")[-1]: xda}),
+            name=path.split("/")[-1],
         )
 
     return product
@@ -808,7 +817,8 @@ def fake_product(variable_paths):
 def output_expected_product(variable_paths):
     product = DataTree(name="expected_product")
     product["/measurements/variable"] = DataArray(
-        "variable", np.array([15]) * len(variable_paths),
+        "variable",
+        np.array([15]) * len(variable_paths),
     )
     return product
 
@@ -1034,13 +1044,13 @@ def test_maps_processing_step(
     ],
 )
 def test_abstract_processing_unit(
-    product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_id,
+    product,
+    kwargs,
+    processing_unit_type: Type[EOProcessingUnit],
+    expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
-    assert (
-        str(processing_unit)
-        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
-    )
+    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -1052,8 +1062,7 @@ def test_abstract_processing_unit(
         processing_unit.run({"in": product}, **kwargs)
     mock_run.assert_called_once_with({"in": product}, **kwargs)
     assert all(
-        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values())))
-        for p in mock_run.call_args.args
+        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values()))) for p in mock_run.call_args.args
     )
     assert kwargs == mock_run.call_args.kwargs
 
@@ -1091,10 +1100,7 @@ def test_abstract_processor(
     processing_unit = processing_unit_type("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
-    assert (
-        str(processing_unit)
-        == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
-    )
+    assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
         repr(processing_unit)
         == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
@@ -1111,8 +1117,7 @@ def test_abstract_processor(
     mock_run.assert_called_once_with({"in": product}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(
-        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values())))
-        for p in mock_run.call_args.args
+        (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values()))) for p in mock_run.call_args.args
     )
     kwargs.update({"mode": "default"})
     assert kwargs == mock_run.call_args.kwargs
@@ -1165,14 +1170,15 @@ class TestHistoryProcessor(EOProcessingUnit):
     ],
 )
 def test_processor_history(
-    product, kwargs, processing_unit_type: Type[EOProcessingUnit],
+    product,
+    kwargs,
+    processing_unit_type: Type[EOProcessingUnit],
 ):
-
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
     results = processing_unit_type().run_validating(
         inputs={"in": product},
-        adfs={"dem": AuxiliaryDataFile(name="DEM", path=AnyPath("truc"))},
+        adfs={"dem": AuxiliaryDataFile(name="DEM", path=Path("truc"))},
         validation_mode=ValidationMode.NONE,
         **kwargs,
     )
@@ -1180,12 +1186,11 @@ def test_processor_history(
     del EOConfiguration()["processing_facility"]
 
     assert "processing_history" in cast(DataTree, results["out"]).attrs
-    assert (
-        processing_unit_type.PROCESSOR_LEVEL
-        in cast(DataTree, results["out"]).attrs["processing_history"]
-    )
+    assert processing_unit_type.PROCESSOR_LEVEL in cast(DataTree, results["out"]).attrs["processing_history"]
     history = history_utils.get_history(
-        cast(DataTree, results["out"]), level_id=-1, entry_id=-1,
+        cast(DataTree, results["out"]),
+        level_id=-1,
+        entry_id=-1,
     )
     assert history is not None
     history_entry = next(iter(history.values()))
@@ -1202,25 +1207,40 @@ def test_processor_history(
 
 @pytest.mark.unit
 def test_adf_construct_from_str():
-    adf = AuxiliaryDataFile(name="ADF", path="truc", store_params={"machin": "42"})
-    assert isinstance(adf.path, AnyPath)
+    adf = AuxiliaryDataFile(name="ADF", path="truc", adf_params={"machin": "42"})
+    assert isinstance(adf.path, str)
     assert isinstance(adf.name, str)
-    assert adf.path.path == "truc"
-    assert adf.store_params == {"machin": "42"}
+    assert adf.path == "truc"
+    assert adf.adf_params == {"machin": "42"}
 
 
 @pytest.mark.unit
 @pytest.mark.real_s3
 @pytest.mark.parametrize(
-    "url, result",
+    "raw_url, result",
     [
-        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", True),
-        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_not_found.zip", False),
-        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", True),
+        ("zip::S3_TEST_DATA_FOLDER/olci_zarr_test.zip", True),
+        ("zip::S3_TEST_DATA_FOLDER/olci_zarr_test_not_found.zip", False),
+        ("S3_TEST_DATA_FOLDER/olci_zarr_test.zarr", True),
     ],
     ids=["real_file", "fake_file", "real_dir"],
 )
-def test_adf_file_exists_s3(url, result):
-    adf = AuxiliaryDataFile(name="ADF", path=url, store_params={"storage_options": {**dict(S3_CONFIG_REAL)}})
-    print(EOConfiguration().secrets())
-    assert adf.path.exists() == result
+def test_adf_file_exists_s3(
+    raw_url: str,
+    result: bool,
+    s3_test_data: tuple[str | None, str],
+    s3_config_real: dict[str, object],
+) -> None:
+    protocol, base_path = s3_test_data
+    if protocol is None:
+        raise RuntimeError("S3_TEST_DATA_FOLDER must include a protocol")
+
+    url = raw_url.replace("S3_TEST_DATA_FOLDER", f"{protocol}://{base_path}")
+
+    adf = AuxiliaryDataFile(
+        name="ADF",
+        path=url,
+        adf_params={"storage_options": s3_config_real},
+    )
+
+    assert AnyPath(adf.path, **adf.adf_params["storage_options"]).exists() is result

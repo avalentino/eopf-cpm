@@ -101,7 +101,7 @@ def convert(
 
         # add to processing history cpm entry
         add_eopf_cpm_entry_to_history(eop, safe_output=source_path, cpm_output=target_path)
-
+        target_fpath = Path(target_path)
         # if the naming policy is not "GIVEN" then generate it
         if naming_strategy in ("PRODUCT_ID", "PRODUCT_NAME"):
             if "engine" not in target_store_kwargs:

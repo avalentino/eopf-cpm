@@ -183,7 +183,7 @@ def get_default_xarray_zarr_encoding(
 
 def _get_datatree_default_encoding(
     compressors_dict_entry: str,
-    default_compressor: Any,
+    default_codec: Any,
     dtree_or_array: DataTree,
     zarr_format: Literal[2, 3],
 ) -> dict[Hashable, Any]:
@@ -192,16 +192,17 @@ def _get_datatree_default_encoding(
     if dtree_or_array.data_vars:
         default_encoding[dtree_or_array.path] = {
             var_name: {
-                compressors_dict_entry: default_compressor,
+                compressors_dict_entry: default_codec,
             }
             for var_name in dtree_or_array.data_vars
         }
 
     for child in dtree_or_array.children.values():
-        child_encoding = get_default_xarray_zarr_encoding(
-            child,
+        child_encoding = _get_datatree_default_encoding(
+            compressors_dict_entry=compressors_dict_entry,
+            dtree_or_array=child,
+            default_codec=default_codec,
             zarr_format=zarr_format,
-            encoding=None,
         )
         if child_encoding is not None:
             default_encoding = _deep_merge_dicts(default_encoding, child_encoding)
@@ -248,21 +249,14 @@ def get_xarray_zarr_write_kwargs(
 
     used_write_kwargs: dict[str, Any] = {
         "compute": True,
-        "consolidated": True if zarr_format != 3 else None,
         "mode": "w",
         "zarr_format": zarr_format,
     }
+    if zarr_format != 3:
+        used_write_kwargs["consolidated"] = True
     used_write_kwargs.update(kwargs)
 
-    existing_opts = dict(used_write_kwargs.pop("storage_options")) if "storage_options" in used_write_kwargs else None
-
-    resolved_opts = (
-        resolve_storage_options_from_eoconfiguration(filename, existing_opts) if filename is not None else existing_opts
-    )
-
-    if resolved_opts is not None and zarr_v3() and filename is not None and filename.startswith("s3://"):
-        resolved_opts.setdefault("skip_instance_cache", True)
-        resolved_opts.setdefault("asynchronous", True)
+    resolved_opts = _get_resolved_storage_options(filename, used_write_kwargs)
 
     if resolved_opts is not None:
         used_write_kwargs["storage_options"] = resolved_opts
@@ -277,8 +271,28 @@ def get_xarray_zarr_write_kwargs(
         used_write_kwargs["encoding"] = used_encoding
 
     validate_xarray_zarr_write_kwargs(**used_write_kwargs)
-
     return used_write_kwargs
+
+
+def _get_resolved_storage_options(
+    filename: str | None,
+    used_write_kwargs: dict[str, Any],
+) -> dict[str, Any] | None | dict[Any, Any] | dict[str, str] | dict[bytes, bytes]:
+    existing_sto_opts = (
+        dict(used_write_kwargs.pop("storage_options")) if "storage_options" in used_write_kwargs else None
+    )
+    # Prevent any empty storage options that fsspec will raise exception on
+    if existing_sto_opts is not None and len(existing_sto_opts) == 0:
+        existing_sto_opts = None
+    resolved_opts = (
+        resolve_storage_options_from_eoconfiguration(filename, existing_sto_opts)
+        if filename is not None
+        else existing_sto_opts
+    )
+    if resolved_opts is not None and zarr_v3() and filename is not None and filename.startswith("s3://"):
+        resolved_opts.setdefault("skip_instance_cache", True)
+        resolved_opts.setdefault("asynchronous", True)
+    return resolved_opts
 
 
 def _normalize_filename(filename_or_obj: str | Path | Any) -> str | None:

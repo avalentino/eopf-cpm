@@ -79,8 +79,8 @@ def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str
                 with pytest.raises(NotImplementedError):
                     raster.get_data("")
 
-            with pytest.raises(AccessorNotOpenError):
-                raster.close()
+        with pytest.raises(AccessorNotOpenError):
+            raster.close()
 
 
 @pytest.mark.unit
@@ -200,8 +200,8 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
                 with pytest.raises(AttributeError):
                     [i for i in raster.iter("not_implemeted")]
 
-            with pytest.raises(AccessorNotOpenError):
-                raster.close()
+        with pytest.raises(AccessorNotOpenError):
+            raster.close()
 
 
 class DataArrayWithRio(xarray.DataArray):

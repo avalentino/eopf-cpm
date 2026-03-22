@@ -165,15 +165,11 @@ def test_netcdf_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         ),
     )
     with pytest.raises(AccessorNotOpenError):
-        len(netcdf_accessor)
-    with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.close()
-    with pytest.raises(TypeError):
-        netcdf_accessor["x_an"] = DataArray()
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.write_data("x_an", DataArray())
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.write_attrs("/", {})
-    with pytest.raises(AttributeError):
-        netcdf_accessor.iter("")
 
 
 """

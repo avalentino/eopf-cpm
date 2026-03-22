@@ -84,6 +84,6 @@ dask_context:
   cluster_config: { }
   client_config: { }
 logging:
-  - "/home/beon/git/eopf-cpm/eopf/logging/conf/default.json"
+  - "./default.json"
 config:
-  - "/home/beon/git/eopf-cpm/eopf/config/default/eopf.toml"
+  - "./eopf.toml"

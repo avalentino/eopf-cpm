@@ -218,7 +218,7 @@ class EONetCDFAccessor(EOAccessor):
                 zarr_path_obj = AnyPath(
                     "reference://",
                     parent=self.url,
-                    **{"fo": zarr_compatible_data, "asynchronous": True},
+                    **{"fo": zarr_compatible_data, "asynchronous": True, "skip_instance_cache": True},
                 )
             else:
                 zarr_path_obj = AnyPath(

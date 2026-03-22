@@ -37,7 +37,9 @@ def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s
     output_file = f"{protocol}://{base_path}/{str(uuid.uuid4())}/olci_zarr_test_output.zarr"
 
     EOXarrayDataTreeZarrWriter().write(
-        dtree=fake_quality_datatree, filename_or_obj=output_file, storage_options=s3_output_config_real,
+        dtree=fake_quality_datatree,
+        filename_or_obj=output_file,
+        storage_options=s3_output_config_real,
     )
 
     AnyPath(output_file, **s3_output_config_real).rm(recursive=True)
@@ -79,6 +81,7 @@ def test_write_real_s3(
             eop,
             out_filename,
             storage_options=s3_output_config_real,
+            encoding={},
         )
 
         assert (out_path / "olci_zarr_test_cpy.zarr").exists() is True

@@ -41,7 +41,7 @@ external_modules: # Optional
   # For example to load an external reader with @EOReaderRegistry.register("<name>")
   # Or an external accessor
   - name: fake_reader
-    folder: ./tests/io # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
+    folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
 breakpoints: # Optional

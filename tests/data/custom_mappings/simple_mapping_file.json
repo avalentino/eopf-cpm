@@ -9,16 +9,16 @@
     "columns": 1024
   },
   "init_function": {
-    "module": "tests.io.fake_init_function",
+    "module": "tests.store.fake_init_function",
     "class": "DefaultInitClass"
   },
   "finalize_function": {
-    "module": "tests.io.fake_init_function",
+    "module": "tests.store.fake_init_function",
     "class": "DefaultFinalizeClass"
   },
   "external_accessors": [
     {
-      "module": "tests.io.fake_accessor",
+      "module": "tests.store.fake_accessor",
       "class": "GloubiAccessor"
     }
   ],

@@ -156,13 +156,12 @@ class EODataTreeSafeReader(EOReader):
         """
 
         self._original_url: Optional[AnyPath] = None
-        self._accessor_factory = EOAccessorRegistry()
+        self._accessor_registry = EOAccessorRegistry()
         self._logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping: Optional[dict[str, Any]] = None
         self._attrs_map: dict[str, dict[str, Any]] = {}
         self._data_map: dict[str, Any] = {}
         self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: []}
-        self._root: Optional[DataTree] = None
         self._accessors_cache: dict[int, EOAccessor] = {}
         self._accessors_data_cache: dict[int, Union[DataArray | Dataset]] = {}
         self._eo_init_function: Optional[EODataTreeSafeInit] = None
@@ -218,7 +217,7 @@ class EODataTreeSafeReader(EOReader):
         self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
 
         try:
-            self._root = self._initialize_root(
+            root = self._initialize_root(
                 eop_kwargs,
                 mapping_manager,
                 metadata_only,
@@ -226,28 +225,30 @@ class EODataTreeSafeReader(EOReader):
                 processing_version,
                 product_type,
             )
-            if self._root is None:
+            if root is None:
                 raise StoreLoadFailure(
                     "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
                 )
 
-            self.__load_fill_root(
+            root = self.__load_fill_root(
+                root,
                 metadata_only,
                 processing_version,
                 product_type,
             )
 
             # Finalize the root
-            self._root = self._finalize_root(eop_kwargs, mapping_manager)
+            root = self._finalize_root(root, eop_kwargs, mapping_manager)
             # Fill the stac id using the default filename convention
-            self._fill_stac_id(self._root)
-
+            root = self._fill_stac_id(root)
+            return root
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err
         finally:
-            self.__reset()
-
-        return self._root
+            try:
+                self.__reset()
+            except Exception as cleanup_err:
+                self._logger.warning(f"Cleanup failed during open_datatree: {cleanup_err}")
 
     def _initialize_mapping(self, mapping_manager: EOPFAbstractMappingManager | EOPFMappingManager) -> None:
         # in order read the product we need the mapping
@@ -551,9 +552,13 @@ class EODataTreeSafeReader(EOReader):
         Returns:
             None
         """
-        for _, accessor in self._accessors_cache.items():
-            if accessor.status is AccessorStatus.OPEN:
-                accessor.close()
+        for accessor in self._accessors_cache.values():
+            try:
+                if accessor.status is AccessorStatus.OPEN:
+                    accessor.close()
+            except Exception as err:
+                self._logger.warning(f"Failed to close accessor {accessor}: {err}")
+                raise
         self._accessors_cache = {}
         self._accessors_data_cache = {}
 
@@ -694,7 +699,7 @@ class EODataTreeSafeReader(EOReader):
 
         """
         # determine the accessor to be used
-        accessor_class = self._accessor_factory.get_accessor_class(
+        accessor_class = self._accessor_registry.get_accessor_class(
             file_path=product_file_path.path,
             accessor_id=accessor_id,
         )
@@ -962,15 +967,16 @@ class EODataTreeSafeReader(EOReader):
 
     def __load_fill_root(
         self,
+        root: DataTree,
         metadata_only: bool,
         processing_version: str,
         product_type: str,
-    ) -> None:
-        if self._root is None:
+    ) -> DataTree:
+        if root is None:
             raise StoreLoadFailure("root object is None !!!!")
 
-        self._root.cpm.product_type = product_type
-        self._root.cpm.processing_version = processing_version
+        root.cpm.product_type = product_type
+        root.cpm.processing_version = processing_version
         # determine the length of each attrs eopath
         attrs_eopath_len = {}
         for attr_key in self._attrs_map:
@@ -985,21 +991,22 @@ class EODataTreeSafeReader(EOReader):
                 continue
             name = eo_path.rstrip("/").split("/")[-1]
             new_attrs = self._get_data(f"attrs:{eo_path}:/").attrs
-            if self._root[eo_path] is not None:
-                self._root[eo_path].attrs.update(new_attrs)
-                self._root[eo_path].cpm.product_type = product_type
-                self._root[eo_path].cpm.processing_version = processing_version
+            if root[eo_path] is not None:
+                root[eo_path].attrs.update(new_attrs)
+                root[eo_path].cpm.product_type = product_type
+                root[eo_path].cpm.processing_version = processing_version
             else:
                 dtree = DataTree(name=name)
                 dtree.attrs = new_attrs
                 dtree.cpm.product_type = product_type
                 dtree.cpm.processing_version = processing_version
-                self._root[eo_path] = dtree
+                root[eo_path] = dtree
         # If has variables
         if not metadata_only:
-            self.__load_fill_variables()
+            self.__load_fill_variables(root)
+        return root
 
-    def __load_fill_variables(self) -> None:
+    def __load_fill_variables(self, root: DataTree) -> None:
         """
         Fill the root with variables
 
@@ -1007,14 +1014,14 @@ class EODataTreeSafeReader(EOReader):
         -------
 
         """
-        if self._root is None:
+        if root is None:
             raise StoreLoadFailure("root object is None !!!!")
         # add each variable to the EOProduct
         for var_path in self._data_map:
-            if self._root.get(var_path) is None:
+            if root.get(var_path) is None:
                 eov = self._get_data(var_path)
                 if isinstance(eov, DataArray) and not is_None_Array(eov):
-                    self._root[var_path] = eov
+                    root[var_path] = eov
 
     def _resolve_type_version(self) -> Tuple[str, str]:
         processing_version = ""
@@ -1060,23 +1067,28 @@ class EODataTreeSafeReader(EOReader):
             dtree.attrs = copy.copy(root_obj.attrs)
         return dtree
 
-    def _finalize_root(self, eop_kwargs: Any, eop_mapping_manager: EOPFAbstractMappingManager) -> DataTree:
-        if self._root is None:
+    def _finalize_root(
+        self,
+        root: DataTree,
+        eop_kwargs: Any,
+        eop_mapping_manager: EOPFAbstractMappingManager,
+    ) -> DataTree:
+        if root is None:
             raise StoreLoadFailure("root object is None !!!!")
         if self._eo_finalize_function is None:
-            return self._root
+            return root
         self._logger.info(
             f"Applying finalizing  function from {self._eo_finalize_function}",
         )
         return self._eo_finalize_function.finalize(
-            eop=self._root,
+            eop=root,
             url=self.url,
             mapping=self._mapping,
             mapping_manager=eop_mapping_manager,
             **eop_kwargs,
         )
 
-    def _fill_stac_id(self, eo_object: DataTree) -> None:
+    def _fill_stac_id(self, eo_object: DataTree) -> DataTree:
         """
         fill the stac if with the default filename
 
@@ -1097,3 +1109,4 @@ class EODataTreeSafeReader(EOReader):
                 eo_object.attrs["stac_discovery"]["id"] = stac_id
             except InvalidProductError as e:
                 self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
+        return eo_object

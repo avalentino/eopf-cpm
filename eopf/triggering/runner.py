@@ -228,15 +228,21 @@ class EORunner(ABC):
         self._create_temporary()
         # Dask/Null context manager instance
         dask_context = parsers_results.dask_context
-        with dask_context as dc:
-            self._log_dask_context(dask_context)
-            parsers_results.processing_workflow.run_workflow(parsers_results.io_config, dc, parsers_results.eoqc_config)
+        try:
+            with dask_context as dc:
+                self._log_dask_context(dask_context)
+                parsers_results.processing_workflow.run_workflow(
+                    parsers_results.io_config,
+                    dc,
+                    parsers_results.eoqc_config,
+                )
 
-            # Wait to let the user check the local dask dashboard
-            self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
-            if isinstance(dask_context, DaskContext) and dask_context.client is not None:
-                self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
-            time.sleep(EOConfiguration().triggering__wait_before_exit)
+                # Wait to let the user check the local dask dashboard
+                self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+                if isinstance(dask_context, DaskContext) and dask_context.client is not None:
+                    self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
+                time.sleep(EOConfiguration().triggering__wait_before_exit)
+        finally:
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 

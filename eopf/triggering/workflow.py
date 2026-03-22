@@ -807,7 +807,9 @@ class EOProcessorWorkFlow:
             xarray_path, xarray_storage_options = temp_folder.get_url_and_params()
             # special cache mode
             output_io_param = EOOutputProductParserResult(
-                writer_params={"storage_options": xarray_storage_options} if xarray_storage_options is not None else {},
+                writer_params={"storage_options": xarray_storage_options["storage_options"]}
+                if "storage_options" in xarray_storage_options
+                else {},
                 reopen_params=None,
                 id=output_payload_id,
                 path_type=PathType.Folder,

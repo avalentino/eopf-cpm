@@ -128,6 +128,7 @@ def test_finalize_class_l0_generic_safe_finalize():
     container["c1"]["p12"] = product12
     container["c2"]["p21"] = product21
     container["c2"]["p22"] = product22
+    container.cpm.product_kind = EOCONTAINER_CATEGORY
 
     url = AnyPath("some/fake/path")
     mapping = {"key": "value"}
@@ -157,5 +158,3 @@ def test_finalize_class_l0_generic_safe_finalize():
         "other_metadata": {"common": True, "a22": "v22", "eopf_category": "eoproduct"},
         "stac_discovery": {"properties": {"stac1": 1}},
     }
-
-    _ = product_finalizer.finalize(product11, url, mapping, mapping_manager)

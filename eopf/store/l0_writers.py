@@ -172,7 +172,7 @@ class L0Writers:
             L0Writers.s1_handle_pola_writings(file_name_pattern, out_dir, pola, source)
 
         cur_file_path = Path(__file__).absolute()
-        templates_folder_path = cur_file_path.parent.parent / "io" / "templates"
+        templates_folder_path = cur_file_path.parent.parent / "store" / "templates"
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}
         if attrs["PRODUCT"]["stac_discovery"]["properties"]["eopf:instrument_mode"] == "SM":

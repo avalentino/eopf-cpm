@@ -294,12 +294,18 @@ class AnyPath:
                 remote_protocol = protocol
 
         fo = fs_kwargs.pop("fo", source_url)
-
         self._fs = ReferenceFileSystem(
             fo=fo,
             remote_protocol=remote_protocol,
             remote_options=fs_kwargs,
+            asynchronous=fs_kwargs.get("asynchronous", False),
         )
+        self._fs_kwargs = {
+            "fo": fo,
+            "remote_protocol": remote_protocol,
+            "remote_options": fs_kwargs,
+            "asynchronous": fs_kwargs.get("asynchronous", False),
+        }
         return path
 
     def _clean_path(self, path: str) -> str:

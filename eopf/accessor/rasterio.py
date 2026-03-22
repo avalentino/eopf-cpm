@@ -115,10 +115,19 @@ class EORasterIOAccessor(EOAccessor):
 
     # do    cstr-coverage: inherited
     def close(self) -> None:
-        if self._raster is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        super().close()
+        raster = self._raster
         self._raster = None
+        if raster is not None:
+            close = getattr(raster, "close", None)
+            if callable(close):
+                try:
+                    close()
+                except Exception as err:
+                    EOLogging().get_logger("eopf.accessor.rasterio").warning(
+                        f"Failed to close raster for {self.url}: {err}",
+                        exc_info=True,
+                    )
+        super().close()
 
     # docstr-coverage: inherited
     def open(

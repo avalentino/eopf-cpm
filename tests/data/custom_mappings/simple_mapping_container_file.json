@@ -9,11 +9,11 @@
     "columns": 1024
   },
   "init_function": {
-    "module": "tests.io.fake_init_function",
+    "module": "tests.store.fake_init_function",
     "class": "DefaultInitClass"
   },
   "finalize_function": {
-    "module": "tests.io.fake_init_function",
+    "module": "tests.store.fake_init_function",
     "class": "DefaultFinalizeClass"
   },
   "data_mapping": [

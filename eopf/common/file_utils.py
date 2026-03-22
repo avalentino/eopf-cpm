@@ -284,6 +284,7 @@ class AnyPath:
             source_url = make_path_posix(path)
             path = ""
             remote_protocol = "file"
+            remote_options = {}
         else:
             source_url = self._parent.path
 
@@ -292,18 +293,21 @@ class AnyPath:
                 remote_protocol = protocol[0]
             else:
                 remote_protocol = protocol
+            remote_options = self._parent.fs_kwargs
+            # Have to set to the same as the curent FS build
+            remote_options["asynchronous"] = fs_kwargs.get("asynchronous", False)
 
         fo = fs_kwargs.pop("fo", source_url)
         self._fs = ReferenceFileSystem(
             fo=fo,
             remote_protocol=remote_protocol,
-            remote_options=fs_kwargs,
+            remote_options=remote_options,
             asynchronous=fs_kwargs.get("asynchronous", False),
         )
         self._fs_kwargs = {
             "fo": fo,
             "remote_protocol": remote_protocol,
-            "remote_options": fs_kwargs,
+            "remote_options": remote_options,
             "asynchronous": fs_kwargs.get("asynchronous", False),
         }
         return path
@@ -399,7 +403,7 @@ class AnyPath:
 
     @property
     def fs_kwargs(self) -> dict[str, Any]:
-        return self.fs_kwargs
+        return self._fs_kwargs
 
     @property
     def original_url(self) -> str:

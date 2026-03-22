@@ -128,12 +128,13 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
     ],
 )
 def test_netcdf_accessor_s3(key: str, point: Tuple, value: float, attrs: dict, s3_test_data, s3_config_real):
-    netcdf_accessor = EONetCDFAccessor(
-        AnyPath(
-            f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-            **dict(s3_config_real),
-        ),
+
+    in_path = AnyPath(
+        f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
+        **dict(s3_config_real),
     )
+    assert in_path.exists()
+    netcdf_accessor = EONetCDFAccessor(in_path)
 
     netcdf_accessor.open()
 

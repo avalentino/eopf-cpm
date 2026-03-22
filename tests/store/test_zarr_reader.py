@@ -27,10 +27,10 @@ from xarray import DataArray, DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, SHORT_NAME, ZARR_EOV_ATTRS
 from eopf.common.functions_utils import change_working_dir
+from eopf.product.conveniences import init_datatree
 from eopf.store.abstract import EOReader
 from eopf.store.xarray_zarr_reader import EOXarrayDataTreeZarrReader
 from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
-from eopf.product.conveniences import init_datatree
 from tests.conftest import TEST_DATA_PATH
 from tests.utils import assert_contain
 
@@ -64,7 +64,7 @@ def test_zarr_read_s3(s3_test_data, s3_config_real):
     [
         (
             EOXarrayDataTreeZarrReader,
-            "zip::S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr.zip",
+            "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr.zip",
         ),
         (
             EOXarrayDataTreeZarrReader,
@@ -90,6 +90,7 @@ def test_read_real_s3_not_found(
         raise RuntimeError("S3_TEST_DATA_FOLDER must include a protocol")
 
     path = raw_path.replace("S3_TEST_DATA_FOLDER", f"{protocol}://{base_path}")
+    print("path", path)
 
     with pytest.raises(FileNotFoundError):
         store().open_datatree(

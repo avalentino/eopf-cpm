@@ -683,7 +683,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     start=first_azimuth_time_burst,
                     end=stop.isoformat(),
                     periods=burst_info["lines_per_burst"],
-                )
+                ).astype("<M8[ns]")
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))

@@ -203,6 +203,10 @@ To do this, apply the following steps:
   .. code-block:: json
 
      {
+      "secret_bindings" :
+      {
+      "dpr-common" : "common"
+      },
       "common": {
           "key": "YOUR_S3_BUCKET_ACCESS_KEY",
           "secret": "${YOUR_S3_BUCKET_SECRET_KEY}",
@@ -213,6 +217,9 @@ To do this, apply the following steps:
 
   The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (this alias name can be changed): this alias is then used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows
   to chain the different components of a processor.
+
+The 'secret_bindings' section allows to automatically bind a bucket name/regex to a specific secret in the file in order not to always repeat it in triggering.
+It will be used by AnyPath when creating an S3 connection.
 
 
 - Load the secret file in the configuration :

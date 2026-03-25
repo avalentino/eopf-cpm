@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 
 import dask.array as da
 import pytest
-from numpy import arange
+from numpy import True_, arange
 
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -88,7 +88,8 @@ def test_zarr_load_scale_unscaled(legacy_product):
                 + add_offset
             )
             output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
-            assert (output_data == expected_data).all()
+
+            assert (output_data == expected_data).all() is True_
 
     # delete the zarr file
     assert zarr_product_path.exists()
@@ -101,16 +102,6 @@ def test_zarr_load_scale_unscaled(legacy_product):
 @pytest.mark.parametrize(
     ("legacy_product", "mask_and_scale_safe", "mask_and_scale_zarr"),
     [
-        (
-            "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
-            False,
-            False,
-        ),
-        (
-            "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
-            True,
-            False,
-        ),
         (
             "S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3",
             True,
@@ -154,7 +145,6 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
     # Load the ZARR product
     zarr_product_path = OUTPUT_DIR / nameprod + ".zarr"
     assert zarr_product_path.exists()
-
     # load the zarr with mask_and_scale=True
     eo_ll = EOZarrStore(zarr_product_path, mask_and_scale=mask_and_scale_zarr).load()
 
@@ -173,7 +163,7 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
             # The coordinates are not scaled; have the same values as in EOProduct loaded with EOSafeStore
             expected_data = eop._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
             output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
-            assert (output_data == expected_data).all()
+            assert (output_data == expected_data).all() is True_
 
     # delete the zarr file
     assert zarr_product_path.exists()

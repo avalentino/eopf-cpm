@@ -18,6 +18,7 @@ eo_product.py
 EOProduct implementation
 
 """
+
 import copy
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
@@ -259,29 +260,39 @@ class EOProduct(EOGroup):
         new_instance.short_names = self.short_names
         return new_instance
 
-    def __contains__(self, key: Any) -> bool:
-        key = self.short_names.get(key, key)
-        if is_absolute_eo_path(key):
-            key = product_relative_path(self.path, key)
-        return super().__contains__(key)
+    def _resolve_key(self, key: Any) -> Any:
+        """
+        Resolve a key using internal mapping and shortnames.
 
-    def __delitem__(self, key: str) -> None:
-        # Support short name to path conversion
-        key = self.short_names.get(key, key)
-        if key[0] == "/":
-            self.__delitem__(key[1:])
-        else:
-            super().__delitem__(key)
+        Priority:
+        1) If key already exists, keep it.
+        2) Else resolve short_names / absolute paths and use that.
+        """
+        # Fast path: if the raw key is already present, keep it
+        if super().__contains__(key):
+            return key
+
+        # Bypass __getattr__ for internal attrs
+        resolved = self.short_names.get(key, key)
+
+        if is_absolute_eo_path(resolved):
+            resolved = product_relative_path(self.path, resolved)
+        if resolved.startswith("/"):
+            resolved = resolved[1:]
+
+        return resolved
+
+    def __contains__(self, key: Any) -> bool:
+        return super().__contains__(self._resolve_key(key))
 
     def __getitem__(self, key: str) -> "EOObject":
-        # Support short name to path conversion
-        key = self.short_names.get(key, key)
-        return super().__getitem__(key)
+        return super().__getitem__(self._resolve_key(key))
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        # Support short name to path conversion
-        key = self.short_names.get(key, key)
-        super().__setitem__(key, value)
+        super().__setitem__(self._resolve_key(key), value)
+
+    def __delitem__(self, key: str) -> None:
+        super().__delitem__(self._resolve_key(key))
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """

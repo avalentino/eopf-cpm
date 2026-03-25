@@ -18,6 +18,7 @@ transformers_utils.py
 transformers utility functions
 
 """
+
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -426,7 +427,7 @@ def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOOb
     ):
         # Extract elements matching the XPath expressions
         spacing = np.float32(str(spacing_tag[0].text))
-        n_lines = np.int16(str(n_lines_tag[0].text))
+        n_lines = np.float32(str(n_lines_tag[0].text))
         coeff = spacing * (n_lines - 1)
         # Scale variable
         return eo_obj * coeff

@@ -18,6 +18,7 @@ runner.py
 Workflow runner
 
 """
+
 import importlib
 import os
 import sys
@@ -120,7 +121,6 @@ EOConfiguration().register_requested_parameter(
     description="Use xarray.open_datatree directly to open dtree, otherwise iterate on zarr groups",
 )
 
-
 EOConfiguration().register_requested_parameter(
     "triggering__error_policy",
     "FAIL_FAST",
@@ -157,9 +157,9 @@ class ParsersResults:
     processing_workflow: EOProcessorWorkFlow
     io_config: EOIOParserResult
     dask_context: DaskContext | nullcontext[None]
-    logging_config: list[str]
-    config: list[str]
-    secret_files: list[str]
+    logging_config: list[AnyPath]
+    config: list[AnyPath]
+    secret_files: list[AnyPath]
     eoqc_config: Optional[EOQCTriggeringConf]
 
 
@@ -169,6 +169,8 @@ class EORunner(ABC):
     def __init__(self) -> None:
         self.logger = EOLogging().get_logger("eopf.triggering.runner")
         self.eotemp_trigger_created: bool = False
+        self._payload_dir: AnyPath | None = None
+        self._working_dir: AnyPath | None = None
 
     def run_from_file(
         self,
@@ -182,20 +184,31 @@ class EORunner(ABC):
         working_dir : optional working dir
         payload_file : yaml payload file
 
+        Notes
+        -----
+        If working dir is not provided the working directory will be set to the payload_file.parent
+        Thus all relative path will be resolved against it
+
         Returns
         -------
         None
 
         """
-        payload_dir = AnyPath.cast(payload_file).dirname()
+        payload_dir = AnyPath.cast(payload_file).make_absolute().dirname()
         working_dir = AnyPath.cast(working_dir) if working_dir is not None else payload_dir
         payload = file_utils.load_yaml_file(payload_file)
+        if working_dir is not None:
+            self.logger.info(f"Changing working directory to : {working_dir}")
         with change_working_dir(working_dir):
             self.run(payload)
 
     def run(self, payload: dict[str, Any]) -> None:
         """Generic method that apply the algorithm of the processing unit
         from the payload and write the result product.
+
+        Notes
+        -----
+        Any relative path in the payload will be resolved using the current working directory.
 
         Parameters
         ----------
@@ -206,24 +219,14 @@ class EORunner(ABC):
 
         self.logger.debug(f" >> {EORunner.run.__qualname__}")
         self.logger.info(f"CPM Version {__version__}")
+
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
         # Create the temporary folder if needed
         self._create_temporary()
-
         # Dask/Null context manager instance
         dask_context = parsers_results.dask_context
-
         with dask_context as dc:
-            if isinstance(dask_context, DaskContext):
-                self.logger.info(f"Dask context : {dask_context}")
-                if dask_context.client is not None:
-                    self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
-            else:
-                dask_scheduler_type = (
-                    scheduler_type if (scheduler_type := dask.base.get_scheduler()) is not None else "threads"
-                )
-                self.logger.info(f"No dask distributed, using default dask scheduler {dask_scheduler_type}")
-
+            self._log_dask_context(dask_context)
             parsers_results.processing_workflow.run_workflow(parsers_results.io_config, dc, parsers_results.eoqc_config)
 
             # Wait to let the user check the local dask dashboard
@@ -231,8 +234,19 @@ class EORunner(ABC):
             if isinstance(dask_context, DaskContext) and dask_context.client is not None:
                 self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
             time.sleep(EOConfiguration().triggering__wait_before_exit)
-            # cleanup temp dir if any and has been created by triggering
+            # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
+
+    def _log_dask_context(self, dask_context: DaskContext | nullcontext[None]) -> None:
+        if isinstance(dask_context, DaskContext):
+            self.logger.info(f"Dask context : {dask_context}")
+            if dask_context.client is not None:
+                self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
+        else:
+            dask_scheduler_type = (
+                scheduler_type if (scheduler_type := dask.base.get_scheduler()) is not None else "threads"
+            )
+            self.logger.info(f"No dask distributed, using default dask scheduler {dask_scheduler_type}")
 
     def _clean_temporary(self) -> None:
         if (
@@ -296,25 +310,13 @@ class EORunner(ABC):
         # Clear loaded configuration not to pollute the env
         EOConfiguration().clear_loaded_configurations()
 
-        # load the config
-        config = load_section(payload, ConfigFilesSection).config
-        # register the provided configuration files
-        for conf in config:
-            EOConfiguration().load_file(conf.make_absolute().path)
-        # secrets
-        secret_files = load_section(payload, SecretSection).secret
-        # register the provided secret files
-        for sec in secret_files:
-            EOConfiguration().load_secret_file(sec.make_absolute().path)
-        # load the general config
-        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
-        EOConfiguration().load_dict(general_config)
+        config, general_config, secret_files = self._load_eo_configuration(payload)
 
         # basic config ?
         if EOConfiguration().get("triggering__use_basic_logging", False):
             EOLogging.setup_basic_config()
         # then load the logging
-        logging_config = load_section(payload, LoggingFilesSection).logging
+        logging_config = [log_conf.make_absolute() for log_conf in load_section(payload, LoggingFilesSection).logging]
         if EOConfiguration().get("triggering__load_default_logging", default=False):
             EOLogging().enable_default_conf()
         # register the provided logging_config
@@ -353,11 +355,39 @@ class EORunner(ABC):
             eoqc_config=eoqc_config.make_absolute() if eoqc_config is not None else None,
         )
 
+    @staticmethod
+    def _load_eo_configuration(payload: dict[str, Any]) -> tuple[list[AnyPath], dict[str, Any], list[AnyPath]]:
+        """
+        Load all the eoconfiguration relation element from the payload
+
+        Parameters
+        ----------
+        payload: dict[str, Any] yaml payload loaded
+
+        Returns
+        -------
+        (config file list, general_config dict, secret_files list)
+        """
+        # load the config
+        config = [conf.make_absolute() for conf in load_section(payload, ConfigFilesSection).config]
+        # register the provided configuration files
+        for conf in config:
+            EOConfiguration().load_file(conf.path)
+        # secrets
+        secret_files = [sec.make_absolute() for sec in load_section(payload, SecretSection).secret]
+        # register the provided secret files
+        for sec in secret_files:
+            EOConfiguration().load_secret_file(sec.path)
+        # load the general config
+        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
+        EOConfiguration().load_dict(general_config)
+        return config, general_config, secret_files
+
     def _load_dotenvs(self, dotenvs: list[AnyPath]) -> None:
         # register the provided env files
         for envfile in dotenvs:
             if not AnyPath.cast(envfile).exists():
-                raise TriggerInvalidWorkflow(f"{envfile} doesn't exists !!!")
+                raise TriggerInvalidWorkflow(f"{envfile} dotenv file from dotenv  section doesn't exists !!!")
             self.logger.info(f"Loading {envfile} into env vars")
             load_dotenv(
                 envfile.path,

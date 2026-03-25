@@ -241,7 +241,7 @@ def test_verify_multiplicity_error(value: Sized, multiplicity: AllowedMultiplici
         "./payload.yaml",
         "payload.yaml",
         tempfile.gettempdir(),
-        "truc/payload.yaml",
+        "tests/payload.yaml",
     ],
 )
 def test_change_working_dir(payload_file: str):

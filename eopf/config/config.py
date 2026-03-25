@@ -19,6 +19,7 @@ Overall singleton configuration implementation
 
 
 """
+
 import configparser
 import enum
 import json
@@ -176,14 +177,18 @@ class EOConfiguration(metaclass=Singleton):
             "common" : {
                             "key" : "key",
                             "secret" : "<SECRET>",
-                            "endpoint_url" : "<URL>",
-                            "region_name" : "<REGION>"
+                            "client_kwargs": {
+                                "endpoint_url" : "<URL>",
+                                "region_name" : "<REGION>"
+                            }
                         },
             "cpm-input" : {
                             "key" : "key",
                             "secret" : "<SECRET>",
-                            "endpoint_url" : "<URL>",
-                            "region_name" : "<REGION>"
+                            "client_kwargs": {
+                                "endpoint_url" : "<URL>",
+                                "region_name" : "<REGION>"
+                            }
                         }
             }
 

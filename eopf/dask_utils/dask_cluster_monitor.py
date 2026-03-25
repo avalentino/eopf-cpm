@@ -18,10 +18,13 @@ dask_cluster_monitor.py
 cluster state monitor
 
 """
+
 import time
 import weakref
 from enum import Flag, auto
 from typing import Any, Dict, Mapping
+
+from distributed import Client
 
 from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
@@ -80,8 +83,16 @@ class DaskClusterMonitor:
         self._cluster_state_log: Dict[ClusterState, float] = {}
 
     def _cleanup(self) -> None:
-        if self._dask_client is not None:
+        if (
+            self._dask_client is not None
+            and self._dask_client.status == "running"
+            and self._has_failure_monitor(self._dask_client)
+        ):
             self._dask_client.unregister_scheduler_plugin(name="failure-monitor")
+
+    @staticmethod
+    def _has_failure_monitor(dask_client: Client) -> bool:
+        return dask_client.run_on_scheduler(lambda dask_scheduler: "failure-monitor" in dask_scheduler.plugins)
 
     def check(self) -> ClusterState:
         """

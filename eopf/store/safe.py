@@ -18,6 +18,7 @@ safe.py
 EOSafeStore implementation
 
 """
+
 import importlib
 import os
 from abc import ABC, abstractmethod

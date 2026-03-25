@@ -1442,9 +1442,7 @@
                     "dtype": "<i4",
                     "long_name": "geoid height for 1Hz; computed from the geoid model with a correction to refer the value to the mean tide system i.e. includes the permanent tide (zero frequency)",
                     "units": "m",
-                    "standard_name": "geoid_height_above_reference_ellipsoid",
-                    "source": "EGM2008",
-                    "institution": "GSFC"
+                    "standard_name": "geoid_height_above_reference_ellipsoid"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1471,7 +1469,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "altitude command H0 computed with nav / DEM for 20Hz Ku band; sar mode : value the closest in time to the reference measurement",
+                    "long_name": "altitude command H0 computed with navigation DEM for 20Hz Ku band; sar mode : value the closest in time to the reference measurement",
                     "units": "3.125/64*10^-9s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1499,9 +1497,7 @@
                     "dtype": "<i2",
                     "long_name": "high frequency fluctuations of the sea surface topography for 1Hz; provided as a correction to the inverted barometer correction (inv_bar_cor_01)",
                     "units": "m",
-                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_and_wind_at_high_frequency",
-                    "source": "2.1.0",
-                    "institution": "LEGOS/CLS/CNES"
+                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_and_wind_at_high_frequency"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1991,9 +1987,7 @@
                     "dtype": "<i2",
                     "long_name": "inverted barometer height correction for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag.",
                     "units": "m",
-                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_at_low_frequency",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_at_low_frequency"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2022,9 +2016,7 @@
                     "dtype": "<i2",
                     "long_name": "altimeter ionospheric correction for 20Hz Ku band; an ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2053,9 +2045,7 @@
                     "dtype": "<i2",
                     "long_name": "altimeter ionospheric correction for 20Hz PLRM Ku band; an ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2084,9 +2074,7 @@
                     "dtype": "<i2",
                     "long_name": "altimeter ionospheric range filtered for 1Hz Ku Band; an ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2115,9 +2103,7 @@
                     "dtype": "<i2",
                     "long_name": "altimeter ionospheric range filtered for 1Hz PLRM Ku Band; an ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2146,9 +2132,7 @@
                     "dtype": "<i2",
                     "long_name": "gim ionospheric correction for 1Hz; an ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse.",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "source": "[TBD GIM version]",
-                    "institution": "NASA/JPL"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2250,7 +2234,7 @@
             "coords_namespace": "conditions_20_ku"
         },
         {
-            "target_path": "coords:conditions_01:lat",
+            "target_path": "coords:conditions_01:latitude",
             "source_path": "enhanced_measurement.nc:lat_01",
             "accessor_id": "netcdf",
             "transform": {
@@ -2276,7 +2260,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_01:lat",
+            "target_path": "coords:measurements_01:latitude",
             "source_path": "enhanced_measurement.nc:lat_01",
             "accessor_id": "netcdf",
             "transform": {
@@ -2302,7 +2286,7 @@
             }
         },
         {
-            "target_path": "coords:quality_01:lat",
+            "target_path": "coords:quality_01:latitude",
             "source_path": "enhanced_measurement.nc:lat_01",
             "accessor_id": "netcdf",
             "transform": {
@@ -2328,7 +2312,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_c:lat",
+            "target_path": "coords:conditions_20_c:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2354,7 +2338,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_plrm_ku:lat",
+            "target_path": "coords:conditions_20_plrm_ku:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2380,7 +2364,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_c:lat",
+            "target_path": "coords:measurements_20_c:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2406,7 +2390,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_plrm_ku:lat",
+            "target_path": "coords:measurements_20_plrm_ku:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2432,7 +2416,7 @@
             }
         },
         {
-            "target_path": "coords:quality_20_c:lat",
+            "target_path": "coords:quality_20_c:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2458,7 +2442,7 @@
             }
         },
         {
-            "target_path": "coords:quality_20_plrm_ku:lat",
+            "target_path": "coords:quality_20_plrm_ku:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2484,7 +2468,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_ku:lat",
+            "target_path": "coords:conditions_20_ku:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2510,7 +2494,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_ku:lat",
+            "target_path": "coords:measurements_20_ku:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2536,7 +2520,7 @@
             }
         },
         {
-            "target_path": "coords:quality_20_ku:lat",
+            "target_path": "coords:quality_20_ku:latitude",
             "source_path": "enhanced_measurement.nc:lat_20_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2570,9 +2554,7 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "load tide height for geocentric ocean tide (solution 1) for 1Hz; this value has already been added to the corresponding ocean tide height value recorded in the product (ocean_tide_sol1_01).",
-                    "units": "m",
-                    "source": "GOT4.10c",
-                    "institution": "GSFC"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2600,9 +2582,7 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "load tide height for geocentric ocean tide (solution 2) for 1Hz; this value contains the total load tide height (short-period and long-period) for the geocentric ocean tide (solution 2). To get only the pure ocean tide height (solution 2), do: ocean_tide_sol2_01 + ocean_tide_non_eq_01 - load_tide_sol2_01. This value has already been added to the corresponding ocean tide height value recorded in the product (ocean_tide_sol2_01).",
-                    "units": "m",
-                    "source": "FES2014b",
-                    "institution": "LEGOS/CNES"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2622,7 +2602,7 @@
             "coords_namespace": "conditions_01"
         },
         {
-            "target_path": "coords:conditions_01:lon",
+            "target_path": "coords:conditions_01:longitude",
             "source_path": "enhanced_measurement.nc:lon_01",
             "accessor_id": "netcdf",
             "transform": {
@@ -2648,7 +2628,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_01:lon",
+            "target_path": "coords:measurements_01:longitude",
             "source_path": "enhanced_measurement.nc:lon_01",
             "accessor_id": "netcdf",
             "transform": {
@@ -2674,7 +2654,7 @@
             }
         },
         {
-            "target_path": "coords:quality_01:lon",
+            "target_path": "coords:quality_01:longitude",
             "source_path": "enhanced_measurement.nc:lon_01",
             "accessor_id": "netcdf",
             "transform": {
@@ -2700,7 +2680,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_c:lon",
+            "target_path": "coords:conditions_20_c:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2726,7 +2706,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_plrm_ku:lon",
+            "target_path": "coords:conditions_20_plrm_ku:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2752,7 +2732,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_c:lon",
+            "target_path": "coords:measurements_20_c:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2778,7 +2758,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_plrm_ku:lon",
+            "target_path": "coords:measurements_20_plrm_ku:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2804,7 +2784,7 @@
             }
         },
         {
-            "target_path": "coords:quality_20_c:lon",
+            "target_path": "coords:quality_20_c:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2830,7 +2810,7 @@
             }
         },
         {
-            "target_path": "coords:quality_20_plrm_ku:lon",
+            "target_path": "coords:quality_20_plrm_ku:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_c",
             "accessor_id": "netcdf",
             "transform": {
@@ -2856,7 +2836,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_ku:lon",
+            "target_path": "coords:conditions_20_ku:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2882,7 +2862,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_ku:lon",
+            "target_path": "coords:measurements_20_ku:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2908,7 +2888,7 @@
             }
         },
         {
-            "target_path": "coords:quality_20_ku:lon",
+            "target_path": "coords:quality_20_ku:longitude",
             "source_path": "enhanced_measurement.nc:lon_20_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3083,9 +3063,7 @@
                     "dtype": "<i4",
                     "long_name": "mean sea surface height (solution 1) above reference ellipsoid for 20Hz C band",
                     "units": "m",
-                    "quality_flag": "interp_flag_mss_20_c",
-                    "source": "CNES-CLS-15",
-                    "institution": "CNES/CLS"
+                    "quality_flag": "interp_flag_mss_20_c"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3114,9 +3092,7 @@
                     "dtype": "<i4",
                     "long_name": "mean sea surface height (solution 1) above reference ellipsoid for 20Hz Ku band",
                     "units": "m",
-                    "quality_flag": "interp_flag_mss_20_ku",
-                    "source": "CNES-CLS-15",
-                    "institution": "CNES/CLS"
+                    "quality_flag": "interp_flag_mss_20_ku"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3144,9 +3120,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "mean sea surface height (solution 1) accuracy for 20Hz C band",
-                    "units": "m",
-                    "source": "CNES-CLS-15",
-                    "institution": "CNES/CLS"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3174,9 +3148,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "mean sea surface height (solution 1) accuracy for 20Hz Ku band",
-                    "units": "m",
-                    "source": "CNES-CLS-15",
-                    "institution": "CNES/CLS"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3205,9 +3177,7 @@
                     "dtype": "<i4",
                     "long_name": "mean sea surface height (solution 2) above reference ellipsoid for 20Hz C Band",
                     "units": "m",
-                    "quality_flag": "interp_flag_mss_sol2_20_c",
-                    "source": "DTU21",
-                    "institution": "DNSC"
+                    "quality_flag": "interp_flag_mss_sol2_20_c"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3236,9 +3206,7 @@
                     "dtype": "<i4",
                     "long_name": "mean sea surface height (solution 2) above reference ellipsoid for 20Hz Ku Band",
                     "units": "m",
-                    "quality_flag": "interp_flag_mss_sol2_20_ku",
-                    "source": "DTU21",
-                    "institution": "DNSC"
+                    "quality_flag": "interp_flag_mss_sol2_20_ku"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3294,9 +3262,7 @@
                     "dtype": "<i2",
                     "long_name": "model dry tropospheric correction at measurement altitude for 1Hz; computed from 3d meteorological fields at measurement altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A dry tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3325,9 +3291,7 @@
                     "dtype": "<i2",
                     "long_name": "model dry tropospheric correction at zero altitude for 1Hz; computed from 3d meteorological fields at zero altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A dry tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3664,9 +3628,7 @@
                     "dtype": "<i2",
                     "long_name": "model wet tropospheric correction at measurement altitude for 1Hz; computed from 3d meteorological fields at measurement altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3695,9 +3657,7 @@
                     "dtype": "<i2",
                     "long_name": "model wet tropospheric correction at zero altitude for 1Hz; computed from 3d meteorological fields at zero altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4540,9 +4500,7 @@
                     "dtype": "<i2",
                     "long_name": "equilibrium long-period ocean tide height for 1Hz; this value has already been added to the two geocentric ocean tide height values recorded in the product (ocean_tide_sol1_01 and ocean_tide_sol2_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_equilibrium_water_tide",
-                    "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264.",
-                    "institution": "[TBD Equilibrium tide institution]"
+                    "standard_name": "sea_surface_height_amplitude_due_to_equilibrium_water_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4571,9 +4529,7 @@
                     "dtype": "<i2",
                     "long_name": "non-equilibrium long-period ocean tide height for 1Hz; this parameter is computed as a correction to the parameter ocean_tide_eq_01; it contains the long-period ocean tide and the long-period load tide components. This value can be added to ocean_tide_eq_01 (or ocean_tide_sol1_01, ocean_tide_sol2_01) so that the resulting value models the total non equilibrium ocean tide height.",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_non_equilibrium_water_tide",
-                    "source": "FES2014b",
-                    "institution": "LEGOS/CNES"
+                    "standard_name": "sea_surface_height_amplitude_due_to_non_equilibrium_water_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4603,9 +4559,7 @@
                     "long_name": "geocentric ocean tide height (solution 1) for 1Hz; solution 1 corresponds to GOT model. Includes the corresponding loading tide (load_tide_sol1_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
                     "units": "m",
                     "standard_name": "sea_surface_height_amplitude_due_to_geocentric_water_tide",
-                    "quality_flag": "interp_flag_water_tide_sol1_01",
-                    "source": "GOT4.10c",
-                    "institution": "GSFC"
+                    "quality_flag": "interp_flag_water_tide_sol1_01"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4635,9 +4589,7 @@
                     "long_name": "geocentric ocean tide height (solution 2) for 1Hz; solution 2 corresponds to FES model. Includes the corresponding short-period part of the loading tide (load_tide_sol2_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
                     "units": "m",
                     "standard_name": "sea_surface_height_amplitude_due_to_geocentric_water_tide",
-                    "quality_flag": "interp_flag_water_tide_sol2_01",
-                    "source": "FES2014b",
-                    "institution": "LEGOS/CNES"
+                    "quality_flag": "interp_flag_water_tide_sol2_01"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4665,9 +4617,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "ocean Depth or Land Elevation (ODLE) for 1Hz",
-                    "units": "m",
-                    "source": "ACE2 model from Berry et al. (2010) DOI: 10.1007/978-3-642-10634-7_30",
-                    "institution": "EAPRS Laboratory"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5385,9 +5335,7 @@
                     "dtype": "<i2",
                     "long_name": "geocentric tide height for 1Hz; the Pole Tide correction accounts for the variations of the Earth's crust deformations caused by perturbations in the Earth's rotation axis",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_pole_tide",
-                    "source": "Desai et al., 2015. DOI: https://doi.org/10.1007/s00190-015-0848-7",
-                    "institution": "Jet Propolsion Laboratory"
+                    "standard_name": "sea_surface_height_amplitude_due_to_pole_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5443,9 +5391,7 @@
                     "dtype": "<i2",
                     "long_name": "radiometer liquid water content for 1Hz Ku band; should not be used over land",
                     "units": "kg/m^2",
-                    "standard_name": "atmosphere_cloud_liquid_water_content",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "atmosphere_cloud_liquid_water_content"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5501,9 +5447,7 @@
                     "dtype": "<i2",
                     "long_name": "radiometer water vapor content for 1Hz Ku band; should not be used over land",
                     "units": "kg/m^2",
-                    "standard_name": "atmosphere_water_vapor_content",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "atmosphere_water_vapor_content"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5532,9 +5476,7 @@
                     "dtype": "<i2",
                     "long_name": "radiometer wet tropospheric correction for 1Hz Ku band; a wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5563,9 +5505,7 @@
                     "dtype": "<i2",
                     "long_name": "radiometer wet tropospheric correction for 1Hz PLRM Ku band; a wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6399,7 +6339,6 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "sea-ice type calculated via auxiliary data file OSISAF 403d for 1Hz Ku band",
-                    "source": "403d OSISAF",
                     "standard_name": "sea_ice_classification",
                     "grid_mapping": "Polar_Stereographic_Grid",
                     "flag_values": "1B, 2B, 3B, 4B",
@@ -6432,7 +6371,6 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "sea-ice type calculated via auxiliary data file OSISAF 403d for 20Hz Ku band",
-                    "source": "403d OSISAF",
                     "standard_name": "sea_ice_classification",
                     "grid_mapping": "Polar_Stereographic_Grid",
                     "flag_values": "1B, 2B, 3B, 4B",
@@ -6465,7 +6403,6 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "uncertainty in the sea ice type calculated via auxiliary data file OSISAF 403d for 1Hz Ku band",
-                    "source": "OSISAF 403d",
                     "standard_name": "sea_ice_classification_standard_error",
                     "grid_mapping": "Polar_Stereographic_Grid"
                 },
@@ -6497,7 +6434,6 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "uncertainty in the sea ice type calculated via auxiliary data file OSISAF 403d for 20Hz Ku band",
-                    "source": "OSISAF 403d",
                     "standard_name": "sea_ice_classification_standard_error",
                     "grid_mapping": "Polar_Stereographic_Grid"
                 },
@@ -6530,9 +6466,7 @@
                     "dtype": "<i2",
                     "long_name": "sea state bias correction for 1Hz C band; a sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse. This correction must be applied for oceanic measurements, not for rivers and small lakes",
                     "units": "m",
-                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness",
-                    "source": "Empirical solution fitted on Sentinel-3 data",
-                    "institution": "CNES/CLS"
+                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6561,9 +6495,7 @@
                     "dtype": "<i2",
                     "long_name": "sea state bias correction for 1Hz Ku band; a sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse. This correction must be applied for oceanic measurements, not for rivers and small lakes",
                     "units": "m",
-                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness",
-                    "source": "Empirical solution fitted on Sentinel-3 SAR mode data",
-                    "institution": "CNES/CLS"
+                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6592,9 +6524,7 @@
                     "dtype": "<i2",
                     "long_name": "sea state bias correction for 1Hz PLRM Ku band; a sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse. This correction must be applied for oceanic measurements, not for rivers and small lakes",
                     "units": "m",
-                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness",
-                    "source": "Empirical solution fitted on Sentinel-3 Pseudo-LRM data",
-                    "institution": "CNES/CLS"
+                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7516,9 +7446,7 @@
                     "dtype": "<i2",
                     "long_name": "solid earth tide height for 1Hz; calculated using Cartwright and Edden tables and consisting of the second and third degree constituents. The permanent tide (zero frequency) is not included",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_earth_tide",
-                    "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264.",
-                    "institution": "[TBD Solid earth tide institution]"
+                    "standard_name": "sea_surface_height_amplitude_due_to_earth_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -8070,9 +7998,7 @@
                     "dtype": "<i2",
                     "long_name": "23.8 GHz main beam brightness temperature for 1Hz",
                     "units": "K",
-                    "standard_name": "surface_brightness_temperature",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "surface_brightness_temperature"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -8156,9 +8082,7 @@
                     "dtype": "<i2",
                     "long_name": "36.5 GHz main beam brightness temperature for 1Hz",
                     "units": "K",
-                    "standard_name": "surface_brightness_temperature",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "surface_brightness_temperature"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9779,9 +9703,7 @@
                     "long_name": "u component of the model wind vector for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
                     "units": "m/s",
                     "standard_name": "wind_speed",
-                    "quality_flag": "meteo_map_avail_01",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "quality_flag": "meteo_map_avail_01"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9811,9 +9733,7 @@
                     "long_name": "v component of the model wind vector for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
                     "units": "m/s",
                     "standard_name": "wind_speed",
-                    "quality_flag": "meteo_map_avail_01",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "quality_flag": "meteo_map_avail_01"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {

@@ -1175,7 +1175,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "pixel",
-                        "dtype": "<M8[ns]",
+                        "dtype": "<u4",
                         "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [

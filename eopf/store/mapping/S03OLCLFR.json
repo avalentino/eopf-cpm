@@ -6,7 +6,10 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024
+        "columns": 1024,
+        "wind_vector": 2,
+        "bands": 21,
+        "pressure_level": 25
     },
     "data_mapping": [
         {
@@ -130,14 +133,14 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01 00:00:00",
+                    "units": "nanoseconds since 2000-01-01 00:00:00",
                     "fill_value": -1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:tie_point:pressure_level",
+            "target_path": "coords:geometry:pressure_level",
             "source_path": "tie_meteo.nc:reference_pressure_level",
             "accessor_id": "netcdf",
             "transform": {
@@ -146,13 +149,14 @@
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "dtype": "<f4"
+                    "dtype": "<f4",
+                    "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:tie_point:latitude",
+            "target_path": "coords:geometry:latitude",
             "source_path": "tie_geo_coordinates.nc:latitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -187,7 +191,7 @@
             }
         },
         {
-            "target_path": "coords:tie_point:longitude",
+            "target_path": "coords:geometry:longitude",
             "source_path": "tie_geo_coordinates.nc:longitude",
             "accessor_id": "netcdf",
             "transform": {
@@ -238,7 +242,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "rectified reflectance for the band 10 on the current land pixel",
+                    "long_name": "rectified reflectance for the band 10 on land pixels",
                     "dtype": "<u2",
                     "units": "mW.m-2.sr-1.nm-1",
                     "fill_value": 65535,
@@ -267,7 +271,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "rectified reflectance for the band 17 on the current land pixel",
+                    "long_name": "rectified reflectance for the band 17 on land pixels",
                     "dtype": "<u2",
                     "units": "mW.m-2.sr-1.nm-1",
                     "fill_value": 65535,
@@ -296,7 +300,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
+                    "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) on land pixels",
                     "dtype": "<u1",
                     "fill_value": 255,
                     "scale_factor": "from_legacy_attr:scale_factor",
@@ -324,7 +328,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                    "long_name": "OLCI Terrestrial Chlorophyll Index on land pixels",
                     "dtype": "<u1",
                     "fill_value": 255,
                     "scale_factor": "from_legacy_attr:scale_factor",
@@ -352,7 +356,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "integrated water vapour column above the current pixel",
+                    "long_name": "atmospheric integrated water vapour column",
                     "dtype": "<u1",
                     "units": "kg.m-2",
                     "fill_value": 255,
@@ -432,9 +436,9 @@
                         128
                     ],
                     "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag tci_flag",
-                    "long_name": "OLCI terrestrial chlorophyll index quality flags",
+                    "long_name": "optical terrestrial chlorophyll index quality flags",
                     "dtype": "<u1",
-                    "flag_descriptions": "Soil flag bit 1\\tSoil flag bit 2\\tAngle flag bit 1\\tAngle flag bit 2\\tRadiometry flag\\tTCI flag"
+                    "flag_descriptions": "poor soil; good soil; fair geometry; good geometry; good radiometry; good tci"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {}
@@ -459,7 +463,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
+                    "long_name": "uncertainty estimate for the optical terrestrial chlorophyll index on land pixels",
                     "dtype": "<u1",
                     "fill_value": 255,
                     "scale_factor": "from_legacy_attr:scale_factor",
@@ -487,7 +491,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
+                    "long_name": "uncertainty estimate for the GIFAPAR on land pixels",
                     "dtype": "<u1",
                     "fill_value": 255,
                     "scale_factor": "from_legacy_attr:scale_factor",
@@ -515,7 +519,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
+                    "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on land pixels",
                     "dtype": "<u2",
                     "units": "mW.m-2.sr-1.nm-1",
                     "fill_value": 65535,
@@ -544,7 +548,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
+                    "long_name": "uncertainty estimate for rectified reflectance for the band 17 on land pixels",
                     "dtype": "<u2",
                     "units": "mW.m-2.sr-1.nm-1",
                     "fill_value": 65535,
@@ -573,7 +577,7 @@
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
-                    "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
+                    "long_name": "uncertainty estimate for the atmospheric integrated water vapour column",
                     "dtype": "<u1",
                     "units": "kg.m-2",
                     "fill_value": 255,
@@ -608,10 +612,10 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "observation (viewing) azimuth angle",
                     "dtype": "<i4",
-                    "units": "degrees",
+                    "units": "deg",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
@@ -619,7 +623,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "oaa"
         },
         {
@@ -645,10 +649,10 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "observation (viewing) zenith angle",
                     "dtype": "<u4",
-                    "units": "degrees",
+                    "units": "deg",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 4294967295,
@@ -656,7 +660,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "oza"
         },
         {
@@ -682,10 +686,10 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "sun azimuth angle",
                     "dtype": "<i4",
-                    "units": "degrees",
+                    "units": "deg",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -2147483648,
@@ -693,7 +697,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "saa"
         },
         {
@@ -719,10 +723,10 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "sun zenith angle",
                     "dtype": "<u4",
-                    "units": "degrees",
+                    "units": "deg",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": 4294967295,
@@ -730,7 +734,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "sza"
         },
         {
@@ -749,7 +753,6 @@
                     "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
-                    "coordinates": "latitude longitude",
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                     "standard_name": "altitude",
                     "dtype": "<i2",
@@ -762,7 +765,7 @@
             }
         },
         {
-            "target_path": "coords:tie_point:wind_vector",
+            "target_path": "coords:geometry:wind_vector",
             "source_path": "tie_meteo.nc:wind_vectors",
             "accessor_id": "netcdf-dimension",
             "transform": {
@@ -770,8 +773,8 @@
                     "wind_vector"
                 ],
                 "attributes": {
-                    "long_name": "dimensions of horizontal wind vector",
-                    "dtype": "<i8"
+                    "long_name": "x and y dimensions of horizontal wind velocity vector",
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -811,7 +814,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "pressure_level tp_latitude tp_longitude",
+                    "coordinates": "pressure_level latitude longitude",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dtype": "<f4",
@@ -822,7 +825,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "temperature_profile",
             "is_optional": true
         },
@@ -861,8 +864,8 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "wind_vector tp_latitude tp_longitude",
-                    "long_name": "horizontal wind vector at 10m altitude",
+                    "coordinates": "wind_vector latitude longitude",
+                    "long_name": "horizontal wind velocity vector at 10m altitude",
                     "dtype": "<f4",
                     "units": "m.s-1",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -871,7 +874,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "horizontal_wind",
             "is_optional": true
         },
@@ -896,7 +899,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
                     "dtype": "<f4",
@@ -907,7 +910,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "humidity",
             "is_optional": true
         },
@@ -932,7 +935,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
                     "dtype": "<f4",
@@ -943,7 +946,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "sea_level_pressure",
             "is_optional": true
         },
@@ -968,7 +971,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "total column water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "dtype": "<f4",
@@ -979,7 +982,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "total_columnar_water_vapour",
             "is_optional": true
         },
@@ -1004,7 +1007,7 @@
                     "valid_max": "from_legacy_attr:valid_max"
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
@@ -1015,7 +1018,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "coords_namespace": "tie_point",
+            "coords_namespace": "geometry",
             "short_name": "total_ozone",
             "is_optional": true
         },
@@ -1029,7 +1032,7 @@
                 ],
                 "attributes": {
                     "long_name": "spectral bands",
-                    "dtype": "<i8"
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1044,7 +1047,7 @@
                 ],
                 "attributes": {
                     "long_name": "spectral bands",
-                    "dtype": "<i8"
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1140,11 +1143,11 @@
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
                     "dtype": "<f4",
-                    "fill_value": NaN
+                    "fill_value": 0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "fill_value": NaN
+                    "fill_value": 0
                 }
             },
             "short_name": "relative_spectral_covariance"
@@ -1216,7 +1219,7 @@
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
-            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/product/v1.0.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",

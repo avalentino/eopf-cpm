@@ -786,7 +786,7 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": 4294967295,
-                    "eopf_target_dtype": "uint32"
+                    "eopf_target_dtype": "float64"
                 },
                 "attributes": {
                     "long_name": "synthesis time",

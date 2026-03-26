@@ -21,19 +21,18 @@ Processing Unit input/output validation internal functions
 
 import re
 from logging import Logger
-from typing import Any, Tuple, Mapping
+from typing import Any, Mapping, Tuple
 
 from xarray import DataTree
 
-from eopf.common.constants import EOPRODUCT_CATEGORY, EOCONTAINER_CATEGORY
-from eopf.computing import MappingAuxiliary, AuxiliaryDataFile, MappingDataType, DataType
-from eopf.computing.types import is_iterable
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
+from eopf.computing.types import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType, is_iterable
 from eopf.computing.validation_model import (
-    DataTypeModel,
-    ParameterSpec,
     AdfRegexSpec,
     ComputingAnomalyCategories,
     ComputingAnomalyDescriptor,
+    DataTypeModel,
+    ParameterSpec,
 )
 from eopf.exceptions.errors import EOComputingModelError
 from eopf.product.datatree_container_validation import EOContainerModel, validate_container_against_model
@@ -184,7 +183,14 @@ def _validate_single_adf(
         )
         return
 
-    if not isinstance(adf_value.path, str) or adf_value.path == "":
+    if not isinstance(adf_value.path, str):
+        _append_to_computing_anomalies(
+            computing_anomalies,
+            "ADF",
+            f"ADF '{adf_name}' must define an str path.",
+            logger,
+        )
+    elif adf_value.path == "":
         _append_to_computing_anomalies(
             computing_anomalies,
             "ADF",

@@ -35,8 +35,9 @@ def test_cli_convert(input_path, glob_pattern, OUTPUT_DIR):
     output_sub_dir = os.path.join(OUTPUT_DIR, "cli_convert")
     AnyPath.cast(output_sub_dir).mkdir(exist_ok=True)
     r = runner.invoke(
-        EOCLIConvert(), args=" ".join(
-        [input_path, OUTPUT_DIR, "--target_format", "zarr", "--naming-strategy", "PRODUCT_ID"],
+        EOCLIConvert(),
+        args=" ".join(
+            [input_path, OUTPUT_DIR, "--target-engine", "zarr", "--naming-strategy", "PRODUCT_ID"],
         ),
     )
     if r.exception is not None:

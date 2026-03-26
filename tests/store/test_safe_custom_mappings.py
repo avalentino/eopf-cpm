@@ -21,7 +21,6 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader import EODataTreeSafeReader
 
-
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
 # python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping -k "S2 and zarr"
@@ -55,7 +54,7 @@ def custom_sen3_product(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.mark.unit
 def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
-    my_mapping_factory = EOPFMappingFactory(default_mappings=False)
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(from_legacy_attr_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
@@ -85,7 +84,7 @@ def test_transfomer_mapping_scaled(custom_transformer_mapping, custom_sen3_produ
     """
     import numpy as np
 
-    my_mapping_factory = EOPFMappingFactory(default_mappings=False)
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(custom_transformer_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
@@ -145,7 +144,7 @@ def test_transformer_mapping_unscaled(custom_transformer_mapping, custom_sen3_pr
     """
     import numpy as np
 
-    my_mapping_factory = EOPFMappingFactory(default_mappings=False)
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(custom_transformer_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
@@ -190,7 +189,7 @@ def test_transformer_mapping_unscaled(custom_transformer_mapping, custom_sen3_pr
 
 @pytest.mark.unit
 def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
-    my_mapping_factory = EOPFMappingFactory(default_mappings=False)
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(custom_safe_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
@@ -208,7 +207,7 @@ def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
 
 @pytest.mark.unit
 def test_custom_container_mapping(custom_safe_container_mapping, custom_sen3_product):
-    my_mapping_factory = EOPFMappingFactory(default_mappings=False)
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(custom_safe_container_mapping)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)

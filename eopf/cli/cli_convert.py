@@ -48,7 +48,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
     cli_params: list[click.Parameter] = [
         click.Argument(["source_path"], type=click.Path()),
         click.Argument(["target_path"], type=click.Path()),
-        click.Option(["--target_engine"], type=str),
+        click.Option(["--target-engine"], type=str),
         click.Option(["--mapping-folder"], type=click.Path()),
         click.Option(
             ["--naming-strategy"],
@@ -62,7 +62,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         "Args:\n\n"
         "  source_path = Source product to convert\n\n"
         "  target_path = Product to write the result to or directory\n\n"
-        "  [--target_engine] = specify the target engine, mandatory with PRODUCT_NAME or PRODUCT_ID naming (ex: zarr)\n\n"
+        "  [--target-engine] = specify the target engine, mandatory with PRODUCT_NAME or PRODUCT_ID naming (ex: zarr)\n\n"
         "  [--mapping-folder] = specify alternative mapping folder\n\n"
         "  [--naming_strategy] = specify naming strategy\n\n"
     )

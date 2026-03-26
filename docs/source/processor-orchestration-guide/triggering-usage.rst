@@ -96,14 +96,13 @@ The payload data is a yaml file that follows the below pattern, the following ya
       ids:
       - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
       folder: ./breakpoints # define the breakpoint folder
-      store_params:
-      # storage options directly in the payload ( not recommended )
-        storage_options:
-          key: <key>
-          secret: <secret>
-          client_kwargs:
-            endpoint_url: <url>
-            region_name: <region>
+      # storage options directly in the payload ( not recommended, better use s3_secret_alias )
+      storage_options:
+        key: <key>
+        secret: <secret>
+        client_kwargs:
+          endpoint_url: <url>
+          region_name: <region>
     # Worflow : define the processing unit orchestration workflow
     # the workflow should describe an acyclic graph
     workflow:
@@ -169,9 +168,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
       # input products descriptions and access parameters
       input_products:
       - id: OLCI
-        path: s3::zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
-        store_type: safe
-        store_params:
+        path: s3::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SAFE
+        reader_params:
         # storage options directly in the payload ( not recommended )
           storage_options :
             key : <key>
@@ -180,20 +178,19 @@ The payload data is a yaml file that follows the below pattern, the following ya
               endpoint_url : <url>
               region_name : <region>
       - id: SLICES
-        path: zip::/mnt/1TERA/EOPF/Test_data_unit/
+        path: /mnt/1TERA/EOPF/Test_data_unit/
         store_type: safe
         # Optional : can be filename, folder or regex (default to filename)
         type: regex
-        store_params:
-          # glob regex to apply
-          regex: "S3A_OL*"
-          # Optional : multiplicity of the glob : exactly_one, at_least_one, more_than_one or a digit
-          multiplicity: exactly_one
+        # glob regex to apply
+        regex: "S3A_OL*"
+        # Optional : multiplicity of the glob : exactly_one, at_least_one, more_than_one or a digit
+        multiplicity: exactly_one
       # Adf inputs are not opened by the triggering, the info is just passed to the ProcessingUnit
       adfs: # Optional
       - id: DEM
         path: zip::/mnt/1TERA/EOPF/ADFS/DEM.zarr
-        store_params: {}
+        adf_params: {}
       # Outputs descriptors
       output_products:
       - id: output

@@ -97,7 +97,7 @@ class EOProcessingStep(EOProcessingBase):
         super().__init__(identifier)
 
     @abstractmethod
-    def apply(self, *inputs: Any, **kwargs: Any) -> Any:  # pragma: no cover
+    def apply(self, *inputs: Any, **kwargs: Any) -> Any:
         """Abstract method that is applied for one block of the inputs.
 
         It creates a new array from arrays, can be any accepted type by map_block function from Dask.
@@ -334,7 +334,7 @@ class EOProcessingUnit(EOProcessingBase):
         adfs: Optional[MappingAuxiliary] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Abstract method to provide an interface for algorithm implementation
 

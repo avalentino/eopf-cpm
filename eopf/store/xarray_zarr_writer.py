@@ -22,7 +22,6 @@ EODataTreeStore implementation
 from pathlib import Path
 from typing import Any, Hashable, Mapping
 
-from dask.delayed import Delayed
 from xarray import DataTree
 from zarr.errors import ContainsGroupError
 
@@ -105,8 +104,7 @@ class EOXarrayDataTreeZarrWriter(EOWriter):
 
         try:
             res = dtree.to_zarr(store=filename_or_obj, **used_write_kwargs)
-            if not isinstance(res, Delayed):
-                return filename_or_obj
+            return res
 
         except ContainsGroupError as e:
             raise EOStoreProductAlreadyExistsError(f"Product already exists in {filename_or_obj}") from e

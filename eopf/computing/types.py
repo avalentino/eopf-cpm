@@ -40,6 +40,10 @@ class AuxiliaryDataFile:
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.path, str):
+            raise ValueError("Path must be a string")
+
     def __repr__(self) -> str:
         """
         string repr

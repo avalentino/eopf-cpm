@@ -50,16 +50,19 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+from eopf.common.types import ZarrFormat
+from eopf.common.yaml_codecs import BloscSpec
 
 # For HTML repr
 from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_product_id
+from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
 
 # CPM imports
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from eopf.product.datatree_validation import ValidationMode
 
 
@@ -129,6 +132,36 @@ class CPMProductAccessor:
                 ) from exc
             raise  # normal xarray error raised
         return result
+
+    # ======================================================================
+    # Writing overrides
+    # ======================================================================
+    def to_zarr(
+        self,
+        filename_or_obj: str | Path | Any,
+        zarr_format: ZarrFormat | None = None,
+        encoding: Mapping[Hashable, Any] | None = None,
+        default_codec: BloscSpec | Any = None,
+        **kwargs: Any,
+    ) -> Any:
+        """
+
+        Parameters
+        ----------
+        filename_or_obj
+        zarr_format
+        encoding
+        default_codec
+        kwargs
+        """
+        return EOXarrayDataTreeZarrWriter().write(
+            filename_or_obj=filename_or_obj,
+            dtree=self.tree,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            **kwargs,
+        )
 
     # ======================================================================
     # Tree level verification

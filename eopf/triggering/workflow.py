@@ -39,7 +39,8 @@ from eopf.common.file_utils import AnyPath, join_uri
 from eopf.common.functions_utils import AllowedMultiplicity, parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.types import ImmediateJob, Job
-from eopf.computing import AuxiliaryDataFile, DataType, EOProcessingUnit, MappingAuxiliary, MappingDataType
+from eopf.computing import EOProcessingUnit
+from eopf.computing.types import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.computing.validation_model import EOProcessingModel
 from eopf.dask_utils import DaskContext, dask_helpers

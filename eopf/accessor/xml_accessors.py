@@ -69,7 +69,7 @@ from eopf.formatting.xml_formatters import (
 from eopf.logging.log import EOLogging
 
 
-class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):  # pragma: no cover
+class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):
     """Abstract XML Accessor"""
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -77,7 +77,7 @@ class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):  # pragma: no cover
         self._root: Optional[lxml.etree._ElementTree] = None
 
 
-class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):  # pragma: no cover
+class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):
     """Abstract XML Accessor with namespaces for XPath request"""
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -103,7 +103,7 @@ class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):  # pragma: no
         return xml_utils.get_xpath_results(self._root, _path, self._namespaces)
 
 
-class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):  # pragma: no cover
+class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):
     """Abstract XML Accessor with namespaces and common open method"""
 
     def open(

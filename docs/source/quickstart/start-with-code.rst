@@ -171,7 +171,14 @@ Write your new product on disk (zarr format)
     # Edit the opening mode
     # AnyPath can't be passed to datatree functions due to xarray incompatibility
     url, params = FILE_TO_WRITE_YOUR_PRODUCT.get_url_and_params()
-    write_datatree(new_eoproduct, url)
+    # You can either call write_datatree
+    # write_datatree(new_eoproduct, url)
+    # Or directly to
+    new_eoproduct.cpm.to_zarr(url)
+    # Or even use direcly Xarray to_zarr, but you loose the CPM default settings
+    # new_eoproduct.to_zarr(url)
+
+
 
 
 -  In case you want to deactivate/control the compression of the output data you can provide a compressor param:

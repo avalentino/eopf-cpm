@@ -168,9 +168,41 @@ You can list the available CPM writing engines:
 
 You can implement your own EOWriter but inheriting this abstract class and registering it to the EOWriterRegistry using the decorator
 
-
 .. warning::
 
     The lifecycle of the writing regarding dask (ie if compute=False returning a dask delayed object) is to be handled by the user exactly like in Xarray.
     In CPM V2 it was really badly handled internally by each store with unspecified behaviour at interruption.
     Of course, in the triggering this is handled internally.
+
+
+Changes in Codecs
+-------------------
+
+Codec specification when writing to zarr have significantly changed.
+It is now in line with xarray specification:
+
+- If encoding is not provided : Encoding is taken from DataArray attributes
+- If encoding is provided : it is a dictionary of "DataArrayPathWithinDataTree":<encoding>. If some encoding are missing for somme array our EOXarrayDataTreeZarrWriter
+  will put the default_codec. This default codec can be override in the write_datatree parameters
+- If encoding is provided but empty dict {} : All encoding are set to the default_codec one
+
+
+Zarr V2 and zarr  v3 codecs are not compatible. You have to drop the encoding of a v2 loaded DataTree to use Zarr V3
+
+Thus the encoding parameter in triggering definition have been quite changed:
+
+
+.. code-block:: yaml
+
+      writer_params:
+        default_codec: !ZarrCompressor
+          cname: "zstd"
+          clevel: 3
+          shuffle: 2
+          blocksize: 0
+        # Need an empty encoding to activate encoding params in writer else no encoding is provided and will take the one
+        # in the variables attributes
+        encoding: { }
+
+
+CPM provides several tool to automatically create the correct Blosc codec in 'eop.common.type_utils' such as 'get_blosc_codec'

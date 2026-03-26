@@ -1179,7 +1179,7 @@ def test_processor_history(
 
     results = processing_unit_type().run_validating(
         inputs={"in": product},
-        adfs={"dem": AuxiliaryDataFile(name="DEM", path=Path("truc"))},
+        adfs={"dem": AuxiliaryDataFile(name="DEM", path="truc")},
         validation_mode=ValidationMode.NONE,
         **kwargs,
     )

@@ -278,7 +278,7 @@ One can also retrieve the processing history in the attributes of the SAFE produ
     new_eoproduct = open_datatree(path_to_safe)
     print(str(new_eoproduct.attrs['processing_history'])[:128] + "...")
 
-Writing an DataTree
+Writing a DataTree
 --------------------
 One can write an DataTree in Zarr, NetCDF, CoG or in the SAFE legacy format. However there are some limitations :
 

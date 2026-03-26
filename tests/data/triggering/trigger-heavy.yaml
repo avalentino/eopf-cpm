@@ -47,6 +47,7 @@ io:
       engine: zarr
       writer_params:
         mode: "w"
+        compute: false
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
@@ -58,6 +59,7 @@ io:
           clevel: 3
           shuffle: 2
         mode: "w"
+        compute: false
 dask_context:
   cluster_type: local
   cluster_config: { }

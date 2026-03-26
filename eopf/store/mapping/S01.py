@@ -185,8 +185,8 @@ def sanitize_quality_slant_range_coord(
 def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
     noise_azimuth = product.quality.noise_azimuth.data.compute()
     noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
-        first_azimuth_time=noise_azimuth.first_azimuth_line,
-        last_azimuth_time=noise_azimuth.last_azimuth_line,
+        first_azimuth_line=noise_azimuth.first_azimuth_line,
+        last_azimuth_line=noise_azimuth.last_azimuth_line,
         first_range_sample=noise_azimuth.first_range_sample,
         last_range_sample=noise_azimuth.last_range_sample,
     )
@@ -362,7 +362,7 @@ def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
                 [longitude[1][1], latitude[1][1]],
                 [longitude[1][0], latitude[1][0]],
                 [longitude[0][0], latitude[0][0]],
-            ]
+            ],
         ],
         "type": "Polygon",
     }

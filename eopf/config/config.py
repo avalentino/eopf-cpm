@@ -316,7 +316,7 @@ class EOConfiguration(metaclass=Singleton):
 
         Parameters
         ----------
-        config_file: Union[str, Mapping[str, Any]]
+        config_file: Union[str, Path]
             path to config file that store settings
         file_config_type: ConfigFileType, optional
             type of the config file given if not provided will use extension to define format

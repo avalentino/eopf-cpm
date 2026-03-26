@@ -58,15 +58,28 @@ EOPF container concept
 """"""""""""""""""""""""
 
 A container is simple a DataTree containing multiple sub-container or/and sub-product.
-It has it's own constraints
+It has it's own constraints and product kind in dtree.cpm.product_kind
 
 
-Stores (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
+Reading and writing Datatree
+"""""""""""""""""""""""""""""""""
+
+To read a DataTree we provides a custom 'open_datatree' :py:func:`~eopf.store.reader_dispatcher.open_datatree`
+function that will dispatch to CPM reader if possible.
+If no custom reader matches or none is able to read the product it will fall back to  xarray open_datatree.
+
+Same for writing we provide a 'write_datatree' :py:func:`~eopf.store.writer_dispatcher.write_datatree`
+function that will be handled by a EOWriter :py:class:`~eopf.store.abstract.EOWriter`
+
+
+
+
+Readers/Writers (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-They provides convenience functions for reading and writing xarray pieces of data from external format. For example, an
-`eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOStore that
-collects all necessary attributes/variables to write an EOProduct valid DataTree.
+These are internal classes for reading and writing xarray pieces of data from external format. For example, an
+`eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOReader that
+collects all necessary attributes/variables to write a DataTree.
 One can see below a diagram showing the links between products and stores:
 
 .. figure:: ../_static/eoproduct_module.png
@@ -76,10 +89,13 @@ One can see below a diagram showing the links between products and stores:
 
   eopf.product module
 
-Currently these stores are implemented within the CPM:
+Currently these readers are implemented within the CPM:
 
-* SafeStore : generic store to open external/legacy product by using a json mapping file
-* DataTreeStore : store to read and write DataTree to zarr file format.Mostly xarray wrapping
+* EODataTreeSafeReader : generic reader to open external/legacy product by using a json mapping file
+* EOXarrayDataTreeZarrReader :  to read from zarr file format.Mostly xarray wrapping with default parameters
+
+Writer:
+* EOXarrayDataTreeZarrWriter : to write to zarr. Mostly xarray wrapping with default parameters
 
 CPM include also these accessors:
 
@@ -139,7 +155,7 @@ Various features used for the implementation of the processors. This includes:
     :align: center
     :alt: eopf.qualitycontrol module
 
-- **Distributed and parallel computing based on Dask**: features allowing to use Dask in order to parallelize computations at different levels
+- **Distributed and parallel computing based on Dask** (:py:mod:`eopf.dask_utils`) :  features allowing to use Dask in order to parallelize computations at different levels
   of a processor (for example parallelization can be made on one specific algorithm in a processing step or it can also be done at a higher level by
   computing several processing units in parallel).
 
@@ -149,7 +165,7 @@ Let's now see a typical workflow using these components (steps shown in red on t
 
 - The user first provides the input product to be used (e.g. Sentinel-2 MSI product)
 
-- It then uses the right store to transform load its input product in eopf-cpm as a DataTree. The store uses a mapping file
+- It then uses the Safe reader to load its input product in eopf-cpm as a DataTree. The store uses a mapping file
   in order to map old variables into new ones that are used in the new product format. Thanks to the mapping file, the store
   then calls the right accessors to get all necessary variables from different file formats (``zarr``, ``cog``, ``netcdf``,...).
 

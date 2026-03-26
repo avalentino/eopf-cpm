@@ -21,241 +21,484 @@ Processing Unit input/output validation
 
 import re
 from typing import (
-    TYPE_CHECKING,
-    Annotated,
     Any,
-    Dict,
     Iterable,
-    List,
-    Literal,
-    Mapping,
-    Optional,
-    Self,
-    Tuple,
-    Union,
     cast,
 )
 
-from pydantic import BaseModel, Field, model_validator
 from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.common.pydantic_helpers import BaseRegexSpec
-from eopf.product.datatree_container_validation import (
-    EOContainerModel,
-    container_to_model,
-    validate_container_against_model,
+from eopf.computing.types import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType, is_iterable
+from eopf.computing.validation_core import (
+    _append_to_computing_anomalies,
+    _match_regex_key,
+    _validate_adfs,
+    _validate_inputs,
+    _validate_kwargs,
+    _validate_outputs,
+    raise_if_anomalies,
 )
-from eopf.product.datatree_product_validation import EOProductModel, product_to_model, validate_product_against_model
-from eopf.product.datatree_validation import AnomalyDescriptor
-
-DataTypeSpec = Annotated[
-    Union[EOProductModel, EOContainerModel],
-    Field(discriminator="type"),
-]
-
-if TYPE_CHECKING:
-    from eopf.computing.abstract import DataType, MappingAuxiliary, MappingDataType
-
-
-class DataTypeModel(BaseRegexSpec):
-    type: Literal["product", "container"]
-    spec: Union[EOProductModel, EOContainerModel]
-    iterable_allowed: bool = False
-
-    @model_validator(mode="before")
-    def discriminate_spec(cls, values: Dict[str, Any]) -> Dict[str, Any]:
-        """Pick the right model for 'spec' depending on 'type'."""
-        data_type = values.get("type")
-        spec = values.get("spec", {})
-
-        if data_type == "product":
-            values["spec"] = EOProductModel.model_validate(spec)
-        elif data_type == "container":
-            values["spec"] = EOContainerModel.model_validate(spec)
-        else:
-            raise ValueError(f"Unknown type: {data_type}")
-
-        return values
-
-
-class AdfSpec(BaseModel):
-    required: Annotated[bool, Field(description="Whether this ADF is mandatory")] = True
-
-
-# --- Specialized regex specs ---
-
-
-class ParameterSpec(BaseModel):
-    """Defines an optional runtime parameter (a **kwarg)."""
-
-    required: Annotated[bool, Field(description="Whether this ADF is mandatory")] = True
-
-
-class AdfRegexSpec(BaseRegexSpec):
-    spec: AdfSpec = Field(..., description="ADF specification")
-
-
-# --- Mode configuration ---
-class ModeConfig(BaseModel):
-    inputs: Dict[str, DataTypeModel] = Field(
-        default_factory=dict,
-        description="Inputs required for this mode (keys may be regex)",
-    )
-    adfs: Dict[str, AdfRegexSpec] = Field(
-        default_factory=dict,
-        description="ADFs required for this mode (keys may be regex)",
-    )
-    outputs: Dict[str, DataTypeModel] = Field(
-        default_factory=dict,
-        description="Outputs generated in this mode (keys may be regex)",
-    )
-    parameters: Dict[str, ParameterSpec] = Field(default_factory=dict)
-
-    @model_validator(mode="after")
-    def validate_regex_keys(self) -> Self:
-        """Ensure all dict keys are valid regex patterns."""
-        for group_name, mapping in [
-            ("inputs", self.inputs),
-            ("adfs", self.adfs),
-            ("outputs", self.outputs),
-        ]:
-            for key in cast(dict[str, Any], mapping).keys():
-                try:
-                    re.compile(key)
-                except re.error:
-                    raise ValueError(f"Invalid regex in {group_name}: {key}")
-        return self
-
-
-# --- Processor metadata ---
-class EOProcessingModel(BaseModel):
-    available_modes: list[str] = Field(..., description="All supported processing modes")
-    default_mode: str = Field(..., description="Default processing mode")
-    modes_config: Dict[str, ModeConfig] = Field(..., description="Per-mode configuration")
-
-    @model_validator(mode="after")
-    def validate_modes(self) -> Self:
-        if self.default_mode not in self.available_modes:
-            raise ValueError("default_mode must be one of available_modes")
-        if self.default_mode not in self.modes_config:
-            raise ValueError("modes must include a config for default_mode")
-        missing_modes = set(self.available_modes) - set(self.modes_config.keys())
-        if missing_modes:
-            raise ValueError(f"modes is missing configs for: {', '.join(missing_modes)}")
-        return self
+from eopf.computing.validation_model import (
+    AdfRegexSpec,
+    AdfSpec,
+    ComputingAnomalyDescriptor,
+    DataTypeModel,
+    EOProcessingModel,
+    ModeConfig,
+    ParameterSpec,
+    ParameterValueType,
+)
+from eopf.exceptions.errors import EOComputingModelError
+from eopf.product.datatree_container_validation import (
+    container_to_model,
+)
+from eopf.product.datatree_product_validation import product_to_model
 
 
 ##################################################
-# ACtual validation part
+# Actual validation part
 ##################################################
 def validate_run_parameters(
     processing_model: "EOProcessingModel",
     inputs: "MappingDataType",
-    mode: Optional[str] = None,
-    adfs: Optional["MappingAuxiliary"] = None,
-    validate_model: bool = False,
+    mode: str | None = None,
+    adfs: "MappingAuxiliary | None" = None,
+    validate_product_model: bool = False,
+    raises: bool = True,
     **kwargs: Any,
-) -> None:
+) -> list[ComputingAnomalyDescriptor]:
     """
-    Validates that user-provided inputs/adfs match the processor's declared ModeConfig.
-    Raises ValueError or TypeError on mismatch.
+    Validate a full processor call (inputs, ADFs and parameters) against a processing model.
+
+    This function is the main entry point to ensure that all user-provided data
+    matches the declared contract of a processor before execution.
+
+    It performs the following checks:
+        - Input keys and occurrence constraints (regex, min/max)
+        - Input types (product/container, iterable vs single)
+        - Optional structural validation of products/containers
+        - ADF keys and occurrence constraints
+        - ADF structure (if specified in the model)
+        - Runtime parameters (presence, type, constraints)
+
+    Parameters
+    ----------
+    processing_model : eopf.computing.validation_model.EOProcessingModel
+        The processing model describing the expected inputs, outputs, ADFs and parameters.
+
+    inputs : MappingDataType
+        Mapping of input names to data objects (typically xarray DataTree).
+        Keys are matched against regex patterns defined in the model.
+
+    mode : str | None, optional
+        Processing mode to validate against.
+        If None, the model's default mode is used.
+
+    adfs : MappingAuxiliary | None, optional
+        Mapping of ADF names to AuxiliaryDataFile objects.
+        If None, an empty mapping is assumed.
+
+    validate_product_model : bool, default=False
+        If True, performs deep validation of input products/containers against their
+        declared EOProductModel or EOContainerModel (structure, variables, attributes).
+
+        If False, only type-level validation is performed.
+
+    raises : bool, default=False
+        If True, raises an EOComputingModelError if any validation anomaly is detected.
+
+        If False, returns the list of detected anomalies instead of raising.
+
+    **kwargs : Any
+        Additional runtime parameters passed to the processor.
+        These are validated against the declared ParameterSpec of the selected mode.
+
+    Returns
+    -------
+    list[ComputingAnomalyDescriptor]
+        List of detected anomalies (empty if validation is successful).
+
+        Each anomaly contains:
+            - category: one of {"INPUT", "ADF", "OUTPUT", "PARAMETER"}
+            - description: human-readable explanation of the issue
+
+    Raises
+    ------
+    EOComputingModelError
+        If `raises=True` and at least one validation anomaly is detected.
+
+        The exception message aggregates all detected issues.
+
+    Notes
+    -----
+    - Generators (one-shot iterables) are treated as opaque and are not consumed
+      during validation to preserve streaming behavior.
+    - All anomalies are collected before raising to provide a complete error report.
+    - This function does not execute the processor, it only validates inputs.
+
+    Examples
+    --------
+    Basic usage:
+
+    >>> validate_run_parameters(
+    ...     model,
+    ...     inputs={"in1": product},
+    ...     adfs={"calibration": adf},
+    ...     chunk=128,
+    ... )
+
+    Collect anomalies without raising:
+
+    >>> anomalies = validate_run_parameters(
+    ...     model,
+    ...     inputs={"wrong": product},
+    ...     raises=False,
+    ... )
+    >>> for a in anomalies:
+    ...     (a.description)
+
+    Strict validation with exception:
+
+    >>> validate_run_parameters(
+    ...     model,
+    ...     inputs={"wrong": product},
+    ...     raises=True,
+    ... )
+
     """
+
+    logger = EOLogging().get_logger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
     adfs = adfs or {}
 
-    if mode not in processing_model.modes_config:
-        raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
-
     mode_config = processing_model.modes_config[mode]
+
+    computing_anomalies: list[ComputingAnomalyDescriptor] = []
+
     # --- validate inputs ---
-    _validate_inputs(mode_config.inputs, inputs, validate_model)
+    _validate_inputs(mode_config.inputs, inputs, validate_product_model, computing_anomalies, logger)
 
     # --- validate ADFs ---
-    _validate_adfs(mode_config.adfs, adfs)
+    _validate_adfs(mode_config.adfs, adfs, computing_anomalies, logger)
 
     # --- validate kwargs ---
-    _validate_kwargs(mode_config.parameters, **kwargs)
+    _validate_kwargs(mode_config.parameters, kwargs, computing_anomalies, logger)
+
+    # -- raise if asked --
+    if raises:
+        raise_if_anomalies(computing_anomalies)
+
+    # --- return anomalies --
+    return computing_anomalies
 
 
 def validate_output_models(
     processing_model: "EOProcessingModel",
     outputs: "MappingDataType",
-    mode: Optional[str] = None,
-    validate_model: bool = False,
-) -> None:
+    mode: str | None = None,
+    validate_product_model: bool = False,
+    raises: bool = True,
+) -> list[ComputingAnomalyDescriptor]:
     """
-    Validates the outputs provided.
-    Raises ValueError or TypeError on mismatch.
+    Validate processor outputs against the declared processing model.
+
+    This function ensures that the outputs produced by a processing unit
+    conform to the expected schema defined in the selected mode of the
+    `EOProcessingModel`.
+
+    It performs the following checks:
+        - Output keys match declared regex patterns
+        - Occurrence constraints (min_occurs / max_occurs)
+        - Output types (product/container, iterable vs single)
+        - Optional structural validation of products/containers
+
+    Parameters
+    ----------
+    processing_model : eopf.computing.validation_model.EOProcessingModel
+        The processing model describing expected outputs for each mode.
+
+    outputs : MappingDataType
+        Mapping of output names to data objects (typically xarray DataTree).
+        Keys are matched against regex patterns defined in the model.
+
+    mode : str | None, optional
+        Processing mode to validate against.
+        If None, the model's default mode is used.
+
+    validate_product_model : bool, default=False
+        If True, performs deep validation of output products/containers against
+        their declared EOProductModel or EOContainerModel (structure, variables, attributes).
+
+        If False, only type-level validation is performed.
+
+    raises : bool, default=False
+        If True, raises an EOComputingModelError if any validation anomaly is detected.
+
+        If False, returns the list of detected anomalies instead of raising.
+
+    Returns
+    -------
+    list[ComputingAnomalyDescriptor]
+        List of detected anomalies (empty if validation is successful).
+
+        Each anomaly contains:
+            - category: "OUTPUT"
+            - description: human-readable explanation of the issue
+
+    Raises
+    ------
+    EOComputingModelError
+        If `raises=True` and at least one validation anomaly is detected.
+
+    Notes
+    -----
+    - If an output is iterable, its contents are **not validated** by this function.
+      It is the responsibility of the processing unit to validate elements during
+      consumption (e.g., streaming or lazy evaluation).
+    - Generators (one-shot iterables) are treated as opaque and are not consumed.
+    - All anomalies are collected before raising to provide a complete error report.
+
+    Examples
+    --------
+    Basic usage:
+
+    >>> validate_output_models(
+    ...     model,
+    ...     outputs={"out": product},
+    ... )
+
+    Collect anomalies without raising:
+
+    >>> anomalies = validate_output_models(
+    ...     model,
+    ...     outputs={"wrong": product},
+    ...     raises=False,
+    ... )
+    >>> for a in anomalies:
+    >>>     print(a.description)
+
+    Strict validation:
+
+    >>> validate_output_models(
+    ...     model,
+    ...     outputs={"wrong": product},
+    ...     raises=True,
+    ... )
     """
+    logger = EOLogging().get_logger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
-    if mode not in processing_model.modes_config:
-        raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
 
     mode_config = processing_model.modes_config[mode]
+    computing_anomalies: list[ComputingAnomalyDescriptor] = []
     # --- validate inputs ---
-    _validate_outputs(mode_config.outputs, outputs, validate_model)
+    _validate_outputs(mode_config.outputs, outputs, validate_product_model, computing_anomalies, logger)
+
+    # -- raise if asked --
+    if raises:
+        raise_if_anomalies(computing_anomalies)
+
+    # --- return anomalies --
+    return computing_anomalies
 
 
 def validate_input_models(
     processing_model: "EOProcessingModel",
     inputs: "MappingDataType",
-    mode: Optional[str] = None,
-    validate_model: bool = False,
-) -> None:
+    mode: str | None = None,
+    validate_product_model: bool = False,
+    raises: bool = True,
+) -> list[ComputingAnomalyDescriptor]:
     """
+    Validate processor inputs against the declared processing model.
 
-    Validate input model
+    This function checks that the provided inputs conform to the schema
+    defined for the selected mode of the `EOProcessingModel`.
+
+    It performs the following checks:
+        - Input keys match declared regex patterns
+        - Occurrence constraints (min_occurs / max_occurs)
+        - Input types (product/container, iterable vs single)
+        - Optional structural validation of products/containers
 
     Parameters
     ----------
-    processing_model
-    inputs
-    mode
-    validate_model
+    processing_model : eopf.computing.validation_model.EOProcessingModel
+        The processing model describing expected inputs for each mode.
+
+    inputs : MappingDataType
+        Mapping of input names to data objects (typically xarray DataTree).
+        Keys are matched against regex patterns defined in the model.
+
+    mode : str | None, optional
+        Processing mode to validate against.
+        If None, the model's default mode is used.
+
+    validate_product_model : bool, default=False
+        If True, performs deep validation of input products/containers against
+        their declared EOProductModel or EOContainerModel (structure, variables, attributes).
+
+        If False, only type-level validation is performed.
+
+    raises : bool, default=False
+        If True, raises an EOComputingModelError if any validation anomaly is detected.
+
+        If False, returns the list of detected anomalies instead of raising.
 
     Returns
     -------
+    list[ComputingAnomalyDescriptor]
+        List of detected anomalies (empty if validation is successful).
 
+        Each anomaly contains:
+            - category: "INPUT"
+            - description: human-readable explanation of the issue
+
+    Raises
+    ------
+    EOComputingModelError
+        If `raises=True` and at least one validation anomaly is detected.
+
+    Notes
+    -----
+    - If an input is iterable, its contents are **not validated** by this function.
+      It is the responsibility of the processing unit to validate elements during
+      consumption.
+    - Generators (one-shot iterables) are treated as opaque and are not consumed.
+    - All anomalies are collected before raising to provide a complete error report.
+
+    Examples
+    --------
+    Basic usage:
+
+    >>> validate_input_models(
+    ...     model,
+    ...     inputs={"in1": product},
+    ... )
+
+    Collect anomalies without raising:
+
+    >>> anomalies = validate_input_models(
+    ...     model,
+    ...     inputs={"wrong": product},
+    ...     raises=False,
+    ... )
+    >>> for a in anomalies:
+    >>>     print(a.description)
+
+    Strict validation:
+
+    >>> validate_input_models(
+    ...     model,
+    ...     inputs={"wrong": product},
+    ...     raises=True,
+    ... )
     """
+    logger = EOLogging().get_logger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
-    if mode not in processing_model.modes_config:
-        raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
-
     mode_config = processing_model.modes_config[mode]
+    computing_anomalies: list[ComputingAnomalyDescriptor] = []
     # --- validate inputs ---
-    _validate_inputs(mode_config.inputs, inputs, validate_model)
+    _validate_inputs(mode_config.inputs, inputs, validate_product_model, computing_anomalies, logger)
+    # -- raise if asked --
+    if raises:
+        raise_if_anomalies(computing_anomalies)
+
+    # --- return anomalies --
+    return computing_anomalies
 
 
 def validate_input_keys(
-    processing_model: Optional["EOProcessingModel"],
-    input_keys: List[str],
-    mode: Optional[str] = None,
-) -> None:
+    processing_model: "EOProcessingModel",
+    input_keys: list[str],
+    mode: str | None = None,
+    raises: bool = True,
+) -> list[ComputingAnomalyDescriptor]:
     """
-    Validates the list of input provided has all the mandatories.
-    Raises ValueError or TypeError on mismatch.
+    Validate input names against the processing model without inspecting data.
+
+    This function verifies that the provided input keys:
+        - Match at least one declared regex pattern
+        - Satisfy occurrence constraints (min_occurs / max_occurs)
+
+    It does **not** validate the actual input values (types, structure, etc.),
+    only the presence and naming of inputs.
+
     Parameters
     ----------
-    processing_model
-    input_keys
-    mode
+    processing_model : eopf.computing.validation_model.EOProcessingModel
+        The processing model describing expected inputs for each mode.
+
+    input_keys : list[str]
+        List of input names provided by the user.
+
+    mode : str | None, optional
+        Processing mode to validate against.
+        If None, the model's default mode is used.
+
+    raises : bool, default=False
+        If True, raises an EOComputingModelError if any validation anomaly is detected.
+
+        If False, returns the list of detected anomalies instead of raising.
 
     Returns
     -------
+    list[ComputingAnomalyDescriptor]
+        List of detected anomalies (empty if validation is successful).
 
+        Each anomaly contains:
+            - category: "INPUT"
+            - description: human-readable explanation of the issue
+
+    Raises
+    ------
+    EOComputingModelError
+        If `raises=True` and at least one validation anomaly is detected.
+
+    Notes
+    -----
+    - This function is useful for early validation (e.g., CLI parsing, workflow orchestration)
+      before loading or constructing actual data objects.
+    - Regex patterns defined in the model are matched using `re.fullmatch`.
+
+    Examples
+    --------
+    Valid input keys:
+
+    >>> validate_input_keys(model, ["in1"])
+
+    Missing required input:
+
+    >>> validate_input_keys(model, [], raises=True)
+
+    Unexpected input key:
+
+    >>> validate_input_keys(model, ["unknown"], raises=True)
+
+    Collect anomalies without raising:
+
+    >>> anomalies = validate_input_keys(model, ["bad"])
+    >>> for a in anomalies:
+    >>>     print(a.description)
     """
-    if processing_model is None:
-        return
+    logger = EOLogging().get_logger("eopf.computing.validation")
+
     mode = regularize_mode(processing_model, mode)
 
     input_model = processing_model.modes_config[mode].inputs
+
+    computing_anomalies: list[ComputingAnomalyDescriptor] = []
     # --- validate input keys ---
     for user_key in input_keys:
-        matched = match_regex_key(user_key, input_model)
+        matched = _match_regex_key(user_key, input_model)
         if not matched:
-            raise ValueError(f"Unexpected input name '{user_key}' — no declared regex matches it.")
+            _append_to_computing_anomalies(
+                computing_anomalies,
+                "INPUT",
+                f"Unexpected input name '{user_key}' — no declared regex matches it.",
+                logger,
+            )
 
     # --- Check for missing declared inputs ---
     for pattern, spec in input_model.items():
@@ -264,71 +507,207 @@ def validate_input_keys(
         count = len(matches)
 
         if count < spec.min_occurs:
-            raise ValueError(
+            _append_to_computing_anomalies(
+                computing_anomalies,
+                "INPUT",
                 f"Missing inputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
+                logger,
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
-            raise ValueError(
+            _append_to_computing_anomalies(
+                computing_anomalies,
+                "INPUT",
                 f"Too many inputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
+                logger,
             )
+    # -- raise if asked --
+    if raises:
+        raise_if_anomalies(computing_anomalies)
+
+    # --- return anomalies --
+    return computing_anomalies
 
 
 def validate_adf_models(
     processing_model: "EOProcessingModel",
     adfs: "MappingAuxiliary",
-    mode: Optional[str] = None,
-) -> None:
+    mode: str | None = None,
+    raises: bool = True,
+) -> list[ComputingAnomalyDescriptor]:
     """
-    Validate adf
+    Validate Auxiliary Data Files (ADFs) against the processing model.
+
+    This function checks that the provided ADFs conform to the schema
+    defined for the selected mode of the `EOProcessingModel`.
+
+    It performs the following validations:
+        - ADF names match declared regex patterns
+        - Occurrence constraints (min_occurs / max_occurs)
+        - (Optionally) ADF structure and metadata if extended validation is defined
+
     Parameters
     ----------
-    processing_model
-    adfs
-    mode
+    processing_model : eopf.computing.validation_model.EOProcessingModel
+        The processing model describing expected ADFs for each mode.
+
+    adfs : MappingAuxiliary
+        Mapping of ADF names to ADF objects (e.g., AuxiliaryDataFile or similar).
+        Keys are matched against regex patterns defined in the model.
+
+    mode : str | None, optional
+        Processing mode to validate against.
+        If None, the model's default mode is used.
+
+    raises : bool, default=False
+        If True, raises an EOComputingModelError if any validation anomaly is detected.
+
+        If False, returns the list of detected anomalies instead of raising.
 
     Returns
     -------
+    list[ComputingAnomalyDescriptor]
+        List of detected anomalies (empty if validation is successful).
 
+        Each anomaly contains:
+            - category: "ADF"
+            - description: human-readable explanation of the issue
+
+    Raises
+    ------
+    EOComputingModelError
+        If `raises=True` and at least one validation anomaly is detected.
+
+    Notes
+    -----
+    - Only ADF names and occurrence constraints are validated by default.
+    - Deep validation of ADF content (e.g., file format, metadata, parameters)
+      should be implemented at the processing unit level if needed.
+    - Regex patterns defined in the model are matched using `re.fullmatch`.
+
+    Examples
+    --------
+    Valid ADFs:
+
+    >>> validate_adf_models(model, {"machin1": adf_obj})
+
+    Missing required ADF:
+
+    >>> validate_adf_models(model, {}, raises=True)
+
+    Unexpected ADF key:
+
+    >>> validate_adf_models(model, {"unknown": adf_obj}, raises=True)
+
+    Collect anomalies without raising:
+
+    >>> anomalies = validate_adf_models(model, {"bad": adf_obj})
+    >>> for a in anomalies:
+    >>>     print(a.description)
     """
+    logger = EOLogging().get_logger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
-    if mode not in processing_model.modes_config:
-        raise ValueError(f"Unknown mode '{mode}'. Must be one of: {list(processing_model.modes_config.keys())}")
 
+    computing_anomalies: list[ComputingAnomalyDescriptor] = []
     mode_config = processing_model.modes_config[mode]
     # --- validate inputs ---
-    _validate_adfs(mode_config.adfs, adfs)
+    _validate_adfs(mode_config.adfs, adfs, computing_anomalies, logger)
+
+    # -- raise if asked --
+    if raises:
+        raise_if_anomalies(computing_anomalies)
+
+    # --- return anomalies --
+    return computing_anomalies
 
 
 def validate_adf_keys(
-    processing_model: Optional["EOProcessingModel"],
-    adf_keys: List[str],
-    mode: Optional[str] = None,
-) -> None:
+    processing_model: "EOProcessingModel",
+    adf_keys: list[str],
+    mode: str | None = None,
+    raises: bool = True,
+) -> list[ComputingAnomalyDescriptor]:
     """
-    Validates the list of adfs provided has all the mandatories.
-    Raises ValueError or TypeError on mismatch.
+    Validate ADF names against the processing model without inspecting their content.
+
+    This function verifies that the provided ADF keys:
+        - Match at least one declared regex pattern
+        - Satisfy occurrence constraints (min_occurs / max_occurs)
+
+    It does **not** validate the actual ADF objects (content, structure, metadata),
+    only their presence and naming.
+
     Parameters
     ----------
-    processing_model
-    adf_keys
-    mode
+    processing_model : eopf.computing.validation_model.EOProcessingModel
+        The processing model describing expected ADFs for each mode.
+
+    adf_keys : list[str]
+        List of ADF names provided by the user.
+
+    mode : str | None, optional
+        Processing mode to validate against.
+        If None, the model's default mode is used.
+
+    raises : bool, default=False
+        If True, raises an EOComputingModelError if any validation anomaly is detected.
+
+        If False, returns the list of detected anomalies instead of raising.
 
     Returns
     -------
+    list[ComputingAnomalyDescriptor]
+        List of detected anomalies (empty if validation is successful).
 
+        Each anomaly contains:
+            - category: "ADF"
+            - description: human-readable explanation of the issue
+
+    Raises
+    ------
+    EOComputingModelError
+        If `raises=True` and at least one validation anomaly is detected.
+
+    Notes
+    -----
+    - This function is useful for early validation (e.g., CLI parsing, workflow orchestration)
+      before loading actual ADF objects.
+    - Regex patterns defined in the model are matched using `re.fullmatch`.
+
+    Examples
+    --------
+    Valid ADF keys:
+
+    >>> validate_adf_keys(model, ["machin1"])
+
+    Missing required ADF:
+
+    >>> validate_adf_keys(model, [], raises=True)
+
+    Unexpected ADF key:
+
+    >>> validate_adf_keys(model, ["unknown"], raises=True)
+
+    Collect anomalies without raising:
+
+    >>> anomalies = validate_adf_keys(model, ["bad"])
+    >>> for a in anomalies:
+    >>>     print(a.description)
     """
-    if processing_model is None:
-        return
-
+    logger = EOLogging().get_logger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
-
+    computing_anomalies: list[ComputingAnomalyDescriptor] = []
     adfs_model = processing_model.modes_config[mode].adfs
     # --- validate input keys ---
     for user_key in adf_keys:
-        matched = match_regex_key(user_key, adfs_model)
+        matched = _match_regex_key(user_key, adfs_model)
         if not matched:
-            raise ValueError(f"Unexpected adf name '{user_key}' — no declared regex matches it.")
+            _append_to_computing_anomalies(
+                computing_anomalies,
+                "ADF",
+                f"Unexpected adf name '{user_key}' — no declared regex matches it.",
+                logger,
+            )
 
     # --- Check for missing declared inputs ---
     for pattern, spec in adfs_model.items():
@@ -337,374 +716,117 @@ def validate_adf_keys(
         count = len(matches)
 
         if count < spec.min_occurs:
-            raise ValueError(
+            _append_to_computing_anomalies(
+                computing_anomalies,
+                "ADF",
                 f"Missing adf matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
+                logger,
             )
 
         if spec.max_occurs is not None and count > spec.max_occurs:
-            raise ValueError(
+            _append_to_computing_anomalies(
+                computing_anomalies,
+                "ADF",
                 f"Too many adfs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
+                logger,
             )
+    # -- raise if asked --
+    if raises:
+        raise_if_anomalies(computing_anomalies)
+
+    # --- return anomalies --
+    return computing_anomalies
 
 
-def _validate_adfs(adfs_model: Dict[str, AdfRegexSpec], adfs: "MappingAuxiliary") -> None:
+def get_mandatory_input_list(model: EOProcessingModel, mode: str | None = None) -> list[str]:
     """
+    Return the list of mandatory input patterns for a given processing mode.
+
+    This function extracts all input keys (regex patterns) declared in the
+    processing model that require at least one occurrence (`min_occurs > 0`).
 
     Parameters
     ----------
-    adfs_model
-    adfs
+    model : EOProcessingModel
+        The processing model containing input specifications.
+
+    mode : str | None, optional
+        Processing mode to inspect.
+        If None, the model's default mode is used.
 
     Returns
     -------
+    list[str]
+        List of input regex patterns that are mandatory for the selected mode.
 
+    Raises
+    ------
+    EOComputingModelError
+        If the provided mode is not part of the model.
+
+    Notes
+    -----
+    - Returned values are **regex patterns**, not concrete input names.
+    - A pattern is considered mandatory if `min_occurs > 0`.
+    - This function does not inspect actual inputs, only the model definition.
+
+    Examples
+    --------
+    >>> get_mandatory_input_list(model)
+    ['in1']
+
+    >>> get_mandatory_input_list(model, mode="fast")
+    ['in1']
     """
-    for adf_name, adf_value in adfs.items():
-        matched = match_regex_key(adf_name, adfs_model)
-        if not matched:
-            raise ValueError(f"Unexpected adfs name '{adf_name}' — no declared regex matches it.")
-
-    # --- Check for missing declared adfs ---
-    for pattern, spec in adfs_model.items():
-        # Find all user inputs that match this declared pattern
-        matches = [k for k in adfs if re.fullmatch(pattern, k)]
-        count = len(matches)
-
-        if count < spec.min_occurs:
-            raise ValueError(
-                f"Missing adfs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
-            )
-
-
-##################################
-# Input validation sub functions
-##################################
-
-
-def _validate_inputs(
-    input_model: Dict[str, "DataTypeModel"],
-    inputs: "MappingDataType",
-    validate_model: bool = False,
-) -> None:
-    """Validate user inputs against declared input model."""
-
-    for user_key, value in inputs.items():
-        pattern, spec = _get_pattern_and_spec(user_key, input_model)
-        expected_type = _resolve_expected_type(spec)
-
-        if _is_iterable_input(value, spec):
-            # Based on _is_iterable we know it is an iterable of DataType
-            _validate_iterable_input(user_key, cast(Iterable["DataType"], value), spec, expected_type, validate_model)
-        else:
-            _validate_single_input(user_key, value, spec, expected_type, validate_model)
-
-    _validate_missing_inputs(input_model, inputs)
-
-
-def _get_pattern_and_spec(user_key: str, input_model: Dict[str, "DataTypeModel"]) -> Tuple[str, "DataTypeModel"]:
-    """
-    Get the pattern and spec of a matched input in the model, raise if not found
-    Parameters
-    ----------
-    user_key
-    input_model
-
-    Returns
-    -------
-
-    """
-    matched = match_regex_key(user_key, input_model)
-    if not matched:
-        raise ValueError(f"Unexpected input name '{user_key}' — no declared regex matches it.")
-    return matched
-
-
-def _resolve_expected_type(spec: "DataTypeModel") -> type:
-    """
-    Get the expected type for the spec
-    Parameters
-    ----------
-    spec
-
-    Returns
-    -------
-
-    """
-    return DataTree
-
-
-def _is_iterable_input(value: Any, spec: "DataTypeModel") -> bool:
-    return spec.iterable_allowed and isinstance(value, Iterable) and not isinstance(value, DataTree)
-
-
-def _validate_iterable_input(
-    user_key: str,
-    value: Iterable["DataType"],
-    spec: "DataTypeModel",
-    expected_type: type,
-    validate_model: bool,
-) -> None:
-    """
-    Validate an iterable input
-    Parameters
-    ----------
-    user_key
-    value
-    spec
-    expected_type
-    validate_model
-
-    Returns
-    -------
-
-    """
-    count = 0
-    for item in value:
-        count += 1
-        _validate_single_input(user_key, item, spec, expected_type, validate_model)
-
-    if count < spec.min_occurs:
-        raise ValueError(f"Input '{user_key}' requires at least {spec.min_occurs} elements")
-    if spec.max_occurs is not None and count > spec.max_occurs:
-        raise ValueError(f"Input '{user_key}' exceeds max_occurs={spec.max_occurs}")
-
-
-def _validate_single_input(
-    user_key: str,
-    value: Any,
-    spec: "DataTypeModel",
-    expected_type: type,
-    validate_model: bool,
-) -> None:
-    """
-
-    Parameters
-    ----------
-    user_key
-    value
-    spec
-    expected_type
-    validate_model
-
-    Returns
-    -------
-
-    """
-    if not isinstance(value, expected_type):
-        raise TypeError(f"Input '{user_key}' must be a single {expected_type.__name__}")
-    if validate_model and isinstance(value, DataTree):
-        _validate_data_type(spec.spec, user_key, value)
-
-
-def _validate_missing_inputs(
-    input_model: Dict[str, "DataTypeModel"],
-    inputs: "MappingDataType",
-) -> None:
-    """
-    Test for missing input in the input dict compared to the model list
-    Parameters
-    ----------
-    input_model
-    inputs
-
-    Returns
-    -------
-
-    """
-    for pattern, spec in input_model.items():
-        matches = [k for k in inputs if re.fullmatch(pattern, k)]
-        count = len(matches)
-
-        if count < spec.min_occurs:
-            raise ValueError(
-                f"Missing inputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
-            )
-        if spec.max_occurs is not None and count > spec.max_occurs:
-            raise ValueError(
-                f"Too many inputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
-            )
-
-
-##################################
-# Input validation sub functions
-##################################
-
-
-def _validate_outputs(
-    output_model: Dict[str, "DataTypeModel"],
-    outputs: "MappingDataType",
-    validate_model: bool = False,
-) -> None:
-    """Validate user outputs against declared output model."""
-
-    for user_key, value in outputs.items():
-        pattern, spec = _get_pattern_and_spec_output(user_key, output_model)
-        expected_type = _resolve_expected_type(spec)
-
-        if spec.iterable_allowed:
-            _validate_iterable_output(user_key, value, spec, expected_type, validate_model)
-        else:
-            _validate_single_output(user_key, value, spec, expected_type, validate_model)
-
-    _validate_missing_outputs(output_model, outputs)
-
-
-def _get_pattern_and_spec_output(
-    user_key: str,
-    output_model: Dict[str, "DataTypeModel"],
-) -> Tuple[str, "DataTypeModel"]:
-    matched = match_regex_key(user_key, output_model)
-    if not matched:
-        raise ValueError(f"Unexpected output name '{user_key}' — no declared regex matches it.")
-    return matched
-
-
-def _validate_iterable_output(
-    user_key: str,
-    value: Any,
-    spec: "DataTypeModel",
-    expected_type: type,
-    validate_model: bool,
-) -> None:
-    if not isinstance(value, Iterable) and not isinstance(value, DataTree):
-        raise TypeError(f"Output '{user_key}' must be an iterable of {spec.type}s")
-
-    for item in value:
-        if not isinstance(item, expected_type):
-            raise TypeError(f"Items in '{user_key}' must be of type {expected_type.__name__}")
-        if validate_model and isinstance(item, DataTree):
-            _validate_data_type(spec.spec, user_key, item)
-
-
-def _validate_single_output(
-    user_key: str,
-    value: Any,
-    spec: "DataTypeModel",
-    expected_type: type,
-    validate_model: bool,
-) -> None:
-    if not isinstance(value, expected_type):
-        raise TypeError(f"Output '{user_key}' must be a single {expected_type.__name__}")
-    if validate_model and isinstance(value, DataTree):
-        _validate_data_type(spec.spec, user_key, value)
-
-
-def _validate_missing_outputs(
-    output_model: Dict[str, "DataTypeModel"],
-    outputs: "MappingDataType",
-) -> None:
-    for pattern, spec in output_model.items():
-        matches = [k for k in outputs if re.fullmatch(pattern, k)]
-        count = len(matches)
-
-        if count < spec.min_occurs:
-            raise ValueError(
-                f"Missing outputs matching pattern '{pattern}' — found {count}, requires at least {spec.min_occurs}",
-            )
-        if spec.max_occurs is not None and count > spec.max_occurs:
-            raise ValueError(
-                f"Too many outputs matching pattern '{pattern}' — found {count}, max allowed is {spec.max_occurs}",
-            )
-
-
-##################################
-# Kwargs validation sub functions
-##################################
-
-
-def _validate_kwargs(attr_model: Dict[str, ParameterSpec], **kwargs: Any) -> None:
-    """
-    Ensures **kwargs match the mode's declared parameter specs.
-    """
-
-    # Check for unexpected kwargs
-    for key in kwargs:
-        if key in ["mode", "validate_mode"]:
-            continue
-        if key not in attr_model:
-            raise ValueError(f"Unexpected parameter '{key}' for mode.")
-
-    # Check for missing required params
-    for key, spec in attr_model.items():
-        if spec.required and key not in kwargs:
-            raise ValueError(f"Missing required parameter '{key}'.")
-
-
-##################################################
-# Utility functions
-##################################################
-def match_regex_key(key: str, specs: Mapping[str, Any]) -> Optional[tuple[str, Any]]:
-    """
-    Try to find a (pattern, spec) in 'specs' whose regex matches 'key'.
-    Returns (pattern, spec) or None if no match.
-    """
-    for pattern, spec in specs.items():
-        if re.fullmatch(pattern, key):
-            return pattern, spec
-    return None
-
-
-def _validate_data_type(
-    model: EOProductModel | EOContainerModel,
-    input_name: str,
-    product: "DataType",
-) -> None:
-    """
-    Validate that the datatype(product, container ...) validate it's model
-    Parameters
-    ----------
-
-    product :  product datatype to validate
-    input_name : input name for logging
-
-
-
-    Returns
-    -------
-
-    """
-    out_anom: list[AnomalyDescriptor] = []
-    if product.cpm.product_kind == EOPRODUCT_CATEGORY:
-        if not isinstance(model, EOProductModel):
-            raise TypeError("Container model found while the data is a product")
-        validate_product_against_model(
-            model=model,
-            product=product,
-            mode="AT_LEAST",
-            logger=EOLogging().get_logger("eopf.computing.processing_unit"),
-            out_anomalies=out_anom,
-        )
-    elif product.cpm.product_kind == EOCONTAINER_CATEGORY:
-        if not isinstance(model, EOContainerModel):
-            raise TypeError("Product model found while the data is a container")
-        validate_container_against_model(
-            model=model,
-            container=product,
-            mode="AT_LEAST",
-            logger=EOLogging().get_logger("eopf.computing.processing_unit"),
-            out_anomalies=out_anom,
-        )
-    else:
-        raise ValueError("Unknown product kind")
-    if len(out_anom) != 0:
-        logger = EOLogging().get_logger("eopf.computing.processing_unit")
-        for anom in out_anom:
-            logger.error(f"Anom : {anom.category} : {anom.description}")
-        raise ValueError(
-            f"Input product for '{input_name}' : '{product.name}' is not valid against schema",
-        )
-
-
-def get_mandatory_input_list(model: EOProcessingModel, mode: Optional[str] = None) -> list[str]:
     mode = regularize_mode(model, mode)
-    mandatory_list = []
+    mandatory_list: list[str] = []
     for iname, ispec in model.modes_config[mode].inputs.items():
         if ispec.min_occurs > 0:
             mandatory_list.append(iname)
     return mandatory_list
 
 
-def get_mandatory_adf_list(model: EOProcessingModel, mode: Optional[str] = None) -> list[str]:
+def get_mandatory_adf_list(model: EOProcessingModel, mode: str | None = None) -> list[str]:
+    """
+    Return the list of mandatory ADF patterns for a given processing mode.
+
+    This function extracts all ADF keys (regex patterns) declared in the
+    processing model that require at least one occurrence (`min_occurs > 0`).
+
+    Parameters
+    ----------
+    model : EOProcessingModel
+        The processing model containing ADF specifications.
+
+    mode : str | None, optional
+        Processing mode to inspect.
+        If None, the model's default mode is used.
+
+    Returns
+    -------
+    list[str]
+        List of ADF regex patterns that are mandatory for the selected mode.
+
+    Raises
+    ------
+    EOComputingModelError
+        If the provided mode is not part of the model.
+
+    Notes
+    -----
+    - Returned values are **regex patterns**, not concrete ADF names.
+    - A pattern is considered mandatory if `min_occurs > 0`.
+    - If no ADFs are defined for the mode, an empty list is returned.
+    - This function does not inspect actual ADFs, only the model definition.
+
+    Examples
+    --------
+    >>> get_mandatory_adf_list(model)
+    ['machin.*']
+
+    >>> get_mandatory_adf_list(model, mode="accurate")
+    []
+    """
     mode = regularize_mode(model, mode)
     mandatory_list: list[str] = []
     if model.modes_config[mode].adfs is None:
@@ -715,22 +837,125 @@ def get_mandatory_adf_list(model: EOProcessingModel, mode: Optional[str] = None)
     return mandatory_list
 
 
-def get_provided_output_list(model: EOProcessingModel, mode: Optional[str] = None) -> list[str]:
+def get_provided_output_list(model: EOProcessingModel, mode: str | None = None) -> list[str]:
+    """
+    Return the list of declared output patterns for a given processing mode.
+
+    This function extracts all output keys (regex patterns) declared in the
+    processing model that are expected to be produced (`min_occurs > 0`).
+
+    Parameters
+    ----------
+    model : EOProcessingModel
+        The processing model containing output specifications.
+
+    mode : str | None, optional
+        Processing mode to inspect.
+        If None, the model's default mode is used.
+
+    Returns
+    -------
+    list[str]
+        List of output regex patterns expected to be produced in the selected mode.
+
+    Raises
+    ------
+    EOComputingModelError
+        If the provided mode is not part of the model.
+
+    Notes
+    -----
+    - Returned values are **regex patterns**, not concrete output names.
+    - A pattern is considered "provided" if `min_occurs > 0`.
+    - This function reflects what the processor is expected to emit, not what it actually returns.
+
+    Examples
+    --------
+    >>> get_provided_output_list(model)
+    ['out']
+
+    >>> get_provided_output_list(model, mode="accurate")
+    []
+    """
     mode = regularize_mode(model, mode)
-    mandatory_list: list[str] = []
+    provided_list: list[str] = []
     for iname, ispec in model.modes_config[mode].outputs.items():
         if ispec.min_occurs > 0:
-            mandatory_list.append(iname)
-    return mandatory_list
+            provided_list.append(iname)
+    return provided_list
 
 
-def regularize_mode(model: Optional[EOProcessingModel], mode: Optional[str]) -> str:
+def regularize_mode(model: EOProcessingModel | None, mode: str | None) -> str:
+    """
+    Resolve and validate the processing mode.
+
+    This helper determines which mode should be used based on the provided
+    `model` and `mode` arguments, and ensures that the resulting mode is valid.
+
+    Parameters
+    ----------
+    model : EOProcessingModel | None
+        The processing model defining available modes.
+
+        - If None, no validation is performed and the mode is returned as-is
+          (or "default" if mode is None).
+        - If provided, the mode is validated against `model.available_modes`.
+
+    mode : str | None
+        Requested processing mode.
+
+        - If None:
+            - Returns the model's `default_mode` if a model is provided
+            - Returns "default" if model is None
+        - If provided:
+            - Returned as-is if valid
+            - Raises if not part of available modes
+
+    Returns
+    -------
+    str
+        The resolved and validated processing mode.
+
+    Raises
+    ------
+    EOComputingModelError
+        If a model is provided and the resolved mode is not in
+        `model.available_modes`.
+
+    Notes
+    -----
+    - This function is used internally by all validation entry points to ensure
+      consistent mode handling.
+    - When `model is None`, the function acts as a simple fallback resolver
+      without validation.
+
+    Examples
+    --------
+    With model:
+
+    >>> regularize_mode(model, None)
+    'fast'
+
+    >>> regularize_mode(model, 'accurate')
+    'accurate'
+
+    >>> regularize_mode(model, 'invalid')
+    EOComputingModelError
+
+    Without model:
+
+    >>> regularize_mode(None, None)
+    'default'
+
+    >>> regularize_mode(None, 'custom')
+    'custom'
+    """
     if model is None:
         return "default" if mode is None else mode
     mode = model.default_mode if mode is None else mode
     if mode not in model.available_modes:
         modes_str = ", ".join(model.available_modes)
-        raise KeyError(f"Not accepted mode : {mode} , possibles:  {modes_str}")
+        raise EOComputingModelError(f"Not accepted mode : {mode} , possibles:  {modes_str}")
     return mode
 
 
@@ -742,49 +967,212 @@ def regularize_mode(model: Optional[EOProcessingModel], mode: Optional[str]) -> 
 def get_model_from_params(
     inputs: "MappingDataType",
     mode: str,
-    adfs: Optional["MappingAuxiliary"] = None,
+    adfs: "MappingAuxiliary | None" = None,
     **kwargs: Any,
 ) -> "EOProcessingModel":
+    """
+    Build an EOProcessingModel from runtime inputs, ADFs, and parameters.
+
+    This helper infers a minimal processing model by inspecting:
+    - input data types (product/container, iterable or single)
+    - ADF structure (path suffix and available adf_params keys)
+    - parameter primitive types (int, float, str, bool)
+
+    It is intended for offline usage (e.g. debugging, prototyping, or schema generation),
+    not for strict production validation.
+
+    Parameters
+    ----------
+    inputs : MappingDataType
+        Mapping of input names to data objects (DataTree or iterable of DataTree).
+    mode : str
+        Processing mode name to associate with the generated model.
+    adfs : MappingAuxiliary | None
+        Mapping of ADF names to AuxiliaryDataFile instances.
+    **kwargs : Any
+        Runtime parameters passed to the processor.
+
+    Returns
+    -------
+    EOProcessingModel
+        A processing model describing the inferred schema.
+    """
     input_models = _get_inputs_model_from_params(inputs)
+
     adfs_models: dict[str, AdfRegexSpec] = {}
     if adfs is not None:
-        for k, i in adfs.items():
-            adfs_models[k] = AdfRegexSpec(spec=AdfSpec())
-    param_models: Dict[str, ParameterSpec] = {}
-    for k, i in kwargs.items():
-        if k == "validation_mode":
+        for key, adf in adfs.items():
+            adfs_models[key] = _infer_adf_spec(adf)
+
+    param_models: dict[str, ParameterSpec] = {}
+    for key, value in kwargs.items():
+        if key == "validation_mode":
             continue
-        param_models[k] = ParameterSpec()
+        param_models[key] = _infer_parameter_spec(value)
+
     return EOProcessingModel(
         available_modes=[mode],
         default_mode=mode,
-        modes_config={mode: ModeConfig(inputs=input_models, adfs=adfs_models, parameters=param_models)},
+        modes_config={
+            mode: ModeConfig(
+                inputs=input_models,
+                adfs=adfs_models,
+                parameters=param_models,
+            ),
+        },
     )
+
+
+##################################################
+# Internal tools functions
+##################################################
 
 
 def _get_inputs_model_from_params(
     inputs: "MappingDataType",
 ) -> dict[str, DataTypeModel]:
+    """
+    Infer input DataTypeModel definitions from runtime input values.
+
+    Determines:
+    - whether each input is iterable or single
+    - whether it represents a product or a container
+    - the associated validation model (EOProductModel / EOContainerModel)
+
+    For iterable inputs, only the first element is inspected.
+
+    Parameters
+    ----------
+    inputs : MappingDataType
+        Mapping of input names to runtime values.
+
+    Returns
+    -------
+    dict[str, DataTypeModel]
+        Inferred input schema.
+    """
     input_models: dict[str, DataTypeModel] = {}
-    for k, i in inputs.items():
-        if isinstance(i, Iterable) and not isinstance(i, DataTree):
-            for item in i:
-                if item.cpm.product_kind == EOPRODUCT_CATEGORY:
-                    input_models[k] = DataTypeModel(type="product", spec=product_to_model(item), iterable_allowed=True)
-                elif item.cpm.product_kind == EOCONTAINER_CATEGORY:
-                    input_models[k] = DataTypeModel(
-                        type="container",
-                        spec=container_to_model(item),
-                        iterable_allowed=True,
-                    )
-                else:
-                    raise ValueError(f"Only {EOPRODUCT_CATEGORY} and {EOCONTAINER_CATEGORY} allowed")
-                break
+
+    for key, value in inputs.items():
+        if is_iterable(value):
+            iterable_value = cast(Iterable[DataTree], value)
+            try:
+                item = next(iter(iterable_value))
+            except StopIteration as exc:
+                raise EOComputingModelError(f"Cannot infer model from empty iterable input '{key}'") from exc
+
+            input_models[key] = _infer_data_type_model(item, is_iterable=True)
         else:
-            if i.cpm.product_kind == EOPRODUCT_CATEGORY:
-                input_models[k] = DataTypeModel(type="product", spec=product_to_model(i))
-            elif i.cpm.product_kind == EOCONTAINER_CATEGORY:
-                input_models[k] = DataTypeModel(type="container", spec=container_to_model(i))
-            else:
-                raise ValueError(f"Only {EOPRODUCT_CATEGORY} and {EOCONTAINER_CATEGORY} allowed")
+            single_value = cast(DataTree, value)
+            input_models[key] = _infer_data_type_model(single_value, is_iterable=False)
+
     return input_models
+
+
+def _infer_data_type_model(value: "DataType", *, is_iterable: bool = False) -> DataTypeModel:
+    """
+    Infer a DataTypeModel from a single data instance.
+
+    Parameters
+    ----------
+    value : DataType
+        DataTree-like object with CPM metadata.
+    is_iterable : bool
+        Whether the input is expected to be iterable.
+
+    Returns
+    -------
+    DataTypeModel
+        Inferred datatype model.
+
+    Raises
+    ------
+    EOComputingModelError
+        If the product kind is unknown.
+    """
+    if value.cpm.product_kind == EOPRODUCT_CATEGORY:
+        return DataTypeModel(
+            type="product",
+            spec=product_to_model(value),
+            is_iterable=is_iterable,
+        )
+    if value.cpm.product_kind == EOCONTAINER_CATEGORY:
+        return DataTypeModel(
+            type="container",
+            spec=container_to_model(value),
+            is_iterable=is_iterable,
+        )
+    raise EOComputingModelError(f"Only {EOPRODUCT_CATEGORY} and {EOCONTAINER_CATEGORY} allowed")
+
+
+def _infer_parameter_spec(value: Any) -> ParameterSpec:
+    """
+    Infer a ParameterSpec from a runtime parameter value.
+
+    Only the primitive type is inferred (int, float, str, bool).
+    No constraints such as bounds, allowed values, or patterns are inferred.
+
+    Parameters
+    ----------
+    value : Any
+        Runtime parameter value.
+
+    Returns
+    -------
+    ParameterSpec
+        Inferred parameter specification.
+    """
+    value_type: ParameterValueType | None
+
+    if isinstance(value, bool):
+        value_type = "bool"
+    elif isinstance(value, int):
+        value_type = "int"
+    elif isinstance(value, float):
+        value_type = "float"
+    elif isinstance(value, str):
+        value_type = "str"
+    else:
+        value_type = None
+
+    return ParameterSpec(
+        required=True,
+        value_type=value_type,
+    )
+
+
+def _infer_adf_spec(adf: "AuxiliaryDataFile") -> AdfRegexSpec:
+    """
+    Infer an AdfRegexSpec from an AuxiliaryDataFile instance.
+
+    The inferred specification includes:
+    - a path pattern based on the file extension (if available)
+    - required adf_params keys based on provided metadata
+
+    This inference is conservative and does not enforce:
+    - path existence
+    - strict path formats beyond suffix matching
+
+    Parameters
+    ----------
+    adf : AuxiliaryDataFile
+        Auxiliary data file instance.
+
+    Returns
+    -------
+    AdfRegexSpec
+        Inferred ADF specification.
+    """
+    from pathlib import Path
+
+    required_adf_params = sorted((adf.adf_params or {}).keys())
+
+    suffix = Path(adf.path).suffix if adf.path else ""
+    path_pattern = rf".*{re.escape(suffix)}$" if suffix else None
+
+    return AdfRegexSpec(
+        spec=AdfSpec(
+            path_pattern=path_pattern,
+            required_adf_params=required_adf_params,
+        ),
+    )

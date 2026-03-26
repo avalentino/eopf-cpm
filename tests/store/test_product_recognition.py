@@ -12,16 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from pathlib import Path
+
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader import EODataTreeSafeReader
 from tests.conftest import EOPF_CPM_TESTS_PATH
 
-TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
+TEST_DATA_FOLDER = Path(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
 
 
 @pytest.mark.unit

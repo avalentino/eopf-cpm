@@ -21,6 +21,8 @@ First we setup an EOProduct with some example processing history. Note the proce
 .. jupyter-execute::
 
     from xarray import DataTree
+    from eopf.common.constants import EOPRODUCT_CATEGORY
+    import eopf.product.datatree_cpm_extension
     from eopf.product.history_utils import get_history, extend_history, check_history_entry
     attrs = {
         "stac_discovery" : {},
@@ -63,6 +65,7 @@ First we setup an EOProduct with some example processing history. Note the proce
     # create test EOProduct
     eop = DataTree(name="test")
     eop.attrs=attrs
+    eop.cpm.product_kind = EOPRODUCT_CATEGORY
 
 Retrieving processing history information
 --------------------------------------------
@@ -81,7 +84,7 @@ Retrieve the entire history
 
     .. jupyter-execute::
 
-       import eopf.product.datatree_cpm_extension
+
        eop.cpm.sort_processing_history()
 
 

@@ -6,7 +6,7 @@ Supported products formats
 
 
 eopf-cpm currently supports reading (R) and/or writing a range of legacy Copernicus products thanks to
-the different stores (EODataTreeSafeStore, EODataTreeStore,...)
+the different readers and writer (EOSafeReader, EO,...)
 
 As a reminder:
 
@@ -31,7 +31,7 @@ Product support status:
    Functionalities that are not implemented but planned for the near future are marked with the sign ``(+)``
 
 ========================  ===================  =================  ===============  ============  ============
-Product type              EODataTreeSafeStore    EODataTreeStore    EONetCDFStore    EOCogStore     Status
+Product type              Safe                  DataTree           EONetCDFStore    EOCogStore     Status
 ========================  ===================  =================  ===============  ============  ============
 S01SEWRAW                  R                     R W                                              1
 S01SIWRAW                  R                     R W                                              1

@@ -36,10 +36,11 @@ from xarray.core.datatree import DataTree
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
-from eopf.computing import EOProcessingStep, EOProcessingUnit
-from eopf.computing.abstract import (
+from eopf.computing import (
     AuxiliaryDataFile,
     DataType,
+    EOProcessingStep,
+    EOProcessingUnit,
     MappingAuxiliary,
     MappingDataType,
 )

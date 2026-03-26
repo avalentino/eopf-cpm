@@ -50,11 +50,11 @@ Looking at "tie_meteo.nc:atmospheric_temperature_profile" variable, its dimensio
 
 .. jupyter-execute::
 
-    from eopf.common.file_utils import AnyPath
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
+    from pathlib import Path
+    path = Path("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
 
     import netCDF4 as nc
-    ds = nc.Dataset(path+"/tie_meteo.nc")
+    ds = nc.Dataset(path / "tie_meteo.nc")
     ds['atmospheric_temperature_profile'].get_dims()
 
 
@@ -123,18 +123,18 @@ Let's load and explore the new product:
 .. jupyter-execute::
 
     from eopf.common.file_utils import AnyPath
+    from eopf import open_datatree
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
+
 
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE07b_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path_b = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store_b = EODataTreeSafeStore(path_b, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop_b = safe_store_b.load(name = "SAMPLE07b_S03OLCLFR") # Create and return the EOProduct
+    path_b = Path("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR_VARIANT01.SEN3")
+    eop_b = open_datatree(path_b, engine="safe", mapping_manager=mm)
     eop_b
 
 
@@ -226,16 +226,15 @@ The next code snippet loads the legacy product shown above.
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
-
+    from eopf import open_datatree
+    from pathlib import Path
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE07_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store = EODataTreeSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE07_S03OLCLFR") # Create and return the EOProduct
+    path = Path("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
+    eop = open_datatree(path, engine="safe", mapping_manager=mm)
     eop
 
 By correlating the position index of the dimensions from the safe (legacy) product with the position in the new eopf product ,

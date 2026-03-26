@@ -27,8 +27,12 @@ Table of contents
    :caption: V3
 
    Roadmap <v3/roadmap>
-   Datatree migration guide <v3/migration_v3_product>
+   Datatree migration guide <v3/migration_datatree>
    OpeningInfo migration guide <v3/opening_mode_migration>
+   Processor developer migration guide <v3/computing_migration>
+   Conversion migration guide <v3/convert_migration>
+   Product reading/writing migration guide <v3/store_migration>
+   Triggering migration guide <v3/triggering_migration>
 
 
 

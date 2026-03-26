@@ -39,9 +39,9 @@ from eopf.common.file_utils import AnyPath, join_uri
 from eopf.common.functions_utils import AllowedMultiplicity, parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.types import ImmediateJob, Job
-from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
+from eopf.computing import AuxiliaryDataFile, DataType, EOProcessingUnit, MappingAuxiliary, MappingDataType
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
+from eopf.computing.validation_model import EOProcessingModel
 from eopf.dask_utils import DaskContext, dask_helpers
 from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 from eopf.dask_utils.dask_helpers import ImmediateFuture
@@ -457,33 +457,37 @@ class EOProcessorWorkFlow:
             punits_indices[workflow_unit.identifier] = index
             indexed_unit_workflow[index] = workflow_unit
             index += 1
-
-            try:
-                validate_input_keys(
-                    workflow_unit.processing_unit.processing_model(),
-                    list(workflow_unit.inputs.keys()),
-                    mode=workflow_unit.parameters.get("mode", None),
-                )
-            except (ValueError, KeyError) as e:
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory input for {workflow_unit.identifier}",
-                ) from e
-
-            try:
-                validate_adf_keys(
-                    workflow_unit.processing_unit.processing_model(),
-                    list(workflow_unit.adfs.keys()),
-                    mode=workflow_unit.parameters.get("mode", None),
-                )
-            except (ValueError, KeyError) as e:
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory adf for {workflow_unit.identifier}",
-                ) from e
+            model: EOProcessingModel | None = workflow_unit.processing_unit.processing_model()
+            if model is not None:
+                self._validate_io_keys(model, workflow_unit)
 
             for output in workflow_unit.outputs.items():
                 output_of_units_dict.setdefault(output[1], [])
                 output_of_units_dict[output[1]].append(workflow_unit.identifier)
         return punits_indices, indexed_unit_workflow, output_of_units_dict
+
+    def _validate_io_keys(self, model: EOProcessingModel, workflow_unit: WorkFlowUnitDescription) -> None:
+        try:
+            validate_input_keys(
+                model,
+                list(workflow_unit.inputs.keys()),
+                mode=workflow_unit.parameters.get("mode", None),
+            )
+        except (ValueError, KeyError) as e:
+            raise TriggerInvalidWorkflow(
+                f"Missing mandatory input for {workflow_unit.identifier}",
+            ) from e
+
+        try:
+            validate_adf_keys(
+                model,
+                list(workflow_unit.adfs.keys()),
+                mode=workflow_unit.parameters.get("mode", None),
+            )
+        except (ValueError, KeyError) as e:
+            raise TriggerInvalidWorkflow(
+                f"Missing mandatory adf for {workflow_unit.identifier}",
+            ) from e
 
     def run_workflow(
         self,

@@ -253,6 +253,10 @@ class EOComputeBadConfigurationError(EOComputingError):
     """When a processor is not correctly configured"""
 
 
+class EOComputingModelError(EOComputingError):
+    """When the computing model doesn't validate"""
+
+
 ########################
 # Store Exceptions
 ########################

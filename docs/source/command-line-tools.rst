@@ -41,17 +41,32 @@ convert
 .. code-block:: text
 
     Usage: eopf convert [OPTIONS] SOURCE_PATH TARGET_PATH
+
     Convert a product to an other format
 
+    CPM Version 3.0.0rc2
+
     Args:
-        source_path = Source product to convert
-        target_path = Product to write the result to or directory
-        [--target_format] = specify the target format if directory given (ex: zarr)
-        [--mask_and_scale] = specify mask and scale option (true/false)
+
+      source_path = Source product to convert
+
+      target_path = Product to write the result to or directory
+
+      [--target_engine] = specify the target engine, mandatory with PRODUCT_NAME
+      or PRODUCT_ID naming (ex: zarr)
+
+      [--mapping-folder] = specify alternative mapping folder
+
+      [--naming_strategy] = specify naming strategy
+
     Options:
-        --target_format TEXT
-        --mask_and_scale BOOLEAN
-        --help                    Show this message and exit.
+      --target_engine TEXT
+      --mapping-folder PATH
+      --naming-strategy TEXT  naming strategy; GIVEN : keep origin target_path,
+                              PRODUCT_NAME : target_path / product.name + engine
+                              extension, PRODUCT_ID: target_path / product.id +
+                              engine extension
+      --help                  Show this message and exit.
 
 
 

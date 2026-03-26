@@ -30,7 +30,7 @@ from xarray import DataTree
 from eopf import EOConfiguration, __version__, open_datatree
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.product.datatree_container_validation import (
@@ -205,7 +205,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         model_path: str | None,
     ) -> None:
         if model_path:
-            json_path = AnyPath(model_path)
+            json_path = Path(model_path)
             data = load_json_file(json_path)
             loadedc = EOContainerModel(**data)
             validate_container_against_model(
@@ -226,7 +226,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         model_path: str | None,
     ) -> None:
         if model_path:
-            json_path = AnyPath(model_path)
+            json_path = Path(model_path)
             data = load_json_file(json_path)
             loaded = EOProductModel(**data)
             validate_product_against_model(

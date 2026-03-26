@@ -10,10 +10,10 @@ What is an eopf-cpm mapping file ?
 
 A mapping file is a ``json`` format file that is used by eopf-cpm to correlate the content of the input product (``e.g.`` safe product)
 with the content of the new ``EOProduct`` that is to be created.
-``EODataTreeSafeStore`` uses the mapping file to obtain information on each data variable, including where to locate these variables in the legacy product (source path),
+``EODataTreeSafeReader`` uses the mapping file to obtain information on each data variable, including where to locate these variables in the legacy product (source path),
 where to store them in the ``EOProduct`` (target path), and which accessor to use for reading them. It selects the appropriate accessor for each variable to extract
-specific data from the legacy product. After all data have been retrieved by the accessors, ``EODataTreeSafeStore`` aggregates this data and creates the ``EOProduct``.
-The ``EODataTreeSafeStore`` will use the ``EOMappingFactory`` to select the right mapping file associated to the given input product (based on the file naming pattern).
+specific data from the legacy product. After all data have been retrieved by the accessors, ``EODataTreeSafeReader`` aggregates this data and creates the ``EOProduct``.
+The ``EODataTreeSafeReader`` will use the ``EOMappingFactory`` to select the right mapping file associated to the given input product (based on the file naming pattern).
 
 How is a mapping file structured ?
 ==================================
@@ -112,7 +112,7 @@ Let's try to understand the purpose of each of these attributes:
   * **source_path:** path to reach the variable in your input Safe product (e.g. legacy safe product)
   * **target_path:** path to write your variable in the future EOProduct you want to create
   * **accessor_id:** identifier of the accessor to use in order to retrieve the current variable. It is a registration string of
-    an accessor/store in the ``EOStoreFactory``. We currently provide the following accessor identifiers: ``grib``, ``jp2``, ``netcdf``,
+    an accessor/store in the ``EOAccessorRegistry``. We currently provide the following accessor identifiers: ``grib``, ``jp2``, ``netcdf``,
     ``netcdf_string_to_time``, ``xmlangles``, ``xmlmetadata``, ``xmltp``, ``zarr``. Please consult the API documentation in order to
     know the available accessors.
 
@@ -134,7 +134,7 @@ Let's try to understand the purpose of each of these attributes:
 
     Please consult the API documentation in order to know which parameters to use for each accessor.
 
-  * **transform:** defines the set of modifications applied by the EODataTreeSafeStore on an object (e.g. variable) once it has been
+  * **transform:** defines the set of modifications applied by the EODataTreeSafeReader on an object (e.g. variable) once it has been
     retrieved by the accessor, and before giving it to the EOProduct.
     This attribute is **NOT** managed by the accessor, they are transformations applied to the gotten items. It should be used in preference
     for simple/available transformation (e.g: changing dimensions name). Note that it is possible for the user to add additional
@@ -193,7 +193,7 @@ Other attributes that can be defined in the JSON mapping files are:
     }
 
 - **external_accessors:** Allow to load external accessor to be used in the mapping. These accessors should implement
-  the EOAccessor functionalities and should register to the EOAccessorFactory with the accessor_id that will be used in
+  the EOAccessor functionalities and should register to the EOAccessorRegistry with the accessor_id that will be used in
   the data_mapping section.
 
   .. code-block:: json
@@ -209,7 +209,7 @@ Other attributes that can be defined in the JSON mapping files are:
 
   .. code-block:: python
 
-      @EOAccessorFactory.register_accessor("custom_accessor")
+      @EOAccessorRegistry.register_accessor("custom_accessor")
       class CustomAccessor(EOAccessor):
             ...
 

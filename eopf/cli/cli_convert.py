@@ -48,7 +48,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
     cli_params: list[click.Parameter] = [
         click.Argument(["source_path"], type=click.Path()),
         click.Argument(["target_path"], type=click.Path()),
-        click.Option(["--target_format"], type=str),
+        click.Option(["--target_engine"], type=str),
         click.Option(["--mapping-folder"], type=click.Path()),
         click.Option(
             ["--naming-strategy"],
@@ -62,7 +62,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         "Args:\n\n"
         "  source_path = Source product to convert\n\n"
         "  target_path = Product to write the result to or directory\n\n"
-        "  [--target_format] = specify the target format, mandatory with PRODUCT_NAME or PRODUCT_ID naming (ex: zarr)\n\n"
+        "  [--target_engine] = specify the target engine, mandatory with PRODUCT_NAME or PRODUCT_ID naming (ex: zarr)\n\n"
         "  [--mapping-folder] = specify alternative mapping folder\n\n"
         "  [--naming_strategy] = specify naming strategy\n\n"
     )
@@ -71,7 +71,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
     def callback_function(
         source_path: str,
         target_path: str,
-        target_format: None | str,
+        target_engine: None | str,
         mapping_folder: None | str,
         naming_strategy: None | NamingStrategy,
         *args: Any,
@@ -84,7 +84,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         naming_strategy
         source_path
         target_path
-        target_format
+        target_engine
         mapping_folder
 
         Returns
@@ -95,7 +95,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         logger = EOLogging().get_logger("eopf.cli.convert")
         logger.info(f"CPM Version {__version__}")
         logger.info(f"Converting product {source_path} to {target_path}")
-        logger.info(f"Target format {target_format}")
+        logger.info(f"Target engine {target_engine}")
 
         if mapping_folder is not None:
             EOConfiguration()["mapping__folder"] = mapping_folder
@@ -103,7 +103,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
             _, name = convert(
                 source_path=source_path,
                 target_path=target_path,
-                target_store_kwargs={"engine": target_format} if target_format else None,
+                target_store_kwargs={"engine": target_engine} if target_engine else None,
                 naming_strategy=naming_strategy if naming_strategy is not None else "GIVEN",
             )
             logger.info(f"Converted to {name}")

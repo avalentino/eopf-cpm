@@ -89,14 +89,13 @@ The next code snippet loads the legacy product shown above.
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
-
+    from eopf import open_datatree
+    from pathlib import Path
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S02MSIL1C.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE10_S02MSIL1C.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE").make_absolute()
-    safe_store = EODataTreeSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE10_S2A_MSIL1C") # Create and return the EOProduct
+    path = Path("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE").resolve()
+    eop = open_datatree(path, engine="safe", mapping_manager=mm)
     eop

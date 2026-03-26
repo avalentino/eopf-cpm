@@ -7,27 +7,27 @@ How to convert products using eopf-cpm ?
 eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
 
 * :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
-* :py:class:`~eopf.store.safe.EODataTreeSafeStore` Class that can read legacy SAFE products.
-* :py:class:`~eopf.store.zarr.EODataTreeStore` Class that can read / write Zarr products.
-* :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products ( No yet available ).
-* :py:class:`~eopf.store.netcdf.EONetCDFStore` Class that can read / write netCDF products ( No yet available ).
+* :py:class:`~eopf.store.safe_reader.EODataTreeSafeReader` Class that can read legacy SAFE products.
+* :py:class:`~eopf.store.xarray_zarr_reader.EOXarrayDataTreeZarrReader` Class that can read Zarr products.
+* :py:class:`~eopf.store.xarray_zarr_reader.EOXarrayDataTreeZarrWriter` Class that can write Zarr products.
 
 
 
 Dask resources configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+For pure I/O conversion using input SAFE without further computation we discourage the use of Dask cluster (even local one)
+as the overhead of small conversion task can be pretty big.
+
 If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
 within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
-
 See :ref:`dask_setup_eo_conf` to get the possibility to configure dask.
-
 If no dask configuration is provided it will use the default : local cluster using all CPUs.
 
 
 
-Converting a local legacy product (safe format) into new Zarr format (EODataTreeSafeStore)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Converting a local legacy product (safe format) into new format
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Conversion of a product stored locally:**
 
@@ -37,11 +37,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     import os
     import os.path as osp
-    from eopf.store.datatree_safe import EODataTreeSafeStore
-    from eopf.store.datatree_store import EODataTreeStore
     from eopf.store.convert import convert
-    from eopf.common.constants import OpeningMode
-    from eopf.common.file_utils import AnyPath
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -54,11 +50,12 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
 .. note::
 
-   If the target_path path, path_to_zarr in the above example, does not contain an extension of the new EO formats (.zarr, .nc, .cog),
-   conversion will consider that the target_path is an output directory, and the converted product shall be placed under this directory.
-   The name of the converted product will be automatically compiled, following EOPF naming schema (see example below). Otherwise said, if one wants to name
-   the converted product to a custom name it will have to provide a target_path with supported extensions; Otherwise, the conversion will
-   name the output product and place it under the target_path.
+    convert function provides an additional `naming_strategy` to define the naming strategy of the output product parameter
+    with the following possibilities:
+        - GIVEN : keep origin target_path.
+        - PRODUCT_NAME : target_path / product.name + engine extension ( engine parameter is then mandatory in target_store_kwargs)
+        - PRODUCT_ID: target_path / product.id + engine extension ( engine parameter is then mandatory in target_store_kwargs)
+
 
 .. note::
 
@@ -71,8 +68,6 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     import os
     import os.path as osp
-    from eopf.store.datatree_safe import EODataTreeSafeStore
-    from eopf.store.datatree_store import EODataTreeStore
     from eopf.store.convert import convert
     from eopf.common.constants import OpeningMode
     from eopf.common.file_utils import AnyPath
@@ -81,12 +76,12 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     folder_to_write = os.path.join(os.getcwd(), 'docs', 'build')
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode="w")
+    target_store_config = dict(mode="w",engine="zarr")
 
     # Apply conversion
-    convert(path_to_safe, folder_to_write, target_store_kwargs=target_store_config)
+    convert(path_to_safe, folder_to_write, naming_strategy="PRODUCT_ID", target_store_kwargs=target_store_config)
 
-    # List product, should have the default filenaming convention : S03OLCLFR_20230724T155518_0019_B097_SXXX.zarr
+    # List product, should have the PRODUCT_ID filenaming convention : S03OLCLFR_20230724T155518_0019_B097_SXXX.zarr
     AnyPath.cast(folder_to_write).glob("S03OLCLFR*")[0].path
 
 .. note::
@@ -139,7 +134,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    is now done automatically, based on the ``.zip` extension.
 
    - For a local path, use: ``zip::/path/to/your/local/file.zip``
-   - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
+   - For a path on an s3 bucket, here is an example: ``s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr``
 
 .. jupyter-execute::
     :hide-code:
@@ -164,15 +159,14 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    }
    # Add this parameter if you want to overwrite the output of the conversion if it already exists
    target_store_config = dict(mode="w")
+   source_store_config = {"storage_options" :S3_CONFIG}
 
    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
-   result = convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
+   result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config,source_store_kwargs=source_store_config)
 
 .. note::
 
-   One can use the ``mask_and_scale`` parameter (boolean) to specify whether masking and scaling (in this order) should be applied.
-   By default the value of ``mask_and_scale`` is retrieved via EOConfiguration from the parameter ``product__mask_and_scale``.
-   However, by setting a boolean value to ``mask_and_scale`` the default value is overridden.
+   One can pass any parameter accepted by the underlying Reader. For Zarr since it is Xarray open_datatree/to_zarr you can pass any parameter accepted by it.
 
 
 **Use custom store parameters:**
@@ -185,12 +179,18 @@ Aside from connection credentials, you can define custom parameters for stores t
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
 
     # ADD YOUR CUSTOM CONFIGURATION
+    from eopf.common.type_utils import get_blosc_codec
+    from numcodecs import Blosc
     target_store_config = dict(
         mode="w",
-        dask_compression='algorithm',
-        dask_comp_level='level',
-        dask_shuffle='shuffle'
+        encoding={},
+        default_codec=get_blosc_codec(
+            zarr_format=3,
+            cname="zstd",
+            clevel=3,
+            shuffle=Blosc.BITSHUFFLE,
         )
+    )
 
     # Apply conversion
     result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
@@ -205,15 +205,19 @@ By default, eopf-cpm use the following configurations for writing stores:
       or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
       output_path of the conversion.
 
-EODataTreeStore
-~~~~~~~~~~~
+EOXarrayDataTreeZarrWriter
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+EOXarrayDataTreeZarrWriter has a default_codec parameter to set the default codec to use. In order for the writer to
+take it into account you also have to set encoding to something else than None (for ex {})
+
+The default codec have the params :
  =================== ========== ==================================================================
   Parameter           Default    Options
  =================== ========== ==================================================================
-  dask_compression    ZSTD       ZSTD, BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
-  dask_comp_level     3          1-9
-  dask_shuffle        2          NOSHUFFLE (0), SHUFFLE (1), BITSHUFFLE (2) or AUTOSHUFFLE (-1)
+  codec               ZSTD       ZSTD, BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
+  comp_level          3          1-9
+  shuffle             2          NOSHUFFLE (0), SHUFFLE (1), BITSHUFFLE (2) or AUTOSHUFFLE (-1)
  =================== ========== ==================================================================
 
 The parameters mentioned above are used by the `numcodecs  <https://numcodecs.readthedocs.io/en/stable/>`_ library:
@@ -224,15 +228,12 @@ which allow to compress data using the Blosc meta-compressor.
 Parameters in the table above correspond to the parameters to provide to Blosc in order to apply compression
 (the names in brackets are the original parameter names in the Blosc library):
 
-- **dask_compression (cname):** name of the compression algorithm to use
-- **dask_comp_level (clevel):** compression level
-- **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganise input data in different ways
-  (shuffle, bitshuffle,...) in order to to compress this data more efficiently (for more details, you can consult the
-  `Blosc2 presentation  <https://www.blosc.org/docs/Blosc2-Intro-PyData-Global-2021.pdf>`_)
-
-
 Please consult `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_ to have the full list of possible values
 for each parameter.
+
+.. note::
+
+    Zarr V3 have completely changed their codec stac thus product read with old codecs have to drop their internal encoding attributes.
 
 .. The parameters in the below tables need some special attention
 to not be considered misspellings. They are therefore excluded
@@ -243,42 +244,3 @@ from the checks.
    netcdf
    num
    zlib
-
-EOCogStore
-~~~~~~~~~~
-
- ================== ========== ===================================================================
-  Parameter          Default    Options
- ================== ========== ===================================================================
-  cog_lock           False      True/False
-  cog_predictor      YES        YES/NO
-  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/
-                                LERC_ZSTD/LZMA
-  cog_num_threads    ALL_CPUS   VALUE/ALL_CPUS
- ================== ========== ===================================================================
-
-The following parameters are described below (the names in brackets are the original parameter names in the cog library):
-
-- **cog_predictor (predictor):** Defaults to NO. Set the predictor for LZW, DEFLATE and ZSTD compression. If YES is specified,
-  then standard predictor (Predictor=2) is used for integer data type, and floating-point predictor (Predictor=3) for floating
-  point data type (in some circumstances, the standard predictor might perform better than the floating-point one on floating-point data).
-  STANDARD or FLOATING_POINT can also be used to select the precise algorithm wished.
-- **cog_compression (compress):** NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA]: Defaults to LZW.
-  Set the compression to use. Defaults to LZW starting with GDAL 3.4 (default in previous version is NONE).
-- **cog_num_threads (num_threads):**  Enable multi-threaded compression by specifying the number of worker threads.
-  Default is compression in the main thread.
-
-Fore more details on each parameter, please consult: `Gdal COG documentation  <https://gdal.org/drivers/raster/cog.html>`_
-
-EONetCDFStore
-~~~~~~~~~~~~~
-
- ===================== ======================= =============
-  Parameter             Default                 Options
- ===================== ======================= =============
-  netcdf_compression    True (default: zlib)    True/False
-  netcdf_comp_level     4                         1-9
-  netcdf_shuffle        YES                       YES/NO
- ===================== ======================= =============
-
-Please consult the ``EODataTreeStore`` section above to have more information on each of these parameters.

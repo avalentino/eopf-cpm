@@ -10,7 +10,7 @@
                 "in1": {
                     "type": "product",
                     "min_occurs": 1,
-                    "iterable_allowed": true,
+                    "is_iterable": true,
                     "spec": {
                         "variables": {
                             "/measurements/radiance/oa01_radiance": {

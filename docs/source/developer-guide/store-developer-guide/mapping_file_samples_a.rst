@@ -1,10 +1,10 @@
 .. _mapping_file_samples_a:
 
 
-Renaming dimensions and adding coordinates to an EOVariable
+Renaming dimensions and adding coordinates to a DataArray
 -----------------------------------------------------------
 
-Let's see in the following examples how this info can be described in JSON to be extracted in the new EOProduct.
+Let's see in the following examples how this info can be described in JSON to be extracted in the new DataTree.
 First we need to add a new attribute to the ``JSON`` mapping file :``transform`` (that allows to change the dimension of the current variable).
 
 .. code-block:: json
@@ -50,16 +50,16 @@ This can be observed in _ARRAY_DIMENSIONS set to ('rows', 'columns') instead of 
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from eopf import open_datatree
+    from pathlib import Path
 
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE02_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE02_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE02_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE02_S03OLCLFR") # create and return the EOProduct
+    product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE02_S3B_OL_2_LFR_VARIANT01.SEN3")
+    eop = open_datatree(product_path, engine="safe", mask_and_scale=False, mapping_manager=mm)
     eop
 
 
@@ -217,16 +217,16 @@ As you can see now the new EOProduct has data in the Coordinates property of the
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from eopf import open_datatree
+    from pathlib import Path
 
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE03_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE03_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE03_S3B_OL_2_LFR_VARIANT02.SEN3")
-    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE03_S03OLCLFR") # create and return the EOProduct
+    product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE03_S3B_OL_2_LFR_VARIANT02.SEN3")
+    eop = open_datatree(product_path, engine="safe", mapping_manager=mm)
     eop
 
 
@@ -241,5 +241,5 @@ The target_path of a coordinate description needs to follow these patterns:
 
 - **with namespace:** coords:namespace:coord_name; where coord_name and namespace are defined as regex \w+
 
-For example you could use "target_path": "coords:measurements/burst_1:latitude", then the EODataTreeSafeStore will store the latitude coordinate under a list  given by the name of the namespace measurements/burst_1.
+For example you could use "target_path": "coords:measurements/burst_1:latitude", then the EODataTreeSafeReader will store the latitude coordinate under a list  given by the name of the namespace measurements/burst_1.
 If no namespace is specified a default namespace called "global" is inferred. Using "target_path": "coords:latitude" , latitude coord will be stored in "global" namespace.

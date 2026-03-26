@@ -102,7 +102,7 @@ def get_default_xarray_zarr_encoding(
 
     Parameters
     ----------
-    default_codec : ddefault codec to use it not user provided in encoding
+    default_codec : default codec to use it not user provided in encoding
     dtree_or_array : DataTree | DataArray
         Object for which to build the encoding.
     zarr_format : ZarrFormat

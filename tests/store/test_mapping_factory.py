@@ -12,13 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingMissingError,
@@ -27,7 +28,7 @@ from eopf.exceptions.errors import (
 from eopf.store.mapping_factory import MAPPING_FILE_PATTERN, EOPFMappingFactory
 from tests.conftest import EOPF_CPM_TESTS_PATH
 
-TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
+TEST_DATA_FOLDER = Path(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
 
 
 @pytest.mark.unit
@@ -35,7 +36,7 @@ def test_init_default_mappings():
     """Test the registry of the default mappings"""
     mf = EOPFMappingFactory()
     default_mapping_path = EOConfiguration().get("mapping__folder")
-    dir_path = AnyPath(EOPF_CPM_PATH) / default_mapping_path
+    dir_path = Path(EOPF_CPM_PATH) / default_mapping_path
     expected_maps = set(dir_path.glob(MAPPING_FILE_PATTERN))
     mf_maps = {item.path for item in mf.mapping_set}
     assert expected_maps == mf_maps
@@ -44,7 +45,7 @@ def test_init_default_mappings():
 @pytest.mark.unit
 def test_init_dir_mappings():
     """Test init with user given directory containing maps"""
-    maps_dir = TEST_DATA_FOLDER / "test_custom_mappings"
+    maps_dir = Path(TEST_DATA_FOLDER) / "test_custom_mappings"
     expected_maps = set(maps_dir.glob(MAPPING_FILE_PATTERN))
     mf = EOPFMappingFactory(mapping_path=maps_dir)
     mf_maps = {item.path for item in mf.mapping_set}
@@ -62,7 +63,7 @@ def test_init_none_mappings():
 def test_init_one_mapping():
     """Test init with only one mapping registered"""
     map_path = TEST_DATA_FOLDER / "test_custom_mappings/map1.json"
-    expected_maps = set([map_path])
+    expected_maps = {map_path}
     mf = EOPFMappingFactory(mapping_path=map_path)
     mf_maps = {item.path for item in mf.mapping_set}
     assert expected_maps == mf_maps
@@ -90,7 +91,7 @@ def test_register_non_existing_file():
 def test_register_empty_dir():
     """Test error is raised when trying to register an non existing dir"""
     with TemporaryDirectory() as empty_dir:
-        empty_dir_path = AnyPath.cast(empty_dir)
+        empty_dir_path = Path(empty_dir)
         mf = EOPFMappingFactory()
         with pytest.raises(MappingRegistrationError):
             mf._register_dir(empty_dir_path)

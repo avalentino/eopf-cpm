@@ -1,4 +1,5 @@
 import copy
+import datetime
 import glob
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
@@ -30,17 +31,26 @@ def to_snake_recursive(
     return struct
 
 
+def sanitize_dollar_values(values: Any) -> Any:
+    fixed = values
+    if isinstance(values, str):
+        fixed = list(map(np.float64, values.split(" ")))
+    return fixed
+
+
 def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
     fixed = {}
     if isinstance(struct, dict):
         for k, v in struct.items():
             if k == "@count":
                 continue
-            if k[-5:] == "_list":
+            elif k[-5:] == "_list":
                 try:
                     fixed[k] = fix_lists(struct[k][k[:-5]])
                 except Exception:
                     fixed[k] = fix_lists(fix_lists(struct[k]))
+            elif k == "$":
+                fixed = sanitize_dollar_values(v)
             else:
                 fixed[k] = fix_lists(struct[k])
 
@@ -113,7 +123,7 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
         start=additional_info["product_first_line_utc_time"],
         end=additional_info["product_last_line_utc_time"],
         periods=additional_info["number_of_lines"],
-    )
+    ).astype("<M8[ns]")
     pixel = np.arange(0, additional_info["number_of_samples"], dtype=int)
     line = np.arange(0, additional_info["number_of_lines"], dtype=int)
     ground_range = np.linspace(
@@ -665,11 +675,15 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     burst_info["lines_per_burst"] * burst_idx,
                     burst_info["lines_per_burst"] * (burst_idx + 1),
                 )
+                stop = datetime.datetime.strptime(
+                    first_azimuth_time_burst,
+                    "%Y-%m-%dT%H:%M:%S.%f",
+                ) + datetime.timedelta(seconds=burst_info["lines_per_burst"] * burst_info["azimuth_time_interval"])
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,
+                    end=stop.isoformat(),
                     periods=burst_info["lines_per_burst"],
-                    freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
-                )
+                ).astype("<M8[ns]")
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))

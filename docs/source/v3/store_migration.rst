@@ -192,7 +192,7 @@ Zarr V2 and zarr  v3 codecs are not compatible. You have to drop the encoding of
 Thus the encoding parameter in triggering definition have been quite changed:
 
 
-.. code-block:: yaml
+.. code-block::
 
       writer_params:
         default_codec: !ZarrCompressor

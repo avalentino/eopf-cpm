@@ -190,15 +190,19 @@ def prepare_noise_azimuth(product: Union[EOProduct, EOContainer]) -> None:
         first_range_sample=noise_azimuth.first_range_sample,
         last_range_sample=noise_azimuth.last_range_sample,
     )
-    product.quality["noise_azimuth"] = EOGroup(
-        variables=dict(
-            noise_azimuth_lut=EOVariable(
-                data=noise_azimuth_lut_with_coords,
-                attrs=noise_azimuth.noise_azimuth_lut.attrs,
+    for swath in noise_azimuth_lut_with_coords.swath.values:
+        product.quality["noise_azimuth"][swath] = EOGroup(
+            variables=dict(
+                noise_azimuth_lut=EOVariable(
+                    data=noise_azimuth_lut_with_coords.sel(swath=swath),
+                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
+                ),
             ),
-        ),
-        attrs=noise_azimuth.attrs,
-    )
+            attrs=noise_azimuth.attrs,
+        )
+    var_names = [v for v, _ in product.quality["noise_azimuth"].variables]
+    for var_name in var_names:
+        product.quality["noise_azimuth"].pop(var_name)
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
@@ -343,6 +347,29 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
             product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
                 data_var.data.azimuth_time.attrs,
             )
+
+
+def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
+    corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
+    gcp = burst_data["conditions"]["gcp"]
+    latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    longitude = gcp["longitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    geojson = {
+        "coordinates": [
+            [
+                [longitude[0][0], latitude[0][0]],
+                [longitude[0][1], latitude[0][1]],
+                [longitude[1][1], latitude[1][1]],
+                [longitude[1][0], latitude[1][0]],
+                [longitude[0][0], latitude[0][0]],
+            ]
+        ],
+        "type": "Polygon",
+    }
+    attrs = copy.deepcopy(burst_data["attributes"])
+    attrs["stac_discovery"]["geometry"] = geojson
+    attrs["stac_discovery"]["properties"]["burts"] = burst_data["attributes"]["other_metadata"]["burst_id"]
+    return attrs
 
 
 class S01GRHSafeFinalize(EOSafeFinalize):
@@ -624,7 +651,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
             product = EOProduct(name=product_burst_name)
-            product.attrs = product_burst_data["attributes"]
+            product.attrs = build_burst_polygon(product_burst_data)
             for var_name, var in product_burst_data["measurements"].items():
                 product[f"measurements/{var_name}"] = var
             for group_name, group in product_burst_data["conditions"].items():
@@ -632,7 +659,11 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     product[f"conditions/{group_name}/{var_name}"] = var
             for group_name, group in product_burst_data["quality"].items():
                 for var_name, var in group.items():
-                    product[f"quality/{group_name}/{var_name}"] = var
+                    if var.__class__.__name__ == "DataArray":
+                        product[f"quality/{group_name}/{var_name}"] = var
+                    else:
+                        for v_name, v in var.items():
+                            product[f"quality/{group_name}/{v_name}"] = v
             container[product_burst_name] = product
 
     @staticmethod

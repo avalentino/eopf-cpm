@@ -49,7 +49,6 @@ If an input is tagged as 'Iterable' in the model than the input provided should 
 However, given the nature of Iterable in python that can be Generators ( consumable only once) the validation will
 not try to validate the iterable products and it is up to the processor to apply validation on received products.
 
---------------
 
 Core Idea
 ------------
@@ -113,7 +112,7 @@ Or to file:
    with open("model.json", "w") as f:
        f.write(model.model_dump_json(indent=4))
 
---------------
+
 
 Import from JSON
 ~~~~~~~~~~~~~~~~
@@ -125,7 +124,6 @@ Import from JSON
    data = load_json_file("model.json")
    model = EOProcessingModel(**data)
 
---------------
 
 Why this is powerful
 ~~~~~~~~~~~~~~~~~~~~
@@ -134,6 +132,7 @@ Why this is powerful
 -  Store models alongside processors
 -  Version control your validation contracts
 -  Reproduce runs exactly
+
 
 APIs
 -----
@@ -187,46 +186,21 @@ API Reference
 The following API sections can be included directly in the Sphinx documentation
 to expose the validation module reference alongside the user guide.
 
-Module
-------
-
-.. automodule:: eopf.computing.validation
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 Core Models
 -----------
 
 .. autoclass:: eopf.computing.validation.EOProcessingModel
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 .. autoclass:: eopf.computing.validation.ModeConfig
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 .. autoclass:: eopf.computing.validation.DataTypeModel
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 .. autoclass:: eopf.computing.validation.ParameterSpec
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 .. autoclass:: eopf.computing.validation.AdfSpec
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 .. autoclass:: eopf.computing.validation.AdfRegexSpec
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 Validation Functions
 --------------------
@@ -253,5 +227,3 @@ Utilities
 .. autofunction:: eopf.computing.validation.get_mandatory_adf_list
 
 .. autofunction:: eopf.computing.validation.get_provided_output_list
-
-.. autofunction:: eopf.computing.validation.regularize_mode

@@ -45,8 +45,8 @@ ENV PATH=/root/.local/bin:/root/.cargo/bin:$PATH
 
 
 # Install deps + install your wheel into system site-packages
-COPY --from=build --chown=dask:dask /opt/requirements.txt /opt/requirements.txt
-COPY --from=build --chown=dask:dask /opt/dist /opt/dist
+COPY --from=build /opt/requirements.txt /opt/requirements.txt
+COPY --from=build /opt/dist /opt/dist
 
 WORKDIR /tmp
 RUN set -eux; \
@@ -58,5 +58,4 @@ LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"
 # Create a non-root user to run as
 RUN useradd --create-home --user-group --uid 1000 dask
 USER dask:dask
-ENV PATH=/home/dask/.local/bin:$PATH
 WORKDIR /home/dask/

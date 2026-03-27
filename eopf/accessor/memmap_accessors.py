@@ -19,6 +19,7 @@ Accessors for all the binary data stuff with packet like format
 
 
 """
+
 import errno
 import os
 from ast import literal_eval

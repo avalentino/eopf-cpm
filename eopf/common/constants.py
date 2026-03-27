@@ -18,6 +18,7 @@ constants.py
 
 hold the constants and enums of the project
 """
+
 import os.path
 from enum import Enum
 from typing import Any

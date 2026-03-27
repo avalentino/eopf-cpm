@@ -20,7 +20,6 @@ Accessor to transform attributes to eovariables
 
 """
 
-
 import importlib
 import numbers
 from collections.abc import MutableMapping

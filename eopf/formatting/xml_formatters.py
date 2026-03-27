@@ -18,6 +18,7 @@ xml_formatters.py
 WML data formatters
 
 """
+
 import datetime
 from re import match
 from typing import Any, Dict, List, Optional, Tuple

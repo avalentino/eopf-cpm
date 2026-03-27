@@ -21,6 +21,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "tornado >= 6.5.5", #deps-sec CVE-2026-31958
     "pydantic >=2.5.0",
     "numcodecs == 0.15.1", # asgard
     "Jinja2 ==3.1.6",
@@ -49,7 +50,7 @@ dependencies = [
     "starlette[full] ==0.50.0",
     "fastapi ==0.123.8",
     "uvicorn[standard] ==0.34.0",
-    "requests ==2.32.4",
+    "requests ==2.33.0",
     "aiokafka ==0.12.0",
     "pytz ==2024.1",
     "Shapely ==2.0.7",
@@ -57,7 +58,7 @@ dependencies = [
     "rio-cogeo ==5.4.1",
     "toml ==0.10.2",
     "configparser ==7.0.0",
-    "deepdiff == 8.6.1",
+    "deepdiff == 8.6.2",
     "jsonschema == 4.23.0",
     "shapely",
     "geopandas",
@@ -105,7 +106,7 @@ typing = [
     "eopf[cluster-plugin]",
 ]
 formatter = [
-    "black ==25.1.0",
+    "black ==26.3.1",
     "isort ==6.0.1",
 ]
 security = [

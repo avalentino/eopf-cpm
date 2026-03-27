@@ -18,6 +18,7 @@ netcdf_accessors.py
 NetCDF EOAccessor implementation
 
 """
+
 import itertools
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union

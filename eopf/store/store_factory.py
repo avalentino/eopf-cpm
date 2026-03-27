@@ -18,6 +18,7 @@ store_factory.py
 EOProductStore yet an other factory pattern
 
 """
+
 from typing import Any, Callable, Optional, Type
 
 from eopf.common.file_utils import AnyPath

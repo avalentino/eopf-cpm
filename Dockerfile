@@ -42,11 +42,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 ENV PATH=/root/.local/bin:/root/.cargo/bin:$PATH
 
-# Create a non-root user to run as
-RUN useradd --create-home --user-group --uid 1000 dask
-USER dask:dask
-ENV PATH=/home/dask/.local/bin:$PATH
-WORKDIR /home/dask/
+
 
 # Install deps + install your wheel into system site-packages
 COPY --from=build --chown=dask:dask /opt/requirements.txt /opt/requirements.txt
@@ -58,3 +54,9 @@ RUN set -eux; \
     WHEEL="$(ls -1 /opt/dist/*.whl | head -n 1)"; \
     uv pip install --system --no-deps "$WHEEL"
 LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"
+
+# Create a non-root user to run as
+RUN useradd --create-home --user-group --uid 1000 dask
+USER dask:dask
+ENV PATH=/home/dask/.local/bin:$PATH
+WORKDIR /home/dask/

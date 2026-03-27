@@ -60,9 +60,9 @@ annotated-types==0.7.0 \
     --hash=sha256:1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53 \
     --hash=sha256:aff07c09a53a08bc8cfccb9c85b05f1aa9a2a6f23728d790723543408344ce89
     # via pydantic
-anyio==4.12.1 \
-    --hash=sha256:41cfcc3a4c85d3f05c932da7c26d0201ac36f72abd4435ba90d0464a3ffed703 \
-    --hash=sha256:d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c
+anyio==4.13.0 \
+    --hash=sha256:08b310f9e24a9594186fd75b4f73f4a4152069e3853f1ed8bfbf58369f4ad708 \
+    --hash=sha256:334b70e641fd2221c1505b3890c69882fe4a2df910cba14d97019b90b24439dc
     # via
     #   httpx
     #   starlette
@@ -233,25 +233,25 @@ eccodes==2.46.0 \
     # via
     #   cfgrib
     #   eopf
-eccodeslib==2.46.1.15 ; sys_platform != 'win32' \
-    --hash=sha256:13ec4fa5add9178e3d62bc31ca8151c7b54776da89aa6d2fbf414bdf2b9b1f78 \
-    --hash=sha256:232cbb43a7d848538be17016504d4f99c03ce9a3fd80b5b7b104bd1db3d59202 \
-    --hash=sha256:2afdb87e75235920c7a2f95f557024688f8ffc3bd1b13f1b13fb8696fda91efd \
-    --hash=sha256:4b8c2c8c7f62ce92ff51226762b2169a62a9a3d9f36cb5122dad08f0127fd02a
+eccodeslib==2.46.1.16 ; sys_platform != 'win32' \
+    --hash=sha256:2dcce726157e1817471a2ea96eb0f4c30ac4fb77d106ad0dd2fee3cd8fad637b \
+    --hash=sha256:8a04b2ff8fc5592c26c1d81653af6b736f4ef0c3f463a0340c8e40b93294a4ea \
+    --hash=sha256:da14fce65dbc13975f800ff436346acb46c5fc88787e7b76e87d1a57c102e869 \
+    --hash=sha256:ec9c8f276ee9946c2b65cd82ed7e8954ba3edea41881b8e5213a3a82f7a3c95a
     # via eopf
-eckitlib==2.0.4.15 ; sys_platform != 'win32' \
-    --hash=sha256:32ea35200823446766d77944c10b813fab9d0bb1ad8dc8a93a43a60d694239b7 \
-    --hash=sha256:5ee67a03cce7eb76ce01cd243e227ed679eb7322aa08f0bd51e9f0d7dff915ee \
-    --hash=sha256:71c447c1f9a7dd9914c3641f0d84bce1bbcd20ec2da37924c93634eb5c29839b \
-    --hash=sha256:aeca8f0b8628bf13744e759ee274381a9e279f0a5d247eb6c8101fa3c0627533
+eckitlib==2.0.6.16 ; sys_platform != 'win32' \
+    --hash=sha256:22e3709991f744c1eaa30454ce2ac61ee2810b971043ffff9758b806f738a111 \
+    --hash=sha256:2e754691ac74b6ec18382059a59dcf1cd1bf304e4b9ddc4940945578f15c41b7 \
+    --hash=sha256:4b6b0ae5634b253e42372f00622c418a223de7127f4ad63c2b8cd3531e5b2209 \
+    --hash=sha256:5c07f8df988af8e2300b052895ad0580fe213f0f7b0b8e6c15ae786385fced07
     # via eccodeslib
 elementpath==5.1.1 \
     --hash=sha256:57637359065e60654422d8474c1749b09bb21348012b7197f868027e3c09c9b9 \
     --hash=sha256:c4d1bd6aed987258354d0ea004d965eb0a6818213326bd4fd9bde5dacdb20277
     # via xmlschema
-fastapi==0.135.1 \
-    --hash=sha256:46e2fc5745924b7c840f71ddd277382af29ce1cdb7d5eab5bf697e3fb9999c9e \
-    --hash=sha256:d04115b508d936d254cea545b7312ecaa58a7b3a0f84952535b4c9afae7668cd
+fastapi==0.135.2 \
+    --hash=sha256:0af0447d541867e8db2a6a25c23a8c4bd80e2394ac5529bd87501bbb9e240ca5 \
+    --hash=sha256:88a832095359755527b7f63bb4c6bc9edb8329a026189eed83d6c1afcf419d56
     # via eopf
 findlibs==0.1.2 \
     --hash=sha256:1f56d220c69686392ebdc4c65b32ee344818bca633643a8c97592957d1728122 \
@@ -907,9 +907,9 @@ referencing==0.37.0 \
     # via
     #   jsonschema
     #   jsonschema-specifications
-requests==2.32.5 \
-    --hash=sha256:2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6 \
-    --hash=sha256:dbba0bac56e100853db0ea71b82b4dfd5fe2bf6d3754a8893c3af500cec7d7cf
+requests==2.33.0 \
+    --hash=sha256:3324635456fa185245e24865e810cecec7b4caf933d7eb133dcde67d48cee69b \
+    --hash=sha256:c7ebc5e8b0f21837386ad0e1c8fe8b829fa5f544d8df3b2253bff14ef29d7652
     # via
     #   blosc2
     #   eopf
@@ -1023,9 +1023,9 @@ soupsieve==2.8.3 \
     --hash=sha256:3267f1eeea4251fb42728b6dfb746edc9acaffc4a45b27e19450b676586e8349 \
     --hash=sha256:ed64f2ba4eebeab06cc4962affce381647455978ffc1e36bb79a545b91f45a95
     # via beautifulsoup4
-starlette==0.52.1 \
-    --hash=sha256:0029d43eb3d273bc4f83a08720b4912ea4b071087a3b48db01b7c839f7954d74 \
-    --hash=sha256:834edd1b0a23167694292e94f597773bc3f89f362be6effee198165a35d62933
+starlette==1.0.0 \
+    --hash=sha256:6a4beaf1f81bb472fd19ea9b918b50dc3a77a6f2e190a12954b25e6ed5eea149 \
+    --hash=sha256:d3ec55e0bb321692d275455ddfd3df75fff145d009685eb40dc91fc66b03d38b
     # via
     #   eopf
     #   fastapi
@@ -1233,9 +1233,9 @@ yarl==1.23.0 \
     --hash=sha256:fda207c815b253e34f7e1909840fd14299567b1c0eb4908f8c2ce01a41265401 \
     --hash=sha256:fe8f8f5e70e6dbdfca9882cd9deaac058729bcf323cf7a58660901e55c9c94f6
     # via aiohttp
-zarr==3.1.5 \
-    --hash=sha256:29cd905afb6235b94c09decda4258c888fcb79bb6c862ef7c0b8fe009b5c8563 \
-    --hash=sha256:fbe0c79675a40c996de7ca08e80a1c0a20537bd4a9f43418b6d101395c0bba2b
+zarr==3.1.6 \
+    --hash=sha256:b5a82c5079d1c3d4ee8f06746fa3b9a98a7d804300fa3f4be154362a33e1207e \
+    --hash=sha256:d95e72cbea4b90e9a70679468b8266400331756232576ae2b43400ac5108d0eb
     # via
     #   eopf
     #   kerchunk

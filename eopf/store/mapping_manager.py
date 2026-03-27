@@ -134,7 +134,7 @@ class MappingFormatterFactory:
         return inner_register
 
     @classmethod
-    def get_formmater(cls, name: str) -> Optional[Type[AbstractMappingFormatter]]:
+    def get_formater(cls, name: str) -> Optional[Type[AbstractMappingFormatter]]:
         """
         Get a formatter based on the name
         Parameters
@@ -195,7 +195,7 @@ class FindFormatter(AbstractMappingFormatter):
 
 
 @MappingFormatterFactory.register_formatter("copy")
-class CopyFormmater(AbstractMappingFormatter):
+class CopyFormater(AbstractMappingFormatter):
     """
     Copy a section of the mapping to this place
     """
@@ -218,7 +218,7 @@ class CopyFormmater(AbstractMappingFormatter):
 
 
 @MappingFormatterFactory.register_formatter("is_optional")
-class IsOptionalFormmater(AbstractMappingFormatter):
+class IsOptionalFormater(AbstractMappingFormatter):
     """
     IsOptional allows a node to be optional
     """
@@ -247,7 +247,7 @@ class IsOptionalFormmater(AbstractMappingFormatter):
 
 
 @MappingFormatterFactory.register_formatter("unroll")
-class UnrollFormmater(AbstractMappingFormatter):
+class UnrollFormater(AbstractMappingFormatter):
     """
     Unroll formatter
 
@@ -687,7 +687,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                     parsed_data_map.append(var_description)
                 else:
                     formmater_name: str = match[1]
-                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formmater(
+                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formater(
                         formmater_name,
                     )
                     # In case of short names we skip the find formatter not to need a real product file
@@ -733,7 +733,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                 match = re.match(self.FORMATTER_PATTERN, v)
                 if match:
                     formmater_name: str = match[1]
-                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formmater(
+                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formater(
                         formmater_name,
                     )
                     # In case of short names we skip the find formatter not to need a real product file

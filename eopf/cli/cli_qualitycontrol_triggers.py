@@ -20,14 +20,14 @@ QualityControl CLI command implementation
 
 """
 
+from pathlib import Path
 from typing import Any, List, Optional
 
 import click
 from xarray import DataTree
 
-from eopf import EODataTreeStore, __version__
+from eopf import __version__, open_datatree, write_datatree
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
-from eopf.common.file_utils import AnyPath
 from eopf.logging import EOLogging
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
@@ -96,7 +96,7 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
             logger.error("Need at least one of output_product or output_report")
             return 1
         if config_folder is None and add_config_folder is None:
-            config_folders: Optional[List[str | AnyPath]] = None
+            config_folders: Optional[List[str | Path]] = None
         else:
             config_folders = []
             if config_folder is not None:
@@ -109,11 +109,10 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
             update_attrs=(output_product is not None),
             report_path=output_report,
         )
-        inproduct: DataTree = EODataTreeStore(url=product_path).load()
+        inproduct: DataTree = open_datatree(filename_or_obj=product_path)
         eoqc_processor.check(inproduct)
         if output_product is not None:
-            store = EODataTreeStore(url=output_product).open(mode="w")
-            store.write("", inproduct)
+            write_datatree(filename_or_obj=output_product, dtree=inproduct)
 
         return 0
 

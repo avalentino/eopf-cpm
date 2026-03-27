@@ -21,29 +21,35 @@ Workflow executor for the triggering
 """
 
 import gc
-import os.path
 import re
 import time
 from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 from types import MappingProxyType
-from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple, Type, cast
+from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from dask.delayed import Delayed
+from distributed import Future
 from xarray import DataTree
 from zarr.errors import GroupNotFoundError
 
-from eopf import EOConfiguration, EODataTreeStore, OpeningMode
-from eopf.common.file_utils import AnyPath
-from eopf.common.functions_utils import parse_flag_expr, verify_multiplicity
+from eopf import EOConfiguration, open_datatree, write_datatree
+from eopf.common.file_utils import AnyPath, join_uri
+from eopf.common.functions_utils import AllowedMultiplicity, parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.common.types import ImmediateJob, Job
 from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
+from eopf.computing.types import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
-from eopf.dask_utils import DaskContext
+from eopf.computing.validation_model import EOProcessingModel
+from eopf.dask_utils import DaskContext, dask_helpers
 from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+from eopf.dask_utils.dask_helpers import ImmediateFuture
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskMonitorCriticalError,
+    EONoRegisteredReaderError,
     EOStoreInvalidPathError,
     MissingConfigurationParameterError,
     StoreLoadFailure,
@@ -53,7 +59,7 @@ from eopf.exceptions.errors import (
 from eopf.logging import EOLogging
 from eopf.product.datatree_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
-from eopf.store import EOAbstractDataTreeStore
+from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOInputProductParserResult,
@@ -62,6 +68,85 @@ from eopf.triggering.interfaces import (
     EOQCTriggeringConf,
     PathType,
 )
+
+
+@dataclass
+class DaskWriteJob(Job):
+    futures: list[ImmediateFuture | Future[Any]]
+
+    def done(self) -> bool:
+        return all(f.done() for f in self.futures)
+
+    def result(self, timeout: float | None = None) -> Any:
+        """
+        Return the results of all tracked futures.
+
+        Parameters
+        ----------
+        timeout : float | None, optional
+            Maximum time in seconds to wait for completion. If None, wait
+            indefinitely.
+
+        Returns
+        -------
+        Any
+            The collected result(s) from the tracked futures, or None if there
+            is nothing left to wait for.
+
+        Raises
+        ------
+        Exception
+            Re-raises any exception raised by one of the futures.
+        TimeoutError
+            If the operation does not complete before the timeout expires.
+        """
+        if self.futures:
+            res = dask_helpers.wait_and_get_results(self.futures, timeout=timeout)
+            self.futures.clear()
+            return res
+        return None
+
+    def exception(self, timeout: float | None = None) -> BaseException | None:
+        """
+        Return the first exception raised by the tracked futures, if any.
+
+        Parameters
+        ----------
+        timeout : float | None, optional
+            Maximum time in seconds to wait for completion. If None, wait
+            indefinitely.
+
+        Returns
+        -------
+        BaseException | None
+            The first exception raised by a future, or None if all futures
+            completed successfully or if there is nothing left to inspect.
+
+        Raises
+        ------
+        TimeoutError
+            If the operation does not complete before the timeout expires.
+        """
+        for future in self.futures:
+            exc = future.exception(timeout=timeout)
+            if exc is not None:
+                return exc
+        return None
+
+    def cancel(self) -> bool:
+        """
+        Attempt to cancel all tracked futures.
+
+        Returns
+        -------
+        bool
+            True if there were pending futures to cancel, False otherwise.
+        """
+        if self.futures:
+            dask_helpers.cancel_futures(self.futures)
+            self.futures.clear()
+            return True
+        return False
 
 
 class Graph:
@@ -116,7 +201,7 @@ class Graph:
         # Call the recursive helper function to store Topological
         # Sort starting from all vertices one by one
         for i in range(self.V):
-            if visited[i] is False:
+            if not visited[i]:
                 self.topological_sort_util(i, visited, stack)
 
         # reverse the order to get the processing units righ execution order
@@ -207,16 +292,18 @@ class WorkFlowUnitDescription:
 
 
 @dataclass
-class OutputStoreStatus:
+class OutputWriteStatus:
     """
-    Dataclass holding an output store status
+    Dataclass holding an output writing status
     """
 
-    store_instance: Optional[EOAbstractDataTreeStore]
-    store_params: dict[str, Any]
-    store_class: Type[EOAbstractDataTreeStore]
-    dirpath: AnyPath
-    product_name: str
+    writer_params: dict[str, Any]
+    reopen_params: dict[str, Any] | None
+    product_path: str
+    product_name: str | None
+    product_id: str
+    job: Job | None
+    engine: str | None = None
 
 
 class EOProcessorWorkFlow:
@@ -371,39 +458,43 @@ class EOProcessorWorkFlow:
             punits_indices[workflow_unit.identifier] = index
             indexed_unit_workflow[index] = workflow_unit
             index += 1
-
-            try:
-                validate_input_keys(
-                    workflow_unit.processing_unit.processing_model(),
-                    list(workflow_unit.inputs.keys()),
-                    mode=workflow_unit.parameters.get("mode", None),
-                )
-            except (ValueError, KeyError) as e:
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory input for {workflow_unit.identifier}",
-                ) from e
-
-            try:
-                validate_adf_keys(
-                    workflow_unit.processing_unit.processing_model(),
-                    list(workflow_unit.adfs.keys()),
-                    mode=workflow_unit.parameters.get("mode", None),
-                )
-            except (ValueError, KeyError) as e:
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory adf for {workflow_unit.identifier}",
-                ) from e
+            model: EOProcessingModel | None = workflow_unit.processing_unit.processing_model()
+            if model is not None:
+                self._validate_io_keys(model, workflow_unit)
 
             for output in workflow_unit.outputs.items():
                 output_of_units_dict.setdefault(output[1], [])
                 output_of_units_dict[output[1]].append(workflow_unit.identifier)
         return punits_indices, indexed_unit_workflow, output_of_units_dict
 
+    def _validate_io_keys(self, model: EOProcessingModel, workflow_unit: WorkFlowUnitDescription) -> None:
+        try:
+            validate_input_keys(
+                model,
+                list(workflow_unit.inputs.keys()),
+                mode=workflow_unit.parameters.get("mode", None),
+            )
+        except (ValueError, KeyError) as e:
+            raise TriggerInvalidWorkflow(
+                f"Missing mandatory input for {workflow_unit.identifier}",
+            ) from e
+
+        try:
+            validate_adf_keys(
+                model,
+                list(workflow_unit.adfs.keys()),
+                mode=workflow_unit.parameters.get("mode", None),
+            )
+        except (ValueError, KeyError) as e:
+            raise TriggerInvalidWorkflow(
+                f"Missing mandatory adf for {workflow_unit.identifier}",
+            ) from e
+
     def run_workflow(
         self,
         io_config: EOIOParserResult,
         dask_context: DaskContext | None,
-        eoqc: Optional[EOQCTriggeringConf],
+        eoqc_cfg: Optional[EOQCTriggeringConf],
     ) -> None:
         # Reset error policy
         self._init_error_policy()
@@ -425,13 +516,13 @@ class EOProcessorWorkFlow:
         )
 
         # Instance EOQCProcessor
-        if eoqc is not None:
+        if eoqc_cfg is not None:
             self._logger.debug("Instantiating EOQCProcessor")
             _eoqc_processor: EOQCProcessor = EOQCProcessor(
-                config_folders=cast("List[AnyPath | str]", eoqc.config_folders),
-                parameters=eoqc.parameters,
-                update_attrs=eoqc.update_attrs,
-                report_path=eoqc.report_path,
+                config_folders=eoqc_cfg.config_folders,
+                parameters=eoqc_cfg.parameters,
+                update_attrs=eoqc_cfg.update_attrs,
+                report_path=eoqc_cfg.report_path,
             )
         else:
             _eoqc_processor = EOQCProcessor()
@@ -497,9 +588,9 @@ class EOProcessorWorkFlow:
 
         """
 
-        store_instances: dict[str, List[OutputStoreStatus]] = {}
+        store_instances: dict[str, List[OutputWriteStatus]] = {}
         available_products: dict[str, DataType | Iterable[DataType]] = dict(inputs)
-        available_store_instances: dict[str, List[OutputStoreStatus]] = {}
+        available_store_instances: dict[str, List[OutputWriteStatus]] = {}
 
         try:
             for unit_description in self._workflow:
@@ -572,10 +663,10 @@ class EOProcessorWorkFlow:
     def _handle_unit_outputs(
         self,
         available_products: dict[str, DataType | Iterable[DataType]],
-        available_store_instances: dict[str, List[OutputStoreStatus]],
+        available_store_instances: dict[str, List[OutputWriteStatus]],
         eoqc_processor: EOQCProcessor,
         output_io_products: Mapping[str, EOOutputProductParserResult],
-        store_instances: dict[str, List[OutputStoreStatus]],
+        store_instances: dict[str, List[OutputWriteStatus]],
         unit_description: WorkFlowUnitDescription,
         unit_outputs: MappingDataType,
     ) -> None:
@@ -643,9 +734,9 @@ class EOProcessorWorkFlow:
         output_io_param: EOOutputProductParserResult,
         output_payload_id: str,
         unit_description: WorkFlowUnitDescription,
-        available_store_instances: dict[str, List[OutputStoreStatus]],
+        available_store_instances: dict[str, List[OutputWriteStatus]],
         eoqc_processor: EOQCProcessor,
-        store_instances: dict[str, List[OutputStoreStatus]],
+        store_instances: dict[str, List[OutputWriteStatus]],
     ) -> None:
         if not isinstance(current_output, DataTree) and isinstance(
             current_output,
@@ -658,14 +749,14 @@ class EOProcessorWorkFlow:
                 if isinstance(eo_data, DataTree):
                     store_instance = self._write_single_output(
                         eo_data,
-                        eoqc_processor,
-                        output_io_param.store_class,
-                        output_io_param.store_params,
-                        output_io_param.id,
-                        output_io_param.type,
-                        output_io_param.path,
-                        output_io_param.opening_mode,
-                        output_io_param.apply_eoqc,
+                        eoqc_processor=eoqc_processor,
+                        engine=output_io_param.engine,
+                        writer_params=output_io_param.writer_params,
+                        reopen_params=output_io_param.reopen_params,
+                        output_id=output_io_param.id,
+                        output_type=output_io_param.path_type,
+                        output_path=output_io_param.path,
+                        apply_eoqc=output_io_param.apply_eoqc,
                     )
                     store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"].append(
                         store_instance,
@@ -681,14 +772,14 @@ class EOProcessorWorkFlow:
         if isinstance(current_output, DataTree):
             store_instance = self._write_single_output(
                 current_output,
-                eoqc_processor,
-                output_io_param.store_class,
-                output_io_param.store_params,
-                output_io_param.id,
-                output_io_param.type,
-                output_io_param.path,
-                output_io_param.opening_mode,
-                output_io_param.apply_eoqc,
+                eoqc_processor=eoqc_processor,
+                engine=output_io_param.engine,
+                writer_params=output_io_param.writer_params,
+                reopen_params=output_io_param.reopen_params,
+                output_id=output_io_param.id,
+                output_type=output_io_param.path_type,
+                output_path=output_io_param.path,
+                apply_eoqc=output_io_param.apply_eoqc,
             )
             store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
                 store_instance,
@@ -717,15 +808,18 @@ class EOProcessorWorkFlow:
         """
         if EOConfiguration().get("triggering__create_temporary", True):
             output_payload_id = f"{unit_description.identifier}.{output_name}"
+            temp_folder: AnyPath = EOTemporaryFolder().get_uuid_subfolder()
+            xarray_path, xarray_storage_options = temp_folder.get_url_and_params()
             # special cache mode
             output_io_param = EOOutputProductParserResult(
-                store_class=EODataTreeStore,
-                store_params={},
+                writer_params={"storage_options": xarray_storage_options["storage_options"]}
+                if "storage_options" in xarray_storage_options
+                else {},
+                reopen_params=None,
                 id=output_payload_id,
-                type=PathType.Folder,
-                store_type="zarr",
-                path=EOTemporaryFolder().get_uuid_subfolder(),
-                opening_mode="w",
+                path_type=PathType.Folder,
+                engine="zarr",
+                path=xarray_path,
                 apply_eoqc=False,
             )
         else:
@@ -734,7 +828,7 @@ class EOProcessorWorkFlow:
 
     def _close_store_instances(
         self,
-        store_instances: dict[str, list[OutputStoreStatus]],
+        store_instances: dict[str, list[OutputWriteStatus]],
         cancel_flush: bool = False,
     ) -> None:
         """
@@ -753,10 +847,13 @@ class EOProcessorWorkFlow:
             self._logger.debug(f"Closing id : {output_unit_id}")
             self._logger.debug(f"Closing Stores: {store_results}")
             for store_result in store_results:
-                if store_result.store_instance is not None and store_result.store_instance.is_open():
-                    store_result.store_instance.close(cancel_flush=cancel_flush)
-                    store_result.store_instance = None
+                if store_result.job is not None:
+                    if cancel_flush:
+                        store_result.job.cancel()
+                    else:
+                        store_result.job.result()
                     gc.collect()
+                    store_result.job = None
             store_results.clear()
         store_instances.clear()
         gc.collect()
@@ -765,7 +862,7 @@ class EOProcessorWorkFlow:
         self,
         available_adfs: MappingAuxiliary,
         available_products: dict[str, DataType | Iterable[DataType]],
-        available_store_instances: dict[str, List[OutputStoreStatus]],
+        available_store_instances: dict[str, List[OutputWriteStatus]],
         unit_description: WorkFlowUnitDescription,
         validate: bool,
         validation_mode: ValidationMode,
@@ -819,12 +916,12 @@ class EOProcessorWorkFlow:
         self,
         available_adfs: MappingAuxiliary,
         available_products: dict[str, DataType | Iterable[DataType]],
-        available_store_instances: dict[str, List[OutputStoreStatus]],
+        available_store_instances: dict[str, List[OutputWriteStatus]],
         unit_description: WorkFlowUnitDescription,
     ) -> Tuple[MappingAuxiliary, MappingDataType]:
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():
-            self._logger.debug(f"Requesting : {prod_id} in {available_store_instances}")
+            self._logger.debug(f"Requesting : {prod_id}")
             try:
                 if f"outputs.{prod_id}" in available_store_instances:
                     unit_inputs[prod_name] = self._get_input_from_stores(prod_id, available_store_instances)
@@ -851,7 +948,7 @@ class EOProcessorWorkFlow:
     def _get_input_from_stores(
         self,
         prod_id: str,
-        available_store_instances: dict[str, List[OutputStoreStatus]],
+        available_store_instances: dict[str, List[OutputWriteStatus]],
     ) -> DataType | Iterable[DataType]:
         """
         Get the input from store
@@ -869,34 +966,43 @@ class EOProcessorWorkFlow:
         if len(output_product_statuses) > 1:
             input_products = []
             for prod_tuple in available_store_instances[f"outputs.{prod_id}"]:
-                if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
+                if prod_tuple.job is not None:
                     self._logger.info(
-                        f"Previous store {prod_tuple.store_instance} is not closed, closing it",
+                        f"Previous job {prod_tuple.job} is not finished, closing it",
                     )
-                    prod_tuple.store_instance.close()
-                    prod_tuple.store_instance = None
+                    prod_tuple.job.result()
+                    prod_tuple.job = None
+                reader_params = self._get_reopen_params(prod_tuple)
                 input_products.append(
                     self._open_product(
-                        store_params=prod_tuple.store_params,
-                        store_class=prod_tuple.store_class,
-                        product_anypath=prod_tuple.dirpath,
-                        product_id=prod_tuple.product_name,
+                        reader_params=reader_params,
+                        engine=prod_tuple.engine,
+                        path=prod_tuple.product_path,
+                        product_id=prod_tuple.product_id,
                     ),
                 )
             return input_products
 
         prod_tuple = available_store_instances[f"outputs.{prod_id}"][0]
-        if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
-            self._logger.info(f"Previous store {prod_tuple.store_instance} is not closed, closing it")
-            prod_tuple.store_instance.close()
-            prod_tuple.store_instance = None
+        if prod_tuple.job is not None:
+            prod_tuple.job.result()
+            prod_tuple.job = None
 
         return self._open_product(
-            store_params=prod_tuple.store_params,
-            store_class=prod_tuple.store_class,
-            product_anypath=prod_tuple.dirpath,
-            product_id=prod_tuple.product_name,
+            reader_params=self._get_reopen_params(prod_tuple),
+            engine=prod_tuple.engine,
+            path=prod_tuple.product_path,
+            product_id=prod_tuple.product_id,
         )
+
+    @staticmethod
+    def _get_reopen_params(prod_tuple: OutputWriteStatus) -> dict[str, Any]:
+        if prod_tuple.reopen_params is not None:
+            return dict(prod_tuple.reopen_params)
+
+        writer_params = dict(prod_tuple.writer_params or {})
+        safe_keys = {"storage_options"}
+        return {k: v for k, v in writer_params.items() if k in safe_keys}
 
     def list_input_adfs(
         self,
@@ -916,8 +1022,8 @@ class EOProcessorWorkFlow:
         io_interpreted_adf: dict[str, AuxiliaryDataFile] = {}
         for adf in inputs_io_adfs.values():
             adf_id = adf.id
-            new_adf = AuxiliaryDataFile(name=adf_id, path=adf.path, store_params=adf.store_params)
-            if not new_adf.path.exists() and adf_id in self._requested_io_adfs:
+            new_adf = AuxiliaryDataFile(name=adf_id, path=adf.path, adf_params=adf.adf_params)
+            if adf_id in self._requested_io_adfs:
                 raise TriggerInvalidWorkflow(
                     f"{adf_id} adf is requested for {self._requested_io_adfs[adf_id]} but is not able to open it",
                 )
@@ -943,19 +1049,22 @@ class EOProcessorWorkFlow:
         io_opened_products: dict[str, DataType | Iterable[DataType]] = {}
         for input_product in inputs_io_products.values():
             self._logger.debug(f"Opening product : {input_product}")
-            input_product_anypath: AnyPath = input_product.path
-            self._logger.debug(f"{repr(input_product_anypath)}")
+            input_product_path: str = input_product.path
             product_id = input_product.id
-            input_type = input_product.type
-            store_params = input_product.store_params
-            store_class = input_product.store_class
+            input_type = input_product.path_type
+            reader_params = input_product.reader_params
+            engine = input_product.engine
+            regex = input_product.regex
+            multiplicity = input_product.multiplicity
 
             # list product to read for this product_id
             product_path_list = self._get_input_product_path_list(
-                input_product_anypath,
+                input_product_path,
                 input_type,
                 product_id,
-                store_params,
+                reader_params,
+                regex,
+                multiplicity,
             )
 
             try:
@@ -964,21 +1073,28 @@ class EOProcessorWorkFlow:
                 if len(product_path_list) > 1:
                     io_opened_products[product_id] = []
                     for p in product_path_list:
-                        product = self._open_product(store_params, store_class, p, product_id)
+                        product = self._open_product(
+                            reader_params=reader_params,
+                            engine=engine,
+                            path=p,
+                            product_id=product_id,
+                        )
                         # Ignore type as it seems mypy doesn't detect that it is a list
                         io_opened_products[product_id].append(product)  # type: ignore
                 else:
                     io_opened_products[product_id] = self._open_product(
-                        store_params,
-                        store_class,
-                        product_path_list[0],
-                        product_id,
+                        reader_params=reader_params,
+                        engine=engine,
+                        path=product_path_list[0],
+                        product_id=product_id,
                     )
             except (
                 StoreLoadFailure,
                 EOStoreInvalidPathError,
                 TriggerInvalidWorkflow,
                 GroupNotFoundError,
+                FileNotFoundError,
+                EONoRegisteredReaderError,
                 KeyError,  # from .zmetadata missing on xarray.open_datatree
             ) as err:
                 if product_id in self._requested_io_inputs:
@@ -990,44 +1106,47 @@ class EOProcessorWorkFlow:
 
     @staticmethod
     def _get_input_product_path_list(
-        input_product_anypath: AnyPath,
+        input_product_path: str,
         input_type: PathType,
         product_id: str,
-        store_params: dict[str, Any],
-    ) -> list[AnyPath]:
+        reader_params: dict[str, Any],
+        regex: str | None,
+        multiplicity: AllowedMultiplicity | int | None,
+    ) -> list[str]:
         """
         List the input product to read depending on the type and configuration
         Parameters
         ----------
-        input_product_anypath
+        input_product_path
         input_type
         product_id
-        store_params
+        reader_params
 
         Returns
         -------
 
         """
-        product_path_list = [input_product_anypath]
+
+        if input_type not in (PathType.Regex, PathType.Folder):
+            return [input_product_path]
+        input_product_anypath = AnyPath(input_product_path, **reader_params.get("storage_options", {}))
         if input_type == PathType.Regex:
-            if "regex" not in store_params:
+            if regex is None:
                 raise KeyError("missing regex param in store_params for regex selection")
-            product_path_list = input_product_anypath.glob(store_params["regex"])
-            if "multiplicity" in store_params:
-                if store_params["multiplicity"].isdigit():
-                    verify_multiplicity(product_path_list, int(store_params["multiplicity"]))
-                else:
-                    verify_multiplicity(product_path_list, store_params["multiplicity"])
-            return product_path_list
+            product_path_list = input_product_anypath.glob(regex)
+            if multiplicity is not None:
+                verify_multiplicity(product_path_list, multiplicity)
+            return [p.get_url_and_params()[0] for p in product_path_list]
         if input_type == PathType.Folder:
-            return input_product_anypath.ls()
-        return product_path_list
+            return [p.get_url_and_params()[0] for p in input_product_anypath.ls()]
+        raise ValueError("Unsupported input type {}".format(input_type))
 
     def _open_product(
         self,
-        store_params: dict[str, Any],
-        store_class: Type[EOAbstractDataTreeStore],
-        product_anypath: AnyPath,
+        *,
+        reader_params: dict[str, Any],
+        engine: str | None = None,
+        path: str,
         product_id: str,
     ) -> DataType:
         """
@@ -1035,9 +1154,9 @@ class EOProcessorWorkFlow:
 
         Parameters
         ----------
-        store_params
-        store_class
-        product_anypath
+        reader_params
+        engine
+        path
         product_id
 
         Returns
@@ -1045,9 +1164,9 @@ class EOProcessorWorkFlow:
 
         """
         # DataTree prevails in case of zarr store and datatree activated
-        self._logger.debug(f"Input read : {product_anypath} with params {store_params}")
-        self._logger.debug(f"Datatree flag : {bool(EOConfiguration().triggering__use_datatree)}")
-        product = store_class(url=product_anypath).open(**store_params).load(product_id)
+        self._logger.debug(f"Reading : {path} with params {reader_params}")
+        product = open_datatree(engine=engine, filename_or_obj=path, **reader_params)
+        product.name = product_id
         return product
 
     def validate_workflow(
@@ -1091,7 +1210,7 @@ class EOProcessorWorkFlow:
                     f"{requested_output} output is requested for {units_requesting}"
                     f" but is not available in I/O configuration",
                 )
-            if len(units_requesting) > 1 and output_io_products[requested_output].type != PathType.Folder:
+            if len(units_requesting) > 1 and output_io_products[requested_output].path_type != PathType.Folder:
                 raise TriggerInvalidWorkflow(
                     f"{requested_output} output is requested multiple times for {units_requesting}"
                     f" but is not a folder type",
@@ -1105,39 +1224,39 @@ class EOProcessorWorkFlow:
     def _write_single_output(
         self,
         eo_data: DataType,
+        *,
         eoqc_processor: EOQCProcessor,
-        store_class: Type[EOAbstractDataTreeStore],
-        store_params: dict[str, Any],
+        engine: str | None = None,
+        writer_params: dict[str, Any],
+        reopen_params: dict[str, Any] | None,
         output_id: str,
         output_type: PathType,
-        output_path: AnyPath,
-        opening_mode: OpeningMode,
+        output_path: str,
         apply_eoqc: bool,
-    ) -> OutputStoreStatus:
+    ) -> OutputWriteStatus:
         """
         Write an output product
         """
 
         self._logger.debug(
             f"In single product write {output_id} of type {output_type} in {output_path} "
-            f"with param {store_params}: {eo_data.name}",
+            f"with param {writer_params}: {eo_data.name}",
         )
 
         # Resolve the name and path base on parameters
-        dirpath_anypath, product_name = EOProcessorWorkFlow._resolve_output_product_name_and_path(
-            eo_data,
-            output_path,
-            output_type,
+        product_path = EOProcessorWorkFlow._resolve_output_product_name_and_path(
+            eo_product=eo_data,
+            output_path=output_path,
+            output_type=output_type,
+            engine=engine,
         )
-
-        output_store = store_class(url=dirpath_anypath).open(mode=opening_mode, **store_params)
+        writer_params = writer_params if writer_params is not None else {}
         # This will write the product
         self._logger.info(
-            f"Writing EOProduct {product_name} to {dirpath_anypath}/{(product_name + output_store.EXTENSION)} "
-            f"with params {store_params}",
+            f"Writing Datatree {eo_data.name} to {product_path} with params {writer_params}",
         )
         if EOConfiguration().has_value("dask__export_graphs"):
-            folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
+            folder = Path(EOConfiguration().dask__export_graphs)
             self._logger.debug(f"EOVariables Dask graphs export requested in {folder}")
             folder.mkdir(exist_ok=True)
             eo_data.cpm.export_dask_graph(folder)
@@ -1148,31 +1267,44 @@ class EOProcessorWorkFlow:
             )
             eoqc_processor.check(eo_data)
         # Effectively write it down
-        output_store.write(product_name, eo_data)
-
-        return OutputStoreStatus(
-            output_store,
-            store_params,
-            store_class,
-            dirpath_anypath / (os.path.splitext(product_name)[0] + output_store.EXTENSION),
-            output_id,
+        self._logger.info(f"Writing : {eo_data} to {product_path}")
+        writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, **writer_params)
+        if isinstance(writer_result, Delayed):
+            writer_future = dask_helpers.compute(writer_result)
+            job: Job = DaskWriteJob(futures=writer_future)
+        else:
+            job = ImmediateJob(result=writer_result)
+        self._logger.info(f"Job  ? {job}")
+        return OutputWriteStatus(
+            writer_params=writer_params,
+            reopen_params=reopen_params,
+            product_path=product_path,
+            product_name=eo_data.name,
+            product_id=output_id,
+            engine=engine,
+            job=job,
         )
 
     @staticmethod
     def _resolve_output_product_name_and_path(
+        *,
         eo_product: DataType,
-        output_path: AnyPath,
+        output_path: str,
         output_type: PathType,
-    ) -> Tuple[AnyPath, str]:
-        if output_type == PathType.Folder:
-            if EOConfiguration().triggering__use_default_filename:
-                product_name = eo_product.cpm.product_id
-            else:
-                product_name = eo_product.name if eo_product.name is not None else ""
-            dirpath_anypath = output_path
+        engine: str | None = None,
+    ) -> str:
+        if output_type != PathType.Folder:
+            return output_path
+
+        if engine is None:
+            raise TriggerInvalidWorkflow("Can't have folder type without the engine parameter as we can't guess format")
+
+        writer_extension = EOWriterRegistry.get_by_name(engine).get_default_extension()
+
+        if EOConfiguration().triggering__use_default_filename:
+            product_name = eo_product.cpm.product_id
         else:
-            dirpath_anypath = output_path.dirname()
-            product_name = output_path.basename
-        if not dirpath_anypath.exists():
-            dirpath_anypath.mkdir()
-        return dirpath_anypath, product_name
+            product_name = eo_product.name if eo_product.name is not None else ""
+
+        filename = f"{product_name}{writer_extension}"
+        return join_uri(output_path, filename)

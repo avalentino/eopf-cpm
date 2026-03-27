@@ -48,7 +48,7 @@ Create your first product
     from xarray import DataTree, Dataset, DataArray
 
     # Create an EOProduct and give it a name
-    name = "eoproduct.zarr"
+    name = "eoproduct"
     new_eoproduct = DataTree(name = "start_name")
     # Change the name of the product
     new_eoproduct.name = name
@@ -145,8 +145,8 @@ Apply simple computations on your product variables
 Write your new product on disk (zarr format)
 --------------------------------------------
 
-- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.zarr.EODataTreeStore.open`
-  the path where you want to create your product and the writing mode (from :py:class:`~eopf.common.constants.OpeningMode` that is just a literal enum).
+- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.writer_dispatcher.write_datatree`
+  the path where you want to create your product and the writing mode (from :py:class:`~eopf.common.constants.OpeningMode` that is just a literal enum for standard `w` etc).
   Use the following snippet to write your product:
 
   .. jupyter-execute::
@@ -155,7 +155,7 @@ Write your new product on disk (zarr format)
     import os.path as osp
 
     # The first thing to do is importing the desired Store
-    from eopf.store.datatree_store import EODataTreeStore
+    from eopf.store.writer_dispatcher import write_datatree
     from pathlib import Path
     import json
     import eopf.common.constants
@@ -165,27 +165,30 @@ Write your new product on disk (zarr format)
     # Get a temporary folder to work in
     # It will be automatically deleted at the end of execution
     DIR_TO_WRITE_YOUR_PRODUCT = EOTemporaryFolder().get()
+    FILE_TO_WRITE_YOUR_PRODUCT = DIR_TO_WRITE_YOUR_PRODUCT / "new_zarr_product.zarr"
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
-    st = EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
-        mode="w"
-    )
-    # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product.zarr
-    st.write("new_zarr_product",new_eoproduct)
-    # the store will be automatically closed as it is a context manager
-    st.close()
+    # AnyPath can't be passed to datatree functions due to xarray incompatibility
+    url, params = FILE_TO_WRITE_YOUR_PRODUCT.get_url_and_params()
+    # You can either call write_datatree
+    # write_datatree(new_eoproduct, url)
+    # Or directly to
+    new_eoproduct.cpm.to_zarr(url)
+    # Or even use direcly Xarray to_zarr, but you loose the CPM default settings
+    # new_eoproduct.to_zarr(url)
+
+
+
 
 -  In case you want to deactivate/control the compression of the output data you can provide a compressor param:
 
   .. jupyter-execute::
 
-       with EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT, compressor=None).open(
-        mode="w", compressor=None
-       ) as st:
-         # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product_uncomp.zarr
-         st["new_zarr_product_uncomp"] = new_eoproduct
-        # Path to the .zarray metadata file of the radiance variable
+       FILE_TO_WRITE_YOUR_PRODUCT = DIR_TO_WRITE_YOUR_PRODUCT / "new_zarr_product_uncomp.zarr"
+       url, params = FILE_TO_WRITE_YOUR_PRODUCT.get_url_and_params()
+       write_datatree(new_eoproduct, url, engine="zarr", encoding={}, default_codec=None,zarr_format=2)
+       # Path to the .zarray metadata file of the radiance variable
        zarray_path = (
          DIR_TO_WRITE_YOUR_PRODUCT
           / "new_zarr_product_uncomp.zarr"
@@ -205,22 +208,19 @@ Write your new product on disk (zarr format)
 Open an existing product
 -------------------------
 
-- Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
-  (here EODataTreeStore).
+- Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product)
+  and open_datatree will automatically choose the correct reader. You can still specify the `engine` parameter
+  to dictate the reader to use
 
   .. jupyter-execute::
 
-     from eopf.store.datatree_store import EODataTreeStore
-     import eopf.common.constants
+     from eopf import open_datatree
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
      input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
-
-     st = EODataTreeStore(url=input_dir).open(
-         mode="r"
-     )
-     new_eoproduct = st.load(input_product_id)
+     url, params = input_dir.get_url_and_params()
+     new_eoproduct = open_datatree(input_dir.get_url_and_params()[0])
      # You can now read and use you product
      new_eoproduct
 
@@ -233,32 +233,29 @@ Update/Append to an existing zarr product
 Open a legacy product
 ------------------------
 
-- To open a legacy product just replace the EODataTreeStore with an EODataTreeSafeStore. See :ref:`supported_formats` for the list of supported formats :
+- To open a legacy product just use open_datatree, it will detect a SAFE product and open it.
+  See :ref:`supported_formats` for the list of supported formats :
 
   .. jupyter-execute::
 
-     from eopf.store.datatree_safe import EODataTreeSafeStore
-     import eopf.common.constants
+     from eopf import open_datatree
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
      path_to_safe  = os.path.join(os.getcwd(), 'docs', \
      'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
 
-     st = EODataTreeSafeStore(url=path_to_safe).open(
-         mode="r"
-     )
-     safe_eoproduct = st.load()
+     safe_eoproduct = open_datatree(path_to_safe)
      # You can now read and use you product
      safe_eoproduct
 
 .. warning::
-      The EODataTreeSafeStore supports opening legacy SAFE/SEN3 from local and remote s3 storage for Sentinel-1 and Sentinel-3 products. However, for Sentinel-2
+      The EODataTreeSafeReader supports opening legacy SAFE/SEN3 from local and remote s3 storage for Sentinel-1 and Sentinel-3 products. However, for Sentinel-2
       we only support local storage. Thus, the user will need to retrieve to local storage the Sentinel-2 products before opening them.
 
 .. warning::
-      The EODataTreeSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
-      opening them with the EODataTreeSafeStore.
+      The EODataTreeSafeReader does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
+      opening them with the EODataTreeSafeReader.
 
 
 - You can then write it to zarr as seen previously
@@ -271,8 +268,6 @@ Write your new product as a container
 - To add your new product in an container DataTree and write it to disc use the following snippet :
 
   .. jupyter-execute::
-
-
 
     # Create a container from existing products, key in dict will be the product name
     new_eocontainer = DataTree(name="dummy_name",children={input_product_id:new_eoproduct})
@@ -288,15 +283,9 @@ Write your new product as a container
     DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
-    # Edit the opening mode
-    st = EODataTreeStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
-        mode="w"
-    )
     # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
-    st.write("new_zarr_container",new_eocontainer)
-    # the store will be automatically closed as it is a context manager
-    # but you can manually use st.close()
-    st.close()
+    write_datatree(new_eocontainer,os.path.join(DIR_TO_WRITE_YOUR_PRODUCT,'new_zarr_container.zarr'))
+
 
 Open an existing container
 --------------------------
@@ -307,17 +296,15 @@ Open an existing container
 
   .. jupyter-execute::
 
-     from eopf.store.datatree_store import EODataTreeStore
+     from eopf import open_datatree
      import eopf.common.constants
 
      # input is a container in zarr format on local disk
      input_container_id = "new_container" # select a name for your product
      input_container_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
 
-     st = EODataTreeStore(url=input_container_dir).open(
-         mode="r"
-     )
-     new_eocontainer = st.load(input_container_id)
+
+     new_eocontainer = open_datatree(input_container_dir)
      # You can now read and use you product
      print(new_eocontainer)
      # you can print the available products in this container
@@ -327,11 +314,9 @@ Open an existing container
      # Opening an EOProduct written on disk which is part of a container
      input_product_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr', "new_product")
 
-     st = EODataTreeStore(url=input_product_dir).open(
-         mode="r"
-     )
+
      # name of the folder without .zarr extension
-     new_product = st.load('product_inside_container')
+     new_product = open_datatree(input_product_dir, engine="zarr")
      # You can now read and use you product
      new_product
 

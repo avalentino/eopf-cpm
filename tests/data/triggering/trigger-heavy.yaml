@@ -44,25 +44,27 @@ io:
     - id: output
       path: output.zarr
       type: filename
-      store_type: zarr
-      store_params: { }
-      opening_mode: "w"
+      engine: zarr
+      writer_params:
+        mode: "w"
+        compute: false
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
       type: folder
-      store_type: zarr
-      store_params:
-        compressor: !ZarrCompressor
+      engine: zarr
+      writer_params:
+        default_codec: !ZarrCompressor
           cname: "zstd"
           clevel: 3
           shuffle: 2
-      opening_mode: "w"
+        mode: "w"
+        compute: false
 dask_context:
   cluster_type: local
   cluster_config: { }
   client_config: { }
 logging:
-  - "/home/beon/git/eopf-cpm/eopf/logging/conf/default.json"
+  - "./default.json"
 config:
-  - "/home/beon/git/eopf-cpm/eopf/config/default/eopf.toml"
+  - "./eopf.toml"

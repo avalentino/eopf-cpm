@@ -24,17 +24,17 @@ import errno
 import os
 from ast import literal_eval
 from pathlib import PurePath
-from typing import Any, Dict, Iterator, MutableMapping, Optional
+from typing import Any, Dict, MutableMapping, Optional
 
 import numpy as np
 from xarray import DataArray
 
-from eopf.accessor import EOAccessorFactory
+from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,
@@ -47,7 +47,7 @@ from eopf.formatting.basic_formatters import IsOptional
 from eopf.logging.log import EOLogging
 
 
-@EOAccessorFactory.register_accessor("MemMap")
+@EOAccessorRegistry.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
     """
     Accessor to read data from binary files organised in packets, for example ISP packets
@@ -212,18 +212,7 @@ class MemMapAccessor(EOAccessor):
             raise KeyError(f"{self.url} don't have '{key}' valid array")
         return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "DataArray":
-        return self.get_data(key, target_type=self._target_type)
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
+    def write_data(self, key: str, value: Any) -> None:
         """
 
         Parameters
@@ -248,21 +237,11 @@ class MemMapAccessor(EOAccessor):
 
         self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
-@EOAccessorFactory.register_accessor("S2MemMap")
+@EOAccessorRegistry.register_accessor("S2MemMap")
 class MultipleFilesMemMapAccessor(EOAccessor):
     """
     Same as MemMapAccessor but with multiple binary files concatenation
@@ -402,18 +381,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             raise KeyError(f"{self.url} don't have {key} valid array")
         return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "DataArray":
-        return self.get_data(key, target_type=self._target_type)
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
+    def write_data(self, key: str, value: Any) -> None:
         """
 
         Parameters
@@ -437,16 +405,6 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.build_buffer(self._reconversion_attrs)
         self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
@@ -462,7 +420,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             self._target_type = conf["target_type"]
 
 
-@EOAccessorFactory.register_accessor("FixedMemMap")
+@EOAccessorRegistry.register_accessor("FixedMemMap")
 class FixedMemMapAccessor(EOAccessor):
     """
     Accessor for fixed length binary packet files
@@ -576,18 +534,7 @@ class FixedMemMapAccessor(EOAccessor):
             raise KeyError(f"{self.url} don't have '{key}' valid array")
         return DataArray(data=ndarray)
 
-    def __getitem__(self, key: str) -> "DataArray":
-        return self.get_data(key, target_type=self._target_type)
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: str, value: Any) -> None:
+    def write_data(self, key: str, value: Any) -> None:
         """
 
         Parameters
@@ -616,16 +563,6 @@ class FixedMemMapAccessor(EOAccessor):
             np.asarray(value),
             self._target_type,
         )
-
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
 
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
@@ -710,7 +647,7 @@ class DatAttr:
         return self._dtype
 
 
-@EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
+@EOAccessorRegistry.register_accessor("MemMapToAttrAccessor")
 class MemMapToAttrAccessor(EOReadOnlyAccessor):
     """
     Accessor transforming
@@ -852,7 +789,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return file_indexed_dat_attrs
 
-    def __getitem__(self, _: Any) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return an EOGroup with attrs retrieved from .dat files
 
@@ -937,29 +874,3 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         eog: DataArray = DataArray(name="product_metadata", attrs=eog_attrs)
         return eog
-
-    def __iter__(self) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def __len__(self) -> int:
-        """Has no functionality within this accessor"""
-        return 0
-
-    def __setitem__(self, key: Any, value: Any) -> None:
-        """Has no functionality within this store
-        The writing of the .dat attrs is carried by each individual L0Writer
-        """
-
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return True
-
-    def iter(self, path: str) -> Iterator[str]:
-        """Has no functionality within this store"""
-        yield from ()
-
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        pass

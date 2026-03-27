@@ -31,6 +31,7 @@ from contextlib import contextmanager
 from enum import Flag
 from hashlib import md5
 from json import dumps
+from pathlib import Path
 from queue import Queue
 from typing import (
     Any,
@@ -39,6 +40,7 @@ from typing import (
     Generator,
     Iterable,
     Iterator,
+    List,
     Literal,
     Mapping,
     Optional,
@@ -49,10 +51,7 @@ from typing import (
 
 import cloudpickle
 
-from eopf import AnyPath
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
-
-T = TypeVar("T")
 
 
 def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
@@ -65,6 +64,9 @@ def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
             out_list.append(nested_apply(t, func))
         return out_list
     return func(nested_dict)
+
+
+T = TypeVar("T")
 
 
 def not_none(obj: Optional[T]) -> T:
@@ -191,6 +193,105 @@ def get_all_paths_in_dict(indict: dict[Hashable, Any]) -> list[str]:
     return result
 
 
+def deep_merge_lists(list_a: List[Any], list_b: List[Any]) -> List[Any]:
+    """
+    Recursively merge two lists representing EOP attributes.
+
+    The merge is performed **in place on ``list_a``**, which is updated and
+    returned. Elements from ``list_b`` take precedence.
+
+    Behaviour
+    ---------
+    - Elements are merged **by index**.
+    - If elements at the same index are:
+        * two dictionaries → merged recursively using ``deep_merge_dicts``.
+        * two lists → merged recursively using ``deep_merge_lists``.
+        * different types or non-container values → the value from
+          ``list_b`` replaces the one in ``list_a``.
+    - If ``list_b`` is longer than ``list_a``, the extra elements are appended
+      to ``list_a``.
+
+    Parameters
+    ----------
+    list_a : List[Any]
+        Base list that will be updated in place.
+    list_b : List[Any]
+        List whose values override or extend ``list_a``.
+
+    Returns
+    -------
+    List[Any]
+        The merged list (same object as ``list_a``).
+    """
+
+    len_a = len(list_a)
+    len_b = len(list_b)
+
+    # suppose list_a has fewer elements than list_a
+    max_common_index = len_a
+    if len_a > len_b:
+        # when list_b has fewer elements than list a
+        max_common_index = len_b
+
+    # update values of common indexes
+    for i in range(max_common_index):
+        if isinstance(list_a[i], dict) and isinstance(list_b[i], dict):
+            list_a[i] = deep_merge_dicts(list_a[i], list_b[i])
+        elif isinstance(list_a[i], list) and isinstance(list_b[i], list):
+            list_a[i] = deep_merge_lists(list_a[i], list_b[i])
+        else:
+            list_a[i] = list_b[i]
+
+    # when list_b has more elements than list_a
+    for i in range(max_common_index, len_b):
+        list_a.append(list_b[i])
+
+    return list_a
+
+
+def deep_merge_dicts(dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Recursively merge two dictionaries representing EOP attributes.
+
+    The merge is performed **in place on ``dict_a``**, which is updated and
+    returned. Values from ``dict_b`` take precedence when conflicts occur.
+
+    Behaviour
+    ---------
+    - If a key exists only in ``dict_b``, it is added to ``dict_a``.
+    - If a key exists in both dictionaries:
+        * two dictionaries → merged recursively using ``deep_merge_dicts``.
+        * two lists → merged recursively using ``deep_merge_lists``.
+        * different types or non-container values → the value from
+          ``dict_b`` replaces the one in ``dict_a``.
+
+    Parameters
+    ----------
+    dict_a : Dict[str, Any]
+        Base dictionary that will be updated in place.
+    dict_b : Dict[str, Any]
+        Dictionary whose values override or extend ``dict_a``.
+
+    Returns
+    -------
+    Dict[str, Any]
+        The merged dictionary (same object as ``dict_a``).
+    """
+
+    for k in dict_b.keys():
+        if k in dict_a.keys():
+            if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
+                dict_a[k] = deep_merge_dicts(dict_a[k], dict_b[k])
+            elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
+                dict_a[k] = deep_merge_lists(dict_a[k], dict_b[k])
+            else:
+                dict_a[k] = dict_b[k]
+        else:
+            dict_a[k] = dict_b[k]
+
+    return dict_a
+
+
 def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
     """
     Create a dictr hierarchy based on a list of posix path
@@ -254,7 +355,6 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.Dict,
         ast.Set,
         ast.Subscript,
-        ast.Index,
         ast.Slice,
         ast.Compare,
         ast.BoolOp,
@@ -294,14 +394,7 @@ class SafeAstEvaluator(ast.NodeVisitor):
         ast.In,
         ast.NotIn,
     }
-    if not hasattr(ast, "Num"):
-        SAFE_NODES.add(ast.Constant)
-    else:
-        SAFE_NODES.add(ast.Num)
-        SAFE_NODES.add(ast.Str)
-        SAFE_NODES.add(ast.Bytes)
-        SAFE_NODES.add(ast.NameConstant)
-        SAFE_NODES.add(ast.Ellipsis)
+    SAFE_NODES.add(ast.Constant)
 
     SAFE_OPERATORS = {
         ast.Add,
@@ -571,22 +664,23 @@ def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int)
     -------
 
     """
-    if multiplicity == "exactly_one":
-        if len(in_list) != 1:
-            raise ValueError(
-                f"List should have exactly one element, found : {len(in_list)}",
-            )
-        return
-    if multiplicity == "at_least_one":
-        if len(in_list) == 0:
-            raise ValueError("List should have at least one element, found 0")
-        return
-    if multiplicity == "more_than_one":
-        if len(in_list) < 2:
-            raise ValueError(
-                "List should have more than one element",
-            )
-        return
+    if isinstance(multiplicity, str):
+        if multiplicity == "exactly_one":
+            if len(in_list) != 1:
+                raise ValueError(
+                    f"List should have exactly one element, found : {len(in_list)}",
+                )
+            return
+        if multiplicity == "at_least_one":
+            if len(in_list) == 0:
+                raise ValueError("List should have at least one element, found 0")
+            return
+        if multiplicity == "more_than_one":
+            if len(in_list) < 2:
+                raise ValueError(
+                    "List should have more than one element",
+                )
+            return
     if isinstance(multiplicity, int):
         number_of_res = int(multiplicity)
         if len(in_list) < number_of_res:
@@ -638,7 +732,7 @@ def is_serializable(obj: object, method: str = "pickle") -> bool:
 
 
 @contextmanager
-def change_working_dir(destination: None | AnyPath | str) -> Generator[None, Any, None]:
+def change_working_dir(destination: None | Path | str) -> Generator[None, Any, None]:
     """
     Temporarily change the working directory if destination is local.
     Automatically returns to the previous directory afterward.
@@ -646,16 +740,13 @@ def change_working_dir(destination: None | AnyPath | str) -> Generator[None, Any
     if destination is None:
         yield
         return
-    destination = AnyPath.cast(destination)
-    if not destination.path:
+    destination = Path(destination)
+    if not destination.exists():
         yield
-    elif destination.islocal():
-        prev_dir = os.getcwd()
-        try:
-            os.chdir(destination.path)
-            yield
-        finally:
-            os.chdir(prev_dir)
-    else:
-        # Remote path or no-op scenario
+        return
+    prev_dir = os.getcwd()
+    try:
+        os.chdir(destination)
         yield
+    finally:
+        os.chdir(prev_dir)

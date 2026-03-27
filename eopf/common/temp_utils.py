@@ -31,7 +31,7 @@ from typing import Any, Optional
 
 from eopf import EOConfiguration, EOLogging
 from eopf.common.file_utils import AnyPath, format_s3_cloud_config
-from eopf.common.type_utils import Singleton
+from eopf.common.types import Singleton
 
 EOConfiguration().register_requested_parameter(
     "temporary__folder",

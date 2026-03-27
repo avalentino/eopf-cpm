@@ -22,24 +22,22 @@ Accessor to transform attributes to eovariables
 
 import importlib
 import numbers
-from collections.abc import MutableMapping
-from typing import Any, Iterator, Optional, Union
+from typing import Any, Optional
 
-import xarray
-from xarray import DataArray, DataTree
+from xarray import DataArray
 
-from eopf.accessor import EOAccessor, EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus
+from eopf.accessor import EOAccessor, EOAccessorRegistry
+from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import Chunk
+from eopf.common.types import Chunk
 from eopf.exceptions import AccessorNotOpenError
-from eopf.store.abstract import EOAbstractDataTreeStore, StorageStatus
+from eopf.store.abstract import EOReader
 
 
-@EOAccessorFactory.register_accessor("attribute_element_to_float_variable")
-class FromAttributesToVariableAccessor(EOAccessor):
+@EOAccessorRegistry.register_accessor("attribute_element_to_float_variable")
+class FromAttributesToVariableAccessor(EOReadOnlyAccessor):
     """
     Accessor that wrap a data format accessor to extract
     attribute and map it to an EOVariable.
@@ -55,7 +53,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     ----------
     attr_name: str
         attribute name to extract
-    store: EOAbstractDataTreeStore
+    reader: EOReader
         store to use to open the url and extract the data
     index: any, optional
         index to extract on the attribute sequence
@@ -65,23 +63,19 @@ class FromAttributesToVariableAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any):
         super().__init__(url, *args, **kwargs)
         self.index: Optional[Any] = None
-        self.store: Optional[EOAbstractDataTreeStore] = None
+        self.reader: Optional[EOReader] = None
         self.attr_name: Optional[str] = None
 
     @property
     def status(self) -> AccessorStatus:
-        return (
-            (AccessorStatus.CLOSE if self.store.status == StorageStatus.CLOSE else AccessorStatus.OPEN)
-            if self.store is not None
-            else AccessorStatus.CLOSE
-        )
+        return AccessorStatus.OPEN if self.reader is not None else AccessorStatus.CLOSE
 
     def open(
         self,
         mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
-        store_cls: str = "",
+        reader_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,
         **kwargs: Any,
@@ -95,7 +89,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
             Set the chunking of the output data
         mode: OpeningMode , optional
             mode to open the store; default to open
-        store_cls: str
+        reader_cls: str
             full python path to the store class (ex: eopf.store.EODataTreeStore) to use to open the url
         attr_name: str
             name of the attribute to convert
@@ -104,24 +98,22 @@ class FromAttributesToVariableAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open for wrapped store
         """
-        module, _, klass = store_cls.rpartition(".")
-        self.store = getattr(importlib.import_module(module), klass)(self.url)
+        module, _, klass = reader_cls.rpartition(".")
+        self.reader = getattr(importlib.import_module(module), klass)()
         self.attr_name = attr_name
         self.index = index
         super().open(mode, chunk_sizes, **kwargs)
-        self.store.open(self._mode, **kwargs)
 
         return self
 
     # docstr-coverage: inherited
     def close(self) -> None:
-        if self.store is None:
+        if self.reader is None:
             raise AccessorNotOpenError()
-        self.store.close()
-        self.store = None
+        self.reader = None
         super().close()
 
-    def __getitem__(self, key: str) -> DataArray:
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
 
         Parameters
@@ -136,81 +128,6 @@ class FromAttributesToVariableAccessor(EOAccessor):
         data = self._extract_data(key)
         return DataArray(data=data)
 
-    def __setitem__(self, key: str, value: DataArray) -> None:
-        """
-
-        Parameters
-        ----------
-        key : set the attribute value of store[key].attrs_name
-        value : value to set
-
-        Returns
-        -------
-
-        """
-
-        self.check_is_opened()
-        store = not_none(self.store)
-
-        if not isinstance(value, DataArray):
-            raise NotImplementedError()
-
-        if key not in store:
-            store.write(key, DataTree())
-        base_: Union[list[xarray.DataArray], xarray.DataArray]
-        if self.attr_name not in store.load(key).attrs:
-            if self.index is not None:
-                base_ = [value._data]
-            else:
-                base_ = value._data
-        else:
-            # Added handling when value.data is xarray and should be converted to list
-            if isinstance(value._data, xarray.DataArray):
-                data = value._data.to_numpy().tolist()
-            else:
-                data = value._data
-
-            tmp = [store.load(key).attrs[self.attr_name]]
-            try:
-                tmp.append(*data)
-            except TypeError:
-                # temporary fix for S1 L2 OCN
-                tmp.append(data)
-            base_ = tmp
-        if self.attr_name is not None:
-            store.write_attrs(key, {self.attr_name: base_})
-
-    def __iter__(self) -> Iterator[str]:
-        self.check_is_opened()
-        return iter(not_none(self.store))
-
-    # docstr-coverage: inherited
-
-    def is_group(self, path: str) -> bool:
-        # to have an harmonized behavior with is_variable
-        self.check_is_opened()
-        return False
-
-    # docstr-coverage: inherited
-
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return path in not_none(self.store)
-
-    # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
-        raise NotImplementedError
-
-    # docstr-coverage: inherited
-
-    def iter(self, path: str) -> Iterator[str]:
-        self.check_is_opened()
-        return not_none(self.store).iter(path)
-
-    def __len__(self) -> int:
-        self.check_is_opened()
-        return len(not_none(self.store))
-
     def _extract_data(self, key: str) -> list[Any]:
         """Retrieve data from the attribute of the element at the given key.
 
@@ -223,7 +140,8 @@ class FromAttributesToVariableAccessor(EOAccessor):
         -------
         list of data
         """
-        item = not_none(self.store).load(key)
+        filename_or_obj, fs_kwargs = self.url.get_url_and_params()
+        item = not_none(self.reader).open_datatree(filename_or_obj=filename_or_obj, storage_options=fs_kwargs)
         if self.attr_name is not None:
             data = item.attrs[self.attr_name]
         if self.index is not None:
@@ -233,7 +151,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         return data
 
 
-@EOAccessorFactory.register_accessor("attribute_element_to_flag_variable")
+@EOAccessorRegistry.register_accessor("attribute_element_to_flag_variable")
 class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
     """
     Accessor that wrap a data format accessor to extract
@@ -246,7 +164,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
     Attributes
     ----------
-    store: EOAbstractDataTreeStore
+    reader: EOStore
         accessor to extract base element
     attr_name: str
         attribute name to extract
@@ -268,10 +186,10 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         mode: OpeningMode = "r",
         chunk_sizes: Optional[Chunk] = None,
         *,
-        store_cls: str = "",
+        reader_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,
-        flag_meanings: str = "",
+        flag_meanings: Optional[list[Any]] = None,
         flag_values: Optional[list[int]] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -283,15 +201,15 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
             mode to open the store, default to OPEN
         chunk_sizes: optional[Chunk]
             chunking to apply
-        store_cls: str
+        reader_cls: str
             full python path to the store class (ex: eopf.product.store.datatree_store.EODataTreeStore)
         attr_name: str
             name of the attribute to convert
         index: any, optional
             index to extract on the attribute sequence
-        flag_meanings: str
+        flag_meanings: list[Any] | None
             space separated list of flag name use to convert data
-        flag_values: list[int]
+        flag_values: list[int]| None
             list of value corresponding to flag meaning
         **kwargs: Any
             extra kwargs of open for wrapped store
@@ -299,19 +217,19 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         super().open(
             mode,
             chunk_sizes,
-            store_cls=store_cls,
+            reader_cls=reader_cls,
             attr_name=attr_name,
             index=index,
             **kwargs,
         )
-        self.flag_meanings = flag_meanings.split(" ")
+        self.flag_meanings = flag_meanings
         if flag_values is None:
             self.flag_values = []
         else:
             self.flag_values = flag_values
         return self
 
-    def __getitem__(self, key: str) -> DataArray:
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
 
         Parameters
@@ -337,11 +255,8 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         -------
         mapped list
         """
-        if self.flag_values is not None and self.flag_meanings is not None:
-            if all(isinstance(index, str) for index in data):
-                # Nominal case, reading global attributes from nc as strings and apply values
-                return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
-            # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
-            # Note: flag mappings start from 1
-            return [self.flag_meanings[index - 1] for index in data]
-        return []
+        """Convert flag meanings to stored flag values."""
+        if self.flag_values is None or self.flag_meanings is None:
+            raise ValueError("flag_values and flag_meanings must be defined")
+
+        return [self.flag_values[self.flag_meanings.index(value)] for value in data]

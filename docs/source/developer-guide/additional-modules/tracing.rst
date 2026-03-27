@@ -25,11 +25,7 @@ Let's import the necessary libraries:
 
     import os
     import os.path as osp
-    from eopf.store.datatree_safe import EODataTreeSafeStore
-    from eopf.store.datatree_store import EODataTreeStore
     from eopf.store.convert import convert
-    from eopf.common.constants import OpeningMode
-    from eopf.common.file_utils import AnyPath
     from eopf.tracing import single_thread_profiler
 
 single_thread_profiler

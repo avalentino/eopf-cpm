@@ -26,6 +26,7 @@ import json
 import logging
 import os
 from collections.abc import MutableMapping
+from pathlib import Path
 from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
 
 import toml
@@ -33,8 +34,11 @@ import yaml
 
 from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.functions_utils import expand_env_var_in_dict
-from eopf.common.type_utils import Singleton
-from eopf.exceptions.errors import InvalidConfigurationError, MissingConfigurationParameterError
+from eopf.common.types import Singleton
+from eopf.exceptions.errors import (
+    InvalidConfigurationError,
+    MissingConfigurationParameterError,
+)
 
 
 class ConfigFileType(enum.Enum):
@@ -87,7 +91,7 @@ class EOConfiguration(metaclass=Singleton):
     _reserved_parameters: list[str] = ["CONFIGURATION_FOLDER"]
 
     def __init__(self) -> None:
-        self._loader: dict[ConfigFileType, Callable[[str, str], None]] = {
+        self._loader: dict[ConfigFileType, Callable[[str | Path, str], None]] = {
             ConfigFileType.TOML: self._load_toml,
             ConfigFileType.INI: self._load_ini,
             ConfigFileType.JSON: self._load_json,
@@ -289,7 +293,7 @@ class EOConfiguration(metaclass=Singleton):
         """
         return {k for k in self._param_list_requested_optional if k.startswith(prefix)}
 
-    def load_secret_file(self, secret_file: str) -> None:
+    def load_secret_file(self, secret_file: str | Path) -> None:
         """
         Parse a secret JSON file and add these params to the SECRETS__ group or params
 
@@ -304,7 +308,7 @@ class EOConfiguration(metaclass=Singleton):
 
     def load_file(
         self,
-        config_file: str,
+        config_file: str | Path,
         file_config_type: Optional[ConfigFileType] = None,
         prefix: str = "",
     ) -> None:
@@ -312,7 +316,7 @@ class EOConfiguration(metaclass=Singleton):
 
         Parameters
         ----------
-        config_file: Union[str, Mapping[str, Any]]
+        config_file: Union[str, Path]
             path to config file that store settings
         file_config_type: ConfigFileType, optional
             type of the config file given if not provided will use extension to define format
@@ -336,7 +340,7 @@ class EOConfiguration(metaclass=Singleton):
                         found = True
                 if not found:
                     raise InvalidConfigurationError(f"No loader found for {config_file}")
-            self._param_file_list.add(config_file)
+            self._param_file_list.add(str(config_file))
         except Exception as e:
             raise InvalidConfigurationError(f"Error loading configuration file {config_file} : {e}") from e
         # Env always prevails
@@ -590,7 +594,7 @@ class EOConfiguration(metaclass=Singleton):
             if env_var.startswith(ENVIRON_PREFIX):
                 self[env_var[len(ENVIRON_PREFIX) :].lower()] = value
 
-    def _load_ini(self, filename: str, prefix: str = "") -> None:
+    def _load_ini(self, filename: str | Path, prefix: str = "") -> None:
         base_config_data = configparser.ConfigParser()
         base_config_data.read(filenames=[filename])
         self.load_dict(
@@ -598,17 +602,17 @@ class EOConfiguration(metaclass=Singleton):
             prefix,
         )
 
-    def _load_toml(self, filename: str, prefix: str = "") -> None:
+    def _load_toml(self, filename: str | Path, prefix: str = "") -> None:
         with open(filename, encoding="utf-8") as f:
             base_config_data = toml.load(f)
         self.load_dict(base_config_data, prefix)
 
-    def _load_json(self, filename: str, prefix: str = "") -> None:
+    def _load_json(self, filename: str | Path, prefix: str = "") -> None:
         with open(filename, encoding="utf-8") as f:
             base_config_data = json.load(f)
         self.load_dict(base_config_data, prefix)
 
-    def _load_yaml(self, filename: str, prefix: str = "") -> None:
+    def _load_yaml(self, filename: str | Path, prefix: str = "") -> None:
         with open(filename, encoding="utf-8") as f:
             base_config_data = yaml.safe_load(f)
         self.load_dict(base_config_data, prefix)

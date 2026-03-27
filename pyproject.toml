@@ -13,7 +13,7 @@ readme = "README.rst"
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: Implementation :: CPython",
     "Topic :: Scientific/Engineering",
     "Topic :: Software Development",
@@ -23,7 +23,6 @@ requires-python = "~=3.13.0"
 dependencies = [
     "setuptools >=78.1.1", # deps-sec
     "pydantic >=2, <3",
-    "numcodecs ==0.15.1", # asgard
     "Jinja2 >=3",
     "beautifulsoup4 >=4",
     "cloudpickle >=3",
@@ -35,9 +34,10 @@ dependencies = [
     "distributed >=2024",
     "dask-expr >= 2.0.0",
     "xarray >=2024",
-    "netcdf4 >=1, != 1.7.3, != 1.7.4", # huge issue with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
+    "netcdf4 >=1, < 1.7.3", # huge issue starting with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
     "numpy >=2, <2.4.0",
-    "zarr >=2, <3",
+    "zarr>=2.12.8,<4.0",
+    "blosc2",
     "fsspec >=2024",
     "lxml >=6",
     "cfgrib >= 0.9.15.1",
@@ -47,7 +47,7 @@ dependencies = [
     "rasterio >=1",
     "kerchunk >=0",
     "h5py >=3",
-    "s3fs >=2024",
+    "s3fs >=2025.10.0",
     "click >=8",
     "starlette[full] >=0.49.1",
     "fastapi >=0.103",
@@ -136,42 +136,42 @@ doc = [
     "breathe >=4, <5",
     "eopf[cluster-plugin]",
     "eopf[notebook]",
-    "jupyter-sphinx >=0, <1", # jupyter-sphinx 0.5.3 depends on sphinx >= 7
+    "jupyter-sphinx >=0", # jupyter-sphinx 0.5.3 depends on sphinx >= 7
     "jupytext >=1, <2",
     "linkify-it-py>=2, <3",
     "mdutils >=1, <2",
     "myst-nb >=1, <2",
     "nbsphinx >=0, <1",
     "numpydoc >=1, <2",
-    "sphinx >=6, <7",
-    "sphinx-autodoc-typehints >=1, <2", # sphinx-autodoc-typehints > 1.23.0 (1.24, 1.25 and 2.1) depends on sphinx >= 7.3.5
-    "sphinx-book-theme >=1, <2",
-    "sphinxcontrib-apidoc >=0, <1",
-    "sphinxcontrib-spelling >=8, <9",
-    "sphinxcontrib-plantuml >=0, <1",
-    "sphinxcontrib-mermaid >=1, <2",
-    "sphinx-copybutton >=0, <1",
-    "sphinx-inline-tabs >=2023, <2024",
-    "sphinx-panels >=0, <1",
-    "sphinx-togglebutton >=0, <1",
-    "sqlalchemy >= 2.0.0b1, <3",
-    "tomark >=0, <1",
-    "python-gitlab >=4, <5",
-    "rstcheck >=6, <7",
-    "rstcheck-core >=1, <2",
+    "sphinx >=7",
+    "sphinx-autodoc-typehints >=1", # sphinx-autodoc-typehints > 1.23.0 (1.24, 1.25 and 2.1) depends on sphinx >= 7.3.5
+    "sphinx-book-theme >=1",
+    "sphinxcontrib-apidoc >=0",
+    "sphinxcontrib-spelling >=8",
+    "sphinxcontrib-plantuml >=0",
+    "sphinxcontrib-mermaid >=1",
+    "sphinx-copybutton >=0",
+    "sphinx-inline-tabs >=2023",
+    "sphinx-panels >=0",
+    "sphinx-togglebutton >=0",
+    "sqlalchemy >= 2.0.0b1",
+    "tomark >=0",
+    "python-gitlab >=4",
+    "rstcheck >=6",
+    "rstcheck-core >=1",
 ]
 complexity = [
-    "xenon >=0, <1",
+    "xenon >=0",
 ]
 doc-cov = [
-    "docstr-coverage >=2, <3",
+    "docstr-coverage >=2",
 ]
 doc-check = [
-    "rstcheck == 6.2.5",
-    "rstcheck-core == 1.2.2",
+    "rstcheck",
+    "rstcheck-core",
 ]
 dev = [
-    "pre-commit >=3, <4",
+    "pre-commit >=3",
     "eopf[complexity,tests,doc-cov,doc-check]",
     "eopf[linter,typing,formatter]",
     "eopf[security,doc,notebook]",
@@ -191,8 +191,8 @@ convert = "eopf.cli.cli_convert:EOCLIConvert"
 model = "eopf.cli.cli_model:EOCLIModel"
 validate = "eopf.cli.cli_validate:EOCLIValidate"
 
-[project.entry-points."eopf.store.mapping_folder"]
-default = "eopf.store.mapping"
+[project.entry-points."eopf.io.mapping_folder"]
+default = "eopf.io.mapping"
 
 [tool.ruff]
 line-length = 120

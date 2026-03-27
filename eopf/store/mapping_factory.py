@@ -22,10 +22,8 @@ mapping factory pattern for EOSafeStore conversion
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from os.path import isabs
-from typing import Any, Callable, Optional, Type, TypeAlias, Union
-
-from lxml import etree
+from pathlib import Path
+from typing import Any, Optional, TypeAlias, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, check_for_substring, load_json_file, replace_text_in_json
@@ -35,9 +33,9 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     MappingRegistrationError,
     MissingArgumentError,
-    RecognitionFunctionNotDefinedError,
 )
 from eopf.logging import EOLogging
+from eopf.store.product_recognition import EOPFProductRecognitionFactory
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
@@ -56,189 +54,16 @@ EOConfiguration().register_requested_parameter(
 )
 
 
-@dataclass()
+@dataclass
 class MapDescription:
     """Class to define the description of a mapping"""
 
-    path: AnyPath
+    path: Path
     product_type: str
     processing_version: str
 
-    def __init__(self, path: AnyPath, product_type: str, processing_version: str):
-        self.path = path
-        self.product_type = product_type
-        self.processing_version = processing_version
-
-    def __eq__(self, other: Any) -> bool:
-        return other and self.path == other.path and self.processing_version == other.processing_version
-
-    def __ne__(self, other: Any) -> bool:
-        return not self.__eq__(other)
-
     def __hash__(self) -> int:
-        return hash((self.product_type, self.processing_version))
-
-
-class EOProductRecognition(ABC):
-    @abstractmethod
-    def guess_can_read(self, product_path: AnyPath) -> bool:
-        """
-        Function that should contain the code for a mapping to recognize a given input product.
-        """
-
-
-class EOPFAbstractProductRecognitionFactory(ABC):
-    """
-    Product version recognition abstract factory
-    """
-
-    @abstractmethod
-    def get_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
-        pass
-
-    @abstractmethod
-    def register_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
-        pass
-
-
-class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
-    """
-    Product recognition factory impl
-    """
-
-    function_uids: dict[str, Type[EOProductRecognition]] = {}
-
-    @classmethod
-    def register_recognition_function(
-        cls,
-        *args: Any,
-        **kwargs: Any,
-    ) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
-        def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
-            for mapping in args:
-                cls.function_uids[mapping] = wrapped
-            return wrapped
-
-        return inner_register
-
-    @classmethod
-    def get_recognition_function(
-        cls,
-        function_uid: Optional[str] = None,
-        **kwargs: Any,
-    ) -> Type[EOProductRecognition]:
-        if function_uid is not None:
-            if function_uid in cls.function_uids:
-                return cls.function_uids[function_uid]
-        raise RecognitionFunctionNotDefinedError(
-            f"Recognition function with uid : {function_uid} is not registered in the RecognitionFactory",
-        )
-
-
-@EOPFProductRecognitionFactory.register_recognition_function("regexp_recognition")
-class EORegexpProductRecognition(EOProductRecognition):
-    """
-    Example of a class with a product recognition function
-    """
-
-    def __init__(self) -> None:
-        pass
-
-    def guess_can_read(self, product_path: AnyPath) -> bool:
-        """
-        Example function that checks if the product name matches a filename pattern
-        """
-        filename_pattern = "S3._OL_1_ERR.*SEN3|S03OLCERR.*"
-        product_name = product_path.path.split("/")[-1]
-        return re.match(filename_pattern, product_name) is not None
-
-
-@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL1C_PSD15")
-class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
-    """
-    Product recognition function for S02MSIL1C PSD15
-    """
-
-    def __init__(self) -> None:
-        pass
-
-    def guess_can_read(self, product_path: AnyPath) -> bool:
-        """
-        Recognize L2A as defined by PSD 15
-        """
-        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
-        mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
-        if mtd_msil1c_path.exists():
-            with mtd_msil1c_path.open() as xml_fobj:
-                xml_str = xml_fobj.read()
-
-            tree = etree.fromstring(xml_str)
-            return "psd-15" in tree.tag
-        raise KeyError(f"Can not recognise product {product_path}")
-
-
-@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL1C_PSD14")
-class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
-    """
-    Product recognition function for S02MSIL1C PSD14
-    """
-
-    def guess_can_read(self, product_path: AnyPath) -> bool:
-        """
-        Recognize L2A as defined by PSD 14
-        """
-        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
-        mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
-        if mtd_msil1c_path.exists():
-            with mtd_msil1c_path.open() as xml_fobj:
-                xml_str = xml_fobj.read()
-
-            tree = etree.fromstring(xml_str)
-            return "psd-14" in tree.tag
-        raise KeyError(f"Can not recognise product {product_path}")
-
-
-@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD14")
-class EOS02MSIL2APSD14Recognition(EOProductRecognition):
-    """
-    Example of a class with a product recognition function
-    """
-
-    def guess_can_read(self, product_path: AnyPath) -> bool:
-        """
-        Recognize L2A as defined by PSD 14
-        """
-        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
-        mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
-        if mtd_msil2a_path.exists():
-            with mtd_msil2a_path.open() as xml_fobj:
-                xml_str = xml_fobj.read()
-
-            tree = etree.fromstring(xml_str)
-            return "psd-14" in tree.tag
-        raise KeyError(f"Can not recognise product {product_path}")
-
-
-@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD15")
-class EOS02MSIL2APSD15Recognition(EOProductRecognition):
-    """
-    Example of a class with a product recognition function
-    """
-
-    def guess_can_read(self, product_path: AnyPath) -> bool:
-        """
-        Recognize L2A as defined by PSD 15
-        """
-        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
-        mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
-        if mtd_msil2a_path.exists():
-            with mtd_msil2a_path.open() as xml_fobj:
-                xml_str = xml_fobj.read()
-
-            tree = etree.fromstring(xml_str)
-            return "psd-15" in tree.tag
-
-        raise KeyError(f"Can not recognise product {product_path}")
+        return hash((self.product_type, self.processing_version, self.path))
 
 
 class EOPFAbstractMappingFactory(ABC):
@@ -284,47 +109,47 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
     # Initialize the product recognition factory
     my_pr_factory = EOPFProductRecognitionFactory()
 
-    def __init__(self, mapping_path: Optional[Union[AnyPath, str]] = "default", **kwargs: Any) -> None:
+    def __init__(self, mapping_path: Optional[Union[Path, str]] = "default") -> None:
         """
         Initialization of mapping set from a folder
 
         Parameters
         ----------
-        mapping_path : Optional[Union[AnyPath, str]]
+        mapping_path : Optional[Union[Path, str]]
             path to the mapping folder/file
-        kwargs: Any
-            kwargs related to AnyPath
+
 
         """
         self._logger = EOLogging().get_logger("eopf.mapping_factory")
         self.mapping_set: set[MapDescription] = set()
         if mapping_path == "default":
             # use the default mappings
-            config_mapping_folder = EOConfiguration().get("mapping__folder")
-            if not isinstance(config_mapping_folder, str):
-                raise TypeError("The mapping__folder under config must be a string")
-            if isabs(config_mapping_folder):
-                path = AnyPath.cast(config_mapping_folder, kwargs=kwargs)
-            else:
+            mapping_folder = EOConfiguration().get("mapping__folder")
+            if mapping_folder is None:
+                raise MappingMissingError("mapping_folder EOOConfiguration is  not set")
+            config_mapping_folder = Path(str(mapping_folder))
+            if not config_mapping_folder.is_absolute():
                 # if the mapping_folder path is not absolute consider it as relative to EOPF-CPM
-                path = AnyPath(EOPF_CPM_PATH) / config_mapping_folder
+                path = Path(EOPF_CPM_PATH) / config_mapping_folder
+            else:
+                path = config_mapping_folder
         elif mapping_path is None:
             raise FileNotFoundError("The mapping folder can not be None")
         else:
             # use mappings under a dir provided by user
-            path = AnyPath.cast(mapping_path, kwargs=kwargs)
+            path = Path(mapping_path)
 
         if not path.exists():
             raise FileNotFoundError(f"The mapping folder {str(path)} does not exist")
         self.register_mapping(path)
 
-    def _register_dir(self, mapping_dir: AnyPath) -> None:
+    def _register_dir(self, mapping_dir: Path) -> None:
         """
         Register all mappings from a directory given by mapping_dir parameter
 
         Parameters
         ----------
-        mapping_dir : AnyPath
+        mapping_dir : Path
             path to the mapping folder
 
         Raises
@@ -333,10 +158,10 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         MappingMissingError
         MappingRegistrationError
         """
-        if not mapping_dir.isdir():
+        if not mapping_dir.is_dir():
             raise FileNotFoundError(f"Given mapping_dir is not a directory: {str(mapping_dir)}")
         try:
-            map_paths = mapping_dir.glob(MAPPING_FILE_PATTERN)
+            map_paths = list(mapping_dir.glob(MAPPING_FILE_PATTERN))
             if len(map_paths) == 0:
                 raise MappingRegistrationError(
                     f"No file inside the mapping_dir {str(mapping_dir)} "
@@ -348,13 +173,13 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         except Exception as err:
             raise MappingRegistrationError(f"{err}") from err
 
-    def _register_file(self, map_path: AnyPath) -> None:
+    def _register_file(self, map_path: Path) -> None:
         """
         Register a mapping given at location given by map_path
 
         Parameters
         ----------
-        map_path : AnyPath
+        map_path : Path
             path to the mapping
 
         Raises
@@ -363,7 +188,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         MappingRegistrationError
         MappingDefinitionError
         """
-        if not map_path.isfile():
+        if not map_path.is_file():
             raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
         try:
             json_data = load_json_file(map_path)
@@ -468,7 +293,6 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         self,
         mapping_content: MappingContentType,
         product_path: str | AnyPath,
-        *args: Any,
         **kwargs: Any,
     ) -> bool:
         """
@@ -500,19 +324,19 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         except Exception:
             return False
 
-    def register_mapping(self, path: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+    def register_mapping(self, path: str | Path, *args: Any, **kwargs: Any) -> None:
         """
         Method to register new mappings
 
         Parameters
         ----------
-        path : str | AnyPath
+        path : str | Path
             path to the mappings
         kwargs: Any
-            kwargs relative to AnyPath
+            kwargs relative to Path
         """
-        path = AnyPath.cast(path, kwargs=kwargs)
-        if path.isdir():
+        path = Path(path)
+        if path.is_dir():
             self._register_dir(path)
         else:
             # should be a file

@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from copy import deepcopy
+from pathlib import Path
 
 import dask
 import pytest
@@ -23,8 +24,11 @@ from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_container_validation import (
-    EOContainerModel, container_to_model, is_valid_container,
-    model_to_container, validate_container_against_model,
+    EOContainerModel,
+    container_to_model,
+    is_valid_container,
+    model_to_container,
+    validate_container_against_model,
 )
 from eopf.product.datatree_product_validation import (
     MANDATORY_GROUPS,
@@ -37,7 +41,6 @@ from eopf.product.datatree_validation import AttributeModel, ValidationMode
 @pytest.fixture
 def container() -> DataTree:
     product = DataTree(name="product_name")
-    product.cpm.product_kind = EOPRODUCT_CATEGORY
 
     for group in MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
@@ -112,6 +115,7 @@ def container() -> DataTree:
         ],
         "assets": {},
     }
+    product.cpm.product_kind = EOPRODUCT_CATEGORY
     container = DataTree(name="container_name")
     container.attrs = deepcopy(product.attrs)
 
@@ -161,7 +165,8 @@ def container_model() -> EOContainerModel:
             "other_metadata/truc": AttributeModel(),
             "other_metadata/eopf_category": AttributeModel(),
             "stac_discovery/properties/processing:software": AttributeModel(
-                required=False, dont_look_under=True,
+                required=False,
+                dont_look_under=True,
             ),
         },
         sub_products={
@@ -205,7 +210,8 @@ def container_model() -> EOContainerModel:
                         value_regex="eocontainer|eoproduct",
                     ),
                     "processing_history": AttributeModel(
-                        required=False, dont_look_under=True,
+                        required=False,
+                        dont_look_under=True,
                     ),
                     "stac_discovery/properties/processing:software": AttributeModel(
                         required=False,
@@ -281,8 +287,8 @@ def test_container_to_model(container):
 
 @pytest.mark.unit
 def test_model_to_json(container_model, OUTPUT_DIR):
-    json_path = AnyPath(OUTPUT_DIR) / "container_model.json"
-    with open(json_path.path, "w") as f:
+    json_path = Path(OUTPUT_DIR) / "container_model.json"
+    with open(json_path, "w") as f:
         f.write(container_model.model_dump_json(indent=4, exclude_unset=True))
     assert json_path.exists()
     data = load_json_file(json_path)
@@ -292,7 +298,7 @@ def test_model_to_json(container_model, OUTPUT_DIR):
 
 @pytest.mark.unit
 def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER):
-    json_path = AnyPath(EMBEDED_TEST_DATA_FOLDER) / "container_model_validation.json"
+    json_path = Path(EMBEDED_TEST_DATA_FOLDER) / "product" / "container_model_validation.json"
     data = load_json_file(json_path)
     loaded = EOContainerModel(**data)
     out_anoms = []

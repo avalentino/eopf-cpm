@@ -12,7 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from typing import Any
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
 from unittest import mock
 
 import pytest
@@ -23,7 +24,40 @@ from eopf.accessor import (
     FromAttributesToVariableAccessor,
 )
 from eopf.exceptions.errors import AccessorNotOpenError
-from tests.store.empty_test_store import EmptyTestStore
+from eopf.store.abstract import EOReader
+
+if TYPE_CHECKING:  # pragma: no cover
+    from xarray import DataTree
+
+
+class FakeReaderBis(EOReader):
+    EXTENSIONS = ".fakebis"
+
+    def open_datatree(
+        self,
+        filename_or_obj: str | Path | Any,
+        *,
+        chunks: Any = None,
+        cache: bool | None = None,
+        decode_cf: bool | None = None,
+        mask_and_scale: bool | dict[str, bool] | None = None,
+        decode_times: bool | Any | None = None,
+        decode_timedelta: bool | Any | None = None,
+        use_cftime: bool | None = None,
+        concat_characters: bool | None = None,
+        decode_coords: str | bool | None = None,
+        drop_variables: str | list[str] | None = None,
+        create_default_indexes: bool = True,
+        inline_array: bool = False,
+        chunked_array_type: str | None = None,
+        from_array_kwargs: dict[str, Any] | None = None,
+        backend_kwargs: dict[str, Any] | None = None,
+        **kwargs: Any,
+    ) -> "DataTree":
+        pass
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
 
 @pytest.mark.unit
@@ -31,27 +65,27 @@ from tests.store.empty_test_store import EmptyTestStore
     "store, kwargs",
     [
         (FromAttributesToVariableAccessor(""), {}),
-        (FromAttributesToFlagValueAccessor(""), {"flag_values": [1, 2, 3], "flag_meanings": "23 1 5"}),
+        (FromAttributesToFlagValueAccessor(""), {"flag_values": [1, 2, 3], "flag_meanings": [23, 1, 5]}),
     ],
 )
 @pytest.mark.parametrize("attrs, attr_name, index", [({"a": [23]}, "a", 0), ({"a": [23], "B": [1, 5, 23]}, "B", 1)])
 def test_fromattributestovar_accessor(
-        attrs: dict,
-        store: FromAttributesToVariableAccessor,
-        attr_name: str,
-        index: Any,
-        kwargs: dict,
+    attrs: dict,
+    store: FromAttributesToVariableAccessor,
+    attr_name: str,
+    index: Any,
+    kwargs: dict,
 ):
     with (
-        mock.patch.object(EmptyTestStore, "load", return_value=DataArray(attrs=attrs)),
-        mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
-        mock.patch.object(EmptyTestStore, "__len__", return_value=2),
+        mock.patch.object(FakeReaderBis, "open_datatree", return_value=DataArray(attrs=attrs)),
     ):
-        store.open(store_cls="tests.store.empty_test_store.EmptyTestStore", attr_name=attr_name, index=index, **kwargs)
-        assert store._extract_data("value"), [attrs[attr_name][index]]
-
-        assert len([i for i in store]) == len(store)
-        assert len([i for i in store]) == len([i for i in store.iter("")])
+        store.open(
+            reader_cls="tests.accessor.test_attribute_to_flag_var.FakeReaderBis",
+            attr_name=attr_name,
+            index=index,
+            **kwargs,
+        )
+        assert store.get_data("value"), [attrs[attr_name][index]]
 
     with pytest.raises(NotImplementedError):
         store.write_attrs("", {})
@@ -65,13 +99,7 @@ def test_fromattributestovar_accessor_errors():
     with pytest.raises(AccessorNotOpenError):
         store.close()
     with pytest.raises(AccessorNotOpenError):
-        store[""] = DataArray()
-    with pytest.raises(AccessorNotOpenError):
-        store.is_group("")
-    with pytest.raises(AccessorNotOpenError):
-        len(store)
-    with pytest.raises(AccessorNotOpenError):
-        _ = store["value"]
+        _ = store.get_data("value")
 
 
 @pytest.mark.unit
@@ -79,27 +107,27 @@ def test_fromattributestovar_accessor_errors():
     "store, kwargs",
     [
         (FromAttributesToVariableAccessor(""), {}),
-        (FromAttributesToFlagValueAccessor(""), {"flag_values": [1, 2, 3], "flag_meanings": "23 1 5"}),
+        (FromAttributesToFlagValueAccessor(""), {"flag_values": [1, 2, 3], "flag_meanings": [23, 1, 5]}),
     ],
 )
 @pytest.mark.parametrize("attrs, attr_name, index", [({"a": [23]}, "a", 0), ({"a": [23], "B": [1, 5, 23]}, "B", 1)])
 def test_fromattributestovarstore(
-        attrs: dict,
-        store: FromAttributesToVariableAccessor,
-        attr_name: str,
-        index: Any,
-        kwargs: dict,
+    attrs: dict,
+    store: FromAttributesToVariableAccessor,
+    attr_name: str,
+    index: Any,
+    kwargs: dict,
 ):
     with (
-        mock.patch.object(EmptyTestStore, "load", return_value=DataArray(attrs=attrs)),
-        mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
-        mock.patch.object(EmptyTestStore, "__len__", return_value=2),
+        mock.patch.object(FakeReaderBis, "open_datatree", return_value=DataArray(attrs=attrs)),
     ):
-        store.open(store_cls="tests.store.empty_test_store.EmptyTestStore", attr_name=attr_name, index=index, **kwargs)
+        store.open(
+            reader_cls="tests.accessor.test_attribute_to_flag_var.FakeReaderBis",
+            attr_name=attr_name,
+            index=index,
+            **kwargs,
+        )
         assert store._extract_data("value") == [attrs[attr_name][index]]
-
-        assert len([i for i in store]) == len(store)
-        assert len([i for i in store]) == len([i for i in store.iter("")])
 
     with pytest.raises(NotImplementedError):
         store.write_attrs("", {})

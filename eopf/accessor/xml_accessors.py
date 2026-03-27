@@ -23,7 +23,19 @@ XML accessors implementations
 import re
 from abc import ABC
 from datetime import datetime
-from typing import Any, Callable, Dict, Hashable, Iterator, List, MutableMapping, Optional, Sequence, Tuple, Union
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Hashable,
+    Iterator,
+    List,
+    MutableMapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Union,
+)
 from weakref import WeakValueDictionary
 
 import lxml
@@ -31,25 +43,33 @@ import lxml.etree
 import numpy as np
 import xarray as xr
 from jinja2 import Environment, FileSystemLoader
-from xarray import DataArray
+from xarray import DataArray, Dataset
 
-from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import Chunk
-from eopf.exceptions import MissingConfigurationParameterError, XmlManifestNetCDFError, XmlParsingError
+from eopf.common.types import Chunk
+from eopf.exceptions import (
+    MissingConfigurationParameterError,
+    XmlManifestNetCDFError,
+    XmlParsingError,
+)
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.misc_formatters import ToImageSize
-from eopf.formatting.xml_formatters import ToProcessingHistoryS01, ToProcessingHistoryS03, ToS02Adfs
+from eopf.formatting.xml_formatters import (
+    ToProcessingHistoryS01,
+    ToProcessingHistoryS03,
+    ToS02Adfs,
+)
 from eopf.logging.log import EOLogging
 
 
-class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):  # pragma: no cover
+class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):
     """Abstract XML Accessor"""
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -57,7 +77,7 @@ class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):  # pragma: no cover
         self._root: Optional[lxml.etree._ElementTree] = None
 
 
-class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):  # pragma: no cover
+class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):
     """Abstract XML Accessor with namespaces for XPath request"""
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -83,7 +103,7 @@ class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):  # pragma: no
         return xml_utils.get_xpath_results(self._root, _path, self._namespaces)
 
 
-class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):  # pragma: no cover
+class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):
     """Abstract XML Accessor with namespaces and common open method"""
 
     def open(
@@ -123,7 +143,7 @@ class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):  # 
         return self
 
 
-@EOAccessorFactory.register_accessor("xmlmultifiles")
+@EOAccessorRegistry.register_accessor("xmlmultifiles")
 class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
     """Store representation to access multiple XML files and convert their fields in N-dimensional variables
 
@@ -230,15 +250,20 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
             return lambda x: x.text
         raise NotImplementedError
 
-    def __getitem__(self, key: str) -> "DataArray":
-        return self.get_data(key, target_type=self._target_type)
-
-    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
+    def get_data(
+        self,
+        key: str,
+        target_type: dict[str, Any] | None = None,
+        source_order: list[str] | None = None,
+        **kwargs: Any,
+    ) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match
 
         Parameters
         ----------
+        source_order
+        target_type
         key: str
             String containing multiple xpath expressions separated by the '#' character.
             For each source file in self._root, all the xpath expressions are executed sequentially to create
@@ -250,8 +275,8 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
         DataArray
         """
 
-        self._target_type = kwargs.get("target_type", self._target_type)
-        self._source_order = kwargs.get("source_order", self._source_order)
+        self._target_type = target_type if target_type is not None else self._target_type
+        self._source_order = source_order if source_order is not None else self._source_order
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(
@@ -263,19 +288,8 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
             raise KeyError(f"No values found for {key} in {self.urls}")
         return DataArray(data=ndarray)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return False
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
-        if not nd_xml_elem:
-            return False
-        return True
-
-
-@EOAccessorFactory.register_accessor("xmlsinglefile")
+@EOAccessorRegistry.register_accessor("xmlsinglefile")
 class XMLSingleFileAccessor(EOReadOnlyAccessor):
     """
     Single XML file accessor
@@ -322,7 +336,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         # TODO add check
         return self
 
-    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
+    def get_data(self, key: str, target_type: dict[str, Any] | None = None, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variables if parameters value match.
         If both ``dimension_index`` and ``dimension_mask`` parameters are specified for the accessor,
@@ -338,7 +352,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
         ----------
         DataArray
         """
-        self._target_type = kwargs.get("target_type", self._target_type)
+        self._target_type = target_type if target_type is not None else self._target_type
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(
@@ -404,28 +418,14 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
         raise NotImplementedError
 
-    def __getitem__(self, key: str) -> "DataArray":
-        return self.get_data(key, target_type=self._target_type)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
-        if not nd_xml_elem:
-            return False
-        return True
-
-
-@EOAccessorFactory.register_accessor("xml_mean_incidence_angles_s02")
+@EOAccessorRegistry.register_accessor("xml_mean_incidence_angles_s02")
 class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     """
     Accessor use to extract mean incidence angles arrays from S02 metadata xml
     """
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -454,24 +454,14 @@ class XMLMeanIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             return DataArray(data=formatter.format(data))
         return DataArray(data=data)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return False
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return True
-
-
-@EOAccessorFactory.register_accessor("xml_mean_sun_angles_s02")
+@EOAccessorRegistry.register_accessor("xml_mean_sun_angles_s02")
 class XMLMeanSunAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     """
     Accessor use to extract mean sun angles arrays from S02 MTD_TL.xml
     """
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -495,24 +485,14 @@ class XMLMeanSunAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             return DataArray(data=formatter.format(data))
         return DataArray(data=data)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return False
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return True
-
-
-@EOAccessorFactory.register_accessor("xml_angle_names_s02")
+@EOAccessorRegistry.register_accessor("xml_angle_names_s02")
 class XMLAngleNamesAccessorS02(AbstractXMLCommonOpenAccessor):
     """
     Accessor use to extract angles's names arrays from S02 xml
     """
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -535,24 +515,14 @@ class XMLAngleNamesAccessorS02(AbstractXMLCommonOpenAccessor):
             return DataArray(data=formatter.format(data))
         return DataArray(data=data)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return False
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return True
-
-
-@EOAccessorFactory.register_accessor("xml_angles_s02")
+@EOAccessorRegistry.register_accessor("xml_angles_s02")
 class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     """
     Accessor use to extract sun angles arrays from S02 xml
     """
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -595,24 +565,14 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         return np.array(array)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return False
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return True
-
-
-@EOAccessorFactory.register_accessor("xml_incidence_angles_s02")
+@EOAccessorRegistry.register_accessor("xml_incidence_angles_s02")
 class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     """
     Accessor use to extract incidence angles arrays from S02 xml
     """
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -674,24 +634,14 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
 
         return np.array(array)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return False
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return True
-
-
-@EOAccessorFactory.register_accessor("xmlangles")
+@EOAccessorRegistry.register_accessor("xmlangles")
 class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
     """
     Accessor use to extract arrays from an xml file to an DataArray.
     """
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return the eo_variables containing the xml data at xpath
 
@@ -768,32 +718,8 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
             zs[row][detectors.index(column)] = data
         return xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()  # kept for test_xml_angles_accessor
-        _, _, xpath = EOFormatterFactory().get_formatter(path)
-        if xpath.endswith("Values_List"):
-            return False
 
-        nodes_matched = xml_utils.flatten_str_list(self.xpath(xpath))
-        if nodes_matched is not None:
-            return len(nodes_matched) == 1
-        return False
-
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()  # kept for test_xml_angles_accessor
-        _, _, xpath = EOFormatterFactory().get_formatter(path)
-        if not xpath.endswith("Values_List"):
-            return False
-
-        nodes_matched = xml_utils.flatten_str_list(self.xpath(xpath))
-        if nodes_matched is not None:
-            return len(nodes_matched) == 1
-        return False
-
-
-@EOAccessorFactory.register_accessor("xmltp")
+@EOAccessorRegistry.register_accessor("xmltp")
 class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
     """
     Specific XML accessor to access TiePoints data in xml
@@ -867,7 +793,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
             raise AttributeError("Invalid dimension")
         return xr.DataArray(data)
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """
         This method is used to return eo_variables filled with the tiepoints data
 
@@ -891,22 +817,8 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
 
         return DataArray(name=key, data=self._get_tie_points_data(key))
 
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        # xmlTP accessor only returns variables
-        return False
 
-    def is_variable(self, path: str) -> bool:
-        """
-        I guess if the len of the flatten values is 1 then it means it is a variable ('X','Y') etc
-        """
-        filtered: Optional[str] = xml_utils.flatten_str_list(self.xpath(path))
-        if filtered is not None:
-            return len(filtered) == 1
-        return False
-
-
-@EOAccessorFactory.register_accessor("xmlmetadata")
+@EOAccessorRegistry.register_accessor("xmlmetadata")
 class XMLManifestAccessor(EOAccessor):
     """
     Accessor to handle xml files to extract a list of xpath to corresponding eoproduct attribute.
@@ -1005,7 +917,7 @@ class XMLManifestAccessor(EOAccessor):
             self._pattern_writer.close()
         self._pattern_writer = None
 
-    def __getitem__(self, key: str) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
         """Getter for CF and OM_EOP attributes of the xml into EOProduct attributes
 
         Parameters
@@ -1265,7 +1177,7 @@ class XMLManifestAccessor(EOAccessor):
         try:
             ncs = EONetCDFAccessor(file_path)
             ncs.open()
-            var = ncs[list(ncs.iter("/"))[0]]
+            var = ncs.get_data("/")
             if isinstance(var, DataArray):
                 var_dims = var.dims
                 var_shp = var.shape
@@ -1349,16 +1261,8 @@ class XMLManifestAccessor(EOAccessor):
             except Exception as e:
                 raise XmlParsingError(f"Exception while computing xfdu dom: {e}") from e
 
-    def __setitem__(self, key: str, value: "DataArray") -> None:
+    def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         self.write_attrs(key, value.attrs)
-
-    def is_group(self, path: str) -> bool:
-        self.check_is_opened()
-        return True
-
-    def is_variable(self, path: str) -> bool:
-        self.check_is_opened()
-        return False
 
     def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         self.check_is_opened()

@@ -384,7 +384,7 @@ install-asgard:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - uv pip install --link-mode=copy .
-    - uv pip install --link-mode=copy asgard-eopf
+    -  uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc5"
     - uv pip check
 
 install-asgard-legacy:
@@ -398,11 +398,10 @@ install-asgard-legacy:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - uv pip install --link-mode=copy .
-    - uv pip install --link-mode=copy asgard-eopf
+    - uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc5"
     - uv pip install --link-mode=copy sxgeo --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - uv pip install --link-mode=copy asgard-legacy --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - uv pip install --link-mode=copy "asgard-legacy >= 2.0.0rc4" --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
     - uv pip check
-
 
 
 
@@ -685,7 +684,7 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.11
+      -Dsonar.python.version=3.13
       -Dsonar.python.pylint.reportPaths="pylint-report.txt"
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"

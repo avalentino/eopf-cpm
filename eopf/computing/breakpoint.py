@@ -279,11 +279,10 @@ def eopf_breakpoint_decorator(
 
     Examples
     --------
-    >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
-    >>> from eopf.product import EOGroup, EOProduct
+    >>> from xarray import DataArray    >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> @eopf_breakpoint_decorator("my_function", description="export foobar data", filename_prefix="foobar_")
-    ... def my_function(groups: list[EOGroup]) -> dict[str,EOProduct]:
-    ...    product = EOProduct("new_product")
+    ... def my_function(groups: list[DataArray]) -> dict[str,DataTree]:
+    ...    product = DataTree(name="new_product")
     ...    for group in groups:
     ...        product[group.name] = group
     ...    return {"out": product}

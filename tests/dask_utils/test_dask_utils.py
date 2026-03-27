@@ -21,7 +21,7 @@ import pytest
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
 from eopf.dask_utils.dask_helpers import (
-    FutureLike,
+    ImmediateFuture,
     cancel_futures,
     compute,
     get_distributed_client,
@@ -31,11 +31,6 @@ from eopf.dask_utils.dask_helpers import (
     wait_and_get_results,
 )
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
-from tests.data_retrieval import (
-    S3_OUTPUT_CONFIG_REAL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-)
 
 
 @pytest.fixture(scope="function")
@@ -118,8 +113,8 @@ def test_is_not_worker_reachable(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_is_worker_reachable_s3(EMBEDED_TEST_DATA_FOLDER):
-    path_obj = AnyPath(f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/", **S3_OUTPUT_CONFIG_REAL)
+def test_is_worker_reachable_s3(EMBEDED_TEST_DATA_FOLDER, s3_output_test_data, s3_output_config_real):
+    path_obj = AnyPath(f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/", **s3_output_config_real)
     assert is_worker_reachable(path_obj)
 
     with DaskContext(
@@ -135,8 +130,8 @@ def test_is_worker_reachable_s3(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_is_not_worker_reachable_s3(EMBEDED_TEST_DATA_FOLDER):
-    path_obj = AnyPath(f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/foobar", **S3_OUTPUT_CONFIG_REAL)
+def test_is_not_worker_reachable_s3(EMBEDED_TEST_DATA_FOLDER, s3_output_test_data, s3_output_config_real):
+    path_obj = AnyPath(f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/foobar", **s3_output_config_real)
     assert not is_worker_reachable(path_obj)
 
     with DaskContext(
@@ -175,7 +170,7 @@ def test_compute_without_client_returns_futurelike_list():
 
     assert isinstance(futures, list)
     assert len(futures) == 1
-    assert isinstance(futures[0], FutureLike)
+    assert isinstance(futures[0], ImmediateFuture)
 
     # NOTE: current implementation does dask.compute([x]) => ([result],)
     # so FutureLike.value is the *list* of results
@@ -184,7 +179,7 @@ def test_compute_without_client_returns_futurelike_list():
 
 @pytest.mark.unit
 def test_wait_and_get_results_without_client_keeps_order():
-    futures = [FutureLike("a"), FutureLike("b"), FutureLike("c")]
+    futures = [ImmediateFuture("a"), ImmediateFuture("b"), ImmediateFuture("c")]
     assert wait_and_get_results(futures) == ["a", "b", "c"]
 
 
@@ -222,9 +217,9 @@ def test_compute_with_client_returns_real_futures(distributed_context):
 
 @pytest.mark.unit
 def test_wait_and_get_results_mixed_futurelike_and_future_keeps_order(distributed_context):
-    f1 = FutureLike("local")
+    f1 = ImmediateFuture("local")
     f2 = distributed_context.client.submit(lambda: "remote")
-    f3 = FutureLike("local2")
+    f3 = ImmediateFuture("local2")
 
     res = wait_and_get_results([f1, f2, f3])
     assert res == ["local", "remote", "local2"]

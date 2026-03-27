@@ -155,16 +155,15 @@ These attributes will be added under the Attributes field of the concerned EOVar
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
-
+    from pathlib import Path
+    from eopf import open_datatree
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE04_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE04_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE04_S3B_OL_2_LFR_VARIANT02.SEN3")
-    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE04_S03OLCLFR") # create and return the EOProduct
+    product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE04_S3B_OL_2_LFR_VARIANT02.SEN3")
+    eop = open_datatree(product_path, engine="safe", mapping_manager=mm)
     eop
 
 .. note:: The "dtype" attribute is only necessary for the inverse conversion to legacy product, as the used data type for the new EOProduct is the actual type of the data.

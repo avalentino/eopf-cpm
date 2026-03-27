@@ -16,7 +16,7 @@ from typing import Optional
 
 import pytest
 
-from eopf.accessor.accessor_factory import EOAccessorFactory
+from eopf.accessor.accessor_factory import EOAccessorRegistry
 from eopf.exceptions import AccessorNotDefinedError
 
 
@@ -26,13 +26,13 @@ from eopf.exceptions import AccessorNotDefinedError
     [("truc.jp2", "jp2", {}), ("truc.jp2", None, {})],
 )
 def test_get_accessor(file: str, format: Optional[str], params: dict):
-    accessor = EOAccessorFactory.get_accessor_class(file, format)(file, **params)
+    accessor = EOAccessorRegistry.get_accessor_class(file, format)(file, **params)
     assert accessor is not None
 
 
 @pytest.mark.unit
 def test_list_accessors():
-    list_accessor = EOAccessorFactory.list_accessors()
+    list_accessor = EOAccessorRegistry.list_accessors()
     assert len(list_accessor) != 0
 
 
@@ -43,4 +43,4 @@ def test_list_accessors():
 )
 def test_accessor_factory_errors(file: str, format: Optional[str], params: dict):
     with pytest.raises(AccessorNotDefinedError):
-        EOAccessorFactory.get_accessor_class(file, format)(file, **params)
+        EOAccessorRegistry.get_accessor_class(file, format)(file, **params)

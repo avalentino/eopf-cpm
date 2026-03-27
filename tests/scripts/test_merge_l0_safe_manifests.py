@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 import pytest
 from defusedxml.ElementTree import fromstring
 
-from eopf.cli.merge_l0_safe_manifests import merge_manifests
+from eopf.store.mapping.merge_l0_safe_manifests import merge_manifests
 
 # HH Manifest (only differentiating elements change)
 MANIFEST_HH_XML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -166,17 +166,17 @@ class TestL0MergeIwManifests:
         general_xmldata_blocks = merged_root.findall(
             ".//metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData",
         )
-        assert (
-            len(general_xmldata_blocks) == 2
-        ), f"Expected 2 xmlData blocks for generalProductInformation, got {len(general_xmldata_blocks)}"
+        assert len(general_xmldata_blocks) == 2, (
+            f"Expected 2 xmlData blocks for generalProductInformation, got {len(general_xmldata_blocks)}"
+        )
 
         # 2. Verify there are 2 xmlData blocks in measurementQualityInformation
         quality_xmldata_blocks = merged_root.findall(
             ".//metadataObject[@ID='measurementQualityInformation']/metadataWrap/xmlData",
         )
-        assert (
-            len(quality_xmldata_blocks) == 2
-        ), f"Expected 2 xmlData blocks for measurementQualityInformation, got {len(quality_xmldata_blocks)}"
+        assert len(quality_xmldata_blocks) == 2, (
+            f"Expected 2 xmlData blocks for measurementQualityInformation, got {len(quality_xmldata_blocks)}"
+        )
 
         # 3. Verify each xmlData block contains its complete polarization
         polarizations_in_blocks = []

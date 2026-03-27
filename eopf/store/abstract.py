@@ -19,279 +19,114 @@ EOStore abstract classes
 
 """
 
-import enum
 from abc import ABC, abstractmethod
-from collections.abc import MutableMapping
-from types import TracebackType
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Sequence, Type
-
-from eopf.common.constants import OpeningMode
-from eopf.common.file_utils import AnyPath
-from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import EOStoreInvalidPathError
-from eopf.exceptions.warnings import AlreadyOpen
-from eopf.logging import EOLogging
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, ClassVar
 
 if TYPE_CHECKING:  # pragma: no cover
     from xarray import DataTree
 
 
-class StorageStatus(enum.Enum):
-    """Possible status of an EOProductStore"""
+class EOWriter(ABC):
+    EXTENSIONS: ClassVar[tuple[str, ...]] = ()
+    DEFAULT_EXTENSION: ClassVar[str | None] = None
+    ALLOWED_MODE: ClassVar[tuple[str, ...]] = ()
 
-    OPEN = "open"
-    CLOSE = "close"
-
-
-class EOAbstractDataTreeStore(ABC):
-    """Abstract store representation to access to a files on the given URL
-
-    Inherit from MutableMapping to indexes objects with there corresponding
-    path.
-
-    Parameters
-    ----------
-    url: str
-        path url or the target store
-
-    Attributes
-    ----------
-    url: str
-        url to the target store
-    """
-
-    URL_VALIDITY_DESCRIPTION = ""
-    PRODUCT_VALIDITY_DESCRIPTION = ""
-    EXTENSION = ""
-
-    sep: str = "/"
-    # attrs used for converting form zarr to safe
-    _reconversion_attrs: Any = None
-
-    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {})).make_absolute()
-        self._status = StorageStatus.CLOSE
-        self._mode: Optional[OpeningMode] = None
-        self._logger = EOLogging().get_logger("eopf.store.safe")
-        if not self.is_valid_url(self._url):
-            raise EOStoreInvalidPathError(
-                f"{str(self._url)} is no a valid filename for store {self.__class__.__name__}"
-                f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
-            )
-
-    def __del__(self) -> None:
-        self.close()
-
-    def __enter__(self) -> "EOAbstractDataTreeStore":
-        return self
-
-    def __exit__(
+    @abstractmethod
+    def write(
         self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
-    ) -> None:
-        self.close()
-
-    def __delitem__(self, key: str) -> None:  # pragma: no cover
-        raise NotImplementedError()
-
-    def __iter__(self) -> Iterator[str]:
-        return self.iter("")
-
-    def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAbstractDataTreeStore":
-        """Open the store in the given mode
+        dtree: "DataTree",
+        filename_or_obj: str | Path | Any,
+        **kwargs: Any,
+    ) -> Any:
+        """
 
         Parameters
         ----------
-        mode: str, optional
-            mode to open the store
-        **kwargs: Any
-            extra kwargs of open on library used
+        dtree
+        filename_or_obj
+        kwargs
         """
-        if self._status == StorageStatus.OPEN:
-            self._logger.warning(AlreadyOpen())
-        self._mode = mode
-        if not self.url.exists() and self._mode == "r":
-            raise StoreNotOpenError("Store can't be opened : url doesn't exists")
-        self._status = StorageStatus.OPEN
-
-        return self
-
-    def is_open(self) -> bool:
-        return self.status == StorageStatus.OPEN
-
-    def check_is_opened(self) -> None:
-        """
-        Check if the store is opened. Raises an exception if not.
-
-        Parameters
-        ----------
-
-        Raises
-        ------
-        StoreNotOpenError
-            Trying to use a store before opening it.
-
-        See Also
-        --------
-        """
-        if not self.is_open():
-            raise StoreNotOpenError("Store must be opened before accessing it")
-
-    @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "DataTree":
-        """
-        Load an entire hierarchy of EOObj.
-        Since all variables are dask lazy loaded elements this should be fast
-
-        """
-
-    @abstractmethod
-    def write(self, key: str, value: "DataTree", **kwargs: Dict[str, Any]) -> None:
-        """
-        Writes a Datatree/DataArray to disk
-
-        Parameters
-        ----------
-        key: str
-            group path inside the product
-        value: DataTree
-            DataTree to be written
-
-        Raises
-        -------
-
-        """
-
-    @abstractmethod
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
-        """Update attrs in the store
-
-        Parameters
-        ----------
-        group_path: str
-            path of the object to write attributes
-        attrs: MutableMapping[str, Any], optional
-            dict like representation of attributes to write
-
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
-        """
-        self.check_is_opened()
-
-    def close(self, cancel_flush: bool = False) -> None:
-        """
-        Close the store
-        cancel_flush: cancel any ongoing operations, used on case of crash on dask for example to cancel the futures
-        """
-        if hasattr(self, "_status"):
-            # errors might arise before the initialisation
-            # thus we need to check for the _status existence
-            self._status = StorageStatus.CLOSE
-
-    @property
-    def url(self) -> AnyPath:
-        return self._url
-
-    @property
-    def mode(self) -> Optional[OpeningMode]:
-        """
-        Get the opening mode
-        Returns
-        -------
-        The opening mode register_requested_parameter by the open call
-        """
-        return self._mode
+        ...
 
     @classmethod
-    @abstractmethod
-    def allowed_mode(cls) -> Sequence[OpeningMode]:
+    def guess_can_write(cls, filename_or_obj: str | Path | Any) -> bool:
         """
-        Get the list of allowed mode for opening
-        Returns
-        -------
-        Sequence[OpeningMode]
-        """
-
-    @abstractmethod
-    def iter(self, path: str) -> Iterator[str]:
-        """Iterate over the given path
+        Test if the filename looks compatible with this writer.
+        No existence check is performed.
 
         Parameters
         ----------
-        path: str
-            path to the object to iterate over
-
-        Returns
-        -------
-        Iterator[str]
-            An iterator of the paths inside the given path
-
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
-        """
-
-    def __len__(self) -> int:
-        return sum(1 for _ in self.__iter__())
-
-    @property
-    def status(self) -> StorageStatus:
-        """StorageStatus: give the current status (open or close) of this store"""
-        return self._status
-
-    @staticmethod
-    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
-        """The given file path is readable or not by this store
-
-        Parameters
-        ----------
-        storage_options
-        file_path: str
-            File path to check
+        filename_or_obj : path/obj to test
 
         Returns
         -------
         bool
         """
-        return False
+        if not cls.EXTENSIONS:
+            return False
 
-    @staticmethod
-    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        if not isinstance(filename_or_obj, (str, Path)):
+            return False
+
+        suffixes = "".join(Path(filename_or_obj).suffixes).lower()
+
+        return any(suffixes.endswith(ext) for ext in cls.EXTENSIONS)
+
+    @classmethod
+    def allowed_mode(cls) -> tuple[str, ...]:
+        return cls.ALLOWED_MODE
+
+    @classmethod
+    def get_default_extension(cls) -> str:
+        if cls.DEFAULT_EXTENSION is not None:
+            return cls.DEFAULT_EXTENSION
+        if cls.EXTENSIONS:
+            return cls.EXTENSIONS[0]
+        raise ValueError(f"No extension defined for {cls.__name__}")
+
+
+class EOReader(ABC):
+    EXTENSIONS: ClassVar[tuple[str, ...]] = ()
+
+    @abstractmethod
+    def open_datatree(
+        self,
+        filename_or_obj: str | Path | Any,
+        **kwargs: Any,
+    ) -> "DataTree":
         """
-        Test if the file_path exists
+        Open a DataTree .
 
         Parameters
         ----------
-        file_path : path to test
+        filename_or_obj
+            Path, URL, store, or file-like object to open.
 
-        Returns
-        -------
-        yes or not the path is a valid filename. Default all invalid
+        **kwargs
+            Additional keyword arguments forwarded unchanged to the selected backend.
 
+            Notes
+            -----
+            Accepted keyword arguments depend on the selected reader/backend.
+            Reader-specific defaults, validation, and interpretation are handled
+            by the underlying reader implementation, not by this interface.
         """
-        file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        return file_fspath.exists()
+        ...
 
+    @classmethod
+    def guess_can_open(cls, filename_or_obj: str | Path | Any) -> bool:
+        """
+        Test if this reader can likely open the given path.
+        No existence check is performed.
+        """
 
-class EOAbstractDataTreeReadOnlyStore(EOAbstractDataTreeStore, ABC):
-    """
-    Read only store
-    """
+        if not cls.EXTENSIONS:
+            return False
 
-    def __setitem__(self, k: str, v: "DataTree") -> None:
-        raise NotImplementedError()
+        if not isinstance(filename_or_obj, (str, Path)):
+            return False
 
-    def open(self, mode: OpeningMode = "r", **kwargs: Any) -> "EOAbstractDataTreeReadOnlyStore":
-        super().open(mode, **kwargs)
-        if self._mode != "r":
-            raise NotImplementedError("Read only product store")
+        suffixes = "".join(Path(filename_or_obj).suffixes).lower()
 
-        return self
-
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
-        raise NotImplementedError()
+        return any(suffixes.endswith(ext) for ext in cls.EXTENSIONS)

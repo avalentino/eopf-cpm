@@ -282,3 +282,12 @@ def test_get_product_id_error_case(fake_quality_datatree):
     new_prod.attrs.pop("stac_discovery")
     with pytest.raises(InvalidProductError):
         new_prod.cpm.product_id
+
+# ---------------------------------------------------------------------
+# writing
+# ---------------------------------------------------------------------
+@pytest.mark.unit
+def test_to_zarr(fake_quality_datatree, tmp_path):
+    output_path = tmp_path / "out.zarr"
+    fake_quality_datatree.cpm.to_zarr(output_path)
+    assert output_path.exists()

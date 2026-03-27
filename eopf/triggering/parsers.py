@@ -21,22 +21,21 @@ parsers for all
 """
 
 import importlib
-import os
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Optional, Type, Union
+from typing import Any, Dict, Optional, Union
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
-from eopf import AnyPath, OpeningMode
+from eopf.common.functions_utils import AllowedMultiplicity
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_cluster_type import get_enum_from_value
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
-from eopf.store import EOAbstractDataTreeStore
-from eopf.store.store_factory import EOStoreFactory
-from eopf.triggering.general_utils import parse_store_params
+from eopf.store.reader_dispatcher import assert_reader_available
+from eopf.store.writer_registry import EOWriterRegistry
+from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOBreakPointParserResult,
@@ -48,7 +47,6 @@ from eopf.triggering.interfaces import (
     PathType,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
-
 
 # Abstracts
 
@@ -63,18 +61,18 @@ class YamlAdapter:
 
 
 def build_dacite_config(section: type[YamlAdapter]) -> Config:
-    return Config(strict=False, type_hooks={section.TARGET_CLASS: section.hook, AnyPath: _load_anypath})
+    return Config(strict=False, type_hooks={section.TARGET_CLASS: section.hook, Path: _load_path})
 
 
-def _load_anypath(raw: str) -> AnyPath:
-    return AnyPath(os.path.expandvars(raw))
+def _load_path(raw: str) -> Path:
+    return Path(raw)
 
 
 def load_section(data: Dict[str, Any], section: type[Any]) -> Any:
     if issubclass(section, YamlAdapter):
         cfg = build_dacite_config(section)
     else:
-        cfg = Config(strict=False, type_hooks={AnyPath: _load_anypath})
+        cfg = Config(strict=False, type_hooks={Path: _load_path})
     try:
         return from_dict(
             data_class=section,
@@ -106,18 +104,18 @@ class BreakPointSection(YamlAdapter):
     @classmethod
     def hook(cls, raw: dict[str, Any]) -> EOBreakPointParserResult:
         raw_obj: BreakPointRaw = from_dict(BreakPointRaw, raw)
-        store_params = parse_store_params(raw_obj.store_params)
+        store_params = resolve_storage_options(raw_obj.store_params)
         return EOBreakPointParserResult(
             ids=raw_obj.ids,
             all=raw_obj.all,
-            folder=AnyPath(raw_obj.folder, **store_params["storage_options"]) if raw_obj.folder is not None else None,
-            store_params=store_params,
+            folder=raw_obj.folder,
+            storage_options=store_params,
         )
 
 
 @dataclass
 class ConfigFilesSection:
-    config: list[AnyPath] = field(default_factory=list)
+    config: list[Path] = field(default_factory=list)
 
 
 @dataclass
@@ -150,8 +148,8 @@ class DaskContextSection(YamlAdapter):
 
 
 @dataclass
-class EnvVarsSection:
-    dotenv: list[AnyPath] = field(default_factory=list)
+class DotEnvSection:
+    dotenv: list[Path] = field(default_factory=list)
 
 
 @dataclass
@@ -164,38 +162,6 @@ class GeneralConfigurationSection:
     general_configuration: dict[str, Any] = field(default_factory=dict)
 
 
-# --- utilities functions ---
-def get_store_driver_cls(
-    path: Optional[str] = None,
-    store_type: Optional[str] = None,
-    **kwargs: Any,
-) -> Type[EOAbstractDataTreeStore]:
-    """Instantiate an EOProductStore from the given inputs
-
-    Parameters
-    ----------
-    path: str
-        path to the corresponding product
-    store_type: str
-        key for the EOStoreFactory to retrieve the correct type of store
-
-    Returns
-    -------
-    Type[EOProductStore]
-
-    See Also
-    --------
-    eopf.product.store.EOProductStore
-    eopf.product.store.store_factory.EOStoreFactory
-    """
-    if store_type is not None:
-        return EOStoreFactory.get_product_store_by_format(store_type)
-    if path is not None:
-        fspath: AnyPath = AnyPath.cast(path, kwargs=kwargs)
-        return EOStoreFactory.get_product_store_by_file(fspath)
-    raise TriggeringConfigurationError("Either path or store_type requested")
-
-
 # --- RAW dataclasses ---
 
 
@@ -203,10 +169,10 @@ def get_store_driver_cls(
 class EOOutputRaw:
     id: str
     path: str
-    store_type: str
-    store_params: dict[str, Any] = field(default_factory=dict)
+    engine: str | None = None
+    writer_params: dict[str, Any] = field(default_factory=dict)
+    reopen_params: dict[str, Any] | None = None
     type: str = "filename"
-    opening_mode: OpeningMode = "w"
     apply_eoqc: bool = False
 
 
@@ -214,16 +180,18 @@ class EOOutputRaw:
 class EOInputRaw:
     id: str
     path: str
-    store_type: str
-    store_params: dict[str, Any] = field(default_factory=dict)
+    engine: str | None = None
+    reader_params: dict[str, Any] = field(default_factory=dict)
     type: str = "filename"
+    regex: str | None = None
+    multiplicity: AllowedMultiplicity | int | None = None
 
 
 @dataclass
 class EOADFRaw:
     id: str
     path: str
-    store_params: dict[str, Any] = field(default_factory=dict)
+    adf_params: dict[str, Any] = field(default_factory=dict)
 
 
 # --- Section classes ---
@@ -235,28 +203,30 @@ class EOOutputSection(YamlAdapter):
     @classmethod
     def hook(cls, raw: dict[str, Any]) -> EOOutputProductParserResult:
         raw_obj: EOOutputRaw = from_dict(EOOutputRaw, raw)
-        # Check if the store is valid
-        if raw_obj.store_type and not EOStoreFactory.check_product_store_available(raw_obj.store_type):
-            raise TriggeringConfigurationError(
-                f"{raw_obj.store_type} not recognized, should be one of "
-                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
-            )
 
-        store_params = parse_store_params(raw_obj.store_params)
-        store_class = EOStoreFactory.get_product_store_by_format(raw_obj.store_type)
-        opening_mode = raw_obj.opening_mode
+        writer_params = resolve_storage_options(raw_obj.writer_params)
+        reopen_params = resolve_storage_options(raw_obj.reopen_params) if raw_obj.reopen_params is not None else None
+        path_type = PathType(raw_obj.type)
+        if raw_obj.engine is not None:
+            writer_cls = EOWriterRegistry.get_by_name(raw_obj.engine)
+            if path_type is PathType.Filename:
+                if not writer_cls.guess_can_write(raw_obj.path):
+                    raise TriggeringConfigurationError(f"Engine {raw_obj.engine} is not able to write {raw_obj.path}")
+        elif path_type in (PathType.Regex, PathType.Folder):
+            raise TriggeringConfigurationError("engine param is mandatory in output desc type is regex or folder")
+        else:
+            writer_cls = EOWriterRegistry.get_by_target(raw_obj.path)
 
-        if opening_mode not in store_class.allowed_mode():
-            raise TriggeringConfigurationError(f"{opening_mode} not allowed by store {store_class.__name__}")
+        if "mode" in writer_params and writer_params["mode"] not in writer_cls.allowed_mode():
+            raise TriggeringConfigurationError(f"{writer_params['mode']} not allowed by store {writer_cls.__name__}")
 
         return EOOutputProductParserResult(
             id=raw_obj.id,
-            store_class=store_class,
-            path=AnyPath.cast(raw_obj.path, **store_params["storage_options"]),
-            type=PathType(raw_obj.type),
-            opening_mode=opening_mode,
-            store_type=raw_obj.store_type,
-            store_params=store_params,
+            path=raw_obj.path,
+            path_type=path_type,
+            engine=raw_obj.engine,
+            writer_params=writer_params,
+            reopen_params=reopen_params,
             apply_eoqc=raw_obj.apply_eoqc,
         )
 
@@ -269,22 +239,21 @@ class EOInputSection(YamlAdapter):
     @classmethod
     def hook(cls, raw: dict[str, Any]) -> EOInputProductParserResult:
         raw_obj: EOInputRaw = from_dict(EOInputRaw, raw)
-
-        if raw_obj.store_type and not EOStoreFactory.check_product_store_available(raw_obj.store_type):
-            raise TriggeringConfigurationError(
-                f"{raw_obj.store_type} not recognized, should be one of "
-                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
-            )
-        store_params = parse_store_params(raw_obj.store_params)
-        store_class = EOStoreFactory.get_product_store_by_format(raw_obj.store_type)
+        path_type = PathType(raw_obj.type)
+        if path_type == PathType.Filename:
+            assert_reader_available(raw_obj.path, raw_obj.engine)
+        else:
+            assert_reader_available(None, raw_obj.engine)
+        reader_params = resolve_storage_options(raw_obj.reader_params)
 
         return EOInputProductParserResult(
             id=raw_obj.id,
-            store_class=store_class,
-            path=AnyPath.cast(raw_obj.path, **store_params["storage_options"]),
-            type=PathType(raw_obj.type),
-            store_type=raw_obj.store_type,
-            store_params=store_params,
+            path=raw_obj.path,
+            path_type=path_type,
+            engine=raw_obj.engine,
+            reader_params=reader_params,
+            regex=raw_obj.regex,
+            multiplicity=raw_obj.multiplicity,
         )
 
 
@@ -296,11 +265,11 @@ class EOADFSection(YamlAdapter):
     @classmethod
     def hook(cls, raw: dict[str, Any]) -> EOADFStoreParserResult:
         raw_obj: EOADFRaw = from_dict(EOADFRaw, raw)
-        store_params = parse_store_params(raw_obj.store_params)
+        adf_params = resolve_storage_options(raw_obj.adf_params)
         return EOADFStoreParserResult(
             id=raw_obj.id,
-            path=raw_obj.path,  # Cast to AnyPath will be handled inside ADF directly
-            store_params=store_params,
+            path=raw_obj.path,
+            adf_params=adf_params,
         )
 
 
@@ -326,7 +295,7 @@ class EOIOSection(YamlAdapter):
 
 @dataclass
 class LoggingFilesSection:
-    logging: list[AnyPath] = field(default_factory=list)
+    logging: list[Path] = field(default_factory=list)
 
 
 @dataclass
@@ -336,7 +305,7 @@ class QualityControlSection:
 
 @dataclass
 class SecretSection:
-    secret: list[AnyPath] = field(default_factory=list)
+    secret: list[Path] = field(default_factory=list)
 
 
 @dataclass

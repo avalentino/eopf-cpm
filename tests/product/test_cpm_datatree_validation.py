@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from pathlib import Path
 
 import dask
 import dask.array as da
@@ -23,9 +24,15 @@ from eopf import EOLogging
 from eopf.common.constants import EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_product_validation import (
-    MANDATORY_GROUPS, EOProductModel, EOVariableModel, ValidationMode,
-    check_coherent_dimension_product, is_valid_product, model_to_product,
-    product_to_model, validate_product_against_model,
+    MANDATORY_GROUPS,
+    EOProductModel,
+    EOVariableModel,
+    ValidationMode,
+    check_coherent_dimension_product,
+    is_valid_product,
+    model_to_product,
+    product_to_model,
+    validate_product_against_model,
 )
 from eopf.product.datatree_validation import AttributeModel
 
@@ -382,7 +389,7 @@ def test_model_to_json(product_model, OUTPUT_DIR):
 
 @pytest.mark.unit
 def test_json_to_model(product, EMBEDED_TEST_DATA_FOLDER):
-    json_path = AnyPath(EMBEDED_TEST_DATA_FOLDER) / "model_validation.json"
+    json_path = Path(EMBEDED_TEST_DATA_FOLDER) / "product"/"model_validation.json"
     data = load_json_file(json_path)
     loaded = EOProductModel(**data)
     out_anoms = []

@@ -22,7 +22,7 @@ Dask computation tools
 import gc
 import time
 from asyncio import CancelledError
-from typing import Any, Optional
+from typing import Any, Optional, Callable
 
 import dask
 from dask.array import Array
@@ -54,59 +54,74 @@ EOConfiguration().register_requested_parameter(
     description="Default number of retries",
 )
 
+DoneCallback = Callable[[Any], Any]
 
-class FutureLike:
+
+class ImmediateFuture:
     """Simulates a Dask Future when no distributed client exists."""
 
-    def __init__(self, value: Any) -> None:
+    def __init__(self, value: Any = None, exc: BaseException | None = None) -> None:
         self.value = value
+        self._exc = exc
 
-    def result(self, timeout: Optional[int] = None) -> Any:
-        """Returns the computed result immediately."""
+    def result(self, timeout: float | None = None) -> Any:
+        if self._exc is not None:
+            raise self._exc
         return self.value
 
     def done(self) -> bool:
-        """A FakeFuture is always 'done' since it's computed synchronously."""
         return True
 
     def cancel(self) -> bool:
-        """Mimic cancel method (does nothing here)."""
         return False
 
-    def exception(self) -> None:
-        """No exception handling needed for immediate computation."""
-        return None
+    def exception(self, timeout: float | None = None) -> BaseException | None:
+        return self._exc
+
+    def add_done_callback(self, fn: DoneCallback) -> None:
+        fn(self)
 
     def __repr__(self) -> str:
-        return f"FutureLike({self.value})"
+        if self._exc is not None:
+            return f"FutureLike(error={self._exc!r})"
+        return f"FutureLike({self.value!r})"
 
 
-def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future[Any]]:
+def compute(
+    collection: Any,
+    *,
+    priority: int = 0,
+    retries: int | None = None,
+    **kwargs: Any,
+) -> list[ImmediateFuture | Future[Any]]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
-    Otherwise, it falls back to dask.compute and provides FutureLike object mimicking the future api
+    Otherwise, it falls back to dask.compute and provides Future-like objects.
     """
-    # Check if a Dask client is already instantiated
     logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
-    collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
+    items = collection if isinstance(collection, (list, tuple)) else [collection]
     client = get_distributed_client()
-    priority = kwargs.pop("priority", 0)
+
+    if retries is None:
+        retries = EOConfiguration()["dask_utils__retries"]
+
     if client is None:
-        logger.debug("Computing without client ")
-        return [FutureLike(v) for v in dask.compute(collection, **kwargs)]
+        logger.debug("Computing without client")
+        return [ImmediateFuture(v) for v in dask.compute(items, **kwargs)]
+
     logger.debug(f"Computing using client {id(client)}")
-    logger.debug(f"Sending {collection} to the client with priority {priority}")
+    logger.debug(f"Sending {items} to the client with priority {priority}")
     return client.compute(
-        collection,
+        items,
         priority=priority,
-        retries=kwargs.pop("retries", EOConfiguration()["dask_utils__retries"]),
+        retries=retries,
         **kwargs,
     )
 
 
 def wait_and_get_results(
-    futures: list[FutureLike | Future[Any]],
+    futures: list[ImmediateFuture | Future[Any]],
     cancel_at_first_error: Optional[bool] = True,
     **kwargs: Any,
 ) -> list[Any]:
@@ -122,7 +137,7 @@ def wait_and_get_results(
     )  # Store index-future mapping to return the results in the same order as input
     results = [None] * len(futures)  # Pre-allocate results list
     real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
-    fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
+    fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, ImmediateFuture)}
     # No real found
     if len(real_futures) != 0:
         client = get_distributed_client()
@@ -190,7 +205,7 @@ def _wait_and_get_results_dask(
 
 
 def cancel_futures(
-    futures: list[FutureLike | Future[Any]],
+    futures: list[ImmediateFuture | Future[Any]],
     **kwargs: Any,
 ) -> None:
     """

@@ -24,11 +24,6 @@ from eopf.computing.breakpoint import (
     get_breakpoints_config,
 )
 from eopf.product.conveniences import init_datatree
-from tests.data_retrieval import (
-    S3_OUTPUT_CONFIG_REAL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-)
 
 
 def real_func(*args, **kwargs):
@@ -50,8 +45,9 @@ def breakpoints_dir(OUTPUT_DIR):
 
 
 @pytest.fixture
-def breakpoints_dir_s3():
-    return f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/breakpoints"
+def breakpoints_dir_s3(s3_output_test_data):
+    protocol, base_path = s3_output_test_data
+    return f"{protocol}://{base_path}/breakpoints"
 
 
 @pytest.fixture
@@ -87,15 +83,13 @@ def test_breakpoint_on_func_all(setup_breakpoint_configuration_all, breakpoints_
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_breakpoint_on_func_all_s3(
-    setup_breakpoint_configuration_all, breakpoints_dir_s3,
-):
+def test_breakpoint_on_func_all_s3(setup_breakpoint_configuration_all, breakpoints_dir_s3, s3_output_config_real):
     print(breakpoints_dir_s3)
     EOConfiguration()["breakpoints__folder"] = breakpoints_dir_s3
-    EOConfiguration()["breakpoints__storage_options"] = S3_OUTPUT_CONFIG_REAL
+    EOConfiguration()["breakpoints__storage_options"] = s3_output_config_real
     wrapper = eopf_breakpoint_decorator(identifier="test")(real_func)
     wrapper()
-    brk_result = AnyPath.cast(breakpoints_dir_s3, **S3_OUTPUT_CONFIG_REAL).ls()
+    brk_result = AnyPath.cast(breakpoints_dir_s3, **s3_output_config_real).ls()
     assert len(brk_result) > 0
     for f in brk_result:
         f.rm(recursive=True)

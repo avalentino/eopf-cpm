@@ -27,9 +27,9 @@ from eopf.exceptions import AccessorNotDefinedError
 from eopf.logging.log import EOLogging
 
 
-class EOAccessorFactory:
+class EOAccessorRegistry:
     """
-    The EOAccessorFactory implementation
+    The EOAccessorRegistry implementation
 
     """
 

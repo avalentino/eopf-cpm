@@ -17,7 +17,7 @@ Firstly, import the necessary libraries:
     import os
     from pathlib import Path
     from eopf.config import EOConfiguration
-    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from eopf import open_datatree
     from eopf.common.constants import OpeningMode
     from xarray import DataTree, DataArray
 
@@ -37,27 +37,31 @@ Firstly, import the necessary libraries:
 Presented below are the main uses of an DataTree:
 
 
-Open an external product
+Open a product
 ------------------------
 
 An external product is a product that is not in DataTree format. For example it can be a SAFE product
-(e.g. S2 MSI L1C SAFE product). To open an external product, one needs to use a store object that is used to extract data from
-the product and create an DataTree with these data. For now, the store has to be manually selected and only
-:py:class:`~eopf.store.safe.EODataTreeSafeStore` is available for external SAFE products.
+(e.g. S2 MSI L1C SAFE product). There should be no need to know the underlying reader able to read it as it will be selected
+automatically by the eopf open_datatree function. You can still force the engine used by setting the `engine` parameters.
 
-| **External product opening**
+| **Product opening**
 
 .. code-block::
 
+    from  eopf import open_datatree
+    from eopf.store.reader_registry.EOReaderRegistry
+    # List available readers:
+    print(f"Available readers: {EOReaderRegistry.available()}")
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
-    eoproduct_l1c = EODataTreeSafeStore( url=input_product).open().load("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837")
+    eoproduct_l1c = open_datatree(input_product)
     eoproduct_l1c
 
 
 Open an DataTree
 ------------------
-The use of the :py:meth:`~eopf.store.DataTreeStore.open` function from DataTreeStore enables to load DataTrees.
+
+Same thing here:
 
 .. code-block::
 
@@ -68,7 +72,7 @@ The use of the :py:meth:`~eopf.store.DataTreeStore.open` function from DataTreeS
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
     # Open the SAFE product
-    input_product = EODataTreeSafeStore(url=path_to_product).open(mode="r").load(input_product_id)
+    input_product = open_datatree(path_to_product)
     input_product
 
 
@@ -271,13 +275,10 @@ One can also retrieve the processing history in the attributes of the SAFE produ
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
 
-    with EODataTreeSafeStore(url=path_to_safe).open(
-        mode="r"
-    ) as st:
-        new_eoproduct = st.load('S3B_OL_2_LFR_product')
-        print(str(new_eoproduct.attrs['processing_history'])[:128] + "...")
+    new_eoproduct = open_datatree(path_to_safe)
+    print(str(new_eoproduct.attrs['processing_history'])[:128] + "...")
 
-Writing an DataTree
+Writing a DataTree
 --------------------
 One can write an DataTree in Zarr, NetCDF, CoG or in the SAFE legacy format. However there are some limitations :
 
@@ -295,7 +296,7 @@ One can write an DataTree in Zarr, NetCDF, CoG or in the SAFE legacy format. How
 
 |br| **DataTree writing**
 
-eopf-cpm provides the writing of an DataTree on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
+eopf-cpm provides the writing of an DataTree on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated engine
 (``EONetCDFStore``, ``EOCoGStore``,...). When an DataTree is written on disk storage, it is compressed in a certain way in order to
 limit the amount of memory consumed (the compression can be different according to the chosen format for writing the data).
 

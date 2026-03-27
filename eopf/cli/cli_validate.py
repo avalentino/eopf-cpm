@@ -25,13 +25,11 @@ from typing import Any, Optional
 import click
 from xarray import DataTree
 
-from eopf import __version__
+from eopf import __version__, open_datatree
 from eopf.cli.cli import EOPFPluginCommandCLI
-from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.logging import EOLogging
 from eopf.product.datatree_validation import ValidationMode, is_valid
-from eopf.store.store_factory import EOStoreFactory
 
 
 class EOCLIValidate(EOPFPluginCommandCLI):
@@ -84,15 +82,9 @@ class EOCLIValidate(EOPFPluginCommandCLI):
             validation_mode = ValidationMode.FULL
 
         logger.info(f"Using mode : {validation_mode}")
-        source_fspath: AnyPath = AnyPath.cast(url=source_path)
 
         # determine the source store
-        source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
-        # load the EOProduct from source_path
-        source_store = source_store_class(source_fspath.path)
-        source_store.open()
-        eop: DataTree = source_store.load()
-        source_store.close()
+        eop: DataTree = open_datatree(filename_or_obj=source_path)
 
         logger.info(f"EO {eop.name} successfully loaded, starting to validate")
 

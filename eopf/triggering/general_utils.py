@@ -26,7 +26,7 @@ from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.config.config import EOConfiguration
 
 
-def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
+def resolve_storage_options(store_params: dict[str, Any]) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
     s3_alias = store_params.pop("s3_secret_alias", None)
     storage_options: Optional[dict[str, Any]] = store_params.pop("storage_options", None)
@@ -34,8 +34,5 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
         store_params["storage_options"] = format_s3_cloud_config(EOConfiguration().secrets(s3_alias))
     elif storage_options is not None:
         store_params["storage_options"] = format_s3_cloud_config(expand_env_var_in_dict(storage_options))
-    else:
-        # nothing provided
-        store_params["storage_options"] = {}
 
     return store_params

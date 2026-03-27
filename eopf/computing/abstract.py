@@ -23,19 +23,18 @@ import inspect
 import os.path
 import warnings
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, List, Mapping, Optional, Type, TypeAlias
+from typing import Any, List, Mapping, Optional, Type
 
 from xarray.core.datatree import DataTree
 
 import eopf
 from eopf import EOConfiguration
 from eopf.common import date_utils, file_utils
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import camel_to_snake
+from eopf.computing.types import MappingAuxiliary, MappingDataType, is_iterable
 from eopf.computing.validation import (
-    EOProcessingModel,
     get_mandatory_adf_list,
     get_mandatory_input_list,
     get_provided_output_list,
@@ -43,65 +42,16 @@ from eopf.computing.validation import (
     validate_output_models,
     validate_run_parameters,
 )
+from eopf.computing.validation_model import EOProcessingModel
 from eopf.exceptions.errors import EOComputeBadConfigurationError
 from eopf.product import history_utils
 from eopf.product.datatree_validation import ValidationMode
-
-DataType: TypeAlias = DataTree
-MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
 
 EOConfiguration().register_requested_parameter(
     "processing_facility",
     param_is_optional=True,
     description="Processing facility to put in history",
 )
-
-
-@dataclass(slots=True)
-class AuxiliaryDataFile:
-    """
-    AuxiliaryDataFile
-
-    dataclass holding an ADF definition
-
-    """
-
-    name: str
-    _path: AnyPath
-    store_params: Optional[dict[str, Any]] = None
-    # Data pointer to store opened data or whatever you wants
-    data_ptr: Any = None
-
-    def __init__(
-        self,
-        name: str,
-        path: str | AnyPath,
-        store_params: Optional[dict[str, Any]] = None,
-        data_ptr: Any = None,
-    ) -> None:
-        self.name = name
-        self.store_params = store_params
-        storage_options = store_params.get("storage_options", {}) if store_params is not None else {}
-        # Force Anypath, if path is already Anypath does nothing
-        self._path = AnyPath.cast(path, **storage_options)
-        self.data_ptr = data_ptr
-
-    @property
-    def path(self) -> AnyPath:
-        return self._path
-
-    def __repr__(self) -> str:
-        """
-        string repr
-        Returns
-        -------
-
-        """
-        return f"ADF {self.name} : {self.path} : {self.data_ptr}"
-
-
-ADF: TypeAlias = AuxiliaryDataFile
-MappingAuxiliary: TypeAlias = Mapping[str, AuxiliaryDataFile]
 
 
 class EOProcessingBase(ABC):
@@ -147,7 +97,7 @@ class EOProcessingStep(EOProcessingBase):
         super().__init__(identifier)
 
     @abstractmethod
-    def apply(self, *inputs: Any, **kwargs: Any) -> Any:  # pragma: no cover
+    def apply(self, *inputs: Any, **kwargs: Any) -> Any:
         """Abstract method that is applied for one block of the inputs.
 
         It creates a new array from arrays, can be any accepted type by map_block function from Dask.
@@ -166,10 +116,10 @@ class EOProcessingStep(EOProcessingBase):
 
 
 def _load_processing_model(cls: Type[Any], processor_name: str, processor_version: str) -> EOProcessingModel:
-    if not processor_name and not processor_version:
+    if not processor_name or not processor_version:
         raise ValueError("PROCESSOR_NAME and PROCESSOR_VERSION can't be empty")
 
-    model_file_path = AnyPath(
+    model_file_path = Path(
         os.path.join(
             Path(inspect.getfile(cls)).parent,
             "models",
@@ -180,7 +130,7 @@ def _load_processing_model(cls: Type[Any], processor_name: str, processor_versio
         ),
     )
 
-    if model_file_path.exists():
+    if model_file_path.is_file():
         data = load_json_file(model_file_path)
         return EOProcessingModel(**data)
 
@@ -270,7 +220,7 @@ class EOProcessingUnit(EOProcessingBase):
         Dictionary describing the tasktable
         """
         mode = regularize_mode(cls.processing_model(), mode)
-        tasktable_file_path = AnyPath(
+        tasktable_file_path = Path(
             os.path.join(
                 Path(inspect.getfile(cls)).parent,
                 "tasktables",
@@ -302,15 +252,15 @@ class EOProcessingUnit(EOProcessingBase):
             return
         except OSError:
             return
-        conf_file_path = AnyPath(
+        conf_file_path = Path(
             os.path.join(
                 Path(source_file_path).parent,
                 "config",
                 camel_to_snake(cls.PROCESSOR_NAME) + ("_" if len(cls.PROCESSOR_NAME) != 0 else "") + mode + ".toml",
             ),
         )
-        if conf_file_path.exists() and conf_file_path.islocal():
-            EOConfiguration().load_file(conf_file_path.path)
+        if conf_file_path.is_file():
+            EOConfiguration().load_file(conf_file_path)
 
     @classmethod
     def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
@@ -384,7 +334,7 @@ class EOProcessingUnit(EOProcessingBase):
         adfs: Optional[MappingAuxiliary] = None,
         mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> MappingDataType:  # pragma: no cover
+    ) -> MappingDataType:
         """
         Abstract method to provide an interface for algorithm implementation
 
@@ -424,7 +374,7 @@ class EOProcessingUnit(EOProcessingBase):
             all the ADFs needed to process
         mode: mode to select
         validation_mode: AllowedValidationMode
-            Mode to validate see eo_product_validation
+            Mode to validate the output product see eo_product_validation
 
         **kwargs: any
             any needed kwargs
@@ -437,7 +387,15 @@ class EOProcessingUnit(EOProcessingBase):
         # verify that the parameters are valid to run
         processing_model = self.processing_model()
         if processing_model is not None:
-            validate_run_parameters(processing_model, inputs, mode, adfs, **kwargs, validate_model=True)
+            _ = validate_run_parameters(
+                processing_model,
+                inputs,
+                mode,
+                adfs,
+                **kwargs,
+                validate_product_model=True,
+                raises=True,
+            )
 
         if adfs is not None:
             result_products = self.run(inputs, adfs, mode=mode, **kwargs)
@@ -445,8 +403,15 @@ class EOProcessingUnit(EOProcessingBase):
             result_products = self.run(inputs, mode=mode, **kwargs)
         self._add_history_event(inputs=inputs, outputs=result_products, adfs=adfs, mode=mode, **kwargs)
         if processing_model is not None:
-            validate_output_models(processing_model, result_products, mode, validate_model=True)
-        self._validate_products(result_products, validation_mode)
+            _ = validate_output_models(
+                processing_model,
+                result_products,
+                mode,
+                validate_product_model=True,
+                raises=True,
+            )
+        if validation_mode != ValidationMode.NONE:
+            self._validate_products(result_products, validation_mode)
         return result_products
 
     def _add_history_event(
@@ -473,10 +438,10 @@ class EOProcessingUnit(EOProcessingBase):
                 adf_list.append(adf.name)
 
         # build input list
-        input_list = build_id_list(inputs)
+        input_list = _build_id_list(inputs)
 
         # build output list
-        output_list = build_id_list(outputs)
+        output_list = _build_id_list(outputs)
 
         new_history_entry = {
             "processor": self.PROCESSOR_NAME,
@@ -512,13 +477,15 @@ class EOProcessingUnit(EOProcessingBase):
         """
         for output_ptr in outputs.values():
             # output_ptr is a list of products
-            if isinstance(output_ptr, Iterable) and not isinstance(output_ptr, DataTree):
+            if is_iterable(output_ptr):
                 for sub_output in output_ptr:
+                    if not isinstance(sub_output, DataTree):
+                        raise ValueError("Can't handle history for non DataTree types")
                     history_utils.extend_history(sub_output, new_history_entry, self.PROCESSOR_LEVEL)
             elif isinstance(output_ptr, DataTree):
                 history_utils.extend_history(output_ptr, new_history_entry, self.PROCESSOR_LEVEL)
             else:
-                raise ValueError("Can't handle history for non EOProduct/EOContainer types")
+                raise ValueError("Can't handle history for non DataTree types")
 
     def _validate_products(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
         """Verify that the given product is valid.
@@ -529,17 +496,17 @@ class EOProcessingUnit(EOProcessingBase):
         --------
         eopf.product.EOProduct.validate
         """
-        for p in products.items():
+        for p in products.values():
             # input is a list of productss
-            if isinstance(p, Iterable) and not isinstance(p, DataTree):
+            if is_iterable(p):
                 for pp in p:
                     if isinstance(pp, DataTree):
                         pp.cpm.validate(validation_mode)
-            elif isinstance(p[1], DataTree):
-                p[1].cpm.validate(validation_mode)
+            elif isinstance(p, DataTree):
+                p.cpm.validate(validation_mode)
 
 
-def build_id_list(mapping_data: MappingDataType) -> List[str]:
+def _build_id_list(mapping_data: MappingDataType) -> List[str]:
     """
     Extract the list of ids of the given MappingDataType,
     Goes through the iterables also
@@ -555,7 +522,7 @@ def build_id_list(mapping_data: MappingDataType) -> List[str]:
     id_list = []
     for input_ptr in mapping_data.values():
         # input_ptr is a list of products
-        if isinstance(input_ptr, Iterable) and not isinstance(input_ptr, DataTree):
+        if is_iterable(input_ptr):
             for sub_input in input_ptr:
                 if isinstance(sub_input, DataTree):
                     id_list.append(sub_input.attrs["stac_discovery"]["id"])

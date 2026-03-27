@@ -12,24 +12,24 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""
-dtree_utils.py
+import pytest
+from pytest_lazyfixture import lazy_fixture
 
-datatree utils
-
-"""
-
-from xarray import DataArray
-
-# since the __getitem__ of stores can not return None
-# one can use the NONE_EOV
-NONE_Array: DataArray = DataArray(name="None")
+from eopf.store.safe_reader import EODataTreeSafeReader
 
 
-def is_None_Array(ar: DataArray) -> bool:
-    """DataArray used as replacement for None"""
-    return ar.name == "None"
-
-
-def is_attrs_only(da: DataArray) -> bool:
-    return da.equals(DataArray(attrs=da.attrs))
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product_path, product_type",
+    [
+        (
+            lazy_fixture("S2_MSIL2A"),
+            "S02MSIL2A",
+        ),
+    ],
+)
+def test_safe_read(product_path, product_type):
+    store = EODataTreeSafeReader().open_datatree(filename_or_obj=product_path)
+    product = store.load()
+    print(product)
+    assert product is not None

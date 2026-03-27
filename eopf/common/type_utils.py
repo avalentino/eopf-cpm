@@ -23,16 +23,124 @@ Numpy etc
 """
 
 import datetime
-from typing import Any, Callable, Literal, Mapping, Optional, Sequence, Union
+from typing import Any, Callable, Optional, Sequence, Literal
 
 import numpy as np
 from xarray.namedarray.utils import module_available
 
 from eopf.common import date_utils
+from eopf.common.types import ZarrFormat
 
 
 def zarr_v3() -> bool:
     return module_available("zarr", minversion="3")
+
+
+def installed_zarr_format() -> int:
+    return 3 if zarr_v3() else 2
+
+
+def zarr_mode_check(zarr_format: ZarrFormat) -> None:
+    if zarr_format == 3 and not zarr_v3():
+        raise RuntimeError("Can't use zarr v3 if python-zarr v3 is not installed")
+
+
+def ensure_blosc2_available() -> None:
+    try:
+        import blosc2  # noqa: F401
+    except ImportError as e:
+        raise RuntimeError(
+            "Blosc codec for Zarr v3 requires the 'blosc2' package. Install it with: pip install blosc2",
+        ) from e
+
+
+BloscCnameLiteral = Literal["blosclz", "lz4", "lz4hc", "snappy", "zlib", "zstd"]
+
+
+def get_blosc_codec(
+    *,
+    zarr_format: ZarrFormat,
+    cname: BloscCnameLiteral = "zstd",
+    clevel: int = 5,
+    shuffle: int = 1,
+    blocksize: int | None = None,
+) -> Any:
+    """
+    Return the correct Blosc codec depending on the target Zarr format.
+
+    Parameters
+    ----------
+    blocksize: codec blocksize, None -> auto
+    zarr_format : ZarrFormat
+        2 or 3, the Zarr format to write
+    cname : str
+        Compression algorithm name (zstd, lz4, etc.)
+    clevel : int
+        Compression level
+    shuffle : int
+        shuffle meaning:
+           -1 = auto   (v2 only)
+           0 = no shuffle
+           1 = byte shuffle
+           2 = bit shuffle shuffle meaning:
+
+
+    Returns
+    -------
+    Blosc codec instance compatible with the chosen Zarr format
+    """
+    if zarr_format == 2:
+        from numcodecs import Blosc
+
+        return Blosc(cname=cname, clevel=clevel, shuffle=shuffle, blocksize=0 if blocksize is None else blocksize)
+
+    elif zarr_format == 3:
+        if not zarr_v3():
+            raise RuntimeError("Lib zarr v3 is not installed while requesting zarr format 3")
+        # Ensure blosc2 backend is installed for Zarr v3
+        ensure_blosc2_available()
+        from zarr.codecs import BloscCodec, BloscShuffle
+
+        shuffle_map = {
+            0: BloscShuffle.noshuffle,
+            1: BloscShuffle.shuffle,
+            2: BloscShuffle.bitshuffle,
+        }
+        from zarr.codecs import BloscCname
+
+        cname_map = {
+            "blosclz": BloscCname.blosclz,
+            "lz4": BloscCname.lz4,
+            "lz4hc": BloscCname.lz4hc,
+            "snappy": BloscCname.snappy,
+            "zlib": BloscCname.zlib,
+            "zstd": BloscCname.zstd,
+        }
+
+        if shuffle == -1:
+            raise ValueError(
+                "shuffle=-1 (AUTOSHUFFLE) is supported by numcodecs Blosc for Zarr v2, not by Zarr v3 BloscCodec",
+            )
+
+        try:
+            v3_shuffle = shuffle_map[shuffle]
+        except KeyError as e:
+            raise ValueError(f"Unsupported shuffle={shuffle!r} for BloscCodec") from e
+
+        try:
+            v3_cname = cname_map[cname]
+        except KeyError as e:
+            raise ValueError(f"Unsupported cname={cname!r}") from e
+
+        return BloscCodec(
+            cname=v3_cname,
+            clevel=clevel,
+            shuffle=v3_shuffle,
+            blocksize=0 if blocksize is None else blocksize,
+        )
+
+    else:
+        raise ValueError(f"Unsupported zarr_format={zarr_format}")
 
 
 def convert_to_native_python_type(obj: Any) -> Any:
@@ -127,41 +235,6 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
-
-
-Chunk = Union[
-    None,
-    int,
-    Literal["auto"],
-    tuple[int, ...],
-    Mapping[Any, int | Literal["auto"] | tuple[int, ...] | None],
-]
-
-
-class Singleton(type):
-    """
-    Singleton pattern holder to use as metaclass
-
-    Can hold multiple singleton in the same
-
-    """
-
-    _instances: dict[Any, Any] = {}
-
-    def __call__(cls, *args: Any, **kwargs: Any) -> Any:
-        if cls not in cls._instances:
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
-        return cls._instances[cls]
-
-    def clear(cls, *, gc_collect: bool = False) -> None:
-        cls._instances.pop(cls, None)
-        if gc_collect:
-            import gc
-
-            gc.collect()
-
-    def is_instantiated(cls) -> bool:
-        return cls in cls._instances
 
 
 def format_bytes(nbytes: int) -> str:

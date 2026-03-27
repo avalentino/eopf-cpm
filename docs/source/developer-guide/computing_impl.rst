@@ -21,7 +21,7 @@ The main steps to build a processor are:
 #. Create the structure of the processor
 #. Create the processing units
 #. Create the specific exceptions of the processor
-#. (Optional) Create the computing model of the processor
+#. (Optional) Create the computing model of the processor :ref:`processing_model`
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
 #. (Optional) Provide the tasktable description for external users to integrate it
@@ -78,8 +78,7 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       import os
       import os.path as osp
 
-      # The first thing to do is to import the desired Store
-      from eopf.store.datatree_store import EODataTreeStore
+      from eopf import open_datatree,write_datatree
       import eopf.common.constants
 
       from typing import Any, Dict, Optional, cast
@@ -89,7 +88,8 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       from xarray import DataTree,DataArray
 
       # EOPF libraries
-      from eopf.computing.abstract import ADF, EOProcessingUnit,MappingDataType,MappingAuxiliary
+
+      from eopf.computing import ADF, EOProcessingUnit,MappingDataType,MappingAuxiliary
       from eopf.product.datatree_validation import ValidationMode
       from eopf import EOConfiguration
       from eopf.logging import EOLogging
@@ -110,6 +110,9 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       name = "eoproduct.zarr"
       # Create datatree product
       new_eoproduct = DataTree(name = name)
+      # declare as EOProduct
+      from eopf.common.constants import EOPRODUCT_CATEGORY
+      new_eoproduct.cpm.product_kind = EOPRODUCT_CATEGORY
 
       # Add variable inside the group(s)
       new_eoproduct['measurements/image/oa1_radiance'] = DataArray(name='oa1_radiance',data=da.from_array(np.random.randint(0,65535,(1024,1024))))
@@ -133,17 +136,9 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
 
       # Write the input product on disk in zarr format
       # EDIT THE FOLLOWING PATH
-      PATH_TO_WRITE_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
+      PATH_TO_WRITE_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'new_zarr_product.zarr'))
       # Write an DataTree in zarr format
-      # Edit url with an existing path
-      # Edit the opening mode
-      with EODataTreeStore(url= PATH_TO_WRITE_PRODUCT).open(
-          mode="w"
-      ) as st:
-          # Actually write the product to the store
-          st.write("new_zarr_product", new_eoproduct)
-          # The store is automatically closed as it is a context manager
-          # but one can manually use st.close()
+      write_datatree(new_eoproduct, PATH_TO_WRITE_PRODUCT)
 
 
 Create the structure of the processor
@@ -415,7 +410,9 @@ Create the processing units
 (Optional) Create the computing model
 -------------------------------------
 
-This is flagged as optional but highly recommended for real processors provided to external users.
+See :ref:`processing_model` for more details.
+
+This functionality is flagged as optional but highly recommended for real processors provided to external users.
 
 The validation of the correct input variables attributes and so on are done using a Pydantic model.
 
@@ -448,16 +445,8 @@ Here is the model we can establish on our processor:
                 "in1": {
                     "type": "product",
                     "min_occurs": 1,
-                    "iterable_allowed": true,
+                    "is_iterable": true,
                     "spec": {
-                        "variables": {
-                            "/measurements/radiance/oa01_radiance": {
-                              "dtype": "float32"
-                            }
-                        },
-                        "attrs": {
-                            "stac_discovery/properties": {}
-                        }
                     }
                 },
                 "in2": {

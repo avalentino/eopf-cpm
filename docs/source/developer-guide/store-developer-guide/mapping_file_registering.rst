@@ -46,7 +46,7 @@ There are two ways to do it:
      EOConfiguration().load_dict({"mapping" : {"folder" : path_to_mapping_tutorial}})
 
 
-- Create a EOMappingFactory, register your mapping to it and initialize your SafeStore with it as *mapping_factory*
+- Create a EOMappingFactory, register your mapping to it and initialize your EODataTreeSafeReader it as *mapping_factory*
 
   By default, eopf-cpm uses the following default mapping folder: ``eopf/store/mapping``.
   If you don't want to use the default mapping folder, you can use parameter default_mappings
@@ -55,24 +55,18 @@ There are two ways to do it:
 
      from eopf.store.mapping_factory import EOPFMappingFactory
      from eopf.store.mapping_manager import EOPFMappingManager
-
+     from eopf import open_datatree
   |
 
-  To register your new mapping file, use:
+  To register and use your new mapping file, use:
 
-  .. jupyter-execute::
+  .. code-block::python
 
-     my_mapping_factory = EOPFMappingFactory(mapping_path=path_to_mapping_file)
-     safe_store = eopf.EODataTreeSafeStore("", mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
+    my_mapping_factory = EOPFMappingFactory(mapping_path=path_to_mapping_file)
+    mapping_manager = EOPFMappingManager(my_mapping_factory)
+    eop = open_datatree(<product_path>, engine="safe", mapping_manager=mapping_manager)
 
 
 
-Once your accessor is created (see next section), you can initialize an EOProduct by specifying parameters:
 
-* ``storage_driver=eopf.EODataTreeSafeStore``
-*  ``url=path_to_your_product``
-* If you used the EOMappingFactory to register your mapping file, you also have to specify the parameter:
-  mapping_factory=your_mapping_factory
-
-.. note:: You can also provide custom accessors or parameter transformations to the SAFE Store with *store_factory* and
-   *parameters_transformations*
+If you used the EOMappingFactory to register your mapping file, you also have to specify the parameter: mapping_factory=your_mapping_factory

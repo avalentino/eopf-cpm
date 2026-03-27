@@ -22,8 +22,9 @@ Utility functions for dask context creation
 from functools import wraps
 from typing import Any, Callable
 
-from eopf import EOConfiguration, EOLogging
+from eopf.config.config import EOConfiguration
 from eopf.dask_utils import ClusterType, DaskContext
+from eopf.logging.log import EOLogging
 
 EOConfiguration().register_requested_parameter(
     "dask_context__cluster_type",

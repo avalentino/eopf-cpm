@@ -16,7 +16,7 @@ import pytest
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
-from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormmater
+from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormater
 
 
 @pytest.mark.unit
@@ -62,7 +62,7 @@ def test_mapping_manager_error():
 
 @pytest.fixture
 def optional_formatter():
-    return IsOptionalFormmater()
+    return IsOptionalFormater()
 
 
 # -----------------------------

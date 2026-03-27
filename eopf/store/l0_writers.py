@@ -86,7 +86,7 @@ class L0Writers:
         ispdat.save_buffer()
         ispdat.reset()
 
-        ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length_bytes=30)
+        ispann = FixedMemMap(filename / "ISPAnnotation.dat", fixed_packet_length_bytes=30)
         ispann.build_buffer(np.asarray(packet_data_length.data).size)
         ispann.write_key(0, 32, np.asarray(isp.coords["gps_time_days"].data), "uint32")
         ispann.write_key(

@@ -56,7 +56,7 @@ S3_OUTPUT_TEST_DATA_PROTOCOL, S3_OUTPUT_TEST_DATA_PATH = fsspec.core.split_proto
 PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
 TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, os.path.abspath(os.environ.get("TEST_DATA_FOLDER", "data")))
 
-test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}'
+test_data_folder = f"{os.getenv('TEST_DATA_FOLDER')}"
 
 
 def load_file_from_s3(filename, data_mapper, dest_path):
@@ -73,8 +73,8 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
     Convert a product using a pattern from an input store to another
     """
 
-    test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}/'
-    test_only_one_product = f'{os.getenv("TEST_ONLY_ONE_PRODUCT")}/'
+    test_data_folder = f"{os.getenv('TEST_DATA_FOLDER')}/"
+    test_only_one_product = f"{os.getenv('TEST_ONLY_ONE_PRODUCT')}/"
     product_types = {
         "S1_L0_IW": "S1[A|B|C|D]_IW_RAW*",
         "S1_L0_EW": "S1[A|B|C|D]_EW_RAW*",
@@ -162,7 +162,6 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
         input_products = input_products[0:1]
 
     for input_product_path in input_products:
-
         # remove trailing separators
         if input_product_path[-1] == os.sep:
             input_product_path = input_product_path[:-1]

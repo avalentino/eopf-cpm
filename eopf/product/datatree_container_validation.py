@@ -21,6 +21,7 @@ EOContainer validation implementation
 
 import re
 from logging import Logger
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel
@@ -28,7 +29,7 @@ from xarray import DataTree
 
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.datatree_product_validation import (
     EOProductModel,
@@ -50,7 +51,6 @@ from eopf.product.datatree_validation import (
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
-
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -433,7 +433,7 @@ def check_container_model_validity(
 
     """
 
-    models_folder = EOConfiguration().get("model__folder")
+    models_folder = str(EOConfiguration().get("model__folder"))
     if container.cpm.product_type is None:
         append_to_anomalies(
             out_anomalies,
@@ -442,12 +442,12 @@ def check_container_model_validity(
             logger,
         )
         return
-    model_local = AnyPath.cast(models_folder) / f"{container.cpm.product_type}.json"
+    model_local = Path(models_folder) / f"{container.cpm.product_type}.json"
     if not model_local.exists():
         append_to_anomalies(
             out_anomalies,
             "MODEL",
-            f"No container type model '{model_local.path}' found in folder '{models_folder}'",
+            f"No container type model '{model_local}' found in folder '{models_folder}'",
             logger,
         )
         return
@@ -532,7 +532,7 @@ def _post_process_model(model: EOContainerModel) -> EOContainerModel:
     return model
 
 
-def container_to_model_json_file(container: DataTree, filepath: AnyPath) -> None:
+def container_to_model_json_file(container: DataTree, filepath: Path) -> None:
     """
     Create pydantic json model file from the container
 

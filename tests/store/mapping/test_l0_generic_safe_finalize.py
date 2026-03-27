@@ -83,8 +83,10 @@ def test_recursive_copy_attrs_to_products_multiple():
     reference_dict = {"key1": "value1"}
     product1 = DataTree(name="p1")
     product1.attrs = {"key1": "old_value1"}
+    product1.cpm.product_kind = EOPRODUCT_CATEGORY
     product2 = DataTree(name="p2")
     product2.attrs = {"key2": "old_value2"}
+    product2.cpm.product_kind = EOPRODUCT_CATEGORY
     container = DataTree(name="c")
     container.cpm.product_kind = EOCONTAINER_CATEGORY
     container["p1"] = product1
@@ -105,12 +107,16 @@ def test_recursive_copy_attrs_to_products_multiple():
 def test_finalize_class_l0_generic_safe_finalize():
     product11 = DataTree(name="p11")
     product11.attrs = {"other_metadata": {"a11": "v11"}}
+    product11.cpm.product_kind = EOPRODUCT_CATEGORY
     product12 = DataTree(name="p12")
     product12.attrs = {"other_metadata": {"a12": "v12"}}
+    product12.cpm.product_kind = EOPRODUCT_CATEGORY
     product21 = DataTree(name="p21")
     product21.attrs = {"other_metadata": {"a21": "v21"}}
+    product21.cpm.product_kind = EOPRODUCT_CATEGORY
     product22 = DataTree(name="p22")
     product22.attrs = {"other_metadata": {"a22": "v22"}}
+    product22.cpm.product_kind = EOPRODUCT_CATEGORY
     container = DataTree(name="c")
     container.attrs = {"other_metadata": {"common": True}, "stac_discovery": {"properties": {"stac1": 1}}}
     container.cpm.product_kind = EOCONTAINER_CATEGORY
@@ -122,13 +128,14 @@ def test_finalize_class_l0_generic_safe_finalize():
     container["c1"]["p12"] = product12
     container["c2"]["p21"] = product21
     container["c2"]["p22"] = product22
+    container.cpm.product_kind = EOCONTAINER_CATEGORY
 
     url = AnyPath("some/fake/path")
     mapping = {"key": "value"}
     mapping_manager = EOPFMappingManager()
 
     product_finalizer = L0GenericSafeFinalize()
-    container = product_finalizer.finalize_container(container, url, mapping, mapping_manager)
+    container = product_finalizer.finalize(container, url, mapping, mapping_manager)
 
     assert container["c1"].attrs["other_metadata"] == {"common": True, "eopf_category": "eocontainer"}
     assert container["c2"].attrs["other_metadata"] == {"common": True, "eopf_category": "eocontainer"}
@@ -151,5 +158,3 @@ def test_finalize_class_l0_generic_safe_finalize():
         "other_metadata": {"common": True, "a22": "v22", "eopf_category": "eoproduct"},
         "stac_discovery": {"properties": {"stac1": 1}},
     }
-
-    _ = product_finalizer.finalize_product(product11, url, mapping, mapping_manager)

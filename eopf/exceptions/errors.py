@@ -253,6 +253,10 @@ class EOComputeBadConfigurationError(EOComputingError):
     """When a processor is not correctly configured"""
 
 
+class EOComputingModelError(EOComputingError):
+    """When the computing model doesn't validate"""
+
+
 ########################
 # Store Exceptions
 ########################
@@ -311,8 +315,20 @@ class EOCogStoreInvalidPathError(EOStoreException):
     """Raise when an invalid path to a group/variable is requested"""
 
 
-class EOStoreFactoryNoRegisteredStoreError(EOStoreException):
-    """Raised when no store can be provided"""
+class EONoRegisteredWriterError(EOStoreException):
+    """Raised when no writer can be provided"""
+
+
+class EOAmbiguousWriterError(EOStoreException):
+    """Raised when multiple writer can be provided"""
+
+
+class EONoRegisteredReaderError(EOStoreException):
+    """Raised when no reader can be provided"""
+
+
+class EOAmbiguousReaderError(EOStoreException):
+    """Raised when multiple reader can be provided"""
 
 
 class StoreNotDefinedError(EOStoreException):

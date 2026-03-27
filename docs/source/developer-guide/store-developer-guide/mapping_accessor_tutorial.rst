@@ -21,11 +21,12 @@ Before starting , let's define all necessary imports and input paths:
 
     # eopf-cpm modules
     import eopf
+    from eopf import open_datatree
     from eopf.config.config import EOConfiguration
     from eopf.logging.log import EOLogging
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.accessor import EOAccessor, EOAccessorFactory
+    from eopf.accessor import EOAccessor, EOAccessorRegistry
     from eopf.common.constants import OpeningMode
     from eopf.accessor.abstract import EOReadOnlyAccessor
     from eopf.exceptions import AccessorNotOpenError
@@ -233,7 +234,7 @@ Let's first create the structure of your new accessor:
 
 .. jupyter-execute::
 
-    @EOAccessorFactory.register_accessor("simple_netcdf_accessor")
+    @EOAccessorRegistry.register_accessor("simple_netcdf_accessor")
     class simple_netcdf_accessor(EOReadOnlyAccessor):
         """
         Simple example of accesssor to retrieve a specific variable from a netcdf file contained in the following Safe
@@ -272,7 +273,7 @@ Let's first create the structure of your new accessor:
             self._ds = Dataset(self.url, mode="r")
 
         # docstr-coverage: inherited
-        def __getitem__(self, key: str) -> "EOObject":
+        def get_data(self, key: str) -> "DataArray":
             """
             Get a specific item from the input file (here we want to extract a variable
             from a netcdf file contained in our safe product)
@@ -289,33 +290,7 @@ Let's first create the structure of your new accessor:
             data = self._ds[key]
             return DataArray(data=data, dims=data.dimensions)
 
-        # docstr-coverage: inherited
-        def __len__(self) -> int:
-            """
-            Get the length of your data
-            """
-            pass
 
-        # docstr-coverage: inherited
-        def is_group(self, path: str) -> bool:
-            """
-            Check if the given path under root corresponding to a group representation
-            """
-            pass
-
-        # docstr-coverage: inherited
-        def is_variable(self, path: str) -> bool:
-            """
-            Check if the given path under root corresponding to a variable representation
-            """
-            pass
-
-        # docstr-coverage: inherited
-        def iter(self, path: str) -> Iterator[str]:
-            """
-            Iterate over the given path
-            """
-            pass
 
 |
 
@@ -334,12 +309,12 @@ Once your accessor is implemented, you need to register it in eopf-cpm. There ar
 
    .. code-block:: python
 
-      @EOAccessorFactory.register_accessor("your_accessor_identifier")
+      @EOAccessorRegistry.register_accessor("your_accessor_identifier")
       class simple_netcdf_accessor(EOReadOnlyAccessor):
         ...
 
    This identifier will be used in the ``item_format`` attribute of the mapping file to be able to identify which
-   accessor the EODataTreeSafeStore will use in order to retrieve the current variable.
+   accessor the EODataTreeSafeReader will use in order to retrieve the current variable.
 
 #. Import your accessor (the name of the class representing your accessor) in your code. For example, if your accessor
    (here ``simple_netcdf_accessor``) is located in a script ``new_accessor.py`` and you want to import it from a script
@@ -361,19 +336,19 @@ a new EOProduct:
         "test_product.SEN3",
     )
 
-    # Create and then open a new EOProduct based on your mapping file and your custom accessor
-    product = DataTree( name="test" )
-    product = eopf.EODataTreeSafeStore(url=url_to_safe_product,mapping_manager=my_mapping_manager,).open().load("test")
+    # Create and then open a new DataTree based on your mapping file and your custom accessor
+    eop = open_datatree(url_to_safe_product, engine="safe", mapping_manager=my_mapping_manager)
+    eop
 
 In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the
-EODataTreeSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
+EODataTreeSafeReader, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
 
-After opening the product, we want to check if our accessor retrieved well the data and then if the EODataTreeSafeStore generated well
+After opening the product, we want to check if our accessor retrieved well the data and then if the EODataTreeSafeReader generated well
 the resulting EOProduct. Let's visualise the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
 
 .. jupyter-execute::
 
     # Let's check that your new variable is created in your EOProduct
-    print(product["conditions/meteo/total_ozone"])
+    print(eop)
 
 You can see that our new EOProduct has been well created and the variable retrieved by our custom accessor has been added to the product.

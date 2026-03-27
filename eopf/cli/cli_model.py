@@ -21,15 +21,16 @@ CLI command to request/validate pydantic models
 """
 
 from logging import Logger
+from pathlib import Path
 from typing import Any, Optional
 
 import click
 from xarray import DataTree
 
-from eopf import EOConfiguration, __version__
+from eopf import EOConfiguration, __version__, open_datatree
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.product.datatree_container_validation import (
@@ -45,7 +46,6 @@ from eopf.product.datatree_product_validation import (
     validate_product_against_model,
 )
 from eopf.product.datatree_validation import AnomalyDescriptor
-from eopf.store.store_factory import EOStoreFactory
 
 
 class EOCLIModelCreate(EOPFPluginCommandCLI):
@@ -96,33 +96,19 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
         logger.info(f"Creating model for product {source_path}")
 
         try:
-            source_fspath: AnyPath = AnyPath.cast(url=source_path)
-
             # determine the source store
-            source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
-            # load the EOProduct from source_path
-            source_store = source_store_class(source_fspath.path)
-            source_store.open()
-            eop: DataTree = source_store.load()
-
-            source_store.close()
+            eop: DataTree = open_datatree(filename_or_obj=source_path)
 
             logger.info(f"EO {eop} successfully loaded, starting to write json model")
-
+            target_fpath = (
+                Path(target_path)
+                if target_path is not None
+                else Path(source_path).parent / eop.cpm.product_type + ".json"
+            )
             if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
-                target_fspath = (
-                    AnyPath.cast(target_path)
-                    if target_path is not None
-                    else source_fspath.dirname() / eop.product_type + ".json"
-                )
-                product_to_model_json_file(eop, target_fspath)
+                product_to_model_json_file(eop, target_fpath)
             elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
-                target_fspath = (
-                    AnyPath.cast(target_path)
-                    if target_path is not None
-                    else source_fspath.dirname() / eop.container_type + ".json"
-                )
-                container_to_model_json_file(eop, target_fspath)
+                container_to_model_json_file(eop, target_fpath)
 
         except Exception as e:
             logger.error("Error while generating product model")
@@ -183,15 +169,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         else:
             logger.info(f"Using official models in : {EOConfiguration().model__folder}")
         try:
-            source_fspath: AnyPath = AnyPath.cast(url=source_path)
-
-            # determine the source store
-            source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
-            # load the EOProduct from source_path
-            source_store = source_store_class(source_fspath.path)
-            source_store.open()
-            eop: DataTree = source_store.load()
-            source_store.close()
+            eop: DataTree = open_datatree(filename_or_obj=source_path)
 
             logger.info(f"EO {eop.name} successfully loaded, starting to validate model")
             anomalies: list[AnomalyDescriptor] = []
@@ -227,7 +205,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         model_path: str | None,
     ) -> None:
         if model_path:
-            json_path = AnyPath(model_path)
+            json_path = Path(model_path)
             data = load_json_file(json_path)
             loadedc = EOContainerModel(**data)
             validate_container_against_model(
@@ -248,7 +226,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
         model_path: str | None,
     ) -> None:
         if model_path:
-            json_path = AnyPath(model_path)
+            json_path = Path(model_path)
             data = load_json_file(json_path)
             loaded = EOProductModel(**data)
             validate_product_against_model(

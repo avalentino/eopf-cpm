@@ -19,6 +19,8 @@ Extension for supporting CPM operation on xarray datatree
 
 """
 
+from pathlib import Path
+
 # ruff: noqa: F401
 from types import MappingProxyType
 from typing import (
@@ -48,17 +50,19 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+from eopf.common.types import ZarrFormat
+from eopf.common.yaml_codecs import BloscSpec
 
 # For HTML repr
-from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_product_id
+from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
 
 # CPM imports
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from eopf.product.datatree_validation import ValidationMode
 
 
@@ -130,6 +134,36 @@ class CPMProductAccessor:
         return result
 
     # ======================================================================
+    # Writing overrides
+    # ======================================================================
+    def to_zarr(
+        self,
+        filename_or_obj: str | Path | Any,
+        zarr_format: ZarrFormat | None = None,
+        encoding: Mapping[Hashable, Any] | None = None,
+        default_codec: BloscSpec | Any = None,
+        **kwargs: Any,
+    ) -> Any:
+        """
+
+        Parameters
+        ----------
+        filename_or_obj
+        zarr_format
+        encoding
+        default_codec
+        kwargs
+        """
+        return EOXarrayDataTreeZarrWriter().write(
+            filename_or_obj=filename_or_obj,
+            dtree=self.tree,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            **kwargs,
+        )
+
+    # ======================================================================
     # Tree level verification
     # ======================================================================
 
@@ -192,12 +226,6 @@ class CPMProductAccessor:
         if kind == EOCONTAINER_CATEGORY:
             return EOCONTAINER_CATEGORY
 
-        # No category stored → assume single product if top level tree
-        if kind is None and (self.tree.parent is None or self.tree.parent.cpm.product_kind == EOCONTAINER_CATEGORY):
-            # Set the type
-            self.product_kind = EOPRODUCT_CATEGORY
-            return EOPRODUCT_CATEGORY
-
         # Something else
         return UNKNOWN_CATEGORY
 
@@ -208,11 +236,11 @@ class CPMProductAccessor:
 
     def declare_as_product(self) -> None:
         self._assert_container_child()
-        self.product_kind = "eoproduct"
+        self.product_kind = EOPRODUCT_CATEGORY
 
     def declare_as_container(self) -> None:
         self._assert_container_child()
-        self.product_kind = "eocontainer"
+        self.product_kind = EOCONTAINER_CATEGORY
 
     @property
     def processing_version(self) -> Optional[str]:
@@ -465,7 +493,7 @@ class CPMProductAccessor:
     # DASK stuffs
     # ======================================================================
 
-    def export_dask_graph(self, folder: Optional[str] = None) -> None:
+    def export_dask_graph(self, folder: Optional[str | Path] = None) -> None:
         """
         Export Dask graphs of ALL variables in the entire DataTree.
 
@@ -486,10 +514,10 @@ class CPMProductAccessor:
             if not cfg.has_value("dask__export_graphs"):
                 return
             folder_out = cfg.dask__export_graphs
+            folder_path = Path(folder_out)
         else:
-            folder_out = str(folder)
+            folder_path = Path(folder)
 
-        folder_path = AnyPath(folder_out)
         folder_path.mkdir(exist_ok=True)
 
         product_name = self.tree.name or "product"
@@ -514,7 +542,7 @@ class CPMProductAccessor:
 
                 # Visualize
                 try:
-                    xda.data.visualize(outfile.path)
+                    xda.data.visualize(str(outfile))
                 except Exception:
                     self._logger.warning(f"Can't export dask graph for {xda.name}")
 

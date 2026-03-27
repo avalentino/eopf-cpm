@@ -18,7 +18,7 @@ import traceback
 import pytest
 from click.testing import CliRunner
 
-from eopf import EODataTreeStore
+from eopf import write_datatree
 from eopf.cli.cli_qualitycontrol_triggers import \
     EOCLIQualityControlCheckTrigger
 from eopf.common.file_utils import AnyPath
@@ -27,17 +27,14 @@ from eopf.common.file_utils import AnyPath
 @pytest.mark.unit
 def test_cli_qualitycontrol(fake_template_product, OUTPUT_DIR):
     print(fake_template_product.attrs)
-    output_sub_dir = os.path.join(OUTPUT_DIR, "cli_eoqc")
-    AnyPath.cast(output_sub_dir).mkdir(exist_ok=True)
-    zarr_store = EODataTreeStore(url=output_sub_dir).open(mode="w")
-    zarr_store.write("", fake_template_product)
-    zarr_store.close()
-    input_path = AnyPath.cast(output_sub_dir).ls()[0]
+    output_dir = os.path.join(OUTPUT_DIR, "cli_eoqc")
+    AnyPath.cast(output_dir).mkdir(exist_ok=True)
+    output_file_name = os.path.join(output_dir, fake_template_product.cpm.product_id + ".zarr")
+    write_datatree(fake_template_product, output_file_name, engine="zarr")
     runner = CliRunner()
-    AnyPath.cast(output_sub_dir).mkdir(exist_ok=True)
-    r = runner.invoke(EOCLIQualityControlCheckTrigger(), args=" ".join([input_path.path]))
+    r = runner.invoke(EOCLIQualityControlCheckTrigger(), args=" ".join([output_file_name]))
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None
     assert r.exit_code == 0
-    AnyPath.cast(output_sub_dir).rm(recursive=True)
+    AnyPath.cast(output_dir).rm(recursive=True)

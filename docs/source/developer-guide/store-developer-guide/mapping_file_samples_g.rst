@@ -22,16 +22,17 @@ Let's analyse an EOProduct Attributes that contains 'stac_discovery' data under 
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from pathlib import Path
+    from eopf import open_datatree
 
     #add tutorial mapping files to mapping manager
-    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE08_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE08_S03OLCLFR.json")
+    mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE08_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE08_S3B_OL_2_LFR_VARIANT02.SEN3")
-    safe_store = EODataTreeSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE08_S03OLCLFR") # Create and return the EOProduct
+    path = Path("./docs/source/_data/mapping_tutorial/SAMPLE08_S3B_OL_2_LFR_VARIANT02.SEN3")
+    eop = open_datatree(path, engine="safe", mapping_manager=mm)
     eop
 
 
@@ -52,7 +53,6 @@ To obtain it, the JSON mapping must have the "attrs:/:stac_discovery" object und
                                '_data', 'mapping_tutorial'))
     path = osp.join(path_to_mapping_tutorial, 'SAMPLE08_S3B_OL_2_LFR_VARIANT02.SEN3')
 
-    from pathlib import Path
 
     # prefix components:
     space =  '    '

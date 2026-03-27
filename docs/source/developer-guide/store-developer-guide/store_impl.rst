@@ -1,27 +1,130 @@
 .. _store_impl:
 
-
-All stores must implement the EOAbstractDataTreeStore interface. For read only stores you can instead
-implement the EOAbstractReadOnlyDataTreeStore.
-
-See their documentation for more details : :py:class:`~eopf.store.abstract.EOAbstractDataTreeStore`
+The reading and writing in CPM have been separated into two different abstraction to mimics the Xarray way of doing and
+to be more in line with the DataTree spirit : load a standalone product then write it.
 
 
-Use your store (without modifying the eopf sources)
----------------------------------------------------
-For using it as a store
-    Initialize your store, then initialize a product from it.
+EOReader
+=========
 
-For using it as an accessor
-    Create a EOStoreFactory, register your accessor to it and initialize your SafeStore with it in it's store_factory. Cf :py:class:`~eopf.store.store_factory.EOStoreFactory`
+EOReader are the base class to implement a DataTree reader.
+They request to implement:
 
-EODataTreeStore
------------
+  - open_datatree : the reading function
+  - guess_can_open : semantic guessing of the capability to open the path : Absolutely no file exist check in this !!!!
 
-`Zarr`_ is a format for the storage of chunked, compressed, N-dimensional arrays.
-This format is useful to have parallel writing over different chunks, to improve efficiency of computation.
+Then by adding the EOReaderRegistry.register annotation you can enlist your reader to be available when using eopf.open_datatree function
 
-the store :py:class:`~eopf.store.zarr.EODataTreeStore` is a wrapper of this format to help you to use it with our product
-format in the eopf framework.
+
+.. jupyter-execute::
+
+    from pathlib import Path
+    from typing import Any
+    from eopf.store.abstract import EOReader
+    from eopf.store.reader_registry import EOReaderRegistry
+    from xarray import DataTree
+    # List available readers:
+    print(f"Available readers: {EOReaderRegistry.available()}")
+
+
+    @EOReaderRegistry.register("custom")
+    class EOCustomReader(EOReader):
+
+        def open_datatree(
+            self,
+            filename_or_obj: str | Path | Any,
+            **kwargs: Any,
+        ) -> "DataTree":
+            """
+            Open a DataTree .
+
+            Parameters
+            ----------
+            filename_or_obj
+                Path, URL, store, or file-like object to open.
+
+            **kwargs
+                Additional keyword arguments forwarded unchanged to the selected backend.
+
+                Notes
+                -----
+                Accepted keyword arguments depend on the selected reader/backend.
+                Reader-specific defaults, validation, and interpretation are handled
+                by the underlying reader implementation, not by this interface.
+            """
+            return DataTree()
+
+        @classmethod
+        def guess_can_open(cls, filename_or_obj: str | Path | Any) -> bool:
+            """
+            Test if this reader can likely open the given path.
+            No existence check is performed.
+            """
+            # We don't want this engine to be selected
+            return False
+
+    print(f"Available readers after register: {EOReaderRegistry.available()}")
+
+
+EOWriter
+=========
+
+EOWriter are the base class to implement a DataTree writer.
+They request to implement:
+
+  - write : the reading function
+  - guess_can_write : semantic guessing of the capability to write the product path : Absolutely no file exist check in this !!!!
+
+Then by adding the EOWriterRegistry.register annotation you can enlist your reader to be available when using eopf.write_datatree function
+
+
+.. jupyter-execute::
+
+    from eopf.store.abstract import EOWriter
+    from eopf.store.writer_registry import EOWriterRegistry
+    from xarray import DataTree
+    # List available writers:
+    print(f"Available writers: {EOWriterRegistry.available()}")
+
+
+    @EOWriterRegistry.register("custom")
+    class EOCustomWriter(EOWriter):
+
+        def write(
+            self,
+            dtree: "DataTree",
+            filename_or_obj: str | Path | Any,
+            **kwargs: Any,
+        ) -> Any:
+            """
+
+            Parameters
+            ----------
+            dtree
+            filename_or_obj
+            kwargs
+            """
+            ...
+            pass
+
+        @classmethod
+        def guess_can_write(cls, filename_or_obj: str | Path | Any) -> bool:
+            """
+            Test if the filename looks compatible with this writer.
+            No existence check is performed.
+
+            Parameters
+            ----------
+            filename_or_obj : path/obj to test
+
+            Returns
+            -------
+            bool
+            """
+            return False
+
+    print(f"Available writers after register: {EOWriterRegistry.available()}")
+
+
 
 .. _Zarr: https://zarr.readthedocs.io/en/stable/

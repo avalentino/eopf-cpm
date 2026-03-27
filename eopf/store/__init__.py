@@ -17,10 +17,7 @@
 All stores are based on the main abstract EOProductStore class.
 """
 
-from eopf.store.abstract import EOAbstractDataTreeReadOnlyStore, EOAbstractDataTreeStore, StorageStatus
+__all__ = ["open_datatree", "write_datatree"]
 
-__all__ = [
-    "EOAbstractDataTreeStore",
-    "StorageStatus",
-    "EOAbstractDataTreeReadOnlyStore",
-]
+from eopf.store.reader_dispatcher import open_datatree
+from eopf.store.writer_dispatcher import write_datatree

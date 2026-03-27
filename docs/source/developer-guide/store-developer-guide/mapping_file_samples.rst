@@ -87,16 +87,16 @@ We load it with the following code:
     from eopf.common.file_utils import AnyPath
     from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
-    from eopf.store.datatree_safe import EODataTreeSafeStore
+    from pathlib import Path
+    from eopf import open_datatree
 
     #add tutorial mapping files to mapping manager
-    mapping_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S03OLCLFR.json")
+    mapping_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE01_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mapping_path)
     mm = EOPFMappingManager(mf)
 
-    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR_VARIANT01.SEN3")
-    safe_store = EODataTreeSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
-    eop = safe_store.load(name = "SAMPLE01_S03OLCLFR") # create and return the EOProduct
+    product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR_VARIANT01.SEN3")
+    eop = open_datatree(product_path, engine="safe", mapping_manager=mm)
     eop
 
 What will be noticed looking at this new eop product is that the message "Dimensions without coordinates: dim_0, dim_1" is displayed in Data section of the "otci" variable.

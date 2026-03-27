@@ -583,7 +583,7 @@ class MultipleFileMemMap:
                 if output_type == "float":
                     self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                         int(
-                            np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift,  # type: ignore # noqa
+                            np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift,
                         ).to_bytes(
                             count_byte,
                             "big",
@@ -595,7 +595,7 @@ class MultipleFileMemMap:
                 elif output_type == "double":
                     self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                         int(
-                            np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift,  # type: ignore # noqa
+                            np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift,
                         ).to_bytes(
                             count_byte,
                             "big",
@@ -607,7 +607,7 @@ class MultipleFileMemMap:
                 elif output_type == "uint64":
                     self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                         int(
-                            np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift,  # type: ignore # noqa
+                            np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift,
                         ).to_bytes(
                             count_byte,
                             "big",
@@ -648,13 +648,13 @@ class MultipleFileMemMap:
 
         """
         if output_type == "float":
-            arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")  # type: ignore
+            arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")
         elif output_type == "double":
-            arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")  # type: ignore
+            arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")
             if shift:
                 raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
         elif output_type == "uint64":
-            arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])  # type: ignore
+            arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])
             if shift:
                 raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
         else:

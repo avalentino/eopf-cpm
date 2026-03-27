@@ -15,6 +15,7 @@
 import json
 import os
 import traceback
+from pathlib import Path
 from pprint import pprint
 from unittest import mock
 from warnings import warn
@@ -23,32 +24,31 @@ import pytest
 import yaml
 from click.testing import CliRunner
 
-from eopf import EODataTreeStore
+from eopf import open_datatree
 from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.dask_utils import DaskContext
-from eopf.store.store_factory import EOStoreFactory
+from eopf.store.reader_registry import EOReaderRegistry
+from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
-from eopf.triggering.general_utils import parse_store_params
+from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.parsers import (
-    BreakPointSection, ConfigFilesSection,
-    EnvVarsSection, EOIOSection,
-    SecretSection, WorkflowSection,
+    BreakPointSection,
+    ConfigFilesSection,
+    DotEnvSection,
+    EOIOSection,
+    SecretSection,
+    WorkflowSection,
     load_section,
 )
 from eopf.triggering.runner import ParsersResults
-from tests.data_retrieval import (
-    S3_OUTPUT_CONFIG_REAL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-)
 
 
 @pytest.mark.unit
-def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
+def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
     parser_results = EORunner().extract_from_payload_and_init_conf_logging(
         payload,
@@ -92,35 +92,29 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
     inputs_products_data = payload["io"].get("input_products")
     inputs_products = parser_results.io_config.input_products
     for product, input_product_data in zip(inputs_products, inputs_products_data):
-        store_class = product.store_class
-        assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
+        if product.engine is not None:
+            assert EOReaderRegistry.contains(product.engine)
 
-        assert AnyPath.cast(product.path).path == AnyPath.cast(input_product_data.get("path")).path
-        assert product.store_params == parse_store_params(input_product_data.get("store_params", {}))
+        assert product.path == input_product_data.get("path")
+        assert product.reader_params == resolve_storage_options(input_product_data.get("reader_params", {}))
 
     output_product_data = payload["io"].get("output_products")
 
     print(parser_results.io_config.output_products)
-    output_store_driver = parser_results.io_config.output_products[0].store_class
 
-    assert (
-            output_store_driver == EOStoreFactory.get_product_stores_available()[
-        output_product_data[0].get("store_type")
-            ]
-    )
-    assert parser_results.io_config.output_products[0].store_params == parse_store_params(
+    assert EOWriterRegistry.contains(output_product_data[0].get("engine"))
+    assert parser_results.io_config.output_products[0].writer_params == resolve_storage_options(
         payload["io"]
         .get("output_products", {})[0]
         .get(
-            "store_params",
+            "writer_params",
             {},
         ),
     )
 
     # external import test
-    empty_store = EOStoreFactory.get_product_store_by_format("empty")
-    print(empty_store)
-    assert empty_store is not None
+    empty_stores = EOReaderRegistry.get_by_name("fakereader")
+    print(empty_stores)
 
     assert isinstance(parser_results.dask_context, DaskContext)
 
@@ -137,10 +131,8 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            if EODataTreeStore.guess_can_read(pf):
-                st = EODataTreeStore(url=pf).open()
-                loaded_prod = st.load("test")
-                assert "measurements" in loaded_prod
+            loaded_prod = open_datatree(filename_or_obj=pf.get_url_and_params()[0])
+            assert "measurements" in loaded_prod
             pf.rm(recursive=True)
 
 
@@ -157,10 +149,10 @@ def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
+def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED, s3_output_config_real, s3_output_test_data):
     test_data_secret = {
-        "test_data": S3_OUTPUT_CONFIG_REAL,
-        "secret_bindings": {f"{S3_OUTPUT_TEST_DATA_PATH}": "test_data"},
+        "test_data": s3_output_config_real,
+        "secret_bindings": {f"{s3_output_test_data[1]}": "test_data"},
     }
     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
         json.dump(test_data_secret, f)
@@ -171,83 +163,12 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data["general_configuration"]["triggering__temporary_shared"] = "true"
     # data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
-    data["general_configuration"][
-        "temporary__folder"
-    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
+    data["general_configuration"]["temporary__folder"] = (
+        f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/test_s3_temp_dir"
+    )
 
     data = run_runner_data(data)
     assert EOTemporaryFolder not in EOTemporaryFolder._instances
-
-
-# @pytest.mark.unit
-# @pytest.mark.real_s3
-# @pytest.mark.only_ci
-# def test_trigger_temporary_shared_s3_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
-#     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
-#     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-#     if dask_gateway_address is None or jupyterhub_api_token is None:
-#         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-#     test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
-#     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
-#         json.dump(test_data_secret, f)
-#     with open(TRIGGER_YAML_FILE_FILLED) as f:
-#         data = yaml.safe_load(f)
-#     data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]
-#     data["general_configuration"]["triggering__create_temporary"] = "true"
-#     data["general_configuration"]["triggering__temporary_shared"] = "true"
-#     data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
-#     data["general_configuration"][
-#         "temporary__folder"
-#     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
-#     data["dask_context"] = {
-#         "cluster_type": "gateway",
-#         "cluster_config": {
-#             "address": dask_gateway_address,
-#             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-#             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-#             "worker_memory": 4,
-#             "n_workers": 8,
-#         },
-#         "client_config": {"timeout": "320s"},
-#     }
-#     data = run_runner_data(data)
-#     print(EOTemporaryFolder._instances.keys())
-#     assert EOTemporaryFolder in EOTemporaryFolder._instances
-#     temp_dir = EOTemporaryFolder().get().copy()
-#     assert temp_dir.exists()
-#
-#
-# @pytest.mark.unit
-# @pytest.mark.real_s3
-# @pytest.mark.only_ci
-# def test_trigger_temporary_not_shared_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
-#     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
-#     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-#     if dask_gateway_address is None or jupyterhub_api_token is None:
-#         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-#     test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
-#     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
-#         json.dump(test_data_secret, f)
-#     with open(TRIGGER_YAML_FILE_FILLED) as f:
-#         data = yaml.safe_load(f)
-#     data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]
-#     data["general_configuration"]["triggering__create_temporary"] = "true"
-#     data["general_configuration"]["triggering__temporary_shared"] = "true"
-#     data["dask_context"] = {
-#         "cluster_type": "gateway",
-#         "cluster_config": {
-#             "address": dask_gateway_address,
-#             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-#             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-#             "worker_memory": 4,
-#             "n_workers": 8,
-#         },
-#         "client_config": {"timeout": "320s"},
-#     }
-#     data = run_runner_data(data)
-#     assert EOTemporaryFolder in EOTemporaryFolder._instances
-#     temp_dir = EOTemporaryFolder().get().copy()
-#     assert temp_dir.exists()
 
 
 @pytest.mark.unit
@@ -259,8 +180,7 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
 
     output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
     assert output_product.exists()
-    st = EODataTreeStore(url=output_product).open()
-    loaded_prod = st.load("test")
+    loaded_prod = open_datatree(filename_or_obj=output_product.get_url_and_params()[0])
     assert "measurements" in loaded_prod
 
 
@@ -273,15 +193,14 @@ def run_runner(yaml_file):
 def run_runner_data(yaml_data):
     runner = EORunner()
     with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1"]
         runner.run(yaml_data)
 
-    output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
+    output_product = Path(yaml_data["io"]["output_products"][0]["path"])
     assert output_product.exists()
-    st = EODataTreeStore(url=output_product).open()
-    loaded_prod = st.load("test")
+    loaded_prod = open_datatree(filename_or_obj=str(output_product))
     assert "measurements" in loaded_prod
     # output_product.rm(recursive=True)
     outputs_product = AnyPath.cast(yaml_data["io"]["output_products"][1]["path"])
@@ -312,13 +231,13 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     print(r.exception)
     assert r.exception is not None
-    assert "not allowed by store" in r.output
+    assert "No registered writer" in r.output
     assert r.exit_code == 1
     EOTemporaryFolder.clear(gc_collect=True)
 
 
 @pytest.mark.unit
-def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
+def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
     if "I/O" in payload:
         warn("Use io instead of I/O", DeprecationWarning)
@@ -335,7 +254,7 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
     assert breakpoints is not None
     config_files = load_section(payload, ConfigFilesSection)
     assert config_files is not None
-    env_vars = load_section(payload, EnvVarsSection)
+    env_vars = load_section(payload, DotEnvSection)
     assert env_vars is not None
     secrets = load_section(payload, SecretSection)
     assert secrets is not None

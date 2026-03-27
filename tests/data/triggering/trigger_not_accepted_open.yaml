@@ -65,39 +65,29 @@ io:
   input_products:
     - id: OLCI
       path: input.SAFE
-      store_type: safe
-      store_params: { }
     - id: burst_1796
       path: 1796.zarr
-      store_type: zarr
-      store_params: { }
     - id: burst_1586
       path: 1586.zarr
-      store_type: zarr
-      store_params: { }
     - id: burst_1155
       path: 1155.zarr
-      store_type: zarr
-      store_params: { }
   output_products:
     - id: output
       path: output.zarr
       type: filename
-      store_type: safe
-      store_params: { }
+      engine: safe
+      reader_params: { }
       opening_mode: "w"
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
       type: folder
-      store_type: zarr
-      store_params: { }
-      opening_mode: "w"
+      engine: zarr
   adfs:
     - id: DEM
       path: DEM.zar
-      store_params: { }
+      adf_params: { }
 logging:
-  - "/home/beon/git/eopf-cpm/eopf/logging/conf/default.json"
+  - "./default.json"
 config:
-  - "/home/beon/git/eopf-cpm/eopf/config/default/eopf.toml"
+  - "./eopf.toml"

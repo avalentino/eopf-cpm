@@ -20,12 +20,12 @@ Workflow runner
 """
 
 import importlib
-import os
 import sys
 import time
 from abc import ABC
 from contextlib import nullcontext
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, List, Optional, Union
 from warnings import warn
 
@@ -35,9 +35,10 @@ from dotenv import load_dotenv
 from eopf import EOConfiguration, __version__
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
-from eopf.common.file_utils import AnyPath
+from eopf.common.file_utils import make_absolute_path
 from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.common.yaml_codecs import register_yaml_codecs
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_helpers import is_worker_reachable
 from eopf.exceptions.errors import TriggerInvalidWorkflow
@@ -52,7 +53,7 @@ from eopf.triggering.parsers import (
     BreakPointSection,
     ConfigFilesSection,
     DaskContextSection,
-    EnvVarsSection,
+    DotEnvSection,
     EOIOSection,
     ExternalModulesSection,
     GeneralConfigurationSection,
@@ -145,6 +146,8 @@ EOConfiguration().register_requested_parameter(
     description="Ensure that the temporary folder is reachable from all the dask worker",
 )
 
+register_yaml_codecs()
+
 
 @dataclass
 class ParsersResults:
@@ -157,9 +160,9 @@ class ParsersResults:
     processing_workflow: EOProcessorWorkFlow
     io_config: EOIOParserResult
     dask_context: DaskContext | nullcontext[None]
-    logging_config: list[AnyPath]
-    config: list[AnyPath]
-    secret_files: list[AnyPath]
+    logging_config: list[Path]
+    config: list[Path]
+    secret_files: list[Path]
     eoqc_config: Optional[EOQCTriggeringConf]
 
 
@@ -169,13 +172,13 @@ class EORunner(ABC):
     def __init__(self) -> None:
         self.logger = EOLogging().get_logger("eopf.triggering.runner")
         self.eotemp_trigger_created: bool = False
-        self._payload_dir: AnyPath | None = None
-        self._working_dir: AnyPath | None = None
+        self._payload_dir: Path | None = None
+        self._working_dir: Path | None = None
 
     def run_from_file(
         self,
-        payload_file: Union[AnyPath, str],
-        working_dir: Optional[Union[AnyPath, str]] = None,
+        payload_file: Union[Path, str],
+        working_dir: Optional[Union[Path, str]] = None,
     ) -> None:
         """
 
@@ -194,8 +197,8 @@ class EORunner(ABC):
         None
 
         """
-        payload_dir = AnyPath.cast(payload_file).make_absolute().dirname()
-        working_dir = AnyPath.cast(working_dir) if working_dir is not None else payload_dir
+        payload_dir = Path(payload_file).resolve().parent
+        working_dir = Path(working_dir) if working_dir is not None else payload_dir
         payload = file_utils.load_yaml_file(payload_file)
         if working_dir is not None:
             self.logger.info(f"Changing working directory to : {working_dir}")
@@ -225,15 +228,21 @@ class EORunner(ABC):
         self._create_temporary()
         # Dask/Null context manager instance
         dask_context = parsers_results.dask_context
-        with dask_context as dc:
-            self._log_dask_context(dask_context)
-            parsers_results.processing_workflow.run_workflow(parsers_results.io_config, dc, parsers_results.eoqc_config)
+        try:
+            with dask_context as dc:
+                self._log_dask_context(dask_context)
+                parsers_results.processing_workflow.run_workflow(
+                    parsers_results.io_config,
+                    dc,
+                    parsers_results.eoqc_config,
+                )
 
-            # Wait to let the user check the local dask dashboard
-            self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
-            if isinstance(dask_context, DaskContext) and dask_context.client is not None:
-                self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
-            time.sleep(EOConfiguration().triggering__wait_before_exit)
+                # Wait to let the user check the local dask dashboard
+                self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+                if isinstance(dask_context, DaskContext) and dask_context.client is not None:
+                    self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
+                time.sleep(EOConfiguration().triggering__wait_before_exit)
+        finally:
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 
@@ -300,9 +309,8 @@ class EORunner(ABC):
             payload["io"] = payload.pop("I/O")
 
         # First search for dotenv in payload
-        dotenvs = load_section(payload, EnvVarsSection).dotenv
-        for a in dotenvs:
-            a.make_absolute()
+        dotenvs = [resolve_env_vars(dotenv).resolve() for dotenv in load_section(payload, DotEnvSection).dotenv]
+
         self._load_dotenvs(dotenvs)
 
         # resolve all env_vars in the payload
@@ -316,14 +324,16 @@ class EORunner(ABC):
         if EOConfiguration().get("triggering__use_basic_logging", False):
             EOLogging.setup_basic_config()
         # then load the logging
-        logging_config = [log_conf.make_absolute() for log_conf in load_section(payload, LoggingFilesSection).logging]
+        logging_config: list[Path] = [
+            log_conf.resolve() for log_conf in load_section(payload, LoggingFilesSection).logging
+        ]
         if EOConfiguration().get("triggering__load_default_logging", default=False):
             EOLogging().enable_default_conf()
         # register the provided logging_config
         for log_conf in logging_config:
             EOLogging().register_cfg(
-                os.path.splitext(os.path.basename(log_conf.path))[0],
-                log_conf.make_absolute().path,
+                log_conf.stem,
+                log_conf.resolve(),
             )
         # Additional imports
         additional_imported_modules: List[EOExternalModuleImportParserResult] = load_section(
@@ -356,7 +366,7 @@ class EORunner(ABC):
         )
 
     @staticmethod
-    def _load_eo_configuration(payload: dict[str, Any]) -> tuple[list[AnyPath], dict[str, Any], list[AnyPath]]:
+    def _load_eo_configuration(payload: dict[str, Any]) -> tuple[list[Path], dict[str, Any], list[Path]]:
         """
         Load all the eoconfiguration relation element from the payload
 
@@ -369,28 +379,28 @@ class EORunner(ABC):
         (config file list, general_config dict, secret_files list)
         """
         # load the config
-        config = [conf.make_absolute() for conf in load_section(payload, ConfigFilesSection).config]
+        config = [conf.resolve() for conf in load_section(payload, ConfigFilesSection).config]
         # register the provided configuration files
         for conf in config:
-            EOConfiguration().load_file(conf.path)
+            EOConfiguration().load_file(conf)
         # secrets
-        secret_files = [sec.make_absolute() for sec in load_section(payload, SecretSection).secret]
+        secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
         for sec in secret_files:
-            EOConfiguration().load_secret_file(sec.path)
+            EOConfiguration().load_secret_file(sec)
         # load the general config
         general_config = load_section(payload, GeneralConfigurationSection).general_configuration
         EOConfiguration().load_dict(general_config)
         return config, general_config, secret_files
 
-    def _load_dotenvs(self, dotenvs: list[AnyPath]) -> None:
+    def _load_dotenvs(self, dotenvs: list[Path]) -> None:
         # register the provided env files
         for envfile in dotenvs:
-            if not AnyPath.cast(envfile).exists():
-                raise TriggerInvalidWorkflow(f"{envfile} dotenv file from dotenv  section doesn't exists !!!")
+            if not Path(envfile).is_file():
+                raise TriggerInvalidWorkflow(f"{envfile} dotenv file from dotenv  section doesn't exists")
             self.logger.info(f"Loading {envfile} into env vars")
             load_dotenv(
-                envfile.path,
+                str(envfile),
             )
 
     @staticmethod
@@ -416,8 +426,8 @@ class EORunner(ABC):
             EOConfiguration()[f"breakpoints__{brkp}"] = True
         if io_breakpoint.folder is not None:
             EOConfiguration()["breakpoints__folder"] = io_breakpoint.folder
-        if io_breakpoint.store_params is not None:
-            EOConfiguration()["breakpoints__storage_options"] = io_breakpoint.store_params
+        if io_breakpoint.storage_options is not None:
+            EOConfiguration()["breakpoints__storage_options"] = io_breakpoint.storage_options
 
     def import_external_modules(self, module_list: list[EOExternalModuleImportParserResult]) -> None:
         """
@@ -433,27 +443,45 @@ class EORunner(ABC):
         global_dict = globals()
         for module in module_list:
             module_name = module.name
-            try:
-                # add folder to sys.path if provided
-                if module.folder is not None:
-                    # Convert to absolute string path
-                    import_path = AnyPath.cast(module.folder).absolute
+            module_folder = module.folder
+            module_alias = module.alias if module.alias else module.name
+            module_star_import = module.star_import
+            self._import_one_module(global_dict, module_alias, module_folder, module_name, module_star_import)
 
-                    # Add to sys.path if not already present
-                    if import_path not in sys.path:
-                        self.logger.info(f"Adding {import_path} to sys.path for imports")
-                        sys.path.insert(0, import_path.path)
+    def _import_one_module(
+        self,
+        global_dict: dict[str, Any],
+        module_alias: str,
+        module_folder: Path | None,
+        module_name: str,
+        module_star_import: bool,
+    ) -> None:
+        try:
+            # add folder to sys.path if provided
+            if module_folder is not None:
+                # Convert to absolute string path
+                import_path = module_folder.resolve()
+                if not import_path.exists():
+                    raise TriggerInvalidWorkflow(
+                        "Import folder {import_path} does not exist".format(import_path=import_path),
+                    )
 
-                # Determine the name to use in the global namespace
-                module_name_in_globals = module.alias if module.alias else module.name
-                imported_module = importlib.import_module(module_name)
-                global_dict[module_name_in_globals] = imported_module
-                self.logger.info(f"Module {module_name} loaded successfully as {module_name_in_globals}")
-                if module.nested:
-                    # Optionally, you can also inject specific attributes of the module
-                    for attribute_name in dir(imported_module):
-                        # don't load private attr
-                        if not attribute_name.startswith("_"):
-                            global_dict[attribute_name] = getattr(imported_module, attribute_name)
-            except ModuleNotFoundError as err:
-                raise TriggerInvalidWorkflow(f"Module {module_name} not found") from err
+                # Add to sys.path if not already present
+                if str(import_path) not in sys.path:
+                    self.logger.info(f"Adding {import_path} to sys.path for imports")
+                    sys.path.insert(0, str(import_path))
+
+            # Determine the name to use in the global namespace
+            imported_module = importlib.import_module(module_name)
+            global_dict[module_alias] = imported_module
+            self.logger.info(f"Module {module_name} loaded successfully as {module_alias}")
+            if module_star_import:
+                # Optionally, you can also inject specific attributes of the module
+                for attribute_name in dir(imported_module):
+                    # don't load private attr
+                    if not attribute_name.startswith("_"):
+                        global_dict[attribute_name] = getattr(imported_module, attribute_name)
+        except ModuleNotFoundError as err:
+            raise TriggerInvalidWorkflow(f"Module {module_name} not found") from err
+        except Exception as err:
+            raise TriggerInvalidWorkflow(f"Error while importing module {module_name}: {err}") from err

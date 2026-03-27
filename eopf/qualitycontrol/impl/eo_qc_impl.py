@@ -150,7 +150,7 @@ class EOQCValid(EOQC):
         elif eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
             result_valid, anomalies = is_valid_container(eo_object, validation_mode=self.validation_mode)
         else:
-            raise ValueError(f"Unhandled object type {eo_object.cpm.product_kind}")
+            raise ValueError(f"Unhandled datatree of type {eo_object.cpm.product_kind}, should be product or container")
 
         message_sensing, result_sensing_time = self._check_datetime(eo_object)
         if result_valid:

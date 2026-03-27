@@ -23,7 +23,8 @@ EOQC Configuration file handling
 import os
 import re
 from dataclasses import dataclass
-from typing import Any, List, Mapping, Optional, Union
+from pathlib import Path
+from typing import Any, List, Mapping, Optional, Sequence, Union
 
 import dacite
 
@@ -75,41 +76,41 @@ class EOQCConfigBuilder:
 
     PATTERN_REPLACE = r"@@@(\w+)@@@"
 
-    def __init__(self, config_folders: Optional[List[Union[AnyPath, str]]] = None) -> None:
+    def __init__(self, config_folders: Optional[Sequence[Union[Path, str]]] = None) -> None:
         # logger
         self._logger = EOLogging().get_logger("eopf.quality_control.config")
         # Cache
         self._configs: dict[str, EOQCConfig] = {}
         self._inspections: dict[str, EOQC] = {}
         # Config
-        self._qc_inspection_files: List[AnyPath] = []
-        self._qc_config_files: List[AnyPath] = []
+        self._qc_inspection_files: List[Path] = []
+        self._qc_config_files: List[Path] = []
         # If set to None then no folder registered
         if config_folders is None:
-            config_folders = [AnyPath.cast(EOConfiguration().qualitycontrol__folder)]
+            config_folders = [Path(EOConfiguration().qualitycontrol__folder)]
         for folder in config_folders:
             self.add_config_folder(folder)
 
-    def add_config_folder(self, config_folder: Union[AnyPath, str]) -> None:
+    def add_config_folder(self, config_folder: Union[Path, str]) -> None:
         """
         Add a new config folder to look for
 
         Parameters
         ----------
-        config_folder : Union[AnyPath, str]
+        config_folder : Union[Path, str]
 
         Returns
         -------
 
         """
         self._logger.debug(f"Added EOQC config folder : {str(config_folder)}")
-        config_anypath = AnyPath.cast(config_folder)
-        if not config_anypath.exists() or not config_anypath.isdir():
-            raise ValueError(f"No folder found under {config_anypath}")
+        config_path = Path(config_folder)
+        if not config_path.exists() or not config_path.is_dir():
+            raise ValueError(f"No folder found under {config_path}")
         self._qc_config_files.extend(
-            [j for j in config_anypath.glob("*json") if not j.path.endswith("_inspections.json")],
+            [j for j in config_path.glob("*json") if not j.name.endswith("_inspections.json")],
         )
-        self._qc_inspection_files.extend(config_anypath.glob("*_inspections.json"))
+        self._qc_inspection_files.extend(config_path.glob("*_inspections.json"))
         self._logger.debug(f"Loaded config files : {self._qc_config_files}")
         self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
 

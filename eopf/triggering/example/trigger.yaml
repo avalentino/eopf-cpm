@@ -37,10 +37,10 @@ general_configuration: # Optional
 external_modules: # Optional
   - name: math # Name of the module
     alias: m # Optional, alias for example import numpy as "np"
-    nested: true # Optional, Import all sub attributes/functions from the lib from module import "*"
-  # For example to load an external store with @EOStoreFactory.register_store("<name>")
+    star_import: true # Optional, Import all sub attributes/functions from the lib from module import "*"
+  # For example to load an external reader with @EOReaderRegistry.register("<name>")
   # Or an external accessor
-  - name: empty_test_store
+  - name: fake_reader
     folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
@@ -49,7 +49,7 @@ breakpoints: # Optional
   ids:
     - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
   folder: ./breakpoints # define the breakpoint folder
-  store_params:
+  storage_options:
     # storage options from the secret file
     s3_secret_alias: common
 # > worflow : define the processing unit orchestration workflow
@@ -124,9 +124,9 @@ io:
   # input products descriptions and access parameters
   input_products:
     - id: OLCI
-      path: s3::zip::${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
-      store_type: safe
-      store_params:
+      path: ${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SAFE
+      engine: safe
+      reader_params:
         # storage options directly in the payload ( not recommended )
         storage_options:
           key: <key>
@@ -135,12 +135,14 @@ io:
             endpoint_url: <url>
             region_name: <region>
     - id: SLICES
-      path: zip::${TEST_DATA_FOLDER}
-      store_type: safe
+      path: zip::${TEST_DATA_FOLDER}.SAFE
+      engine: safe
       type: regex
-      store_params:
-        # glob regex to apply
-        regex: "S3A_OL*"
+      # glob regex to apply
+      regex: "S3A_OL*"
+      # multiplicity: to apply on the regex match : "exactly_one", "at_least_one", "more_than_one" or a digit
+      multiplicity: 1
+      reader_params:
         # storage options directly in the payload ( not recommended )
         storage_options:
           key: <key>
@@ -148,35 +150,52 @@ io:
           client_kwargs:
             endpoint_url: <url>
             region_name: <region>
+    # Minimal input, engine will be deduced from the path, filename as default type
+    - id: mininal
+      path: minimal.zarr
   # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
   adfs: # Optional
     - id: DEM
       path: zip::/mnt/1TERA/EOPF/ADFS/DEM.zarr
-      store_params: { }
+      adf_params: { }
   # Outputs descriptors
   output_products:
     - id: output_l1a_internal
       path: internal_l1a.zarr
       # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
       type: filename
-      # Opening mode, standard posix like, check store compatibility
-      opening_mode: "w"
-      # The store type to use
-      store_type: zarr
+      # The store type to use, mandatory for folder output
+      engine: zarr
       # Any access parameters
-      store_params:
+      writer_params:
         # Setting it to null disable compression
-        compressor: null
+        default_codec: None
+        encoding:
+          /measurement/radiance/Oa01: None
+          /measurement/radiance/Oa02: !ZarrCompressor
+            cname: "zstd"
+            clevel: 3
+            shuffle: 2
+            blocksize: 0
+        mode: "w"
     - id: output_folder
       path: "./finals/"
-      opening_mode: "w"
       type: folder
-      store_type: zarr
-      store_params:
-        compressor: !ZarrCompressor
+      # Engine is mandatory for folder
+      engine: zarr
+      writer_params:
+        default_codec: !ZarrCompressor
           cname: "zstd"
           clevel: 3
           shuffle: 2
+          blocksize: 0
+        # Need an empty encoding to activate encoding params in writer else no encoding is provided and will take the one
+        # in the variables attributes
+        encoding: { }
+        mode: "w"
+    # minimal output that can be provided: engine is deduced from extension, assuming filename and default writer options
+    - id: output_minimal
+      path: "./finals/minimal.zarr"
 # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
 dask_context: # Optional
   # on of ClusterType

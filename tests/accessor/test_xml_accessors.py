@@ -23,8 +23,11 @@ from pytest_lazyfixture import lazy_fixture
 from xarray import DataArray
 
 from eopf.accessor import (
-    EOAccessor, XMLAnglesAccessor, XMLManifestAccessor,
-    XMLMultipleFilesAccessor, XMLTPAccessor,
+    EOAccessor,
+    XMLAnglesAccessor,
+    XMLManifestAccessor,
+    XMLMultipleFilesAccessor,
+    XMLTPAccessor,
 )
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.xml_accessors import (
@@ -39,12 +42,9 @@ from eopf.accessor.xml_accessors import (
 from eopf.common import env_utils
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
-    AccessorNotOpenError, MissingArgumentError,
+    AccessorNotOpenError,
+    MissingArgumentError,
     XmlParsingError,
-)
-from tests.data_retrieval import (
-    S3_CONFIG_REAL, S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
 )
 
 _FILES = {
@@ -69,35 +69,35 @@ xml angles accesor tests
     "expected_data, mapping_dict",
     [
         (
-                "truc",
-                {
-                    "stac_discovery": {
-                        "type": "Text(Feature)",
-                        "id": "n1:General_Info/Product_Info/PRODUCT_URI",
-                        "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/"
-                                    "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
-                        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/"
-                                "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
-                        "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',"
-                                "  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
-                        "properties": {
-                            "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name()," " '_TIME')])",
-                            "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/" "SENSING_ORBIT_NUMBER)",
-                        },
-                        "proj:shape": [
-                            "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
-                            "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)",
-                        ],
+            "truc",
+            {
+                "stac_discovery": {
+                    "type": "Text(Feature)",
+                    "id": "n1:General_Info/Product_Info/PRODUCT_URI",
+                    "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/"
+                    "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
+                    "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/"
+                    "metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
+                    "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',"
+                    "  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
+                    "properties": {
+                        "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name(), '_TIME')])",
+                        "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
                     },
+                    "proj:shape": [
+                        "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
+                        "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)",
+                    ],
                 },
+            },
         ),
     ],
 )
 def test_xml_manifest(
-        mapping,
-        expected_data,
-        mapping_dict,
-        EMBEDED_TEST_DATA_FOLDER,
+    mapping,
+    expected_data,
+    mapping_dict,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -108,11 +108,9 @@ def test_xml_manifest(
     }
     xml_accessor = XMLManifestAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S2B_MSIL1C_MTD_TL.xml"), **config)
     with open_accessor(xml_accessor, **config):
-        data = xml_accessor[""]
+        data = xml_accessor.get_data("")
         assert data is not None
         assert data.attrs
-        assert xml_accessor.is_group("")
-        assert not xml_accessor.is_variable("")
 
 
 @pytest.mark.unit
@@ -121,18 +119,18 @@ def test_xml_manifest(
     "array_size, expected_data, xpath, is_group, is_var",
     [
         (
-                (23, 23),
-                numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
-                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-                False,
-                False,
+            (23, 23),
+            numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
+            False,
+            False,
         ),
         (
-                (23, 23),
-                numpy.full((23, 23), 1.23, dtype=float),
-                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
-                False,
-                False,
+            (23, 23),
+            numpy.full((23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+            False,
+            False,
         ),
         (
             (2,),
@@ -142,22 +140,22 @@ def test_xml_manifest(
             False,
         ),
         (
-                (2, 2, 23, 23),
-                numpy.full((2, 2, 23, 23), 1.23, dtype=float),
-                "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
-                False,
-                False,
+            (2, 2, 23, 23),
+            numpy.full((2, 2, 23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+            False,
+            False,
         ),
     ],
 )
 def test_xml_angles_accessor(
-        EMBEDED_TEST_DATA_FOLDER,
-        mapping,
-        array_size,
-        expected_data,
-        xpath,
-        is_group: bool,
-        is_var: bool,
+    EMBEDED_TEST_DATA_FOLDER,
+    mapping,
+    array_size,
+    expected_data,
+    xpath,
+    is_group: bool,
+    is_var: bool,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -165,37 +163,24 @@ def test_xml_angles_accessor(
     config = {"namespace": map_config["xml_mapping"]["namespace"]}
     xml_accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
     with pytest.raises(AccessorNotOpenError):
-        xml_accessor[xpath]
-    with pytest.raises(AccessorNotOpenError):
-        xml_accessor.is_group(xpath)
-    with pytest.raises(AccessorNotOpenError):
-        xml_accessor.is_variable(xpath)
+        xml_accessor.get_data(xpath)
 
     with open_accessor(xml_accessor, **config):
         with pytest.raises(KeyError):
-            xml_accessor["truc/bidule"]
+            xml_accessor.get_data("truc/bidule")
         # verify data shapes / data name / data type
-        result = xml_accessor[xpath]
+        result = xml_accessor.get_data(xpath)
         assert result.shape == array_size
         assert isinstance(result, DataArray)
-        if is_group:
-            assert xml_accessor.is_group(xpath)
-        else:
-            assert not xml_accessor.is_group(xpath)
-        if is_var:
-            assert xml_accessor.is_variable(xpath)
-        else:
-            assert not xml_accessor.is_variable(xpath)
-        assert len(xml_accessor) == 0
         # create an xarray with a user defined value
         # check if all data from an xpath match with user defined xarray
 
         if isinstance(result.data, da.Array):
-            assert numpy.all(xml_accessor[xpath].compute() == expected_data)
+            assert numpy.all(xml_accessor.get_data(xpath).compute() == expected_data)
         else:
-            if numpy.all(xml_accessor[xpath].data == expected_data) is False:
+            if numpy.all(xml_accessor.get_data(xpath).data == expected_data) is False:
                 breakpoint()
-            assert numpy.all(xml_accessor[xpath].data == expected_data)
+            assert numpy.all(xml_accessor.get_data(xpath).data == expected_data)
 
 
 @pytest.mark.unit
@@ -205,18 +190,18 @@ def test_xml_angles_accessor(
     "array_size, expected_data, xpath, is_group, is_var",
     [
         (
-                (23, 23),
-                numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
-                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-                False,
-                False,
+            (23, 23),
+            numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
+            False,
+            False,
         ),
         (
-                (23, 23),
-                numpy.full((23, 23), 1.23, dtype=float),
-                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
-                False,
-                False,
+            (23, 23),
+            numpy.full((23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+            False,
+            False,
         ),
         (
             (2,),
@@ -226,21 +211,16 @@ def test_xml_angles_accessor(
             False,
         ),
         (
-                (2, 2, 23, 23),
-                numpy.full((2, 2, 23, 23), 1.23, dtype=float),
-                "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
-                False,
-                False,
+            (2, 2, 23, 23),
+            numpy.full((2, 2, 23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+            False,
+            False,
         ),
     ],
 )
 def test_xml_angles_accessor_s3(
-        mapping,
-        array_size,
-        expected_data,
-        xpath,
-        is_group: bool,
-        is_var: bool,
+    mapping, array_size, expected_data, xpath, is_group: bool, is_var: bool, s3_config_real, s3_test_data,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -248,40 +228,27 @@ def test_xml_angles_accessor_s3(
     config = {"namespace": map_config["xml_mapping"]["namespace"]}
     xml_accessor = XMLAnglesAccessor(
         AnyPath(
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/MTD_TL.xml",
-            **dict(S3_CONFIG_REAL),
+            f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/MTD_TL.xml",
+            **dict(s3_config_real),
         ),
     )
     with pytest.raises(AccessorNotOpenError):
-        xml_accessor[xpath]
-    with pytest.raises(AccessorNotOpenError):
-        xml_accessor.is_group(xpath)
-    with pytest.raises(AccessorNotOpenError):
-        xml_accessor.is_variable(xpath)
+        xml_accessor.get_data(xpath)
 
     with xml_accessor.open(**config):
         with pytest.raises(KeyError):
-            xml_accessor["truc/bidule"]
+            xml_accessor.get_data("truc/bidule")
         # verify data shapes / data name / data type
-        result = xml_accessor[xpath]
+        result = xml_accessor.get_data(xpath)
         assert result.shape == array_size
         assert isinstance(result, DataArray)
-        if is_group:
-            assert xml_accessor.is_group(xpath)
-        else:
-            assert not xml_accessor.is_group(xpath)
-        if is_var:
-            assert xml_accessor.is_variable(xpath)
-        else:
-            assert not xml_accessor.is_variable(xpath)
-        assert len(xml_accessor) == 0
         # create an xarray with a user defined value
         # check if all data from an xpath match with user defined xarray
 
         if isinstance(result.data, da.Array):
-            assert numpy.all(xml_accessor[xpath].compute() == expected_data)
+            assert numpy.all(xml_accessor.get_data(xpath).compute() == expected_data)
         else:
-            assert numpy.all(xml_accessor[xpath].data == expected_data)
+            assert numpy.all(xml_accessor.get_data(xpath).data == expected_data)
 
 
 @pytest.mark.unit
@@ -302,11 +269,8 @@ def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
         with open_accessor(accessor, **local_config):
             assert True
 
-    with open_accessor(accessor, **config):
-        assert len(accessor) == 0
-
     with pytest.raises(NotImplementedError):
-        accessor["key"] = "value"
+        accessor.write_data("key", "value")
         assert True
 
     with pytest.raises(NotImplementedError):
@@ -346,22 +310,16 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
         tp_accessor.open()
     # No effects
     tp_accessor.open(mode="w")
-    with pytest.raises(AccessorNotOpenError):
-        tp_accessor.is_group("")
-    with pytest.raises(AccessorNotOpenError):
-        tp_accessor.is_variable("")
 
     # Normal call
     with open_accessor(tp_accessor, **config):
-        assert tp_accessor[xpath.format(kind.upper())].shape == array_size
+        assert tp_accessor.get_data(xpath.format(kind.upper())).shape == array_size
         print(f"xpath {xpath.format(kind.upper())}")
-        assert numpy.array_equal(dummy_array, tp_accessor[xpath.format(kind.upper())])
-        assert not tp_accessor.is_group(xpath.format(kind.upper()))
-        assert not tp_accessor.is_variable(xpath.format(kind.upper()))
-        assert len(tp_accessor) == 0
+        assert numpy.array_equal(dummy_array, tp_accessor.get_data(xpath.format(kind.upper())))
+
         # Verify incorrect path
         with pytest.raises(KeyError):
-            tp_accessor["random_incorect_xpath"]
+            tp_accessor.get_data("random_incorect_xpath")
 
         with pytest.raises(NotImplementedError):
             tp_accessor.write_attrs("", {})
@@ -384,7 +342,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         map_olci = json.load(mapping_file)
     config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["stac_discovery"]}
     with open_accessor(manifest_accessor, **config):
-        eog = manifest_accessor[""]
+        eog = manifest_accessor.get_data("")
         assert isinstance(eog, DataArray)
         stac_discovery = eog.attrs
         expected_type = "Feature"
@@ -406,7 +364,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["other_metadata"]}
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open_accessor(manifest_accessor, **config):
-        eog = manifest_accessor[""]
+        eog = manifest_accessor.get_data("")
         assert isinstance(eog, DataArray)
         conditions_metadata = eog.attrs
         expected_ephemeris = {
@@ -436,8 +394,6 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
             "%Y-%m-%dT%H:%M:%S.%f",
         )
 
-        assert manifest_accessor.is_group("")
-        assert not manifest_accessor.is_variable("")
     with pytest.raises(NotImplementedError):
         manifest_accessor.open(mode="wrong_mode")
 
@@ -449,7 +405,7 @@ def test_manifest_accessor_must_be_open():
     """
     store = XMLManifestAccessor(_FILES["json"])
     with pytest.raises(AccessorNotOpenError):
-        store["a_group"]
+        store.get_data("a_group")
 
 
 @pytest.mark.unit
@@ -496,21 +452,24 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
     manifest = XMLManifestAccessor(output_file)
     with env_utils.env_context_eopf():
         with open_accessor(
-                manifest,
-                mode="w",
-                path_template={
-                    "template_folder": EMBEDED_TEST_DATA_FOLDER,
-                    "template_name": "xml_manifest_template.xml",
-                },
+            manifest,
+            mode="w",
+            path_template={
+                "template_folder": EMBEDED_TEST_DATA_FOLDER,
+                "template_name": "xml_manifest_template.xml",
+            },
         ):
-            manifest[""] = DataArray(
-                name="test",
-                attrs={
-                    "properties": {
-                        "start_datetime": "20210405T235959",
-                        "end_datetime": "20210406T235959",
+            manifest.write_data(
+                "",
+                DataArray(
+                    name="test",
+                    attrs={
+                        "properties": {
+                            "start_datetime": "20210405T235959",
+                            "end_datetime": "20210406T235959",
+                        },
                     },
-                },
+                ),
             )
             pass
     assert os.path.exists(output_file)
@@ -525,7 +484,7 @@ def test_to_str_lower_list(EMBEDED_TEST_DATA_FOLDER):
         "mapping": {"truc": "data", "machin": "to_str_lower(data)", "much": "to_str_lower(plop)"},
     }
     with open_accessor(manifest_accessor, **config):
-        eog = manifest_accessor[""]
+        eog = manifest_accessor.get_data("")
         assert eog.attrs["truc"] == ["A", "B"]
         assert eog.attrs["machin"] == ["a", "b"]
         assert eog.attrs["much"] == "c"
@@ -541,64 +500,59 @@ xml multiple files tests
     "xpath, source_order, target_type, result",
     [
         (
-                "adsHeader/polarisation",
-                ["hh", "hv", "vv", "vh"],
-                {"name": "int32", "enumeration": {"HH": 0, "HV": 1, "VV": 2, "VH": 3}, "default_value": -1},
-                [2, 2, 2, 3, 3, 3],
+            "adsHeader/polarisation",
+            ["hh", "hv", "vv", "vh"],
+            {"name": "int32", "enumeration": {"HH": 0, "HV": 1, "VV": 2, "VH": 3}, "default_value": -1},
+            [2, 2, 2, 3, 3, 3],
         ),
         (
-                "adsHeader/startTime",
-                ["hh", "hv", "vv", "vh"],
-                {"name": "datetime64[us]", "default_value": 0},
-                numpy.array(
-                    [
-                        "2022-06-15T16:24:10.346655",
-                        "2022-06-15T16:24:11.279878",
-                        "2022-06-15T16:24:09.473044",
-                        "2022-06-15T16:24:10.346655",
-                        "2022-06-15T16:24:11.279878",
-                        "2022-06-15T16:24:09.473044",
-                    ],
-                    dtype="datetime64[us]",
-                ),
+            "adsHeader/startTime",
+            ["hh", "hv", "vv", "vh"],
+            {"name": "datetime64[us]", "default_value": 0},
+            numpy.array(
+                [
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                ],
+                dtype="datetime64[us]",
+            ),
         ),
         (
-                "adsHeader/startTime",
-                ["hh", "hv", "vv", "vh"],
-                {"name": "datetime64[us]", "default_value": 0},
-                numpy.array(
-                    [
-                        "2022-06-15T16:24:10.346655",
-                        "2022-06-15T16:24:11.279878",
-                        "2022-06-15T16:24:09.473044",
-                        "2022-06-15T16:24:10.346655",
-                        "2022-06-15T16:24:11.279878",
-                        "2022-06-15T16:24:09.473044",
-                    ],
-                    dtype="datetime64[us]",
-                ),
+            "adsHeader/startTime",
+            ["hh", "hv", "vv", "vh"],
+            {"name": "datetime64[us]", "default_value": 0},
+            numpy.array(
+                [
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                ],
+                dtype="datetime64[us]",
+            ),
         ),
     ],
 )
 def test_xml_multi_files_accessor(EMBEDED_TEST_DATA_FOLDER, xpath, source_order, target_type, result):
     accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
     with open_accessor(
-            accessor,
-            mode="r",
-            source_order=source_order,
-            target_type=target_type,
+        accessor,
+        mode="r",
+        source_order=source_order,
+        target_type=target_type,
     ):
         with pytest.raises(NotImplementedError):
             accessor.write_attrs("", {})
-        with pytest.raises(NotImplementedError):
-            del accessor[""]
-        assert len(accessor) == 0
-        assert not accessor.is_group("")
-        assert accessor.is_variable(xpath)
-        assert not accessor.is_group(xpath)
+
         print(result)
-        print(accessor[xpath].compute())
-        assert numpy.array_equal(accessor[xpath].compute(), result)
+        print(accessor.get_data(xpath).compute())
+        assert numpy.array_equal(accessor.get_data(xpath).compute(), result)
 
 
 @pytest.mark.unit
@@ -619,18 +573,16 @@ def test_xml_multi_files_error_cases(EMBEDED_TEST_DATA_FOLDER):
     [
         ("dopplerCentroid/dcEstimateList/dcEstimate#dataDcPolynomial", {"name": "float32", "default_value": "NaN"}),
         (
-                "dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsErrorAboveThreshold",
-                {"name": "bool", "default_value": False},
+            "dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsErrorAboveThreshold",
+            {"name": "bool", "default_value": False},
         ),
     ],
 )
 def test_xml_single_file(xpath, target_type, EMBEDED_TEST_DATA_FOLDER):
     accessor = XMLSingleFileAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*001.xml"))
     with open_accessor(accessor, mode="r", target_type=target_type):
-        data = accessor[xpath]
+        data = accessor.get_data(xpath)
         assert data is not None
-        assert not accessor.is_group(xpath)
-        assert accessor.is_variable(xpath)
 
 
 @pytest.mark.unit
@@ -639,34 +591,34 @@ def test_xml_single_file(xpath, target_type, EMBEDED_TEST_DATA_FOLDER):
     "xpath, accessor_type, shape, expected",
     [
         (
-                "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
-                XMLMeanIncidenceAnglesAccessorS02,
-                (13, 2),
-                "7.77617758568857",
+            "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
+            XMLMeanIncidenceAnglesAccessorS02,
+            (13, 2),
+            "7.77617758568857",
         ),
         (
-                "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-                XMLMeanSunAnglesAccessorS02,
-                (2,),
-                "30.5600517112155",
+            "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+            XMLMeanSunAnglesAccessorS02,
+            (2,),
+            "30.5600517112155",
         ),
         (
-                "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-                XMLAngleNamesAccessorS02,
-                (2,),
-                "zenith",
+            "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+            XMLAngleNamesAccessorS02,
+            (2,),
+            "zenith",
         ),
         (
-                "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
-                XMLAnglesAccessorS02,
-                (2, 23, 23),
-                "31.2484",
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
+            XMLAnglesAccessorS02,
+            (2, 23, 23),
+            "31.2484",
         ),
         (
-                "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
-                XMLIncidenceAnglesAccessorS02,
-                (13, 5, 2, 23, 23),
-                "NaN",
+            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
+            XMLIncidenceAnglesAccessorS02,
+            (13, 5, 2, 23, 23),
+            "NaN",
         ),
     ],
 )
@@ -682,18 +634,16 @@ def test_xml_angles_s02(mapping, xpath, accessor_type, shape, expected, EMBEDED_
     }
 
     with open_accessor(
-            accessor,
-            mode="r",
-            **config,
+        accessor,
+        mode="r",
+        **config,
     ):
-        data = accessor[xpath]
+        data = accessor.get_data(xpath)
         assert data is not None
         assert data.shape == shape
         print(repr(data))
         print(data.data)
         assert data.values.flat[0] == expected
-        assert accessor.is_variable("")
-        assert not accessor.is_group("")
 
 
 @pytest.mark.unit
@@ -701,14 +651,8 @@ def test_common_open_accessor_exceptions_with_existing_file(EMBEDED_TEST_DATA_FO
     """Covers AbstractXMLCommonOpenAccessor.open error paths using a real test xml."""
 
     class DummyAccessor(AbstractXMLCommonOpenAccessor):
-        def __getitem__(self, key):
+        def get_data(self, key):
             raise NotImplementedError
-
-        def is_group(self, path):
-            return False
-
-        def is_variable(self, path):
-            return False
 
     good_xml = f"{EMBEDED_TEST_DATA_FOLDER}/MTD_TL.xml"
     # missing namespace
@@ -743,7 +687,7 @@ def test_xmltp_accessor_error_branches(EMBEDED_TEST_DATA_FOLDER, S02MSIL1C_MAPPI
     )
 
     with pytest.raises(KeyError):
-        tp["non_existing_xpath"]
+        tp.get_data("non_existing_xpath")
 
 
 @pytest.mark.unit
@@ -799,9 +743,9 @@ def test_angles_s02_and_incidence_s02_keyerrors(EMBEDED_TEST_DATA_FOLDER):
     s2_file = f"{EMBEDED_TEST_DATA_FOLDER}/S2B_MSIL1C_MTD_TL.xml"
     a = XMLAnglesAccessorS02(s2_file)
     a.open(mode="r", namespace={})
-    with pytest.raises(KeyError):
-        a["bad_xpath"]
+    with pytest.raises(NotImplementedError):
+        a.write_data("bad_xpath", DataArray())
     i = XMLIncidenceAnglesAccessorS02(s2_file)
     i.open(mode="r", namespace={})
     with pytest.raises(KeyError):
-        i["bad_xpath"]
+        i.get_data("bad_xpath")

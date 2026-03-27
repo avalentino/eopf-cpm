@@ -28,7 +28,6 @@ from dask_image.ndinterp import rotate
 from dask_image.ndmorph import binary_opening
 from numpy.fft import fft2
 from numpy.typing import DTypeLike
-from pytest_lazyfixture import lazy_fixture
 from scipy.ndimage import median_filter
 from xarray import DataArray
 from xarray.core.datatree import DataTree
@@ -1024,10 +1023,9 @@ def test_maps_processing_step(
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "product, kwargs, processing_unit_type, expected_id",
+    " kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_quality_datatree"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -1045,7 +1043,7 @@ def test_maps_processing_step(
     ],
 )
 def test_abstract_processing_unit(
-    product,
+    fake_quality_datatree,
     kwargs,
     processing_unit_type: Type[EOProcessingUnit],
     expected_id,
@@ -1060,8 +1058,8 @@ def test_abstract_processing_unit(
     with mock.patch(
         f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
     ) as mock_run:
-        processing_unit.run({"in": product}, **kwargs)
-    mock_run.assert_called_once_with({"in": product}, **kwargs)
+        processing_unit.run({"in": fake_quality_datatree}, **kwargs)
+    mock_run.assert_called_once_with({"in": fake_quality_datatree}, **kwargs)
     assert all(
         (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values()))) for p in mock_run.call_args.args
     )
@@ -1070,10 +1068,9 @@ def test_abstract_processing_unit(
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "product, kwargs, processing_unit_type, expected_product, expected_id",
+    "kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_quality_datatree"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -1086,16 +1083,15 @@ def test_abstract_processing_unit(
                 "dest_path": "/measurements/variable",
             },
             TestAbstractProcessor,
-            lazy_fixture("valide_output_expected_product"),
             "identifier",
         ),
     ],
 )
 def test_abstract_processor(
-    product,
+    fake_quality_datatree,
     kwargs,
     processing_unit_type: Type[EOProcessingUnit],
-    expected_product,
+    valide_output_expected_product,
     expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
@@ -1111,11 +1107,11 @@ def test_abstract_processor(
     with (
         mock.patch(
             f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
-            return_value={"out": expected_product},
+            return_value={"out": valide_output_expected_product},
         ) as mock_run,
     ):
-        p = processing_unit.run_validating({"in": product}, **kwargs)
-    mock_run.assert_called_once_with({"in": product}, mode="default", **kwargs)
+        p = processing_unit.run_validating({"in": fake_quality_datatree}, **kwargs)
+    mock_run.assert_called_once_with({"in": fake_quality_datatree}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(
         (isinstance(p, dict) and all((isinstance(i, DataTree) for i in p.values()))) for p in mock_run.call_args.args
@@ -1161,24 +1157,23 @@ class TestHistoryProcessor(EOProcessingUnit):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "product, kwargs, processing_unit_type",
+    "kwargs, processing_unit_type",
     [
         (
-            lazy_fixture("fake_quality_datatree"),
             {"band": "b10"},
             TestHistoryProcessor,
         ),
     ],
 )
 def test_processor_history(
-    product,
+    fake_quality_datatree,
     kwargs,
     processing_unit_type: Type[EOProcessingUnit],
 ):
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
     results = processing_unit_type().run_validating(
-        inputs={"in": product},
+        inputs={"in": fake_quality_datatree},
         adfs={"dem": AuxiliaryDataFile(name="DEM", path="truc")},
         validation_mode=ValidationMode.NONE,
         **kwargs,

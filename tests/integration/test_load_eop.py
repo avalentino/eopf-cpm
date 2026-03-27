@@ -2,29 +2,28 @@ import json
 import os
 import shutil
 import time
+from pathlib import Path
 from typing import Any, Optional, Union
 
 import pytest
+from xarray import DataTree
 
-from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
+from eopf import open_datatree, write_datatree
+from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 
 # from eopf.exceptions import InvalidProductError
-from eopf.product import EOProduct
-
 # from eopf.product.eo_validation import ValidationMode
 from eopf.store.mapping_factory import EOPFMappingFactory
-from eopf.store.safe import EOSafeStore
-from eopf.store.zarr import EOZarrStore
 from tests.integration.utils import (
     EXCEPTED_MAPPINGS,
     get_test_logger,
     get_test_products_list,
 )
 
-LOCAL_PRODUCTS_DIR = AnyPath(EOPF_CPM_PATH) / "../../../CPM/"
+LOCAL_PRODUCTS_DIR = Path(EOPF_CPM_PATH) / "../../../CPM/"
 # Path to integration test data directory
-INTEGRATION_DIR = AnyPath(EOPF_CPM_PATH) / "../tests/data/integration/"
+INTEGRATION_DIR = Path(EOPF_CPM_PATH) / "../tests/data/integration/"
 ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
 
 # Initialize the Test logger
@@ -36,23 +35,23 @@ DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list()
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if (item.product_type.startswith("S01") and set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+    if (item.product_type.startswith("S01") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S02_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if (item.product_type.startswith("S02") and set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+    if (item.product_type.startswith("S02") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S03_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if (item.product_type.startswith("S03") and set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+    if (item.product_type.startswith("S03") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 
 SUPPORTED_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if item.path.basename not in set(EXCEPTED_MAPPINGS)
+    if item.path.name not in set(EXCEPTED_MAPPINGS)
 ]
 
 marked_products = []  # pytest ... -m "S01" / "S02" / "S03"
@@ -96,30 +95,23 @@ def find_test_products(
         test_products: list[AnyPath] = list()
         for product in test_products_list:
             if EOPFMappingFactory().guess_can_read(mapping_content, product):
-                test_products.extend(product)
+                test_products.append(product)
         return test_products  # Return all products that matches the given mapping_content
 
     return None  # No product was found
 
 
 def save_eop_to_zarr(
-    eop: EOProduct,
+    eop: DataTree,
     product_type: str,
-) -> AnyPath:
+) -> Path:
     """
-    Save the received EOProduct to ZARR storage format and return its AnyPath.
+    Save the received EOProduct to ZARR storage format and return its Path.
     """
     # Save to ZARR
-    zarr_name = f"{product_type}_test_product_{eop.name}"
-    write_store = EOZarrStore(ZARR_TMP_DIR)
-    write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
-    write_store[zarr_name] = eop
-    write_store.close()
-    zarr_product = write_store.url / zarr_name
-
-    if not zarr_product.suffixes:
-        zarr_product = write_store.url / zarr_name + write_store.EXTENSION
-
+    zarr_name = f"{product_type}_test_product_{eop.name}.zarr"
+    zarr_product = ZARR_TMP_DIR / zarr_name
+    write_datatree(eop, zarr_product,engine="zarr")
     return zarr_product
 
 
@@ -130,14 +122,14 @@ def zarr_temp_directory():
     and remove it after the tests are run.
     """
     # Create the temporary directory
-    os.makedirs(ZARR_TMP_DIR.path, exist_ok=True)
+    os.makedirs(ZARR_TMP_DIR, exist_ok=True)
     yield ZARR_TMP_DIR  # This will be returned to the test function
 
     # Remove the temporary directory after the test
-    shutil.rmtree(ZARR_TMP_DIR.path, ignore_errors=True)
+    shutil.rmtree(ZARR_TMP_DIR, ignore_errors=True)
 
 
-def compare_conversion_performance(product_name: str, zarr_product: AnyPath, conversion_time: float) -> bool | None:
+def compare_conversion_performance(product_name: str, zarr_product: Path, conversion_time: float) -> bool | None:
     """
     Check if the newly created zarr is comparable to previous zarr product, comparing:
         - file size (in number of bytes)
@@ -148,7 +140,7 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
     ----------
     product_name: str
         Name of the product (used to find reference performances)
-    zarr_product: AnyPath
+    zarr_product: Path
         Path to the converted Zarr product
     conversion_time: float
         Measured time for the conversion
@@ -162,8 +154,9 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
     ValueError
         If a performance is worse than before, with a 10% margin
     """
-    zarr_size = zarr_product.get_size()
-    nb_files = zarr_product.get_number_of_files()
+    zarr_product_any = AnyPath.cast(zarr_product)
+    zarr_size = zarr_product_any.get_size()
+    nb_files = zarr_product_any.get_number_of_files()
 
     ref_json_path = INTEGRATION_DIR / "ref_performances.json"
     with open(str(ref_json_path), "r") as ref_file:
@@ -215,7 +208,7 @@ def compare_conversion_performance(product_name: str, zarr_product: AnyPath, con
     marked_products,
 )
 def test_SAFE_load_to_eop_to_zarr(
-    zarr_temp_directory,
+    zarr_temp_directory: Path,
     product_type: str,
     processing_version: str,
 ):
@@ -247,7 +240,7 @@ def test_SAFE_load_to_eop_to_zarr(
         raise RuntimeError(msg)
 
     # Test product loading
-    eoProduct = EOSafeStore(test_product, mask_and_scale=False).load()
+    eoProduct = open_datatree(test_product, mask_and_scale=False,engine="safe")
 
     # # Check if model is valid against pydantic model
     # try:
@@ -264,7 +257,7 @@ def test_SAFE_load_to_eop_to_zarr(
     assert zarr_product.exists(), "Conversion output was not written"
 
     # Test ZARR product loading into EOProduct
-    z_eoProduct = EOZarrStore(zarr_product, mask_and_scale=False).load()
+    z_eoProduct = open_datatree(zarr_product, mask_and_scale=False,engine="zarr")
 
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct
@@ -273,5 +266,5 @@ def test_SAFE_load_to_eop_to_zarr(
     compare_conversion_performance(product_type, zarr_product, conversion_time)
 
     # Delete the zarr product
-    zarr_product.rm(recursive=True)
+    shutil.rmtree(zarr_product)
     assert not zarr_product.exists()

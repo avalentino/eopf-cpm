@@ -918,6 +918,19 @@ class AnyPath:
             output += self._parent.protocol_list()
         return output
 
+    def get_size(self) -> float:
+        if self.isfile():
+            return self.info()["size"]
+        else:
+            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
+
+    def get_number_of_files(self) -> int:
+        if self.isfile():
+            raise NotADirectoryError(
+                f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
+            )
+        return len(self.find())
+
 
 def is_local_path(url: str | Path) -> bool:
     if isinstance(url, Path):

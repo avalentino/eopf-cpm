@@ -54,7 +54,7 @@ def get_test_products_list(
     test_products = [
         test_product
         for test_product in test_products
-        if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES)) and not test_product.iscompressed()
+        if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES)) and not test_product.is_archive_candidate()
     ]
     return test_products
 

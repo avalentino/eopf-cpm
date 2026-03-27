@@ -340,7 +340,7 @@ Table 3‑1: EOPF Sentinel Product Types
      - L0
      - GN\_0\_GNS\_\_G
        GN_0_GNS\_\_\_
-   * - S03ALTL0\_
+   * - S03SRAL0\_
      - SRAL
      -
      - L0 observation
@@ -352,17 +352,17 @@ Table 3‑1: EOPF Sentinel Product Types
      - L0 calibration
      - SR\_0_CAL\_\_\_
        SR\_0\_CAL\_\_G
-   * - S03ALTL1A
+   * - S03SRAL1A
      - SRAL
      -
      - L1A
      - SR\_1_SRA\_A\_
-   * - S03ALTL1B
+   * - S03SRAL1B
      - SRAL
      -
      - L1B
      - SR\_1\_SRA\_BS
-   * - S03ALTL1R
+   * - S03SRAL1R
      - SRAL
      -
      - Echos parameters
@@ -382,7 +382,7 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - Sea Ice
      - SR\_2\_LAN\_SI
-   * - S03ALTCAL
+   * - S03SRACAL
      - SRAL
      -
      - CAL1/CAL2

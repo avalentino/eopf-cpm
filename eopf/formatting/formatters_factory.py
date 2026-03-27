@@ -18,6 +18,7 @@ formatters_factory.py
 Yet again an other factory pattern
 
 """
+
 # Proper to factory to register plugin
 # pylint: disable=import-outside-toplevel
 

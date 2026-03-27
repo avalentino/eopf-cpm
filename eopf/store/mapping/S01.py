@@ -1,10 +1,12 @@
 import copy
+import datetime
 import glob
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple
 
 import numpy as np
 import pandas as pd
+import xarray as xr
 import xmlschema
 from defusedxml.ElementTree import fromstring, tostring
 from pydantic import alias_generators
@@ -32,17 +34,26 @@ def to_snake_recursive(
     return struct
 
 
+def sanitize_dollar_values(values: Any) -> Any:
+    fixed = values
+    if isinstance(values, str):
+        fixed = list(map(np.float64, values.split(" ")))
+    return fixed
+
+
 def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
     fixed = {}
     if isinstance(struct, dict):
         for k, v in struct.items():
             if k == "@count":
                 continue
-            if k[-5:] == "_list":
+            elif k[-5:] == "_list":
                 try:
                     fixed[k] = fix_lists(struct[k][k[:-5]])
                 except Exception:
                     fixed[k] = fix_lists(fix_lists(struct[k]))
+            elif k == "$":
+                fixed = sanitize_dollar_values(v)
             else:
                 fixed[k] = fix_lists(struct[k])
 
@@ -115,7 +126,7 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
         start=additional_info["product_first_line_utc_time"],
         end=additional_info["product_last_line_utc_time"],
         periods=additional_info["number_of_lines"],
-    )
+    ).astype("<M8[ns]")
     pixel = np.arange(0, additional_info["number_of_samples"], dtype=int)
     line = np.arange(0, additional_info["number_of_lines"], dtype=int)
     ground_range = np.linspace(
@@ -180,26 +191,35 @@ def sanitize_quality_slant_range_coord(
 
 
 def prepare_noise_azimuth(product: DataTree) -> None:
-    if "noise_azimuth" not in product.quality:
-        return
-    noise_azimuth = product.quality.noise_azimuth.compute()
-    noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
-        first_azimuth_time=noise_azimuth.first_azimuth_line,
-        last_azimuth_time=noise_azimuth.last_azimuth_line,
-        first_range_sample=noise_azimuth.first_range_sample,
-        last_range_sample=noise_azimuth.last_range_sample,
+    noise_azimuth_node = product["quality/noise_azimuth"]
+    noise_azimuth = noise_azimuth_node.ds.compute()
+
+    noise_azimuth_lut_with_coords = noise_azimuth["noise_azimuth_lut"].assign_coords(
+        first_azimuth_line=noise_azimuth["first_azimuth_line"],
+        last_azimuth_line=noise_azimuth["last_azimuth_line"],
+        first_range_sample=noise_azimuth["first_range_sample"],
+        last_range_sample=noise_azimuth["last_range_sample"],
     )
-    product.quality["noise_azimuth"] = DataTree(
-        dataset=Dataset(
-            data_vars=dict(
-                noise_azimuth_lut=DataArray(
-                    data=noise_azimuth_lut_with_coords,
-                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
-                ),
+
+    parent_attrs = dict(noise_azimuth.attrs)
+    lut_attrs = dict(noise_azimuth["noise_azimuth_lut"].attrs)
+
+    # Remove variables from the parent dataset, but keep parent attrs
+    noise_azimuth_node.ds = xr.Dataset(attrs=parent_attrs)
+
+    for swath in noise_azimuth_lut_with_coords["swath"].values:
+        swath_name = str(swath)
+
+        swath_lut = (
+            noise_azimuth_lut_with_coords.sel(swath=swath).drop_vars("swath", errors="ignore").assign_attrs(lut_attrs)
+        )
+
+        noise_azimuth_node[swath_name] = DataTree(
+            xr.Dataset(
+                data_vars={"noise_azimuth_lut": swath_lut},
+                attrs=parent_attrs,
             ),
-            attrs=noise_azimuth.attrs,
-        ),
-    )
+        )
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
@@ -344,6 +364,29 @@ def assign_range_coord_to_antena_pattern_vars(product: DataTree) -> None:
             product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
                 data_var.azimuth_time.attrs,
             )
+
+
+def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
+    corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
+    gcp = burst_data["conditions"]["gcp"]
+    latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    longitude = gcp["longitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    geojson = {
+        "coordinates": [
+            [
+                [longitude[0][0], latitude[0][0]],
+                [longitude[0][1], latitude[0][1]],
+                [longitude[1][1], latitude[1][1]],
+                [longitude[1][0], latitude[1][0]],
+                [longitude[0][0], latitude[0][0]],
+            ],
+        ],
+        "type": "Polygon",
+    }
+    attrs = copy.deepcopy(burst_data["attributes"])
+    attrs["stac_discovery"]["geometry"] = geojson
+    attrs["stac_discovery"]["properties"]["burts"] = burst_data["attributes"]["other_metadata"]["burst_id"]
+    return attrs
 
 
 class S01GRHSafeFinalize(EODataTreeSafeFinalize):
@@ -587,18 +630,31 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
-            product = DataTree(name=product_burst_name)
-            product.attrs = product_burst_data["attributes"]
-            for var_name, var in product_burst_data["measurements"].items():
-                product[f"measurements/{var_name}"] = var
-            for group_name, group in product_burst_data["conditions"].items():
-                for var_name, var in group.items():
-                    product[f"conditions/{group_name}/{var_name}"] = var
-            for group_name, group in product_burst_data["quality"].items():
-                for var_name, var in group.items():
-                    product[f"quality/{group_name}/{var_name}"] = var
-            eop[product_burst_name] = product
+            self._rebuild_burst_hierarchy(eop, product_burst_data, product_burst_name)
+
         return eop
+
+    def _rebuild_burst_hierarchy(self, eop: DataTree, product_burst_data: Any, product_burst_name: str) -> None:
+        product = DataTree(name=product_burst_name)
+        product.attrs = build_burst_polygon(product_burst_data)
+        for var_name, var in product_burst_data["measurements"].items():
+            product[f"measurements/{var_name}"] = var
+        for group_name, group in product_burst_data["conditions"].items():
+            for var_name, var in group.items():
+                product[f"conditions/{group_name}/{var_name}"] = var
+        for group_name, group in product_burst_data["quality"].items():
+            data_vars: dict[str, xr.DataArray] = {}
+
+            for var_name, var in group.items():
+                if isinstance(var, xr.DataArray):
+                    data_vars[var_name] = var
+                else:
+                    for v_name, v in var.items():
+                        data_vars[v_name] = v
+
+            product[f"quality/{group_name}"] = DataTree(xr.Dataset(data_vars=data_vars))
+
+        eop[product_burst_name] = product
 
     @staticmethod
     def _extract_container_data(container: DataTree) -> Dict[str, Any]:
@@ -638,11 +694,15 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     burst_info["lines_per_burst"] * burst_idx,
                     burst_info["lines_per_burst"] * (burst_idx + 1),
                 )
+                stop = datetime.datetime.strptime(
+                    first_azimuth_time_burst,
+                    "%Y-%m-%dT%H:%M:%S.%f",
+                ) + datetime.timedelta(seconds=burst_info["lines_per_burst"] * burst_info["azimuth_time_interval"])
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,
+                    end=stop.isoformat(),
                     periods=burst_info["lines_per_burst"],
-                    freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
-                )
+                ).astype("<M8[ns]")
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.isel(azimuth_time=slice(start_idx, end_idx))
@@ -806,12 +866,10 @@ class S01SL0_SafePreprocess(EOPreprocess):
         logger.info(f"Pre-processing START of S01 L0 product {url.path}")
 
         # make sure we have the product locally
-        self._tmp_download_dir = url.get()
         if not url.islocal():
-            logger.info(f"Downloading {url.path} to {self._tmp_download_dir.path}")
             # download the product locally if stored remote
             self._tmp_download_dir = url.get(recursive=True)
-            logger.info("Downloading finished")
+            logger.info(f"Downloaded {url.path} to {self._tmp_download_dir.path}")
         else:
             self._tmp_download_dir = url
 
@@ -825,7 +883,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
             return subpath
 
         subpath.mkdir()
-        for elem_path in self._tmp_download_dir.glob("/**/*"):
+        for elem_path in self._tmp_download_dir.glob("**/*"):
             # iterate over all downloaded products
             if elem_path.path.endswith("manifest.safe"):
                 # manifest will not be moved directly

@@ -588,7 +588,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
             # overwrite outside filter selection with np.nan
             array_idx = [slice(None)] * len(reshaped_ndarray.shape)
-            array_idx[dim_idx] = dim_loc  # type:ignore
+            array_idx[dim_idx] = dim_loc  # type: ignore
 
             return DataArray(data=reshaped_ndarray[*array_idx])
 

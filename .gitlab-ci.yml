@@ -160,14 +160,15 @@ integration-tests-s1:
     - schedules
   before_script:
     - pip install uv
+    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
-    - >-
-      uv run --extra tests --extra notebook --frozen --link-mode=copy
-      python tests/data_retrieval.py S1
+    #- >-
+    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
+    #  python tests/data_retrieval.py S1
     - >-
       uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
@@ -176,9 +177,8 @@ integration-tests-s1:
       --cov-append
       --s3
       --ci
-      -v tests/store/test_safe_store_mappings.py
-      -m integration
-      -k "S1_ and not S2_ and not S3_" -v
+      -v tests/integration/test_load_eop.py
+      -m "integration and S01"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
@@ -188,14 +188,15 @@ integration-tests-s2:
     - schedules
   before_script:
     - pip install uv
+    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
-    - >-
-      uv run --extra tests --extra notebook --frozen --link-mode=copy
-      python tests/data_retrieval.py S2
+    #- >-
+    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
+    #  python tests/data_retrieval.py S2
     - >-
       uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
@@ -204,16 +205,15 @@ integration-tests-s2:
       --cov-append
       --s3
       --ci
-      -v tests/store/test_safe_store_mappings.py
-      -m integration
-      -k "S2_ and not S1_ and not S3_" -v
+      -v tests/integration/test_load_eop.py
+      -m "integration and S02"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
 integration-tests-s3:
   stage: test
   only:
-    - schedules
+   - schedules
   before_script:
     - pip install uv
   needs:
@@ -221,9 +221,9 @@ integration-tests-s3:
   dependencies:
     - unit-tests
   script:
-    - >-
-      uv run --extra tests --extra notebook --frozen --link-mode=copy
-      python tests/data_retrieval.py S3
+    #- >-
+    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
+    #  python tests/data_retrieval.py S3
     - >-
       uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
@@ -232,9 +232,8 @@ integration-tests-s3:
       --cov-append
       --s3
       --ci
-      -v tests/store/test_safe_store_mappings.py
-      -m integration
-      -k "S3_ and not S1_ and not S2_" -v
+      -v tests/integration/test_load_eop.py
+      -m "integration and S03"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 

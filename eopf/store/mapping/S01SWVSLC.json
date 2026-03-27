@@ -1692,10 +1692,8 @@
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sar:frequency_band": "Text(C)",
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
-            "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
-            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
             "sar:observation_direction": "",
-            "sar:bean_ids": ""
+            "sar:beam_ids": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath"
         },
         "links": [
             {
@@ -1713,12 +1711,13 @@
             "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
             "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
             "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
-            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)"
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+            "sar:polarization": "adsHeader/polarisation"
         }
     },
     "stac_discovery_annotation_manifest": {
         "properties": {
-            "datetime": "Text(None)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
@@ -1726,21 +1725,37 @@
             "instruments": [
                 "sar"
             ],
+            "provider": [
+                {
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
+                    "roles": [
+                        "Text(processor)"
+                    ]
+                },
+                {
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation)",
+                    "roles": [
+                        "Text(producer)"
+                    ]
+                }
+            ],
             "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SWVSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
-            "processing:software": {
-                "name": "Text(Sentinel-1 EOPF)",
-                "version": "Text(2.5.8)"
-            },
+            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
+            "processing:lineage": "Text(systematic)",
+            "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
+            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass)",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-            "sar:frequency_band": "Text(C)"
+            "sar:frequency_band": "Text(C)",
+            "sar:observation_direction": "",
+            "sar:beam_ids": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath"
         }
     },
     "other_metadata_manifest": {
@@ -1809,75 +1824,6 @@
                 "output_data_st_dev_outside_nominal_range_flag": "to_bool(qualityInformation/qualityDataList/qualityData[1]/imageQuality/outputDataStDevOutsideNominalRangeFlag)",
                 "output_data_mean": "to_complex(qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean)",
                 "output_data_std_dev": "to_complex(qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev)"
-            }
-        },
-        "downlink_information": {
-            "swath": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
-            "azimuth_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/azimuthTime)",
-            "first_line_sensing_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/firstLineSensingTime)",
-            "last_line_sensing_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/lastLineSensingTime)",
-            "prf": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/prf)",
-            "num_err_sync_marker": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSyncMarker)",
-            "num_err_data_take_id": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrDataTakeId)",
-            "num_err_ecc_number": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrEccNumber)",
-            "num_err_test_mode": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrTestMode)",
-            "num_err_rx_channel_id": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrRxChannelId)",
-            "num_err_instrument_config_id": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrInstrumentConfigId)",
-            "num_err_packet_count": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrPacketCount)",
-            "num_err_pri_count": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrPriCount)",
-            "num_err_ssb_error_flag": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSsbErrorFlag)",
-            "num_err_baq_mode": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrBaqMode)",
-            "num_err_baq_block_length": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrBaqBlockLength)",
-            "num_err_range_decimation": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrRangeDecimation)",
-            "num_err_rx_gain": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrRxGain)",
-            "num_err_tx_ramp_rate": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrTxRampRate)",
-            "num_err_tx_pulse_start_frequency": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrTxPulseStartFrequency)",
-            "num_err_rank": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrRank)",
-            "num_err_pri": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrPri)",
-            "num_err_swst": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSwst)",
-            "num_err_swl": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSwl)",
-            "num_err_polarisation": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrPolarisation)",
-            "num_err_temp_comp": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrTempComp)",
-            "num_err_elevation_beam_address": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrElevationBeamAddress)",
-            "num_err_azimuth_beam_address": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrAzimuthBeamAddress)",
-            "num_err_sas_test_mode": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSasTestMode)",
-            "num_err_cal_type": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrCalType)",
-            "num_err_calibration_beam_address": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrCalibrationBeamAddress)",
-            "num_err_cal_mode": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrCalMode)",
-            "num_err_tx_pulse_number": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrTxPulseNumber)",
-            "num_err_signal_type": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSignalType)",
-            "num_err_swap_flag": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSwapFlag)",
-            "num_err_swath_number": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrSwathNumber)",
-            "num_err_number_of_quads": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numErrNumberOfQuads)",
-            "num_isp_header_errors": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/bitErrorCount/numIspHeaderErrors)",
-            "pri": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/pri)",
-            "rank": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/rank)",
-            "ecc_number": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/eccNumber)",
-            "rx_channel_id": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/rxChannelId)",
-            "instrument_config_id": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/instrumentConfigId)",
-            "rx_gain": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/rxGain)",
-            "tx_pulse_length": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/txPulseLength)",
-            "tx_pulse_start_frequency": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/txPulseStartFrequency)",
-            "tx_pulse_ramp_rate": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/txPulseRampRate)",
-            "swath_number": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swathNumber)",
-            "swst_azimuth_time": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swstList/swst/azimuthTime",
-            "swst_value": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swstList/swst/value",
-            "swl_azimuth_time": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swlList/swl/azimuthTime",
-            "swl_value": "generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/swlList/swl/value",
-            "baq_block_length": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/baqBlockLength)",
-            "echo_format": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/echoFormat)",
-            "noise_format": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/noiseFormat)",
-            "calibration_format": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/calibrationFormat)",
-            "mean_bit_rate": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/dataFormat/meanBitRate)",
-            "decimation_filter_bandwidth": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/rangeDecimation/decimationFilterBandwidth)",
-            "sampling_frequency_after_decimation": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/rangeDecimation/samplingFrequencyAfterDecimation)",
-            "filter_length": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/rangeDecimation/filterLength)",
-            "pointing_status": {
-                "azimuth_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/pointingStatusList/pointingStatus/azimuthTime)",
-                "aocs_op_mode": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/pointingStatusList/pointingStatus/aocsOpMode)",
-                "roll_error_flag": "to_b1(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/pointingStatusList/pointingStatus/rollErrorFlag)",
-                "pitch_error_flag": "to_b1(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/pointingStatusList/pointingStatus/pitchErrorFlag)",
-                "yaw_error_flag": "to_b1(generalAnnotation/downlinkInformationList/downlinkInformation/downlinkValues/pointingStatusList/pointingStatus/yawErrorFla)g"
             }
         },
         "raw_data_analysis": {

@@ -24,7 +24,7 @@ from pathlib import Path
 from eopf import __version__  # noqa
 from eopf.config import EOConfiguration
 
-test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").absolute()
+test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "ut" / "data").absolute()
 
 conf = EOConfiguration()
 conf.load_file(str(test_data_folder / "config" / "eopf.toml"))

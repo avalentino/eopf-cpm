@@ -179,6 +179,7 @@ integration-tests-s1:
       --ci
       -v tests/integration/test_load_eop.py
       -m "integration and S01"
+      --integration
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 

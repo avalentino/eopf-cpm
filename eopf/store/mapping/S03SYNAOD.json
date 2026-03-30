@@ -1353,8 +1353,7 @@
                     "dtype": "<u2"
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "uint16"
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1389,8 +1388,7 @@
                     "fill_value": 65535
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "uint16"
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1435,8 +1433,7 @@
                     "fill_value": 999999
                 },
                 "mask_and_scale": {
-                    "fill_value": 999999,
-                    "eopf_target_dtype": "uint32"
+                    "fill_value": 999999
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1481,8 +1478,7 @@
                     "fill_value": 999999
                 },
                 "mask_and_scale": {
-                    "fill_value": 999999,
-                    "eopf_target_dtype": "uint32"
+                    "fill_value": 999999
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

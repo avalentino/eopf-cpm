@@ -115,3 +115,4 @@ def test_s3_temp_dir_cleanup_bis(OUTPUT_DIR, TEST_DATA_SECRET, s3_output_test_da
     EOTemporaryFolder().cleanup()
 
     assert not temp_dir.exists()
+    EOTemporaryFolder.clear()

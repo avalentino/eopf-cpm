@@ -134,7 +134,7 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
             loaded_prod = open_datatree(filename_or_obj=pf.get_url_and_params()[0])
             assert "measurements" in loaded_prod
             pf.rm(recursive=True)
-
+    EOTemporaryFolder.clear(gc_collect=True)
 
 @pytest.mark.unit
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
@@ -182,6 +182,7 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
     assert output_product.exists()
     loaded_prod = open_datatree(filename_or_obj=output_product.get_url_and_params()[0])
     assert "measurements" in loaded_prod
+    EOTemporaryFolder.clear(gc_collect=True)
 
 
 def run_runner(yaml_file):

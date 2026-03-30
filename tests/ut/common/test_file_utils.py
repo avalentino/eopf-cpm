@@ -61,34 +61,38 @@ SAMPLE_NOISE = """
 """
 
 
+@pytest.fixture
+def embedbed_test_data_folder_str(EMBEDED_TEST_DATA_FOLDER_UNIT):
+    return str(EMBEDED_TEST_DATA_FOLDER_UNIT)
+
 @pytest.mark.unit
-def test_load_yaml_file(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_load_yaml_file(embedbed_test_data_folder_str):
     trigger_filename = "trigger.yaml"
-    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "triggering", trigger_filename)
+    filepath = os.path.join(embedbed_test_data_folder_str, "triggering", trigger_filename)
     load_yaml_file(filepath)
     with pytest.raises(FileNotFoundError):
-        load_yaml_file(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "trigger_not.yaml"))
+        load_yaml_file(os.path.join(embedbed_test_data_folder_str, "trigger_not.yaml"))
     with pytest.raises(Exception):
-        load_yaml_file(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "malformed.yaml"))
+        load_yaml_file(os.path.join(embedbed_test_data_folder_str, "malformed.yaml"))
 
 
 @pytest.mark.unit
-def test_load_json_file(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_load_json_file(embedbed_test_data_folder_str):
     trigger_filename = "trigger.json"
-    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, trigger_filename)
+    filepath = os.path.join(embedbed_test_data_folder_str, trigger_filename)
     load_json_file(filepath)
     with pytest.raises(FileNotFoundError):
-        load_json_file(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "trigger_not.json"))
+        load_json_file(os.path.join(embedbed_test_data_folder_str, "trigger_not.json"))
     with pytest.raises(Exception):
-        load_json_file(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "malformed.json"))
+        load_json_file(os.path.join(embedbed_test_data_folder_str, "malformed.json"))
 
 
 @pytest.mark.unit
-def test_file_exists(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_file_exists(embedbed_test_data_folder_str):
     trigger_filename = "trigger.yaml"
-    path_obj = AnyPath(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "triggering", trigger_filename))
+    path_obj = AnyPath(os.path.join(embedbed_test_data_folder_str, "triggering", trigger_filename))
     assert path_obj.exists()
-    path_obj = AnyPath(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "trigger_not.json"))
+    path_obj = AnyPath(os.path.join(embedbed_test_data_folder_str, "trigger_not.json"))
     assert not path_obj.exists()
 
 
@@ -172,14 +176,14 @@ def test_any_path_get_s3(
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_dir", "olci_zip", "olci_zip_alt"],
 )
 def test_any_path_local(
-    EMBEDED_TEST_DATA_FOLDER_UNIT, prefix, path, exists, isfile, isdir, size, iscompressed,
+        embedbed_test_data_folder_str, prefix, path, exists, isfile, isdir, size, iscompressed,
     protocol,
 ):
     """
     Unit test for AnyPath wrapper functions
     """
 
-    full_path = prefix + os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, path)
+    full_path = prefix + os.path.join(embedbed_test_data_folder_str, path)
     path_obj = AnyPath(full_path)
     assert path_obj.exists() == exists
     assert path_obj.isfile() == isfile
@@ -196,26 +200,26 @@ def test_any_path_local(
 
 
 @pytest.mark.unit
-def test_any_path_explore(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_explore(embedbed_test_data_folder_str):
     """
     Unit test for directory and archive exploration with AnyPath
     """
 
     # Directory
-    full_path = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light")
+    full_path = os.path.join(embedbed_test_data_folder_str, "OLCI_COG_light")
     path_obj = AnyPath(full_path)
 
     child_obj = path_obj.ls()
     assert len(child_obj) == 3
 
-    root_path = osp.join(osp.abspath(EMBEDED_TEST_DATA_FOLDER_UNIT), "OLCI_COG_light")
+    root_path = osp.join(osp.abspath(embedbed_test_data_folder_str), "OLCI_COG_light")
     content = []
     for item in child_obj:
         assert os.path.normpath(osp.dirname(str(item))) == os.path.normpath(root_path)
         content.append(osp.basename(osp.realpath(str(item))))
 
     # Zip archive
-    full_path = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = os.path.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path)
 
     child_obj = path_obj.ls()
@@ -263,13 +267,13 @@ def test_any_path_mkdir(OUTPUT_DIR):
 
 
 @pytest.mark.unit
-def test_any_path_find(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_find(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.find()
     """
 
     # Directory
-    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light"))
+    full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light"))
     path_obj = AnyPath(full_path) / "coordinates"
 
     results = path_obj.find()
@@ -298,7 +302,7 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER_UNIT):
         assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Zip archive
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "coordinates"
 
     results = path_obj.find()
@@ -318,17 +322,17 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_any_path_find_dot_in_path(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_find_dot_in_path(embedbed_test_data_folder_str):
     # Directory
-    full_path = EMBEDED_TEST_DATA_FOLDER_UNIT / "." / "OLCI_COG_light"
+    full_path = embedbed_test_data_folder_str + "/./" + "OLCI_COG_light"
     path_obj = AnyPath.cast(full_path)
 
     assert len(path_obj.find(".*.nc")) != 0
 
 
 @pytest.mark.unit
-def test_any_path_find_relative(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    with change_working_dir(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_find_relative(embedbed_test_data_folder_str):
+    with change_working_dir(embedbed_test_data_folder_str):
         # Directory
         full_path = "./" + "OLCI_COG_light"
         path_obj = AnyPath(full_path)
@@ -336,13 +340,13 @@ def test_any_path_find_relative(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_glob(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.glob()
     """
 
     # Directory
-    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light"))
+    full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light"))
     path_obj = AnyPath(full_path)
 
     results = path_obj.glob("**/longitude.nc")
@@ -357,7 +361,7 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER_UNIT):
         assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Zip archive
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path)
     results = path_obj.glob("**/longitude.nc")
     assert len(results) == 2
@@ -368,13 +372,13 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_any_path_glob_zips(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_glob_zips(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.glob()
     """
 
     # zips in folder
-    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "zips"))
+    full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "zips"))
     path_obj = AnyPath(full_path)
 
     results = path_obj.glob("*")
@@ -469,13 +473,13 @@ def test_anypath_truediv_preserves_trailing_slash_from_base_when_joining():
 
 
 @pytest.mark.unit
-def test_any_path_open(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_open(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.open()
     """
 
     # Directory
-    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light", "attrs.json"))
+    full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light", "attrs.json"))
     path_obj = AnyPath(full_path)
 
     with path_obj.open() as file_obj:
@@ -487,7 +491,7 @@ def test_any_path_open(EMBEDED_TEST_DATA_FOLDER_UNIT):
     assert data == ref_data
 
     # Zip archive
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
     with path_obj.open() as file_obj:
         data = json.load(file_obj)
@@ -521,13 +525,13 @@ def test_any_path_touch(OUTPUT_DIR):
 
 
 @pytest.mark.unit
-def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_cat(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.cat()
     """
 
     # Directory
-    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light", "attrs.json"))
+    full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light", "attrs.json"))
     path_obj = AnyPath(full_path)
 
     data = path_obj.cat()
@@ -538,7 +542,7 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER_UNIT):
     assert data == ref_data
 
     # Zip archive
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
     data = path_obj.cat()
 
@@ -713,13 +717,13 @@ def test_any_path_make_absolute(ref, path, abspath):
 
 
 @pytest.mark.unit
-def test_any_path_get(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_get(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.get()
     """
 
     # Local file will not call get()
-    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light", "attrs.json"))
+    full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light", "attrs.json"))
     path_obj = AnyPath(full_path)
 
     local_path = path_obj.get()
@@ -729,7 +733,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER_UNIT):
         ref_data = file_obj.read()
 
     # Zip archive a file
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
     local_path_dir = path_obj.get()
     local_path_file = local_path_dir / "attrs.json"
@@ -743,7 +747,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER_UNIT):
     assert data == ref_data
 
     # Zip archive full
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path)
     local_path = path_obj.get(recursive=True)
     print(local_path)
@@ -756,12 +760,12 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_any_path_reference(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_reference(embedbed_test_data_folder_str):
     """
     Unit test for a NetCDF file opened with kerchunk ("reference" filesystem)
     """
 
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
+    full_path = osp.join(embedbed_test_data_folder_str, "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
     first_obj = AnyPath(full_path)
     with first_obj.open() as nc_file:
         zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(nc_file, first_obj.path).translate()
@@ -790,7 +794,7 @@ def test_any_path_equals():
 
 
 @pytest.mark.unit
-def test_any_path_dirname(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_dirname(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.dirname
     """
@@ -817,7 +821,7 @@ def test_any_path_dirname(EMBEDED_TEST_DATA_FOLDER_UNIT):
     assert dir_dir_d.absolute.path == os.path.normpath(osp.dirname(cwd))
 
     # Zip filesystem
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip")
+    full_path = osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
 
     dir_obj = path_obj.dirname()
@@ -843,7 +847,7 @@ def test_any_path_in_dict():
 
 
 @pytest.mark.unit
-def test_any_path_sort(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_sort(embedbed_test_data_folder_str):
     """
     Unit test to check we can sort AnyPath
     """
@@ -852,7 +856,7 @@ def test_any_path_sort(EMBEDED_TEST_DATA_FOLDER_UNIT):
     path_b = AnyPath("eopf/common")
     path_c = AnyPath("eopf/store")
     path_d = AnyPath("tests")
-    path_e = AnyPath(osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "OLCI_COG_light.zip"))
+    path_e = AnyPath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light.zip"))
 
     sorted_list = sorted([path_d, path_e, path_b, path_c, path_a])
 
@@ -872,12 +876,12 @@ def test_any_path_sort(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_any_path_info(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_info(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.info()
     """
 
-    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
+    full_path = osp.join(embedbed_test_data_folder_str, "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
     path_obj = AnyPath(full_path)
 
     info = path_obj.info()
@@ -894,7 +898,7 @@ def test_any_path_info(EMBEDED_TEST_DATA_FOLDER_UNIT):
         ("foo/bar/file.txt", False, ["local"]),
         ("s3://bucket/data", False, ["s3"]),
         ("s3:bucket/data", False, ["s3"]),
-        ("EMBEDED_TEST_DATA_FOLDER_UNIT/OLCI_COG_light.zip", False, ["zip", "local"]),
+        ("embedbed_test_data_folder_str/OLCI_COG_light.zip", False, ["zip", "local"]),
         ("S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR, True, ["zip", "s3"]),
         ("zip::S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR, True, ["zip", "s3"]),
     ],
@@ -904,7 +908,7 @@ def test_any_path_protocol_list(
     raw_path: str,
     use_real_s3_options: bool,
     protocols: list[str],
-        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+        embedbed_test_data_folder_str: str,
     s3_test_data: tuple[str | None, str],
     s3_config_real: dict,
 ) -> None:
@@ -913,7 +917,7 @@ def test_any_path_protocol_list(
     """
     protocol, base_path = s3_test_data
 
-    clean_path = raw_path.replace("EMBEDED_TEST_DATA_FOLDER_UNIT", EMBEDED_TEST_DATA_FOLDER_UNIT)
+    clean_path = raw_path.replace("embedbed_test_data_folder_str", embedbed_test_data_folder_str)
 
     if "S3_TEST_DATA_FOLDER" in clean_path:
         if protocol is None:
@@ -951,12 +955,12 @@ def test_any_path_add():
     ],
     ids=["file", "s3", "s3_short"],
 )
-def test_any_path_is_serializable(path, options, protocols, EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_any_path_is_serializable(path, options, protocols, embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.protocol_list()
     """
 
-    clean_path = path.replace("EMBEDED_TEST_DATA_FOLDER_UNIT", EMBEDED_TEST_DATA_FOLDER_UNIT)
+    clean_path = path.replace("embedbed_test_data_folder_str", embedbed_test_data_folder_str)
 
     path_obj = AnyPath(clean_path, **options)
 
@@ -986,9 +990,9 @@ def test_replace_text_in_json():
 
 
 @pytest.mark.unit
-def test_file_md5(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_file_md5(embedbed_test_data_folder_str):
     expected_output = "351f7f1e0dd24a485e8642cb1f476ced"
-    file_path = AnyPath.cast(EMBEDED_TEST_DATA_FOLDER_UNIT) / "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc"
+    file_path = AnyPath.cast(embedbed_test_data_folder_str) / "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc"
     assert file_md5(file_path) == expected_output
 
 

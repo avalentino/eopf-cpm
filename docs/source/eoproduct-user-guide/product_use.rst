@@ -21,7 +21,7 @@ Firstly, import the necessary libraries:
     from eopf.common.constants import OpeningMode
     from xarray import DataTree, DataArray
 
-    test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
+    test_data_folder = (Path(os.getcwd()) / "tests" / "ut" / "data" ).absolute()
     print(test_data_folder)
     conf = EOConfiguration()
     conf.load_file(str(test_data_folder / "config" / "eopf.toml"))

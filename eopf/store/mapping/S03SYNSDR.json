@@ -1039,7 +1039,6 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "eopf_target_dtype": "uint32",
                     "fill_value": 4294967295
                 }
             }
@@ -1084,7 +1083,6 @@
                     "columns"
                 ],
                 "mask_and_scale": {
-                    "eopf_target_dtype": "uint32",
                     "fill_value": 4294967295
                 }
             }

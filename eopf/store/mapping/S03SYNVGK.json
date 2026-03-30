@@ -408,8 +408,7 @@
                     "dtype": "<u2"
                 },
                 "mask_and_scale": {
-                    "fill_value": 1,
-                    "eopf_target_dtype": "uint16"
+                    "fill_value": 1
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

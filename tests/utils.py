@@ -15,6 +15,7 @@
 import glob
 import logging
 import os
+from pathlib import Path
 from typing import Any, Optional, Union
 
 import dask
@@ -328,16 +329,37 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
     return [f"{protocols_string}{matched_file}" for matched_file in matched_files]
 
 
+
 def glob_fixture(
     glob_pattern: str,
     input_dir: str | None = None,
     protocols: Optional[list[str]] = None,
-    with_protocol=True,
+        with_protocol: bool = True,
     **kwargs: Any,
 ):
     from tests.conftest import TEST_DATA_PATH
 
     input_dir = input_dir if input_dir is not None else TEST_DATA_PATH
-    params = kwargs.setdefault("params", [])
-    params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))
-    return pytest.fixture(**kwargs, scope="session")
+
+    def decorator(func):
+        @pytest.fixture(scope="session", **kwargs)
+        def wrapper():
+            matches = _glob_to_url(
+                input_dir,
+                glob_pattern,
+                protocols=protocols,
+                with_protocol=with_protocol,
+            )
+            if not matches:
+                raise FileNotFoundError(
+                    f"No file found for pattern {glob_pattern!r} in {input_dir!r}",
+                )
+            if len(matches) > 1:
+                raise ValueError(
+                    f"Expected exactly one file for pattern {glob_pattern!r}, found {len(matches)}: {matches}",
+                )
+            return func(matches[0])
+
+        return wrapper
+
+    return decorator

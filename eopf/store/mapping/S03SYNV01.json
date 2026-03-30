@@ -72,7 +72,6 @@
                 ],
                 "attributes": {
                     "long_name": "cell boundary latitudes; for each latitude row of the grid, these latitudes are the northern boundary (index 0) and the southern boundary (index 1) of the cell",
-                    "short_name": "lat_bnds_measurements",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -95,7 +94,6 @@
                 ],
                 "attributes": {
                     "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
-                    "short_name": "lon_bnds_measurements",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -130,7 +128,7 @@
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
-            "short_name": "lon_bnds_geometry",
+            "short_name": "lon_bnds_auxiliary",
             "source_path": "ag.nc:lon_bnds",
             "accessor_id": "netcdf",
             "transform": {
@@ -140,7 +138,6 @@
                 ],
                 "attributes": {
                     "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
-                    "short_name": "lon_bnds_geometry",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },

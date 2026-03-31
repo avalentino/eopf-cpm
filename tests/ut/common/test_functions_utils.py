@@ -107,7 +107,7 @@ def test_safe_eval(formula, variables, modules, should_raise, result):
         assert safe_eval(formula, variables, modules) == result
 
 
-class TestFlags(Flag):
+class FlagsForTest(Flag):
     NONE = 0
     RUNNING = auto()
     PAUSED = auto()
@@ -122,13 +122,13 @@ class TestFlags(Flag):
 @pytest.mark.parametrize(
     "data, expected",
     [
-        ("RUNNING", TestFlags.RUNNING),
-        ("PAUSED | STUCK_SPILL", TestFlags.PAUSED | TestFlags.STUCK_SPILL),
-        ("NONE", TestFlags.NONE),
+        ("RUNNING", FlagsForTest.RUNNING),
+        ("PAUSED | STUCK_SPILL", FlagsForTest.PAUSED | FlagsForTest.STUCK_SPILL),
+        ("NONE", FlagsForTest.NONE),
     ],
 )
 def test_parse_flag_expr(data, expected):
-    assert parse_flag_expr(data, TestFlags) == expected
+    assert parse_flag_expr(data, FlagsForTest) == expected
 
 
 @pytest.mark.unit

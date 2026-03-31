@@ -6,7 +6,10 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024
+        "columns": 1024,
+        "latitude": 10080,
+        "longitude": 10080,
+        "vertices": 10080
     },
     "data_mapping": [
         {
@@ -283,7 +286,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_aux",
             "coords_namespace": "auxiliary"
         },
         {
@@ -330,7 +333,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_aux",
             "coords_namespace": "auxiliary"
         },
         {
@@ -427,8 +430,7 @@
                     "longitude"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 1,
-                    "eopf_target_dtype": "uint16"
+                    "fill_value": 1
                 },
                 "attributes": {
                     "flag_masks": [
@@ -491,7 +493,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -538,7 +540,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -644,7 +646,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -691,7 +693,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -833,6 +835,36 @@
                     "columns": "to_int(metadataSection/metadataObject[@ID='ProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/synergy:imageSize/sentinel3:columns)"
                 }
             ],
+            "classification:classes": [
+                {
+                    "name": "Text(snow_or_ice)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:snowOrIcePixels/@percentage)"
+                },
+                {
+                    "name": "Text(saline_water)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+                },
+                {
+                    "name": "Text(coastal)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
+                },
+                {
+                    "name": "Text(fresh_water)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+                },
+                {
+                    "name": "Text(tidal)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+                },
+                {
+                    "name": "Text(land)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
+                },
+                {
+                    "name": "Text(cloudy)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+                }
+            ],
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -925,6 +957,8 @@
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/synergy/1.0",
+        "syn": "http://www.esa.int/safe/sentinel/sentinel-3/synergy/1.0",
+        "synergy": "http://www.esa.int/safe/sentinel/sentinel-3/synergy/1.0",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     }
 }

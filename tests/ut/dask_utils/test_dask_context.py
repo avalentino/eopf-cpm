@@ -96,7 +96,7 @@ def test_gateway():
                 "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:3.0.0rc1",
                 "worker_memory": 2,
                 "n_workers": 1,
-                "connect_timeout": 60,
+                "connect_timeout": 600,
                 "wait_for_workers": True,
                 "wait_timeout": 800,
                 "wait_raises": True,

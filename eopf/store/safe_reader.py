@@ -991,16 +991,11 @@ class EODataTreeSafeReader(EOReader):
                 continue
             name = eo_path.rstrip("/").split("/")[-1]
             new_attrs = self._get_data(f"attrs:{eo_path}:/").attrs
-            if root[eo_path] is not None:
-                root[eo_path].attrs.update(new_attrs)
-                root[eo_path].cpm.product_type = product_type
-                root[eo_path].cpm.processing_version = processing_version
-            else:
-                dtree = DataTree(name=name)
-                dtree.attrs = new_attrs
-                dtree.cpm.product_type = product_type
-                dtree.cpm.processing_version = processing_version
-                root[eo_path] = dtree
+            dtree = DataTree(name=name)
+            dtree.attrs = new_attrs
+            dtree.cpm.product_type = product_type
+            dtree.cpm.processing_version = processing_version
+            root[eo_path] = dtree
         # If has variables
         if not metadata_only:
             self.__load_fill_variables(root)

@@ -192,7 +192,9 @@ def test_register_parameter_no_default(
     config.register_requested_parameter("foonodefaults", param_is_optional=False)
     with pytest.raises(MissingConfigurationParameterError):
         print(config.foonodefaults)
-    with pytest.raises(MissingConfigurationParameterError):
+    missing = config.get_missing_mandatory_parameters()
+    assert missing
+    with pytest.raises(MissingConfigurationParameterError, match=r"Missing parameters: .* in configuration files"):
         config.validate_mandatory_parameters()
     config["foonodefaults"] = "machin"
     config["foo2"] = "truc"

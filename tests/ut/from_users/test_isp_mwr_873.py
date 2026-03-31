@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 import pytest
 
@@ -29,14 +30,10 @@ def test_memmap_open_uint16_isp_873(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
 
 
 @pytest.mark.unit
-def test_safe_load(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
+def test_safe_load(EMBEDED_TEST_DATA_FOLDER_UNIT: Path):
     product = EODataTreeSafeReader().open_datatree(
-        filename_or_obj=os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "from_user",
-            "isp_mwr_bad_873",
-            "S3A_MW_0_MWR____20200121T043455_20200121T061705_20241211T084714_6129_054_076______LN3_O_NR_002.SEN3",
-        ),
+        filename_or_obj=EMBEDED_TEST_DATA_FOLDER_UNIT / "from_user" / "isp_mwr_bad_873" / "S3A_MW_0_MWR____20200121T043455_20200121T061705_20241211T084714_6129_054_076______LN3_O_NR_002.SEN3",
+
     )
     assert product is not None
     numpy_array = product["/measurements/isp"].data.compute()

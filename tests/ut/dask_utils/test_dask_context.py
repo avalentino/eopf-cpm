@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import os
 import sys
 import time
 import types
@@ -26,7 +27,8 @@ from importlib_metadata import PackageNotFoundError
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
 from eopf.exceptions.errors import (
-    DaskClusterNotFound, DaskClusterTimeout,
+    DaskClusterNotFound,
+    DaskClusterTimeout,
     TriggeringConfigurationError,
 )
 
@@ -80,28 +82,28 @@ def test_performance_report(OUTPUT_DIR):
     (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
 
 
-#@pytest.mark.only_ci
-#def test_gateway():
-#    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
-#    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-#    if dask_gateway_address is None or jupyterhub_api_token is None:
-#        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-#     with DaskContext(
-#            cluster_type=ClusterType.GATEWAY,
-#            cluster_config={
-#            "address": dask_gateway_address,
-#                "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-#                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:3.0.0rc1",
-#                "worker_memory": 2,
-#                "n_workers": 1,
-#                "connect_timeout": 60,
-#                "wait_for_workers": True,
-#                "wait_timeout": 120,
-#                "wait_raises": True,
-#            },
-#            client_config={"timeout": "320s"},
-#) as ctx:
-#        print(f"DASK Context : {ctx}")
+@pytest.mark.only_ci
+def test_gateway():
+    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
+    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
+    if dask_gateway_address is None or jupyterhub_api_token is None:
+        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
+    with DaskContext(
+            cluster_type=ClusterType.GATEWAY,
+            cluster_config={
+                "address": dask_gateway_address,
+                "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:3.0.0rc1",
+                "worker_memory": 2,
+                "n_workers": 1,
+                "connect_timeout": 600,
+                "wait_for_workers": True,
+                "wait_timeout": 800,
+                "wait_raises": True,
+            },
+            client_config={"timeout": "320s"},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
 
 
 class FakeCluster:

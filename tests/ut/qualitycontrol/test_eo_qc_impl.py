@@ -59,14 +59,14 @@ def test_eoqc_impl_init(name, qc_dict):
                "formulas",
             check_data("passed_formula"),
             True,
-            "PASSED: Formula \(var1\.max\(\) \* coeff \+ var2\.max\(\) \) < K evaluate "
+               r"PASSED: Formula \(var1\.max\(\) \* coeff \+ var2\.max\(\) \) < K evaluate "
             "True on the product test",
         ),
         (
             "formulas",
             check_data("passed_formula_precond_ok"),
             True,
-            "PASSED: Formula \(var1\.max\(\) \* coeff \+ var2\.max\(\) \) < K evaluate "
+            r"PASSED: Formula \(var1\.max\(\) \* coeff \+ var2\.max\(\) \) < K evaluate "
             "True on the product test",
         ),
         (
@@ -123,7 +123,7 @@ def test_eoqc_impl_init(name, qc_dict):
             "formulas",
             check_data("failed_formula"),
             False,
-            "FAILED: Formula \(var1\.max\(\) \* coeff \+ var2\.max\(\) \) < K "
+            r"FAILED: Formula \(var1\.max\(\) \* coeff \+ var2\.max\(\) \) < K "
             "evaluate False on the product test",
         ),
         (
@@ -148,25 +148,25 @@ def test_eoqc_impl_init(name, qc_dict):
             "product_data_size",
             check_data("passed_product_data_size"),
             True,
-            "PASSED: The product test datasize \(\d+\) is within range \[1048576,10737418240\]",
+            r"PASSED: The product test datasize \(\d+\) is within range \[1048576,10737418240\]",
         ),
         (
             "product_data_size",
             check_data("failed_product_data_size"),
             False,
-            "FAILED: The product test datasize \(\d+\) is not within range \[10737418240,10737418240\]",
+            r"FAILED: The product test datasize \(\d+\) is not within range \[10737418240,10737418240\]",
         ),
         (
             "product_attr_size",
             check_data("passed_product_attr_size"),
             True,
-            "PASSED: The product test attr size \(\d+\) is within range \[1,1048576\]",
+            r"PASSED: The product test attr size \(\d+\) is within range \[1,1048576\]",
         ),
         (
             "product_attr_size",
             check_data("failed_product_attr_size"),
             False,
-            "FAILED: The product test attr size \(\d+\) is not within range \[1048576,1048576\]",
+            r"FAILED: The product test attr size \(\d+\) is not within range \[1048576,1048576\]",
         ),
         (
             "attr_in_list",

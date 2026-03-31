@@ -22,6 +22,7 @@ NetCDF EOAccessor implementation
 from collections.abc import MutableMapping
 from typing import Any, Dict, Optional, Union
 
+import dask.array as da
 import kerchunk.hdf
 import netCDF4
 import numpy
@@ -98,6 +99,7 @@ class EONetCDFAccessor(EOAccessor):
         """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
+
         item = self._sub_accessor.get_data(key)
         # Netcdf attrs are decoded
         item.attrs.update(decode_all_attrs(item.attrs))
@@ -502,8 +504,17 @@ class EONetCDFAccessorNCpy(EOAccessor):
         # We only export attrs dict from netcdf datasets
         if isinstance(obj, netCDF4.Dataset):
             return DataArray(attrs=attrs)
+
+        # Lazy dask-backed array instead of eager obj[:]
+        try:
+            lazy_data = da.asarray(obj[:])
+        except NotImplementedError:
+            # Some types of data don't support a method used by dask
+            # when it ask the data size in order to choose the optimal chunk size.
+            lazy_data = da.asarray(obj[:], chunks=2000)
+
         # Is a Variable or a group
-        raw_eovar = DataArray(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
+        raw_eovar = DataArray(data=lazy_data, attrs=attrs, dims=obj.dimensions, **self._kwargs)
         # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar

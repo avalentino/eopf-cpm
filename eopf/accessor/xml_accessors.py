@@ -38,6 +38,7 @@ from typing import (
 )
 from weakref import WeakValueDictionary
 
+import dask.array as da
 import lxml
 import lxml.etree
 import numpy as np
@@ -376,8 +377,14 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
                 ndarray[*array_idx] = np.nan
             else:
                 ndarray[*array_idx] = self._target_type["default_value"]
-
-        return DataArray(data=ndarray)
+        # Lazy dask-backed array instead of eager obj[:]
+        try:
+            lazy_data = da.asarray(ndarray)
+        except NotImplementedError:
+            # Some types of data don't support a method used by dask
+            # when it ask the data size in order to choose the optimal chunk size.
+            lazy_data = da.asarray(ndarray, chunks=2000)
+        return DataArray(data=lazy_data)
 
     def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
         """

@@ -195,9 +195,8 @@ def test_assign_axis_coord_to_orbit_vars_matches_current_code():
     assert result.shape == (2, 3)
     assert np.isnan(result.values).all()
 
-
 @pytest.mark.unit
-def test_assign_range_coord_to_antena_pattern_vars_raises_on_standard_dataarray():
+def test_assign_range_coord_to_antena_pattern_vars_updates_count_coord():
     product = DataTree()
     product["conditions/antenna_pattern/elevation_angle"] = DataArray(
         np.arange(6).reshape(2, 3),
@@ -208,5 +207,10 @@ def test_assign_range_coord_to_antena_pattern_vars_raises_on_standard_dataarray(
         },
     )
 
-    with pytest.raises(IndexError):
-        assign_range_coord_to_antena_pattern_vars(product)
+    assign_range_coord_to_antena_pattern_vars(product)
+
+    result = product.conditions.antenna_pattern["elevation_angle"]
+    assert result.coords["count"].data.tolist() == [5, 6, 7]
+    assert result.coords["azimuth_time"].data.tolist() == list(
+        pd.date_range("2024-01-01", periods=2).to_numpy(),
+    )

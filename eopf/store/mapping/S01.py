@@ -710,7 +710,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for group_name, group in product.conditions.items():
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
-                        container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
+                        container_data[product_burst_name]["conditions"][group_name][var_name] = var
 
                 first_valid_sample = DataArray(
                     data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
@@ -726,8 +726,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 container_data[product_burst_name]["conditions"]["burst_info"] = DataTree(
                     dataset=Dataset(
                         data_vars={
-                            "first_valid_sample": first_valid_sample.data,
-                            "last_valid_sample": last_valid_sample.data,
+                            "first_valid_sample": first_valid_sample,
+                            "last_valid_sample": last_valid_sample,
                         },
                     ),
                 )
@@ -736,7 +736,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:
-                            container_data[product_burst_name]["quality"][group_name][var_name] = var.data
+                            container_data[product_burst_name]["quality"][group_name][var_name] = var
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")

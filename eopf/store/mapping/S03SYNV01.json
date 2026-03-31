@@ -61,7 +61,7 @@
             }
         },
         {
-            "short_name": "lat_bnds_measurements",
+            "short_name": "lat_bnds",
             "target_path": "/measurements/lat_bnds",
             "source_path": "B0.nc:lat_bnds",
             "accessor_id": "netcdf",
@@ -83,7 +83,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "lon_bnds_measurements",
+            "short_name": "lon_bnds",
             "target_path": "/measurements/lon_bnds",
             "source_path": "B0.nc:lon_bnds",
             "accessor_id": "netcdf",
@@ -105,7 +105,7 @@
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "lat_bnds_auxiliary",
+            "short_name": "lat_bnds_aux",
             "target_path": "/conditions/auxiliary/lat_bnds",
             "source_path": "ag.nc:lat_bnds",
             "accessor_id": "netcdf",
@@ -128,7 +128,7 @@
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
-            "short_name": "lon_bnds_auxiliary",
+            "short_name": "lon_bnds_aux",
             "source_path": "ag.nc:lon_bnds",
             "accessor_id": "netcdf",
             "transform": {

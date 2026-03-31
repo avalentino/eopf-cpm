@@ -286,7 +286,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_aux",
             "coords_namespace": "auxiliary"
         },
         {
@@ -333,7 +333,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_aux",
             "coords_namespace": "auxiliary"
         },
         {
@@ -493,7 +493,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -540,7 +540,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -646,7 +646,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -693,7 +693,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {

@@ -89,7 +89,7 @@
             "coords_namespace": "auxiliary"
         },
         {
-            "short_name": "lat_bnds_geometry",
+            "short_name": "lat_bnds_aux",
             "target_path": "/conditions/auxiliary/lat_bnds",
             "source_path": "ag.nc:lat_bnds",
             "accessor_id": "netcdf",
@@ -100,7 +100,6 @@
                 ],
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "short_name": "lat_bnds_geometry",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -113,7 +112,7 @@
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
-            "short_name": "lon_bnds_geometry",
+            "short_name": "lon_bnds_aux",
             "source_path": "ag.nc:lon_bnds",
             "accessor_id": "netcdf",
             "transform": {
@@ -123,7 +122,6 @@
                 ],
                 "attributes": {
                     "long_name": "longitude cell boundaries",
-                    "short_name": "lon_bnds_geometry",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -175,7 +173,6 @@
                 ],
                 "attributes": {
                     "long_name": "latitude cell boundaries",
-                    "short_name": "lat_bnds",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
@@ -666,7 +663,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -714,7 +711,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -787,7 +784,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_time",
             "coords_namespace": "time"
         },
         {
@@ -835,7 +832,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_time",
             "coords_namespace": "time"
         },
         {
@@ -883,7 +880,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -931,7 +928,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {

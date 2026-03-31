@@ -499,33 +499,55 @@ class EOConfiguration(metaclass=Singleton):
             self[param_name] = default
             return default
 
-    def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
+    def get_missing_mandatory_parameters(self, prefix: str = "") -> list[str]:
         """
-        Validate that all the mandatory parameters with "prefix" have a value in the configuration
-        If throws==True will throw a Error exception,
-        If not will simply return False
+        Retrieve the list of mandatory parameters that are missing from the configuration.
 
         Parameters
         ----------
         prefix: prefix for parameters to validate
-        throws: flag to throw or not in case of unavailable value
 
         Returns
         -------
-        the boolean flag: True if all params are available, False if not
-
+        List of parameter names that are missing from the configuration.
+        Returns an empty list if all mandatory parameters are available.
         """
-
+        missing = []
         for param in self.mandatory_list(prefix):
             try:
                 self[param]
-            except KeyError as e:
-                if throws:
-                    raise MissingConfigurationParameterError(
-                        f"Missing parameter {param} in configuration files {self._param_file_list}",
-                    ) from e
-                return False
-        # No one to say the contrary
+            except (KeyError, MissingConfigurationParameterError):
+                missing.append(param)
+        return missing
+
+    def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
+        """
+        Validate that all mandatory parameters with the given prefix are available in the configuration.
+
+        Parameters
+        ----------
+        prefix: prefix for parameters to validate
+        throws: if True, raise an exception when missing parameters are found,
+                otherwise return False
+
+        Returns
+        -------
+        True if all mandatory parameters are available, False otherwise.
+
+        Raises
+        ------
+        MissingConfigurationParameterError
+            If one or more mandatory parameters are missing and ``throws`` is True.
+        """
+        missing = self.get_missing_mandatory_parameters(prefix)
+
+        if missing:
+            if throws:
+                raise MissingConfigurationParameterError(
+                    f"Missing parameters: {', '.join(missing)} in configuration files {self._param_file_list}",
+                )
+            return False
+
         return True
 
     @classmethod

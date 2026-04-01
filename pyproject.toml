@@ -21,6 +21,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "pygments >= 2.20.0", #deps-sec CVE-2026-4539
     "tornado >= 6.5.5", #deps-sec CVE-2026-31958
     "pydantic >=2.5.0",
     "numcodecs == 0.15.1", # asgard
@@ -111,7 +112,7 @@ formatter = [
 ]
 security = [
     "Authlib >=1.6.5", # deps-sec
-    "cryptography >=46.0.5", # deps-sec
+    "cryptography >=46.0.6", # deps-sec
     "bandit ==1.8.5",
     "pip-audit == 2.10.0",
 ]

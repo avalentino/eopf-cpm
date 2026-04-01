@@ -50,17 +50,21 @@ from eopf.triggering.interfaces import (
     EOQCTriggeringConf,
 )
 from eopf.triggering.parsers import (
-    BreakPointSection,
+    BreakPointSectionRaw,
     ConfigFilesSection,
-    DaskContextSection,
+    DaskContextSectionRaw,
     DotEnvSection,
-    EOIOSection,
+    EOIOSectionRaw,
     ExternalModulesSection,
     GeneralConfigurationSection,
     LoggingFilesSection,
     QualityControlSection,
     SecretSection,
-    WorkflowSection,
+    WorkflowSectionRaw,
+    build_breakpoints,
+    build_dask_context,
+    build_io,
+    build_workflow,
     load_section,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow
@@ -342,15 +346,15 @@ class EORunner(ABC):
         ).external_modules
         self.import_external_modules([a.make_absolute() for a in additional_imported_modules])
         # Breakpoint activation
-        breakpoints = load_section(payload, BreakPointSection).breakpoints
+        breakpoints = build_breakpoints(load_section(payload, BreakPointSectionRaw).breakpoints)
         EORunner.activate_breakpoints(breakpoints)
         # Load the other elements ( breakpoints, workflow, I/O)
 
         # Worflow stuff
-        dask_context = load_section(payload, DaskContextSection).dask_context
-        io_config = load_section(payload, EOIOSection).io
+        dask_context = build_dask_context(load_section(payload, DaskContextSectionRaw).dask_context)
+        io_config = build_io(load_section(payload, EOIOSectionRaw).io)
 
-        processing_workflow = load_section(payload, WorkflowSection).workflow
+        processing_workflow = build_workflow(load_section(payload, WorkflowSectionRaw).workflow)
         eoqc_config = load_section(payload, QualityControlSection).eoqc
 
         return ParsersResults(
@@ -426,8 +430,8 @@ class EORunner(ABC):
             EOConfiguration()[f"breakpoints__{brkp}"] = True
         if io_breakpoint.folder is not None:
             EOConfiguration()["breakpoints__folder"] = io_breakpoint.folder
-        if io_breakpoint.storage_options is not None:
-            EOConfiguration()["breakpoints__storage_options"] = io_breakpoint.storage_options
+        if io_breakpoint.beakpoint_params is not None and "storage_options" in io_breakpoint.beakpoint_params:
+            EOConfiguration()["breakpoints__storage_options"] = io_breakpoint.beakpoint_params["storage_options"]
 
     def import_external_modules(self, module_list: list[EOExternalModuleImportParserResult]) -> None:
         """

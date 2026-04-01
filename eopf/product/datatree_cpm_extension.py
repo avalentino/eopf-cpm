@@ -308,8 +308,9 @@ class CPMProductAccessor:
     @short_names.setter
     def short_names(self, mapping: Mapping[str, str]) -> None:
         self._assert_root()
+        previous_short_names = self._short_names
         self._short_names = MappingProxyType(dict(mapping))
-        self._populate_assets_with_shortnames()
+        self._populate_assets_with_shortnames(previous_short_names)
 
     def dump_short_names_to_variables(self) -> None:
         """
@@ -361,23 +362,25 @@ class CPMProductAccessor:
             for var_name, var in node.data_vars.items():
                 if "short_name" in var.attrs:
                     collected[var.attrs["short_name"]] = node.path.rstrip("/") + "/" + str(var_name)
-
+        previous_short_names = self._short_names
         self._short_names = MappingProxyType(collected)
-        self._populate_assets_with_shortnames()
+        self._populate_assets_with_shortnames(previous_short_names)
 
-    def _populate_assets_with_shortnames(self) -> None:
+    def _populate_assets_with_shortnames(self, previous_short_names: Mapping[str, str]) -> None:
         self._assert_root()
         stac = self.tree.attrs.setdefault("stac_discovery", {})
         assets = stac.setdefault("assets", {})
 
-        # remove invalid
+        # remove invalidated from the previous shortnames
         for k in list(assets.keys()):
-            if k not in self._short_names:
+            if k not in self._short_names and k in previous_short_names:
                 del assets[k]
 
-        # add/update
+        # add/update while preserving existing metadata
         for short, path in self._short_names.items():
-            assets[short] = {"href": path, "title": short}
+            asset = assets.setdefault(short, {})
+            asset["href"] = path
+            asset["title"] = short
 
     # ======================================================================
     # PROCESSING HISTORY

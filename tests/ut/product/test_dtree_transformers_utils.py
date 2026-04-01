@@ -312,7 +312,8 @@ def test_transformation_apply_spacing(tmp_path):
     out = transformation_apply_spacing(da_in, params)
 
     # coeff = 2.0 * (5 - 1) = 8.0 → output = 10 * 8 = 80
-    assert float(out.values) == 80.0
+    print(out)
+    assert float(out.squeeze().item()) == 80.0
 
 
 @pytest.mark.unit

@@ -34,8 +34,8 @@ dependencies = [
     "distributed >=2024",
     "dask-expr >= 2.0.0",
     "xarray >=2024",
-    "netcdf4 >=1, < 1.7.3", # huge issue starting with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
-    "numpy >=2, <2.4.0",
+    "netcdf4 >=1", # huge issue starting with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
+    "numpy >=2",
     "zarr>=2.12.8,<4.0",
     "blosc2",
     "fsspec >=2024",

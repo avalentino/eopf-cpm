@@ -23,7 +23,7 @@ Numpy etc
 """
 
 import datetime
-from typing import Any, Callable, Optional, Sequence, Literal
+from typing import Any, Callable, Literal, Optional, Sequence, SupportsFloat, SupportsInt, cast
 
 import numpy as np
 from xarray.namedarray.utils import module_available
@@ -177,11 +177,11 @@ def convert_to_native_python_type(obj: Any) -> Any:
 
     # check np int
     if isinstance(obj, (*get_managed_numpy_dtype("int"), int)) and not isinstance(obj, bool):
-        return int(obj)
+        return int(cast(SupportsInt, obj))
 
     # check np float
     if isinstance(obj, (*get_managed_numpy_dtype("float"), float)):
-        return float(obj)
+        return float(cast(SupportsFloat, obj))
 
     if isinstance(obj, bytes):
         return obj.decode()

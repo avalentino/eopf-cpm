@@ -316,21 +316,49 @@ def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
     return root
 
 
-def flatten_values(data: Any) -> Generator[str, None, None]:
+def extract_values(data: Any) -> Generator[str, None, None]:
     """Recursively extract all values from a nested dictionary or list."""
     if isinstance(data, dict):
         for value in data.values():
-            yield from flatten_values(value)
+            yield from extract_values(value)
     elif isinstance(data, list):
         for item in data:
-            yield from flatten_values(item)
+            yield from extract_values(item)
     else:
         yield str(data)
 
 
+def flatten_dict(d: Dict[str, Any], parent_key: str = "", sep: str = ".") -> Dict[str, Any]:
+    """Flatten a nested dictionary using dot notation."""
+    items: Dict[str, Any] = {}
+
+    for k, v in d.items():
+        new_key = f"{parent_key}{sep}{k}" if parent_key else k
+
+        if isinstance(v, dict):
+            items.update(flatten_dict(v, new_key, sep=sep))
+        else:
+            items[new_key] = v
+
+    return items
+
+
+def check_conflicts(flat: Dict[str, Any]) -> None:
+    """Detect conflicting keys like 'a' and 'a.b'."""
+    keys = sorted(flat.keys())
+
+    for i, k1 in enumerate(keys):
+        for k2 in keys[i + 1 :]:
+            if k2.startswith(k1 + "."):
+                raise ValueError(
+                    f"Conflicting Dask config keys: '{k1}' and '{k2}'. "
+                    "Cannot mix a parent key with one of its children.",
+                )
+
+
 def compute_crc(data: Any, digits: int = 8) -> str:
     """Compute a fixed-length Hexadecimal CRC string from all values in a nested dictionary."""
-    all_values = "".join(flatten_values(data))
+    all_values = "".join(extract_values(data))
     crc_value = zlib.crc32(all_values.encode("utf-8"))
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
 

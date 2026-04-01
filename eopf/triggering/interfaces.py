@@ -43,7 +43,7 @@ class EOBreakPointParserResult:
 
     ids: list[str]
     all: bool
-    storage_options: dict[str, Any] = field(default_factory=dict)
+    beakpoint_params: dict[str, Any] = field(default_factory=dict)
     folder: Optional[str] = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:

@@ -36,12 +36,12 @@ from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
 from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.parsers import (
-    BreakPointSection,
+    BreakPointSectionRaw,
     ConfigFilesSection,
     DotEnvSection,
-    EOIOSection,
+    EOIOSectionRaw,
     SecretSection,
-    WorkflowSection,
+    WorkflowSectionRaw,
     load_section,
 )
 from eopf.triggering.runner import ParsersResults
@@ -249,9 +249,9 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
     )
     assert parser_results is not None
     payload = resolve_env_vars(payload)
-    workflow_units = load_section(payload, WorkflowSection)
+    workflow_units = load_section(payload, WorkflowSectionRaw)
     assert workflow_units is not None
-    breakpoints = load_section(payload, BreakPointSection)
+    breakpoints = load_section(payload, BreakPointSectionRaw)
     assert breakpoints is not None
     config_files = load_section(payload, ConfigFilesSection)
     assert config_files is not None
@@ -259,5 +259,5 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
     assert env_vars is not None
     secrets = load_section(payload, SecretSection)
     assert secrets is not None
-    io = load_section(payload, EOIOSection).io
+    io = load_section(payload, EOIOSectionRaw).io
     assert io is not None

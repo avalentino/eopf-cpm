@@ -49,7 +49,7 @@ breakpoints: # Optional
   ids:
     - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
   folder: ./breakpoints # define the breakpoint folder
-  storage_options:
+  breakpoints_params:
     # storage options from the secret file
     s3_secret_alias: common
 # > worflow : define the processing unit orchestration workflow

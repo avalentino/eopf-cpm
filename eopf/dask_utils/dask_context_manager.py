@@ -36,6 +36,7 @@ from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
+from eopf.common.functions_utils import check_conflicts, flatten_dict
 from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
@@ -122,7 +123,9 @@ class DaskContext:
 
         # need to setup dask config before instance clusters and so on
         if len(self._dask_config) != 0:
-            self._logger.debug(f"Setting dask config : {self._dask_config}")
+            flat = flatten_dict(self._dask_config)
+            check_conflicts(flat)
+            self._logger.debug(f"Setting dask config flatten : {flat}")
             self._dask_config_set = dask.config.set(self._dask_config)
             self._dask_config_set.__enter__()
 

@@ -84,6 +84,107 @@ def test_update_short_names_from_tree(fake_quality_datatree):
     assert "SN_TEST" in dt.cpm.short_names
 
 
+import pytest
+
+
+@pytest.mark.unit
+def test_populate_assets_with_shortnames_keeps_existing_asset_metadata(fake_quality_datatree):
+    """Existing asset fields should be preserved when shortnames are populated."""
+
+    # Arrange
+    fake_quality_datatree.attrs["stac_discovery"]["assets"] = {
+        "proj:epsg": 32632,
+        "proj:shape": [1830, 1830],
+        "proj:transform": [
+            60.0,
+            0.0,
+            600000.0,
+            0.0,
+            -60.0,
+            5000040.0,
+        ],
+        "raster:bands": [
+            {
+                "data_type": "float32",
+                "nodata": -9999.0,
+                "unit": "natural",
+            },
+        ],
+        "B02": {
+            "description": "existing description",
+            "roles": ["data"],
+            "proj:epsg": 32632,
+            "proj:shape": [1830, 1830],
+            "proj:transform": [
+                60.0,
+                0.0,
+                600000.0,
+                0.0,
+                -60.0,
+                5000040.0,
+            ],
+            "raster:bands": [
+                {
+                    "data_type": "float32",
+                    "nodata": -9999.0,
+                    "unit": "natural",
+                },
+            ],
+        },
+    }
+
+    previous_short_names = {"B02": "old/path/to/B02.tif"}
+
+    # Act
+    fake_quality_datatree.cpm.short_names = previous_short_names
+    fake_quality_datatree.cpm.short_names = {"B02": "path/to/B02.tif"}
+
+    # Assert
+    assets = fake_quality_datatree.attrs["stac_discovery"]["assets"]
+    asset = assets["B02"]
+
+    assert asset["href"] == "path/to/B02.tif"
+    assert asset["title"] == "B02"
+
+    # existing metadata inside the asset must be preserved
+    assert asset["description"] == "existing description"
+    assert asset["roles"] == ["data"]
+    assert asset["proj:epsg"] == 32632
+    assert asset["proj:shape"] == [1830, 1830]
+    assert asset["proj:transform"] == [
+        60.0,
+        0.0,
+        600000.0,
+        0.0,
+        -60.0,
+        5000040.0,
+    ]
+    assert asset["raster:bands"] == [
+        {
+            "data_type": "float32",
+            "nodata": -9999.0,
+            "unit": "natural",
+        },
+    ]
+
+    # odd top-level entries in assets should also remain untouched
+    assert assets["proj:epsg"] == 32632
+    assert assets["proj:shape"] == [1830, 1830]
+    assert assets["proj:transform"] == [
+        60.0,
+        0.0,
+        600000.0,
+        0.0,
+        -60.0,
+        5000040.0,
+    ]
+    assert assets["raster:bands"] == [
+        {
+            "data_type": "float32",
+            "nodata": -9999.0,
+            "unit": "natural",
+        },
+    ]
 # ---------------------------------------------------------------------
 # ATTRIBUTE SORTING
 # ---------------------------------------------------------------------

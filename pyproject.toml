@@ -102,6 +102,8 @@ typing = [
     "types-pytz >=2023",
     "types-setuptools >=68",
     "types-toml >=0",
+    "types-PyYAML",
+    "types-requests",
     "lxml-stubs >=0",
     "eopf[cluster-plugin]",
 ]
@@ -181,14 +183,14 @@ dev = [
 eopf = "eopf.cli.cli:eopf_cli"
 
 [project.entry-points."eopf.cli"]
-trigger = "eopf.cli.cli_triggering_triggers:EOCLITriggeringTrigger"
-web-server = "eopf.cli.services.web_server:EOWebServer"
-kafka-consumer = "eopf.cli.services.kafka_server:EOKafkaServer"
-qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigger"
-merge = "eopf.cli.cli_merge:EOCLIMerge"
-convert = "eopf.cli.cli_convert:EOCLIConvert"
-model = "eopf.cli.cli_model:EOCLIModel"
-validate = "eopf.cli.cli_validate:EOCLIValidate"
+trigger = "eopf.cli.cli_triggering_triggers:trigger_cli"
+web-server = "eopf.cli.services.web_server:web_services_cli"
+kafka-consumer = "eopf.cli.services.kafka_server:kafka_consumer_cli"
+qualitycontrol = "eopf.cli.cli_qualitycontrol:qualitycontrol_cli"
+merge = "eopf.cli.cli_merge:merge_cli"
+convert = "eopf.cli.cli_convert:convert_cli"
+model = "eopf.cli.cli_model:model_cli"
+validate = "eopf.cli.cli_validate:validate_cli"
 
 [project.entry-points."eopf.io.mapping_folder"]
 default = "eopf.io.mapping"

@@ -16,87 +16,58 @@
 cli_validate.py
 
 CLI command to validate products
-
-
 """
-
-from typing import Any, Optional
 
 import click
 from xarray import DataTree
 
 from eopf import __version__, open_datatree
-from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.logging import EOLogging
 from eopf.product.datatree_validation import ValidationMode, is_valid
 
 
-class EOCLIValidate(EOPFPluginCommandCLI):
-    """EO cli command to validate a product.
-
-    Parameters
-    ----------
-    context_settings: dict, optional
-        default values provide to click
-
-    See Also
-    --------
-    click.Command
-    """
-
-    name = "validate"
-    cli_params: list[click.Parameter] = [
-        click.Argument(["source_path"], type=click.Path()),
-        click.Option(["--mode"], type=str),
-    ]
-    help = (
-        "Validate a product\n\n\n"
+@click.command(
+    name="validate",
+    help=(
+        "Validate a product.\n\n"
         f"CPM Version {__version__}\n\n"
-        "Args:\n\n"
-        "  source_path = Source product to validate (SAFE/ZARR) \n\n"
-        "  [--mode] = mode to use to validate python Flags : STRUCTURE | STAC, NONE, MODEL | STAC, FULL"
-        " ( full validation)\n\n"
-    )
+        "Options:\n"
+        "  --mode  Validation mode expression using ValidationMode flags, for example:\n"
+        "          STRUCTURE | STAC\n"
+        "          NONE\n"
+        "          MODEL | STAC\n"
+        "          FULL"
+    ),
+)
+@click.argument("source_path", type=click.Path(exists=True))
+@click.option("--mode", type=str, help="Validation mode expression.")
+def validate_cli(source_path: str, mode: str | None) -> None:
+    """Validate a product."""
+    logger = EOLogging().get_logger("eopf.cli.validate")
+    logger.info(f"CPM Version {__version__}")
+    logger.info(f"Validate product {source_path}")
 
-    @staticmethod
-    def callback_function(source_path: str, mode: Optional[str], *args: Any, **kwargs: Any) -> Any:
-        """
+    try:
+        validation_mode = parse_flag_expr(mode, ValidationMode) if mode is not None else ValidationMode.FULL
+        logger.info(f"Using mode: {validation_mode}")
 
-        Parameters
-        ----------
-        source_path
-        mode
-
-        Returns
-        -------
-
-        """
-
-        logger = EOLogging().get_logger("eopf.cli.validate")
-        logger.info(f"CPM Version {__version__}")
-        logger.info(f"Validate product {source_path}")
-        if mode is not None:
-            validation_mode = parse_flag_expr(mode, ValidationMode)
-        else:
-            validation_mode = ValidationMode.FULL
-
-        logger.info(f"Using mode : {validation_mode}")
-
-        # determine the source store
         eop: DataTree = open_datatree(filename_or_obj=source_path)
-
         logger.info(f"EO {eop.name} successfully loaded, starting to validate")
 
-        flag, anomalies = is_valid(eop, validation_mode=validation_mode)
+        _, anomalies = is_valid(eop, validation_mode=validation_mode)
 
-        if len(anomalies) != 0:
+        if anomalies:
             logger.error(f"Product {eop.name} is not valid !!!")
-        else:
-            logger.info(f"Product {eop.name} is valid")
-        for anom in anomalies:
-            logger.error(f"** {anom.description}")
-        if len(anomalies) != 0:
+            for anom in anomalies:
+                logger.error(f"** {anom.description}")
             raise click.ClickException(f"Product {eop.name} is not valid !!!")
 
-        return 0
+        logger.info(f"Product {eop.name} is valid")
+
+    except click.ClickException:
+        raise
+    except Exception as exc:
+        logger.error("Error while validating product")
+        logger.error(f"{exc}")
+        raise click.ClickException("Error while validating product") from exc

@@ -16,19 +16,15 @@
 cli_model.py
 
 CLI command to request/validate pydantic models
-
-
 """
 
 from logging import Logger
 from pathlib import Path
-from typing import Any, Optional
 
 import click
 from xarray import DataTree
 
 from eopf import EOConfiguration, __version__, open_datatree
-from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
@@ -48,211 +44,147 @@ from eopf.product.datatree_product_validation import (
 from eopf.product.datatree_validation import AnomalyDescriptor
 
 
-class EOCLIModelCreate(EOPFPluginCommandCLI):
-    """EO cli command to create a model from a zarr product.
-
-    Parameters
-    ----------
-    context_settings: dict, optional
-        default values provide to click
-
-    See Also
-    --------
-    click.Command
-    """
-
-    help = "CPM Command line tools\n\nCPM Version {__version__}\n\nExtra info here"
-    name = "create"
-    cli_params: list[click.Parameter] = [
-        click.Argument(["source_path"], type=click.Path()),
-        click.Option(["--target_path"], type=click.Path()),
-    ]
-    help = (
-        "Generate the json model of a product\n\n\n"
-        f"CPM Version {__version__}\n\n"
-        "Args:\n\n"
-        "  source_path = Source product \n\n"
-        "  [target_path] = json file to write to, if not provided will take the product_type.json along the product\n\n"
-    )
-
-    @staticmethod
-    def callback_function(source_path: str, target_path: Optional[str], *args: Any, **kwargs: Any) -> Any:
-        """
-
-        Parameters
-        ----------
-        source_path
-        target_path
+@click.group(
+    name="model",
+    help=f"CLI commands for pydantic model handling\n\nCPM Version {__version__}",
+)
+def model_cli() -> None:
+    """Model-related commands."""
+    pass
 
 
+@model_cli.command(
+    name="create",
+    help=(f"Generate the JSON model of a product\n\nCPM Version {__version__}"),
+)
+@click.argument("source_path", type=click.Path(exists=True))
+@click.option("--target-path", type=click.Path())
+def create_model(source_path: str, target_path: str | None) -> None:
+    """Create a JSON model from a product."""
+    logger = EOLogging().get_logger("eopf.cli.model_create")
+    logger.info(f"CPM Version {__version__}")
+    logger.info(f"Creating model for product {source_path}")
 
-        Returns
-        -------
+    try:
+        eop: DataTree = open_datatree(filename_or_obj=source_path)
+        logger.info(f"EO {eop} successfully loaded, starting to write json model")
 
-        """
+        target_fpath = (
+            Path(target_path) if target_path is not None else Path(source_path).parent / f"{eop.cpm.product_type}.json"
+        )
 
-        logger = EOLogging().get_logger("eopf.cli.model_create")
-        logger.info(f"CPM Version {__version__}")
-        logger.info(f"Creating model for product {source_path}")
-
-        try:
-            # determine the source store
-            eop: DataTree = open_datatree(filename_or_obj=source_path)
-
-            logger.info(f"EO {eop} successfully loaded, starting to write json model")
-            target_fpath = (
-                Path(target_path)
-                if target_path is not None
-                else Path(source_path).parent / eop.cpm.product_type + ".json"
-            )
-            if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
-                product_to_model_json_file(eop, target_fpath)
-            elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
-                container_to_model_json_file(eop, target_fpath)
-
-        except Exception as e:
-            logger.error("Error while generating product model")
-            logger.error(f"{e}")
-            raise click.ClickException("Error while generating product model")
-
-        logger.info("Model successfully written")
-        return 0
-
-
-class EOCLIModelValidate(EOPFPluginCommandCLI):
-    """EO cli command to create a model from a zarr product.
-
-    Parameters
-    ----------
-    context_settings: dict, optional
-        default values provide to click
-
-    See Also
-    --------
-    click.Command
-    """
-
-    name = "validate"
-    cli_params: list[click.Parameter] = [
-        click.Argument(["source_path"], type=click.Path()),
-        click.Option(["--model_path"], type=click.Path()),
-    ]
-    help = (
-        "Validate a product against its model\n\n\n"
-        f"CPM Version {__version__}\n\n"
-        "Args:\n\n"
-        "  source_path = Source product \n\n"
-        "  [model_path] = json file to read model from, if not provided takes the official ones\n\n"
-    )
-
-    @staticmethod
-    def callback_function(source_path: str, model_path: Optional[str], *args: Any, **kwargs: Any) -> Any:
-        """
-
-        Parameters
-        ----------
-        source_path
-        model_path
-
-
-
-        Returns
-        -------
-
-        """
-
-        logger = EOLogging().get_logger("eopf.cli.model_validate")
-        logger.info(f"CPM Version {__version__}")
-        logger.info(f"Validation product {source_path}")
-        if model_path is not None:
-            logger.info(f"Using model file {model_path}")
+        if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
+            product_to_model_json_file(eop, target_fpath)
+        elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            container_to_model_json_file(eop, target_fpath)
         else:
-            logger.info(f"Using official models in : {EOConfiguration().model__folder}")
-        try:
-            eop: DataTree = open_datatree(filename_or_obj=source_path)
+            raise click.ClickException("Only container and product are supported")
 
-            logger.info(f"EO {eop.name} successfully loaded, starting to validate model")
-            anomalies: list[AnomalyDescriptor] = []
+    except click.ClickException:
+        raise
+    except Exception as exc:
+        logger.error("Error while generating product model")
+        logger.error(f"{exc}")
+        raise click.ClickException("Error while generating product model") from exc
 
-            if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
-                EOCLIModelValidate._validate_product(anomalies, eop, logger, model_path)
-            elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
-                EOCLIModelValidate._validate_container(anomalies, eop, logger, model_path)
-            else:
-                raise TypeError("Only container and product authorized")
-            if len(anomalies) != 0:
-                logger.error(f"Product {eop.name} is not valid against it's model")
-            else:
-                logger.info(f"Product {eop.name} is valid against it's model !!!")
+    logger.info("Model successfully written")
+
+
+@model_cli.command(
+    name="validate",
+    help=(f"Validate a product against its model\n\nCPM Version {__version__}"),
+)
+@click.argument("source_path", type=click.Path())
+@click.option("--model-path", type=click.Path())
+def validate_model(source_path: str, model_path: str | None) -> None:
+    """Validate a product against its model."""
+    logger = EOLogging().get_logger("eopf.cli.model_validate")
+    logger.info(f"CPM Version {__version__}")
+    logger.info(f"Validation product {source_path}")
+
+    if model_path is not None:
+        logger.info(f"Using model file {model_path}")
+    else:
+        logger.info(f"Using official models in: {EOConfiguration().model__folder}")
+
+    try:
+        eop: DataTree = open_datatree(filename_or_obj=source_path)
+        logger.info(f"EO {eop.name} successfully loaded, starting to validate model")
+
+        anomalies: list[AnomalyDescriptor] = []
+
+        if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
+            _validate_product(anomalies, eop, logger, model_path)
+        elif eop.cpm.product_kind == EOCONTAINER_CATEGORY:
+            _validate_container(anomalies, eop, logger, model_path)
+        else:
+            raise TypeError("Only container and product authorized")
+
+        if anomalies:
+            logger.error(f"Product {eop.name} is not valid against its model")
             for anom in anomalies:
                 logger.error(f"** {anom.description}")
-            if len(anomalies) != 0:
-                raise ExceptionWithExitCode(f"Product {eop.name} is not valid against it's model !!!")
-        except ExceptionWithExitCode as e:
-            raise e
-        except Exception as e:
-            logger.error("Error while validating product against model")
-            logger.error(f"{e}")
-            raise ExceptionWithExitCode("Error while validating product against model", exit_code=1) from e
-
-        return 0
-
-    @staticmethod
-    def _validate_container(
-        anomalies: list[AnomalyDescriptor],
-        eop: DataTree,
-        logger: Logger,
-        model_path: str | None,
-    ) -> None:
-        if model_path:
-            json_path = Path(model_path)
-            data = load_json_file(json_path)
-            loadedc = EOContainerModel(**data)
-            validate_container_against_model(
-                eop,
-                out_anomalies=anomalies,
-                logger=logger,
-                model=loadedc,
-                mode="EXACT",
+            raise ExceptionWithExitCode(
+                f"Product {eop.name} is not valid against its model",
             )
-        else:
-            check_container_model_validity(eop, out_anomalies=anomalies, logger=logger, check_submodels=False)
 
-    @staticmethod
-    def _validate_product(
-        anomalies: list[AnomalyDescriptor],
-        eop: DataTree,
-        logger: Logger,
-        model_path: str | None,
-    ) -> None:
-        if model_path:
-            json_path = Path(model_path)
-            data = load_json_file(json_path)
-            loaded = EOProductModel(**data)
-            validate_product_against_model(
-                eop,
-                out_anomalies=anomalies,
-                logger=logger,
-                model=loaded,
-                mode="EXACT",
-            )
-        else:
-            check_product_model_validity(eop, out_anomalies=anomalies, logger=logger)
+        logger.info(f"Product {eop.name} is valid against its model")
+
+    except ExceptionWithExitCode:
+        raise
+    except Exception as exc:
+        logger.error("Error while validating product against model")
+        logger.error(f"{exc}")
+        raise ExceptionWithExitCode(
+            "Error while validating product against model",
+            exit_code=1,
+        ) from exc
 
 
-class EOCLIModel(EOPFPluginGroupCLI):
-    """EOTrigger cli command aggregator to triggers other services
+def _validate_container(
+    anomalies: list[AnomalyDescriptor],
+    eop: DataTree,
+    logger: Logger,
+    model_path: str | None,
+) -> None:
+    if model_path:
+        data = load_json_file(Path(model_path))
+        loaded_model = EOContainerModel(**data)
+        validate_container_against_model(
+            eop,
+            out_anomalies=anomalies,
+            logger=logger,
+            model=loaded_model,
+            mode="EXACT",
+        )
+    else:
+        check_container_model_validity(
+            eop,
+            out_anomalies=anomalies,
+            logger=logger,
+            check_submodels=False,
+        )
 
-    Parameters
-    ----------
-    **attrs: Any
-        any argument for click.Command, click.MultiCommand
 
-    See Also
-    --------
-    click.Group
-    """
-
-    name = "model"
-    cli_commands: list[click.Command] = [EOCLIModelCreate(), EOCLIModelValidate()]
-    help = f"CLI commands for pydantic model handlings\n\nCPM Version {__version__}\n\n"
+def _validate_product(
+    anomalies: list[AnomalyDescriptor],
+    eop: DataTree,
+    logger: Logger,
+    model_path: str | None,
+) -> None:
+    if model_path:
+        data = load_json_file(Path(model_path))
+        loaded_model = EOProductModel(**data)
+        validate_product_against_model(
+            eop,
+            out_anomalies=anomalies,
+            logger=logger,
+            model=loaded_model,
+            mode="EXACT",
+        )
+    else:
+        check_product_model_validity(
+            eop,
+            out_anomalies=anomalies,
+            logger=logger,
+        )

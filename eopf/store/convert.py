@@ -23,8 +23,9 @@ EOProduct format conversion function
 import contextlib
 import logging
 import time
+from enum import StrEnum
 from pathlib import Path
-from typing import Any, Literal, Optional, Tuple, Union
+from typing import Any, Optional, Tuple, Union
 
 from distributed import get_client
 from xarray import DataTree
@@ -43,7 +44,11 @@ EOConfiguration().register_requested_parameter(
     description="Activate Dask LocalCluster if no Dask client detected",
 )
 
-NamingStrategy = Literal["PRODUCT_ID", "PRODUCT_NAME", "GIVEN"]
+
+class NamingStrategy(StrEnum):
+    GIVEN = "GIVEN"
+    PRODUCT_NAME = "PRODUCT_NAME"
+    PRODUCT_ID = "PRODUCT_ID"
 
 
 def convert(
@@ -51,7 +56,7 @@ def convert(
     target_path: str,
     source_store_kwargs: Optional[dict[str, Any]] = None,
     target_store_kwargs: Optional[dict[str, Any]] = None,
-    naming_strategy: NamingStrategy = "GIVEN",
+    naming_strategy: NamingStrategy = NamingStrategy.GIVEN,
 ) -> Tuple[DataTree, str]:
     """
     Converts a product from one format to another
@@ -103,13 +108,13 @@ def convert(
         add_eopf_cpm_entry_to_history(eop, safe_output=source_path, cpm_output=target_path)
         target_fpath = Path(target_path)
         # if the naming policy is not "GIVEN" then generate it
-        if naming_strategy in ("PRODUCT_ID", "PRODUCT_NAME"):
+        if naming_strategy in (NamingStrategy.PRODUCT_ID, NamingStrategy.PRODUCT_NAME):
             if "engine" not in target_store_kwargs:
                 raise ValueError(
                     "engine must be specified in target store kwargs for PRODUCT_ID or PRODUCT_NAME naming_strategy",
                 )
             writer = EOWriterRegistry.get_by_name(target_store_kwargs["engine"])
-            if naming_strategy == "PRODUCT_ID":
+            if naming_strategy == NamingStrategy.PRODUCT_ID:
                 target_fpath = Path(target_path) / f"{eop.cpm.product_id}{writer.DEFAULT_EXTENSION}"
             else:
                 target_fpath = Path(target_path) / f"{eop.name}{writer.DEFAULT_EXTENSION}"

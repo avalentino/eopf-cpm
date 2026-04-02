@@ -736,7 +736,7 @@
                     "long_name": "solar zenith angle",
                     "standard_name": "solar_zenith_angle",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -762,7 +762,7 @@
                     "long_name": "solar azimuth angle",
                     "standard_name": "solar_azimuth_angle",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -813,7 +813,7 @@
                     "long_name": "satellite zenith angle",
                     "standard_name": "satellite_zenith_angle",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -839,7 +839,7 @@
                     "long_name": "satellite azimuth angle",
                     "standard_name": "satellite_azimuth_angle",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -2700,7 +2700,7 @@
                 "attributes": {
                     "long_name": "fire radiative power computed from swir s6 channel",
                     "dtype": "<f8",
-                    "units": "mW"
+                    "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -2723,7 +2723,7 @@
                 "attributes": {
                     "long_name": "fire radiative power total uncertainty computed from swir channels",
                     "dtype": "<f8",
-                    "units": "mW"
+                    "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3149,7 +3149,7 @@
                 "attributes": {
                     "long_name": "fire radiative power computed from swir s6 channel",
                     "dtype": "<f8",
-                    "units": "mW"
+                    "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3172,7 +3172,7 @@
                 "attributes": {
                     "long_name": "fire radiative power total uncertainty computed from swir s6 channel",
                     "dtype": "<f8",
-                    "units": "mW"
+                    "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3598,7 +3598,7 @@
                 "attributes": {
                     "long_name": "fire radiative power computed from mwir channels (s7 and f1)",
                     "dtype": "<f8",
-                    "units": "mW"
+                    "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3621,7 +3621,7 @@
                 "attributes": {
                     "long_name": "fire radiative power total uncertainty computed from mwir channels (s7 and f1)",
                     "dtype": "<f8",
-                    "units": "mW"
+                    "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3806,7 +3806,7 @@
                 "attributes": {
                     "long_name": "angle between SLSTR viewing direction and the direction of the sun rays specifically reflected from the horizontal surface",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3877,7 +3877,7 @@
                 "attributes": {
                     "long_name": "solar zenith angle",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3900,7 +3900,7 @@
                 "attributes": {
                     "long_name": "satellite view zenith angle",
                     "dtype": "<f8",
-                    "units": "deg"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },

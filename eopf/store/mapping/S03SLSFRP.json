@@ -2791,7 +2791,7 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
-                    "long_name": "this flag indicates if this fire has been detected using both s6 and s5 radiances (value = 1) or only using s6 (value = 0)",
+                    "long_name": "flag indicating if this fire has been detected using both s6 and s5 radiances (value = 1) or only using s6 (value = 0)",
                     "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -3240,7 +3240,7 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
-                    "long_name": "this flag indicates if this fire has been detected using both s6 and s5 radiances (value = 1) or only using s6 (value = 0)",
+                    "long_name": "flag indicating if this fire has been detected using both s6 and s5 radiances (value = 1) or only using s6 (value = 0)",
                     "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -3710,7 +3710,7 @@
                     "long_name": "fire pixel radiance computed from s7 brightness temperature",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.microm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3734,7 +3734,7 @@
                     "long_name": "fire pixel radiance computed from f1 brightness temperature",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1.microm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },

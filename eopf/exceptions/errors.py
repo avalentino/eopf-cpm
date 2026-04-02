@@ -20,6 +20,8 @@ Exception recovering mechanism
 from abc import ABC, abstractmethod
 from typing import Any, Optional
 
+import click
+
 
 ########################
 # Recovery Policy Pattern
@@ -48,7 +50,7 @@ class NoRecoveryPolicy(BaseRecoveryPolicy):
 ########################
 
 
-class ExceptionWithExitCode(Exception):
+class ExceptionWithExitCode(click.ClickException):
     """
     Exception with an exit code for CLI commands to be able to return dedicated return code
     """

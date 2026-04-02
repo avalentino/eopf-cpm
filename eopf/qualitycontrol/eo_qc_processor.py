@@ -56,7 +56,7 @@ class EOQCProcessor:
     update_attrs : bool,optional
         Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
 
-    report_path : Optional[Union[Path,str]]
+    report_folder : Optional[Union[Path,str]]
         Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
 
     config_path : Optional[Union[Path,str]]
@@ -78,7 +78,7 @@ class EOQCProcessor:
         config_folders: Optional[Sequence[Union[Path, str]]] = None,
         parameters: Optional[dict[str, Any]] = None,
         update_attrs: bool = True,
-        report_path: Optional[Union[Path, str]] = None,
+        report_folder: Optional[Union[Path, str]] = None,
     ) -> None:
         """
 
@@ -98,7 +98,7 @@ class EOQCProcessor:
 
         update_attrs (bool,optional) :
             Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
-        report_path (Optional[Union[Path,str]]) :
+        report_folder (Optional[Union[Path,str]]) :
             Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
 
         Returns
@@ -109,12 +109,12 @@ class EOQCProcessor:
         self._qc_config_builder: EOQCConfigBuilder = EOQCConfigBuilder(config_folders)
         self._qc_parameters: Optional[dict[str, Any]] = parameters
         self._update_attrs: bool = update_attrs
-        self._write_report: bool = report_path is not None
+        self._write_report: bool = report_folder is not None
         if not self._write_report and not self._update_attrs:
             raise ValueError("Neither update_attr nor write_report are activated, doing nothing !!!")
-        self._report_path: Optional[Path] = Path(report_path) if report_path is not None else None
+        self._report_folder: Optional[Path] = Path(report_folder) if report_folder is not None else None
         if self._write_report:
-            if self._report_path is None:
+            if self._report_folder is None:
                 raise ValueError("Can't write report no path given")
 
     @property
@@ -205,7 +205,7 @@ class EOQCProcessor:
             self._update_attributes(eo_object, report)
         # If the it write the quality control report in a .json file.
         if self._write_report:
-            if self._report_path is not None:
+            if self._report_folder is not None:
                 self._write_report_to_file(
                     eo_object.name if eo_object.name is not None else "unnamed",
                     report,
@@ -252,17 +252,17 @@ class EOQCProcessor:
         bool
             Has the quality control report been successfully written, true is ok, false if not.
         """
-        if self._report_path is None:
+        if self._report_folder is None:
             raise ValueError("Can't write report no path given")
 
-        report_path = self._report_path / f"QC_report_{sub_path}{eoproduct_name}.json"
+        report_path = self._report_folder / f"QC_report_{sub_path}{eoproduct_name}.json"
 
         try:
             self._logger.debug(f"Writing report to {report_path}")
             with report_path.open("w") as outfile:
                 json.dump(report, outfile, indent=4)
         except IOError as e:
-            self._logger.error("An error is occurred while trying to write the QC Report : %s", e)
+            self._logger.error(f"An error is occurred while trying to write the QC Report : {e}")
             raise e
 
     def _gen_report(

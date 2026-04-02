@@ -28,9 +28,9 @@ from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from eopf import open_datatree
-from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
-from eopf.cli.services.kafka_server import EOKafkaServer
-from eopf.cli.services.web_server import EOWebServer
+from eopf.cli.cli_triggering_triggers import trigger_cli
+from eopf.cli.services.kafka_server import kafka_consumer_cli
+from eopf.cli.services.web_server import create_web_app, web_services_cli
 from eopf.common.file_utils import AnyPath
 from eopf.dask_utils.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
@@ -39,65 +39,6 @@ from eopf.product.conveniences import init_datatree
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.runner import EORunner
-
-
-@pytest.fixture
-def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
-    """This mock Kafka consumer returns a record with the json file as payload."""
-
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
-        data = yaml.safe_load(f)
-
-    class FakeKafkaConsumer:
-        def __init__(self, length=1):
-            self.length = length
-            self._called = 0
-
-        def __aiter__(self):
-            if self._called >= self.length:
-                raise StopAsyncIteration
-            return self
-
-        def get_value(self):
-            return data
-
-        async def __anext__(self):
-            if self._called >= self.length:
-                raise StopAsyncIteration
-            from aiokafka.structs import ConsumerRecord
-
-            self._called += 1
-            return ConsumerRecord(
-                "run",
-                partition=0,
-                offset=0,
-                timestamp=datetime.datetime.now().timestamp(),
-                timestamp_type=0,
-                key="a",
-                value=yaml.safe_dump(self.get_value()),
-                checksum=1,
-                serialized_key_size=1,
-                serialized_value_size=1,
-                headers=[],
-            )
-
-    return FakeKafkaConsumer(1)
-
-
-@pytest.fixture
-def server():
-    runner = CliRunner()
-    proc = Process(target=runner.invoke, args=(EOWebServer(),), daemon=True)
-    proc.start()
-    # Wait 1 sec that the services is up
-    time.sleep(1)
-    yield
-    proc.terminate()
-
-
-@pytest.fixture
-def client():
-    return TestClient(EOWebServer())
 
 
 @pytest.mark.unit
@@ -171,7 +112,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
             "tests.ut.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1"]
-        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, yaml_file]))
+        r = runner.invoke(trigger_cli, args=" ".join([*args, yaml_file]))
 
     if r.exception is not None:
         traceback.print_exception(
@@ -235,7 +176,7 @@ def test_cli_trigger_exception_missing_input(
     ) as mmand:
         mmand.return_value = ["in1", "in2"]
         r = runner.invoke(
-            EOCLITriggeringTrigger(),
+            trigger_cli,
             args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]),
         )
 
@@ -260,7 +201,7 @@ def test_cli_trigger_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED):
 def cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, args, exit_code):
     runner = CliRunner()
     r = runner.invoke(
-        EOCLITriggeringTrigger(),
+        trigger_cli,
         args=" ".join([*args, TRIGGER_YAML_ERROR_FILE_FILLED]),
     )
     if r.exception is not None:
@@ -297,7 +238,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         return_value=["in1"],
     ):
         r = runner.invoke(
-            EOCLITriggeringTrigger(),
+            trigger_cli,
             args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]),
         )
 
@@ -355,7 +296,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         return_value=["in1"],
     ):
         r = runner.invoke(
-            EOCLITriggeringTrigger(),
+            trigger_cli,
             args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]),
         )
 
@@ -390,6 +331,48 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
             assert "measurements" in loaded_prod["product_name"]
 
 
+@pytest.fixture
+def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
+    """This mock Kafka consumer returns a record with the json file as payload."""
+
+    with open(TRIGGER_YAML_FILE_FILLED) as f:
+        data = yaml.safe_load(f)
+
+    class FakeKafkaConsumer:
+        def __init__(self, length=1):
+            self.length = length
+            self._called = 0
+
+        def __aiter__(self):
+            if self._called >= self.length:
+                raise StopAsyncIteration
+            return self
+
+        def get_value(self):
+            return data
+
+        async def __anext__(self):
+            if self._called >= self.length:
+                raise StopAsyncIteration
+            from aiokafka.structs import ConsumerRecord
+
+            self._called += 1
+            return ConsumerRecord(
+                "run",
+                partition=0,
+                offset=0,
+                timestamp=datetime.datetime.now().timestamp(),
+                timestamp_type=0,
+                key="a",
+                value=yaml.safe_dump(self.get_value()),
+                checksum=1,
+                serialized_key_size=1,
+                serialized_value_size=1,
+                headers=[],
+            )
+
+    return FakeKafkaConsumer(1)
+
 @pytest.mark.unit
 def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
     """This test mocks Kafka to test the Kafka triggers sending a message.
@@ -408,7 +391,7 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
         ),
     ):
         runner.invoke(
-            EOCLITriggeringTrigger(),
+            trigger_cli,
             args=f"kafka {TRIGGER_YAML_FILE_FILLED}",
         )
     assert start.call_count == 1
@@ -437,7 +420,7 @@ def test_kafka_consume(fake_kafka_consumer):
             return_value={"out": init_datatree("")},
         ),
     ):
-        r = runner.invoke(EOKafkaServer(), args=())
+        r = runner.invoke(kafka_consumer_cli, args=())
         assert r.exception is None
         assert r.exit_code == 0
 
@@ -446,9 +429,14 @@ def test_kafka_consume(fake_kafka_consumer):
     assert stop.call_count == 1
 
 
+@pytest.fixture
+def client():
+    return TestClient(create_web_app())
+
+
 @pytest.mark.unit
 def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
+    with open(TRIGGER_YAML_FILE_FILLED, encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
     r = client.post("/run", json=data)
@@ -457,9 +445,33 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     assert r.json() == {}
 
     r = client.post("/run", json={})
-    assert r.status_code == 200
+    # empty payload 400
+    assert r.status_code == 400
     assert "err" in r.json()
 
+
+@pytest.mark.unit
+def test_web_services_cli(monkeypatch):
+    called = {}
+
+    def fake_run(app, host, port, log_level):
+        called["app"] = app
+        called["host"] = host
+        called["port"] = port
+        called["log_level"] = log_level
+
+    monkeypatch.setattr("eopf.cli.services.web_server.uvicorn.run", fake_run)
+
+    runner = CliRunner()
+    result = runner.invoke(
+        web_services_cli,
+        ["--host", "0.0.0.0", "--port", "9999", "--log-level", "debug"],
+    )
+
+    assert result.exit_code == 0
+    assert called["host"] == "0.0.0.0"
+    assert called["port"] == 9999
+    assert called["log_level"] == "debug"
 
 @pytest.mark.unit
 @pytest.mark.parametrize("trigger_class", [EORunner])

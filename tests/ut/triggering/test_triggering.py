@@ -25,7 +25,7 @@ import yaml
 from click.testing import CliRunner
 
 from eopf import open_datatree
-from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
+from eopf.cli.cli_triggering_triggers import trigger_cli
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -215,7 +215,7 @@ def run_runner_data(yaml_data):
 @pytest.mark.unit
 def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
     runner = CliRunner()
-    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_BAD_OPEN_FILE_FILLED]))
+    r = runner.invoke(trigger_cli, args=" ".join(["local", TRIGGER_YAML_BAD_OPEN_FILE_FILLED]))
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     print(r.exception)
@@ -227,7 +227,7 @@ def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
 @pytest.mark.unit
 def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED):
     runner = CliRunner()
-    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED]))
+    r = runner.invoke(trigger_cli, args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED]))
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     print(r.exception)

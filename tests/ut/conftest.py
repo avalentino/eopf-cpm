@@ -69,7 +69,7 @@ def EMBEDED_TEST_DATA_FOLDER_UNIT():
 
 # Product searcch fixtures
 
-@glob_fixture("S2*_MSIL2A*.SAFE")
+@glob_fixture("S2*_MSIL2A*.SAFE", with_protocol=False)
 def S2_MSIL2A_unit(path: str):
     """Path to a S2 MSIL2A LEVEL 2 product"""
     return path

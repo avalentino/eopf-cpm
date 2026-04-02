@@ -21,96 +21,75 @@ cli implementation for conversion tool
 
 """
 
-from typing import Any
-
 import click
 
 from eopf import EOConfiguration, __version__, convert
-from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.logging import EOLogging
 from eopf.store.convert import NamingStrategy
 
 
-class EOCLIConvert(EOPFPluginCommandCLI):
-    """EO cli command to Merge L1C/L2A S2 products.
+@click.command(
+    name="convert",
+    help=(f"Convert a product to another format.\n\nCPM Version {__version__}"),
+)
+@click.version_option(
+    version=__version__,
+    prog_name="eopf-cpm",
+    message="%(prog)s %(version)s",
+)
+@click.argument("source_path", type=click.Path())
+@click.argument("target_path", type=click.Path())
+@click.option(
+    "--target-engine",
+    type=str,
+    help="Target engine to use for output.",
+)
+@click.option(
+    "--mapping-folder",
+    type=click.Path(),
+    help="Alternative mapping folder.",
+)
+@click.option(
+    "--naming-strategy",
+    type=click.Choice(list(NamingStrategy), case_sensitive=False),
+    help=(
+        "Naming strategy: "
+        "GIVEN = keep target_path as given, "
+        "PRODUCT_NAME = target_path / product.name + engine extension, "
+        "PRODUCT_ID = target_path / product.id + engine extension."
+    ),
+)
+def convert_cli(
+    source_path: str,
+    target_path: str,
+    target_engine: str | None,
+    mapping_folder: str | None,
+    naming_strategy: str | None,
+) -> int:
+    """Convert a product to another format."""
+    logger = EOLogging().get_logger("eopf.cli.convert")
+    logger.info(f"CPM Version {__version__}")
+    logger.info(f"Converting product {source_path} to {target_path}")
+    logger.info(f"Target engine: {target_engine}")
 
-    Parameters
-    ----------
-    context_settings: dict, optional
-        default values provide to click
+    if mapping_folder is not None:
+        EOConfiguration()["mapping__folder"] = mapping_folder
 
-    See Also
-    --------
-    click.Command
-    """
+    try:
+        resolved_naming_strategy = NamingStrategy(naming_strategy.upper()) if naming_strategy else NamingStrategy.GIVEN
 
-    name = "convert"
-    cli_params: list[click.Parameter] = [
-        click.Argument(["source_path"], type=click.Path()),
-        click.Argument(["target_path"], type=click.Path()),
-        click.Option(["--target-engine"], type=str),
-        click.Option(["--mapping-folder"], type=click.Path()),
-        click.Option(
-            ["--naming-strategy"],
-            type=str,
-            help="naming strategy; GIVEN : keep origin target_path, PRODUCT_NAME : target_path / product.name + engine extension, PRODUCT_ID: target_path / product.id + engine extension",
-        ),
-    ]
-    help = (
-        "Convert a product to an other format\n\n\n"
-        f"CPM Version {__version__}\n\n"
-        "Args:\n\n"
-        "  source_path = Source product to convert\n\n"
-        "  target_path = Product to write the result to or directory\n\n"
-        "  [--target-engine] = specify the target engine, mandatory with PRODUCT_NAME or PRODUCT_ID naming (ex: zarr)\n\n"
-        "  [--mapping-folder] = specify alternative mapping folder\n\n"
-        "  [--naming_strategy] = specify naming strategy\n\n"
-    )
+        _, name = convert(
+            source_path=source_path,
+            target_path=target_path,
+            target_store_kwargs={"engine": target_engine} if target_engine else None,
+            naming_strategy=resolved_naming_strategy,
+        )
+        logger.info(f"Converted to {name}")
 
-    @staticmethod
-    def callback_function(
-        source_path: str,
-        target_path: str,
-        target_engine: None | str,
-        mapping_folder: None | str,
-        naming_strategy: None | NamingStrategy,
-        *args: Any,
-        **kwargs: Any,
-    ) -> Any:
-        """
+    except Exception as exc:
+        logger.error("Error while converting product")
+        logger.error(f"{exc}")
+        raise click.ClickException("Error while converting product") from exc
 
-        Parameters
-        ----------
-        naming_strategy
-        source_path
-        target_path
-        target_engine
-        mapping_folder
-
-        Returns
-        -------
-
-        """
-
-        logger = EOLogging().get_logger("eopf.cli.convert")
-        logger.info(f"CPM Version {__version__}")
-        logger.info(f"Converting product {source_path} to {target_path}")
-        logger.info(f"Target engine {target_engine}")
-
-        if mapping_folder is not None:
-            EOConfiguration()["mapping__folder"] = mapping_folder
-        try:
-            _, name = convert(
-                source_path=source_path,
-                target_path=target_path,
-                target_store_kwargs={"engine": target_engine} if target_engine else None,
-                naming_strategy=naming_strategy if naming_strategy is not None else "GIVEN",
-            )
-            logger.info(f"Converted to {name}")
-        except Exception as e:
-            logger.error("Error while converting product")
-            logger.error(f"{e}")
-            raise e
-
-        logger.info(f"Product successfully written in {target_path}")
-        return 0
+    logger.info(f"Product successfully written in {target_path}")
+    return 0

@@ -38,12 +38,12 @@ Options:
   --help     Show this message and exit.
 
 Commands:
-  convert         Convert a product to an other format
-  kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
-  merge           Merge multiples S2 L1C or S2 L2A products into a single one
-  model           CLI commands for pydantic model handlings
+  convert         Convert a product to another format.
+  kafka-consumer  Consume Kafka messages and execute EOTrigger.
+  merge           Merge multiple S2 L1C or S2 L2A products into a single one.
+  model           CLI commands for pydantic model handling
   qualitycontrol  CLI commands to run EOQC processor
   trigger         CLI commands to trigger EOProcessingUnit
-  validate        Validate a product
-  web-server      Run web services to run EOTrigger with post payload
+  validate        Validate a product.
+  web-server      Run web services to execute EOTrigger from POST payloads.
 """

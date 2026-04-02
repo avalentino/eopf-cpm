@@ -268,7 +268,7 @@ Usage
     import pprint
     from eopf.product.conveniences import init_datatree
     DIR_TO_WRITE_YOUR_REPORT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
-    eoqc_proc: EOQCProcessor = EOQCProcessor(report_path=DIR_TO_WRITE_YOUR_REPORT)
+    eoqc_proc: EOQCProcessor = EOQCProcessor(report_folder=DIR_TO_WRITE_YOUR_REPORT)
 
     product = init_datatree("test")
     product.cpm.product_type = "DUMMY_PRODUCT_TYPE"
@@ -367,7 +367,7 @@ The inspection definition :
         ]},f)
 
     eoqc_proc: EOQCProcessor = EOQCProcessor(config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))],
-                report_path=DIR_TO_WRITE_YOUR_REPORT)
+                report_folder=DIR_TO_WRITE_YOUR_REPORT)
 
     product = init_datatree("test")
     product.cpm.product_type = "MY_PRODUCT_TYPE"

@@ -18,7 +18,7 @@ import traceback
 import pytest
 from click.testing import CliRunner
 
-from eopf.cli.cli_convert import EOCLIConvert
+from eopf.cli.cli_convert import convert_cli
 from eopf.common.file_utils import AnyPath
 
 
@@ -40,7 +40,7 @@ def test_cli_convert(input_path, glob_pattern, OUTPUT_DIR):
     output_sub_dir = os.path.join(OUTPUT_DIR, "cli_convert")
     AnyPath.cast(output_sub_dir).mkdir(exist_ok=True)
     r = runner.invoke(
-        EOCLIConvert(),
+        convert_cli,
         args=" ".join(
             [input_path, OUTPUT_DIR, "--target-engine", "zarr", "--naming-strategy", "PRODUCT_ID"],
         ),

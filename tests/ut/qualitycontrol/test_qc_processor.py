@@ -97,7 +97,7 @@ def test_EOQCProcessor_check(
     report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol")],
-        report_path=report_folder,
+        report_folder=report_folder,
         update_attrs=True,
     )
     # assert qc_processor is not None
@@ -160,7 +160,7 @@ def test_EOQCProcessor_template_check(
     print(EOConfiguration().qualitycontrol__folder)
     report_folder = Path(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
-    qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
+    qc_processor = EOQCProcessor(report_folder=report_folder, update_attrs=True)
     assert qc_processor is not None
     res_product = qc_processor.check(fake_template_product)
     EOConfiguration().qualitycontrol__folder = os.path.join(
@@ -254,7 +254,7 @@ def test_EOQCProcessor_container_check(
     print(EOConfiguration().qualitycontrol__folder)
     report_folder = Path(os.path.join(OUTPUT_DIR, "reports_container"))
     report_folder.mkdir(exist_ok=True)
-    qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
+    qc_processor = EOQCProcessor(report_folder=report_folder, update_attrs=True)
     assert qc_processor is not None
     print(fake_quality_container)
     res_product = qc_processor.check(fake_quality_container)

@@ -18,7 +18,7 @@ import traceback
 import pytest
 from click.testing import CliRunner
 
-from eopf.cli.cli_model import EOCLIModelCreate, EOCLIModelValidate
+from eopf.cli.cli_model import create_model, validate_model
 from eopf.common.file_utils import AnyPath
 
 
@@ -26,13 +26,21 @@ from eopf.common.file_utils import AnyPath
 def test_cli_model(OUTPUT_DIR, S2_MSIL2A_unit):
     runner = CliRunner()
     output_model_file = os.path.join(OUTPUT_DIR, "S2_MSIL2A.json")
-    r = runner.invoke(EOCLIModelCreate(), args=" ".join([S2_MSIL2A_unit, "--target_path", output_model_file]))
+
+    r = runner.invoke(
+        create_model,
+        args=[S2_MSIL2A_unit, "--target-path", output_model_file],
+    )
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None
     assert r.exit_code == 0
     assert AnyPath.cast(output_model_file).exists()
-    r = runner.invoke(EOCLIModelValidate(), args=" ".join([S2_MSIL2A_unit, "--model_path", output_model_file]))
+
+    r = runner.invoke(
+        validate_model,
+        args=[S2_MSIL2A_unit, "--model-path", output_model_file],
+    )
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None

@@ -109,7 +109,7 @@ class FromAttributesToVariableAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def close(self) -> None:
         if self.reader is None:
-            raise AccessorNotOpenError()
+            raise AccessorNotOpenError("Accessor is not opened, can't close it")
         self.reader = None
         super().close()
 

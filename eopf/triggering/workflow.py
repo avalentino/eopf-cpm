@@ -522,7 +522,7 @@ class EOProcessorWorkFlow:
                 config_folders=eoqc_cfg.config_folders,
                 parameters=eoqc_cfg.parameters,
                 update_attrs=eoqc_cfg.update_attrs,
-                report_path=eoqc_cfg.report_path,
+                report_folder=eoqc_cfg.report_folder,
             )
         else:
             _eoqc_processor = EOQCProcessor()

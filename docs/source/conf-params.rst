@@ -1,4 +1,4 @@
-.. _dask:
+.. _conf_params:
 
 ###############################################
 Available configuration parameters in EOPF CPM

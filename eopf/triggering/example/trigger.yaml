@@ -225,4 +225,4 @@ eoqc: # Optional
     - "./config" # Optional
   parameters: { } # Optional
   update_attrs: true # Optional
-  report_path: "./reports/" # Optional
+  report_folder: "./reports/" # Optional

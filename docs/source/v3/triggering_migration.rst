@@ -17,7 +17,7 @@ If you look at the example provided in eopf/triggering/example you can see that:
 - Input and output can now omit the engine as it will be deduced from the path, still needed for output folder type
 - no more opening mode in output definition: you can pass the "mode" parameter directly in writer_params
 - zarr is written eagerly, if you want it lazily you have to set compute=False in the writer_params
-
+- report_path in eoqc is renamed report_folder
 
 Internally
 -----------

@@ -98,7 +98,7 @@ class EOQCProcessor:
 
         update_attrs (bool,optional) :
             Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
-        report_path (Optional[Union[Path,str]]) :
+        report_folder (Optional[Union[Path,str]]) :
             Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
 
         Returns

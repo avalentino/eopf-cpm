@@ -146,11 +146,11 @@ class EOQCTriggeringConf:
     config_folders: Sequence[Path | str] | None = None
     parameters: dict[str, Any] | None = None
     update_attrs: bool = True
-    report_path: str | None = None
+    report_folder: str | None = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
-        if self.report_path is not None and is_local_path(self.report_path):
-            self.report_path = str(make_absolute_path(local_url_to_path(self.report_path), reference))
+        if self.report_folder is not None and is_local_path(self.report_folder):
+            self.report_folder = str(make_absolute_path(local_url_to_path(self.report_folder), reference))
         if self.config_folders is not None:
             resolver_config = []
             for f in self.config_folders:

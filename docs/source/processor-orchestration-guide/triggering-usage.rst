@@ -96,13 +96,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
       ids:
       - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
       folder: ./breakpoints # define the breakpoint folder
-      # storage options directly in the payload ( not recommended, better use s3_secret_alias )
-      storage_options:
-        key: <key>
-        secret: <secret>
-        client_kwargs:
-          endpoint_url: <url>
-          region_name: <region>
+      breakpoint_params:
+      breakpoints_params:
+        # storage options directly in the payload ( not recommended, better use s3_secret_alias )
+        storage_options:
+            key: <key>
+            secret: <secret>
+            client_kwargs:
+                endpoint_url: <url>
+                region_name: <region>
     # Worflow : define the processing unit orchestration workflow
     # the workflow should describe an acyclic graph
     workflow:
@@ -179,7 +181,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
               region_name : <region>
       - id: SLICES
         path: /mnt/1TERA/EOPF/Test_data_unit/
-        store_type: safe
+        engine: safe
         # Optional : can be filename, folder or regex (default to filename)
         type: regex
         # glob regex to apply
@@ -189,7 +191,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       # Adf inputs are not opened by the triggering, the info is just passed to the ProcessingUnit
       adfs: # Optional
       - id: DEM
-        path: zip::/mnt/1TERA/EOPF/ADFS/DEM.zarr
+        path: /mnt/EOPF/ADFS/DEM.zarr
         adf_params: {}
       # Outputs descriptors
       output_products:
@@ -197,18 +199,14 @@ The payload data is a yaml file that follows the below pattern, the following ya
         path: output.zarr
         # Type can be filename or folder, in case of folder the product name depends on the triggering__use_default_filename EOConfiguration
         type: filename
-        # Opening mode should be one of : w,a,w- (See store supported list)
-        opening_mode: "w"
-        # The store type to use
-        store_type: zarr
         # Any access parameters
-        store_params: {}
+        writer_params: {}
       - id: outputs_l1c
         path: "./finals_l1c/"
-        opening_mode: "w"
         type: folder
-        store_type: zarr
-        store_params: {}
+        engine: zarr
+        writer_params:
+            mode: "w"
     # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
     dask_context: # Optional
       # Cluster type
@@ -240,7 +238,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       config_folder: "$EOPF_ROOT/qualitycontrol/config", # Optional
       parameters: {} # Optional
       update_attrs: true # Optional
-      report_path: "./reports/" # Optional
+      report_folder: "./reports/" # Optional
       config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
       additional_config_folders:
       - "./config" # Optional
@@ -250,15 +248,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
 
 and the component respects the following rules:
 
-store_params:
-    Any "store_params" tag in the payload file allows those parameters ::
+*_params:
+    Any "*_params" tag in the payload file allows those parameters ::
 
       ---
-      store_params:
+      writer_params:
           # s3 params taken from the common secret, see EOConfiguration().secrets
           s3_secret_alias : <alias>
       # or
-      store_params:
+      reader_params:
       # storage options taken from env vars
         storage_options :
           key : $S3_KEY
@@ -267,7 +265,7 @@ store_params:
             endpoint_url : $S3_URL
             region_name : $S3_REGION
       # or
-      store_params:
+      breakpoint_params:
       # storage options directly in the payload ( not recommended )
         storage_options :
           key : <key>
@@ -282,6 +280,7 @@ dotenv:
 
 general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
+    To have the full list you can check :ref:`conf_params`
     Some triggering parameters are also available:
 
     * **"triggering__use_basic_logging"** : setup a basic logging configuration, useful if the user does not have any logging configuration file
@@ -384,7 +383,7 @@ eoqc:
     * **"config_folder"**: (optional, default to "default", see :ref:`eoqc-usage`).
     * **"parameters"**: (optional, default to {}). Extra EOQC parameters to be used in inspections
     * **"update_attrs"**: (optional, default to True). Update the eoproduct quality attrs
-    * **"report_path"**: (optional, default to None). Write EOQC report in this folder
+    * **"report_folder"**: (optional, default to None). Write EOQC report in this folder
     * **"config_path"**: (optional, default to None). Use this specific checklist file
     * **"additional_config_folders"** : (optional list, default to None). Add these folders to the EOQCConfigBuilder
 

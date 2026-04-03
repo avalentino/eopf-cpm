@@ -46,7 +46,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
         lf("S3SLSFRP_MAPPING"),
         lf("S03SLSLST_MAPPING"),
         lf("S03SYNSDR_MAPPING"),
-        lf("S03ALTL1A_MAPPING"),
+        lf("S03SRAL1A_MAPPING"),
         lf("S03ALTL2H_MAPPING"),
     ],
 )

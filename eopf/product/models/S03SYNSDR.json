@@ -1,64 +1,7 @@
 {
     "product_type_regex": "S03SYNSDR",
     "variables": {
-        "/conditions/image_grid/altitude": {
-            "dtype": "float64",
-            "dims": [
-                "rows",
-                "columns"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/geometry/olci/vaa": {
+        "/conditions/geometry/olci/saa": {
             "dtype": "float64",
             "dims": [
                 "olci_tp"
@@ -80,11 +23,67 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/olci/sza": {
+            "dtype": "float64",
+            "dims": [
+                "olci_tp"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -96,11 +95,79 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/olci/vaa": {
+            "dtype": "float64",
+            "dims": [
+                "olci_tp"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -132,23 +199,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -160,11 +215,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -186,10 +249,10 @@
                 }
             }
         },
-        "/conditions/geometry/slstr_n/vaa": {
+        "/conditions/geometry/slstr/nadir/vaa": {
             "dtype": "float32",
             "dims": [
-                "slstr_n_tp"
+                "slstr_nadir_tp"
             ],
             "attrs": {
                 "long_name": {
@@ -208,14 +271,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -224,35 +279,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/geometry/slstr_n/vza": {
-            "dtype": "float32",
-            "dims": [
-                "slstr_n_tp"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -260,175 +287,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/geometry/slstr_o/vaa": {
-            "dtype": "float32",
-            "dims": [
-                "slstr_o_tp"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/geometry/slstr_o/vza": {
-            "dtype": "float32",
-            "dims": [
-                "slstr_o_tp"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/geometry/saa": {
-            "dtype": "float64",
-            "dims": [
-                "olci_tp"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -442,10 +301,10 @@
                 }
             }
         },
-        "/conditions/geometry/sza": {
-            "dtype": "float64",
+        "/conditions/geometry/slstr/nadir/vza": {
+            "dtype": "float32",
             "dims": [
-                "olci_tp"
+                "slstr_nadir_tp"
             ],
             "attrs": {
                 "long_name": {
@@ -464,11 +323,51 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/slstr/oblique/vaa": {
+            "dtype": "float32",
+            "dims": [
+                "slstr_oblique_tp"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -480,19 +379,63 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "scale_factor": {
+                "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/slstr/oblique/vza": {
+            "dtype": "float32",
+            "dims": [
+                "slstr_oblique_tp"
+            ],
+            "attrs": {
+                "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -528,7 +471,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -536,11 +483,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -584,11 +527,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -610,7 +553,7 @@
                 }
             }
         },
-        "/conditions/meteo/water_vapour": {
+        "/conditions/meteorology/water_vapour": {
             "dtype": "float32",
             "dims": [
                 "olci_tp"
@@ -632,11 +575,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -659,7 +602,7 @@
             }
         },
         "/conditions/time": {
-            "dtype": "float64",
+            "dtype": "int64",
             "dims": [
                 "rows"
             ],
@@ -676,14 +619,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -692,7 +627,27 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -717,14 +672,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -733,11 +680,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -774,14 +729,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -790,11 +737,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -831,14 +786,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -847,11 +794,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -888,14 +843,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -904,11 +851,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -945,14 +900,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -961,11 +908,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1002,14 +957,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1018,11 +965,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1059,14 +1014,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1075,11 +1022,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1116,14 +1071,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1132,11 +1079,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1173,14 +1128,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1189,11 +1136,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1230,14 +1185,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1246,11 +1193,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1287,14 +1242,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1303,11 +1250,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1344,14 +1299,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1360,11 +1307,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1401,14 +1356,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1417,11 +1364,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1458,14 +1413,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1474,11 +1421,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1515,14 +1470,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1531,11 +1478,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1572,14 +1527,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1588,11 +1535,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1614,7 +1569,7 @@
                 }
             }
         },
-        "/measurements/slstr_n/sdr_s1n": {
+        "/measurements/slstr/nadir/sdr_s1": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1629,14 +1584,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1645,11 +1592,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1671,7 +1626,7 @@
                 }
             }
         },
-        "/measurements/slstr_n/sdr_s2n": {
+        "/measurements/slstr/nadir/sdr_s2": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1686,14 +1641,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1702,11 +1649,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1728,7 +1683,7 @@
                 }
             }
         },
-        "/measurements/slstr_n/sdr_s3n": {
+        "/measurements/slstr/nadir/sdr_s3": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1743,14 +1698,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1759,11 +1706,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1785,7 +1740,7 @@
                 }
             }
         },
-        "/measurements/slstr_n/sdr_s5n": {
+        "/measurements/slstr/nadir/sdr_s5": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1800,14 +1755,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1816,11 +1763,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1842,7 +1797,7 @@
                 }
             }
         },
-        "/measurements/slstr_n/sdr_s6n": {
+        "/measurements/slstr/nadir/sdr_s6": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1857,14 +1812,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1873,11 +1820,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1899,7 +1854,7 @@
                 }
             }
         },
-        "/measurements/slstr_o/sdr_s1o": {
+        "/measurements/slstr/oblique/sdr_s1": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1914,14 +1869,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1930,11 +1877,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1956,7 +1911,7 @@
                 }
             }
         },
-        "/measurements/slstr_o/sdr_s2o": {
+        "/measurements/slstr/oblique/sdr_s2": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1971,14 +1926,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1987,11 +1934,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2013,7 +1968,7 @@
                 }
             }
         },
-        "/measurements/slstr_o/sdr_s3o": {
+        "/measurements/slstr/oblique/sdr_s3": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2028,14 +1983,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2044,11 +1991,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2070,7 +2025,7 @@
                 }
             }
         },
-        "/measurements/slstr_o/sdr_s5o": {
+        "/measurements/slstr/oblique/sdr_s5": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2085,14 +2040,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2101,11 +2048,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2127,7 +2082,7 @@
                 }
             }
         },
-        "/measurements/slstr_o/sdr_s6o": {
+        "/measurements/slstr/oblique/sdr_s6": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2142,14 +2097,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2158,11 +2105,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2184,7 +2139,7 @@
                 }
             }
         },
-        "/measurements/meteo/amin": {
+        "/measurements/aerosol/amin": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2199,7 +2154,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2207,11 +2166,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2233,7 +2188,7 @@
                 }
             }
         },
-        "/measurements/meteo/aae550": {
+        "/measurements/aerosol/aae550": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2248,14 +2203,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2264,7 +2211,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2276,6 +2223,14 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "eopf_target_dtype": {
                     "required": false,
                     "dont_look_under": false
@@ -2294,7 +2249,7 @@
                 }
             }
         },
-        "/measurements/meteo/aot550": {
+        "/measurements/aerosol/aot550": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2309,11 +2264,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
+                "standard_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2325,11 +2276,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2352,7 +2311,7 @@
             }
         },
         "/quality/flags/cloud_flags": {
-            "dtype": "uint8",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2374,30 +2333,26 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/quality/flags/olci_flags": {
-            "dtype": "uint16",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2419,30 +2374,26 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
                 }
             }
         },
-        "/quality/flags/slstr_n_flags": {
-            "dtype": "<U3",
+        "/quality/flags/slstr_nadir_flags": {
+            "dtype": "uint32",
             "dims": [
                 "rows",
                 "columns"
@@ -2464,15 +2415,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "coordinates": {
+                "eopf_target_dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2480,14 +2435,14 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
-        "/quality/flags/slstr_o_flags": {
-            "dtype": "<U3",
+        "/quality/flags/slstr_oblique_flags": {
+            "dtype": "uint32",
             "dims": [
                 "rows",
                 "columns"
@@ -2509,15 +2464,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "coordinates": {
+                "eopf_target_dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2525,14 +2484,14 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
-        "/quality/flags/syn_flags": {
-            "dtype": "uint16",
+        "/quality/flags/synergy_flags": {
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2554,29 +2513,25 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa01_err": {
+        "/quality/uncertainties/olci/sdr_oa01_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2591,14 +2546,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2607,11 +2554,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2626,14 +2581,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa02_err": {
+        "/quality/uncertainties/olci/sdr_oa02_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2648,14 +2599,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2664,11 +2607,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2683,14 +2634,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa03_err": {
+        "/quality/uncertainties/olci/sdr_oa03_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2705,14 +2652,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2721,11 +2660,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2740,14 +2687,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa04_err": {
+        "/quality/uncertainties/olci/sdr_oa04_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2762,14 +2705,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2778,11 +2713,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2797,14 +2740,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa05_err": {
+        "/quality/uncertainties/olci/sdr_oa05_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2819,14 +2758,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2835,11 +2766,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2854,14 +2793,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa06_err": {
+        "/quality/uncertainties/olci/sdr_oa06_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2876,14 +2811,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2892,11 +2819,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2911,14 +2846,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa07_err": {
+        "/quality/uncertainties/olci/sdr_oa07_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2933,14 +2864,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2949,11 +2872,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2968,14 +2899,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa08_err": {
+        "/quality/uncertainties/olci/sdr_oa08_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -2990,14 +2917,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3006,11 +2925,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3025,14 +2952,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa09_err": {
+        "/quality/uncertainties/olci/sdr_oa09_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3047,14 +2970,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3063,11 +2978,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3082,14 +3005,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa10_err": {
+        "/quality/uncertainties/olci/sdr_oa10_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3104,14 +3023,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3120,11 +3031,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3139,14 +3058,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa11_err": {
+        "/quality/uncertainties/olci/sdr_oa11_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3161,14 +3076,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3177,11 +3084,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3196,14 +3111,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa12_err": {
+        "/quality/uncertainties/olci/sdr_oa12_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3218,14 +3129,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3234,11 +3137,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3253,14 +3164,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa16_err": {
+        "/quality/uncertainties/olci/sdr_oa16_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3275,14 +3182,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3291,11 +3190,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3310,14 +3217,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa17_err": {
+        "/quality/uncertainties/olci/sdr_oa17_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3332,14 +3235,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3348,11 +3243,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3367,14 +3270,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa18_err": {
+        "/quality/uncertainties/olci/sdr_oa18_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3389,14 +3288,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3405,11 +3296,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3424,14 +3323,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_oa21_err": {
+        "/quality/uncertainties/olci/sdr_oa21_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3446,14 +3341,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3462,11 +3349,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3481,14 +3376,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s1n_err": {
+        "/quality/uncertainties/slstr/nadir/sdr_s1_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3503,14 +3394,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3519,11 +3402,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3538,14 +3429,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s1o_err": {
+        "/quality/uncertainties/slstr/nadir/sdr_s2_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3560,14 +3447,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3576,11 +3455,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3595,14 +3482,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s2n_err": {
+        "/quality/uncertainties/slstr/nadir/sdr_s3_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3617,14 +3500,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3633,11 +3508,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3652,14 +3535,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s2o_err": {
+        "/quality/uncertainties/slstr/nadir/sdr_s5_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3674,14 +3553,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3690,11 +3561,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3709,14 +3588,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s3n_err": {
+        "/quality/uncertainties/slstr/nadir/sdr_s6_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3731,14 +3606,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3747,11 +3614,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3766,14 +3641,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s3o_err": {
+        "/quality/uncertainties/slstr/oblique/sdr_s1_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3788,14 +3659,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3804,11 +3667,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3823,14 +3694,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s5n_err": {
+        "/quality/uncertainties/slstr/oblique/sdr_s2_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3845,14 +3712,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3861,11 +3720,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3880,14 +3747,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s5o_err": {
+        "/quality/uncertainties/slstr/oblique/sdr_s3_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3902,14 +3765,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3918,11 +3773,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3937,14 +3800,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s6n_err": {
+        "/quality/uncertainties/slstr/oblique/sdr_s5_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -3959,14 +3818,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -3975,11 +3826,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3994,14 +3853,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/sdr_s6o_err": {
+        "/quality/uncertainties/slstr/oblique/sdr_s6_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -4016,14 +3871,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -4032,11 +3879,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -4051,14 +3906,10 @@
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
-        "/quality/uncertainties/aot550_err": {
+        "/quality/uncertainties/aerosol/aot550_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -4073,14 +3924,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -4089,11 +3932,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -4106,10 +3957,6 @@
                     "dont_look_under": false
                 },
                 "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -4150,8 +3997,7 @@
         "stac_discovery/properties/proj:shape": {},
         "stac_discovery/properties/classification:classes": {},
         "stac_discovery/properties/eo:bands": {},
-        "stac_discovery/assets/altitude/href": {},
-        "stac_discovery/assets/altitude/title": {},
+        "stac_discovery/properties/mission": {},
         "stac_discovery/assets/time/href": {},
         "stac_discovery/assets/time/title": {},
         "stac_discovery/assets/sdr_oa01/href": {},
@@ -4186,26 +4032,26 @@
         "stac_discovery/assets/sdr_oa18/title": {},
         "stac_discovery/assets/sdr_oa21/href": {},
         "stac_discovery/assets/sdr_oa21/title": {},
-        "stac_discovery/assets/sdr_s1n/href": {},
-        "stac_discovery/assets/sdr_s1n/title": {},
-        "stac_discovery/assets/sdr_s2n/href": {},
-        "stac_discovery/assets/sdr_s2n/title": {},
-        "stac_discovery/assets/sdr_s3n/href": {},
-        "stac_discovery/assets/sdr_s3n/title": {},
-        "stac_discovery/assets/sdr_s5n/href": {},
-        "stac_discovery/assets/sdr_s5n/title": {},
-        "stac_discovery/assets/sdr_s6n/href": {},
-        "stac_discovery/assets/sdr_s6n/title": {},
-        "stac_discovery/assets/sdr_s1o/href": {},
-        "stac_discovery/assets/sdr_s1o/title": {},
-        "stac_discovery/assets/sdr_s2o/href": {},
-        "stac_discovery/assets/sdr_s2o/title": {},
-        "stac_discovery/assets/sdr_s3o/href": {},
-        "stac_discovery/assets/sdr_s3o/title": {},
-        "stac_discovery/assets/sdr_s5o/href": {},
-        "stac_discovery/assets/sdr_s5o/title": {},
-        "stac_discovery/assets/sdr_s6o/href": {},
-        "stac_discovery/assets/sdr_s6o/title": {},
+        "stac_discovery/assets/sdr_s1_nadir/href": {},
+        "stac_discovery/assets/sdr_s1_nadir/title": {},
+        "stac_discovery/assets/sdr_s2_nadir/href": {},
+        "stac_discovery/assets/sdr_s2_nadir/title": {},
+        "stac_discovery/assets/sdr_s3_nadir/href": {},
+        "stac_discovery/assets/sdr_s3_nadir/title": {},
+        "stac_discovery/assets/sdr_s5_nadir/href": {},
+        "stac_discovery/assets/sdr_s5_nadir/title": {},
+        "stac_discovery/assets/sdr_s6_nadir/href": {},
+        "stac_discovery/assets/sdr_s6_nadir/title": {},
+        "stac_discovery/assets/sdr_s1_oblique/href": {},
+        "stac_discovery/assets/sdr_s1_oblique/title": {},
+        "stac_discovery/assets/sdr_s2_oblique/href": {},
+        "stac_discovery/assets/sdr_s2_oblique/title": {},
+        "stac_discovery/assets/sdr_s3_oblique/href": {},
+        "stac_discovery/assets/sdr_s3_oblique/title": {},
+        "stac_discovery/assets/sdr_s5_oblique/href": {},
+        "stac_discovery/assets/sdr_s5_oblique/title": {},
+        "stac_discovery/assets/sdr_s6_oblique/href": {},
+        "stac_discovery/assets/sdr_s6_oblique/title": {},
         "stac_discovery/assets/amin/href": {},
         "stac_discovery/assets/amin/title": {},
         "stac_discovery/assets/aae550/href": {},
@@ -4222,64 +4068,64 @@
         "stac_discovery/assets/slstr_o_flags/title": {},
         "stac_discovery/assets/syn_flags/href": {},
         "stac_discovery/assets/syn_flags/title": {},
-        "stac_discovery/assets/sdr_oa01_err/href": {},
-        "stac_discovery/assets/sdr_oa01_err/title": {},
-        "stac_discovery/assets/sdr_oa02_err/href": {},
-        "stac_discovery/assets/sdr_oa02_err/title": {},
-        "stac_discovery/assets/sdr_oa03_err/href": {},
-        "stac_discovery/assets/sdr_oa03_err/title": {},
-        "stac_discovery/assets/sdr_oa04_err/href": {},
-        "stac_discovery/assets/sdr_oa04_err/title": {},
-        "stac_discovery/assets/sdr_oa05_err/href": {},
-        "stac_discovery/assets/sdr_oa05_err/title": {},
-        "stac_discovery/assets/sdr_oa06_err/href": {},
-        "stac_discovery/assets/sdr_oa06_err/title": {},
-        "stac_discovery/assets/sdr_oa07_err/href": {},
-        "stac_discovery/assets/sdr_oa07_err/title": {},
-        "stac_discovery/assets/sdr_oa08_err/href": {},
-        "stac_discovery/assets/sdr_oa08_err/title": {},
-        "stac_discovery/assets/sdr_oa09_err/href": {},
-        "stac_discovery/assets/sdr_oa09_err/title": {},
-        "stac_discovery/assets/sdr_oa10_err/href": {},
-        "stac_discovery/assets/sdr_oa10_err/title": {},
-        "stac_discovery/assets/sdr_oa11_err/href": {},
-        "stac_discovery/assets/sdr_oa11_err/title": {},
-        "stac_discovery/assets/sdr_oa12_err/href": {},
-        "stac_discovery/assets/sdr_oa12_err/title": {},
-        "stac_discovery/assets/sdr_oa16_err/href": {},
-        "stac_discovery/assets/sdr_oa16_err/title": {},
-        "stac_discovery/assets/sdr_oa17_err/href": {},
-        "stac_discovery/assets/sdr_oa17_err/title": {},
-        "stac_discovery/assets/sdr_oa18_err/href": {},
-        "stac_discovery/assets/sdr_oa18_err/title": {},
-        "stac_discovery/assets/sdr_oa21_err/href": {},
-        "stac_discovery/assets/sdr_oa21_err/title": {},
-        "stac_discovery/assets/sdr_s1n_err/href": {},
-        "stac_discovery/assets/sdr_s1n_err/title": {},
-        "stac_discovery/assets/sdr_s1o_err/href": {},
-        "stac_discovery/assets/sdr_s1o_err/title": {},
-        "stac_discovery/assets/sdr_s2n_err/href": {},
-        "stac_discovery/assets/sdr_s2n_err/title": {},
-        "stac_discovery/assets/sdr_s2o_err/href": {},
-        "stac_discovery/assets/sdr_s2o_err/title": {},
-        "stac_discovery/assets/sdr_s3n_err/href": {},
-        "stac_discovery/assets/sdr_s3n_err/title": {},
-        "stac_discovery/assets/sdr_s3o_err/href": {},
-        "stac_discovery/assets/sdr_s3o_err/title": {},
-        "stac_discovery/assets/sdr_s5n_err/href": {},
-        "stac_discovery/assets/sdr_s5n_err/title": {},
-        "stac_discovery/assets/sdr_s5o_err/href": {},
-        "stac_discovery/assets/sdr_s5o_err/title": {},
-        "stac_discovery/assets/sdr_s6n_err/href": {},
-        "stac_discovery/assets/sdr_s6n_err/title": {},
-        "stac_discovery/assets/sdr_s6o_err/href": {},
-        "stac_discovery/assets/sdr_s6o_err/title": {},
-        "stac_discovery/assets/aot550_err/href": {},
-        "stac_discovery/assets/aot550_err/title": {},
-        "stac_discovery/assets/saa/href": {},
-        "stac_discovery/assets/saa/title": {},
-        "stac_discovery/assets/sza/href": {},
-        "stac_discovery/assets/sza/title": {},
+        "stac_discovery/assets/sdr_oa01_unc/href": {},
+        "stac_discovery/assets/sdr_oa01_unc/title": {},
+        "stac_discovery/assets/sdr_oa02_unc/href": {},
+        "stac_discovery/assets/sdr_oa02_unc/title": {},
+        "stac_discovery/assets/sdr_oa03_unc/href": {},
+        "stac_discovery/assets/sdr_oa03_unc/title": {},
+        "stac_discovery/assets/sdr_oa04_unc/href": {},
+        "stac_discovery/assets/sdr_oa04_unc/title": {},
+        "stac_discovery/assets/sdr_oa05_unc/href": {},
+        "stac_discovery/assets/sdr_oa05_unc/title": {},
+        "stac_discovery/assets/sdr_oa06_unc/href": {},
+        "stac_discovery/assets/sdr_oa06_unc/title": {},
+        "stac_discovery/assets/sdr_oa07_unc/href": {},
+        "stac_discovery/assets/sdr_oa07_unc/title": {},
+        "stac_discovery/assets/sdr_oa08_unc/href": {},
+        "stac_discovery/assets/sdr_oa08_unc/title": {},
+        "stac_discovery/assets/sdr_oa09_unc/href": {},
+        "stac_discovery/assets/sdr_oa09_unc/title": {},
+        "stac_discovery/assets/sdr_oa10_unc/href": {},
+        "stac_discovery/assets/sdr_oa10_unc/title": {},
+        "stac_discovery/assets/sdr_oa11_unc/href": {},
+        "stac_discovery/assets/sdr_oa11_unc/title": {},
+        "stac_discovery/assets/sdr_oa12_unc/href": {},
+        "stac_discovery/assets/sdr_oa12_unc/title": {},
+        "stac_discovery/assets/sdr_oa16_unc/href": {},
+        "stac_discovery/assets/sdr_oa16_unc/title": {},
+        "stac_discovery/assets/sdr_oa17_unc/href": {},
+        "stac_discovery/assets/sdr_oa17_unc/title": {},
+        "stac_discovery/assets/sdr_oa18_unc/href": {},
+        "stac_discovery/assets/sdr_oa18_unc/title": {},
+        "stac_discovery/assets/sdr_oa21_unc/href": {},
+        "stac_discovery/assets/sdr_oa21_unc/title": {},
+        "stac_discovery/assets/sdr_s1n_unc/href": {},
+        "stac_discovery/assets/sdr_s1n_unc/title": {},
+        "stac_discovery/assets/sdr_s1o_unc/href": {},
+        "stac_discovery/assets/sdr_s1o_unc/title": {},
+        "stac_discovery/assets/sdr_s2n_unc/href": {},
+        "stac_discovery/assets/sdr_s2n_unc/title": {},
+        "stac_discovery/assets/sdr_s2o_unc/href": {},
+        "stac_discovery/assets/sdr_s2o_unc/title": {},
+        "stac_discovery/assets/sdr_s3n_unc/href": {},
+        "stac_discovery/assets/sdr_s3n_unc/title": {},
+        "stac_discovery/assets/sdr_s3o_unc/href": {},
+        "stac_discovery/assets/sdr_s3o_unc/title": {},
+        "stac_discovery/assets/sdr_s5n_unc/href": {},
+        "stac_discovery/assets/sdr_s5n_unc/title": {},
+        "stac_discovery/assets/sdr_s5o_unc/href": {},
+        "stac_discovery/assets/sdr_s5o_unc/title": {},
+        "stac_discovery/assets/sdr_s6n_unc/href": {},
+        "stac_discovery/assets/sdr_s6n_unc/title": {},
+        "stac_discovery/assets/sdr_s6o_unc/href": {},
+        "stac_discovery/assets/sdr_s6o_unc/title": {},
+        "stac_discovery/assets/aot550_unc/href": {},
+        "stac_discovery/assets/aot550_unc/title": {},
+        "stac_discovery/assets/saa_olci/href": {},
+        "stac_discovery/assets/saa_olci/title": {},
+        "stac_discovery/assets/sza_olci/href": {},
+        "stac_discovery/assets/sza_olci/title": {},
         "stac_discovery/assets/vaa_olci/href": {},
         "stac_discovery/assets/vaa_olci/title": {},
         "stac_discovery/assets/vza_olci/href": {},

@@ -279,9 +279,9 @@ def S03SYNSDR_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S03ALTL1A_MAPPING(MAPPING_FOLDER: str):
+def S03SRAL1A_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 1 SRA mapping"""
-    return os.path.join(MAPPING_FOLDER, "S03ALTL1A.json")
+    return os.path.join(MAPPING_FOLDER, "S03SRAL1A.json")
 
 
 @pytest.fixture(scope="session")

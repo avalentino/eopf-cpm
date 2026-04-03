@@ -134,12 +134,12 @@
     "nb_files": 39,
     "conversion_time": 0
   },
-  "S03ALTL1A": {
+  "S03SRAL1A": {
     "zarr_size": 803545418,
     "nb_files": 655,
     "conversion_time": 225.39555740356445
   },
-  "S03ALTL1R": {
+  "S03SRAL1R": {
     "zarr_size": 37065539,
     "nb_files": 1787,
     "conversion_time": 491.2096679210663

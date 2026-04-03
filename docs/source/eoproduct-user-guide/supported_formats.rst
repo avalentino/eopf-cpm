@@ -57,8 +57,6 @@ S02MSIL1B                  R               R W                                  
 S02MSIL1C                  R               R W                                          2
 S02MSIL2A                  R               R W                                          2
 S03ALTL0\_                 R               R W                                          2
-S03ALTL1A                  R               R W                                          2
-S03ALTL1R                  R               R W                                          2
 S03ALTL2H                  R               R W                                          2
 S03ALTL2L                  R               R W                                          2
 S03ALTL2S                  R               R W                                          2
@@ -83,6 +81,8 @@ S03OLCLFR                  R               R W                                  
 S03OLCL0\_                 R               R W                                          2
 S03SLSL0\_                 R               R W                                          2
 S03SLSLST                  R               R W                                          2
+S03SRAL1A                  R               R W                                          2
+S03SRAL1R                  R               R W                                          2
 S03SRCRL0                  R               R W                                          2
 S03SYNAOD                  R               R W                                          2
 S03SYNSDR                  R               R W                                          2

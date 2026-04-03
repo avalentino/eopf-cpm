@@ -449,7 +449,7 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.0.0
     - 1.0.0
-  * - S03ALTL1A
+  * - S03SRAL1A
     - 3.0.0
     - 3.0.0
     - 1.0.0
@@ -459,7 +459,7 @@ this document (common PDFS), the EOPF CPM, the specific PDFS and the mapping mod
     - 3.0.0
     - 1.0.0
     - 1.0.0
-  * - S03ALTL1R
+  * - S03SRAL1R
     - 3.0.0
     - 3.0.0
     - 1.0.0

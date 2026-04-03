@@ -275,7 +275,7 @@ class EOZarrAccessor(EOAccessor):
         try:
             obj = root[key]
         except KeyError as err:
-            # in the case of S03ALTL1R some variables are empty which are non readable by zarr
+            # in the case of S03SRAL1R some variables are empty which are non readable by zarr
             # hence we try to open them with classic netcdf
             ds = nc.Dataset(self._original_url.parent.path, "r")  # type: ignore
             if key in ds.variables:

@@ -1,5 +1,5 @@
 {
-    "product_type_regex": "S03ALTL1A",
+    "product_type_regex": "S03SRAL1A",
     "variables": {
         "/conditions/echo_sar_ku/orbit/alt_l1a": {
             "dtype": "float64",

@@ -1,5 +1,5 @@
 {
-    "product_type_regex": "S03ALTL1R",
+    "product_type_regex": "S03SRAL1R",
     "variables": {
         "/conditions/acquisition/alt_l1b": {
             "dtype": "float64",

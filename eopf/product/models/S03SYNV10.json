@@ -1,7 +1,7 @@
 {
     "product_type_regex": "S03SYNV10",
     "variables": {
-        "/measurements/ag": {
+        "/conditions/auxiliary/ag": {
             "dtype": "float64",
             "dims": [
                 "latitude",
@@ -20,10 +20,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -32,11 +28,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -58,17 +62,13 @@
                 }
             }
         },
-        "/measurements/b0": {
+        "/conditions/auxiliary/lat_bnds": {
             "dtype": "float64",
             "dims": [
                 "latitude",
-                "longitude"
+                "vertices"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -77,31 +77,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -115,17 +99,13 @@
                 }
             }
         },
-        "/measurements/b2": {
+        "/conditions/auxiliary/lon_bnds": {
             "dtype": "float64",
             "dims": [
-                "latitude",
-                "longitude"
+                "longitude",
+                "vertices"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -134,31 +114,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -172,131 +136,13 @@
                 }
             }
         },
-        "/measurements/b3": {
+        "/conditions/auxiliary/og": {
             "dtype": "float64",
             "dims": [
                 "latitude",
                 "longitude"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/mir": {
-            "dtype": "float64",
-            "dims": [
-                "latitude",
-                "longitude"
-            ],
-            "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/og": {
-            "dtype": "float64",
-            "dims": [
-                "latitude",
-                "longitude"
-            ],
-            "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -309,10 +155,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -321,11 +163,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -347,17 +197,13 @@
                 }
             }
         },
-        "/measurements/wvg": {
+        "/conditions/auxiliary/wvg": {
             "dtype": "float64",
             "dims": [
                 "latitude",
                 "longitude"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -370,10 +216,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -382,11 +224,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -408,7 +258,7 @@
                 }
             }
         },
-        "/measurements/ndvi": {
+        "/conditions/auxiliary/ndvi": {
             "dtype": "float64",
             "dims": [
                 "latitude",
@@ -427,10 +277,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -439,7 +285,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -448,6 +294,266 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/saa": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "longitude"
+            ],
+            "attrs": {
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/sza": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "longitude"
+            ],
+            "attrs": {
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/vaa": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "longitude"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/geometry/vza": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "longitude"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -476,15 +582,23 @@
                 "vertices"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -505,15 +619,23 @@
                 "vertices"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -527,22 +649,120 @@
                 }
             }
         },
-        "/conditions/auxiliary/lat_bnds": {
+        "/conditions/time/tg": {
+            "dtype": "uint32",
+            "dims": [
+                "latitude",
+                "longitude"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/time/lat_bnds": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "vertices"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/time/lon_bnds": {
             "dtype": "float64",
             "dims": [
                 "longitude",
                 "vertices"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -556,30 +776,18 @@
                 }
             }
         },
-        "/conditions/saa": {
+        "/measurements/b0": {
             "dtype": "float64",
             "dims": [
                 "latitude",
                 "longitude"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -591,11 +799,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -617,22 +833,14 @@
                 }
             }
         },
-        "/conditions/sza": {
+        "/measurements/lat_bnds": {
             "dtype": "float64",
             "dims": [
                 "latitude",
-                "longitude"
+                "vertices"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -640,7 +848,77 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/lon_bnds": {
+            "dtype": "float64",
+            "dims": [
+                "longitude",
+                "vertices"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/b2": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "longitude"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -652,11 +930,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -678,30 +964,18 @@
                 }
             }
         },
-        "/conditions/vaa": {
+        "/measurements/b3": {
             "dtype": "float64",
             "dims": [
                 "latitude",
                 "longitude"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -713,11 +987,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -739,30 +1021,18 @@
                 }
             }
         },
-        "/conditions/vza": {
+        "/measurements/mir": {
             "dtype": "float64",
             "dims": [
                 "latitude",
                 "longitude"
             ],
             "attrs": {
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -774,11 +1044,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -800,8 +1078,8 @@
                 }
             }
         },
-        "/quality/sm": {
-            "dtype": "float64",
+        "/quality/status_flags": {
+            "dtype": "uint16",
             "dims": [
                 "latitude",
                 "longitude"
@@ -832,6 +1110,92 @@
                     "dont_look_under": false
                 },
                 "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/quality/lat_bnds": {
+            "dtype": "float64",
+            "dims": [
+                "latitude",
+                "vertices"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/quality/lon_bnds": {
+            "dtype": "float64",
+            "dims": [
+                "longitude",
+                "vertices"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -879,9 +1243,10 @@
         "stac_discovery/properties/sat:platform_international_designator": {},
         "stac_discovery/properties/processing:level": {},
         "stac_discovery/properties/processing:lineage": {},
-        "stac_discovery/properties/eopf:image_size": {},
-        "stac_discovery/properties/eopf:pixel_classification": {},
+        "stac_discovery/properties/proj:shape": {},
+        "stac_discovery/properties/classification:classes": {},
         "stac_discovery/properties/eo:bands": {},
+        "stac_discovery/properties/constellation": {},
         "stac_discovery/properties/processing:version": {},
         "stac_discovery/assets/ag/href": {},
         "stac_discovery/assets/ag/title": {},
@@ -891,6 +1256,8 @@
         "stac_discovery/assets/lon_bnds_geometry/title": {},
         "stac_discovery/assets/b0/href": {},
         "stac_discovery/assets/b0/title": {},
+        "stac_discovery/assets/lat_bnds/href": {},
+        "stac_discovery/assets/lat_bnds/title": {},
         "stac_discovery/assets/lon_bnds/href": {},
         "stac_discovery/assets/lon_bnds/title": {},
         "stac_discovery/assets/b2/href": {},
@@ -903,8 +1270,8 @@
         "stac_discovery/assets/og/title": {},
         "stac_discovery/assets/saa/href": {},
         "stac_discovery/assets/saa/title": {},
-        "stac_discovery/assets/sm/href": {},
-        "stac_discovery/assets/sm/title": {},
+        "stac_discovery/assets/status_flags/href": {},
+        "stac_discovery/assets/status_flags/title": {},
         "stac_discovery/assets/sza/href": {},
         "stac_discovery/assets/sza/title": {},
         "stac_discovery/assets/vaa/href": {},
@@ -915,6 +1282,8 @@
         "stac_discovery/assets/wvg/title": {},
         "stac_discovery/assets/ndvi/href": {},
         "stac_discovery/assets/ndvi/title": {},
+        "stac_discovery/assets/tg/href": {},
+        "stac_discovery/assets/tg/title": {},
         "other_metadata/eopf_category": {},
         "other_metadata/orbit_reference/absolute_pass_number": {},
         "other_metadata/orbit_reference/relative_pass_number": {},

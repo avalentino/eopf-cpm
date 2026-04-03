@@ -77,10 +77,13 @@ def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
             # xarray by default converts to times to nanosecods, see issue below
             # https://github.com/pydata/xarray/issues/4427, 15.02.25
             eov_attrs = eo_obj.attrs
-            xds = decode_cf(Dataset({"time": (eo_obj.data.dims, eo_obj.data.data, eo_obj.data.attrs)}))
+            # make sure the data is also convert to M8[ns], as decode_cf does not enforce it
+            data_in_ns = eo_obj.data.data.astype("<M8[ns]")
+            xds = decode_cf(Dataset({"time": (eo_obj.data.dims, data_in_ns, eo_obj.data.attrs)}))
             # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
             # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
             eov_attrs.pop("units", None)
+            xds["time"].attrs.pop("units", None)
             eov_attrs[DTYPE] = "<M8[ns]"
             eov = EOVariable(
                 name=eo_obj.name,

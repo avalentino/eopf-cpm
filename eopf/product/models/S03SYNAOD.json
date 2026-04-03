@@ -24,6 +24,18 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -33,14 +45,6 @@
                     "dont_look_under": false
                 },
                 "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -81,10 +85,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -93,7 +93,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -101,7 +101,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -142,10 +150,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -154,7 +158,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -162,7 +166,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -203,10 +215,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -215,7 +223,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -223,7 +231,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -264,10 +280,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -276,7 +288,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -284,7 +296,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -325,10 +345,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -337,7 +353,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -345,7 +361,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -386,10 +410,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -398,7 +418,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -406,7 +426,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -428,7 +456,7 @@
                 }
             }
         },
-        "/measurements/ang550_865": {
+        "/measurements/aa_550_865": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -447,10 +475,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -459,7 +483,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -467,7 +491,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -508,10 +540,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -520,7 +548,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -528,7 +556,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -569,10 +605,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -581,7 +613,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -589,7 +621,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -626,10 +666,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -638,7 +674,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -646,7 +682,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -683,10 +727,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -695,7 +735,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -703,7 +743,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -740,10 +788,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -752,7 +796,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -760,7 +804,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -797,10 +849,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -809,7 +857,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -817,7 +865,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -854,10 +910,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -866,7 +918,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -874,7 +926,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -911,10 +971,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -923,7 +979,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -931,7 +987,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -968,10 +1032,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -980,7 +1040,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -988,7 +1048,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1025,10 +1093,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1037,7 +1101,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1045,7 +1109,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1082,10 +1154,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1094,7 +1162,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1102,7 +1170,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1139,10 +1215,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1151,7 +1223,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1159,7 +1231,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1196,10 +1276,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1208,7 +1284,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1216,7 +1292,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1253,10 +1337,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1265,7 +1345,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1273,7 +1353,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1295,56 +1383,7 @@
                 }
             }
         },
-        "/measurements/pixel_corner_1_latitude": {
-            "dtype": "float32",
-            "dims": [
-                "rows",
-                "columns"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/quality/aod_440_uncertainty": {
+        "/quality/aod_440_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1359,10 +1398,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1371,7 +1406,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1379,7 +1414,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1401,7 +1444,7 @@
                 }
             }
         },
-        "/quality/aod_550_uncertainty": {
+        "/quality/aod_550_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1416,10 +1459,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1428,7 +1467,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1436,7 +1475,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1458,7 +1505,7 @@
                 }
             }
         },
-        "/quality/aod_670_uncertainty": {
+        "/quality/aod_670_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1473,10 +1520,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1485,7 +1528,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1493,7 +1536,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1515,7 +1566,7 @@
                 }
             }
         },
-        "/quality/aod_865_uncertainty": {
+        "/quality/aod_865_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1530,10 +1581,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1542,7 +1589,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1550,7 +1597,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1572,7 +1627,7 @@
                 }
             }
         },
-        "/quality/aod_1600_uncertainty": {
+        "/quality/aod_1600_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1587,10 +1642,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1599,7 +1650,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1607,7 +1658,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1629,7 +1688,7 @@
                 }
             }
         },
-        "/quality/aod_2250_uncertainty": {
+        "/quality/aod_2250_unc": {
             "dtype": "float64",
             "dims": [
                 "rows",
@@ -1644,10 +1703,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1656,7 +1711,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1664,7 +1719,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1701,10 +1764,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1713,7 +1772,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1721,7 +1780,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1758,10 +1825,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1770,7 +1833,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1778,7 +1841,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1801,7 +1872,7 @@
             }
         },
         "/quality/aod_quality_flags": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "rows",
                 "columns"
@@ -1827,7 +1898,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1864,15 +1947,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1901,15 +2000,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1938,15 +2053,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_target_dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_scaled": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "dimensions": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1975,10 +2106,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -1987,7 +2114,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1995,7 +2122,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2040,10 +2175,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2052,7 +2183,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2060,7 +2191,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2101,10 +2240,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
@@ -2113,7 +2248,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2121,7 +2256,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2153,10 +2296,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "standard_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -2166,6 +2305,10 @@
                     "dont_look_under": false
                 },
                 "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2179,8 +2322,8 @@
                 }
             }
         },
-        "/conditions/pixel_corner_1_longitude": {
-            "dtype": "float32",
+        "/conditions/pixel_corner_1_latitude": {
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2202,7 +2345,56 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "eopf_is_masked": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dimensions": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "coordinates": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/pixel_corner_1_longitude": {
+            "dtype": "float64",
+            "dims": [
+                "rows",
+                "columns"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "standard_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2211,6 +2403,14 @@
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2229,7 +2429,7 @@
             }
         },
         "/conditions/pixel_corner_2_latitude": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2251,15 +2451,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2278,7 +2482,7 @@
             }
         },
         "/conditions/pixel_corner_2_longitude": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2300,15 +2504,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2327,7 +2535,7 @@
             }
         },
         "/conditions/pixel_corner_3_latitude": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2349,15 +2557,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2376,7 +2588,7 @@
             }
         },
         "/conditions/pixel_corner_3_longitude": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2398,15 +2610,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2425,7 +2641,7 @@
             }
         },
         "/conditions/pixel_corner_4_latitude": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2447,15 +2663,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2474,7 +2694,7 @@
             }
         },
         "/conditions/pixel_corner_4_longitude": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2496,15 +2716,19 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "valid_min": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2557,6 +2781,7 @@
         "stac_discovery/properties/proj:shape": {},
         "stac_discovery/properties/classification:classes": {},
         "stac_discovery/properties/eo:bands": {},
+        "stac_discovery/properties/mission": {},
         "stac_discovery/assets/aod_440/href": {},
         "stac_discovery/assets/aod_440/title": {},
         "stac_discovery/assets/aod_440_uncertainty/href": {},
@@ -2583,8 +2808,8 @@
         "stac_discovery/assets/aod_2250_uncertainty/title": {},
         "stac_discovery/assets/fm_aod550/href": {},
         "stac_discovery/assets/fm_aod550/title": {},
-        "stac_discovery/assets/ang550_865/href": {},
-        "stac_discovery/assets/ang550_865/title": {},
+        "stac_discovery/assets/aa_550_865/href": {},
+        "stac_discovery/assets/aa_550_865/title": {},
         "stac_discovery/assets/d_aod550/href": {},
         "stac_discovery/assets/d_aod550/title": {},
         "stac_discovery/assets/aaod550/href": {},

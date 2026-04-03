@@ -3,7 +3,7 @@
     "sub_products": {},
     "sub_containers": {
         "osw": {
-            "container_type_regex": ".*",
+            "container_type_regex": "S01SEWOCN",
             "sub_products": {
                 "S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001": {
                     "product_type_regex": "S01SWVOCN",
@@ -75249,6 +75249,7 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
                 "stac_discovery/assets/S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001/href": {},
                 "stac_discovery/assets/S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV2_002/href": {},
@@ -75297,7 +75298,7 @@
             }
         },
         "owi": {
-            "container_type_regex": ".*",
+            "container_type_regex": "S01SEWOCN",
             "sub_products": {
                 "S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001": {
                     "product_type_regex": "S01SWVOCN",
@@ -106303,6 +106304,7 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
                 "stac_discovery/assets/S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001/href": {},
                 "stac_discovery/assets/S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV2_002/href": {},
@@ -106351,7 +106353,7 @@
             }
         },
         "rvl": {
-            "container_type_regex": ".*",
+            "container_type_regex": "S01SEWOCN",
             "sub_products": {
                 "S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001": {
                     "product_type_regex": "S01SWVOCN",
@@ -148157,6 +148159,7 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
                 "stac_discovery/assets/S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001/href": {},
                 "stac_discovery/assets/S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV2_002/href": {},

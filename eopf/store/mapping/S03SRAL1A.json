@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SR_1_SRA_A_.*SEN3|S03ALTL1A.*",
-        "product_type": "S03ALTL1A",
+        "filename_pattern": "S3._SR_1_SRA_A_.*SEN3|S03SRAL1A.*",
+        "product_type": "S03SRAL1A",
         "processing_version": "001"
     },
     "chunk_sizes": {
@@ -881,8 +881,8 @@
             }
         },
         {
-            "short_name": "lat_l1a",
-            "target_path": "/conditions/echo_sar_ku/lat_l1a",
+            "short_name": "latitude",
+            "target_path": "/conditions/echo_sar_ku/latitude",
             "source_path": "measurement_l1a.nc:lat_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -909,7 +909,7 @@
             "coords_namespace": "conditions_echo_sar_ku"
         },
         {
-            "target_path": "coords:conditions_echo_sar_ku_orbit:lat_l1a",
+            "target_path": "coords:conditions_echo_sar_ku_orbit:latitude",
             "source_path": "measurement_l1a.nc:lat_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -935,7 +935,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_echo_sar_ku_attitude:lat_l1a",
+            "target_path": "coords:conditions_echo_sar_ku_attitude:latitude",
             "source_path": "measurement_l1a.nc:lat_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -961,7 +961,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_echo_sar_ku:lat_l1a",
+            "target_path": "coords:measurements_echo_sar_ku:latitude",
             "source_path": "measurement_l1a.nc:lat_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -987,8 +987,8 @@
             }
         },
         {
-            "short_name": "lon_l1a",
-            "target_path": "/conditions/echo_sar_ku/lon_l1a",
+            "short_name": "longitude",
+            "target_path": "/conditions/echo_sar_ku/longitude",
             "source_path": "measurement_l1a.nc:lon_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1015,7 +1015,7 @@
             "coords_namespace": "conditions_echo_sar_ku"
         },
         {
-            "target_path": "coords:conditions_echo_sar_ku_orbit:lon_l1a",
+            "target_path": "coords:conditions_echo_sar_ku_orbit:longitude",
             "source_path": "measurement_l1a.nc:lon_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1041,7 +1041,7 @@
             }
         },
         {
-            "target_path": "coords:conditions_echo_sar_ku_attitude:lon_l1a",
+            "target_path": "coords:conditions_echo_sar_ku_attitude:longitude",
             "source_path": "measurement_l1a.nc:lon_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1067,7 +1067,7 @@
             }
         },
         {
-            "target_path": "coords:measurements_echo_sar_ku:lon_l1a",
+            "target_path": "coords:measurements_echo_sar_ku:longitude",
             "source_path": "measurement_l1a.nc:lon_l1a_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2340,7 +2340,7 @@
             "constellation": "Text(sentinel-3)",
             "altm:instrument_type": "Text(sar)",
             "altm:instrument_mode": "Text(sar)",
-            "product:type": "Text(S03ALTL1A)",
+            "product:type": "Text(S03SRAL1A)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",

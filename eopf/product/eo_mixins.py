@@ -436,19 +436,38 @@ class EOVariableEqualMixin(ABC):
 
         return True
 
+    def __compare_masked_data(self, other: "EOVariableEqualMixin") -> bool:
+        atol = np.finfo(float).eps  # smallest non-zero atol
+        if not np.ma.allclose(self.data.data.compute(), other.data.data.compute(), atol=atol):
+            return False
+        return True
+
+    def __compare_floating_data(self, other: "EOVariableEqualMixin") -> bool:
+        atol = np.finfo(float).eps  # smallest non-zero atol
+        if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+            return False
+        return True
+
+    def __compare_scaled_data(self, other: "EOVariableEqualMixin") -> bool:
+        atol = self.attrs[SCALE_FACTOR]
+        if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+            return False
+        return True
+
+    def __compare_datetime_data(self, other: "EOVariableEqualMixin") -> bool:
+        if not np.array_equal(self.data.data, other.data.data, equal_nan=True):
+            return False
+        return True
+
     def __compare_data_values(self, other: "EOVariableEqualMixin") -> bool:
         if hasattr(self.data.data, "_meta") and isinstance(self.data.data._meta, np.ma.core.MaskedArray):
-            atol = np.finfo(float).eps  # smallest non-zero atol
-            if not np.ma.allclose(self.data.data.compute(), other.data.data.compute(), atol=atol):
-                return False
+            return self.__compare_masked_data(other)
         elif np.issubdtype(self.data.dtype, np.floating):
-            atol = np.finfo(float).eps  # smallest non-zero atol
-            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
-                return False
+            return self.__compare_floating_data(other)
         elif np.issubdtype(self.data.dtype, np.integer) and SCALE_FACTOR in self.attrs:
-            atol = self.attrs[SCALE_FACTOR]
-            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
-                return False
+            return self.__compare_scaled_data(other)
+        elif np.issubdtype(self.data.dtype, np.datetime64):
+            return self.__compare_datetime_data(other)
         else:
             if not da.all(self.data.data == other.data.data).compute():
                 return False

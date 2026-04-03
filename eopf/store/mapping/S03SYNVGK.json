@@ -6,7 +6,8 @@
     },
     "chunk_sizes": {
         "latitude": 10080,
-        "longitude": 10080
+        "longitude": 10080,
+        "vertices": 10080
     },
     "data_mapping": [
         {
@@ -84,7 +85,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -112,7 +114,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -129,13 +132,13 @@
                 "attributes": {
                     "long_name": "latitude",
                     "units": "degrees_north",
-                    "short_name": "lat_bnds",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -151,18 +154,18 @@
                 ],
                 "attributes": {
                     "long_name": "longitude of cell boundaries",
-                    "short_name": "lon_bnds",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "lat_bnds_geometry",
+            "short_name": "lat_bnds_aux",
             "target_path": "/conditions/auxiliary/lat_bnds",
             "source_path": "ag.nc:lat_bnds",
             "accessor_id": "netcdf",
@@ -173,18 +176,18 @@
                 ],
                 "attributes": {
                     "long_name": "latitude of cell boundaries",
-                    "short_name": "lat_bnds_geometry",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
         {
-            "short_name": "lon_bnds_geometry",
+            "short_name": "lon_bnds_aux",
             "target_path": "/conditions/auxiliary/lon_bnds",
             "source_path": "ag.nc:lon_bnds",
             "accessor_id": "netcdf",
@@ -195,13 +198,13 @@
                 ],
                 "attributes": {
                     "long_name": "longitude of cell boundaries",
-                    "short_name": "lon_bnds_geometry",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -229,7 +232,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -257,7 +261,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -285,7 +290,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -314,7 +320,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -344,7 +351,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -396,9 +404,9 @@
                     "dtype": "<u2"
                 },
                 "mask_and_scale": {
-                    "fill_value": 1,
-                    "eopf_target_dtype": "uint16"
-                }
+                    "fill_value": 1
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "quality"
         },
@@ -428,7 +436,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -457,7 +466,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -486,7 +496,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -515,7 +526,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -546,7 +558,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -649,7 +662,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -696,7 +709,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -735,7 +748,7 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": 4294967295,
-                    "eopf_target_dtype": "uint32"
+                    "eopf_target_dtype": "float64"
                 },
                 "attributes": {
                     "long_name": "synthesis time",
@@ -768,7 +781,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_time",
             "coords_namespace": "time"
         },
         {
@@ -815,7 +828,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_time",
             "coords_namespace": "time"
         },
         {
@@ -862,7 +875,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -909,7 +922,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -1004,27 +1017,11 @@
                     "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:snowOrIcePixels/@percentage)"
                 },
                 {
-                    "name": "Text(saline_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(coastal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
-                },
-                {
-                    "name": "Text(fresh_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(tidal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
-                },
-                {
                     "name": "Text(land)",
                     "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
                 },
                 {
-                    "name": "Text(cloud)",
+                    "name": "Text(cloudy)",
                     "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
                 }
             ],

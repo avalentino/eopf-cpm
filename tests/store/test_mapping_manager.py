@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import pytest
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
 from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormmater
@@ -24,19 +24,19 @@ from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormmater
     "product_path, product_type",
     [
         (
-            lazy_fixture("S3_OL_1_ZIP"),
+            lf("S3_OL_1_ZIP"),
             "S03OLCEFR",
         ),
         (
-            lazy_fixture("S2_MSIL2A"),
+            lf("S2_MSIL2A"),
             "S02MSIL2A",
         ),
         (
-            lazy_fixture("FAKE_S2_MSIL0"),
+            lf("FAKE_S2_MSIL0"),
             "S02MSIRAW",
         ),
         (
-            lazy_fixture("FAKE_S1_IW_SLC"),
+            lf("FAKE_S1_IW_SLC"),
             "S01SIWSLC",
         ),
     ],

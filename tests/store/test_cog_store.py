@@ -22,7 +22,7 @@
 # import pytest
 # import xarray
 # from netCDF4 import Dataset
-# from pytest_lazyfixture import lazy_fixture
+# from pytest_lazy_fixtures import lf
 
 # from eopf import EOCogStore
 # from eopf.common.constants import OpeningMode
@@ -195,7 +195,7 @@
 # @pytest.mark.parametrize(
 #     "legacy_product_path",
 #     [
-#         lazy_fixture("FAKE_S3_OL_1_COG"),
+#         lf("FAKE_S3_OL_1_COG"),
 #     ],
 # )
 # def test_access_cog_store(legacy_product_path):

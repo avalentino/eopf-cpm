@@ -3266,8 +3266,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -5373,8 +5371,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -6590,8 +6586,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -6652,8 +6646,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -6898,8 +6890,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -6960,8 +6950,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -7022,8 +7010,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -7084,8 +7070,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -7142,8 +7126,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -7200,8 +7182,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -7310,8 +7290,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -7372,8 +7350,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8050,8 +8026,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8112,8 +8086,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8262,8 +8234,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8324,8 +8294,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8387,8 +8355,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8450,8 +8416,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8508,8 +8472,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -8874,8 +8836,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -9032,8 +8992,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -9094,8 +9052,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -9576,8 +9532,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -9638,8 +9592,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -9700,8 +9652,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -10077,8 +10027,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -10368,8 +10316,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -10431,8 +10377,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -12303,8 +12247,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -12361,8 +12303,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -12420,8 +12360,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -13024,7 +12962,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -13091,7 +13028,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -13863,8 +13799,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -13925,8 +13859,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14075,7 +14007,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14142,7 +14073,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14264,8 +14194,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14382,8 +14310,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14729,8 +14655,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14787,8 +14711,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -14846,8 +14768,6 @@
                     "dont_look_under": false
                 },
                 "quality_flag": {},
-                "source": {},
-                "institution": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false

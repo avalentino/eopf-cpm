@@ -25,7 +25,7 @@ import pytest
 import xarray
 import zarr
 from dask.distributed import Client
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf.common.constants import SHORT_NAME, ZARR_EOV_ATTRS, OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -623,9 +623,9 @@ def test_abstract_store_cant_be_instantiate():
 @pytest.mark.parametrize(
     "store_cls, filename",
     [
-        (EOZarrStore, lazy_fixture("S3_OL_1")),
+        (EOZarrStore, lf("S3_OL_1")),
         # (EONetCDFStore, "a_product.nc"),
-        (EOSafeStore, lazy_fixture("S3_OL_1")),
+        (EOSafeStore, lf("S3_OL_1")),
         # (EOCogStore, "a_product.cog"),
     ],
 )
@@ -691,11 +691,11 @@ _FORMAT = {
 # @pytest.mark.parametrize(
 #    "product_name, product_storage, fakefilename, open_kwargs",
 #    [
-#        ("", "s3://a_simple_zarr.zarr", lazy_fixture("zarr_file"), S3_CONFIG_FAKE),
+#        ("", "s3://a_simple_zarr.zarr", lf("zarr_file"), S3_CONFIG_FAKE),
 #        (
 #            "",
 #            "zip::s3://a_simple_zarr.zarr",
-#            lazy_fixture("zarr_file"),
+#            lf("zarr_file"),
 #            dict(s3=S3_CONFIG_FAKE),
 #        ),
 #    ],
@@ -814,8 +814,8 @@ def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[
 # @pytest.mark.parametrize(
 #     "store_cls, target, store_params",
 #     [
-#         (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), {}),
-#         (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
+#         (EOSafeStore, lf("S3_OL_1_ZIP"), {}),
+#         (EOZarrStore, lf("S3_OL_1_ZARR"), {}),
 #     ],
 # )
 # def test_iterate_variables_and_groups(store_cls, target: str, store_params):

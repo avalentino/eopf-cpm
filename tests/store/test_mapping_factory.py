@@ -15,7 +15,7 @@
 from tempfile import TemporaryDirectory
 
 import pytest
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf.common.constants import EOPF_CPM_PATH, EOPF_CPM_TESTS_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
@@ -118,8 +118,8 @@ def test_register_map_with_no_recognition_methods():
     "product_path, mapping_path",
     [
         (
-            lazy_fixture("S3_OL_1_ZIP"),
-            lazy_fixture("S03OLCEFR_MAPPING"),
+            lf("S3_OL_1_ZIP"),
+            lf("S03OLCEFR_MAPPING"),
         ),
     ],
 )

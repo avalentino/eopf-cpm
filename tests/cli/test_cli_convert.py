@@ -17,7 +17,7 @@ import traceback
 
 import pytest
 from click.testing import CliRunner
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf.cli.cli_convert import EOCLIConvert
 from eopf.common.file_utils import AnyPath
@@ -27,7 +27,7 @@ from eopf.common.file_utils import AnyPath
 @pytest.mark.parametrize(
     "input_path, glob_pattern",
     [
-        (lazy_fixture("S3_OL_1"), "S03OLCERR*"),
+        (lf("S3_OL_1"), "S03OLCERR*"),
     ],
 )
 def test_cli_convert(input_path, glob_pattern, OUTPUT_DIR):

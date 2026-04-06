@@ -22,7 +22,7 @@ import xarray
 from hypothesis import given
 from hypothesis import strategies as st
 from hypothesis.extra import numpy as xps
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf.common.constants import EOV_IS_SCALED
 from eopf.exceptions.errors import EOVariableInvalidDimensionsError
@@ -470,18 +470,18 @@ def indexable_eovar():
 @pytest.mark.parametrize(
     "variable, region, reference",
     [
-        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), lazy_fixture("indexable_eovar")),
-        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), lazy_fixture("indexable_eovar")),
+        (lf("indexable_eovar"), (0, 0, 10, 10), lf("indexable_eovar")),
+        (lf("indexable_eovar"), (3, 3, 10, 17), lf("indexable_eovar")),
         (
-            lazy_fixture("indexable_eovar"),
+            lf("indexable_eovar"),
             (3, 1, 10, 17),
-            lazy_fixture("indexable_eovar"),
+            lf("indexable_eovar"),
         ),
-        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), lazy_fixture("indexable_eovar")),
+        (lf("indexable_eovar"), (3, 1, 10, 17), lf("indexable_eovar")),
         (
-            lazy_fixture("indexable_eovar"),
+            lf("indexable_eovar"),
             (3, 1, 10, 17),
-            lazy_fixture("indexable_eovar"),
+            lf("indexable_eovar"),
         ),
     ],
 )

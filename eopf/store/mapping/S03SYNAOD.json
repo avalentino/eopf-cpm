@@ -6,7 +6,10 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024
+        "columns": 1024,
+        "latitude": 10080,
+        "longitude": 10080,
+        "vertices": 10080
     },
     "data_mapping": [
         {
@@ -36,7 +39,8 @@
                     "valid_max": 40010,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -65,7 +69,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -95,7 +100,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -124,7 +130,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -154,7 +161,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -183,7 +191,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -213,7 +222,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -242,7 +252,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -272,7 +283,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -301,7 +313,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -331,7 +344,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -360,7 +374,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -390,7 +405,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -420,7 +436,8 @@
                     "valid_min": -30000,
                     "valid_max": 30000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -450,7 +467,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -480,7 +498,8 @@
                     "valid_min": 0,
                     "valid_max": 40010,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -509,7 +528,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -538,7 +558,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -567,7 +588,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -596,7 +618,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -625,7 +648,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -654,7 +678,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -683,7 +708,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -712,7 +738,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -741,7 +768,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -770,7 +798,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -799,7 +828,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -828,7 +858,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -849,7 +880,8 @@
                 },
                 "mask_and_scale": {
                     "fill_value": -9223372036854775808
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -930,7 +962,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -957,7 +990,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -984,7 +1018,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1011,7 +1046,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1038,7 +1074,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1065,7 +1102,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1092,7 +1130,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1119,7 +1158,8 @@
                     "fill_value": -999.0,
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1150,7 +1190,8 @@
                     "valid_min": 0,
                     "valid_max": 30000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1181,7 +1222,8 @@
                     "valid_min": 0,
                     "valid_max": 30000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1211,7 +1253,8 @@
                     "valid_min": 0,
                     "valid_max": 60000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1240,7 +1283,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1269,7 +1313,8 @@
                     "valid_min": 0,
                     "valid_max": 10000,
                     "add_offset": "from_legacy_attr:add_offset"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1305,12 +1350,12 @@
                     "flag_meanings": "land oblq_missing cloudy_n cloudy_o dual_view glint_n glint_o sdr_neg aod_zero fm_clim unc_failed invalid outlier low_ndvi clean_air_est high_sza",
                     "short_name": "aod_quality_flags",
                     "fill_value": 65535,
-                    "dtype": "<f8"
+                    "dtype": "<u2"
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "uint16"
-                }
+                    "fill_value": 65535
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1339,13 +1384,13 @@
                     ],
                     "flag_meanings": "olc_summary_saturated olc_dubious olc_sun_glint_risk olc_cosmetic olc_invalid olc_bright olc_tidal_region olc_fresh_inland_water olc_coastline olc_land",
                     "short_name": "olci_l1b_quality_flags",
-                    "dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
+                    "dtype": "<u2",
+                    "fill_value": 65535
                 },
                 "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36,
-                    "eopf_target_dtype": "uint32"
-                }
+                    "fill_value": 65535
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1384,13 +1429,13 @@
                     ],
                     "flag_meanings": "sln_summary_isp_absent sln_summary_pixel_absent sln_summary_not_decompressed sln_summary_no_signal sln_summary_saturation sln_summary_invalid_radiance sln_summary_no_parameters sln_summary_unfilled_pixel sln_coastline sln_ocean sln_tidal sln_land sln_inland_water sln_cosmetic sln_day sln_twilight sln_sun_glint sln_snow sln_summary_cloud sln_summary_pointing",
                     "short_name": "slstrn_l1b_quality_flags",
-                    "dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
+                    "dtype": "<u4",
+                    "fill_value": 999999
                 },
                 "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36,
-                    "eopf_target_dtype": "uint32"
-                }
+                    "fill_value": 999999
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1429,13 +1474,13 @@
                     ],
                     "flag_meanings": "slo_summary_isp_absent slo_summary_pixel_absent slo_summary_not_decompressed slo_summary_no_signal slo_summary_saturation slo_summary_invalid_radiance slo_summary_no_parameters slo_summary_unfilled_pixel slo_coastline slo_ocean slo_tidal slo_land slo_inland_water slo_cosmetic slo_day slo_twilight slo_sun_glint slo_snow slo_summary_cloud slo_summary_pointing",
                     "short_name": "slstro_l1b_quality_flags",
-                    "dtype": "<f8",
-                    "fill_value": 9.969209968386869e+36
+                    "dtype": "<u4",
+                    "fill_value": 999999
                 },
                 "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36,
-                    "eopf_target_dtype": "uint32"
-                }
+                    "fill_value": 999999
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1535,19 +1580,7 @@
             "classification:classes": [
                 {
                     "name": "Text(saline_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(coastal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
-                },
-                {
-                    "name": "Text(fresh_water)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(tidal)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+                    "percentage": "to_float((metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage | metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:salineWaterPixels/@percentage)[1])"
                 },
                 {
                     "name": "Text(land)",

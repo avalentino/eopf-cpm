@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import pytest
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf import EOSafeStore
 
@@ -23,7 +23,7 @@ from eopf import EOSafeStore
     "product_path, product_type",
     [
         (
-            lazy_fixture("S2_MSIL2A"),
+            lf("S2_MSIL2A"),
             "S02MSIL2A",
         ),
     ],

@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SR_1_SRA_A_.*SEN3|S03ALTL1A.*",
-        "product_type": "S03ALTL1A",
+        "filename_pattern": "S3._SR_1_SRA_A_.*SEN3|S03SRAL1A.*",
+        "product_type": "S03SRAL1A",
         "processing_version": "001"
     },
     "chunk_sizes": {
@@ -2340,7 +2340,7 @@
             "constellation": "Text(sentinel-3)",
             "altm:instrument_type": "Text(sar)",
             "altm:instrument_mode": "Text(sar)",
-            "product:type": "Text(S03ALTL1A)",
+            "product:type": "Text(S03SRAL1A)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",

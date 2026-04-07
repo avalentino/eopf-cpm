@@ -16,7 +16,7 @@ import json
 import os
 
 import pytest
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expressions, ex:
@@ -33,21 +33,21 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.parametrize(
     "mapping_filename",
     [
-        lazy_fixture("S01SIWGRD_MAPPING"),
-        lazy_fixture("S01SIWOCN_MAPPING"),
-        lazy_fixture("S01SSMOCN_MAPPING"),
-        lazy_fixture("S02MSIL1C_MAPPING"),
-        lazy_fixture("S02MSIL2A_PSD14_MAPPING"),
-        lazy_fixture("S02MSIL2A_PSD15_MAPPING"),
-        lazy_fixture("S03OLCEFR_MAPPING"),
-        lazy_fixture("S03OLCEFR_MAPPING"),
-        lazy_fixture("S03OLCLFR_MAPPING"),
-        lazy_fixture("S03SLSRBT_MAPPING"),
-        lazy_fixture("S3SLSFRP_MAPPING"),
-        lazy_fixture("S03SLSLST_MAPPING"),
-        lazy_fixture("S03SYNSDR_MAPPING"),
-        lazy_fixture("S03ALTL1A_MAPPING"),
-        lazy_fixture("S03ALTL2H_MAPPING"),
+        lf("S01SIWGRD_MAPPING"),
+        lf("S01SIWOCN_MAPPING"),
+        lf("S01SSMOCN_MAPPING"),
+        lf("S02MSIL1C_MAPPING"),
+        lf("S02MSIL2A_PSD14_MAPPING"),
+        lf("S02MSIL2A_PSD15_MAPPING"),
+        lf("S03OLCEFR_MAPPING"),
+        lf("S03OLCEFR_MAPPING"),
+        lf("S03OLCLFR_MAPPING"),
+        lf("S03SLSRBT_MAPPING"),
+        lf("S3SLSFRP_MAPPING"),
+        lf("S03SLSLST_MAPPING"),
+        lf("S03SYNSDR_MAPPING"),
+        lf("S03SRAL1A_MAPPING"),
+        lf("S03ALTL2H_MAPPING"),
     ],
 )
 def test_short_name_conflict(mapping_filename):

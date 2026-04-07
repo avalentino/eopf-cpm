@@ -18,7 +18,7 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 from lxml import etree
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf import AnyPath, OpeningMode
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
@@ -341,7 +341,7 @@ def test_nested_container(nested_container):
 @pytest.mark.parametrize(
     "product_path",
     [
-        (lazy_fixture("S2_MSIL2A")),
+        (lf("S2_MSIL2A")),
     ],
 )
 def test_load_container(product_path):

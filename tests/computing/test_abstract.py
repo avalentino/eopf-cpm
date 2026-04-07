@@ -27,7 +27,7 @@ from dask_image.ndinterp import rotate
 from dask_image.ndmorph import binary_opening
 from numpy.fft import fft2
 from numpy.typing import DTypeLike
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 from scipy.ndimage import median_filter
 from xarray.core.datatree import DataTree
 
@@ -578,7 +578,7 @@ def test_maps_processing_step(
     "product, kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_quality_product"),
+            lf("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -617,7 +617,7 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     "product, kwargs, processing_unit_type, expected_product, expected_id",
     [
         (
-            lazy_fixture("fake_quality_product"),
+            lf("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -630,7 +630,7 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
                 "dest_path": "/measurements/variable",
             },
             TestAbstractProcessor,
-            lazy_fixture("valide_output_expected_product"),
+            lf("valide_output_expected_product"),
             "identifier",
         ),
     ],
@@ -710,7 +710,7 @@ class TestHistoryProcessor(EOProcessingUnit):
     "product, kwargs, processing_unit_type",
     [
         (
-            lazy_fixture("fake_quality_product"),
+            lf("fake_quality_product"),
             {"band": "b10"},
             TestHistoryProcessor,
         ),

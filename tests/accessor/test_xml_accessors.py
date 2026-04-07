@@ -19,7 +19,7 @@ from typing import Optional
 import numpy
 import pytest
 from dask import array as da
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf.accessor import (
     EOAccessor,
@@ -70,7 +70,7 @@ xml angles accesor tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lf("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
     "expected_data, mapping_dict",
     [
@@ -122,7 +122,7 @@ def test_xml_manifest(
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lf("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
     "array_size, expected_data, xpath, is_group, is_var",
     [
@@ -206,7 +206,7 @@ def test_xml_angles_accessor(
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lf("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
     "array_size, expected_data, xpath, is_group, is_var",
     [
@@ -291,7 +291,7 @@ def test_xml_angles_accessor_s3(
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lf("S02MSIL1C_MAPPING")])
 def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
     with open(mapping) as mapping_file:
         map_config = json.load(mapping_file)
@@ -326,7 +326,7 @@ xml tiepoints tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lf("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize("array_size", [(23,)])
 @pytest.mark.parametrize("ul, dummy_array_factor, kind, reversed", [(300000, 1, "x", "y"), (4800000, -1, "y", "x")])
 def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_array_factor, kind, reversed, array_size):
@@ -381,7 +381,7 @@ xml manifest tests
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping",
-    [lazy_fixture("S03OLCEFR_MAPPING")],
+    [lf("S03OLCEFR_MAPPING")],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_*_1_xfdumanifest.xml")
@@ -640,7 +640,7 @@ def test_xml_single_file(xpath, target_type, EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lf("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
     "xpath, accessor_type, shape, expected",
     [

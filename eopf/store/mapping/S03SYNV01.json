@@ -71,14 +71,14 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "long_name": "latitude cell boundaries",
-                    "short_name": "lat_bnds",
+                    "long_name": "cell boundary latitudes; for each latitude row of the grid, these latitudes are the northern boundary (index 0) and the southern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -93,19 +93,19 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "long_name": "longitude cell boundaries",
-                    "short_name": "lon_bnds",
+                    "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
         {
-            "short_name": "lat_bnds_geometry",
+            "short_name": "lat_bnds_aux",
             "target_path": "/conditions/auxiliary/lat_bnds",
             "source_path": "ag.nc:lat_bnds",
             "accessor_id": "netcdf",
@@ -115,20 +115,20 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "long_name": "latitude cell boundaries",
-                    "short_name": "lat_bnds_geometry",
+                    "long_name": "cell boundary latitudes; for each latitude row of the grid, these latitudes are the northern boundary (index 0) and the southern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
         {
             "target_path": "/conditions/auxiliary/lon_bnds",
-            "short_name": "lon_bnds_geometry",
+            "short_name": "lon_bnds_aux",
             "source_path": "ag.nc:lon_bnds",
             "accessor_id": "netcdf",
             "transform": {
@@ -137,14 +137,14 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "long_name": "longitude cell boundaries",
-                    "short_name": "lon_bnds_geometry",
+                    "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "mask_and_scale": {
                     "fill_value": 9.969209968386869e+36
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -173,7 +173,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -201,7 +202,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -229,7 +231,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -257,7 +260,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -285,7 +289,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "measurements"
         },
@@ -314,7 +319,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -344,7 +350,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -397,9 +404,9 @@
                     "dtype": "<u2"
                 },
                 "mask_and_scale": {
-                    "fill_value": 1,
-                    "eopf_target_dtype": "uint16"
-                }
+                    "fill_value": 1
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "quality"
         },
@@ -429,7 +436,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -458,7 +466,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -487,7 +496,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "geometry"
         },
@@ -516,7 +526,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -547,7 +558,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -579,7 +591,8 @@
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": "from_legacy_attr:valid_min",
                     "valid_max": "from_legacy_attr:valid_max"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "auxiliary"
         },
@@ -676,13 +689,13 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "latitude cell boundaries",
+                    "long_name": "cell boundary latitudes; for each latitude row of the grid, these latitudes are the northern boundary (index 0) and the southern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -723,13 +736,13 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "longitude cell boundaries",
+                    "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_quality",
             "coords_namespace": "quality"
         },
         {
@@ -768,7 +781,7 @@
                 ],
                 "mask_and_scale": {
                     "fill_value": 4294967295,
-                    "eopf_target_dtype": "uint32"
+                    "eopf_target_dtype": "float64"
                 },
                 "attributes": {
                     "long_name": "synthesis time",
@@ -795,13 +808,13 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "latitude cell boundaries",
+                    "long_name": "cell boundary latitudes; for each latitude row of the grid, these latitudes are the northern boundary (index 0) and the southern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_time",
             "coords_namespace": "time"
         },
         {
@@ -842,13 +855,13 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "longitude cell boundaries",
+                    "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_time",
             "coords_namespace": "time"
         },
         {
@@ -889,13 +902,13 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "latitude cell boundaries",
+                    "long_name": "cell boundary latitudes; for each latitude row of the grid, these latitudes are the northern boundary (index 0) and the southern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lat_bnds",
+            "short_name": "lat_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -936,13 +949,13 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "long_name": "longitude cell boundaries",
+                    "long_name": "cell boundary longitudes; for each longitude column of the grid, these longitudes are the western boundary (index 0) and the eastern boundary (index 1) of the cell",
                     "dtype": "<f8",
                     "fill_value": 9.969209968386869e+36
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
-            "short_name": "lon_bnds",
+            "short_name": "lon_bnds_geometry",
             "coords_namespace": "geometry"
         },
         {
@@ -1026,6 +1039,20 @@
             "processing:level": "Text(L2)",
             "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
+            "classification:classes": [
+                {
+                    "name": "Text(snow_or_ice)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:snowOrIcePixels/@percentage)"
+                },
+                {
+                    "name": "Text(land)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
+                },
+                {
+                    "name": "Text(cloudy)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+                }
+            ],
             "bands": [
                 {
                     "name": "Text(b0:oa02,oa03)",

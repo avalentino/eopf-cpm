@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import pytest
-from pytest_lazyfixture import lazy_fixture
+from pytest_lazy_fixtures import lf
 
 from eopf import AnyPath
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
@@ -28,7 +28,7 @@ TEST_DATA_FOLDER = AnyPath(EOPF_CPM_TESTS_PATH) / "data/store/mapping_factory"
 @pytest.mark.parametrize(
     "product_path",
     [
-        (lazy_fixture("S3_OL_1")),
+        (lf("S3_OL_1")),
     ],
 )
 def test_recognize_s3_product_with_pr_factory(product_path):

@@ -149,7 +149,7 @@ so that the CPM wont look at installed models but only yours.
 
 These json models can be created by either using the cli command line:
 
-.. code-block::bash
+.. code-block:: bash
 
     eopf model create <product_path>
 

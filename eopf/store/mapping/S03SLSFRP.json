@@ -31,7 +31,7 @@
     "data_mapping": [
         {
             "target_path": "coords:tie_point:rows",
-            "source_path": "geometry.nc:rows",
+            "source_path": "geometry_tn.nc:rows",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
@@ -46,7 +46,7 @@
         },
         {
             "target_path": "coords:tie_point:columns",
-            "source_path": "geometry.nc:columns",
+            "source_path": "geometry_tn.nc:columns",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [

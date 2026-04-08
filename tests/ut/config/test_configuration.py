@@ -13,8 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+from pathlib import Path
 from unittest import mock
 
+from eopf.config.credentials.manager import CredentialStore
+from eopf.config.credentials.providers.file_store import FileStore
 import pytest
 
 from eopf.common.file_utils import AnyPath
@@ -112,11 +115,14 @@ def test_load_environ(clean_conf, FOLDER_WITH_CONFIGS):
 @pytest.mark.unit
 @pytest.mark.no_autouse_fixture
 def test_load_secrets(clean_conf, SECRET_CONF_FILE):
-    config = EOConfiguration()
     os.environ["SECRET_PASS"] = "<SECRET>"
-    config.load_secret_file(SECRET_CONF_FILE)
-    print(config.secrets())
-    assert config.secrets("common") == {
+    secret_conf_path = Path(SECRET_CONF_FILE)
+    provider = FileStore(
+        path=secret_conf_path,
+    )
+    secret_store = CredentialStore(provider)
+    print(secret_store.secrets())
+    assert secret_store.secrets("common") == {
         "key": "key",
         "secret": "<SECRET>",
         "client_kwargs": {
@@ -125,8 +131,8 @@ def test_load_secrets(clean_conf, SECRET_CONF_FILE):
         },
         "s3_additional_kwargs": {"StorageClass": "EXPRESS_ONEZONE"},
     }
-    assert config.resolve_secret("s3://common/somestuff") == "common"
-    assert config.resolve_secret("s3://somestuff") is None
+    assert secret_store.resolve_secret("s3://common/somestuff") == "common"
+    assert secret_store.resolve_secret("s3://somestuff") is None
 
 
 @pytest.mark.unit

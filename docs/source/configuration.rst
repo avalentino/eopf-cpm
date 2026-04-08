@@ -22,6 +22,8 @@ Before starting, define the necessary imports and variables:
    import os
    import os.path as osp
    from eopf.config.config import EOConfiguration
+   from eopf.config.credentials.providers.file_store import FileStore
+   from eopf.config.credentials.providers.base import CredentialsProvider
 
    # Edit the following path
    PATH_TO_YOUR_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
@@ -220,10 +222,21 @@ It will be used by AnyPath when creating an S3 connection.
 
 - Load the secret file in the configuration :
 
-  .. jupyter-execute::
+   .. jupyter-execute::
 
-     # Edit with the path of the secret file
-     EOConfiguration().load_secret_file(osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json"))
+     from pathlib import Path
+     import os.path as osp
+
+     from eopf.config.credentials.providers.file_store import FileStore
+     from eopf.config.credentials.manager import CredentialStore
+
+     secret_conf_path = Path(
+        osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json")
+     )
+
+     secret_provider = FileStore(secret_conf_path)
+
+     CredentialStore(secret_provider)
 
   Secrets are now loaded in eopf-cpm configuration.
 
@@ -231,7 +244,8 @@ It will be used by AnyPath when creating an S3 connection.
 
   .. jupyter-execute::
 
-     EOConfiguration().secrets("common")
+     CredentialStore().secrets("common")
+     CredentialStore().resolve_secret("s3://data")
 
 
 Use the EOConfiguration

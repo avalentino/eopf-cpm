@@ -39,6 +39,8 @@ from eopf.common.file_utils import make_absolute_path
 from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.yaml_codecs import register_yaml_codecs
+from eopf.config.credentials.manager import CredentialStore
+from eopf.config.credentials.providers.file_store import FileStore
 from eopf.dask_utils import DaskContext
 from eopf.dask_utils.dask_helpers import is_worker_reachable
 from eopf.exceptions.errors import TriggerInvalidWorkflow
@@ -391,7 +393,8 @@ class EORunner(ABC):
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
         for sec in secret_files:
-            EOConfiguration().load_secret_file(sec)
+            secret_provider = FileStore(sec)
+            CredentialStore(secret_provider)
         # load the general config
         general_config = load_section(payload, GeneralConfigurationSection).general_configuration
         EOConfiguration().load_dict(general_config)

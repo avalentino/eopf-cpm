@@ -127,7 +127,6 @@ def transformation_astype_datetime64(eo_obj: "EOObject", parameter: str) -> "EOO
         attrs=eov_attrs,
         parent=eo_obj.parent,
     )
-    breakpoint()
     return eov
 
 

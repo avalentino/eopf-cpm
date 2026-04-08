@@ -19,6 +19,8 @@ transformers utility functions
 
 """
 
+from copy import deepcopy
+from re import match
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -37,9 +39,9 @@ import dask.dataframe as dd
 import lxml
 import numpy as np
 from lxml import etree
-from xarray import DataArray, Dataset, decode_cf
+from xarray import DataArray
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import (
     ADD_OFFSET,
     DIMENSIONS_NAME,
@@ -55,6 +57,78 @@ from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+
+long_time_units_to_iso_units = {
+    "hours": "h",
+    "minutes": "m",
+    "seconds": "s",
+    "miliseconds": "ms",
+    "microseconds": "us",
+    "nanoseconds": "ns",
+}
+
+
+def transformation_astype_datetime64(eo_obj: "EOObject", parameter: str) -> "EOObject":
+    LOGGER = EOLogging().get_logger("eopf.product.utils")
+
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
+    if "units" not in eo_obj.attrs:
+        msg = f"Can not convert to datetime {parameter} type, as units attrs is missing"
+        LOGGER.warning(msg)
+        return eo_obj
+
+    eo_obj_units = eo_obj.attrs["units"]
+    unit_time_reference_match = match("([a-z]+) since (.+)", eo_obj_units)
+
+    if unit_time_reference_match is None:
+        msg = f"Time units attr value: {eo_obj_units} is wrongly formatted"
+        LOGGER.warning(msg)
+        return eo_obj
+
+    long_units = unit_time_reference_match[1]
+    if long_units in long_time_units_to_iso_units:
+        units = long_time_units_to_iso_units[long_units]
+    else:
+        msg = f"Non-standard time unit {long_units}, h/m/s/ms/us/ns supported"
+        LOGGER.warning(msg)
+        return eo_obj
+
+    try:
+        # interpret the time reference as nanoseconds
+        # xarray by default converts to times to nanosecods, see issue below
+        # https://github.com/pydata/xarray/issues/4427, 15.02.25
+
+        if unit_time_reference_match[2].endswith("Z"):
+            # datetime64 does not support timezones, hence we remove the UTC marker
+            # in any case all times should be UTC
+            reference_time = np.datetime64(unit_time_reference_match[2][:-1], "ns")
+        else:
+            reference_time = np.datetime64(unit_time_reference_match[2], "ns")
+    except Exception as err:
+        msg = f"Time reference: {unit_time_reference_match[2]} can not be interpreted as datetime64 due to {err}"
+        LOGGER.warning(msg)
+        return eo_obj
+
+    # intepret eo_obj data as timedelta with respective units
+    time_deltas = eo_obj.data.data.astype(f"<m8[{units}]")
+
+    compiled_datetimes = time_deltas + reference_time
+    # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
+    # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
+    eov_attrs = deepcopy(eo_obj.attrs)
+    eov_attrs.pop("units", None)
+
+    # create
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=compiled_datetimes,
+        attrs=eov_attrs,
+        parent=eo_obj.parent,
+    )
+    breakpoint()
+    return eov
 
 
 def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
@@ -74,23 +148,8 @@ def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
 
     if isinstance(eo_obj, EOVariable):
         if np.issubdtype(parameter, np.datetime64):
-            # xarray by default converts to times to nanosecods, see issue below
-            # https://github.com/pydata/xarray/issues/4427, 15.02.25
-            eov_attrs = eo_obj.attrs
-            # make sure the data is also convert to M8[ns], as decode_cf does not enforce it
-            data_in_ns = eo_obj.data.data.astype("<M8[ns]")
-            xds = decode_cf(Dataset({"time": (eo_obj.data.dims, data_in_ns, eo_obj.data.attrs)}))
-            # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
-            # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
-            eov_attrs.pop("units", None)
-            xds["time"].attrs.pop("units", None)
-            eov_attrs[DTYPE] = "<M8[ns]"
-            eov = EOVariable(
-                name=eo_obj.name,
-                data=xds["time"],
-                attrs=eov_attrs,
-                parent=eo_obj.parent,
-            )
+            return transformation_astype_datetime64(eo_obj, parameter)
+
         else:
             eo_obj.attrs[DTYPE] = parameter
             eov = EOVariable(

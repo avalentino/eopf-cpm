@@ -48,7 +48,7 @@ S01SSMGRH                  R               R W                                  
 S01SWVOCN                  R               R W                                          2
 S01SIWOCN                  R               R W                                          2
 S01SEWOCN                  R               R W                                          2
-S01SSMOCN                  R               R W                                          1
+S01SSMOCN                  R               R W                                          2
 S02SADRAW                  R               R W                                          1
 S02MSIRAW                  R               R W                                          1
 S02MSIL0+                  R               R W                                          0

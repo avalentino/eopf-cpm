@@ -224,7 +224,7 @@ integration-tests-s3:
 security:
   stage: test
   before_script:
-    - pip install .[security]
+    - pip install .[dev]
   script:
     # Create JSON report
     # Do not make the job fail in case of errors. The second run will do that.
@@ -249,7 +249,7 @@ deps-sec-safety:
   before_script:
     # Use the latest version of pip to avoid security warnings
     # on pip itslef
-    - pip install .[security]
+    - pip install .[dev]
   script:
     - pip-audit
   allow_failure: true

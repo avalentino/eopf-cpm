@@ -14,7 +14,7 @@
 # limitations under the License.
 """Earth Observation Platform Core Python Modules"""
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 
 from eopf.common import OpeningMode
 from eopf.common.file_utils import AnyPath

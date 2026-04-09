@@ -12,21 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import json
+
 import os
 import shutil
 import uuid
-from datetime import timedelta
 from pathlib import Path
-from typing import Any
 
 import dask.array as da
 import dask.config
-import fsspec
 import pytest
 import xarray as xr
 import yaml
-from hypothesis import HealthCheck, settings
 from xarray import DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPF_CPM_PATH, EOPRODUCT_CATEGORY
@@ -45,7 +41,7 @@ from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
 from eopf.logging.log import EOLogging
 from eopf.product.conveniences import init_datatree
 from tests.conftest import PARENT_DATA_PATH
-from tests.utils import glob_fixture
+from tests.test_utils import glob_fixture
 
 # ----------------------------------#
 # --- pytest command line options --#
@@ -545,7 +541,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     data["io"]["input_products"][0]["reader_params"] = {
         "storage_options": s3_config_real,
     }
-    data["io"]["input_products"][0]["engine"] = "zarr"
+    data["io"]["input_products"][0]["engine"] = "cpm_zarr"
     data["io"]["output_products"][0]["path"] = (
         f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/{str(uuid.uuid4())}/olci_zarr_test_cpy_trigg.zarr"
     )

@@ -13,15 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
-from typing import Tuple
+from typing import Any
 
-import dask.array
 import pytest
-from xarray import DataArray
+from xarray import DataArray, Dataset
 
 from eopf.accessor.netcdf_accessors import (
     EONetCDFAccessor,
-    EONetCDFAccessorNCpy,
     EONetCDFDAttrAccessor,
     EONetCDFDimensionAccessor,
     EONetCDFMetadataAccessor,
@@ -29,9 +27,60 @@ from eopf.accessor.netcdf_accessors import (
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
+    AccessorError,
     AccessorInvalidRequestError,
     MissingArgumentError,
 )
+
+NETCDF_CARTESIAN_AN = "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc"
+NETCDF_CARTESIAN_IN = "S3B_SL_1_RBT____20230824T091058_cartesian_in.nc"
+NETCDF_OCN = "s1a-wv2-ocn-vv-20240926t080654-20240926t080657-055833-06d2b0-040.nc"
+
+
+@pytest.fixture
+def cartesian_an_path(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, NETCDF_CARTESIAN_AN)
+
+
+@pytest.fixture
+def cartesian_in_path(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, NETCDF_CARTESIAN_IN)
+
+
+@pytest.fixture
+def ocn_path(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, NETCDF_OCN)
+
+
+@pytest.fixture
+def metadata_mapping() -> dict[str, str]:
+    return {
+        "title": "Text('Sentinel-1 OCN OSW Product')",
+        "mission_phase": "missionPhase",
+        "polarisation": "polarisation",
+        "algorithm_version": "oswAlgorithmVersion",
+        "gmf": "gmf",
+        "polarisation_ratio": "polarisationRatio",
+        "processing_start_time": "processingStartTime",
+        "processing_center": "processingCenter",
+        "clm_source": "clmSource",
+        "bathymetry_source": "bathySource",
+        "wind_source": "windSource",
+        "statevector_utc": "statevectorUtc",
+        "statevector_pos": "statevectorPos",
+        "statevector_vel": "statevectorVel",
+        "statevector_acc": "statevectorAcc",
+        "ground_velocity": "groundVelocity",
+        "prf": "prf",
+        "radar_frequency": "radarFrequency",
+        "radar_sampling_freq": "raSamplingFreq",
+        "azimuth_sampling_freq": "azSamplingFreq",
+        "noise_correction": "oswNoiseCorrection",
+        "l2rp_version": "Text(Product prototype)",
+        "osw_status": "oswStatus",
+        "eopf_category": "Text(eoproduct)",
+    }
+
 
 """
 NetCDFAccessor
@@ -68,35 +117,108 @@ NetCDFAccessor
         ),
     ],
 )
-def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER_UNIT: str, key: str, point: Tuple, value: float, attrs: dict):
-    netcdf_accessor = EONetCDFAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        ),
-    )
-
+def test_netcdf_accessor_reads_values_and_attrs(
+        cartesian_an_path: str,
+        key: str,
+        point: tuple[int, int],
+        value: float,
+        attrs: dict[str, Any],
+) -> None:
+    netcdf_accessor = EONetCDFAccessor(cartesian_an_path)
     netcdf_accessor.open()
 
     try:
-        accessors_attrs = netcdf_accessor.get_data(key).attrs
-        for k, v in attrs.items():
-            assert k in accessors_attrs.keys()
-            assert accessors_attrs[k] == v
+        data = netcdf_accessor.get_data(key)
+        assert isinstance(data, DataArray)
 
-        val = netcdf_accessor.get_data(key).compute()
-        assert val[point[0], point[1]] == value
-        assert EONetCDFAccessor.guess_can_read(
-            os.path.join(
-                EMBEDED_TEST_DATA_FOLDER_UNIT,
-                "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-            ),
-        )
+        for attr_key, attr_value in attrs.items():
+            assert attr_key in data.attrs
+            assert data.attrs[attr_key] == attr_value
+
+        computed = data.compute()
+        assert computed[point[0], point[1]] == value
+
+        assert EONetCDFAccessor.guess_can_read(cartesian_an_path)
     finally:
         netcdf_accessor.close()
 
 
 @pytest.mark.unit
+def test_netcdf_accessor_root_returns_dataset(cartesian_an_path: str) -> None:
+    netcdf_accessor = EONetCDFAccessor(cartesian_an_path)
+    netcdf_accessor.open()
+
+    try:
+        root = netcdf_accessor.get_data("")
+        assert isinstance(root, Dataset)
+        assert "x_an" in root.data_vars
+        assert "y_an" in root.data_vars
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_accessor_slash_root_returns_dataset(cartesian_an_path: str) -> None:
+    netcdf_accessor = EONetCDFAccessor(cartesian_an_path)
+    netcdf_accessor.open()
+
+    try:
+        root = netcdf_accessor.get_data("/")
+        assert isinstance(root, Dataset)
+        assert "x_an" in root.data_vars
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_accessor_missing_key_raises_key_error(cartesian_an_path: str) -> None:
+    netcdf_accessor = EONetCDFAccessor(cartesian_an_path)
+    netcdf_accessor.open()
+
+    try:
+        with pytest.raises(KeyError):
+            netcdf_accessor.get_data("machin")
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_accessor_not_open_errors(cartesian_an_path: str) -> None:
+    netcdf_accessor = EONetCDFAccessor(cartesian_an_path)
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.get_data("x_an")
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_accessor_after_close_raises(cartesian_an_path: str) -> None:
+    netcdf_accessor = EONetCDFAccessor(cartesian_an_path)
+    netcdf_accessor.open()
+    netcdf_accessor.close()
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.get_data("x_an")
+
+
+@pytest.mark.unit
+def test_netcdf_accessor_open_missing_file_raises() -> None:
+    netcdf_accessor = EONetCDFAccessor("/tmp/does_not_exist_123456.nc")
+
+    with pytest.raises(FileNotFoundError):
+        netcdf_accessor.open()
+
+
+@pytest.mark.unit
+def test_netcdf_accessor_write_mode_not_supported() -> None:
+    netcdf_accessor = EONetCDFAccessor("s3://machin.nc")
+
+    with pytest.raises(AccessorInvalidRequestError):
+        netcdf_accessor.open(mode="w")
+
+
 @pytest.mark.real_s3
 @pytest.mark.parametrize(
     "key, point, value, attrs",
@@ -127,50 +249,37 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER_UNIT: str, key: str, point: Tu
         ),
     ],
 )
-def test_netcdf_accessor_s3(key: str, point: Tuple, value: float, attrs: dict, s3_test_data, s3_config_real):
-
+def test_netcdf_accessor_s3(
+        key: str,
+        point: tuple[int, int],
+        value: float,
+        attrs: dict[str, Any],
+        s3_test_data,
+        s3_config_real,
+) -> None:
     in_path = AnyPath(
-        f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
+        f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/{NETCDF_CARTESIAN_AN}",
         **dict(s3_config_real),
     )
     assert in_path.exists()
-    netcdf_accessor = EONetCDFAccessor(in_path)
 
+    netcdf_accessor = EONetCDFAccessor(in_path)
     netcdf_accessor.open()
 
     try:
-        accessors_attrs = netcdf_accessor.get_data(key).attrs
-        for k, v in attrs.items():
-            assert k in accessors_attrs.keys()
-            assert accessors_attrs[k] == v
+        data = netcdf_accessor.get_data(key)
+        assert isinstance(data, DataArray)
 
-        val = netcdf_accessor.get_data(key).compute()
-        assert val[point[0], point[1]] == value
-        assert EONetCDFAccessor.guess_can_read(
-            AnyPath(
-                f"{s3_test_data[0]}://{s3_test_data[1]}/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-                **dict(s3_config_real),
-            ),
-        )
+        for attr_key, attr_value in attrs.items():
+            assert attr_key in data.attrs
+            assert data.attrs[attr_key] == attr_value
 
+        computed = data.compute()
+        assert computed[point[0], point[1]] == value
+
+        assert EONetCDFAccessor.guess_can_read(in_path)
     finally:
         netcdf_accessor.close()
-
-
-@pytest.mark.unit
-def test_netcdf_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
-    netcdf_accessor = EONetCDFAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        ),
-    )
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.close()
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.write_data("x_an", DataArray())
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.write_attrs("/", {})
 
 
 """
@@ -179,66 +288,43 @@ NetCDFDimensionAccessor
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "key, point, value",
-    [("orphan_pixels", 0, 0)],
-)
-def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER_UNIT: str, key: str, point: Tuple, value: float):
-    netcdf_accessor = EONetCDFDimensionAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_in.nc",
-        ),
-    )
-
+def test_netcdf_dimension_accessor_reads_dimension(cartesian_in_path: str) -> None:
+    netcdf_accessor = EONetCDFDimensionAccessor(cartesian_in_path)
     netcdf_accessor.open()
-    val = netcdf_accessor.get_data(key).compute()
 
     try:
-        # Doesn't support register_requested_parameter
-        with pytest.raises(NotImplementedError):
-            netcdf_accessor.write_data("truc", DataArray())
-        assert val[point] == value
-        # see coment on the function
-        assert not EONetCDFDimensionAccessor.guess_can_read(
-            os.path.join(
-                EMBEDED_TEST_DATA_FOLDER_UNIT,
-                "S3B_SL_1_RBT____20230824T091058_cartesian_in.nc",
-            ),
-        )
-
-        with pytest.raises(TypeError):
-            netcdf_accessor["machin"]
+        val = netcdf_accessor.get_data("orphan_pixels").compute()
+        assert isinstance(val, DataArray)
+        assert val[0] == 0
+        assert not EONetCDFDimensionAccessor.guess_can_read(cartesian_in_path)
     finally:
         netcdf_accessor.close()
 
 
 @pytest.mark.unit
-def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
-    netcdf_accessor = EONetCDFDimensionAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        ),
-    )
-    # Not supported, should raise an error ?
-    with pytest.raises(NotImplementedError):
+def test_netcdf_dimension_accessor_missing_dimension_raises(cartesian_in_path: str) -> None:
+    netcdf_accessor = EONetCDFDimensionAccessor(cartesian_in_path)
+    netcdf_accessor.open()
+
+    try:
+        with pytest.raises(KeyError):
+            netcdf_accessor.get_data("machin")
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_dimension_accessor_not_open_errors(cartesian_an_path: str) -> None:
+    netcdf_accessor = EONetCDFDimensionAccessor(cartesian_an_path)
+
+    with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor.open(mode="w")
-    with pytest.raises(TypeError):
-        len(netcdf_accessor)
-    with pytest.raises(TypeError):
-        netcdf_accessor["x_an"]
+
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.close()
 
-    # no effect
-    with pytest.raises(NotImplementedError):
-        netcdf_accessor.write_data("x_an", DataArray())
-    with pytest.raises(NotImplementedError):
-        netcdf_accessor.write_attrs("/", {})
-    with pytest.raises(TypeError):
-        for g in netcdf_accessor:
-            assert isinstance(g, str)
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.get_data("orphan_pixels")
 
 
 """
@@ -252,10 +338,12 @@ EONetCDFDAttrAccessor
     [
         (
             {
-                "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S3B_SL_1_RBT____20230824T091058_S1_"
-                "quality_an.nc:S1_FEE_gain_an)",
-                "voltage_gain_applied_to_detector_signal_s1_an_str": "S3B_SL_1_RBT____20230824T091058_S1_"
-                "quality_an.nc:S1_FEE_gain_an",
+                "voltage_gain_applied_to_detector_signal_s1_an": (
+                        "to_float(S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an)"
+                ),
+                "voltage_gain_applied_to_detector_signal_s1_an_str": (
+                        "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an"
+                ),
                 "not_found": "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_an",
             },
             {
@@ -265,168 +353,173 @@ EONetCDFDAttrAccessor
         ),
     ],
 )
-def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER_UNIT: str, mapping: dict, values: dict):
-    netcdf_accessor = EONetCDFDAttrAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT))
-
+def test_netcdf_to_attr_accessor(
+        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+        mapping: dict[str, Any],
+        values: dict[str, Any],
+) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
     netcdf_accessor.open(mapping=mapping)
-    val = netcdf_accessor.get_data("")
-    assert isinstance(val, DataArray)
-    try:
-        for g in val.attrs.keys():
-            assert values[g] == val.attrs[g]
-        # see coment on the function
-        assert not EONetCDFDAttrAccessor.guess_can_read(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT))
 
+    try:
+        val = netcdf_accessor.get_data("")
+        assert isinstance(val, DataArray)
+
+        for key, expected in values.items():
+            assert key in val.attrs
+            assert val.attrs[key] == expected
+
+        assert "not_found" not in val.attrs
+        assert not EONetCDFDAttrAccessor.guess_can_read(EMBEDED_TEST_DATA_FOLDER_UNIT)
     finally:
         netcdf_accessor.close()
 
 
 @pytest.mark.unit
-def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
-    netcdf_accessor = EONetCDFDAttrAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        ),
-    )
-    with pytest.raises(MissingArgumentError):
-        netcdf_accessor.open()
-    # Not implemented, should raise exception ?
-    netcdf_accessor.open(mode="w")
-    with pytest.raises(NotImplementedError):
-        netcdf_accessor.write_data("truc", DataArray())
-    with pytest.raises(NotImplementedError):
-        netcdf_accessor.write_attrs("truc", {})
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.get_data("x_an")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.close()
-    with pytest.raises(AccessorNotOpenError):
-        for g in netcdf_accessor.get_data(""):
-            assert isinstance(g, str)
-    with pytest.raises(TypeError):
-        len(netcdf_accessor)
-    with pytest.raises(AttributeError):
-        netcdf_accessor.iter("")
-
-
-"""
-NetCDFAccessorNCpy
-"""
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "key, point, value",
-    [
-        ("x_an", (0, 0), -1000000.0),
-        ("x_an", (500, 500), 748094.0),
-        ("y_an", (0, 0), -5000000.0),
-        ("y_an", (500, 500), 9982876.0),
-    ],
-)
-def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER_UNIT: str, key: str, point: Tuple, value: float):
-    netcdf_accessor = EONetCDFAccessorNCpy(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        ),
-    )
-
-    netcdf_accessor.open()
-    val = netcdf_accessor.get_data(key).compute()
-
-    try:
-        print("valoute")
-        print(val)
-        print(val[point[0], point[1]])
-        assert val[point[0], point[1]] == value
-        # See comment on function
-        assert not EONetCDFAccessorNCpy.guess_can_read(
-            os.path.join(
-                EMBEDED_TEST_DATA_FOLDER_UNIT,
-                "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-            ),
-        )
-        with pytest.raises(TypeError):
-            netcdf_accessor["machin"]
-    finally:
-        netcdf_accessor.close()
-
-
-@pytest.mark.unit
-def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
-    netcdf_accessor = EONetCDFAccessorNCpy(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        ),
-    )
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.get_data("x_an")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.close()
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.write_data("x_an", DataArray())
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor.write_attrs("/", {})
-    with pytest.raises(AccessorInvalidRequestError):
-        netcdf_accessor = EONetCDFAccessorNCpy("s3:machin.nc")
-        netcdf_accessor.open(mode="w")
-
-
-@pytest.mark.unit
-def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
-    netcdf_accessor = EONetCDFAccessorNCpy(
-        os.path.join(
-            OUTPUT_DIR,
-            "tmp_data.nc",
-        ),
-    )
-    netcdf_accessor.open(mode="w")
-    netcdf_accessor.write_data("x_an", DataArray(name="x_an", data=dask.array.zeros((500, 500))))
-    netcdf_accessor.write_data("machin/x_an", DataArray(name="x_an", data=dask.array.zeros((500, 500))))
-    netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
-
-
-@pytest.mark.unit
-def test_netcdfMetadataAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    netcdf_accessor = EONetCDFMetadataAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER_UNIT,
-            "s1a-wv2-ocn-vv-20240926t080654-20240926t080657-055833-06d2b0-040.nc",
-        ),
-    )
+def test_netcdf_to_attr_accessor_nested_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
     mapping = {
-        "title": "Text('Sentinel-1 OCN OSW Product')",
-        "mission_phase": "missionPhase",
-        "polarisation": "polarisation",
-        "algorithm_version": "oswAlgorithmVersion",
-        "gmf": "gmf",
-        "polarisation_ratio": "polarisationRatio",
-        "processing_start_time": "processingStartTime",
-        "processing_center": "processingCenter",
-        "clm_source": "clmSource",
-        "bathymetry_source": "bathySource",
-        "wind_source": "windSource",
-        "statevector_utc": "statevectorUtc",
-        "statevector_pos": "statevectorPos",
-        "statevector_vel": "statevectorVel",
-        "statevector_acc": "statevectorAcc",
-        "ground_velocity": "groundVelocity",
-        "prf": "prf",
-        "radar_frequency": "radarFrequency",
-        "radar_sampling_freq": "raSamplingFreq",
-        "azimuth_sampling_freq": "azSamplingFreq",
-        "noise_correction": "oswNoiseCorrection",
-        "l2rp_version": "Text(Product prototype)",
-        "osw_status": "oswStatus",
-        "eopf_category": "Text(eoproduct)",
+        "level1": {
+            "gain": "to_float(S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an)",
+        },
     }
 
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
     netcdf_accessor.open(mapping=mapping)
-    data = netcdf_accessor.get_data("")
-    assert data is not None
-    assert data.attrs
-    assert data.attrs["processing_start_time"] == "2024-09-26T09:23:53.977516Z"
-    assert data.attrs["prf"] == 1650.168040094962
+
+    try:
+        val = netcdf_accessor.get_data("")
+        assert isinstance(val, DataArray)
+        assert val.attrs["level1"]["gain"] == 1.0
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_to_attr_accessor_missing_mapping_raises(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+
+    with pytest.raises(MissingArgumentError):
+        netcdf_accessor.open()
+
+
+@pytest.mark.unit
+def test_netcdf_to_attr_accessor_write_mode_not_supported(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+
+    with pytest.raises(AccessorInvalidRequestError):
+        netcdf_accessor.open(mode="w", mapping={})
+
+
+@pytest.mark.unit
+def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.get_data("")
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_to_attr_accessor_bad_reference_raises_accessor_error(
+        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+) -> None:
+    mapping = {
+        "broken": "missing_file.nc:missing_var",
+    }
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+    netcdf_accessor.open(mapping=mapping)
+
+    try:
+        with pytest.raises(AccessorError):
+            netcdf_accessor.get_data("")
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_to_attr_accessor_non_netcdf_expression_is_ignored(
+        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+) -> None:
+    mapping = {
+        "broken": "not_a_valid_expression",
+    }
+    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+    netcdf_accessor.open(mapping=mapping)
+
+    try:
+        data = netcdf_accessor.get_data("")
+        assert isinstance(data, DataArray)
+        assert "broken" not in data.attrs
+    finally:
+        netcdf_accessor.close()
+
+
+"""
+EONetCDFMetadataAccessor
+"""
+
+
+@pytest.mark.unit
+def test_netcdf_metadata_accessor(ocn_path: str, metadata_mapping: dict[str, str]) -> None:
+    netcdf_accessor = EONetCDFMetadataAccessor(ocn_path)
+    netcdf_accessor.open(mapping=metadata_mapping)
+
+    try:
+        data = netcdf_accessor.get_data("")
+        assert isinstance(data, DataArray)
+        assert data.attrs
+
+        assert data.attrs["processing_start_time"] == "2024-09-26T09:23:53.977516Z"
+        assert data.attrs["prf"] == pytest.approx(1650.168040094962)
+        assert data.attrs["title"] == "'Sentinel-1 OCN OSW Product'"
+        assert data.attrs["eopf_category"] == "eoproduct"
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_metadata_accessor_returns_python_native_values(
+        ocn_path: str,
+        metadata_mapping: dict[str, str],
+) -> None:
+    netcdf_accessor = EONetCDFMetadataAccessor(ocn_path)
+    netcdf_accessor.open(mapping=metadata_mapping)
+
+    try:
+        data = netcdf_accessor.get_data("")
+        assert isinstance(data.attrs["prf"], float)
+        assert isinstance(data.attrs["processing_start_time"], str)
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+def test_netcdf_metadata_accessor_missing_mapping_raises(ocn_path: str) -> None:
+    netcdf_accessor = EONetCDFMetadataAccessor(ocn_path)
+
+    with pytest.raises(MissingArgumentError):
+        netcdf_accessor.open()
+
+
+@pytest.mark.unit
+def test_netcdf_metadata_accessor_write_mode_not_supported(
+        ocn_path: str,
+        metadata_mapping: dict[str, str],
+) -> None:
+    netcdf_accessor = EONetCDFMetadataAccessor(ocn_path)
+
+    with pytest.raises(NotImplementedError):
+        netcdf_accessor.open(mode="w", mapping=metadata_mapping)
+
+
+@pytest.mark.unit
+def test_netcdf_metadata_accessor_not_open_errors(ocn_path: str) -> None:
+    netcdf_accessor = EONetCDFMetadataAccessor(ocn_path)
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.get_data("")
+
+    with pytest.raises(AccessorNotOpenError):
+        netcdf_accessor.close()

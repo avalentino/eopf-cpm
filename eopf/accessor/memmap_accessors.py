@@ -34,7 +34,7 @@ from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccesso
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,
@@ -113,7 +113,7 @@ class MemMapAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
@@ -301,7 +301,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -458,7 +458,7 @@ class FixedMemMapAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -672,7 +672,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         # check mandatory config parameterss

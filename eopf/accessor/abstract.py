@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING, Any, Optional, Type, Union
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 from eopf.logging import EOLogging
 
@@ -69,12 +69,12 @@ class EOAccessor(ABC):
         self._config: dict[str, Any] = {}
         self._kwargs = kwargs
         self._logger = EOLogging().get_logger("eopf.accessor.abstract")
-        self._chunk_sizes: Optional[Chunk] = None
+        self._chunk_sizes: Optional[ChunkType] = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
@@ -277,7 +277,7 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, chunk_sizes, **kwargs)

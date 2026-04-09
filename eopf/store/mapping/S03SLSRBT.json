@@ -25767,7 +25767,7 @@
             "short_name": "s1_bb1_sd",
             "target_path": "/conditions/viscal/s1_bb1_sd",
             "source_path": "viscal.nc:S1_BB1_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25788,7 +25788,7 @@
             "short_name": "s1_bb1_means",
             "target_path": "/conditions/viscal/s1_bb1_means",
             "source_path": "viscal.nc:S1_BB1_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25809,7 +25809,7 @@
             "short_name": "s1_viscal_sd",
             "target_path": "/conditions/viscal/s1_viscal_sd",
             "source_path": "viscal.nc:S1_VISCAL_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25830,7 +25830,7 @@
             "short_name": "s1_viscal_means",
             "target_path": "/conditions/viscal/s1_viscal_means",
             "source_path": "viscal.nc:S1_VISCAL_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25848,7 +25848,7 @@
             "short_name": "s1_slopes",
             "target_path": "/conditions/viscal/s1_slopes",
             "source_path": "viscal.nc:S1_slopes",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25866,7 +25866,7 @@
             "short_name": "s1_solar_irradiances",
             "target_path": "/conditions/viscal/s1_solar_irradiances",
             "source_path": "viscal.nc:S1_solar_irradiances",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25884,7 +25884,7 @@
             "short_name": "s2_bb1_sd",
             "target_path": "/conditions/viscal/s2_bb1_sd",
             "source_path": "viscal.nc:S2_BB1_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25905,7 +25905,7 @@
             "short_name": "s2_bb1_means",
             "target_path": "/conditions/viscal/s2_bb1_means",
             "source_path": "viscal.nc:S2_BB1_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25926,7 +25926,7 @@
             "short_name": "s2_viscal_sd",
             "target_path": "/conditions/viscal/s2_viscal_sd",
             "source_path": "viscal.nc:S2_VISCAL_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25947,7 +25947,7 @@
             "short_name": "s2_viscal_means",
             "target_path": "/conditions/viscal/s2_viscal_means",
             "source_path": "viscal.nc:S2_VISCAL_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25965,7 +25965,7 @@
             "short_name": "s2_slopes",
             "target_path": "/conditions/viscal/s2_slopes",
             "source_path": "viscal.nc:S2_slopes",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -25983,7 +25983,7 @@
             "short_name": "s2_solar_irradiances",
             "target_path": "/conditions/viscal/s2_solar_irradiances",
             "source_path": "viscal.nc:S2_solar_irradiances",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26001,7 +26001,7 @@
             "short_name": "s3_bb1_sd",
             "target_path": "/conditions/viscal/s3_bb1_sd",
             "source_path": "viscal.nc:S3_BB1_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26022,7 +26022,7 @@
             "short_name": "s3_bb1_means",
             "target_path": "/conditions/viscal/s3_bb1_means",
             "source_path": "viscal.nc:S3_BB1_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26043,7 +26043,7 @@
             "short_name": "s3_viscal_sd",
             "target_path": "/conditions/viscal/s3_viscal_sd",
             "source_path": "viscal.nc:S3_VISCAL_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26064,7 +26064,7 @@
             "short_name": "s3_viscal_means",
             "target_path": "/conditions/viscal/s3_viscal_means",
             "source_path": "viscal.nc:S3_VISCAL_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26082,7 +26082,7 @@
             "short_name": "s3_slopes",
             "target_path": "/conditions/viscal/s3_slopes",
             "source_path": "viscal.nc:S3_slopes",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26100,7 +26100,7 @@
             "short_name": "s3_solar_irradiances",
             "target_path": "/conditions/viscal/s3_solar_irradiances",
             "source_path": "viscal.nc:S3_solar_irradiances",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "visible_detectors",
@@ -26118,7 +26118,7 @@
             "short_name": "s4_bb1_sd",
             "target_path": "/conditions/viscal/s4_bb1_sd",
             "source_path": "viscal.nc:S4_BB1_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26139,7 +26139,7 @@
             "short_name": "s4_bb1_means",
             "target_path": "/conditions/viscal/s4_bb1_means",
             "source_path": "viscal.nc:S4_BB1_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26160,7 +26160,7 @@
             "short_name": "s4_viscal_sd",
             "target_path": "/conditions/viscal/s4_viscal_sd",
             "source_path": "viscal.nc:S4_VISCAL_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26181,7 +26181,7 @@
             "short_name": "s4_viscal_means",
             "target_path": "/conditions/viscal/s4_viscal_means",
             "source_path": "viscal.nc:S4_VISCAL_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26199,7 +26199,7 @@
             "short_name": "s4_slopes",
             "target_path": "/conditions/viscal/s4_slopes",
             "source_path": "viscal.nc:S4_slopes",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26217,7 +26217,7 @@
             "short_name": "s4_solar_irradiances",
             "target_path": "/conditions/viscal/s4_solar_irradiances",
             "source_path": "viscal.nc:S4_solar_irradiances",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26235,7 +26235,7 @@
             "short_name": "s5_bb1_sd",
             "target_path": "/conditions/viscal/s5_bb1_sd",
             "source_path": "viscal.nc:S5_BB1_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26256,7 +26256,7 @@
             "short_name": "s5_bb1_means",
             "target_path": "/conditions/viscal/s5_bb1_means",
             "source_path": "viscal.nc:S5_BB1_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26277,7 +26277,7 @@
             "short_name": "s5_viscal_sd",
             "target_path": "/conditions/viscal/s5_viscal_sd",
             "source_path": "viscal.nc:S5_VISCAL_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26298,7 +26298,7 @@
             "short_name": "s5_viscal_means",
             "target_path": "/conditions/viscal/s5_viscal_means",
             "source_path": "viscal.nc:S5_VISCAL_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26316,7 +26316,7 @@
             "short_name": "s5_slopes",
             "target_path": "/conditions/viscal/s5_slopes",
             "source_path": "viscal.nc:S5_slopes",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26334,7 +26334,7 @@
             "short_name": "s5_solar_irradiances",
             "target_path": "/conditions/viscal/s5_solar_irradiances",
             "source_path": "viscal.nc:S5_solar_irradiances",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26352,7 +26352,7 @@
             "short_name": "s6_bb1_sd",
             "target_path": "/conditions/viscal/s6_bb1_sd",
             "source_path": "viscal.nc:S6_BB1_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26373,7 +26373,7 @@
             "short_name": "s6_bb1_means",
             "target_path": "/conditions/viscal/s6_bb1_means",
             "source_path": "viscal.nc:S6_BB1_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26394,7 +26394,7 @@
             "short_name": "s6_viscal_sd",
             "target_path": "/conditions/viscal/s6_viscal_sd",
             "source_path": "viscal.nc:S6_VISCAL_SD",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26415,7 +26415,7 @@
             "short_name": "s6_viscal_means",
             "target_path": "/conditions/viscal/s6_viscal_means",
             "source_path": "viscal.nc:S6_VISCAL_means",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26433,7 +26433,7 @@
             "short_name": "s6_slopes",
             "target_path": "/conditions/viscal/s6_slopes",
             "source_path": "viscal.nc:S6_slopes",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",
@@ -26451,7 +26451,7 @@
             "short_name": "s6_solar_irradiances",
             "target_path": "/conditions/viscal/s6_solar_irradiances",
             "source_path": "viscal.nc:S6_solar_irradiances",
-            "accessor_id": "netcdf-netCDF4py",
+            "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
                     "swir_detectors",

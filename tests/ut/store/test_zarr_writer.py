@@ -19,15 +19,15 @@ from typing import Any
 import pytest
 
 from eopf.common.file_utils import AnyPath
-from eopf.store.xarray_zarr_reader import EOXarrayDataTreeZarrReader
-from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
+from eopf.store.zarr_reader import EODataTreeZarrReader
+from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 
 @pytest.mark.unit
 def test_zarr_write(OUTPUT_DIR, fake_quality_datatree):
     output_file = Path(OUTPUT_DIR) / "olci_zarr_test_output.zarr"
 
-    EOXarrayDataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file)
+    EODataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file)
 
 
 @pytest.mark.unit
@@ -36,7 +36,7 @@ def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s
     protocol, base_path = s3_output_test_data
     output_file = f"{protocol}://{base_path}/{str(uuid.uuid4())}/olci_zarr_test_output.zarr"
 
-    EOXarrayDataTreeZarrWriter().write(
+    EODataTreeZarrWriter().write(
         dtree=fake_quality_datatree,
         filename_or_obj=output_file,
         storage_options=s3_output_config_real,
@@ -69,7 +69,7 @@ def test_write_real_s3(
         in_path = f"{in_protocol}://{in_base_path}/olci_zarr_test.zarr"
         assert AnyPath(in_path, **s3_config_real).exists()
 
-        eop = EOXarrayDataTreeZarrReader().open_datatree(
+        eop = EODataTreeZarrReader().open_datatree(
             in_path,
             storage_options=s3_config_real,
         )
@@ -77,7 +77,7 @@ def test_write_real_s3(
         out_path.mkdir(exist_ok=True)
         out_filename = f"{w_path}/olci_zarr_test_cpy.zarr"
 
-        EOXarrayDataTreeZarrWriter().write(
+        EODataTreeZarrWriter().write(
             eop,
             out_filename,
             storage_options=s3_output_config_real,

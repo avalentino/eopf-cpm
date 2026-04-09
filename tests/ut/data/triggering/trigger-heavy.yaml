@@ -44,7 +44,7 @@ io:
     - id: output
       path: output.zarr
       type: filename
-      engine: zarr
+      engine: cpm_zarr
       writer_params:
         mode: "w"
         compute: false
@@ -52,7 +52,7 @@ io:
     - id: outputs
       path: "./finals/"
       type: folder
-      engine: zarr
+      engine: cpm_zarr
       writer_params:
         default_codec: !ZarrCompressor
           cname: "zstd"

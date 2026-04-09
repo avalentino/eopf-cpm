@@ -39,8 +39,8 @@ from eopf.store.abstract import EOWriter
 from eopf.store.writer_registry import EOWriterRegistry
 
 
-@EOWriterRegistry.register("zarr")
-class EOXarrayDataTreeZarrWriter(EOWriter):
+@EOWriterRegistry.register("cpm_zarr")
+class EODataTreeZarrWriter(EOWriter):
     """
     Xarray datatree to_zarr wrapper to provide default parameters value
     """

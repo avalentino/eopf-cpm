@@ -20,7 +20,7 @@ transformers utility functions
 """
 
 from copy import copy
-from typing import Any, Callable, Dict, List, Mapping, Tuple, Union, cast
+from typing import Any, Callable, Dict, Hashable, List, Mapping, Tuple, Union, cast
 from warnings import warn
 
 import dask.array as da
@@ -42,21 +42,21 @@ from eopf.common.constants import (
     XARRAY_FILL_VALUE,
 )
 
-
 # ---------------------------------------------------------------------------
 # Type change
 # ---------------------------------------------------------------------------
 
 
-def transformation_astype(da_in: Union[DataArray | Dataset], parameter: str) -> Union[DataArray | Dataset]:
-    """Apply a specific dtype to a scaled variable
+def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> Union[DataArray, Dataset]:
+    """Apply a specific dtype to a variable.
 
     Parameters
     ----------
-    da_in: DataArray
+    da_in: DataArray | Dataset
+        Input object.
 
     parameter: str
-        A string representation of numpy dtype
+        A string representation of numpy dtype.
     """
     if not isinstance(da_in, DataArray):
         return da_in
@@ -66,18 +66,32 @@ def transformation_astype(da_in: Union[DataArray | Dataset], parameter: str) -> 
     except KeyError as e:
         raise KeyError("Unknown dtype") from e
 
-    if np.issubdtype(parameter, np.datetime64):
-        # xarray by default converts to times to nanosecods, see issue below
-        # https://github.com/pydata/xarray/issues/4427, 15.02.25
+    if np.issubdtype(target_dtype, np.datetime64):
+        # xarray by default converts times to nanoseconds, see:
+        # https://github.com/pydata/xarray/issues/4427
         xds = decode_cf(Dataset({"time": (da_in.dims, da_in.data, da_in.attrs)}))
-        # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
-        # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
+
+        # xarray does not like datetime units passed as plain attrs, so keep
+        # the decoded variable and only update attrs.
         out = xds["time"]
         new_attrs = dict(out.attrs)
         new_attrs[DTYPE] = "<M8[ns]"
-        return out.assign_attrs(new_attrs)
 
-    return da_in.astype(target_dtype).assign_attrs({**da_in.attrs, DTYPE: parameter})
+        return DataArray(
+            data=out.data,
+            dims=out.dims,
+            attrs=new_attrs,
+            name=out.name,
+        )
+
+    new_attrs = {**da_in.attrs, DTYPE: parameter}
+
+    return DataArray(
+        data=da_in.data.astype(target_dtype),
+        dims=da_in.dims,
+        attrs=new_attrs,
+        name=da_in.name,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -145,7 +159,12 @@ def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Uni
 
 def transformation_dimensions(da_in: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
     """
-    Replace the DataArray's dimension names, supporting both reordering and renaming.
+    Replace DataArray dimension names positionally, supporting duplicate input dims.
+
+    Examples
+    --------
+    ("bands", "bands") -> ("bands", "bands2")
+    ("y", "x") -> ("x", "y")
     """
     if not isinstance(da_in, DataArray):
         return da_in
@@ -153,23 +172,37 @@ def transformation_dimensions(da_in: Union[DataArray | Dataset], parameter: Any)
     if isinstance(parameter, str):
         parameter = parameter.split()
     new_dims = tuple(parameter)
-    old_dims = da_in.dims
+    old_dims = tuple(da_in.dims)
+
     if len(old_dims) != len(new_dims):
         raise ValueError(f"Cannot reassign dims: {old_dims} -> {new_dims}")
-    # ---- 1. Reorder dims if needed ----
-    # Build mapping: {"old_dim": "new_dim"} but only for reordering
-    reorder_map = dict(zip(old_dims, new_dims))
-    # swap_dims REORDERS dims, does not rename
-    if old_dims != new_dims:
-        da_tmp = da_in.swap_dims(reorder_map)
-    else:
-        da_tmp = da_in
-    # ---- 2. Rename dims (final names) ----
-    # swap_dims may leave the same names as before; now rename to desired names
-    final_dims = da_tmp.dims  # dims after reordering
-    rename_map = {final_dims[i]: new_dims[i] for i in range(len(new_dims))}
-    da_out = da_tmp.rename(rename_map)
-    return da_out
+
+    if old_dims == new_dims:
+        return da_in
+
+    can_use_swap_dims = _can_swap_dims(da_in, new_dims, old_dims)
+
+    if can_use_swap_dims:
+        swap_map = {old_dim: new_dim for old_dim, new_dim in zip(old_dims, new_dims) if old_dim != new_dim}
+        return da_in.swap_dims(swap_map)
+
+    return DataArray(
+        data=da_in.data,
+        dims=new_dims,
+        attrs=da_in.attrs,
+        name=da_in.name,
+    )
+
+
+def _can_swap_dims(da_in: DataArray, new_dims: tuple[Any], old_dims: tuple[Hashable, ...]) -> bool:
+    # swap_dims is only meaningful if source dims are unique
+    # and targets are existing coordinate names
+    can_use_swap_dims = (
+        len(set(old_dims)) == len(old_dims)
+        and len(set(new_dims)) == len(new_dims)
+        and all((new_dim == old_dim) or (new_dim in da_in.coords) for old_dim, new_dim in zip(old_dims, new_dims))
+    )
+    return can_use_swap_dims
 
 
 # ---------------------------------------------------------------------------

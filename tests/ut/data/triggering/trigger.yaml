@@ -69,28 +69,28 @@ io:
       reader_params: { }
     - id: burst_1796
       path: 1796.zarr
-      engine: zarr
+      engine: cpm_zarr
       reader_params: { }
     - id: burst_1586
       path: 1586.zarr
-      engine: zarr
+      engine: cpm_zarr
       reader_params: { }
     - id: burst_1155
       path: 1155.zarr
-      engine: zarr
+      engine: cpm_zarr
       reader_params: { }
   output_products:
     - id: output
       path: output.zarr
       type: filename
-      engine: zarr
+      engine: cpm_zarr
       writer_params:
         mode: "w"
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
       type: folder
-      engine: zarr
+      engine: cpm_zarr
       writer_params:
         mode: "w"
   adfs:

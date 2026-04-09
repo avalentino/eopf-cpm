@@ -53,7 +53,7 @@ from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.exceptions import (
     MissingConfigurationParameterError,
     XmlManifestNetCDFError,
@@ -110,7 +110,7 @@ class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -176,7 +176,7 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
@@ -314,7 +314,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode)
@@ -741,7 +741,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -875,7 +875,7 @@ class XMLManifestAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the xml file and apply the mapping to get the attribute dict

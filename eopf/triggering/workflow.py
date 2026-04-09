@@ -818,7 +818,7 @@ class EOProcessorWorkFlow:
                 reopen_params=None,
                 id=output_payload_id,
                 path_type=PathType.Folder,
-                engine="zarr",
+                engine="cpm_zarr",
                 path=xarray_path,
                 apply_eoqc=False,
             )

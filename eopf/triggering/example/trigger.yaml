@@ -165,7 +165,7 @@ io:
       # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
       type: filename
       # The store type to use, mandatory for folder output
-      engine: zarr
+      engine: cpm_zarr
       # Any access parameters
       writer_params:
         # Setting it to null disable compression
@@ -182,7 +182,7 @@ io:
       path: "./finals/"
       type: folder
       # Engine is mandatory for folder
-      engine: zarr
+      engine: cpm_zarr
       writer_params:
         default_codec: !ZarrCompressor
           cname: "zstd"

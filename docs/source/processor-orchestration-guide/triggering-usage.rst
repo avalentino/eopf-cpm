@@ -96,7 +96,6 @@ The payload data is a yaml file that follows the below pattern, the following ya
       ids:
       - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
       folder: ./breakpoints # define the breakpoint folder
-      breakpoint_params:
       breakpoints_params:
         # storage options directly in the payload ( not recommended, better use s3_secret_alias )
         storage_options:
@@ -204,7 +203,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       - id: outputs_l1c
         path: "./finals_l1c/"
         type: folder
-        engine: zarr
+        engine: cpm_zarr
         writer_params:
             mode: "w"
     # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
@@ -315,7 +314,7 @@ breakpoints:
 
     * **"all"**: bool, activate all breakpoints, default to False
     * **"folder"**: folder to put the breakpoints
-    * **"store_params"**: S3 options
+    * **"breakpoints_params"**: S3 options
     * **"ids"**: list of activated breakpoint ids
 
 
@@ -343,23 +342,20 @@ I/O:
         - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
         - **"path"**: uri or path (relative to the runner) to the product (e.g. ``data/S3A_OL_1_EFR____NT_002.SEN3``)
         - **"type"** : (optional, default to filename) "filename" for a single product output. "folder" to list multiple products and regex to apply a regex
-        - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-        - **"store_params"** : parameters of the store, see the "store_params" section. Must include "regex" if the type is set to regex. Can also contain "multiplicity" for regex
+        - **"reader_params"** : parameters of the reader, see the ".*_params" section.
 
 
     * **"output_products"**: dictionary used to identify output products to use :
         - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
         - **"path"**: uri or path (relative to the runner) to the product (e.g. ``data/S3A_OL_1_EFR____NT_002.SEN3``)
-        - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-        - **"store_params"** : parameters of the store, see the "store_params" section
+        - **"writer_params"** : parameters of the writer, see the ".*_params" section
         - **"type"** : (optional, default to filename). "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each product. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
-        - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE or UPDATE are supported
         - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 
     * **"adfs"** : dictionary to identify the adfs to use
         - **"id"**: name to give to the ADF
         - **"path"**: uri or path (relative to the runner) to the ADF (e.g. ``data/DEM.zarr``)
-        - **"store_params"** : parameters of the store, see the "store_params" section
+        - **"adf_params"** : parameters of the adf, see the ".*_params" section
 
 
 dask_context

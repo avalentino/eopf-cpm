@@ -29,16 +29,16 @@ from eopf.common.constants import EOCONTAINER_CATEGORY, SHORT_NAME, ZARR_EOV_ATT
 from eopf.common.functions_utils import change_working_dir
 from eopf.product.conveniences import init_datatree
 from eopf.store.abstract import EOReader
-from eopf.store.xarray_zarr_reader import EOXarrayDataTreeZarrReader
-from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
+from eopf.store.zarr_reader import EODataTreeZarrReader
+from eopf.store.zarr_writer import EODataTreeZarrWriter
 from tests.conftest import TEST_DATA_PATH
-from tests.utils import assert_contain
+from tests.test_utils import assert_contain
 
 
 @pytest.mark.unit
 def test_zarr_read():
     input_file = Path(TEST_DATA_PATH) / "olci_zarr_test.zarr"
-    dtree = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=input_file)
+    dtree = EODataTreeZarrReader().open_datatree(filename_or_obj=input_file)
     assert dtree
 
 
@@ -46,7 +46,7 @@ def test_zarr_read():
 @pytest.mark.real_s3
 def test_zarr_read_s3(s3_test_data, s3_config_real):
     input_file = f"{s3_test_data[0]}://{s3_test_data[1]}/olci_zarr_test.zarr"
-    dtree = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=input_file, storage_options=s3_config_real)
+    dtree = EODataTreeZarrReader().open_datatree(filename_or_obj=input_file, storage_options=s3_config_real)
     assert dtree
     print(dtree)
     dtree.load()
@@ -63,11 +63,11 @@ def test_zarr_read_s3(s3_test_data, s3_config_real):
     "store, raw_path",
     [
         (
-            EOXarrayDataTreeZarrReader,
+                EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr.zip",
         ),
         (
-            EOXarrayDataTreeZarrReader,
+                EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr",
         ),
         # (
@@ -234,13 +234,13 @@ def zarr_container_written_on_disk(setup_and_cleanup_files, OUTPUT_DIR: str):
     container["subcont"] = sub_container
     file_name = f"{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
     print(f"writing container {file_name}")
-    EOXarrayDataTreeZarrWriter().write(container, file_name)
+    EODataTreeZarrWriter().write(container, file_name)
     return f"file://{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
 
 
 @pytest.mark.unit
 def test_load_product_from_zarr(dask_context, zarr_product_written_on_disk: str):
-    product = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=zarr_product_written_on_disk)
+    product = EODataTreeZarrReader().open_datatree(filename_or_obj=zarr_product_written_on_disk)
     validate_zarr_product_load(product)
 
 
@@ -248,21 +248,21 @@ def test_load_product_from_zarr(dask_context, zarr_product_written_on_disk: str)
 def test_load_product_from_relative(dask_context, OUTPUT_DIR, zarr_product_written_on_disk: str):
     with change_working_dir(OUTPUT_DIR):
         print(os.getcwd())
-        product = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj="./" + _FILES["zarr"])
+        product = EODataTreeZarrReader().open_datatree(filename_or_obj="./" + _FILES["zarr"])
         print(repr(product))
         validate_zarr_product_load(product)
 
 
 @pytest.mark.unit
 def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_product_written_on_disk: str):
-    product = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=zarr_product_written_on_disk)
+    product = EODataTreeZarrReader().open_datatree(filename_or_obj=zarr_product_written_on_disk)
     validate_zarr_product_load(product)
 
 
 @pytest.mark.unit
 def test_load_container_from_zarr(zarr_container_written_on_disk: str):
     print(f"store: {zarr_container_written_on_disk}")
-    container = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=zarr_container_written_on_disk)
+    container = EODataTreeZarrReader().open_datatree(filename_or_obj=zarr_container_written_on_disk)
     print(f"zarr_container {zarr_container_written_on_disk}")
     assert len(container) == 2
     for x in container:
@@ -277,7 +277,7 @@ def test_load_container_from_zarr_2(
 ):
     zarr_container_path = Path(OUTPUT_DIR) / _FILES["zarrcontainer"]
     print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
-    container = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=zarr_container_path)
+    container = EODataTreeZarrReader().open_datatree(filename_or_obj=zarr_container_path)
     print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
     assert len(container) == 2
     for x in container.keys():
@@ -290,7 +290,7 @@ def test_load_container_from_zarr_2(
     "store, raw_path",
     [
         (
-            EOXarrayDataTreeZarrReader,
+                EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/test_zarr_container.zarr",
         ),
     ],

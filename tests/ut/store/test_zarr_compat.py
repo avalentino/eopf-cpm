@@ -22,8 +22,8 @@ import zarr
 from numpy import arange
 from xarray import DataArray, DataTree
 
-from eopf.store.xarray_zarr_reader import EOXarrayDataTreeZarrReader
-from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
+from eopf.store.zarr_reader import EODataTreeZarrReader
+from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 
 @pytest.mark.unit
@@ -38,16 +38,16 @@ def test_datetime64_encoding():
     data = da.from_array(arange(1000).astype("datetime64[ns]"), chunks=100)
     reference_eov = DataArray(data=data, dims="x")
     eo_data["measurements/time"] = reference_eov
-    EOXarrayDataTreeZarrWriter().write(dtree=eo_data, filename_or_obj=filename)
+    EODataTreeZarrWriter().write(dtree=eo_data, filename_or_obj=filename)
 
     # test by loading the DataTree
 
-    st = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=filename)
+    st = EODataTreeZarrReader().open_datatree(filename_or_obj=filename)
     eo_product = st.load()
     assert eo_product.measurements.time.data.dtype == reference_eov.data.dtype
 
     # test by retrieving the individual variable
-    st2 = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=filename)
+    st2 = EODataTreeZarrReader().open_datatree(filename_or_obj=filename)
     eov_from_zarr = st2.load()["measurements/time"]
     assert eov_from_zarr.data.dtype == reference_eov.data.dtype
 
@@ -79,7 +79,7 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR):
     product.cpm.short_names = ref_short_names
 
     out_name = "test_write_custom_product.zarr"
-    EOXarrayDataTreeZarrWriter().write(product, os.path.join(OUTPUT_DIR, out_name))
+    EODataTreeZarrWriter().write(product, os.path.join(OUTPUT_DIR, out_name))
 
     ds = zarr.open(os.path.join(OUTPUT_DIR, out_name))
     # TODO update short_names test after short name refactor
@@ -94,5 +94,5 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR):
     assert isinstance(ds["measurements"]["group1"]["variable_a"], zarr.Array)
     assert isinstance(ds["measurements"]["group1"]["group2"]["variable_b"], zarr.Array)
     assert isinstance(ds["measurements"]["group1"]["group2"]["variable_c"], zarr.Array)
-    newt = EOXarrayDataTreeZarrReader().open_datatree(filename_or_obj=os.path.join(OUTPUT_DIR, out_name))
+    newt = EODataTreeZarrReader().open_datatree(filename_or_obj=os.path.join(OUTPUT_DIR, out_name))
     assert newt

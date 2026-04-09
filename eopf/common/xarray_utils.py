@@ -19,16 +19,19 @@ datatree utils
 
 """
 
+import json
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Hashable, Literal, Mapping, Union
+from typing import Any, Hashable, Literal, Mapping, Optional, Sequence, Union
 
+import numpy as np
 from numcodecs import Blosc
-from xarray import DataArray, DataTree
+from xarray import DataArray, Dataset, DataTree
 from xarray.backends.zarr import ZarrFormat
 
 from eopf import EOConfiguration
 from eopf.common.file_utils import resolve_storage_options_from_eoconfiguration
+from eopf.common.json_utils import decode_all_attrs
 from eopf.common.type_utils import (
     BloscCnameLiteral,
     get_blosc_codec,
@@ -53,6 +56,63 @@ def is_None_Array(ar: DataArray) -> bool:
 
 def is_attrs_only(da: DataArray) -> bool:
     return da.equals(DataArray(attrs=da.attrs))
+
+
+def split_key_to_group_var(key: str) -> tuple[Optional[str], str]:
+    """
+    Split accessor path into xarray group path and variable name.
+
+    Examples
+    --------
+    "" -> (None, "")
+    "/" -> (None, "")
+    "var" -> (None, "var")
+    "/group/var" -> ("/group", "var")
+    "group/sub/var" -> ("/group/sub", "var")
+    """
+    normalized = key.strip()
+
+    if normalized in ("", "/"):
+        return None, ""
+
+    normalized = normalized.strip("/")
+
+    if "/" not in normalized:
+        return None, normalized
+
+    group_path, var_name = normalized.rsplit("/", 1)
+    return f"/{group_path}", var_name
+
+
+def decode_dataset_attrs(ds: Dataset) -> Dataset:
+    """
+    Decode dataset attrs
+    """
+    ds.attrs = decode_all_attrs(dict(ds.attrs))
+    for var_name in ds.variables:
+        ds[var_name].attrs = decode_all_attrs(dict(ds[var_name].attrs))
+    return ds
+
+
+def scalarize_dataarray_value(da: DataArray) -> Any:
+    """
+    Extract a representative scalar value from a DataArray.
+
+    Rules:
+    - 0-D array -> scalar
+    - non-empty array -> first value
+    - masked/NaN values are preserved as-is
+    """
+    data = da.values
+
+    if np.ndim(data) == 0:
+        return data.item() if hasattr(data, "item") else data
+
+    if da.size == 0:
+        return None
+
+    first = data.reshape(-1)[0]
+    return first.item() if hasattr(first, "item") else first
 
 
 ZARR_XARRAY_ALLOWED_MODES: tuple[str, ...] = (
@@ -360,3 +420,277 @@ def get_xarray_zarr_read_kwargs(*, filename_or_obj: str | Path | Any, **kwargs: 
         used_read_kwargs["storage_options"] = resolved_sto_opts
 
     return used_read_kwargs
+
+
+# --------------------------------------
+# ----- NETCDF specific section --------
+# --------------------------------------
+
+
+def _is_primitive_attr(value: Any) -> bool:
+    """
+    Check if a value is directly NetCDF-compatible.
+
+    NetCDF attributes support:
+    - strings
+    - bytes
+    - numeric scalars
+    - numpy arrays
+
+    Parameters
+    ----------
+    value : Any
+        Attribute value
+
+    Returns
+    -------
+    bool
+        True if value can be stored as-is in NetCDF
+    """
+    return isinstance(value, (str, bytes, int, float, np.number, np.ndarray))
+
+
+def _is_primitive_sequence(value: Any) -> bool:
+    """
+    Check if a sequence contains only primitive values.
+
+    This allows safe conversion to list for NetCDF storage.
+
+    Parameters
+    ----------
+    value : Any
+
+    Returns
+    -------
+    bool
+    """
+    return (
+        isinstance(value, Sequence)
+        and not isinstance(value, (str, bytes, bytearray))
+        and all(isinstance(v, (str, int, float, bool, np.number)) for v in value)
+    )
+
+
+def _sanitize_attr_for_netcdf(value: Any) -> Any:
+    """
+    Convert a Python object into a NetCDF-compatible attribute value.
+
+    Strategy
+    --------
+    - Keep primitive values unchanged
+    - Convert bool -> int (NetCDF compatibility)
+    - Convert simple sequences -> list
+    - Serialize complex structures (dict, nested sequences) to JSON
+    - Fallback to string representation
+
+    Parameters
+    ----------
+    value : Any
+        Input attribute value
+
+    Returns
+    -------
+    Any
+        NetCDF-compatible value
+    """
+    # NetCDF has no native boolean type → convert to int
+    if isinstance(value, bool):
+        return int(value)
+
+    # Already safe
+    if _is_primitive_attr(value):
+        return value
+
+    # Simple list/tuple of primitives → keep structure
+    if _is_primitive_sequence(value):
+        return [int(v) if isinstance(v, bool) else v for v in value]
+
+    # Mapping (dict, nested dict) → JSON string
+    if isinstance(value, Mapping):
+        return json.dumps(value, sort_keys=True)
+
+    # Non-primitive sequence → JSON string
+    if isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray)):
+        return json.dumps(value, sort_keys=True)
+
+    # None is not supported → stringify
+    if value is None:
+        return "None"
+
+    # Last fallback: string representation
+    return str(value)
+
+
+def _sanitize_attrs_mapping(attrs: Mapping[Hashable, Any]) -> Mapping[Hashable, Any]:
+    """
+    Apply NetCDF sanitization to a full attribute mapping.
+
+    Parameters
+    ----------
+    attrs : Mapping[Hashable, Any]
+
+    Returns
+    -------
+    Mapping[Hashable, Any]
+        Sanitized attributes
+    """
+    return {key: _sanitize_attr_for_netcdf(value) for key, value in attrs.items()}
+
+
+def sanitize_datatree_attrs_for_netcdf(tree: DataTree) -> DataTree:
+    """
+    Create a NetCDF-compatible copy of a DataTree by sanitizing all attributes.
+
+    This function ensures that all attributes:
+    - are compatible with NetCDF constraints
+    - preserve structured metadata via JSON serialization when needed
+
+    Important
+    ---------
+    - The input DataTree is NOT modified
+    - A deepcopy is performed to preserve original metadata for other exports (e.g. Zarr)
+
+    Parameters
+    ----------
+    tree : DataTree
+        Input DataTree with potentially non-NetCDF-compatible attributes
+
+    Returns
+    -------
+    DataTree
+        A copy of the input tree with sanitized attributes
+    """
+    tree_out = deepcopy(tree)
+
+    # Traverse all nodes in the tree
+    for node in tree_out.subtree:
+        # Sanitize node-level attributes
+        node.attrs = _sanitize_attrs_mapping(dict(node.attrs))
+
+        if node.ds is not None:
+            # Sanitize dataset-level attributes
+            node.ds.attrs = _sanitize_attrs_mapping(dict(node.ds.attrs))
+
+            # Sanitize each variable (data + coordinates)
+            for var_name in node.ds.variables:
+                node.ds[var_name].attrs = _sanitize_attrs_mapping(dict(node.ds[var_name].attrs))
+
+    return tree_out
+
+
+def _maybe_deserialize_json(value: str) -> Any:
+    """
+    Try to interpret a string as JSON.
+
+    Returns original string if parsing fails.
+    """
+    if not isinstance(value, str):
+        return value
+
+    value = value.strip()
+
+    # Fast check to avoid useless json.loads
+    if not value or value[0] not in '{["':
+        return value
+
+    try:
+        return json.loads(value)
+    except Exception:
+        return value
+
+
+def _restore_attr_from_netcdf(value: Any) -> Any:
+    """
+    Attempt to reconstruct original Python object from NetCDF attribute.
+
+    Notes
+    -----
+    This is heuristic and not perfectly reversible.
+    """
+
+    # Handle explicit None encoding
+    if value == "None":
+        return None
+
+    # Try JSON decoding for strings
+    if isinstance(value, str):
+        return _maybe_deserialize_json(value)
+
+    # numpy scalars → python scalars
+    if isinstance(value, np.generic):
+        return value.item()
+
+    # arrays → keep as-is
+    if isinstance(value, np.ndarray):
+        return value
+
+    # sequences → recurse
+    if isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray)):
+        return [_restore_attr_from_netcdf(v) for v in value]
+
+    if isinstance(value, int):
+        # optional heuristic: only convert 0/1
+        if value in (0, 1):
+            return bool(value)
+
+    # fallback
+    return value
+
+
+def _normalize_attr(value: Any) -> Any:
+    if isinstance(value, bool):
+        return int(value)
+
+    if isinstance(value, tuple):
+        return list(value)
+
+    if isinstance(value, list):
+        return [_normalize_attr(v) for v in value]
+
+    if isinstance(value, dict):
+        return {k: _normalize_attr(v) for k, v in value.items()}
+
+    return value
+
+
+def _restore_attrs_mapping(attrs: dict[str, Any]) -> dict[str, Any]:
+    """
+    Restore a full attribute mapping from NetCDF.
+    """
+    return {k: _restore_attr_from_netcdf(v) for k, v in attrs.items()}
+
+
+def restore_datatree_attrs_from_netcdf(tree: DataTree) -> DataTree:
+    """
+    Best-effort restore of structured attributes from a NetCDF-loaded DataTree.
+
+    This reverses (best-effort) the sanitization done before NetCDF export.
+
+    Important
+    ---------
+    - Not perfectly reversible (bool vs int ambiguity)
+    - JSON strings are automatically decoded
+
+    Parameters
+    ----------
+    tree : DataTree
+
+    Returns
+    -------
+    DataTree
+        New DataTree with restored attributes
+    """
+    tree_out = deepcopy(tree)
+
+    for node in tree_out.subtree:
+        node.attrs = {k: _normalize_attr(_restore_attr_from_netcdf(v)) for k, v in node.attrs.items()}
+
+        if node.ds is not None:
+            node.ds.attrs = {k: _normalize_attr(_restore_attr_from_netcdf(v)) for k, v in node.ds.attrs.items()}
+
+            for var_name in node.ds.variables:
+                node.ds[var_name].attrs = {
+                    k: _normalize_attr(_restore_attr_from_netcdf(v)) for k, v in node.ds[var_name].attrs.items()
+                }
+
+    return tree_out

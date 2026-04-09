@@ -67,7 +67,7 @@ __all__ = [
     "Job",
     "ImmediateJob",
 ]
-Chunk = Union[
+ChunkType = Union[
     None,
     int,
     Literal["auto"],

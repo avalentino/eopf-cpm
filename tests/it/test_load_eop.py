@@ -111,7 +111,7 @@ def save_eop_to_zarr(
     # Save to ZARR
     zarr_name = f"{product_type}_test_product_{eop.name}.zarr"
     zarr_product = ZARR_TMP_DIR / zarr_name
-    write_datatree(eop, zarr_product,engine="zarr")
+    write_datatree(eop, zarr_product,engine="cpm_zarr")
     return zarr_product
 
 
@@ -258,7 +258,7 @@ def test_SAFE_load_to_eop_to_zarr(
     assert zarr_product.exists(), "Conversion output was not written"
 
     # Test ZARR product loading into EOProduct
-    z_eoProduct = open_datatree(zarr_product, mask_and_scale=False,engine="zarr")
+    z_eoProduct = open_datatree(zarr_product, mask_and_scale=False,engine="cpm_zarr")
 
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct

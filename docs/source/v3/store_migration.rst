@@ -12,9 +12,9 @@ EOZarrStore or EOSafeStore.
 
 This also means that you are no longer tied to CPM Reader/Writer and you can use directly Xarray.
 
-For the `zarr` format we mostly provide default parameters values such as encoding and chunk but using directly Xarray is still valid.
+For the `zarr` format we mostly provide default parameters values such as encoding and chunk but using directly Xarray is still valid. The cpm engine name is `cpm_zarr` both for open_datatree and write_datatree/cpm.to_zarr.
 
-For `Safe` of course you will need our EODataTreeSafeReader but it is automatically chosen by eopf.open_datatree when the path represent a SAFE product.
+For `Safe` of course you will need our EODataTreeSafeReader but it is automatically chosen by eopf.open_datatree when the path represent a SAFE product. The engine name for open_datatree is `safe`. No writer is yet available
 
 
 What changed in MappingFactory
@@ -156,7 +156,7 @@ if the engine is not available in CPM EOReaderRegistry it will fall back to Xarr
    from eopf import write_datatree
 
    output_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
-   write_datatree(new_eoproduct,output_dir,engine="zarr")
+   write_datatree(new_eoproduct,output_dir,engine="cpm_zarr")
 
 You can list the available CPM writing engines:
 

@@ -19,9 +19,9 @@ import platform
 import shutil
 from pathlib import Path
 
-import kerchunk
 import pytest
 import zarr
+from kerchunk import hdf
 
 from eopf.common.file_utils import (
     AnyPath,
@@ -768,7 +768,7 @@ def test_any_path_reference(embedbed_test_data_folder_str):
     full_path = osp.join(embedbed_test_data_folder_str, "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
     first_obj = AnyPath(full_path)
     with first_obj.open() as nc_file:
-        zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(nc_file, first_obj.path).translate()
+        zarr_compatible_data = hdf.SingleHdf5ToZarr(nc_file, first_obj.path).translate()
 
     path_obj = AnyPath("reference://", parent=first_obj, fo=zarr_compatible_data)
     assert path_obj.protocol == "reference"

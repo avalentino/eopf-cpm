@@ -187,17 +187,17 @@
   "S01SIWOCN": {
     "zarr_size": 6291185,
     "nb_files": 369,
-    "conversion_time": 0
+    "conversion_time": 25
   },
   "S01SEWOCN": {
     "zarr_size": 9245113,
     "nb_files": 381,
-    "conversion_time": 0
+    "conversion_time": 25
   },
   "S01SSMOCN": {
     "zarr_size": 12086370,
     "nb_files": 381,
-    "conversion_time": 0
+    "conversion_time": 10
   },
   "S01SSMRAW": {
     "zarr_size": 0,
@@ -207,7 +207,7 @@
   "S01SWVOCN": {
     "zarr_size": 53651531,
     "nb_files": 14650,
-    "conversion_time": 0
+    "conversion_time": 180
   },
   "S01SWVRAW": {
     "zarr_size": 179394625,

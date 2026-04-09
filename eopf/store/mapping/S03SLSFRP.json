@@ -530,7 +530,7 @@
             }
         },
         {
-            "target_path": "/conditions/auxiliary/elevation_fnadir",
+            "target_path": "/conditions/auxiliary/fnadir/elevation",
             "source_path": "geodetic_fn.nc:elevation_fn",
             "accessor_id": "netcdf",
             "transform": {
@@ -628,7 +628,7 @@
             }
         },
         {
-            "target_path": "/conditions/auxiliary/elevation_inadir",
+            "target_path": "/conditions/auxiliary/inadir/elevation",
             "source_path": "geodetic_in.nc:elevation_in",
             "accessor_id": "netcdf",
             "transform": {

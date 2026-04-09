@@ -75,7 +75,7 @@ io:
     - id: outputs
       path: "./finals/"
       type: folder
-      engine: zarr
+      engine: cpm_zarr
   adfs:
     - id: DEM
       path: DEM.zarr

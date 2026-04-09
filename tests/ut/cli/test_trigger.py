@@ -500,7 +500,7 @@ def test_web_services_cli(monkeypatch):
                     {
                         "id": "output",
                         "path": "output.zarr",
-                        "engine": "zarr",
+                        "engine": "cpm_zarr",
                         "store_params": {},
                     },
                 ],
@@ -528,7 +528,7 @@ def test_web_services_cli(monkeypatch):
                     {
                         "id": "output",
                         "path": "output.zarr",
-                        "engine": "zarr",
+                        "engine": "cpm_zarr",
                         "store_params": {},
                     },
                 ],
@@ -562,7 +562,7 @@ def test_web_services_cli(monkeypatch):
                     },
                 ],
                 "output_products": [
-                    {"id": "output", "path": "output.zarr", "engine": "zarr"},
+                    {"id": "output", "path": "output.zarr", "engine": "cpm_zarr"},
                 ],
             },
         },
@@ -642,7 +642,7 @@ def test_extract_payload(trigger_class, payload):
                         },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "engine": "zarr"},
+                        {"id": "output", "path": "output.zarr", "engine": "cpm_zarr"},
                     ],
                 },
             },
@@ -667,7 +667,7 @@ def test_extract_payload(trigger_class, payload):
                         },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "engine": "zarr"},
+                        {"id": "output", "path": "output.zarr", "engine": "cpm_zarr"},
                     ],
                 },
             },
@@ -692,7 +692,7 @@ def test_extract_payload(trigger_class, payload):
                         },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "engine": "zarr"},
+                        {"id": "output", "path": "output.zarr", "engine": "cpm_zarr"},
                     ],
                 },
             },
@@ -718,7 +718,7 @@ def test_extract_payload(trigger_class, payload):
                         },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "engine": "zarr"},
+                        {"id": "output", "path": "output.zarr", "engine": "cpm_zarr"},
                     ],
                 },
             },
@@ -744,7 +744,7 @@ def test_extract_payload(trigger_class, payload):
                         },
                     ],
                     "output_products": [
-                        {"id": "output", "path": "output.zarr", "engine": "zarr"},
+                        {"id": "output", "path": "output.zarr", "engine": "cpm_zarr"},
                     ],
                 },
             },

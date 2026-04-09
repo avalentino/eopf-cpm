@@ -58,7 +58,7 @@ from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_product_id
-from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter
+from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 # CPM imports
 
@@ -154,7 +154,7 @@ class CPMProductAccessor:
         default_codec
         kwargs
         """
-        return EOXarrayDataTreeZarrWriter().write(
+        return EODataTreeZarrWriter().write(
             filename_or_obj=filename_or_obj,
             dtree=self.tree,
             zarr_format=zarr_format,

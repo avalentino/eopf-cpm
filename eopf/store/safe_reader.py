@@ -591,7 +591,7 @@ class EODataTreeSafeReader(EOReader):
                         eo_obj_description[k] = eo_obj_attrs[legacy_attribute_name]
                     else:
                         raise StoreLoadFailure(
-                            f"{file_path}:{var_path}: Legacy attribute {legacy_attribute_name} can not be found!",
+                            f"{file_path}:{var_path}: Legacy attribute {legacy_attribute_name} can not be found in {eo_obj_attrs}!",
                         )
                 else:
                     pass
@@ -758,7 +758,11 @@ class EODataTreeSafeReader(EOReader):
             if len(eo_obj.coords) > 0:
                 # we should drop all coordinates, however as reported
                 # in issue 555 drop does not really drop legacy coords
-                eo_obj = DataArray(data=eo_obj.data)
+                eo_obj = DataArray(
+                    data=eo_obj.data,
+                    attrs=eo_obj.attrs,
+                    dims=eo_obj.dims,
+                )
         self._accessors_data_cache[data_key] = eo_obj
 
         # remove attrs from accessor not retrieving attrs data

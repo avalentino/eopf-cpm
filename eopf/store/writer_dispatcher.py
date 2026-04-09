@@ -25,8 +25,9 @@ from typing import Any, Optional
 from xarray import DataTree
 
 from eopf.exceptions.errors import EONoRegisteredWriterError
+from eopf.store.netcdf_writer import EODataTreeNetCdfWriter  # noqa
 from eopf.store.writer_registry import EOWriterRegistry
-from eopf.store.xarray_zarr_writer import EOXarrayDataTreeZarrWriter  # noqa
+from eopf.store.zarr_writer import EODataTreeZarrWriter  # noqa
 
 
 def assert_writer_available(

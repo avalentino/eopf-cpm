@@ -42,7 +42,7 @@ def test_cli_convert(input_path, glob_pattern, OUTPUT_DIR):
     r = runner.invoke(
         convert_cli,
         args=" ".join(
-            [input_path, OUTPUT_DIR, "--target-engine", "zarr", "--naming-strategy", "PRODUCT_ID"],
+            [input_path, OUTPUT_DIR, "--target-engine", "cpm_zarr", "--naming-strategy", "PRODUCT_ID"],
         ),
     )
     if r.exception is not None:

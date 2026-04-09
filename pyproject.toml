@@ -45,7 +45,6 @@ dependencies = [
     "eccodeslib; platform_system != 'Windows'",
     "rioxarray >=0",
     "rasterio >=1",
-    "kerchunk >=0",
     "h5py >=3",
     "s3fs >=2025.10.0",
     "click >=8",
@@ -88,6 +87,7 @@ tests = [
     "pytest-cov >=4",
     "hypothesis >=6",
     "pytest-error-for-skips >=2",
+    "kerchunk >=0",
     "eopf[cluster-plugin]",
 ]
 linter = [

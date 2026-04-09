@@ -32,7 +32,7 @@ from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.product.utils.eopath_utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -65,7 +65,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode

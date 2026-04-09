@@ -76,7 +76,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     folder_to_write = os.path.join(os.getcwd(), 'docs', 'build')
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode="w",engine="zarr")
+    target_store_config = dict(mode="w",engine="cpm_zarr")
 
     # Apply conversion
     convert(path_to_safe, folder_to_write, naming_strategy="PRODUCT_ID", target_store_kwargs=target_store_config)

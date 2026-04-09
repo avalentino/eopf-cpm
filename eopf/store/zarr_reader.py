@@ -25,13 +25,13 @@ import xarray as xr
 from xarray import DataTree
 
 from eopf.common.xarray_utils import get_xarray_zarr_read_kwargs
+from eopf.logging.log import EOLogging
 from eopf.store.abstract import EOReader
 from eopf.store.reader_registry import EOReaderRegistry
-from eopf.logging.log import EOLogging
 
 
-@EOReaderRegistry.register("zarr")
-class EOXarrayDataTreeZarrReader(EOReader):
+@EOReaderRegistry.register("cpm_zarr")
+class EODataTreeZarrReader(EOReader):
     """ """
 
     EXTENSIONS = (".zarr", ".zarr.zip")
@@ -49,4 +49,6 @@ class EOXarrayDataTreeZarrReader(EOReader):
         logger.info("used_read_kwargs")
         logger.info(used_read_kwargs)
 
-        return xr.open_datatree(filename_or_obj=filename_or_obj, **used_read_kwargs)
+        dtree = xr.open_datatree(filename_or_obj=filename_or_obj, **used_read_kwargs)
+        dtree.name = name
+        return dtree

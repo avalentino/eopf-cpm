@@ -37,7 +37,7 @@ from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -133,7 +133,7 @@ class EORasterIOAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """TBD"""
@@ -271,7 +271,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EORasterIOAccessorToAttr":
         """TBD"""
@@ -374,7 +374,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -508,7 +508,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)

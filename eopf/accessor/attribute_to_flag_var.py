@@ -31,7 +31,7 @@ from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 from eopf.store.abstract import EOReader
 
@@ -73,7 +73,7 @@ class FromAttributesToVariableAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         *,
         reader_cls: str = "",
         attr_name: str = "",
@@ -184,7 +184,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         *,
         reader_cls: str = "",
         attr_name: str = "",

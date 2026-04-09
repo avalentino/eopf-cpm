@@ -29,7 +29,7 @@ from xarray import DataArray
 from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
-from eopf.common.types import Chunk
+from eopf.common.types import ChunkType
 from eopf.exceptions.errors import AccessorInvalidRequestError
 
 
@@ -98,7 +98,7 @@ class PathToAttrAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[Chunk] = None,
+        chunk_sizes: Optional[ChunkType] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, **kwargs)

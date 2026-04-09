@@ -7,10 +7,12 @@ from typing import Any, Optional
 import xarray as xr
 from xarray import DataTree
 
+from eopf import EOLogging
 from eopf.exceptions.errors import EONoRegisteredReaderError
+from eopf.store.netcdf_reader import EODataTreeNetCdfReader  # noqa
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.safe_reader import EODataTreeSafeReader  # noqa
-from eopf.store.xarray_zarr_reader import EOXarrayDataTreeZarrReader  # noqa
+from eopf.store.zarr_reader import EODataTreeZarrReader  # noqa
 
 
 # --- utilities functions ---
@@ -94,7 +96,7 @@ def open_datatree(
     EONoRegisteredReaderError
         If no EO reader can handle the input and fallback opening fails.
     """
-
+    logger = EOLogging().get_logger("eopf.store.open_datatree")
     # Explicit engine: either one of ours, or delegate to xarray
     if engine is not None:
         if EOReaderRegistry.contains(engine):
@@ -103,7 +105,7 @@ def open_datatree(
                 filename_or_obj,
                 **kwargs,
             )
-
+        logger.info("No CPM reader engine found, trying xarray ones")
         return xr.open_datatree(
             filename_or_obj,
             engine=engine,
@@ -113,8 +115,8 @@ def open_datatree(
     # Auto mode: try our candidates first
     try:
         reader_candidates = EOReaderRegistry.get_candidates_by_target(filename_or_obj)
-
     except EONoRegisteredReaderError:
+        logger.info("No CPM registered reader candidates found, falling back to xarray ones")
         return xr.open_datatree(
             filename_or_obj,
             engine=None,
@@ -130,6 +132,7 @@ def open_datatree(
                 **kwargs,
             )
         except Exception as exc:
+            logger.exception(exc)
             errors.append(f"{reader_cls.__name__}: {exc}")
 
     raise EONoRegisteredReaderError(

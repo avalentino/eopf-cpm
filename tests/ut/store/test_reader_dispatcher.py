@@ -26,9 +26,9 @@ from eopf.exceptions.errors import EONoRegisteredReaderError
 from eopf.store import open_datatree
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.safe_reader import EODataTreeSafeReader
-from eopf.store.xarray_zarr_reader import EOXarrayDataTreeZarrReader
+from eopf.store.zarr_reader import EODataTreeZarrReader
 
-from .utils import isolated_reader_registry
+from .utils import isolated_reader_registry  # noqa
 
 
 class _FakeReaderSuccess:
@@ -234,7 +234,7 @@ def test_open_datatree_auto_mode_passes_open_kwargs_to_candidate_reader(isolated
 @pytest.mark.parametrize(
     "store, ok_formats",
     [
-        (EOXarrayDataTreeZarrReader, (".zarr", ".zarr.zip")),
+        (EODataTreeZarrReader, (".zarr", ".zarr.zip")),
         (EODataTreeSafeReader, (".SAFE", ".SEN3", ".SAFE.zip", ".SEN3.zip")),
     ],
 )

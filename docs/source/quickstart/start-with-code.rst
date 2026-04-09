@@ -187,7 +187,7 @@ Write your new product on disk (zarr format)
 
        FILE_TO_WRITE_YOUR_PRODUCT = DIR_TO_WRITE_YOUR_PRODUCT / "new_zarr_product_uncomp.zarr"
        url, params = FILE_TO_WRITE_YOUR_PRODUCT.get_url_and_params()
-       write_datatree(new_eoproduct, url, engine="zarr", encoding={}, default_codec=None,zarr_format=2)
+       write_datatree(new_eoproduct, url, engine="cpm_zarr", encoding={}, default_codec=None,zarr_format=2)
        # Path to the .zarray metadata file of the radiance variable
        zarray_path = (
          DIR_TO_WRITE_YOUR_PRODUCT
@@ -316,7 +316,7 @@ Open an existing container
 
 
      # name of the folder without .zarr extension
-     new_product = open_datatree(input_product_dir, engine="zarr")
+     new_product = open_datatree(input_product_dir, engine="cpm_zarr")
      # You can now read and use you product
      new_product
 

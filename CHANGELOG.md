@@ -3,7 +3,7 @@ EOPF-CPM changelog file
 =======================
 
 
-All notable changes to the EOPF-CPM are documented in this file. 
+All notable changes to the EOPF-CPM are documented in this file.
 
 
 # Current release
@@ -412,7 +412,7 @@ Minor patch on numpy version to unblock Asgard install
 ### Description
 
 
-This release introduces mappings for S02 L1C/L2A as well as S03 SLS RBT/LST/FRP. However, this should be treated as a beta release. Further corrections to the mappings are underway and will be released in subsequent versions, 2.5.9 and 2.6.0. 
+This release introduces mappings for S02 L1C/L2A as well as S03 SLS RBT/LST/FRP. However, this should be treated as a beta release. Further corrections to the mappings are underway and will be released in subsequent versions, 2.5.9 and 2.6.0.
 ### Issues
 
 
@@ -490,7 +490,7 @@ This release introduces mappings for S02 L1C/L2A as well as S03 SLS RBT/LST/FRP.
 - handle masked arrays as Xarray: see issue #534
 - EOObject tree method was refactored: see MR !811
 - temporary fix for Sentinel 1 OCN product: see MR !809
-- allow additional attributes under Xarray attributes: see MR !808 
+- allow additional attributes under Xarray attributes: see MR !808
 ### Issues
 
 
@@ -556,8 +556,8 @@ This release introduces mappings for S02 L1C/L2A as well as S03 SLS RBT/LST/FRP.
 ### Description
 
 
-- refactoring of quality control ; see MR !692 
-- refactoring of EOZarrStore.load() to address container loading problems; see issues #604, #612 and #623 
+- refactoring of quality control ; see MR !692
+- refactoring of EOZarrStore.load() to address container loading problems; see issues #604, #612 and #623
 - stac_discovery corrections; see issue #624
 - conversions within pytest are now working; see issue #621
 - added missing dependencies, i.e. bs4 and IPython; see issue #618
@@ -691,7 +691,7 @@ Features:
 
 Fixes:
 - Mask and Scale correction on the EOZarrSTore
-- S2 L1C support for PSD 15 
+- S2 L1C support for PSD 15
 
 Feature:
 - Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration
@@ -740,28 +740,28 @@ Docs:
 2.4.0
 
 # Features:
-- Introduced product versioning in the mappings, i.e. same product with different baselines. Mapping are now uniquely identified by << type >> and << processing_version >>. Some changes were necessary in  the EOSafeStore, EOPFMappingManager, EOPFMappingFactory 
-- Introduced an alternative method to recognise SAFE products via custom code. Hence, new concepts were introduced: EOPFProductRecognitionFactory and EOProductRecognition. Hence, if the regex recognition pattern is not capable of recognizing a particular SAFE product type and processing_version, one can develop a custom EOProductRecognition  
+- Introduced product versioning in the mappings, i.e. same product with different baselines. Mapping are now uniquely identified by << type >> and << processing_version >>. Some changes were necessary in  the EOSafeStore, EOPFMappingManager, EOPFMappingFactory
+- Introduced an alternative method to recognise SAFE products via custom code. Hence, new concepts were introduced: EOPFProductRecognitionFactory and EOProductRecognition. Hence, if the regex recognition pattern is not capable of recognizing a particular SAFE product type and processing_version, one can develop a custom EOProductRecognition
 - EOZarrStore supports updating an existing product
 - EOProduct short_names can be set via a custom dictionary or by providing the product type and processing_version
-- EOSafeStore 
+- EOSafeStore
     - << load >> method supports only retrieving product metadata via <<metadata_only>> parameter
     - can << load >> EOContainers
 - Add new formatters for product metadata: auto, to_number
 
 # Fixes:
-- AnyPath 
-    - << basename >> method corrected for Windows 
-    - << glob >> method correctly identifies zip protocol 
-- Git repository broken on Windows corrected 
-- S3 LST & RBT are not missing product attributes 
+- AnyPath
+    - << basename >> method corrected for Windows
+    - << glob >> method correctly identifies zip protocol
+- Git repository broken on Windows corrected
+- S3 LST & RBT are not missing product attributes
 - S2 L2A
     - support old reprocessed products
     - products respecting PSD14 and PSD15 are now supported
     - b03_10m was re-added to the product
 - EOContainer, EOProduct, EOGroup, EOVariable string representation improved
 - upgrade of some internal dependencies to avoid security issues
-- DataTree returned by Processing Units is now supported 
+- DataTree returned by Processing Units is now supported
 
 # API changes
 - With the new EOPFMappingFactory it is easier to register custom mappings or mapping folder; one can directly pass the file or directory path at initialization without needing to modify the EOConfiguration file.
@@ -769,7 +769,7 @@ Docs:
 - As EOSafeStore supports loading containers, all mappings should contain the <<eopf_category>> attribute in the << other_metadata >> section for each EOProduct and EOContainer described
 
 # Deprecation warnings:
-- << load_container >> method from EOSafeStore and EOZarrStore are now deprecated; their functionality is incapsulated in the << load >> method. 
+- << load_container >> method from EOSafeStore and EOZarrStore are now deprecated; their functionality is incapsulated in the << load >> method.
 
 
 ### Issues
@@ -998,12 +998,12 @@ EOVariable Dask Array can be accessed via EOVariable.data.data
 ### Description
 
 
-Synopsis: 
+Synopsis:
 
-- Coordinates of EOVariables are no longer stored separately under the coordinates EOGroup, they are now moved within the EOVariables. 
+- Coordinates of EOVariables are no longer stored separately under the coordinates EOGroup, they are now moved within the EOVariables.
 
 - Support `Xarray` and `Zarr` libraries reading of EOVariables written on disk as zarr.
- 
+
 Major changes:
 
 - `EOSafeStore` and `EOZarrStore` were rewritten to support coordinate changes & simplify functionality.
@@ -1017,7 +1017,7 @@ Major changes:
 - Delegated EOVariable sub-setting/selection/filtering to `Xarray` functionalities
 
 - add_variable and add_group are deprecated, replaced by standard \[\] set_item function
- 
+
 Corrections:
 
 - Mask & Scale corrections for EOVariables
@@ -1028,12 +1028,12 @@ Corrections:
 
 - Documentation updates and corrections
 
-- S3 product retrieval corrections 
+- S3 product retrieval corrections
 
 - Metadata harmonization
 
 - CI/CD corrections
- 
+
 Removal:
 
 - Numerical module was removed
@@ -1108,7 +1108,7 @@ Removal:
 
 
 Fixes & Updates
-- update and document DaskContext	
+- update and document DaskContext
 - mapping updates:
 	- update S1 L0 mappings with new mechanism for finding files based on patterns with regex
 	- update S1 L1 mappings by allowing RFI variables to be optional
@@ -1116,7 +1116,7 @@ Fixes & Updates
 	- add S3 L2 SLSTR FRP mapping
 	- add S3 L2 OLCI ERR mapping
 - correct Zarr writing with chunks under Dask concatenate operations
-- add a new common mechanism to treat file/folder locations 
+- add a new common mechanism to treat file/folder locations
 - EOVariable now uses coordinates for the following functions:
 	- loc()
 	- sel()
@@ -1308,4 +1308,3 @@ Known issues:
 
 
 - Full Python 3.10 support
-

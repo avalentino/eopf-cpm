@@ -4,7 +4,7 @@ from typing import Any, Optional
 
 class CredentialsProvider(ABC):
     @abstractmethod
-    def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
+    def secrets(self, secret_name: Optional[str] = None) -> Optional[dict[str, Any]]:
         pass
 
     @abstractmethod

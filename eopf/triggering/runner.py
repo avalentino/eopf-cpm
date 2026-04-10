@@ -323,7 +323,7 @@ class EORunner(ABC):
         payload = resolve_env_vars(payload)
         # Clear loaded configuration not to pollute the env
         EOConfiguration().clear_loaded_configurations()
-
+        CredentialStore().reset()
         config, general_config, secret_files = self._load_eo_configuration(payload)
 
         # basic config ?
@@ -392,9 +392,11 @@ class EORunner(ABC):
         # secrets
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
+        secret_store = CredentialStore()
         for sec in secret_files:
+            # todo gestion multiple files
             secret_provider = FileStore(sec)
-            CredentialStore(secret_provider)
+            secret_store.add_provider(secret_provider)
         # load the general config
         general_config = load_section(payload, GeneralConfigurationSection).general_configuration
         EOConfiguration().load_dict(general_config)

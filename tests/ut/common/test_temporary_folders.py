@@ -71,6 +71,7 @@ def test_local_temp_dir_error_cases(OUTPUT_DIR):
 @pytest.mark.unit
 @pytest.mark.real_s3
 def test_s3_temp_dir(OUTPUT_DIR, TEST_DATA_SECRET, s3_output_test_data):
+
     EOConfiguration()["temporary__folder"] = f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/test_s3_temp_dir"
 
     EOConfiguration()["temporary__folder_s3_secret"] = "test_data"

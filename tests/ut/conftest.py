@@ -34,6 +34,8 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.common.yaml_codecs import register_yaml_codecs
 from eopf.config.config import EOConfiguration
+from eopf.config.credentials.manager import CredentialStore
+from eopf.config.credentials.providers.file_store import FileStore
 from eopf.dask_utils import (
     ClusterType,
     DaskContext,

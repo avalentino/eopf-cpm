@@ -46,6 +46,10 @@ def SECRET_CONF_FILE(FOLDER_WITH_CONFIGS):
 
 
 @pytest.fixture
+def SECRET_CONF_FILE2(FOLDER_WITH_CONFIGS):
+    return os.path.join(FOLDER_WITH_CONFIGS, "secrets2.json")
+
+@pytest.fixture
 def CONFIGURATION_FOLDER(OUTPUT_DIR):
     os.makedirs(os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER"), exist_ok=True)
     any = AnyPath(os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER", "eopf.toml"))
@@ -114,17 +118,33 @@ def test_load_environ(clean_conf, FOLDER_WITH_CONFIGS):
 
 @pytest.mark.unit
 @pytest.mark.no_autouse_fixture
-def test_load_secrets(clean_conf, SECRET_CONF_FILE):
+def test_load_secrets(clean_conf, SECRET_CONF_FILE, SECRET_CONF_FILE2):
     os.environ["SECRET_PASS"] = "<SECRET>"
+    os.environ["SECRET_PASS2"] = "<SECRET2>"
     secret_conf_path = Path(SECRET_CONF_FILE)
+    secret_conf_path2 = Path(SECRET_CONF_FILE2)
+    secret_store = CredentialStore()
     provider = FileStore(
         path=secret_conf_path,
     )
-    secret_store = CredentialStore(provider)
+    provider2 = FileStore(
+        path=secret_conf_path2,
+    )
+    secret_store.add_provider(provider)
+    secret_store.add_provider(provider2)
     print(secret_store.secrets())
     assert secret_store.secrets("common") == {
         "key": "key",
         "secret": "<SECRET>",
+        "client_kwargs": {
+            "endpoint_url": "<URL>",
+            "region_name": "<REGION>",
+        },
+        "s3_additional_kwargs": {"StorageClass": "EXPRESS_ONEZONE"},
+    }
+    assert secret_store.secrets("cpm-input") == {
+        "key": "key2",
+        "secret": "<SECRET2>",
         "client_kwargs": {
             "endpoint_url": "<URL>",
             "region_name": "<REGION>",

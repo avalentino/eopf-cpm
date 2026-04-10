@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from eopf.config.credentials.providers.base import CredentialsProvider
-from eopf.exceptions.errors import InvalidConfigurationError, MissingConfigurationParameterError
+from eopf.exceptions.errors import InvalidConfigurationError
 from eopf.common.functions_utils import expand_env_var_in_dict
 from typing import Any, Optional, Set
 
@@ -42,7 +42,7 @@ class FileStore(CredentialsProvider):
         except Exception as e:
             raise InvalidConfigurationError(f"Error loading secret file {secret_file} : {e}") from e
 
-    def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
+    def secrets(self, secret_name: Optional[str] = None) -> Optional[dict[str, Any]]:
         """
         Return the secret dict for the secret name where keys are the first level groups:
         For example if you loaded a json file containing ::
@@ -72,9 +72,8 @@ class FileStore(CredentialsProvider):
         """
         if secret_name:
             if secret_name not in self._secrets:
-                raise MissingConfigurationParameterError(
-                    f"Missing secret {secret_name} in secret files {self._secrets_file_list}",
-                )
+                return None
+
             return self._secrets[secret_name]
         return self._secrets
 

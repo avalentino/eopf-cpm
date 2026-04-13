@@ -224,6 +224,10 @@ Open an existing product
      # You can now read and use you product
      new_eoproduct
 
+.. note::
+
+    By default the reading on an S3 bucket of a Zarr using the "cpm_zarr" engine will use obstore. You can deactivate it using the "use_obstore" flag on open_datatree
+
 Update/Append to an existing zarr product
 --------------------------------------------
 
@@ -319,6 +323,10 @@ Open an existing container
      new_product = open_datatree(input_product_dir, engine="cpm_zarr")
      # You can now read and use you product
      new_product
+
+.. note::
+
+    By default the reading on an S3 bucket of a Zarr using the "cpm_zarr" engine will use obstore. You can deactivate it using the "use_obstore" flag on open_datatree
 
 Use an existing processor with your product
 -------------------------------------------

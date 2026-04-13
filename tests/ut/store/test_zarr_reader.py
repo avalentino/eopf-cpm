@@ -39,7 +39,8 @@ from tests.test_utils import assert_contain
 def test_zarr_read():
     input_file = Path(TEST_DATA_PATH) / "olci_zarr_test.zarr"
     dtree = EODataTreeZarrReader().open_datatree(filename_or_obj=input_file)
-    assert dtree
+    dtree_c = dtree.compute()
+    assert dtree_c
 
 
 @pytest.mark.unit
@@ -50,10 +51,32 @@ def test_zarr_read_s3(s3_test_data, s3_config_real):
     assert dtree
     print(dtree)
     dtree.load()
+    dtree_c = dtree.compute()
+    assert dtree_c
     print(dtree)
     dtree.close()
     del dtree
     S3FileSystem.clear_instance_cache()
+    gc.collect()
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_zarr_read_obstore(s3_test_data, obstore_s3_config_real):
+    from obstore.store import S3Store
+    from zarr.storage import ObjectStore
+
+    input_file = f"{s3_test_data[0]}://{s3_test_data[1]}/olci_zarr_test.zarr"
+    store = S3Store.from_url(input_file, config=obstore_s3_config_real)
+    dtree = EODataTreeZarrReader().open_datatree(filename_or_obj=ObjectStore(store))
+    assert dtree
+    print(dtree)
+    dtree.load()
+    dtree_c = dtree.compute()
+    assert dtree_c
+    print(dtree)
+    dtree.close()
+    del dtree
     gc.collect()
 
 

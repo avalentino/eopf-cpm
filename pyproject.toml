@@ -38,6 +38,7 @@ dependencies = [
     "numpy >=2",
     "zarr>=2.12.8,<4.0",
     "blosc2",
+    "obstore",
     "fsspec >=2024",
     "lxml >=6",
     "cfgrib >= 0.9.15.1",
@@ -85,6 +86,7 @@ cluster-plugin = [
 tests = [
     "pytest",
     "pytest-cov >=4",
+    "pytest-asyncio",
     "hypothesis >=6",
     "pytest-error-for-skips >=2",
     "kerchunk >=0",

@@ -97,6 +97,10 @@ You can list the available CPM engines:
 You can implement your own EOReader but inheriting this abstract class and registering it to the EOReaderRegistry using the decorator
 
 
+.. note::
+
+    By default the reading on an S3 bucket of a Zarr will use obstore. You can deactivate it using the "use_obstore" flag on open_datatree
+
 What changed in writing
 --------------------------
 

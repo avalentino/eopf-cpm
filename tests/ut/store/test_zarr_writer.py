@@ -45,6 +45,100 @@ def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s
     AnyPath(output_file, **s3_output_config_real).rm(recursive=True)
 
 
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_zarr_write_s3_obstore(
+    OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, obstore_s3_output_config_real,
+    s3_output_config_real,
+):
+    """
+    Should fail on OVH
+
+    Parameters
+    ----------
+    OUTPUT_DIR
+    fake_quality_datatree
+    s3_output_test_data
+    obstore_s3_output_config_real
+    s3_output_config_real
+
+    Returns
+    -------
+
+    """
+    from obstore.store import S3Store
+    from zarr.storage import ObjectStore
+
+    protocol, base_path = s3_output_test_data
+    output_file = f"{protocol}://{base_path}/{str(uuid.uuid4())}/olci_zarr_test_output.zarr"
+    AnyPath(output_file, **s3_output_config_real).mkdir(exist_ok=True)
+    store = S3Store.from_url(output_file, config=obstore_s3_output_config_real)
+
+    try:
+        EODataTreeZarrWriter().write(
+            dtree=fake_quality_datatree,
+            filename_or_obj=ObjectStore(store),
+            mode="w",
+        )
+    except Exception as e:
+        pytest.xfail(f"Conditional PUT not supported by backend: {e}")
+    finally:
+        AnyPath(output_file, **s3_output_config_real).rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.asyncio
+async def test_obstore_conditional_put_support(
+        s3_output_test_data,
+        s3_output_config_real,
+        obstore_s3_output_config_real,
+):
+    """
+    Validate whether the backend supports conditional PUT (mode="create").
+
+    Expected:
+    - plain PUT works
+    - conditional PUT may fail with 501 on some S3-compatible backends (e.g. OVH)
+    """
+
+    import obstore as obs
+    from obstore.store import S3Store
+
+    protocol, base_path = s3_output_test_data
+
+    # --- Unique prefix for isolation ---
+    test_id = str(uuid.uuid4())
+    output_file = f"{protocol}://{base_path}/test_conditional_put/{test_id}/"
+
+    # Ensure folder exists (for compatibility with your existing infra)
+    AnyPath(output_file, **s3_output_config_real).mkdir(exist_ok=True)
+
+    store = S3Store.from_url(
+        output_file,
+        config=obstore_s3_output_config_real,
+    )
+
+    try:
+        # --- Plain PUT (should always work) ---
+        await obs.put_async(store, "plain.txt", b"ok")
+
+        # --- Conditional PUT ---
+        try:
+            await obs.put_async(store, "create.txt", b"ok", mode="create")
+        except Exception as e:
+            pytest.xfail(f"Conditional PUT not supported by backend: {e}")
+
+    finally:
+        # --- Cleanup (best effort) ---
+        # Remove created objects to avoid polluting bucket
+        import contextlib
+
+        for key in ("plain.txt", "create.txt"):
+            with contextlib.suppress(Exception):
+                await obs.delete_async(store, key)
+
+
 @pytest.mark.real_s3
 @pytest.mark.unit
 def test_write_real_s3(

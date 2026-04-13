@@ -86,6 +86,7 @@ cluster-plugin = [
 tests = [
     "pytest",
     "pytest-cov >=4",
+    "pytest-asyncio",
     "hypothesis >=6",
     "pytest-error-for-skips >=2",
     "kerchunk >=0",

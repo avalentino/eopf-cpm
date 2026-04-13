@@ -130,6 +130,15 @@ def s3_config_real() -> dict[str, Any]:
 
 
 @pytest.fixture
+def obstore_s3_config_real() -> dict[str, Any]:
+    return {
+        "access_key_id": _get_env_or_fail("S3_KEY"),
+        "secret_access_key": _get_env_or_fail("S3_SECRET"),
+        "endpoint_url": _get_env_or_fail("S3_URL"),
+        "region": _get_env_or_fail("S3_REGION"),
+    }
+
+@pytest.fixture
 def s3_output_config_real() -> dict[str, Any]:
     return {
         "key": _get_env_or_fail("S3_OUTPUT_KEY"),
@@ -139,6 +148,17 @@ def s3_output_config_real() -> dict[str, Any]:
             "region_name": _get_env_or_fail("S3_OUTPUT_REGION"),
         },
     }
+
+
+@pytest.fixture
+def obstore_s3_output_config_real() -> dict[str, Any]:
+    return {
+        "access_key_id": _get_env_or_fail("S3_OUTPUT_KEY"),
+        "secret_access_key": _get_env_or_fail("S3_OUTPUT_SECRET"),
+        "endpoint_url": _get_env_or_fail("S3_OUTPUT_URL"),
+        "region": _get_env_or_fail("S3_OUTPUT_REGION"),
+    }
+
 
 @pytest.fixture(scope="session")
 def INPUT_DIR():

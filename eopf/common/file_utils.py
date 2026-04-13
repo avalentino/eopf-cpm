@@ -51,6 +51,8 @@ from fsspec.utils import get_protocol
 from eopf.exceptions import JSONParsingError, MissingConfigurationParameterError
 
 if TYPE_CHECKING:
+    from obstore.store import S3Config
+
     from eopf.common.types import ZarrStoreLike
 
 PROTOCOL_MARK = "://"
@@ -1130,3 +1132,37 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
             "Missing required S3 configuration parameter(s): " + ", ".join(missing),
         )
     return retval
+
+
+def storage_options_to_obstore_config(
+    storage_options: dict[str, Any],
+) -> "S3Config":
+    """
+    Convert an fsspec storage option to an obstore S3 config
+
+    Parameters
+    ----------
+    storage_options
+
+    Returns
+    -------
+
+    """
+    client_kwargs = storage_options.get("client_kwargs", {})
+
+    config: S3Config = {}
+
+    if "key" in storage_options:
+        config["access_key_id"] = storage_options["key"]
+    if "secret" in storage_options:
+        config["secret_access_key"] = storage_options["secret"]
+    if "token" in storage_options:
+        config["session_token"] = storage_options["token"]
+    if "endpoint_url" in client_kwargs:
+        config["endpoint"] = client_kwargs["endpoint_url"]
+    if "region_name" in client_kwargs:
+        config["region"] = client_kwargs["region_name"]
+    if storage_options.get("anon"):
+        config["skip_signature"] = True
+
+    return config

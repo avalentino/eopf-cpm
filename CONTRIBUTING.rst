@@ -63,9 +63,10 @@ CPM test data is managed as ``@pytest.fixture``.
 
 An environment variable ``TEST_DATA_FOLDER`` is used to retrieve them, or in ``/<project-folder>/data`` by default.
 
-Currently, external test data concern legacy products (S3, S2, S1, etc ...).
-These data are available in zip archive in the public buckets
-s3://dpr-common/cpm-test-data/unit-test-data/ and in s3://dpr-common/cpm-test-data/integration-test-data/
+Currently, external test data concern legacy products (S1, S2, S3, etc ...).
+These data are available in zip archive in the public bucket
+s3://dpr-common/cpm-test-data/unit-test-data/ and in s3://dpr-common/cpm-test-data/integration-test-data/.
+In order to get the access keys for this public bucket, please open an issue ticket in https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues
 
 The user can setup an output folder, to write data, by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
 If it is not set, a temporary folder is used.

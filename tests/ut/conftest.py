@@ -598,8 +598,8 @@ def setup_log_and_conf_unit(
     conf["foonodefaults"] = "machin"
     conf["foo1"] = "truc"
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
-    conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.register_requested_parameter("logging__level", "DEBUG")
+    conf["logging__folder"] = FOLDER_WITH_LOGGING_CONFIGS
+    conf["logging__level"] = "DEBUG"
     # conf.register_requested_parameter(
     #    "qualitycontrol__folder",
     #    os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol"),
@@ -802,7 +802,7 @@ def fake_quality_product():
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -976,7 +976,7 @@ def fake_quality_datatree():
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -1014,7 +1014,7 @@ def fake_quality_datatree():
         "Level-1 Product": [
             {
                 "processor": "L1.1 processor",
-                "version": "2.2",
+                "version": "2.2.0",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:15:43.459284Z",
                 "inputs": ["SXX_L0.SAFE"],
@@ -1023,7 +1023,7 @@ def fake_quality_datatree():
             },
             {
                 "processor": "L1.2 processor",
-                "version": "2.2",
+                "version": "2.2.0",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:10:43.459284Z",
                 "inputs": ["SXX_L1-1.SAFE"],
@@ -1034,7 +1034,7 @@ def fake_quality_datatree():
         "Level-0 Product": [
             {
                 "processor": "L0 processor",
-                "version": "2.1",
+                "version": "2.1.0",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:03:43.459284Z",
                 "inputs": ["sat_data.SAFE"],
@@ -1103,7 +1103,7 @@ def fake_quality_container(fake_quality_datatree):
             "eopf:datatake_id": "350542",
             "product:type": "FAKECONT",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -1167,7 +1167,7 @@ def fake_quality_container(fake_quality_datatree):
             "eopf:datatake_id": "350542",
             "product:type": "FAKECONTY",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -1288,7 +1288,7 @@ def fake_template_product():
             "eopf:instrument_mode": "INS-NOBS",
             "eopf:datatake_id": "350542",
             "product:type": "TEMPLATE_PRODUCT_TYPE",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "product:timeliness": "PT1H30M",
             "product:timeliness_category": "NRT",

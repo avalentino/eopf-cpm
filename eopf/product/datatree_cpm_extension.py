@@ -29,16 +29,19 @@ from typing import (
     Dict,
     Hashable,
     Iterator,
+    Literal,
     Mapping,
     Optional,
     Tuple,
     cast,
+    overload,
 )
 from warnings import warn
 
 import xarray as xr
 from xarray import DataArray, Dataset, DataTree
 
+from eopf import __version__
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPF_CATEGORY_ATTR,
@@ -50,6 +53,7 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+from eopf.common.functions_utils import validate_semver
 from eopf.common.types import ZarrFormat
 from eopf.common.yaml_codecs import BloscSpec
 
@@ -58,6 +62,7 @@ from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_product_id
+from eopf.product.versioning import VersionEntry
 from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 # CPM imports
@@ -180,7 +185,7 @@ class CPMProductAccessor:
                 f"CPM accessor must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'",
             )
 
-    def _assert_container_child(self) -> None:
+    def _assert_product_or_container_child(self) -> None:
         """
         Can only be called at top level of in container's children
 
@@ -196,16 +201,24 @@ class CPMProductAccessor:
     # ======================================================================
     @property
     def product_type(self) -> Optional[str]:
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         try:
             return self.tree.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             return None
 
     @product_type.setter
-    def product_type(self, v: str) -> None:
-        self._assert_container_child()
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = v
+    def product_type(self, value: str) -> None:
+        self._assert_product_or_container_child()
+        if not isinstance(value, str):
+            raise TypeError("product_type must be a string")
+
+        value = value.strip()
+
+        if not value:
+            raise ValueError("product_type cannot be empty")
+
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = value
 
     @property
     def product_kind(self) -> str:
@@ -217,7 +230,7 @@ class CPMProductAccessor:
 
         The default is "eoproduct" unless explicitly set otherwise.
         """
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         other = self.tree.attrs.get("other_metadata", {})
         kind = other.get(EOPF_CATEGORY_ATTR)
 
@@ -231,38 +244,25 @@ class CPMProductAccessor:
 
     @product_kind.setter
     def product_kind(self, v: ProductKind) -> None:
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = cast(str, v)
 
     def declare_as_product(self) -> None:
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         self.product_kind = EOPRODUCT_CATEGORY
 
     def declare_as_container(self) -> None:
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         self.product_kind = EOCONTAINER_CATEGORY
 
     @property
-    def processing_version(self) -> Optional[str]:
-        self._assert_container_child()
-        try:
-            return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
-        except KeyError:
-            return None
-
-    @processing_version.setter
-    def processing_version(self, v: str) -> None:
-        self._assert_container_child()
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
-
-    @property
     def mission_specific(self) -> Optional[str]:
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         return self._mission_specific
 
     @mission_specific.setter
     def mission_specific(self, amission_specific: str) -> None:
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         self._mission_specific = amission_specific
 
     @property
@@ -270,10 +270,76 @@ class CPMProductAccessor:
         """
         See eopf.product.conveniences.get_product_id
         """
-        self._assert_container_child()
+        self._assert_product_or_container_child()
         if self.product_type is None:
             raise InvalidProductError("Product Type is mandatory to request the product_id")
         return get_product_id(self.product_type, self.tree.attrs, mission_specific=self.mission_specific)
+
+    # ================ Versioning section ======================
+
+    def add_version_entry(self, entry: VersionEntry) -> None:
+        """
+        Populate processing:software from a VersionEntry from versioning module.
+        """
+        self.add_processing_software_entry("EOPF_CPM", entry.eopf_cpm_version)
+        self.add_processing_software_entry("COMMON_PFSD", entry.common_pfsd_version)
+        self.add_processing_software_entry("SPECIFIC_PFSD", entry.specific_pfsd_version)
+
+        if entry.mapping_version is not None:
+            self.add_processing_software_entry("EOPF_MAPPING", entry.mapping_version)
+        if entry.model_version is not None:
+            self.add_processing_software_entry("EOPF_MODEL", entry.model_version)
+
+    def add_cpm_version_entry(self) -> None:
+        self.add_processing_software_entry("EOPF_CPM", __version__)
+
+    @property
+    def processing_version(self) -> Optional[str]:
+        self._assert_product_or_container_child()
+        try:
+            return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
+        except KeyError:
+            return None
+
+    @processing_version.setter
+    def processing_version(self, v: str) -> None:
+        self._assert_product_or_container_child()
+        validate_semver(v, "processing:version")
+        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
+
+    @property
+    def processing_software(self) -> Optional[dict[str, str]]:
+        self._assert_product_or_container_child()
+        value = self._get_processing_software_dict(create=False)
+        return None if value is None else dict(value)
+
+    def add_processing_software_entry(self, software_name: str, software_version: str) -> None:
+        self._get_processing_software_dict(create=True)[software_name] = software_version
+
+    def remove_processing_software_entry(self, software_name: str) -> None:
+        self._get_processing_software_dict(create=True).pop(software_name, None)
+
+    def clear_processing_software(self) -> None:
+        self._get_processing_software_dict(create=True).clear()
+
+    @overload
+    def _get_processing_software_dict(self, *, create: Literal[True]) -> dict[str, str]: ...
+
+    @overload
+    def _get_processing_software_dict(self, *, create: Literal[False]) -> Optional[dict[str, str]]: ...
+
+    def _get_processing_software_dict(self, create: bool = False) -> Optional[dict[str, str]]:
+        if create:
+            return (
+                self.tree.attrs.setdefault("stac_discovery", {})
+                .setdefault("properties", {})
+                .setdefault("processing:software", {})
+            )
+
+        try:
+            return self.tree.attrs["stac_discovery"]["properties"]["processing:software"]
+        except KeyError:
+            return None
 
     # ======================================================================
     # STAC + ATTR ORDERING

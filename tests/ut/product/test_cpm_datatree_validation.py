@@ -98,7 +98,7 @@ def product() -> DataTree:
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.01",
+            "processing:version": "1.0.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -213,7 +213,7 @@ def invalid_product() -> DataTree:
 @pytest.fixture
 def product_model() -> EOProductModel:
     return EOProductModel(
-        product_type_regex="S3SLSLST",
+        product_type="S3SLSLST",
         attrs={
             "stac_discovery/type": AttributeModel(),
             "stac_discovery/stac_version": AttributeModel(),

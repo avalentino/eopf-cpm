@@ -1,5 +1,7 @@
 {
-    "product_type_regex": "S3SLSLST",
+    "product_type": "S3SLSLST",
+    "product_version": "1.0.1",
+    "model_version": "1.0.0",
     "variables": {
         "/measurements/image/b01": {
             "dtype": "int64",

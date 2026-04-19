@@ -1,0 +1,45 @@
+versioning_table:
+  S03DORDOP: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03DORNAV: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03GNSL0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03MWRL0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SRAL0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SRAL0C: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+
+  S03OLCL0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03OLCCR0: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03OLCCR1: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+
+  S03SLSL0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03HKMRAW: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03NATL0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03HKML0_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+
+  S03OLCL1B: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03OLCRAC: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03OLCSPC: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03OLCL2L: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+
+  S03SLSRBT: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.3.2", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03SLSLST: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.3.2", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03SLSFRP: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.3.2", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+
+  S03SYNMIS: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SYNSDR: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03SYNAOD: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SYNVGT: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SYNVGK: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SYNV01: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SYNV10: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+
+  S03MWRL1_: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03MWRCAL: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+
+  S03ALTL1A: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03ALTL1B: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03ALTL1R: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03ALTCAL: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+
+  S03ALTL2H: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03ALTL2S: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03ALTL2L: [ { product_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]

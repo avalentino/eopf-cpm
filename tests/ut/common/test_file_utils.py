@@ -25,7 +25,7 @@ from kerchunk import hdf
 
 from eopf.common.file_utils import (
     AnyPath,
-    check_for_substring,
+    file_contains_text,
     file_md5,
     format_s3_cloud_config,
     load_json_file,
@@ -975,9 +975,9 @@ def test_check_for_substring(tmp_path):
     d.mkdir(parents=True)
     noise = d / "noise-s1a-wv2-slc-vv-20250331t193928-20250331t193931-058553-073efb-001.xml"
     noise.write_text(SAMPLE_LEGACY_NOISE, encoding="utf-8")
-    assert not check_for_substring(tmp_path, pattern, text)
+    assert not file_contains_text(tmp_path, pattern, text)
     noise.write_text(SAMPLE_NOISE, encoding="utf-8")
-    assert check_for_substring(tmp_path, pattern, text)
+    assert file_contains_text(tmp_path, pattern, text)
 
 
 @pytest.mark.unit

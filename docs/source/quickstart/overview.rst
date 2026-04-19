@@ -61,6 +61,80 @@ A container is simple a DataTree containing multiple sub-container or/and sub-pr
 It has it's own constraints and product kind in dtree.cpm.product_kind
 
 
+Versioning
+""""""""""
+
+Each product or container has its own:
+
+- ``product_type``
+- ``product_version``
+
+This enables:
+
+- traceability of generated products
+- explicit compatibility with schemas, mappings and checklists
+- reproducibility of historical processing chains
+- controlled evolution of specifications over time
+
+Example:
+
+.. code-block:: python
+
+    dtree.cpm.product_type = "S02MSIL1C"
+    dtree.cpm.processing_version = "1.0.0"
+
+Which maps to STAC metadata such as:
+
+.. code-block:: json
+
+    {
+      "properties": {
+        "product:type": "S02MSIL1C",
+        "processing:version": "1.0.0"
+      }
+    }
+
+``product_version`` follows Semantic Versioning (SemVer) and represents
+the version of the EOPF product specification implemented by the resource,
+not the version of the source legacy product.
+
+
+Processing software provenance
+""""""""""""""""""""""""""""""
+
+Products and containers should populate the ``processing:software`` STAC
+property to describe the software components involved in generating the
+resource.
+
+This field provides processing provenance by listing the main software
+building blocks and their versions, allowing users to understand how the
+product was produced and to reproduce historical processing chains.
+
+Typical entries may include:
+
+- mission ground segment processors
+- CPM version used to generate the EOProduct
+- mapping model versions used during legacy conversion
+- external scientific processors
+- custom organizational processing modules
+
+Example:
+
+.. code-block:: json
+
+    {
+      "processing:software": {
+        "sentinel-1 level-1": "2.0.1",
+        "EOPF CPM": "3.0.0",
+        "EOPF SLC mapping model": "1.0.0",
+        "Atmospheric correction processor": "2.4.1"
+      }
+    }
+
+Each value should use an explicit version identifier whenever available,
+preferably Semantic Versioning for internally maintained software.
+
+
 Reading and writing Datatree
 """""""""""""""""""""""""""""""""
 

@@ -189,7 +189,7 @@ so the short names are introduced like keywords to facilitate referencing paths 
     olci_l1['measurements/image/oa03_radiance'] = DataArray(name='oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
 
-| **Setting DataTree short_names**
+|**Setting DataTree short_names**
 
 DataTree short_names can be set either by setting the product_type or by providing a custom dictionary.
 Once the EOP.short_names are computed, this also updates the "short_name" attribute of each DataArray.
@@ -252,6 +252,51 @@ The short_name attribute of sub dataarrays can be propagated :
     eop.cpm.dump_short_names_to_variables()
     eop.cpm.get_item("v1").attrs["short_name"]
 
+**Setting product version and software list**
+
+The product version and software list can be updated using semantic versioning:
+
+.. jupyter-execute::
+
+    eop.cpm.processing_version = "1.0.0"
+    eop.cpm.add_processing_software_entry("myprocessor","1.0.0")
+
+
+You can also retrieve the official versions of PFSD/CPM to put in the software list:
+
+.. jupyter-execute::
+
+    from eopf.product import versioning
+
+    version_entry= versioning.get_version_info("S03NATL0_","1.0.0")
+    version_entry
+
+Then add it to the product:
+
+
+.. jupyter-execute::
+
+    eop.cpm.add_version_entry(version_entry)
+    eop.cpm.processing_software
+
+To add the current CPM version:
+
+.. jupyter-execute::
+
+    eop.cpm.add_cpm_version_entry()
+    eop.cpm.processing_software
+
+
+**Registering a new product type and version**
+
+The versions of the various product type is store in `eopf/product/versioning` as yaml table.
+However, these are the official and CPM integrated versions.
+
+If you are working on new format you can use `EOConfiguration["versioning__alt_folder"]` to provide an additional
+folder to look for version files.
+
+When the format is mature enought with all the needed element : Specific PSFD, Model file, maybe EOQC checklist, you can
+ask to register it officialy as CPM available product definition.
 
 
 

@@ -1,0 +1,2985 @@
+{
+    "product_type": "S01SN3RAW",
+    "product_version": "1.0.0",
+    "model_version": "1.0.0",
+    "sub_products": {},
+    "sub_containers": {
+        "S01SN3RAW_20200901T105653_0027_C2021_T000_03E80_HV.zarr": {
+            "product_type": "S01SN3RAW",
+            "sub_products": {
+                "S01SN3ANC_20200901T105653_0027_C2021_T14C_03E80_HV.zarr": {
+                    "product_type": "S01SN3ANC_",
+                    "variables": {
+                        "/measurements/noise/noise": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number",
+                                "packet_length"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/measurements/calibration/calibration": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number",
+                                "packet_length"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/packet_version": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/packet_type": {
+                            "dtype": "bool",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/header_flag": {
+                            "dtype": "bool",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/packet_category": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/application_process_identifier": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/sequence_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/packet_sequence_count": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/packet_data_length": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/coarse_time": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/fine_time": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/synchronisation_marker": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/datatake_id": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/ecc_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/test_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/rx_channel_id": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/instrument_configuration_id": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/sub_commutated_ancillary_data_word_index": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/sub_commutated_ancillary_data_word": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/space_packet_count": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/mode_pri_count": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/error_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/baq_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/baq_block_length": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/range_decimation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/rx_gain": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/tx_pulse_ramp_rate": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/tx_pulse_start_frequency": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/tx_pulse_length": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/rank": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/pulse_repetition_interval": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/sampling_window_start_time": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/sampling_window_length": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/ssbflag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/polarisation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/temperature_compensation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/elevation_beam_address": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/azimuth_beam_address": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/calibration_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/tx_pulse_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/signal_type": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/swap_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/swath_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/noise/radar_sample_count_service": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/packet_version": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/packet_type": {
+                            "dtype": "bool",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/header_flag": {
+                            "dtype": "bool",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/packet_category": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/application_process_identifier": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/sequence_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/packet_sequence_count": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/packet_data_length": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/coarse_time": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/fine_time": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/synchronisation_marker": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/datatake_id": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/ecc_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/test_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/rx_channel_id": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/instrument_configuration_id": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/sub_commutated_ancillary_data_word_index": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/sub_commutated_ancillary_data_word": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/space_packet_count": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/mode_pri_count": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/error_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/baq_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/baq_block_length": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/range_decimation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/rx_gain": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/tx_pulse_ramp_rate": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/tx_pulse_start_frequency": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/tx_pulse_length": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/rank": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/pulse_repetition_interval": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/sampling_window_start_time": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/sampling_window_length": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/ssbflag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/polarisation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/temperature_compensation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/elevation_beam_address": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/azimuth_beam_address": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/calibration_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/tx_pulse_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/signal_type": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/swap_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/swath_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/echo/radar_sample_count_service": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/packet_version": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/packet_type": {
+                            "dtype": "bool",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/header_flag": {
+                            "dtype": "bool",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/packet_category": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/application_process_identifier": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/sequence_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/packet_sequence_count": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/packet_data_length": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/coarse_time": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/fine_time": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/synchronisation_marker": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/datatake_id": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/ecc_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/test_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/rx_channel_id": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/instrument_configuration_id": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/sub_commutated_ancillary_data_word_index": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/sub_commutated_ancillary_data_word": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/space_packet_count": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/mode_pri_count": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/error_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/baq_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/baq_block_length": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/range_decimation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/rx_gain": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/tx_pulse_ramp_rate": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/tx_pulse_start_frequency": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/tx_pulse_length": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/rank": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/pulse_repetition_interval": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/sampling_window_start_time": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/sampling_window_length": {
+                            "dtype": "uint32",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/ssbflag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/polarisation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/temperature_compensation": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/calibration_beam_address": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/calibration_mode": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/tx_pulse_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/signal_type": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/swap_flag": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/swath_number": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/radar_sample_count_service": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/sas_type": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/calibration/calibration_type": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        }
+                    },
+                    "attrs": {
+                        "stac_discovery/type": {},
+                        "stac_discovery/stac_version": {},
+                        "stac_discovery/stac_extensions": {},
+                        "stac_discovery/id": {},
+                        "stac_discovery/geometry/type": {},
+                        "stac_discovery/geometry/coordinates": {},
+                        "stac_discovery/bbox": {},
+                        "stac_discovery/properties/datetime": {},
+                        "stac_discovery/properties/start_datetime": {},
+                        "stac_discovery/properties/end_datetime": {},
+                        "stac_discovery/properties/created": {},
+                        "stac_discovery/properties/sat:orbitcycle": {},
+                        "stac_discovery/properties/sat:platform_international_designator": {},
+                        "stac_discovery/properties/sat:anx_datetime": {},
+                        "stac_discovery/properties/sat:relative_orbit": {},
+                        "stac_discovery/properties/sat:absolute_orbit": {},
+                        "stac_discovery/properties/sat:orbit_state": {},
+                        "stac_discovery/properties/processing:expression": {},
+                        "stac_discovery/properties/platform": {},
+                        "stac_discovery/properties/eopf:instrument_mode": {},
+                        "stac_discovery/properties/providers": {},
+                        "stac_discovery/properties/processing:level": {},
+                        "stac_discovery/properties/product:type": {},
+                        "stac_discovery/properties/instruments": {},
+                        "stac_discovery/properties/constellation": {},
+                        "stac_discovery/properties/product:timeliness_category": {},
+                        "stac_discovery/properties/product:timeliness": {},
+                        "stac_discovery/properties/eopf:datatake_id": {},
+                        "stac_discovery/properties/processing:facility": {},
+                        "stac_discovery/links": {},
+                        "other_metadata/eopf_category": {},
+                        "other_metadata/phase_identifier": {},
+                        "other_metadata/start_datetime_anx": {},
+                        "other_metadata/stop_datetime_anx": {},
+                        "other_metadata/circulation_flag": {},
+                        "other_metadata/average_bit_rate": {},
+                        "other_metadata/packet_store_id": {},
+                        "other_metadata/packet_version": {},
+                        "other_metadata/packet_type": {},
+                        "other_metadata/header_flag": {},
+                        "other_metadata/packet_category": {},
+                        "other_metadata/application_process_identifier": {},
+                        "other_metadata/sequence_flag": {},
+                        "other_metadata/synchronisation_marker": {},
+                        "other_metadata/event_control_code": {},
+                        "other_metadata/test_mode": {},
+                        "other_metadata/instrument_configuration_id": {},
+                        "other_metadata/consolidation": {},
+                        "other_metadata/product_sensing_consolidation": {},
+                        "other_metadata/byte_order": {},
+                        "other_metadata/cal_isp_present": {},
+                        "other_metadata/noise_isp_present": {},
+                        "other_metadata/slice_product_flag": {},
+                        "other_metadata/echo_compression_type": {},
+                        "other_metadata/noise_compression_type": {},
+                        "other_metadata/cal_compression_type": {},
+                        "other_metadata/transmitter_receiver_polarisation": {},
+                        "other_metadata/packet_count": {},
+                        "other_metadata/missing_packets": {},
+                        "other_metadata/corrupted_packets": {},
+                        "other_metadata/duplicated_packets": {},
+                        "processing_history": {
+                            "required": false,
+                            "dont_look_under": true
+                        },
+                        "stac_discovery/properties/processing:software": {
+                            "required": false,
+                            "dont_look_under": true
+                        }
+                    }
+                },
+                "S01SN3RAW_20200901T105653_0027_C2021_TA9D_03E80_HV.zarr": {
+                    "product_type": "S01SN3RAW",
+                    "variables": {
+                        "/measurements/echo": {
+                            "dtype": "uint8",
+                            "dims": [
+                                "packet_number",
+                                "packet_length"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/packet_data_length": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/radar_sample_count_service": {
+                            "dtype": "uint16",
+                            "dims": [
+                                "packet_number"
+                            ],
+                            "attrs": {
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dimensions": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        }
+                    },
+                    "attrs": {
+                        "stac_discovery/type": {},
+                        "stac_discovery/stac_version": {},
+                        "stac_discovery/stac_extensions": {},
+                        "stac_discovery/id": {},
+                        "stac_discovery/geometry/type": {},
+                        "stac_discovery/geometry/coordinates": {},
+                        "stac_discovery/bbox": {},
+                        "stac_discovery/properties/datetime": {},
+                        "stac_discovery/properties/start_datetime": {},
+                        "stac_discovery/properties/end_datetime": {},
+                        "stac_discovery/properties/created": {},
+                        "stac_discovery/properties/sat:orbitcycle": {},
+                        "stac_discovery/properties/sat:platform_international_designator": {},
+                        "stac_discovery/properties/sat:anx_datetime": {},
+                        "stac_discovery/properties/sat:relative_orbit": {},
+                        "stac_discovery/properties/sat:absolute_orbit": {},
+                        "stac_discovery/properties/sat:orbit_state": {},
+                        "stac_discovery/properties/processing:expression": {},
+                        "stac_discovery/properties/platform": {},
+                        "stac_discovery/properties/eopf:instrument_mode": {},
+                        "stac_discovery/properties/providers": {},
+                        "stac_discovery/properties/processing:level": {},
+                        "stac_discovery/properties/product:type": {},
+                        "stac_discovery/properties/instruments": {},
+                        "stac_discovery/properties/constellation": {},
+                        "stac_discovery/properties/product:timeliness_category": {},
+                        "stac_discovery/properties/product:timeliness": {},
+                        "stac_discovery/properties/eopf:datatake_id": {},
+                        "stac_discovery/properties/processing:facility": {},
+                        "stac_discovery/links": {},
+                        "other_metadata/eopf_category": {},
+                        "other_metadata/phase_identifier": {},
+                        "other_metadata/start_datetime_anx": {},
+                        "other_metadata/stop_datetime_anx": {},
+                        "other_metadata/circulation_flag": {},
+                        "other_metadata/average_bit_rate": {},
+                        "other_metadata/packet_store_id": {},
+                        "other_metadata/packet_version": {},
+                        "other_metadata/packet_type": {},
+                        "other_metadata/header_flag": {},
+                        "other_metadata/packet_category": {},
+                        "other_metadata/application_process_identifier": {},
+                        "other_metadata/sequence_flag": {},
+                        "other_metadata/synchronisation_marker": {},
+                        "other_metadata/event_control_code": {},
+                        "other_metadata/test_mode": {},
+                        "other_metadata/instrument_configuration_id": {},
+                        "other_metadata/consolidation": {},
+                        "other_metadata/product_sensing_consolidation": {},
+                        "other_metadata/byte_order": {},
+                        "other_metadata/cal_isp_present": {},
+                        "other_metadata/noise_isp_present": {},
+                        "other_metadata/slice_product_flag": {},
+                        "other_metadata/echo_compression_type": {},
+                        "other_metadata/noise_compression_type": {},
+                        "other_metadata/cal_compression_type": {},
+                        "other_metadata/transmitter_receiver_polarisation": {},
+                        "other_metadata/packet_count": {},
+                        "other_metadata/missing_packets": {},
+                        "other_metadata/corrupted_packets": {},
+                        "other_metadata/duplicated_packets": {},
+                        "processing_history": {
+                            "required": false,
+                            "dont_look_under": true
+                        },
+                        "stac_discovery/properties/processing:software": {
+                            "required": false,
+                            "dont_look_under": true
+                        }
+                    }
+                }
+            },
+            "sub_containers": {},
+            "attrs": {
+                "stac_discovery/type": {},
+                "stac_discovery/stac_version": {},
+                "stac_discovery/stac_extensions": {},
+                "stac_discovery/id": {},
+                "stac_discovery/geometry/type": {},
+                "stac_discovery/geometry/coordinates": {},
+                "stac_discovery/bbox": {},
+                "stac_discovery/properties/datetime": {},
+                "stac_discovery/properties/start_datetime": {},
+                "stac_discovery/properties/end_datetime": {},
+                "stac_discovery/properties/created": {},
+                "stac_discovery/properties/sat:orbitcycle": {},
+                "stac_discovery/properties/sat:platform_international_designator": {},
+                "stac_discovery/properties/sat:anx_datetime": {},
+                "stac_discovery/properties/sat:relative_orbit": {},
+                "stac_discovery/properties/sat:absolute_orbit": {},
+                "stac_discovery/properties/sat:orbit_state": {},
+                "stac_discovery/properties/processing:expression": {},
+                "stac_discovery/properties/platform": {},
+                "stac_discovery/properties/eopf:instrument_mode": {},
+                "stac_discovery/properties/providers": {},
+                "stac_discovery/properties/processing:level": {},
+                "stac_discovery/properties/product:type": {},
+                "stac_discovery/properties/instruments": {},
+                "stac_discovery/properties/constellation": {},
+                "stac_discovery/properties/product:timeliness_category": {},
+                "stac_discovery/properties/product:timeliness": {},
+                "stac_discovery/properties/eopf:datatake_id": {},
+                "stac_discovery/properties/processing:facility": {},
+                "stac_discovery/links": {},
+                "stac_discovery/assets/S01SN3ANC_20200901T105653_0027_C2021_T14C_03E80_HV.zarr/href": {},
+                "stac_discovery/assets/S01SN3RAW_20200901T105653_0027_C2021_TA9D_03E80_HV.zarr/href": {},
+                "other_metadata/eopf_category": {},
+                "other_metadata/phase_identifier": {},
+                "other_metadata/start_datetime_anx": {},
+                "other_metadata/stop_datetime_anx": {},
+                "other_metadata/circulation_flag": {},
+                "other_metadata/average_bit_rate": {},
+                "other_metadata/packet_store_id": {},
+                "other_metadata/packet_version": {},
+                "other_metadata/packet_type": {},
+                "other_metadata/header_flag": {},
+                "other_metadata/packet_category": {},
+                "other_metadata/application_process_identifier": {},
+                "other_metadata/sequence_flag": {},
+                "other_metadata/synchronisation_marker": {},
+                "other_metadata/event_control_code": {},
+                "other_metadata/test_mode": {},
+                "other_metadata/instrument_configuration_id": {},
+                "other_metadata/consolidation": {},
+                "other_metadata/product_sensing_consolidation": {},
+                "other_metadata/byte_order": {},
+                "other_metadata/cal_isp_present": {},
+                "other_metadata/noise_isp_present": {},
+                "other_metadata/slice_product_flag": {},
+                "other_metadata/echo_compression_type": {},
+                "other_metadata/noise_compression_type": {},
+                "other_metadata/cal_compression_type": {},
+                "other_metadata/transmitter_receiver_polarisation": {},
+                "other_metadata/packet_count": {},
+                "other_metadata/missing_packets": {},
+                "other_metadata/corrupted_packets": {},
+                "other_metadata/duplicated_packets": {},
+                "stac_discovery/properties/processing:software": {
+                    "required": false,
+                    "dont_look_under": true
+                }
+            }
+        }
+    },
+    "attrs": {
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/id": {},
+        "stac_discovery/geometry/type": {},
+        "stac_discovery/geometry/coordinates": {},
+        "stac_discovery/bbox": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/sat:orbitcycle": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/sat:anx_datetime": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:orbit_state": {},
+        "stac_discovery/properties/processing:expression": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/product:timeliness_category": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/eopf:datatake_id": {},
+        "stac_discovery/links": {},
+        "stac_discovery/assets/S01SN3RAW_20200901T105653_0027_C2021_T000_03E80_HV.zarr/href": {},
+        "other_metadata/eopf_category": {},
+        "other_metadata/phase_identifier": {},
+        "other_metadata/start_datetime_anx": {},
+        "other_metadata/stop_datetime_anx": {},
+        "other_metadata/circulation_flag": {},
+        "other_metadata/average_bit_rate": {},
+        "other_metadata/packet_store_id": {},
+        "other_metadata/packet_version": {},
+        "other_metadata/packet_type": {},
+        "other_metadata/header_flag": {},
+        "other_metadata/packet_category": {},
+        "other_metadata/application_process_identifier": {},
+        "other_metadata/sequence_flag": {},
+        "other_metadata/synchronisation_marker": {},
+        "other_metadata/event_control_code": {},
+        "other_metadata/test_mode": {},
+        "other_metadata/instrument_configuration_id": {},
+        "other_metadata/consolidation": {},
+        "other_metadata/product_sensing_consolidation": {},
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
+    }
+}

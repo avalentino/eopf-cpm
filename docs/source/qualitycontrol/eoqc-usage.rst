@@ -272,6 +272,7 @@ Usage
 
     product = init_datatree("test")
     product.cpm.product_type = "DUMMY_PRODUCT_TYPE"
+    product.cpm.processing_version = "1.0.0"
     product.attrs["stac_discovery"]["properties"].update(
         {
             "start_datetime": "2022-06-14T13:00:43.45Z",
@@ -298,11 +299,12 @@ The checklist :
 
     {
     "identifier": "DUMMY",
-    "version": "01.00.00",
+    "version": "1.0.0",
     "product_type": "DUMMY_PRODUCT_TYPE",
-    "inspection_list": [
-        "always_true"
-    ]
+    "product_version": "1.0.0",
+    "inspection_list": {
+        "always_true" : "0.0.1"
+    }
     }
 
 The inspection definition :
@@ -332,12 +334,15 @@ The inspection definition :
 .. jupyter-execute::
 
     import json
-    my_checklist_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_checklist.json'))
-    with open(my_checklist_file,"w") as f:
-        json.dump({"identifier": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
-                "inspection_list": ["check_datatake_type","always_true"]},f)
+    from pathlib import Path
 
-    my_inspection_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_inspections.json'))
+    my_checklist_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'checklists','my_checklist.json'))
+    Path(os.path.join(os.getcwd(), 'docs', 'build', 'checklists')).mkdir(exist_ok=True)
+    with open(my_checklist_file,"w") as f:
+        json.dump({"identifier": "MY_CHECKLIST","version": "1.4.0", "product_type": "MY_PRODUCT_TYPE","product_version": "1.1.0",
+                "inspection_list": {"check_datatake_type":"0.0.1","always_true":"0.0.1"}},f)
+
+    my_inspection_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'checklists','my_inspections.json'))
     with open(my_inspection_file,"w") as f:
         json.dump({"quality_inspections": [
             {
@@ -366,11 +371,12 @@ The inspection definition :
         }
         ]},f)
 
-    eoqc_proc: EOQCProcessor = EOQCProcessor(config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))],
+    eoqc_proc: EOQCProcessor = EOQCProcessor(config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','checklists'))],
                 report_folder=DIR_TO_WRITE_YOUR_REPORT)
 
     product = init_datatree("test")
     product.cpm.product_type = "MY_PRODUCT_TYPE"
+    product.cpm.processing_version = "1.1.0"
     product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
     product.attrs["stac_discovery"]["properties"].update(
         {

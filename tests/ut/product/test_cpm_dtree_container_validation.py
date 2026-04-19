@@ -22,7 +22,7 @@ from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.product.datatree_container_validation import (
     EOContainerModel,
     container_to_model,
@@ -100,7 +100,7 @@ def container() -> DataTree:
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.01",
+            "processing:version": "1.0.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -128,7 +128,7 @@ def container() -> DataTree:
 @pytest.fixture
 def container_model() -> EOContainerModel:
     return EOContainerModel(
-        container_type_regex="S3SLSLSTC",
+        product_type="S3SLSLSTC",
         attrs={
             "stac_discovery/type": AttributeModel(),
             "stac_discovery/stac_version": AttributeModel(),
@@ -171,7 +171,7 @@ def container_model() -> EOContainerModel:
         },
         sub_products={
             "product.*": EOProductModel(
-                product_type_regex="S3SLSLST",
+                product_type="S3SLSLST",
                 attrs={
                     "stac_discovery/type": AttributeModel(),
                     "stac_discovery/stac_version": AttributeModel(),

@@ -55,7 +55,6 @@ def init_datatree(
     """
     dt = DataTree(name=product_name)
     dt.cpm.declare_as_product()
-    dt.cpm.product_type = None  # will be set later
     # ensure stac_discovery exists
     dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
     return dt

@@ -1,0 +1,931 @@
+{
+    "product_type": "S03SYNVGT",
+    "product_version": "1.0.0",
+    "mapping_version": "1.0.0",
+    "recognition": {
+        "filename_pattern": "S3._SY_2_VGP___.*SEN3|S03SYNVGT.*"
+    },
+    "chunk_sizes": {
+        "rows": 1024,
+        "columns": 1024
+    },
+    "data_mapping": [
+        {
+            "target_path": "attrs:/:stac_discovery",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "/measurements/b0",
+            "source_path": "B0.nc:B0",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "top-of-atmosphere reflectance for VGT B0 channel",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "b0",
+            "coords_namespace": "measurements"
+        },
+        {
+            "target_path": "/measurements/lat_bnds",
+            "source_path": "B0.nc:lat_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lat_bnds",
+            "coords_namespace": "measurements"
+        },
+        {
+            "target_path": "coords:measurements:latitude",
+            "source_path": "B0.nc:latitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/measurements/lon_bnds",
+            "source_path": "B0.nc:lon_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lon_bnds",
+            "coords_namespace": "measurements"
+        },
+        {
+            "target_path": "coords:measurements:longitude",
+            "source_path": "B0.nc:longitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/measurements/b2",
+            "source_path": "B2.nc:B2",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "top-of-atmosphere reflectance for VGT B2 channel",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "b2",
+            "coords_namespace": "measurements"
+        },
+        {
+            "target_path": "/measurements/b3",
+            "source_path": "B3.nc:B3",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "top-of-atmosphere reflectance for VGT B3 channel",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "b3",
+            "coords_namespace": "measurements"
+        },
+        {
+            "target_path": "/measurements/mir",
+            "source_path": "MIR.nc:MIR",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "top-of-atmosphere reflectance for VGT MIR channel",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -10000,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "mir",
+            "coords_namespace": "measurements"
+        },
+        {
+            "target_path": "/conditions/auxiliary/ag",
+            "source_path": "ag.nc:AG",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "aerosol optical thickness at 550 nm",
+                    "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "ag",
+            "coords_namespace": "auxiliary"
+        },
+        {
+            "target_path": "/conditions/auxiliary/lat_bnds",
+            "source_path": "ag.nc:lat_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lat_bnds",
+            "coords_namespace": "auxiliary"
+        },
+        {
+            "target_path": "coords:auxiliary:latitude",
+            "source_path": "ag.nc:latitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/conditions/auxiliary/lon_bnds",
+            "source_path": "ag.nc:lon_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lon_bnds",
+            "coords_namespace": "auxiliary"
+        },
+        {
+            "target_path": "coords:auxiliary:longitude",
+            "source_path": "ag.nc:longitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/conditions/auxiliary/og",
+            "source_path": "og.nc:OG",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "total column ozone",
+                    "units": "atm.cm",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "og",
+            "coords_namespace": "auxiliary"
+        },
+        {
+            "target_path": "/conditions/geometry/saa",
+            "source_path": "saa.nc:SAA",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -128,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "solar azimuth angle",
+                    "standard_name": "solar_azimuth_angle",
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -128,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "saa",
+            "coords_namespace": "geometry"
+        },
+        {
+            "target_path": "/quality/status_flags",
+            "source_path": "sm.nc:SM",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 1,
+                    "eopf_target_dtype": "uint16"
+                },
+                "attributes": {
+                    "flag_masks": [
+                        1024,
+                        512,
+                        256,
+                        128,
+                        64,
+                        32,
+                        16,
+                        8,
+                        4,
+                        3,
+                        3,
+                        3,
+                        3
+                    ],
+                    "flag_meanings": "ag_saturated toa_ndvi_saturated ndvi_saturated b0_good b2_good b3_good mir_good land ice_or_snow cloud uncertain unfilled clear",
+                    "flag_values": [
+                        1024,
+                        512,
+                        256,
+                        128,
+                        64,
+                        32,
+                        16,
+                        8,
+                        4,
+                        3,
+                        2,
+                        1,
+                        0
+                    ],
+                    "long_name": "status flags",
+                    "standard_name": "status_flag",
+                    "fill_value": 1,
+                    "dtype": "<u2"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "status_flags",
+            "coords_namespace": "quality"
+        },
+        {
+            "target_path": "/quality/lat_bnds",
+            "source_path": "sm.nc:lat_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lat_bnds",
+            "coords_namespace": "quality"
+        },
+        {
+            "target_path": "coords:quality:latitude",
+            "source_path": "sm.nc:latitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/quality/lon_bnds",
+            "source_path": "sm.nc:lon_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lon_bnds",
+            "coords_namespace": "quality"
+        },
+        {
+            "target_path": "coords:quality:longitude",
+            "source_path": "sm.nc:longitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/conditions/geometry/sza",
+            "source_path": "sza.nc:SZA",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "solar zenith angle",
+                    "standard_name": "solar_zenith_angle",
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "sza",
+            "coords_namespace": "geometry"
+        },
+        {
+            "target_path": "/conditions/geometry/vaa",
+            "source_path": "vaa.nc:VAA",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -128,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "view azimuth angle",
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": -128,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "vaa",
+            "coords_namespace": "geometry"
+        },
+        {
+            "target_path": "/conditions/geometry/lat_bnds",
+            "source_path": "vaa.nc:lat_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lat_bnds",
+            "coords_namespace": "geometry"
+        },
+        {
+            "target_path": "coords:geometry:latitude",
+            "source_path": "vaa.nc:latitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/conditions/geometry/lon_bnds",
+            "source_path": "vaa.nc:lon_bnds",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude",
+                    "vertices"
+                ],
+                "mask_and_scale": {
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude cell boundaries",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "lon_bnds",
+            "coords_namespace": "geometry"
+        },
+        {
+            "target_path": "coords:geometry:longitude",
+            "source_path": "vaa.nc:longitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "attributes": {
+                    "long_name": "longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "dtype": "<f8",
+                    "fill_value": 9.969209968386869e+36
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "/conditions/geometry/vza",
+            "source_path": "vza.nc:VZA",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "view zenith angle",
+                    "units": "degrees",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "vza",
+            "coords_namespace": "geometry"
+        },
+        {
+            "target_path": "/conditions/auxiliary/wvg",
+            "source_path": "wvg.nc:WVG",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "mask_and_scale": {
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "attributes": {
+                    "long_name": "total column water vapor",
+                    "units": "g.cm-2",
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
+                    "fill_value": 255,
+                    "dtype": "<f8",
+                    "scale_factor": "from_legacy_attr:scale_factor"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "short_name": "wvg",
+            "coords_namespace": "auxiliary"
+        }
+    ],
+    "stac_discovery": {
+        "type": "Text(Feature)",
+        "stac_version": "Text(1.1.0)",
+        "stac_extensions": [
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/classification/v2.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
+            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/projection/v2.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
+        ],
+        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+        "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
+        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
+        "collection": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+        "properties": {
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
+            "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
+            "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
+            "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
+            "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
+            "instruments": [
+                "olci",
+                "slstr"
+            ],
+            "constellation": "Text(sentinel-3)",
+            "gsd": "to_number(metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+            "providers": [
+                {
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@name)",
+                    "roles": [
+                        "Text(processor)"
+                    ]
+                },
+                {
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@organisation)",
+                    "roles": [
+                        "Text(producer)"
+                    ]
+                }
+            ],
+            "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
+            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
+            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+            "product:type": "Text(S03SYNVGT)",
+            "proj:shape": [
+                {
+                    "name": "Text(synergy-VGT)",
+                    "rows": "to_int(metadataSection/metadataObject[@ID='ProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/synergy:imageSize/sentinel3:rows)",
+                    "columns": "to_int(metadataSection/metadataObject[@ID='ProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/synergy:imageSize/sentinel3:columns)"
+                }
+            ],
+            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
+            "sat:orbit_cycle": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+            "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
+            "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
+            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
+            "processing:lineage": "Text(systematic)",
+            "processing:facility": "(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name)[1]",
+            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
+            "processing:level": "Text(L2)",
+            "mission": "Text(copernicus)"
+        },
+        "links": [
+            {
+                "rel": "Text(collection)",
+                "href": "Text(./.zattrs.json)",
+                "type": "Text(application/json)"
+            }
+        ],
+        "assets": {
+            "analytic": {
+                "href": "Text(null)"
+            }
+        }
+    },
+    "other_metadata": {
+        "eopf_category": "Text(eoproduct)",
+        "data_information": {
+            "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:measurementAccuracy",
+            "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:accuracyReference",
+            "earth_sun_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:earthSunDistance)",
+            "ocl_status": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:oclStatus",
+            "sampling": {
+                "along_track_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:samplingParameters/olci:alTimeSampling)",
+                "along_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
+                "across_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+                "rows_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:samplingParameters/olci:rowsPerTiePoint)",
+                "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/synergy:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
+            }
+        },
+        "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+        "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+        "ephemeris": {
+            "start": {
+                "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                "position": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
+                },
+                "velocity": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                }
+            },
+            "stop": {
+                "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                "position": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                },
+                "velocity": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
+                }
+            }
+        },
+        "product_unit": {
+            "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
+            "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
+            "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
+        }
+    },
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+    "manifest_template_path": {
+        "template_folder": "$EOPF_ROOT/store/templates",
+        "template_name": "S03OLCERR_manifest.xml"
+    },
+    "namespaces": {
+        "xfdu": "urn:ccsds:schema:xfdu:1",
+        "gml": "http://www.opengis.net/gml",
+        "safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
+        "olci": "http://www.esa.int/safe/sentinel/sentinel-3/synergy/1.0",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    }
+}

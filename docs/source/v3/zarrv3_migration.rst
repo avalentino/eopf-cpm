@@ -140,7 +140,7 @@ Zarr V3 introduces a **new codec pipeline**:
 * V2 codecs (e.g. Blosc configurations) are **not directly reusable**
 * Encoding must be adapted to the new specification
 
-.. warn::
+.. warning::
 
     Any hardcoded V2 encoding must be removed or rewritten
 

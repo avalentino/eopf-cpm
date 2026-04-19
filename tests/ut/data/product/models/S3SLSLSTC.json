@@ -1,4 +1,7 @@
 {
+    "product_type": "S3SLSLSTC",
+    "product_version": "1.0.1",
+    "model_version": "1.0.0",
     "container_type_regex": "S3SLSLSTC",
     "sub_products": {
         "product": {

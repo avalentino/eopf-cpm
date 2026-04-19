@@ -12,10 +12,11 @@ Here is an example of a JSON mapping file with rechunk option for "otci" variabl
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE06_S03OLCLFR",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE06_S3._OL_2_LFR.*SEN3|SAMPLE06_S03OLCLFR.*",
-            "product_type": "SAMPLE06_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE06_S3._OL_2_LFR.*SEN3|SAMPLE06_S03OLCLFR.*"
         },
         "chunk_sizes": {
             "rows": 512,

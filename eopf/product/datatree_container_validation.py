@@ -24,18 +24,18 @@ from logging import Logger
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from xarray import DataTree
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
 from eopf.product.datatree_product_validation import (
     EOProductModel,
     check_coherent_dimension_product,
     check_eoproduct_validity,
-    check_product_model_validity,
+    validate_product_against_installed_model,
     model_to_product,
     product_to_model,
     validate_product_against_model,
@@ -51,6 +51,8 @@ from eopf.product.datatree_validation import (
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
+from eopf.product.model_factory import EOPFModelFactory
+
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -97,7 +99,7 @@ def is_valid_container(
     checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
         ValidationMode.STRUCTURE: [check_eocontainer_validity],
         ValidationMode.STAC: [check_stac_validity],
-        ValidationMode.MODEL: [check_container_model_validity],
+        ValidationMode.MODEL: [validate_container_against_installed_model],
         ValidationMode.NONE: [],
     }
 
@@ -137,6 +139,31 @@ def check_eocontainer_validity(container: DataTree, out_anomalies: List[AnomalyD
             check_eocontainer_validity(element, out_anomalies, logger)
 
 
+def check_coherent_dimension_container(
+    eo_container: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+    Check that the dimensions of the container are coherent together
+
+    Parameters
+    ----------
+    eo_container
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
+    for p in eo_container.children.values():
+        if p.cpm.product_kind == EOPRODUCT_CATEGORY:
+            check_coherent_dimension_product(p, out_anomalies, logger)
+        elif p.cpm.product_kind == EOCONTAINER_CATEGORY:
+            check_coherent_dimension_container(p, out_anomalies, logger)
+
+
 ############################################
 #   EOContainer contract validation part
 ############################################
@@ -144,16 +171,154 @@ def check_eocontainer_validity(container: DataTree, out_anomalies: List[AnomalyD
 
 class EOContainerModel(BaseModel):
     """
-    Pydantic container model
+    Pydantic model describing constraints for an EOPF container ``DataTree``.
+
+    Notes
+    -----
+    Containers follow the same metadata versioning principles as products.
+
+    This model is used for:
+
+    - final published container validation
+    - intermediate/internal container validation
+    - nested sub-container validation
+
+    The model therefore remains flexible:
+
+    - ``product_type=None`` means no type constraint
+    - ``product_version=None`` means no version constraint
+    - ``model_version`` is metadata about the validation model itself and is
+      not compared against the validated container
+
+    Matching semantics depend on the validation context:
+
+    - for final containers, ``product_type`` and ``product_version`` are
+      matched using exact equality
+    - for intermediate or nested containers, they may be interpreted as regex
+      patterns
     """
 
-    container_type_regex: str = ".*"
+    product_type: str | None = None
+    product_version: str | None = None
+    model_version: str | None = None
+
     sub_products: Optional[Dict[str, EOProductModel]] = None
     sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
+
     attrs: Optional[Dict[str, "AttributeModel"]] = None
-    # Will retain a jsonschema
     attrs_schema: Optional[Dict[str, Any]] = None
+
     required: bool = True
+
+    @field_validator("product_type")
+    @classmethod
+    def _validate_product_type(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+
+        value = value.strip()
+        if not value:
+            raise ValueError("product_type cannot be empty")
+
+        return value
+
+    @field_validator("product_version", "model_version")
+    @classmethod
+    def _validate_versions(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+
+        value = value.strip()
+        if not value:
+            raise ValueError("version fields cannot be empty")
+
+        validate_semver(value)
+        return value
+
+
+def validate_container_against_installed_model(
+    container: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Logger,
+    validate_children_against_installed_models: bool = True,
+) -> None:
+    """
+    Validate a container against its resolved installed model.
+
+    The model is resolved from the configured model repository using the
+    container ``product_type`` and ``product_version`` metadata, then loaded
+    and applied to the input container.
+
+    Optionally, child containers and child products are also validated against
+    their own installed models.
+
+    Parameters
+    ----------
+    container
+        Input EOContainer to validate.
+    out_anomalies
+        Output anomaly list.
+    logger
+        Logger used to emit diagnostics.
+    validate_children_against_installed_models
+        Whether child products and child containers should also be validated
+        against their own resolved installed models.
+
+    Returns
+    -------
+    None
+        Detected issues are appended to ``out_anomalies``.
+    """
+
+    if container.cpm.product_type is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No container type found in container '{container.name}'",
+            logger,
+        )
+        return
+    if container.cpm.processing_version is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No processing_version found in container '{container.name}' "
+            f"for product_type={container.cpm.product_type}",
+            logger,
+        )
+        return
+    try:
+        model_factory = EOPFModelFactory()
+        model_local = model_factory.get_model_path(
+            product_type=container.cpm.product_type,
+            product_version=container.cpm.processing_version,
+        )
+    except Exception as exc:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            str(exc),
+            logger,
+        )
+        return
+
+    if logger is not None:
+        logger.debug(f"Found model file: {model_local}")
+    data = load_json_file(model_local)
+    loaded_cont = EOContainerModel(**data)
+    validate_container_against_model(container, loaded_cont, "EXACT", out_anomalies, logger)
+
+    if validate_children_against_installed_models:
+        for element in container.children.values():
+            if element.cpm.product_kind == EOCONTAINER_CATEGORY:
+                validate_container_against_installed_model(
+                    element,
+                    out_anomalies,
+                    logger,
+                    validate_children_against_installed_models,
+                )
+            if element.cpm.product_kind == EOPRODUCT_CATEGORY:
+                validate_product_against_installed_model(element, out_anomalies, logger)
 
 
 def validate_container_against_model(
@@ -164,22 +329,54 @@ def validate_container_against_model(
     logger: Logger,
 ) -> None:
     """
-    Validate container against its model
+    Validate a container against an :class:`EOContainerModel`.
+
+    Validation behavior depends on whether the validated container is
+    considered a final published container or an intermediate/internal one.
+
+
+    - ``product_type`` is interpreted as a regex pattern
+
+    The function also validates:
+
+    - attributes against the JSON schema
+    - attributes against the explicit attribute model
+    - child products against child product models
+    - child containers against child container models
 
     Parameters
     ----------
     container
+        Container to validate.
     model
+        Container model.
     mode
+        Validation strictness / anomaly handling mode.
     out_anomalies
+        Output anomaly list.
     logger
+        Logger used to emit diagnostics.
+
 
     Returns
     -------
-
+    None
+        Detected issues are appended to ``out_anomalies``.
     """
     logger.info(f"Validating {container.name}")
-    _validate_container_type(container, model, out_anomalies, logger)
+    _validate_container_type(
+        container,
+        model,
+        out_anomalies,
+        logger,
+    )
+    _validate_container_version(
+        container,
+        model,
+        out_anomalies,
+        logger,
+    )
+
     product_regex_matched, container_regex_matched = _validate_container_elements(
         container,
         model,
@@ -198,6 +395,93 @@ def validate_container_against_model(
     )
     validate_attrs_against_jsonschema(container, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_against_model(container, model.attrs, mode, out_anomalies, logger)
+
+
+def _validate_container_type(
+    container: DataTree,
+    model: EOContainerModel,
+    out_anomalies: List["AnomalyDescriptor"],
+    logger: Logger,
+) -> None:
+    """
+    Validate container type according to the model and validation context.
+
+    Parameters
+    ----------
+    container
+        Container to validate.
+    model
+        Container model.
+    out_anomalies
+        Output anomaly list.
+    logger
+        Logger used to emit diagnostics.
+
+
+    Returns
+    -------
+    None
+    """
+    if model.product_type is not None:
+        if container.cpm.product_type is None:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                "Input container product_type is None",
+                logger,
+            )
+        elif re.fullmatch(model.product_type, container.cpm.product_type) is None:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong product type detected on container {container.cpm.product_type} "
+                f"doesn't match {model.product_type} on container {container.name}",
+                logger,
+            )
+
+
+def _validate_container_version(
+    container: DataTree,
+    model: EOContainerModel,
+    out_anomalies: List["AnomalyDescriptor"],
+    logger: Logger,
+) -> None:
+    """
+    Validate container version according to the model and validation context.
+
+    Parameters
+    ----------
+    container
+        Container to validate.
+    model
+        Container model.
+    out_anomalies
+        Output anomaly list.
+    logger
+        Logger used to emit diagnostics.
+    final_product
+        Whether strict exact matching must be used.
+
+    Returns
+    -------
+    None
+    """
+    if model.product_version is not None:
+        if container.cpm.processing_version is None:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                "Input container product version is None",
+                logger,
+            )
+        elif container.cpm.processing_version != model.product_version:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong container product version detected on product {container.cpm.processing_version} "
+                f"doesn't match model {model.product_version} on container {container.name}",
+                logger,
+            )
 
 
 def _validate_mandatory_container_elements(
@@ -375,96 +659,6 @@ def _validate_sub_product(
     return found
 
 
-def _validate_container_type(
-    container: DataTree,
-    model: EOContainerModel,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Logger,
-) -> None:
-    """
-    Validate the container type according to the model
-
-    Parameters
-    ----------
-    container
-    model
-    out_anomalies
-    logger
-
-    Returns
-    -------
-
-    """
-    if model.container_type_regex == ".*":
-        return
-    if container.cpm.product_type is None:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            "Input container type is None",
-            logger,
-        )
-    elif not re.fullmatch(model.container_type_regex, container.cpm.product_type):
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"Wrong container type detected on product '{container.cpm.product_type}' "
-            f"doesn't match '{model.container_type_regex}'",
-            logger,
-        )
-
-
-def check_container_model_validity(
-    container: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Logger,
-    check_submodels: bool = True,
-) -> None:
-    """
-    Check if the input product/container is valid against it's model.
-    .
-
-    Parameters
-    ----------
-        logger
-        out_anomalies
-        check_submodels : check sub products and sub containers against their own models
-        container: input EOContainer
-
-    """
-
-    models_folder = str(EOConfiguration().get("model__folder"))
-    if container.cpm.product_type is None:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"No container type found in container '{container.name}'",
-            logger,
-        )
-        return
-    model_local = Path(models_folder) / f"{container.cpm.product_type}.json"
-    if not model_local.exists():
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"No container type model '{model_local}' found in folder '{models_folder}'",
-            logger,
-        )
-        return
-    else:
-        logger.info(f"Using model file {model_local}")
-    data = load_json_file(model_local)
-    loaded_cont = EOContainerModel(**data)
-    validate_container_against_model(container, loaded_cont, "EXACT", out_anomalies, logger)
-
-    if check_submodels:
-        for element in container.children.values():
-            if element.cpm.product_kind == EOCONTAINER_CATEGORY:
-                check_container_model_validity(element, out_anomalies, logger, check_submodels)
-            if element.cpm.product_kind == EOPRODUCT_CATEGORY:
-                check_product_model_validity(element, out_anomalies, logger)
-
-
 ################################################
 # EOContainer Model utility functions
 ################################################
@@ -484,7 +678,7 @@ def container_to_model(container: DataTree) -> EOContainerModel:
 
     """
     model = EOContainerModel(
-        container_type_regex=(container.cpm.product_type if container.cpm.product_type is not None else ".*"),
+        product_type=(container.cpm.product_type if container.cpm.product_type is not None else ".*"),
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(container.attrs)},
         sub_products={
             n: product_to_model(product=p)
@@ -564,7 +758,7 @@ def model_to_container(model: EOContainerModel) -> DataTree:
     attrs_to_use = {} if model.attrs is None else model.attrs
     result = DataTree(name="TOBEDEFINED")
     result.attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
-    result.cpm.product_type = model.container_type_regex
+    result.cpm.product_type = model.product_type
     if model.sub_products is not None:
         for product_name, constraint in model.sub_products.items():
             result[product_name] = model_to_product(constraint)
@@ -573,28 +767,3 @@ def model_to_container(model: EOContainerModel) -> DataTree:
             result[container_name] = model_to_container(container_constraint)
 
     return result
-
-
-def check_coherent_dimension_container(
-    eo_container: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
-) -> None:
-    """
-    Check that the dimensions of the container are coherent together
-
-    Parameters
-    ----------
-    eo_container
-    out_anomalies
-    logger
-
-    Returns
-    -------
-
-    """
-    for p in eo_container.children.values():
-        if p.cpm.product_kind == EOPRODUCT_CATEGORY:
-            check_coherent_dimension_product(p, out_anomalies, logger)
-        elif p.cpm.product_kind == EOCONTAINER_CATEGORY:
-            check_coherent_dimension_container(p, out_anomalies, logger)

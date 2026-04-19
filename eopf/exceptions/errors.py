@@ -589,3 +589,16 @@ class MappingManagerError(ExceptionWithExitCode):
 
 class MappingManagerPreProcessingError(ExceptionWithExitCode):
     """When preprocessing required by a mapping can not be carried"""
+
+
+########################
+# Validation models exceptions
+########################
+
+
+class ModelMissingError(ExceptionWithExitCode):
+    """Raised when an error occurs during the missing model"""
+
+
+class ModelDefinitionError(ExceptionWithExitCode):
+    """When elements of a model are not correctly defined or missing"""

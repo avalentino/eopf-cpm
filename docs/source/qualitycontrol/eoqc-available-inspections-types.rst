@@ -71,7 +71,10 @@ same list:
             "identifier": "common_inspection_group",
             "version": "0.0.1",
             "type": "group",
-            "inspections": ["common_inspection_1", "common_inspection_2"]
+            "inspections": {
+                "common_inspection_1" : "1.0.0",
+                "common_inspection_2" : "1.1.0"
+            }
     }
 
 

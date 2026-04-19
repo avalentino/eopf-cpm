@@ -47,6 +47,6 @@ The EOPF-QC report contains for each inspected product:
     * Plots of key EOProduct’s variables
 """
 
-from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigBuilder
+from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
 
-__all__ = ["EOQCConfig", "EOQCConfigBuilder"]
+__all__ = ["EOQCConfig", "EOQCConfigRepository"]

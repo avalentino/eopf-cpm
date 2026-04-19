@@ -73,10 +73,11 @@ Let's consider the following mapping file:
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE05_S03OLCLFR",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE05_S3._OL_2_LFR.*SEN3|SAMPLE05_S03OLCLFR.*",
-            "product_type": "SAMPLE05_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE05_S3._OL_2_LFR.*SEN3|SAMPLE05_S03OLCLFR.*"
         },
         "data_mapping": [
             {

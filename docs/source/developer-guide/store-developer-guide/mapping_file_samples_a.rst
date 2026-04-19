@@ -10,10 +10,11 @@ First we need to add a new attribute to the ``JSON`` mapping file :``transform``
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE02_S03OLCLFR",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE02_S3._OL_2_LFR.*SEN3|SAMPLE02_S03OLCLFR.*",
-            "product_type": "SAMPLE02_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE02_S3._OL_2_LFR.*SEN3|SAMPLE02_S03OLCLFR.*"
         },
         "data_mapping": [
             {
@@ -114,10 +115,11 @@ The new JSON file that takes into account the georeferencing, temporal and instr
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE03_S03OLCLFR",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE03_S3._OL_2_LFR.*SEN3|SAMPLE03_S03OLCLFR.*",
-            "product_type": "SAMPLE03_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE03_S3._OL_2_LFR.*SEN3|SAMPLE03_S03OLCLFR.*"
         },
         "data_mapping": [
             {

@@ -19,7 +19,6 @@ file handling utilities
 
 """
 
-import glob as gl
 import json
 import os
 import posixpath
@@ -942,19 +941,6 @@ def is_local_path(url: str | Path) -> bool:
     protocol = get_protocol(url)
     return protocol in ("file", None)
 
-    def get_size(self) -> float:
-        if self.isfile():
-            return self.info()["size"]
-        else:
-            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
-
-    def get_number_of_files(self) -> int:
-        if self.isfile():
-            raise NotADirectoryError(
-                f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
-            )
-        return len(self.find())
-
 
 def local_url_to_path(url: str) -> Path:
     if not url.startswith("file://"):
@@ -1003,11 +989,26 @@ def load_json_file(json_path: Union[str, AnyPath, Path]) -> Any:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}") from e
 
 
-def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
-    """Check if text is present in file at product/pattern location"""
-    path = gl.glob(f"{product_path}/{pattern}")[0]
-    with open(path, "r", encoding="utf8") as f:
-        return text in f.read()
+def file_contains_text(
+    product_path: Union[str, AnyPath],
+    pattern: str,
+    text: str,
+) -> bool:
+    """Return True if any file matching pattern contains the given text."""
+
+    base = AnyPath.cast(product_path)
+    matches = list(base.glob(pattern))
+
+    if not matches:
+        return False  # No file found
+
+    for path in matches:
+        with path.open("r", encoding="utf8") as f:
+            for line in f:
+                if text in line:
+                    return True
+
+    return False
 
 
 def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:

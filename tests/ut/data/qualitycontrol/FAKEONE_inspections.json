@@ -88,10 +88,10 @@
             "identifier": "fake_inspection_group",
             "version": "0.0.1",
             "type": "group",
-            "inspections": [
-                "fake_inspection_bis",
-                "fake_inspection_ter"
-            ]
+            "inspections": {
+                "fake_inspection_bis": "0.0.1",
+                "fake_inspection_ter": "0.0.1"
+            }
         }
     ]
 }

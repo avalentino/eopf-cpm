@@ -32,9 +32,9 @@
             "identifier": "fake_inspection_repl_grp",
             "version": "0.0.1",
             "type": "group",
-            "inspections": [
-                "fake_inspection_repl"
-            ]
+            "inspections": {
+                "fake_inspection_repl": "0.0.1"
+            }
         }
     ]
 }

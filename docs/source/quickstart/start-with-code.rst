@@ -74,6 +74,7 @@ Create your first product
      new_eoproduct.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "1.0.0",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
@@ -82,6 +83,8 @@ Create your first product
                 },
             }
      new_eoproduct.cpm.product_kind = EOPRODUCT_CATEGORY
+     # Add your processor to the list of software entry
+     new_eoproduct.cpm.add_processing_software_entry("MyProcessor","1.0.0")
 
      # Check if your new product is valid (it should be the case if it contains
      # mandatory groups)

@@ -65,10 +65,11 @@ Here is a possible JSON mapping file for this example:
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE07b_S03OLCLFR",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*",
-            "product_type": "SAMPLE07b_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*"
         },
         "data_mapping": [
             {
@@ -154,10 +155,11 @@ To correct this the "transpose" attribute will be added to add the correlation i
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE07_S03OLCLFR",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE07_S3._OL_2_LFR.*SEN3|SAMPLE07_S03OLCLFR.*",
-            "product_type": "SAMPLE07_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE07_S3._OL_2_LFR.*SEN3|SAMPLE07_S03OLCLFR.*"
         },
         "data_mapping": [
             {

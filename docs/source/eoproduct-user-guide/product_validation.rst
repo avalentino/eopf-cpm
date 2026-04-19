@@ -145,7 +145,7 @@ Here is an example of a valid EOProduct :
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -254,11 +254,46 @@ Three modes are available for model validation:
  - AT_LEAST: must contains and validate at least the model, extra elements authorized
  - ANY: Will validate the model constraints on existing elements. Can have more or less elements than the model
 
-Official product type models used in `product.is_valid()` are located by default in ``<eopf_cpm_install_folder>/product/models``.
-The default search method is ``<eopf_cpm_install_folder>/product/models/<product_type>.json``
-In case you want to add an additional model folder you can set the EOConfiguration parameter ``model__alt_folder``.
-In case you want to overload an existing model in the CPM installation you can overload the EOConfiguration parameter ``model__folder``
-so that the CPM wont look at installed models but only yours.
+Official product type models used in ``product.is_valid()`` are now versioned.
+
+By default, CPM looks for models in the configured model folder, which points
+to the installed model repository under ``eopf/product/models`` unless
+overridden by configuration.
+
+Model lookup is now based on:
+
+- ``product_type``
+- ``product_version``
+
+inside the JSON file and selects the latest compatible model version for that pair.
+
+The recommended filename format is (even if it is not used in any cases):
+
+.. code-block:: text
+
+    <product_type>_pv<product_version>_mv<model_version>.json
+
+For example:
+
+.. code-block:: text
+
+    S02MSIL1C_pv1.0.0_mv1.0.0.json
+
+Automatic validation does not allow choosing a specific model version.
+It will select the latest available model version compatible with the
+requested ``product_type`` and ``product_version``.
+
+If you want to provide an additional model repository, you can set the
+EOConfiguration parameter ``model__alt_folder``. This folder is searched as
+an additional location.
+
+If you want to fully override the installed CPM models, you can set the
+EOConfiguration parameter ``model__folder`` to your own folder. In that
+case CPM will search your model repository instead of the installed one.
+
+Model files themselves now also contain explicit metadata such as
+``product_type``, ``product_version`` and ``model_version``, so the file
+content and the filename-based discovery remain aligned.
 
 These json models can be created by either using the cli command line:
 
@@ -279,7 +314,7 @@ Here is an example of product model :
 .. code-block:: json
 
     {
-    "product_type_regex": "S3SLSLST.*",
+    "product_type": "S3SLSLST.*",
     "variables": {
         "/measurements/image/b01": {
             "dtype": "int64",
@@ -332,10 +367,10 @@ And container model:
 .. code-block:: json
 
     {
-    "container_type_regex": "S3SLSLSTC",
+    "product_type": "S3SLSLSTC",
     "sub_products": {
         "product": {
-            "product_type_regex": "S3SLSLST",
+            "product_type": "S3SLSLST",
             "variables": {
                 "/measurements/image/b01": {
                     "dtype": "int64",
@@ -427,7 +462,7 @@ For processor input/output validation lighter models can be provided, the json c
 .. code-block:: json
 
     {
-    "product_type_regex": ".*",
+    "product_type": ".*",
     "variables": {
         "/measurements/image/b01": {
             "dtype": "int64",
@@ -446,10 +481,10 @@ And light container model:
 .. code-block:: json
 
     {
-    "container_type_regex": ".*",
+    "product_type": ".*",
     "sub_products": {
         ".*": {
-            "product_type_regex": ".*",
+            "product_type": ".*",
             "variables": {
                 "/measurements/image/b01": {
                     "dtype": "int64",

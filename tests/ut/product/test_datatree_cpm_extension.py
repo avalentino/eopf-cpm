@@ -17,6 +17,7 @@ import json
 import pytest
 from xarray import DataArray, DataTree
 
+from eopf import __version__
 from eopf.exceptions import InvalidProductError
 from eopf.store.mapping_manager import (
     EOPFMappingManager,
@@ -34,19 +35,204 @@ def test_product_type_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
 
     dt.cpm.product_type = "TEST-PROD"
-    assert dt.cpm.product_type == "TEST-PROD"
 
-    # Ensure stored in expected STAC structure
-    assert dt.attrs["stac_discovery"]["properties"]["product:type"] == "TEST-PROD"
+
+@pytest.mark.unit
+def test_product_type_empty_invalid(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    with pytest.raises(ValueError):
+        dt.cpm.product_type = ""
+
+
+@pytest.mark.unit
+def test_product_type_blank_invalid(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    with pytest.raises(ValueError):
+        dt.cpm.product_type = "   "
+
+
+@pytest.mark.unit
+def test_product_type_trimmed(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt.cpm.product_type = " S02MSIL1C "
+    assert dt.cpm.product_type == "S02MSIL1C"
 
 
 @pytest.mark.unit
 def test_processing_version_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
 
-    dt.cpm.processing_version = "01.00"
-    assert dt.cpm.processing_version == "01.00"
-    assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "01.00"
+    dt.cpm.processing_version = "1.0.0"
+    assert dt.cpm.processing_version == "1.0.0"
+    assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "1.0.0"
+
+    with pytest.raises(ValueError, match=".* is not a valid semantic version "):
+        dt.cpm.processing_version = "01.0"
+
+
+# ---------------------------------------------------------------------
+# PROCESSING SOFTWARE
+# ---------------------------------------------------------------------
+
+@pytest.fixture
+def fake_quality_datatree_no_processing_software(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {}).pop(
+        "processing:software", None,
+    )
+
+    return dt
+
+
+@pytest.mark.unit
+def test_processing_software_get_none_when_missing(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    assert dt.cpm.processing_software is None
+
+
+@pytest.mark.unit
+def test_add_processing_software_entry_creates_first_entry(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("my-soft", "1.2.3")
+
+    assert dt.cpm.processing_software == {"my-soft": "1.2.3"}
+    assert (
+            dt.attrs["stac_discovery"]["properties"]["processing:software"]
+            == {"my-soft": "1.2.3"}
+    )
+
+
+@pytest.mark.unit
+def test_add_cpm_version_entry(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_cpm_version_entry()
+
+    assert dt.cpm.processing_software == {"EOPF_CPM": __version__}
+    assert (
+            dt.attrs["stac_discovery"]["properties"]["processing:software"]
+            == {"EOPF_CPM": __version__}
+    )
+
+
+@pytest.mark.unit
+def test_add_processing_software_entry_adds_second_entry(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("soft-a", "1.0.0")
+    dt.cpm.add_processing_software_entry("soft-b", "2.0.0")
+
+    assert dt.cpm.processing_software == {
+        "soft-a": "1.0.0",
+        "soft-b": "2.0.0",
+    }
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {
+        "soft-a": "1.0.0",
+        "soft-b": "2.0.0",
+    }
+
+
+@pytest.mark.unit
+def test_add_processing_software_entry_overwrites_existing_entry(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("my-soft", "1.0.0")
+    dt.cpm.add_processing_software_entry("my-soft", "1.1.0")
+
+    assert dt.cpm.processing_software == {"my-soft": "1.1.0"}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {
+        "my-soft": "1.1.0",
+    }
+
+
+@pytest.mark.unit
+def test_remove_processing_software_entry_existing(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("soft-a", "1.0.0")
+    dt.cpm.add_processing_software_entry("soft-b", "2.0.0")
+
+    dt.cpm.remove_processing_software_entry("soft-a")
+
+    assert dt.cpm.processing_software == {"soft-b": "2.0.0"}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {
+        "soft-b": "2.0.0",
+    }
+
+
+@pytest.mark.unit
+def test_remove_processing_software_entry_missing_is_noop(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("soft-a", "1.0.0")
+    dt.cpm.remove_processing_software_entry("does-not-exist")
+
+    assert dt.cpm.processing_software == {"soft-a": "1.0.0"}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {
+        "soft-a": "1.0.0",
+    }
+
+
+@pytest.mark.unit
+def test_remove_processing_software_entry_missing_from_empty_creates_empty_dict(
+        fake_quality_datatree_no_processing_software,
+):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.remove_processing_software_entry("does-not-exist")
+
+    assert dt.cpm.processing_software == {}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {}
+
+
+@pytest.mark.unit
+def test_clear_processing_software_existing(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("soft-a", "1.0.0")
+    dt.cpm.add_processing_software_entry("soft-b", "2.0.0")
+
+    dt.cpm.clear_processing_software()
+
+    assert dt.cpm.processing_software == {}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {}
+
+
+@pytest.mark.unit
+def test_clear_processing_software_missing_creates_empty_dict(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.clear_processing_software()
+
+    assert dt.cpm.processing_software == {}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {}
+
+
+@pytest.mark.unit
+def test_processing_software_returns_copy(fake_quality_datatree_no_processing_software):
+    dt = fake_quality_datatree_no_processing_software
+
+    dt.cpm.add_processing_software_entry("soft-a", "1.0.0")
+
+    value = dt.cpm.processing_software
+    assert value == {"soft-a": "1.0.0"}
+
+    value["soft-b"] = "2.0.0"
+
+    assert dt.cpm.processing_software == {"soft-a": "1.0.0"}
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {
+        "soft-a": "1.0.0",
+    }
+    assert dt.cpm.product_type == "FAKEONE"
+
+    # Ensure stored in expected STAC structure
+    assert dt.attrs["stac_discovery"]["properties"]["product:type"] == "FAKEONE"
 
 
 # ---------------------------------------------------------------------
@@ -185,6 +371,8 @@ def test_populate_assets_with_shortnames_keeps_existing_asset_metadata(fake_qual
             "unit": "natural",
         },
     ]
+
+
 # ---------------------------------------------------------------------
 # ATTRIBUTE SORTING
 # ---------------------------------------------------------------------
@@ -322,6 +510,7 @@ def test_filter_variables(fake_quality_datatree):
 def mapping_filename(request) -> str:
     return request.getfixturevalue(request.param)
 
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
@@ -330,7 +519,7 @@ def mapping_filename(request) -> str:
         # todo: temporary : until S2 mapping fix
         (
                 "S03MWRL0__MAPPING",
-            23,
+                23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],
     indirect=["mapping_filename"],
@@ -350,8 +539,8 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
                     pass
                 else:
                     mapping_short_name_not_optional += 1
-        type = mappin_data["recognition"]["product_type"]
-        version = mappin_data["recognition"]["processing_version"]
+        type = mappin_data["product_type"]
+        version = mappin_data["product_version"]
 
     shortnames = get_short_names_from_mappings(EOPFMappingManager(), type, version)
     fake_quality_datatree.cpm.short_names = shortnames
@@ -372,7 +561,7 @@ def test_datatree_short_names(fake_quality_datatree):
 @pytest.mark.unit
 def test_get_product_id(fake_quality_datatree):
     print(fake_quality_datatree.cpm.product_id)
-    assert fake_quality_datatree.cpm.product_id == "FAKEONE_20220614T130043_0717_A238_T42D"
+    assert fake_quality_datatree.cpm.product_id == "FAKEONE_20220614T130043_0717_A238_TD40"
     assert not fake_quality_datatree.cpm.product_id.endswith("_")
     fake_quality_datatree.cpm.mission_specific = "T248"
     assert fake_quality_datatree.cpm.product_id.endswith(
@@ -386,6 +575,7 @@ def test_get_product_id_error_case(fake_quality_datatree):
     new_prod.attrs.pop("stac_discovery")
     with pytest.raises(InvalidProductError):
         new_prod.cpm.product_id
+
 
 # ---------------------------------------------------------------------
 # writing

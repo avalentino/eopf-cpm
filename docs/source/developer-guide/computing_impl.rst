@@ -16,7 +16,7 @@ Here's a reminder of the structure of a processor:
 The main steps to build a processor are:
 
 #. Define the main components of the processor
-#. Create a new DataTree Product
+#. Create a new DataTree Product with its product type,version and processing_software list
 #. (Optional) Create the validation schema of the product :ref:`product_validation`
 #. Create the structure of the processor
 #. Create the processing units
@@ -25,6 +25,7 @@ The main steps to build a processor are:
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
 #. (Optional) Provide the tasktable description for external users to integrate it
+#. (Optional) Register the product spec and versions to CPM to list it in the versioning tools
 
 .. note::
 
@@ -453,14 +454,14 @@ Here is the model we can establish on our processor:
                     "type": "container",
                     "min_occurs": 1,
                     "spec": {
-                      "container_type_regex": "S01.*",
+                      "product_type": "S01.*",
                       "sub_products": {},
                       "sub_containers": {}
                     }
                 }
             },
             "adfs": {
-                "machin.*": {
+                "adfADT.*": {
                     "spec": {}
                 }
             },

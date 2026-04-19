@@ -4,13 +4,13 @@
             "identifier": "common_inspections",
             "version": "1.0.0",
             "type": "group",
-            "inspections": [
-                "product_data_size",
-                "product_attr_size",
-                "validate_product",
-                "absolute_orbit",
-                "relative_orbit"
-            ]
+            "inspections": {
+                "product_data_size": "1.0.0",
+                "product_attr_size": "1.0.0",
+                "validate_product": "1.0.0",
+                "absolute_orbit": "1.0.0",
+                "relative_orbit": "1.0.0"
+            }
         },
         {
             "identifier": "product_data_size",
@@ -42,7 +42,7 @@
         },
         {
             "identifier": "absolute_orbit",
-            "version": "0.0.1",
+            "version": "1.0.0",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
             "description": "validate that absolute orbit number is between value",
@@ -70,7 +70,7 @@
         },
         {
             "identifier": "relative_orbit",
-            "version": "0.0.1",
+            "version": "1.0.0",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
             "description": "validate that relative orbit number is between value",

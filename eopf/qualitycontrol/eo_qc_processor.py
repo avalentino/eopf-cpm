@@ -16,8 +16,12 @@
 """
 eo_qc_processor.py
 
-EOQC Processor implementation
+Utilities for running EO quality-control inspections on DataTree products.
 
+This module provides the `EOQCProcessor`, which resolves the appropriate
+quality-control configuration for a product, executes all configured
+inspections, builds a QC report, optionally stores it in product attributes,
+and optionally writes it to disk as JSON.
 """
 
 import json
@@ -33,44 +37,39 @@ from eopf.common import date_utils
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.exceptions import InvalidProductError
 from eopf.qualitycontrol.eo_qc import EOQCCheckResult
-from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigBuilder
+from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
 
 
 class EOQCProcessor:
     """
-    Class that orchestrate the checks on products
+    Run configured EO quality-control inspections on DataTree objects.
+
+    The processor resolves the appropriate `EOQCConfig` for each product,
+    executes all configured inspections, builds a QC report, and can:
+
+    - store the report in the product `quality` node attributes
+    - write the report to a JSON file on disk
 
     Parameters
     ----------
-    config_folder : Optional[Union[Path,str]]
-        Optional config folder containing the json checklist.
-        Inspection files have name "*_inspections.json".
-        Default to EOConfiguration().qualitycontrol__folder that default point to eopf/qualitycontrol/config.
-        If set to None no configuration will be loaded and it has to be handled through processor.qc_config_builder
-
-    parameters : Optional[dict[str,Any]]
-        Parameters dict to replace in inspection. for example @@@V_MIN@@@ will be
-        replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exception will occur.
-        Default None
-
-    update_attrs : bool,optional
-        Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
-
-    report_folder : Optional[Union[Path,str]]
-        Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
-
-    config_path : Optional[Union[Path,str]]
-        Use this json checklist instead of the default found one by EOQCConfigBuilder. Default None
-
-    additional_config_folders : Optional[list[Union[Path,str]]]
-        Add these folders to the EOQCConfigBuilder to search for checklists and inspections
+    config_folders : sequence of Path or str, optional
+        Configuration folders scanned for checklist and inspection JSON files.
+        If omitted, the default folder configured through
+        `qualitycontrol__folder` is used.
+    parameters : dict[str, Any], optional
+        Placeholder replacement values used when resolving inspection
+        definitions.
+    update_attrs : bool, default=True
+        Whether to store the generated QC report in the product's
+        `quality` node attributes.
+    report_folder : Path or str, optional
+        Folder where JSON QC reports are written. If omitted, no report
+        files are written.
 
     Attributes
     ----------
-    qc_config_builder  : EOQCConfigBuilder
-        internal EOQCConfigBuilder
-
-
+    _qc_config_repository : EOQCConfigRepository
+        Repository used to resolve checklist configurations.
     """
 
     def __init__(
@@ -81,32 +80,32 @@ class EOQCProcessor:
         report_folder: Optional[Union[Path, str]] = None,
     ) -> None:
         """
+        Initialize the QC processor.
 
         Parameters
         ----------
-        config_folders (Optional[List[Union[Path,str]]]) :
-            Optional config folders containing the json checklists.
-            Inspection files have name "*_inspections.json".
-            Default to EOConfiguration().qualitycontrol__folder that default point to eopf/qualitycontrol/config.
-            If set to empty list [] no configuration will be loaded and it has to be handled through
-            processor.qc_config_builder
+        config_folders : sequence of Path or str, optional
+            Configuration folders scanned for checklist and inspection JSON
+            files. If omitted, the default configured folder is used.
+            If an empty sequence is provided, no folders are registered
+            initially.
+        parameters : dict[str, Any], optional
+            Placeholder replacement values used when resolving inspection
+            definitions.
+        update_attrs : bool, default=True
+            Whether to store the generated QC report in the product `quality`
+            node attributes.
+        report_folder : Path or str, optional
+            Folder where JSON QC reports are written. If omitted, reports are
+            not written to disk.
 
-        parameters (Optional[dict[str,Any]]) :
-            Parameters dict to replace in inspection. for example @@@V_MIN@@@ will be
-            replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exception will occur.
-            Default None
-
-        update_attrs (bool,optional) :
-            Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
-        report_folder (Optional[Union[Path,str]]) :
-            Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
-
-        Returns
-        -------
-            None
+        Raises
+        ------
+        ValueError
+            If both `update_attrs` is False and `report_folder` is None.
         """
         self._logger = EOLogging().get_logger("eopf.quality_control")
-        self._qc_config_builder: EOQCConfigBuilder = EOQCConfigBuilder(config_folders)
+        self._qc_config_repository: EOQCConfigRepository = EOQCConfigRepository(config_folders)
         self._qc_parameters: Optional[dict[str, Any]] = parameters
         self._update_attrs: bool = update_attrs
         self._write_report: bool = report_folder is not None
@@ -118,14 +117,14 @@ class EOQCProcessor:
                 raise ValueError("Can't write report no path given")
 
     @property
-    def qc_config_builder(self) -> EOQCConfigBuilder:
+    def qc_config_repository(self) -> EOQCConfigRepository:
         """
-        Get the config builder instance
+        Return the EOQC configuration repository used by the processor.
         Returns
         -------
-        The builder instance
+        The repository instance
         """
-        return self._qc_config_builder
+        return self._qc_config_repository
 
     def __repr__(self) -> str:
         """
@@ -137,55 +136,73 @@ class EOQCProcessor:
         return f"[{id(self)}]{str(self)}"
 
     def check(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
-        """Execute all checks of the .
+        """
+        Run quality-control checks on a DataTree product or container.
 
         Parameters
         ----------
-        eo_object: DataTree
-            DataTree to check
-        sub_path
+        eo_object : DataTree
+            Product or container to analyse.
+        sub_path : str, default=""
+            Internal path prefix used when writing nested reports.
 
         Returns
         -------
-        EOProduct| EOContainer
-            The controlled products. If update_attrs then the reports will be in the attrs
+        DataTree
+            The input object, optionally updated with QC report attributes.
         """
         self._logger.debug(f"Checking {eo_object.name}")
         self._logger.debug(f"In prod quality : {eo_object}")
         eo_name = eo_object.name if eo_object.name is not None else "unnamed"
-        self._check_eo_object(eo_object)
+        self._run_checks_on_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
         if eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
             for v in eo_object.children.values():
                 if v.cpm.product_kind == EOPRODUCT_CATEGORY:
-                    self._check_eo_object(v, sub_path + eo_name + "_")
+                    self._run_checks_on_object(v, sub_path + eo_name + "_")
                 elif v.cpm.product_kind == EOCONTAINER_CATEGORY:
                     self.check(v, sub_path + eo_name + "_")
         self._logger.debug(f"Out prod quality : {eo_object}")
         return eo_object
 
-    def _check_eo_object(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
+    def _run_checks_on_object(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
         """
-        Internal check on eo object
+        Run all configured inspections on a single EO product object.
+
         Parameters
         ----------
-        eo_object : the object to check
-        sub_path : sub path to have the hierachy in the report
+        eo_object : DataTree
+            Product to analyse.
+        sub_path : str, default=""
+            Path prefix used when writing report files for nested products.
 
         Returns
         -------
-        The analysed eo_object
+        DataTree
+            The analysed product, optionally updated with QC report attributes.
+
+        Raises
+        ------
+        InvalidProductError
+            If required product metadata is missing.
         """
-        data_type = eo_object.cpm.product_type
-        if not data_type:
+        product_type = eo_object.cpm.product_type
+        if not product_type:
             raise InvalidProductError(f"Missing product type in {sub_path}__{eo_object.name}")
-        qc_config: EOQCConfig = self._qc_config_builder.get_qc_config(data_type, self._qc_parameters)
+        product_version = eo_object.cpm.processing_version
+        if not product_version:
+            raise InvalidProductError(f"Missing version in {sub_path}__{eo_object.name}")
+        qc_config: EOQCConfig = self._qc_config_repository.get_config(
+            product_type,
+            product_version,
+            self._qc_parameters,
+        )
 
         # Dict of qc_id:qc_results
         qc_results_dict = {}
         qc_global_status = True
         # Run check(s) of the configuration
-        for qc_id, qc in qc_config.inspection_dict.items():
+        for qc_id, qc in qc_config.inspection_map.items():
             start_time = time.time()
             self._logger.debug(f"Running inspection : {qc_id}")
             try:
@@ -199,10 +216,10 @@ class EOQCProcessor:
             self._logger.debug(f"Duration for {qc_id}: {elapsed_time:.2f} seconds")
         self._logger.debug(f"{eo_object.name} has EOQC status : {qc_global_status}")
         # Gen report content
-        report: Mapping[str, Any] = self._gen_report(eo_object, qc_results_dict, qc_global_status, qc_config)
+        report: Mapping[str, Any] = self._build_report(eo_object, qc_results_dict, qc_global_status, qc_config)
         # If true it update the quality attribute of the product.
         if self._update_attrs:
-            self._update_attributes(eo_object, report)
+            self._write_report_to_attrs(eo_object, report)
         # If the it write the quality control report in a .json file.
         if self._write_report:
             if self._report_folder is not None:
@@ -216,17 +233,11 @@ class EOQCProcessor:
         return eo_object
 
     @staticmethod
-    def _update_attributes(eo_object: DataTree, report: Mapping[str, Any]) -> None:
+    def _write_report_to_attrs(eo_object: DataTree, report: Mapping[str, Any]) -> None:
         """
-        This method update the EOProduct quality group attributes with the results of quality control.
+        Store the QC report in the product `quality` node attributes.
 
-        Parameters
-        ----------
-        eoproduct (EOProduct) :
-            EOProduct to check
-        report (Mapping[str, Any]):
-            report to write in product  quality group attributes
-
+        Container objects are ignored because QC reports are not stored there.
         """
         if eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
             # Don't add the report in container as the PSFD spec doesn't allow it
@@ -236,7 +247,7 @@ class EOQCProcessor:
         # Alway overwrite existing qc
         eo_object["quality"].attrs["qc"] = report
 
-    def _write_report_to_file(self, eoproduct_name: str, report: Mapping[str, Any], sub_path: str = "") -> None:
+    def _write_report_to_file(self, product_name: str, report: Mapping[str, Any], sub_path: str = "") -> None:
         """
 
         This method write the quality control report in json in given location.
@@ -244,7 +255,7 @@ class EOQCProcessor:
         Parameters
         ----------
         report(Mapping[str, Any]): report dict to write to file
-        eoproduct_name (str) : EOProduct name
+        product_name (str) : Product name
 
 
         Returns
@@ -255,7 +266,7 @@ class EOQCProcessor:
         if self._report_folder is None:
             raise ValueError("Can't write report no path given")
 
-        report_path = self._report_folder / f"QC_report_{sub_path}{eoproduct_name}.json"
+        report_path = self._report_folder / f"QC_report_{sub_path}{product_name}.json"
 
         try:
             self._logger.debug(f"Writing report to {report_path}")
@@ -265,7 +276,7 @@ class EOQCProcessor:
             self._logger.error(f"An error is occurred while trying to write the QC Report : {e}")
             raise e
 
-    def _gen_report(
+    def _build_report(
         self,
         eo_object: DataTree,
         qc_results_dict: dict[str, EOQCCheckResult],
@@ -289,6 +300,7 @@ class EOQCProcessor:
         report: dict[str, Any] = {
             "product_name": eo_object.name,
             "product_type": eo_object.cpm.product_type,
+            "product_version": eo_object.cpm.processing_version,
             "qc_config_version": qc_config.version,
             "qc_config_identifier": qc_config.identifier,
             "inspection_date": date_utils.get_utc_str_now(),

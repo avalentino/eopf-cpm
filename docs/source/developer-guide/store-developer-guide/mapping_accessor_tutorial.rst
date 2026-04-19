@@ -96,9 +96,11 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
 .. code-block:: json
 
     {
+        "product_type": "new_product_type",
+        "product_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "test_product.SEN3",
-            "product_type": "new_product_type"
+            "filename_pattern": "test_product.SEN3"
         },
         "chunk_sizes": {
             "rows": 1024,

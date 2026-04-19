@@ -8,7 +8,7 @@ How to write new checklist and inspections
 
 The EOQC Processor will gather json checklist and inspection files in the configuration folders.
 
-The checklist contains the list of checklist_id to be applied and the product_type on which to apply it.
+The checklist contains the list of checklist_id to be applied and the product_type/product_version on which to apply it.
 
 These IDs will then be seek in the various inspection files.
 
@@ -18,11 +18,12 @@ The checklist :
 
     {
     "identifier": "DUMMY",
-    "version": "01.00.00",
+    "version": "1.0.0",
     "product_type": "DUMMY_PRODUCT_TYPE",
-    "inspection_list": [
-        "always_true"
-    ]
+    "product_version": "1.1.0",
+    "inspection_list": {
+        "always_true" : "0.0.1"
+    }
     }
 
 The inspection file along with the checklist but with a ".*_inspections.json" filename :
@@ -144,7 +145,10 @@ or register a new EOQC within the EOQCFactory ( see ... ) :
             "identifier": "fake_inspection_group",
             "version": "0.0.1",
             "type": "group",
-            "inspections": ["fake_inspection_bis", "fake_inspection_ter"]
+            "inspections": {
+                "fake_inspection_bis" : "0.0.1",
+                "fake_inspection_ter" : "0.0.1"
+            }
         }
     ]
     }

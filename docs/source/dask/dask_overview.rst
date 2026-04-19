@@ -60,9 +60,9 @@ In practice there are three kinds of parameters:
 2. parameters passed to the cluster constructor
 3. parameters passed to :py:class:`~distributed.Client`
 
-This is why the CPM docs should explain the structure and the CPM
+This is why the CPM docs explain the structure and the CPM
 behavior, while the detailed meaning of forwarded parameters still comes
-from the upstream Dask documentation.
+from the upstream Dask and Distributed documentation.
 
 
 How to read the rest of the guide

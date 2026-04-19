@@ -379,7 +379,6 @@ dask==2026.3.0 \
     # via
     #   dask-gateway
     #   dask-image
-    #   dask-jobqueue
     #   distributed
     #   eopf
 dask-gateway==2026.3.0 \
@@ -389,10 +388,6 @@ dask-gateway==2026.3.0 \
 dask-image==2025.11.0 \
     --hash=sha256:45cf1a9c3a8a1c143c75d43f1494e4fe0827564d3ec6efb93618fb04603ba0b3 \
     --hash=sha256:4834ece8d7133f8cd7d4e672f7f5a598c9057e687b20f14f3121360e3e1690b4
-    # via eopf
-dask-jobqueue==0.9.0 \
-    --hash=sha256:253dfc4f0b8722201a08e05b841859dfeea1f6698ff21eff0d9370e5aa8ae20f \
-    --hash=sha256:494ef64b7bb3848c7d72ed334c288030caca6a09dca54cfaa3f395f4ba7f5c47
     # via eopf
 debugpy==1.8.20 \
     --hash=sha256:55bc8701714969f1ab89a6d5f2f3d40c36f91b2cbe2f65d98bf8196f6a6a2c33 \
@@ -430,7 +425,6 @@ distributed==2026.3.0 \
     # via
     #   dask
     #   dask-gateway
-    #   dask-jobqueue
     #   eopf
 docstr-coverage==2.3.2 \
     --hash=sha256:37a885d6560ad87e289b23bf0e54527885bacbf6b17cf55278d514dd0fef8ff5 \

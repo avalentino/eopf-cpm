@@ -47,6 +47,11 @@ Run it locally with:
 
     eopf trigger local ./trigger.yaml
 
+Here, ``local`` means that the triggering command is executed on the
+current machine. It does not force a Dask ``local`` cluster. If the
+payload contains a ``dask_context``, that section still decides the
+underlying Dask resources.
+
 The identifiers are what connect the payload together:
 
 - ``INPUT_L1`` is declared in ``io.input_products``.
@@ -106,7 +111,10 @@ Available commands are:
 
   - **kafka**: send a message with the given payload yaml file to the specified kafka server and topic
   - **request**: send a post request with the given payload to the given web server
-  - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run` with the given payload yaml file data
+  - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run`
+    on the current machine with the given payload YAML data; the
+    payload ``dask_context`` still controls the underlying Dask
+    resources
 
 Further examples
 ================

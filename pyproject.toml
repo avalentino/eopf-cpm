@@ -78,7 +78,6 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-jobqueue >=0",
     "dask-gateway >=2024",
     "eopf[visualize]", # neede to have performance report and dashboard on gateway run
 ]

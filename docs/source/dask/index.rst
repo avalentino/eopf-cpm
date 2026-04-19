@@ -13,5 +13,6 @@ Dask in EOPF CPM Guide
    Dask Overview <dask_overview>
    Dask Context Setup <dask_context_setup>
    Dask Usage from Python <dask_python_usage>
+   Dask Cluster Type Migration <dask_cluster_type_migration>
    Profiling with Dask <dask_profiling>
    DaskClusterMonitor <dask_monitor>

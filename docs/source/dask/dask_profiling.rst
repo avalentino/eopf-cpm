@@ -137,6 +137,80 @@ https://distributed.dask.org/en/stable/diagnosing-performance.html
 This relies mostly on the dashboard and performance report file (activated in the eopf dask context) but you can also
 use distributed.client.profile function to profile a specific computation.
 
+
+Distributed diagnostics helpers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In addition to the dashboard and the HTML performance report, the
+``distributed`` package also provides small diagnostics helpers that are
+useful when you already have a running distributed client and want to
+inspect one aspect of the execution more closely.
+
+These helpers are not specific to CPM. They are part of
+``distributed.diagnostics`` and can be used directly inside a
+``DaskContext``.
+
+
+Track cluster memory with ``MemorySampler``
++++++++++++++++++++++++++++++++++++++++++++
+
+``distributed.diagnostics.memory_sampler.MemorySampler`` records the
+memory usage observed on the cluster while a computation is running. It
+is a good fit when users report memory spikes, spilling, or worker
+restarts and you want to correlate them with one specific computation.
+
+Example:
+
+.. code-block:: python
+
+    import dask.array as da
+    from distributed.diagnostics.memory_sampler import MemorySampler
+
+    from eopf.dask_utils import ClusterType, DaskContext
+
+    x = da.random.random((20_000, 20_000), chunks=(2_000, 2_000))
+
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        ms = MemorySampler()
+
+        with ms.sample("mean", client=ctx.client, interval=0.2):
+            result = x.mean().compute()
+
+        print(result)
+        print(ms.samples)
+
+``MemorySampler`` does not replace the dashboard. It is more targeted:
+
+- use the dashboard or performance report for a full execution view
+- use ``MemorySampler`` when memory behaviour is the main question
+- use it to compare two chunking strategies or two implementations of the
+  same algorithm
+
+
+Other useful distributed diagnostics
+++++++++++++++++++++++++++++++++++++
+
+Other diagnostics utilities are also useful in day-to-day investigation:
+
+- ``distributed.progress(...)`` or the notebook progress bar helpers
+  give quick feedback on a submitted computation without opening the
+  dashboard
+- ``distributed.client.Client.profile(...)`` helps inspect CPU activity
+  on workers for a given time window
+- scheduler plugins from ``distributed.diagnostics.plugin`` let advanced
+  users attach custom hooks to task transitions, worker events, or other
+  scheduler-level events
+
+For most CPM users the practical order is:
+
+1. start with the dashboard and the performance report
+2. add ``MemorySampler`` if the issue looks memory-related
+3. use ``Client.profile(...)`` or custom plugins only for more focused
+   debugging sessions
+
 You have to look at:
  * Task size vs. overhead (too many tiny tasks → scheduling overhead dominates).
  * Straggler workers (one worker slower → whole job delayed).

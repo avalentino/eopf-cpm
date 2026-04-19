@@ -746,19 +746,6 @@ wheels = [
 ]
 
 [[package]]
-name = "dask-jobqueue"
-version = "0.9.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "dask" },
-    { name = "distributed" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/32/2a/751bb5ba28533476b1c667eac158e5aa1840c416fd61d425328ef48a894a/dask_jobqueue-0.9.0.tar.gz", hash = "sha256:494ef64b7bb3848c7d72ed334c288030caca6a09dca54cfaa3f395f4ba7f5c47", size = 56475, upload-time = "2024-08-22T09:25:21.56Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/77/606f138bf70b14865842b3ec9a58dc1ba97153f466e5876fe4ced980f91f/dask_jobqueue-0.9.0-py2.py3-none-any.whl", hash = "sha256:253dfc4f0b8722201a08e05b841859dfeea1f6698ff21eff0d9370e5aa8ae20f", size = 52037, upload-time = "2024-08-22T09:25:20.106Z" },
-]
-
-[[package]]
 name = "debugpy"
 version = "1.8.20"
 source = { registry = "https://pypi.org/simple" }
@@ -901,7 +888,7 @@ name = "eccodeslib"
 version = "2.46.2.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "eckitlib" },
+    { name = "eckitlib", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d3/12/e48ea960e13791b033c08b25045eeb8221df8beb3a9e58d0753bf5bd42fe/eccodeslib-2.46.2.19-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:f5fe6a0787381115929ba521d9dafae7cb9c0c9b72790e4f92db1a09a043625f", size = 8899996, upload-time = "2026-04-01T12:30:10.847Z" },
@@ -983,7 +970,6 @@ dependencies = [
 cluster-plugin = [
     { name = "bokeh" },
     { name = "dask-gateway" },
-    { name = "dask-jobqueue" },
     { name = "graphviz" },
 ]
 complexity = [
@@ -994,7 +980,6 @@ dev = [
     { name = "bokeh" },
     { name = "breathe" },
     { name = "dask-gateway" },
-    { name = "dask-jobqueue" },
     { name = "docstr-coverage" },
     { name = "fonttools" },
     { name = "gitpython" },
@@ -1052,7 +1037,6 @@ doc = [
     { name = "bokeh" },
     { name = "breathe" },
     { name = "dask-gateway" },
-    { name = "dask-jobqueue" },
     { name = "fonttools" },
     { name = "gitpython" },
     { name = "graphviz" },
@@ -1113,7 +1097,6 @@ security = [
 tests = [
     { name = "bokeh" },
     { name = "dask-gateway" },
-    { name = "dask-jobqueue" },
     { name = "graphviz" },
     { name = "hypothesis" },
     { name = "kerchunk" },
@@ -1125,7 +1108,6 @@ tests = [
 typing = [
     { name = "bokeh" },
     { name = "dask-gateway" },
-    { name = "dask-jobqueue" },
     { name = "graphviz" },
     { name = "lxml-stubs" },
     { name = "mypy" },
@@ -1160,7 +1142,6 @@ requires-dist = [
     { name = "dask", extras = ["distributed"], specifier = ">=2024" },
     { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024" },
     { name = "dask-image", specifier = ">=2024" },
-    { name = "dask-jobqueue", marker = "extra == 'cluster-plugin'", specifier = ">=0" },
     { name = "deepdiff", specifier = ">=8.6.1" },
     { name = "distributed", specifier = ">=2024" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2" },
@@ -2904,7 +2885,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "platform_machine != 'ARM64' or sys_platform != 'win32'" },
+    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

@@ -58,13 +58,20 @@ Top level of the Dask context:
 Additional CPM keys in ``cluster_config``:
 
 - ``wait_for_workers``: wait for the minimum workers to be available
-  before resuming
+  before resuming. The minimum is computed from the actual cluster
+  setup:
+
+  - local cluster: the final ``cluster_config.n_workers`` value after
+    CPM has possibly recomputed it from ``memory_limit``, available
+    memory, CPU count, and any explicit ``n_workers`` cap
+  - gateway cluster with ``n_workers`` as an integer: that integer
+  - gateway cluster with ``n_workers`` as a scaling dictionary: the
+    ``minimum`` field
+
+  If that computed minimum is ``0``, the wait step is skipped.
 - ``wait_timeout``: timeout used when waiting for workers
 - ``wait_raises``: raise an exception if the timeout is reached before
   enough workers are ready
-
-The key is ``wait_for_workers``. ``wait_workers`` is not the correct
-configuration name.
 
 
 Supported cluster types
@@ -78,9 +85,9 @@ The most common ones are:
 - ``gateway``: create or reuse a Dask Gateway cluster
 - ``address``: connect a client to an existing scheduler address
 
-Other cluster types exist, but they are more environment-specific:
-``ssh``, ``kubernetes``, ``pbs``, ``sge``, ``lsf``, ``slurm``,
-``yarn``, ``custom``.
+These are now the only supported CPM Dask context backends. CPM no
+longer provisions jobqueue, Kubernetes, SSH, Yarn, or custom cluster
+classes directly from ``DaskContext``.
 
 
 Specific local cluster handling

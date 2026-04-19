@@ -186,7 +186,7 @@ following template can be found in the installation folder
             mode: "w"
     # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
     dask_context: # Optional
-      # Cluster type
+      # Cluster type: local, gateway or address
       cluster_type: local # Optional but if not available "address" is mandatory
       # Direct address of the cluster for address cluster type or no cluster at all
       address : http://scheduler
@@ -366,7 +366,8 @@ dask_context
     the meaning of the CPM-specific fields. This page only documents how
     that configuration is embedded in a triggering payload.
 
-    * **"cluster_type"**: type of dask cluster that should be used
+    * **"cluster_type"**: type of dask cluster that should be used.
+      Supported values are ``local``, ``gateway`` and ``address``.
     * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
     * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
     * **"dask_config"**: configuration to dask config

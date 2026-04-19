@@ -14,6 +14,12 @@ processors from a YAML file, also called a payload. It manages the
 execution chain around the processing units: opening the declared
 inputs, running the workflow, and writing the declared outputs.
 
+When you run ``eopf trigger local``, ``local`` refers only to the fact
+that the triggering command itself runs on the current machine. It does
+not mean the payload will necessarily use a Dask ``local`` cluster. The
+payload ``dask_context`` still controls whether execution uses local
+Dask resources, Dask Gateway, or an existing scheduler address.
+
 The main information a user usually provides is:
 
 - Processor inputs and outputs

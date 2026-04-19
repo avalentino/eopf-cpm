@@ -278,12 +278,11 @@ def validate_container_against_installed_model(
             logger,
         )
         return
-    if container.cpm.processing_version is None:
+    if container.cpm.product_version is None:
         append_to_anomalies(
             out_anomalies,
             "MODEL",
-            f"No processing_version found in container '{container.name}' "
-            f"for product_type={container.cpm.product_type}",
+            f"No product_version found in container '{container.name}' for product_type={container.cpm.product_type}",
             logger,
         )
         return
@@ -291,7 +290,7 @@ def validate_container_against_installed_model(
         model_factory = EOPFModelFactory()
         model_local = model_factory.get_model_path(
             product_type=container.cpm.product_type,
-            product_version=container.cpm.processing_version,
+            product_version=container.cpm.product_version,
         )
     except Exception as exc:
         append_to_anomalies(
@@ -467,18 +466,18 @@ def _validate_container_version(
     None
     """
     if model.product_version is not None:
-        if container.cpm.processing_version is None:
+        if container.cpm.product_version is None:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
                 "Input container product version is None",
                 logger,
             )
-        elif container.cpm.processing_version != model.product_version:
+        elif container.cpm.product_version != model.product_version:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"Wrong container product version detected on product {container.cpm.processing_version} "
+                f"Wrong container product version detected on product {container.cpm.product_version} "
                 f"doesn't match model {model.product_version} on container {container.name}",
                 logger,
             )

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">CPM V3 reader and writer architecture</title>
+  <desc id="desc">Diagram showing external products and mappings flowing through readers and accessors into a DataTree, then through writers to target storage formats.</desc>
+  <style>
+    .title { font: 700 26px sans-serif; fill: #16324f; }
+    .label { font: 600 18px sans-serif; fill: #16324f; }
+    .text { font: 15px sans-serif; fill: #1f2933; }
+    .small { font: 13px sans-serif; fill: #486581; }
+    .boxA { fill: #fff7d6; stroke: #b7791f; stroke-width: 2.5; }
+    .boxB { fill: #eef2ff; stroke: #5a67d8; stroke-width: 2.5; }
+    .boxC { fill: #d9f0ff; stroke: #1d6fa5; stroke-width: 2.5; }
+    .boxD { fill: #e7f7e7; stroke: #2f855a; stroke-width: 2.5; }
+    .line { stroke: #486581; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#486581"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="24" width="1040" height="500" rx="22" fill="#ffffff" stroke="#cbd2d9" stroke-width="2"/>
+  <text x="55" y="60" class="title">CPM V3 product I/O</text>
+
+  <rect x="70" y="110" width="230" height="92" rx="16" class="boxA"/>
+  <text x="185" y="143" text-anchor="middle" class="label">External products</text>
+  <text x="185" y="170" text-anchor="middle" class="text">SAFE, Zarr, NetCDF, COG</text>
+
+  <rect x="70" y="242" width="230" height="82" rx="16" class="boxA"/>
+  <text x="185" y="274" text-anchor="middle" class="label">Mapping models</text>
+  <text x="185" y="299" text-anchor="middle" class="text">versioned rules</text>
+
+  <rect x="370" y="92" width="320" height="132" rx="18" class="boxB"/>
+  <text x="530" y="126" text-anchor="middle" class="label">Readers</text>
+  <text x="530" y="155" text-anchor="middle" class="text">open_datatree</text>
+  <text x="530" y="184" text-anchor="middle" class="small">SAFE, xarray, XML, raster, grib</text>
+
+  <rect x="400" y="282" width="260" height="90" rx="16" class="boxC"/>
+  <text x="530" y="317" text-anchor="middle" class="label">Canonical DataTree</text>
+  <text x="530" y="344" text-anchor="middle" class="text">validated + CPM accessor</text>
+
+  <rect x="760" y="92" width="260" height="132" rx="18" class="boxD"/>
+  <text x="890" y="126" text-anchor="middle" class="label">Processing</text>
+  <text x="890" y="155" text-anchor="middle" class="text">EOProcessingUnit, QC, validation</text>
+  <text x="890" y="184" text-anchor="middle" class="small">DataTree in, DataTree out</text>
+
+  <rect x="760" y="282" width="260" height="118" rx="18" class="boxB"/>
+  <text x="890" y="316" text-anchor="middle" class="label">Writers</text>
+  <text x="890" y="343" text-anchor="middle" class="text">write_datatree</text>
+  <text x="890" y="370" text-anchor="middle" class="small">Zarr V2/V3 and future targets</text>
+
+  <rect x="760" y="438" width="260" height="62" rx="16" class="boxA"/>
+  <text x="890" y="475" text-anchor="middle" class="text">Target storage</text>
+
+  <path d="M300 156 L370 156" class="line"/>
+  <path d="M300 283 L430 283 L430 224" class="line"/>
+  <path d="M530 224 L530 282" class="line"/>
+  <path d="M660 327 L760 327" class="line"/>
+  <path d="M890 224 L890 282" class="line"/>
+  <path d="M890 400 L890 438" class="line"/>
+</svg>

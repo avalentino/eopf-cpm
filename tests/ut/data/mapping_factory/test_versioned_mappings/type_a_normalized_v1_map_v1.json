@@ -8,8 +8,11 @@
     "selected_id": "TYPE_A_NORMALIZED__PV_1_0_0__MV_1_0_0",
     "normalization_rules": [
         {
-            "file_search_pattern": "manifest.safe",
-            "replace_text": [
+            "if_pattern_missing": {
+                "file_search": "manifest.safe",
+                "text_pattern": "OLD_TOKEN"
+            },
+            "replace_in_mapping": [
                 {
                     "from": "OLD_TOKEN",
                     "to": "NEW_TOKEN"

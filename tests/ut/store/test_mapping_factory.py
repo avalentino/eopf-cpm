@@ -96,7 +96,7 @@ def test_init_default_mappings() -> None:
     default_mapping_path = EOConfiguration().get("mapping__default_folder")
     dir_path = Path(EOPF_CPM_PATH) / default_mapping_path
     expected_maps = set(dir_path.glob(MAPPING_FILE_PATTERN))
-    mf_maps = {item.path for item in mf.mapping_set}
+    mf_maps = {item.path for item in mf._mapping_set}
     assert expected_maps == mf_maps
 
 
@@ -105,7 +105,7 @@ def test_init_dir_mappings(versioned_mappings_dir: Path) -> None:
     """Test init with user-given directory containing maps."""
     expected_maps = set(versioned_mappings_dir.glob(MAPPING_FILE_PATTERN))
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
-    mf_maps = {item.path for item in mf.mapping_set}
+    mf_maps = {item.path for item in mf._mapping_set}
     assert expected_maps == mf_maps
 
 
@@ -120,7 +120,7 @@ def test_init_none_mappings() -> None:
 def test_init_one_mapping(valid_mapping_path: Path) -> None:
     """Test init with only one mapping registered."""
     mf = EOPFMappingFactory(mapping_path=valid_mapping_path)
-    mf_maps = {item.path for item in mf.mapping_set}
+    mf_maps = {item.path for item in mf._mapping_set}
     assert mf_maps == {valid_mapping_path}
 
 

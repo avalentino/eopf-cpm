@@ -115,7 +115,7 @@ def convert(
                 )
             writer = EOWriterRegistry.get_by_name(target_store_kwargs["engine"])
             if naming_strategy == NamingStrategy.PRODUCT_ID:
-                target_fpath = Path(target_path) / f"{eop.cpm.product_id}{writer.DEFAULT_EXTENSION}"
+                target_fpath = Path(target_path) / f"{eop.cpm.product_id()}{writer.DEFAULT_EXTENSION}"
             else:
                 target_fpath = Path(target_path) / f"{eop.name}{writer.DEFAULT_EXTENSION}"
         LOGGER.info(

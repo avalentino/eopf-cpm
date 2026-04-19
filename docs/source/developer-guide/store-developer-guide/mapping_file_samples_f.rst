@@ -132,7 +132,7 @@ Let's load and explore the new product:
     #add tutorial mapping files to mapping manager
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE07b_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     path_b = Path("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR_VARIANT01.SEN3")
     eop_b = open_datatree(path_b, engine="safe", mapping_manager=mm)
@@ -233,7 +233,7 @@ The next code snippet loads the legacy product shown above.
     #add tutorial mapping files to mapping manager
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE07_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     path = Path("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
     eop = open_datatree(path, engine="safe", mapping_manager=mm)

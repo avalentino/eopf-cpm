@@ -106,8 +106,11 @@ Example:
    {
      "normalization_rules": [
        {
-         "file_search_pattern": "annotation/calibration/noise*.xml",
-         "replace_text": [
+         "if_pattern_missing": {
+           "file_search": "annotation/calibration/noise*.xml",
+           "text_pattern": "noiseRange"
+         },
+         "replace_in_mapping": [
            {
              "from": "noiseRange",
              "to": "noise"
@@ -119,8 +122,9 @@ Example:
 
 Each normalization rule may contain:
 
-- ``file_search_pattern``: files to locate inside the legacy product
-- ``replace_text``: textual substitutions to apply
+- ``if_pattern_missing.file_search``: files to locate inside the legacy product
+- ``if_pattern_missing.text_pattern``: text that must be absent to trigger normalization
+- ``replace_in_mapping``: textual substitutions to apply to the mapping content
 
 This mechanism is useful to handle legacy naming inconsistencies or schema
 differences in SAFE XML files.
@@ -160,7 +164,7 @@ There are two ways to do it.
 Register an additional mapping folder through configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use the ``mapping__folder`` parameter in :class:`EOConfiguration`
+Use the ``mapping__default_folder`` parameter in :class:`EOConfiguration`
 to add a custom mapping folder.
 
 .. jupyter-execute::
@@ -180,9 +184,20 @@ to add a custom mapping folder.
        )
    )
 
-   EOConfiguration().load_dict(
-       {"mapping": {"folder": path_to_mapping_tutorial}}
+   EOConfiguration()["mapping__default_folder"] = path_to_mapping_tutorial
+
+Use `mapping_path` parameter in open_datatree
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   eop = open_datatree(
+       product_path,
+       engine="safe",
+       mapping_path=path_to_mapping_file,
    )
+
+
 
 Create and inject a dedicated mapping factory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

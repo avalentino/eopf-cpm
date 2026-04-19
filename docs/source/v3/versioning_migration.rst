@@ -22,6 +22,12 @@ Product versioning
 Products must now populate ``processing:version`` using **Semantic
 Versioning (SemVer)** format.
 
+In CPM V3, this field is the runtime representation of the product
+specification version on the ``tree.cpm`` accessor. In practice:
+
+- documentation often says *product version*
+- the accessor property is ``tree.cpm.product_version``
+
 This can be done through the CPM accessor (recommended) or directly in the
 STAC attributes.
 
@@ -29,7 +35,7 @@ Example:
 
 .. code-block:: python
 
-    root.cpm.processing_version = "1.0.0"
+    root.cpm.product_version = "1.0.0"
 
 Which results in:
 
@@ -84,9 +90,9 @@ Example usage:
     root = DataTree()
 
     root.cpm.product_type = "S02MSIL1C"
-    root.cpm.processing_version = "1.0.0"
+    root.cpm.product_version = "1.0.0"
 
-    version_entry = versioning.get_entry(
+    version_entry = versioning.get_version_info(
         root.cpm.product_type,
         root.cpm.product_version,
     )

@@ -34,22 +34,25 @@ Firstly, import the necessary libraries:
 
 
 
-Presented below are the main uses of an DataTree:
+Presented below are the main V3 usage patterns, starting with the
+simple high-level workflow and moving to more advanced details only when
+needed.
 
 
 Open a product
 ------------------------
 
-An external product is a product that is not in DataTree format. For example it can be a SAFE product
-(e.g. S2 MSI L1C SAFE product). There should be no need to know the underlying reader able to read it as it will be selected
-automatically by the eopf open_datatree function. You can still force the engine used by setting the `engine` parameters.
+An external product is a product that is not yet stored as an Xarray
+DataTree compatible format (zarr, netcdf etc).
+For example it can be a SAFE product. Most users should start with ``open_datatree`` and let CPM resolve the reader automatically.
+Force ``engine=...`` only when you need to override the default choice in the same Xarray spirit.
 
 | **Product opening**
 
 .. code-block::
 
-    from  eopf import open_datatree
-    from eopf.store.reader_registry.EOReaderRegistry
+    from eopf import open_datatree
+    from eopf.store.reader_registry import EOReaderRegistry
     # List available readers:
     print(f"Available readers: {EOReaderRegistry.available()}")
     # Open a product
@@ -58,10 +61,11 @@ automatically by the eopf open_datatree function. You can still force the engine
     eoproduct_l1c
 
 
-Open an DataTree
-------------------
+Open an existing DataTree
+-------------------------
 
-Same thing here:
+The same function is used for products already stored in a CPM-friendly
+format such as Zarr:
 
 .. code-block::
 
@@ -71,7 +75,7 @@ Same thing here:
     # Take a SAFE product as example
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
-    # Open the SAFE product
+    # Open the SAFE data as a DataTree product
     input_product = open_datatree(path_to_product)
     input_product
 
@@ -176,43 +180,40 @@ DataArray coordinates are directly tied to the underlying xarray dataset. One ca
 
 | **Add/Retrieve DataArrays using short_names**
 
-The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write DataTree variables.
-Each DataTree tagged with its STAC attribute "product:type" has its own structure with groups, subgroups and the variables definitions,
-so the short names are introduced like keywords to facilitate referencing paths towards these variables.
+The eopf-cpm framework has a short-name mechanism managed by the
+``tree.cpm`` accessor.
+
+In CPM V3, short names are:
+
+- an explicit accessor-level registry
+- independent from ``product_type``
+- not automatically synchronized with DataTree variables
+- resolved only through ``tree.cpm.get_item(...)``
+
+This means that short names are a CPM convenience layer on top of the
+DataTree, not a native xarray or DataTree feature.
 
 .. jupyter-execute::
 
-    # The OLCI L1 product is supported by eopf-cpm,
-    # so one can provide a product type and start using the short name facility.
-    olci_l1.attrs["product:type"] = "S03OLCEFR"
-    # adding a new variable using short_names
+    # Add a variable, then define a short-name registry explicitly
     olci_l1['measurements/image/oa03_radiance'] = DataArray(name='oa03_radiance' , data = data, dims = ('rows','columns'))
+    olci_l1.cpm.short_names = {
+        "OA03": "measurements/image/oa03_radiance",
+    }
+    olci_l1.cpm.get_item("OA03")
     olci_l1
 
 |**Setting DataTree short_names**
 
-DataTree short_names can be set either by setting the product_type or by providing a custom dictionary.
-Once the EOP.short_names are computed, this also updates the "short_name" attribute of each DataArray.
+Short names are managed independently from ``product_type`` contrary to
+V2. Once ``tree.cpm.short_names`` is defined, you can use
+``tree.cpm.get_item(...)`` to resolve aliases to full DataTree paths.
 
-The product_type can be set at the creation of the DataTree.
+The important rule is that the accessor registry is explicit. If you want
+to keep short names in variable metadata, or rebuild the registry from
+variable metadata, you must call the dedicated helper methods yourself.
 
-.. jupyter-execute::
-
-    from xarray import DataTree
-    eop = DataTree(name="ex_short_names")
-    eop.cpm.product_type="S03NATL0_"
-    eop.cpm.short_names
-
-The product_type can be set anytime after the creation of the DataTree.
-
-.. jupyter-execute::
-
-    eop = DataTree(name="ex_short_names")
-    eop.cpm.short_names
-    eop.cpm.product_type = "S03NATL0_"
-    eop.cpm.short_names
-
-The user can provide a custom dictionary of short_names.
+The user can provide a custom dictionary of short names.
 
 .. jupyter-execute::
 
@@ -239,18 +240,64 @@ Set the short_names with custom dictionary
     }
     eop.cpm.short_names
 
-Use changed short_names to access an DataArray
+Use the accessor registry to resolve a DataArray
 
 .. jupyter-execute::
 
     eop.cpm.get_item("v1")
 
-The short_name attribute of sub dataarrays can be propagated :
+If you want the registry to be written back to variables as
+``attrs["short_name"]``, do it explicitly:
 
 .. jupyter-execute::
 
-    eop.cpm.dump_short_names_to_variables()
+    eop.cpm.write_short_names_to_variables()
     eop.cpm.get_item("v1").attrs["short_name"]
+
+If variables already contain ``short_name`` attributes, you can rebuild
+the registry from the tree:
+
+.. jupyter-execute::
+
+    eop2 = DataTree(name="ex_short_names_from_attrs")
+    eop2["group1/variable1"] = DataArray(name="var1", attrs={"short_name": "v1"})
+    eop2["group2/variable2"] = DataArray(name="var2", attrs={"short_name": "v2"})
+    eop2.cpm.rebuild_short_names_from_tree()
+    eop2.cpm.short_names
+
+If you already have a registry and only want to add or refresh
+tree-defined short names without clearing the existing entries, use:
+
+.. jupyter-execute::
+
+    eop2.cpm.short_names = {"existing": "group1/variable1"}
+    eop2.cpm.merge_short_names_from_tree()
+    eop2.cpm.short_names
+
+If you already have an EOPF mapping repository, you can also retrieve
+short names from the selected mapping and assign them to the product:
+
+.. jupyter-execute::
+
+    from pathlib import Path
+    from eopf.store.mapping_manager import EOPFMappingManager, get_short_names_from_mappings
+
+    mapping_manager = EOPFMappingManager(mapping_path=Path("eopf/store/mapping"))
+    mapping_short_names = get_short_names_from_mappings(
+        mapping_manager=mapping_manager,
+        product_type="S02MSIL2A",
+        product_version="1.0.0",
+    )
+    eop2.cpm.short_names = mapping_short_names
+    list(eop2.cpm.short_names.items())[:2]
+
+If you also want STAC assets aligned with the current short-name
+registry, populate them explicitly:
+
+.. jupyter-execute::
+
+    eop2.cpm.populate_assets_with_shortnames()
+    eop2.cpm.assets
 
 **Setting product version and software list**
 
@@ -258,7 +305,7 @@ The product version and software list can be updated using semantic versioning:
 
 .. jupyter-execute::
 
-    eop.cpm.processing_version = "1.0.0"
+    eop.cpm.product_version = "1.0.0"
     eop.cpm.add_processing_software_entry("myprocessor","1.0.0")
 
 
@@ -268,7 +315,7 @@ You can also retrieve the official versions of PFSD/CPM to put in the software l
 
     from eopf.product import versioning
 
-    version_entry= versioning.get_version_info("S03NATL0_","1.0.0")
+    version_entry = versioning.get_version_info("S03NATL0_","1.0.0")
     version_entry
 
 Then add it to the product:
@@ -289,7 +336,8 @@ To add the current CPM version:
 
 **Registering a new product type and version**
 
-The versions of the various product type is store in `eopf/product/versioning` as yaml table.
+The versions of the various product types are stored in
+``eopf/product/versioning`` as YAML tables.
 However, these are the official and CPM integrated versions.
 
 If you are working on new format you can use `EOConfiguration["versioning__alt_folder"]` to provide an additional
@@ -302,13 +350,13 @@ ask to register it officialy as CPM available product definition.
 
 | **Global Attributes**
 
-An DataTree can have attributes, exactly as for DataArray and DataTree, and they can easily be
-defined in a similar way as the "product:type" attribute defined before via the attributes dictionary.
+A DataTree can have attributes exactly like a Dataset or DataArray, but
+for CPM-specific metadata you should prefer the ``tree.cpm`` accessor
+when a helper exists.
 
 .. jupyter-execute::
 
-    # The OLCI L1 EFR product is supported by eopf-cpm,
-    olci_l1.attrs["product:type"] = "S03OLCEFR"
+    olci_l1.cpm.product_type = "S03OLCEFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1
@@ -325,7 +373,8 @@ One can also retrieve the processing history in the attributes of the SAFE produ
 
 Writing a DataTree
 --------------------
-One can write an DataTree in Zarr, NetCDF, CoG or in the SAFE legacy format. However there are some limitations :
+One can write a DataTree in Zarr and, depending on the available
+writers, in other supported formats. However there are some limitations:
 
 +----------------------+------------------------------------------------------------------------------------------------------+
 | Storage Format       | Known limitations                                                                                    |
@@ -341,9 +390,9 @@ One can write an DataTree in Zarr, NetCDF, CoG or in the SAFE legacy format. How
 
 |br| **DataTree writing**
 
-eopf-cpm provides the writing of an DataTree on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated engine
-(``EONetCDFStore``, ``EOCoGStore``,...). When an DataTree is written on disk storage, it is compressed in a certain way in order to
-limit the amount of memory consumed (the compression can be different according to the chosen format for writing the data).
+eopf-cpm provides ``write_datatree`` and helper methods such as
+``tree.cpm.to_zarr()``. The selected writer applies CPM defaults for
+encoding and storage options on top of xarray behavior.
 
 
 To have an example of how to write an DataTree, please consult section ``Write a new product on disk (zarr format)`` of the

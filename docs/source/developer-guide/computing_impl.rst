@@ -5,13 +5,13 @@ How to develop and orchestrate a new processor based on eopf-cpm ?
 
 Here's a reminder of the structure of a processor:
 
-.. figure:: ../_static/processor_architecture.png
+.. figure:: ../_static/v3_processor_architecture.svg
     :width: 500
     :height: 400
     :align: center
     :alt: eopf.product module
 
-    Architecture of an eopf-cpm processor
+    Architecture of an eopf-cpm processor in CPM V3
 
 The main steps to build a processor are:
 
@@ -147,13 +147,27 @@ Create the structure of the processor
 
 One can implement a very simple processor with the following structure:
 
-.. figure:: ../_static/simple_processor_example.png
-    :width: 500
-    :height: 150
-    :align: center
-    :alt: eopf.product module
+.. mermaid::
 
-    Example of a basic processor
+   flowchart LR
+       in["Input DataTree"]
+
+       subgraph proc["MyNewProcessor"]
+           direction LR
+           run["run(...)"]
+           rechunk["RechunkingUnit<br/>rechunk DataArrays"]
+           compute["SumUnit<br/>compute new variable"]
+           run --> rechunk --> compute
+       end
+
+       cfg["EOConfiguration"]
+       log["EOLogging"]
+       out["Output DataTree"]
+
+       in --> run
+       cfg -. parameters .-> run
+       log -. logger .-> run
+       compute --> out
 
 This processor is composed of two simple processing units:
 

@@ -4,12 +4,13 @@
 How to convert products using eopf-cpm ?
 ========================================
 
-eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
+eopf-cpm provides a high-level conversion mechanism to transform legacy
+products into supported DataTree-backed storage formats.
 
-* :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
+* :py:func:`~eopf.store.convert.convert` function that performs product conversion
 * :py:class:`~eopf.store.safe_reader.EODataTreeSafeReader` Class that can read legacy SAFE products.
-* :py:class:`~eopf.store.xarray_zarr_reader.EOXarrayDataTreeZarrReader` Class that can read Zarr products.
-* :py:class:`~eopf.store.xarray_zarr_reader.EOXarrayDataTreeZarrWriter` Class that can write Zarr products.
+* :py:class:`~eopf.store.zarr_reader.EODataTreeZarrReader` Class that can read Zarr products.
+* :py:class:`~eopf.store.zarr_writer.EODataTreeZarrWriter` Class that can write Zarr products.
 
 
 
@@ -21,7 +22,8 @@ as the overhead of small conversion task can be pretty big.
 
 If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
 within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
-See :ref:`dask_setup_eo_conf` to get the possibility to configure dask.
+See :ref:`dask_python_usage` for examples of configuring Dask from
+Python and EOConfiguration.
 If no dask configuration is provided it will use the default : local cluster using all CPUs.
 
 
@@ -205,10 +207,10 @@ By default, eopf-cpm use the following configurations for writing stores:
       or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
       output_path of the conversion.
 
-EOXarrayDataTreeZarrWriter
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+EODataTreeZarrWriter
+~~~~~~~~~~~~~~~~~~~~
 
-EOXarrayDataTreeZarrWriter has a default_codec parameter to set the default codec to use. In order for the writer to
+EODataTreeZarrWriter has a ``default_codec`` parameter to set the default codec to use. In order for the writer to
 take it into account you also have to set encoding to something else than None (for ex {})
 
 The default codec have the params :

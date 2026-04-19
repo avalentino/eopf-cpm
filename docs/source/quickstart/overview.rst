@@ -16,13 +16,13 @@ processors for these products.
 
 To better understand how eopf-cpm works, the following diagram shows the overall eopf-cpm architecture:
 
-.. figure:: ../_static/cpm_global_architecture.png
+.. figure:: ../_static/v3_cpm_global_architecture.svg
     :width: 600
     :height: 850
     :align: center
     :alt: eopf.product module
 
-    eopf-cpm global architecture
+    eopf-cpm global architecture in CPM V3
 
 Let's look at the main parts of eopf-cpm described in this diagram:
 
@@ -57,8 +57,9 @@ CPM also provides:
 EOPF container concept
 """"""""""""""""""""""""
 
-A container is simple a DataTree containing multiple sub-container or/and sub-product.
-It has it's own constraints and product kind in dtree.cpm.product_kind
+A container is simply a DataTree containing multiple sub-containers
+and/or sub-products. Its category is exposed through
+``dtree.cpm.product_kind``.
 
 
 Versioning
@@ -67,7 +68,8 @@ Versioning
 Each product or container has its own:
 
 - ``product_type``
-- ``product_version``
+- ``product_version`` represented in CPM runtime metadata as
+  ``processing:version`` / ``dtree.cpm.product_version``
 
 This enables:
 
@@ -81,7 +83,7 @@ Example:
 .. code-block:: python
 
     dtree.cpm.product_type = "S02MSIL1C"
-    dtree.cpm.processing_version = "1.0.0"
+    dtree.cpm.product_version = "1.0.0"
 
 Which maps to STAC metadata such as:
 
@@ -154,22 +156,23 @@ Readers/Writers (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
 These are internal classes for reading and writing xarray pieces of data from external format. For example, an
 `eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOReader that
 collects all necessary attributes/variables to write a DataTree.
-One can see below a diagram showing the links between products and stores:
+One can see below a diagram showing the CPM V3 relationship between
+external representations, readers, canonical DataTrees and writers:
 
-.. figure:: ../_static/eoproduct_module.png
+.. figure:: ../_static/v3_store_architecture.svg
   :width: 700
   :align: center
   :alt: eopf.product module
 
-  eopf.product module
+  CPM V3 reader and writer architecture
 
 Currently these readers are implemented within the CPM:
 
-* EODataTreeSafeReader : generic reader to open external/legacy product by using a json mapping file
-* EOXarrayDataTreeZarrReader :  to read from zarr file format.Mostly xarray wrapping with default parameters
+* EODataTreeSafeReader: generic reader used for external legacy products through mappings
+* EODataTreeZarrReader: CPM wrapper around xarray Zarr reading
 
 Writer:
-* EOXarrayDataTreeZarrWriter : to write to zarr. Mostly xarray wrapping with default parameters
+* EODataTreeZarrWriter: CPM wrapper around xarray Zarr writing
 
 CPM include also these accessors:
 
@@ -224,10 +227,21 @@ Various features used for the implementation of the processors. This includes:
 - **Quality Control** (:py:mod:`eopf.qualitycontrol`): provides a generic :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor` that allows applying a
   series of quality control checks on the re-engineered processor’s output products.
 
-  .. figure:: ../_static/eopf_qc_module.png
-    :width: 700
-    :align: center
-    :alt: eopf.qualitycontrol module
+  .. mermaid::
+
+     flowchart LR
+         product["Input DataTree"]
+         proc["EOQCProcessor"]
+         repo["EOQCConfigRepository"]
+         cfg["Checklist JSON<br/>inspection config"]
+         checks["Generic and product-specific<br/>QC checks"]
+         quality["quality node attrs"]
+         report["JSON QC report"]
+
+         cfg --> repo --> proc
+         product --> proc --> checks
+         checks --> quality
+         checks --> report
 
 - **Distributed and parallel computing based on Dask** (:py:mod:`eopf.dask_utils`) :  features allowing to use Dask in order to parallelize computations at different levels
   of a processor (for example parallelization can be made on one specific algorithm in a processing step or it can also be done at a higher level by

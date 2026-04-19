@@ -6,7 +6,7 @@
         "filename_pattern": "S1._EW_OCN__2S.*SAFE|S01SEWOCN.*"
     },
     "finalize_function": {
-        "module": "eopf.store.mapping.S01",
+        "module": "eopf.store.product_specific.S01",
         "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [

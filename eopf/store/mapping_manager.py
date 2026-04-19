@@ -29,7 +29,7 @@ from datetime import datetime
 from functools import reduce
 from importlib import import_module
 from os.path import basename
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, List, Optional, Type, Union
 
 from lxml import etree
@@ -554,12 +554,18 @@ class EOPFMappingManager:
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self, mapping_factory: Optional[EOPFMappingFactory] = None) -> None:
+    def __init__(
+        self,
+        mapping_path: Optional[Union[Path, str]] = "default",
+        mapping_factory: Optional[EOPFMappingFactory] = None,
+    ) -> None:
         self._map: dict[str, Any] = {}
         self._url: Optional[AnyPath] = None
         self._type: Optional[str] = None
         self._mapping_formatter_factory = MappingFormatterFactory
-        self._mapping_factory = mapping_factory if mapping_factory is not None else EOPFMappingFactory()
+        self._mapping_factory = (
+            mapping_factory if mapping_factory is not None else EOPFMappingFactory(mapping_path=mapping_path)
+        )
 
     def parse_mapping(
         self,
@@ -914,6 +920,7 @@ class EOPFMappingManager:
 
 
 def get_short_names_from_mappings(
+    *,
     mapping_manager: "EOPFMappingManager",
     product_type: str,
     product_version: Optional[str] = None,

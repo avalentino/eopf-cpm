@@ -39,11 +39,10 @@ A wide range of eopf-cpm input products exist in legacy (Safe) format. One of eo
 in Xarray DataTree to represent these different products.
 Adding a new legacy/safe product involves the use of the following eopf-cpm components:
 
-- **the** :py:class:`~eopf.store.safe.EODataTreeSafeReader` **class:** it is the central component to handle legacy products
-- **Mapping files:** it allows to make the link between information/data to get from your legacy product and information/data to write in your new EOProduct.
-- **Accessors:** each accessor will be in charge of retrieving specific data from your legacy product
-- **Stores (here the EODataTreeSafeReader):** a store is in charge of gathering data (group, variables) recovered by the accessors and to create
-  an EOProduct from these data
+- :py:class:`~eopf.store.safe_reader.EODataTreeSafeReader`: the CPM reader used for legacy SAFE/SEN3 conversion
+- **Mapping files:** they link legacy data to target DataTree paths and metadata
+- **Accessors:** each accessor retrieves a specific piece of legacy data
+- **Legacy Reader (here EODatatreeSafeReader:** the reader gathers accessor outputs and builds the resulting DataTree
 
 .. note::
 
@@ -57,24 +56,27 @@ Adding a new legacy/safe product involves the use of the following eopf-cpm comp
   Legacy product management workflow in eopf-cpm
 
 
-Let's describe the workflow of how a legacy product is handled in eopf-cpm: the first goal is to create an EOProduct from your
-legacy product. To do that, you begin by instantiating a new EOProduct (step 1). The latter will call the EODataTreeSafeReader
-to handle data retrieval from the legacy product.
+Let's describe the workflow of how a legacy product is handled in eopf-cpm.
+In CPM V3, you do not instantiate an ``EOProduct`` class as per old V2 scheme.
+Instead, you call ``open_datatree(...)`` and CPM dispatches to ``EODataTreeSafeReader``
+when the input is recognized as a legacy SAFE/SEN3 product.
 
-The :py:class:`~eopf.store.safe_reader.EODataTreeSafeReader` is a kind of central store to handle legacy products, and that aggregate data
-retrieved from other stores and accessors in order to build EOProducts.
+The :py:class:`~eopf.store.safe_reader.EODataTreeSafeReader` is the
+central CPM reader for legacy products. It aggregates data retrieved by
+accessors and builds a DataTree result.
 The EODataTreeSafeReader will use the EOMappingFactory to select the right mapping file associated to your input product (step 2).
 
 The mapping file is then parsed and the EODataTreeSafeReader retrieves in this mapping information on each data variable including
-where to get these variables on the legacy product (source path), where to write them in the EOProduct (target path) and which
+where to get these variables on the legacy product (source path), where to write them in the target DataTree (target path) and which
 accessor to use in order to get them. The EODataTreeSafeReader can then retrieve the right accessor for a given variable (step 3) and use it
 in order to get the associated data from the legacy product (step 4).
 
 Steps 2 to 4 are repeated for each variable present in the mapping file for which you want to recover the associated data.
-Once all data have been recovered by the accessors, the EODataTreeSafeReader aggregates these data and creates a resulting EOProduct (step 5).
+Once all data have been recovered by the accessors, the EODataTreeSafeReader aggregates these data and creates the resulting DataTree (step 5).
 
-Finally, you can load your new EOProduct, and use the different eopf-cpm features on it (indexing, plotting variables, computing,
-input your product in a processor, write it on disk in a specific format, ....)
+Finally, you can use the resulting DataTree with the rest of CPM
+features: indexing, plotting, validation, processor execution, and
+writing to supported formats.
 
 
 In the following tutorial, we explain the main steps of how to integrate a new legacy product in eopf-cpm. This includes three main

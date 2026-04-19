@@ -989,26 +989,76 @@ def load_json_file(json_path: Union[str, AnyPath, Path]) -> Any:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}") from e
 
 
-def file_contains_text(
-    product_path: Union[str, AnyPath],
-    pattern: str,
-    text: str,
+def any_matching_file_contains_pattern(
+    product_path: str | AnyPath,
+    file_pattern: str,
+    content_pattern: str,
 ) -> bool:
-    """Return True if any file matching pattern contains the given text."""
+    """
+    Return whether any matching product file contains the requested pattern.
 
+    Files located under ``product_path`` are searched using ``file_pattern``.
+    The contents of each matching file are then scanned using the regular
+    expression provided in ``content_pattern``.
+
+    Parameters
+    ----------
+    product_path : str | AnyPath
+        Root path of the product to inspect.
+    file_pattern : str
+        Glob pattern used to select files relative to ``product_path``.
+    content_pattern : str
+        Regular expression searched within the contents of matching files.
+
+    Returns
+    -------
+    bool
+        ``True`` if at least one matching file contains the pattern,
+        otherwise ``False``.
+    """
     base = AnyPath.cast(product_path)
-    matches = list(base.glob(pattern))
+    regex = re.compile(content_pattern)
 
-    if not matches:
-        return False  # No file found
-
-    for path in matches:
+    for path in base.glob(file_pattern):
         with path.open("r", encoding="utf8") as f:
             for line in f:
-                if text in line:
+                if regex.search(line):
                     return True
 
     return False
+
+
+def pattern_missing_in_matching_files(
+    product_path: str | AnyPath,
+    file_pattern: str,
+    content_pattern: str,
+) -> bool:
+    """
+    Return whether a pattern is absent from all matching product files.
+
+    This is the logical inverse of
+    ``any_matching_file_contains_pattern``.
+
+    Parameters
+    ----------
+    product_path : str | AnyPath
+        Root path of the product to inspect.
+    file_pattern : str
+        Glob pattern used to select files relative to ``product_path``.
+    content_pattern : str
+        Regular expression searched within the contents of matching files.
+
+    Returns
+    -------
+    bool
+        ``True`` if no matching file contains the pattern,
+        otherwise ``False``.
+    """
+    return not any_matching_file_contains_pattern(
+        product_path,
+        file_pattern,
+        content_pattern,
+    )
 
 
 def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:

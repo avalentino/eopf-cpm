@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+  <title id="title">Dask overview in EOPF CPM</title>
+  <desc id="desc">Diagram showing chunked arrays, a lazy Dask graph, DaskContext as a setup utility for cluster and client, and scheduler plus workers executing tasks when compute or write is requested.</desc>
+  <style>
+    .bg { fill: #f7f4eb; }
+    .frame { fill: #fffdf7; stroke: #374553; stroke-width: 2; rx: 18; ry: 18; }
+    .soft { fill: #edf4ef; stroke: #58705c; stroke-width: 1.8; rx: 14; ry: 14; }
+    .blue { fill: #e8f0f7; stroke: #40657c; stroke-width: 1.8; rx: 14; ry: 14; }
+    .warm { fill: #fff2db; stroke: #8a6b30; stroke-width: 1.8; rx: 14; ry: 14; }
+    .worker { fill: #f4d768; stroke: #8a6d19; stroke-width: 1.8; rx: 12; ry: 12; }
+    .chunk { fill: #c9ddb9; stroke: #58705c; stroke-width: 1.4; rx: 8; ry: 8; }
+    .node { fill: #d7e6f1; stroke: #40657c; stroke-width: 1.4; rx: 8; ry: 8; }
+    .arrow { stroke: #374553; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #8a6b30; stroke-width: 2; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+    .title { font: 700 24px sans-serif; fill: #1f2b34; }
+    .label { font: 700 18px sans-serif; fill: #1f2b34; }
+    .text { font: 15px sans-serif; fill: #24323b; }
+    .small { font: 13px sans-serif; fill: #374553; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374553"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="980" height="520"/>
+  <text class="title" x="40" y="42">Dask in EOPF CPM</text>
+
+  <rect class="frame" x="30" y="78" width="250" height="176"/>
+  <text class="label" x="50" y="110">Chunked xarray / DataTree</text>
+  <text class="small" x="50" y="134">arrays are split into chunks</text>
+  <rect class="chunk" x="56" y="156" width="56" height="40"/>
+  <rect class="chunk" x="120" y="156" width="56" height="40"/>
+  <rect class="chunk" x="184" y="156" width="56" height="40"/>
+  <rect class="chunk" x="56" y="204" width="56" height="40"/>
+  <rect class="chunk" x="120" y="204" width="56" height="40"/>
+  <rect class="chunk" x="184" y="204" width="56" height="40"/>
+
+  <rect class="blue" x="334" y="78" width="250" height="176"/>
+  <text class="label" x="354" y="110">Lazy Dask graph</text>
+  <text class="small" x="354" y="134">operations stay deferred</text>
+  <rect class="node" x="364" y="160" width="44" height="30"/>
+  <rect class="node" x="432" y="160" width="44" height="30"/>
+  <rect class="node" x="500" y="160" width="44" height="30"/>
+  <rect class="node" x="398" y="208" width="44" height="30"/>
+  <rect class="node" x="466" y="208" width="44" height="30"/>
+  <line class="arrow" x1="408" y1="175" x2="432" y2="175"/>
+  <line class="arrow" x1="476" y1="175" x2="500" y2="175"/>
+  <line class="arrow" x1="432" y1="190" x2="420" y2="208"/>
+  <line class="arrow" x1="500" y1="190" x2="488" y2="208"/>
+
+  <rect class="warm" x="650" y="72" width="278" height="92"/>
+  <text class="label" x="670" y="104">CPM DaskContext utility</text>
+  <text class="text" x="670" y="132">creates and closes client / cluster</text>
+  <text class="small" x="670" y="152">local, gateway or address setup helper</text>
+
+  <rect class="soft" x="674" y="198" width="110" height="84"/>
+  <text class="label" x="694" y="228">Client</text>
+  <text class="small" x="694" y="250">submit work</text>
+
+  <rect class="soft" x="812" y="198" width="116" height="84"/>
+  <text class="label" x="832" y="228">Cluster</text>
+  <text class="small" x="832" y="250">local / gateway</text>
+
+  <rect class="soft" x="674" y="324" width="254" height="78"/>
+  <text class="label" x="694" y="354">Scheduler</text>
+  <text class="small" x="694" y="376">coordinates tasks and workers</text>
+
+  <rect class="frame" x="650" y="420" width="278" height="72"/>
+  <rect class="worker" x="670" y="438" width="70" height="36"/>
+  <rect class="worker" x="754" y="438" width="70" height="36"/>
+  <rect class="worker" x="838" y="438" width="70" height="36"/>
+  <text class="text" x="688" y="461">w1</text>
+  <text class="text" x="772" y="461">w2</text>
+  <text class="text" x="856" y="461">w3</text>
+
+  <rect class="frame" x="40" y="334" width="300" height="130"/>
+  <text class="label" x="60" y="366">Execution starts here</text>
+  <text class="text" x="60" y="394">compute()</text>
+  <text class="text" x="60" y="420">write_datatree(...)</text>
+  <text class="small" x="60" y="446">a result request triggers execution</text>
+
+  <line class="arrow" x1="280" y1="170" x2="334" y2="170"/>
+  <line class="dash" x1="340" y1="398" x2="674" y2="240"/>
+  <line class="arrow" x1="729" y1="164" x2="729" y2="198"/>
+  <line class="arrow" x1="870" y1="164" x2="870" y2="198"/>
+  <line class="arrow" x1="729" y1="282" x2="729" y2="324"/>
+  <line class="arrow" x1="870" y1="282" x2="870" y2="324"/>
+  <line class="arrow" x1="801" y1="402" x2="801" y2="420"/>
+  <line class="arrow" x1="584" y1="170" x2="674" y2="354"/>
+</svg>

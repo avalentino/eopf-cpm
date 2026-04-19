@@ -56,7 +56,7 @@ def test_EOQCProcessor_noproducttype(eoqcProcessorFakeConfig):
 def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
     product = DataTree(name="my_product")
     product.cpm.product_type = "machinbidule"
-    product.cpm.processing_version = "1.0.0"
+    product.cpm.product_version = "1.0.0"
     with pytest.raises(EOQCConfigMissing):
         eoqcProcessorFakeConfig.check(product)
 

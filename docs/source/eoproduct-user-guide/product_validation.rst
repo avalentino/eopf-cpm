@@ -212,7 +212,7 @@ Here is an example of a valid EOProduct :
             },
         ],
     }
-    product.cpm.update_short_names_from_tree()
+    product.cpm.rebuild_short_names_from_tree()
     product.cpm.sort_processing_history()
 
 

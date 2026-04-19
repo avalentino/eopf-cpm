@@ -95,7 +95,7 @@ The next code snippet loads the legacy product shown above.
     #add tutorial mapping files to mapping manager
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE10_S02MSIL1C.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     path = Path("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE").resolve()
     eop = open_datatree(path, engine="safe", mapping_manager=mm)

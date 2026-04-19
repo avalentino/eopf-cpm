@@ -62,27 +62,29 @@ def test_product_type_trimmed(fake_quality_datatree):
 
 
 @pytest.mark.unit
-def test_processing_version_set_get(fake_quality_datatree):
+def test_product_version_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
 
-    dt.cpm.processing_version = "1.0.0"
-    assert dt.cpm.processing_version == "1.0.0"
+    dt.cpm.product_version = "1.0.0"
+    assert dt.cpm.product_version == "1.0.0"
     assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "1.0.0"
 
     with pytest.raises(ValueError, match=".* is not a valid semantic version "):
-        dt.cpm.processing_version = "01.0"
+        dt.cpm.product_version = "01.0"
 
 
 # ---------------------------------------------------------------------
 # PROCESSING SOFTWARE
 # ---------------------------------------------------------------------
 
+
 @pytest.fixture
 def fake_quality_datatree_no_processing_software(fake_quality_datatree):
     dt = fake_quality_datatree
 
     dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {}).pop(
-        "processing:software", None,
+        "processing:software",
+        None,
     )
 
     return dt
@@ -102,10 +104,7 @@ def test_add_processing_software_entry_creates_first_entry(fake_quality_datatree
     dt.cpm.add_processing_software_entry("my-soft", "1.2.3")
 
     assert dt.cpm.processing_software == {"my-soft": "1.2.3"}
-    assert (
-            dt.attrs["stac_discovery"]["properties"]["processing:software"]
-            == {"my-soft": "1.2.3"}
-    )
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {"my-soft": "1.2.3"}
 
 
 @pytest.mark.unit
@@ -115,10 +114,7 @@ def test_add_cpm_version_entry(fake_quality_datatree_no_processing_software):
     dt.cpm.add_cpm_version_entry()
 
     assert dt.cpm.processing_software == {"EOPF_CPM": __version__}
-    assert (
-            dt.attrs["stac_discovery"]["properties"]["processing:software"]
-            == {"EOPF_CPM": __version__}
-    )
+    assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {"EOPF_CPM": __version__}
 
 
 @pytest.mark.unit
@@ -181,7 +177,7 @@ def test_remove_processing_software_entry_missing_is_noop(fake_quality_datatree_
 
 @pytest.mark.unit
 def test_remove_processing_software_entry_missing_from_empty_creates_empty_dict(
-        fake_quality_datatree_no_processing_software,
+    fake_quality_datatree_no_processing_software,
 ):
     dt = fake_quality_datatree_no_processing_software
 
@@ -265,12 +261,211 @@ def test_update_short_names_from_tree(fake_quality_datatree):
         var.attrs["short_name"] = "SN_TEST"
         break
 
-    dt.cpm.update_short_names_from_tree()
+    dt.cpm.rebuild_short_names_from_tree()
 
     assert "SN_TEST" in dt.cpm.short_names
 
 
-import pytest
+@pytest.mark.unit
+def test_short_names_returns_read_only_snapshot(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    short_names = dt.cpm.short_names
+
+    assert "oa01_radiance" in short_names
+
+    with pytest.raises(TypeError):
+        short_names["B03"] = "measurements/radiance/oa03_radiance"
+
+
+@pytest.mark.unit
+def test_write_short_names_to_variables(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt["measurements/radiance/oa01_radiance"].attrs.pop("short_name", None)
+    dt["measurements/radiance/oa02_radiance"].attrs.pop("short_name", None)
+    dt.cpm.short_names = {
+        "B01": "measurements/radiance/oa01_radiance",
+        "B02": "measurements/radiance/oa02_radiance",
+    }
+
+    dt.cpm.write_short_names_to_variables()
+
+    assert dt["measurements/radiance/oa01_radiance"].attrs["short_name"] == "B01"
+    assert dt["measurements/radiance/oa02_radiance"].attrs["short_name"] == "B02"
+
+
+@pytest.mark.unit
+def test_write_short_names_to_variables_skips_invalid_paths(fake_quality_datatree):
+    dt = fake_quality_datatree
+    original = dt["measurements/radiance/oa01_radiance"].attrs["short_name"]
+    dt.cpm.short_names = {
+        "B01": "measurements/radiance/oa01_radiance",
+        "BAD": "measurements/radiance/does_not_exist",
+        "ALSO_BAD": "does/not/exist",
+    }
+
+    dt.cpm.write_short_names_to_variables()
+
+    assert dt["measurements/radiance/oa01_radiance"].attrs["short_name"] == "B01"
+    assert dt["measurements/radiance/oa02_radiance"].attrs["short_name"] == "oa02_radiance"
+    assert original != "B01"
+
+
+@pytest.mark.unit
+def test_merge_short_names_from_tree_preserves_existing_and_updates_tree_values(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.cpm.short_names = {
+        "EXISTING": "measurements/empty_group/empty",
+        "oa01_radiance": "old/path",
+    }
+
+    dt["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
+    dt["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
+
+    dt.cpm.merge_short_names_from_tree()
+
+    assert dt.cpm.short_names["EXISTING"] == "measurements/empty_group/empty"
+    assert dt.cpm.short_names["oa01_radiance"] == "/measurements/radiance/oa01_radiance"
+    assert dt.cpm.short_names["oa02_radiance"] == "/measurements/radiance/oa02_radiance"
+
+
+@pytest.mark.unit
+def test_get_asset_returns_copy(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.attrs["stac_discovery"]["assets"] = {
+        "B02": {
+            "href": "path/to/B02.tif",
+            "title": "B02",
+            "roles": ["data"],
+        },
+    }
+
+    asset = dt.cpm.get_asset("B02")
+
+    assert asset == {
+        "href": "path/to/B02.tif",
+        "title": "B02",
+        "roles": ["data"],
+    }
+
+    asset["href"] = "mutated"
+
+    assert dt.attrs["stac_discovery"]["assets"]["B02"]["href"] == "path/to/B02.tif"
+
+
+@pytest.mark.unit
+def test_assets_returns_read_only_snapshot(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.attrs["stac_discovery"]["assets"] = {
+        "B02": {
+            "href": "path/to/B02.tif",
+            "title": "B02",
+        },
+    }
+
+    assets = dt.cpm.assets
+
+    assert assets["B02"] == {
+        "href": "path/to/B02.tif",
+        "title": "B02",
+    }
+
+    with pytest.raises(TypeError):
+        assets["B03"] = {"href": "path/to/B03.tif"}
+
+    assets["B02"]["href"] = "mutated"
+
+    assert dt.attrs["stac_discovery"]["assets"]["B02"]["href"] == "path/to/B02.tif"
+
+
+@pytest.mark.unit
+def test_set_asset_creates_asset(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt.cpm.set_asset(
+        "B02",
+        {
+            "href": "path/to/B02.tif",
+            "title": "B02",
+            "roles": ["data"],
+        },
+    )
+
+    assert dt.attrs["stac_discovery"]["assets"]["B02"] == {
+        "href": "path/to/B02.tif",
+        "title": "B02",
+        "roles": ["data"],
+    }
+
+
+@pytest.mark.unit
+def test_set_asset_strips_key(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt.cpm.set_asset(" B02 ", {"href": "path/to/B02.tif"})
+
+    assert "B02" in dt.attrs["stac_discovery"]["assets"]
+    assert " B02 " not in dt.attrs["stac_discovery"]["assets"]
+
+
+@pytest.mark.unit
+def test_set_asset_rejects_invalid_inputs(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    with pytest.raises(TypeError, match="Asset key must be a string"):
+        dt.cpm.set_asset(1, {"href": "path/to/B02.tif"})
+
+    with pytest.raises(ValueError, match="Asset key cannot be empty"):
+        dt.cpm.set_asset("   ", {"href": "path/to/B02.tif"})
+
+    with pytest.raises(TypeError, match="Asset must be a mapping"):
+        dt.cpm.set_asset("B02", ["not", "a", "mapping"])
+
+
+@pytest.mark.unit
+def test_remove_asset_existing(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.attrs["stac_discovery"]["assets"] = {
+        "B02": {"href": "path/to/B02.tif"},
+        "B03": {"href": "path/to/B03.tif"},
+    }
+
+    dt.cpm.remove_asset("B02")
+
+    assert "B02" not in dt.attrs["stac_discovery"]["assets"]
+    assert "B03" in dt.attrs["stac_discovery"]["assets"]
+
+
+@pytest.mark.unit
+def test_remove_asset_missing_raises_when_requested(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    with pytest.raises(KeyError, match="Asset 'B99' does not exist"):
+        dt.cpm.remove_asset("B99", missing_ok=False)
+
+
+@pytest.mark.unit
+def test_clear_assets_existing(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.attrs["stac_discovery"]["assets"] = {
+        "B02": {"href": "path/to/B02.tif"},
+        "B03": {"href": "path/to/B03.tif"},
+    }
+
+    dt.cpm.clear_assets()
+
+    assert dt.attrs["stac_discovery"]["assets"] == {}
+
+
+@pytest.mark.unit
+def test_clear_assets_missing_is_noop(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.attrs["stac_discovery"].pop("assets", None)
+
+    dt.cpm.clear_assets()
+
+    assert dt.attrs["stac_discovery"]["assets"] == {}
 
 
 @pytest.mark.unit
@@ -323,8 +518,9 @@ def test_populate_assets_with_shortnames_keeps_existing_asset_metadata(fake_qual
 
     # Act
     fake_quality_datatree.cpm.short_names = previous_short_names
+    fake_quality_datatree.cpm.populate_assets_with_shortnames()
     fake_quality_datatree.cpm.short_names = {"B02": "path/to/B02.tif"}
-
+    fake_quality_datatree.cpm.populate_assets_with_shortnames()
     # Assert
     assets = fake_quality_datatree.attrs["stac_discovery"]["assets"]
     asset = assets["B02"]
@@ -506,6 +702,7 @@ def test_filter_variables(fake_quality_datatree):
 # shortnames
 # ---------------------------------------------------------------------
 
+
 @pytest.fixture
 def mapping_filename(request) -> str:
     return request.getfixturevalue(request.param)
@@ -518,8 +715,8 @@ def mapping_filename(request) -> str:
         #    ("S01SIWOCN_MAPPING",2),
         # todo: temporary : until S2 mapping fix
         (
-                "S03MWRL0__MAPPING",
-                23,
+            "S03MWRL0__MAPPING",
+            23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],
     indirect=["mapping_filename"],
@@ -542,7 +739,9 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
         type = mappin_data["product_type"]
         version = mappin_data["product_version"]
 
-    shortnames = get_short_names_from_mappings(EOPFMappingManager(), type, version)
+    shortnames = get_short_names_from_mappings(
+        mapping_manager=EOPFMappingManager(), product_type=type, product_version=version,
+    )
     fake_quality_datatree.cpm.short_names = shortnames
     assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional
 
@@ -560,11 +759,10 @@ def test_datatree_short_names(fake_quality_datatree):
 
 @pytest.mark.unit
 def test_get_product_id(fake_quality_datatree):
-    print(fake_quality_datatree.cpm.product_id)
-    assert fake_quality_datatree.cpm.product_id == "FAKEONE_20220614T130043_0717_A238_TD40"
-    assert not fake_quality_datatree.cpm.product_id.endswith("_")
-    fake_quality_datatree.cpm.mission_specific = "T248"
-    assert fake_quality_datatree.cpm.product_id.endswith(
+    print(fake_quality_datatree.cpm.product_id())
+    assert fake_quality_datatree.cpm.product_id() == "FAKEONE_20220614T130043_0717_A238_TF09"
+    assert not fake_quality_datatree.cpm.product_id().endswith("_")
+    assert fake_quality_datatree.cpm.product_id("T248").endswith(
         "_T248",
     )
 
@@ -574,7 +772,7 @@ def test_get_product_id_error_case(fake_quality_datatree):
     new_prod = fake_quality_datatree.copy()
     new_prod.attrs.pop("stac_discovery")
     with pytest.raises(InvalidProductError):
-        new_prod.cpm.product_id
+        new_prod.cpm.product_id()
 
 
 # ---------------------------------------------------------------------

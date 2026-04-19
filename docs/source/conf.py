@@ -68,6 +68,7 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinx.ext.autodoc",
     "sphinxcontrib.spelling",
+    "sphinxcontrib.mermaid",
     "sphinxcontrib.plantuml",
     "jupyter_sphinx",
     "nbsphinx",

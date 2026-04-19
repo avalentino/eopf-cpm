@@ -1148,9 +1148,9 @@ class TestHistoryProcessor(EOProcessingUnit):
     ) -> MappingDataType:  # pragma: no cover
         output: DataTree = copy.deepcopy(cast(DataTree, inputs["in"]))
         output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
-        output.attrs["stac_discovery"]["id"] = output.cpm.product_id
+        output.attrs["stac_discovery"]["id"] = output.cpm.product_id()
         output.cpm.product_type = "L2FAKEY"
-        output.name = output.cpm.product_id
+        output.name = output.cpm.product_id()
         return {"out": output}
 
 

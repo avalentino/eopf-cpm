@@ -24,8 +24,7 @@ Before starting , let's define all necessary imports and input paths:
     from eopf import open_datatree
     from eopf.config.config import EOConfiguration
     from eopf.logging.log import EOLogging
-    from eopf.store.mapping_factory import EOPFMappingFactory
-    from eopf.store.mapping_manager import EOPFMappingManager
+
     from eopf.accessor import EOAccessor, EOAccessorRegistry
     from eopf.common.constants import OpeningMode
     from eopf.accessor.abstract import EOReadOnlyAccessor
@@ -206,15 +205,12 @@ To better understand the purpose of each parameter used in your mapping file, pl
 :ref:`Mapping file structure <mapping_file_structure>` page.
 
 Once your mapping file is created, it has to be registered so that eopf-cpm can recognised it. As explained at the extend
-of the :ref:`Mapping file structure <mapping_file_structure>` page, there are two ways to do it. Here we use the second way:
+of the :ref:`Mapping file structure <mapping_file_structure>` page, there are three ways to do it. Here we use the second way:
 
 .. jupyter-execute::
 
+    # Set the path to the mapping, can also be the folder containing it
     path_to_mapping_file = osp.join(path_to_mapping_tutorial, 'simple_mapping_file.json')
-    my_mapping_factory = EOPFMappingFactory()
-    my_mapping_factory.register_mapping(path_to_mapping_file)
-
-    my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
 
 |
 
@@ -339,7 +335,7 @@ a new EOProduct:
     )
 
     # Create and then open a new DataTree based on your mapping file and your custom accessor
-    eop = open_datatree(url_to_safe_product, engine="safe", mapping_manager=my_mapping_manager)
+    eop = open_datatree(url_to_safe_product, engine="safe", mapping_path=path_to_mapping_file)
     eop
 
 In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the

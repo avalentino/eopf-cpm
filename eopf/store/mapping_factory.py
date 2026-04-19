@@ -23,11 +23,16 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Optional, TypeAlias, Union, TypeVar, Iterable, Callable
+from typing import Any, Callable, Iterable, Optional, TypeAlias, TypeVar, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath, file_contains_text, load_json_file, replace_text_in_json
-from eopf.common.functions_utils import validate_semver, semver_key
+from eopf.common.file_utils import (
+    AnyPath,
+    load_json_file,
+    pattern_missing_in_matching_files,
+    replace_text_in_json,
+)
+from eopf.common.functions_utils import semver_key, validate_semver
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
@@ -91,9 +96,6 @@ class EOPFMappingFactory:
     Class allowing the matching of legacy products with mappings
     """
 
-    # Initialize the product recognition factory
-    product_recognition_factory = EOPFProductRecognitionFactory()
-
     def __init__(self, mapping_path: Optional[Union[Path, str]] = "default") -> None:
         """
         Initialization of mapping set from a folder
@@ -105,8 +107,11 @@ class EOPFMappingFactory:
 
 
         """
+
         self._logger = EOLogging().get_logger("eopf.mapping_factory")
-        self.mapping_set: set[MapDescription] = set()
+        self._mapping_set: set[MapDescription] = set()
+        # Initialize the product recognition factory
+        self._product_recognition_factory = EOPFProductRecognitionFactory()
         if mapping_path == "default":
             # use the default mappings
             mapping_folder = EOConfiguration().get("mapping__default_folder")
@@ -120,7 +125,7 @@ class EOPFMappingFactory:
             path = Path(mapping_path)
 
         if not path.exists():
-            raise FileNotFoundError(f"The mapping folder {str(path)} does not exist")
+            raise FileNotFoundError(f"The mapping folder/file {str(path)} does not exist")
         self.register_mapping(path)
 
     def register_mapping(self, path: str | Path, *args: Any, **kwargs: Any) -> None:
@@ -140,124 +145,6 @@ class EOPFMappingFactory:
         else:
             # should be a file
             self._register_file(path_used)
-
-    def _register_dir(self, mapping_dir: Path) -> None:
-        """
-        Register all mappings from a directory given by mapping_dir parameter
-
-        Parameters
-        ----------
-        mapping_dir : Path
-            path to the mapping folder
-
-        Raises
-        ----------
-        FileNotFoundError
-        MappingMissingError
-        MappingRegistrationError
-        """
-        if not mapping_dir.is_dir():
-            raise FileNotFoundError(f"Given mapping_dir is not a directory: {str(mapping_dir)}")
-        try:
-            map_paths = list(mapping_dir.glob(MAPPING_FILE_PATTERN))
-            if len(map_paths) == 0:
-                raise MappingRegistrationError(
-                    f"No file inside the mapping_dir {str(mapping_dir)} "
-                    f"match the required mapping pattern: {MAPPING_FILE_PATTERN}",
-                )
-
-            for map_path in map_paths:
-                self._register_file(map_path)
-        except Exception as err:
-            raise MappingRegistrationError(f"{err}") from err
-
-    def _register_file(self, map_path: Path) -> None:
-        """
-        Register a mapping given at location given by map_path
-
-        Parameters
-        ----------
-        map_path : Path
-            path to the mapping
-
-        Raises
-        ----------
-        FileNotFoundError
-        MappingRegistrationError
-        MappingDefinitionError
-        """
-        if not map_path.is_file():
-            raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
-        try:
-            json_data = load_json_file(map_path)
-            if MAPPING_RECOGNITION_SECTION not in json_data:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; does not have the mandatory recognition section",
-                )
-            file_name_pattern_present = FILENAME_RECO in json_data[MAPPING_RECOGNITION_SECTION]
-            recognition_function_present = FUNCTION_RECO in json_data[MAPPING_RECOGNITION_SECTION]
-            if not file_name_pattern_present and not recognition_function_present:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; doest not have any product recognition method specified",
-                )
-
-            if PRODUCT_TYPE_FLAG not in json_data:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; doest not have any product_type defined",
-                )
-
-            map_description = MapDescription(
-                path=map_path,
-                product_type=json_data[PRODUCT_TYPE_FLAG],
-                product_version=json_data[PRODUCT_VERSION_FLAG],
-                mapping_version=json_data[MAPPING_VERSION_FLAG],
-            )
-            self._logger.debug(f"Registered mapping: {map_description}")
-            self.mapping_set.add(map_description)
-        except Exception as err:
-            raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
-
-    def _apply_normalization_rules(
-        self,
-        mapping_content: MappingContentType,
-        product_path: str | AnyPath,
-    ) -> MappingContentType:
-        """
-        Apply optional normalization replacements based on product file contents.
-
-        Parameters
-        ----------
-        mapping_content : MappingContentType
-            Mapping content that may define normalization rules.
-        product_path : str | AnyPath
-            Product path used to evaluate file-based normalization conditions.
-
-        Returns
-        -------
-        MappingContentType
-            Mapping content after applying the configured replacements.
-        """
-        rules: list[dict[str, Any]] = mapping_content.get(NORMALIZATION_RULES_KEY, [])
-        if not rules:
-            return mapping_content
-
-        for rule in rules:
-            pattern_raw = rule.get("file_search_pattern")
-            if not isinstance(pattern_raw, str):
-                raise ValueError("Invalid or missing file_search_pattern")
-
-            pattern = pattern_raw
-            replace_rules = rule.get("replace_text", [])
-
-            for replace in replace_rules:
-                src = replace["from"]
-                dst = replace["to"]
-
-                if not file_contains_text(product_path, pattern, src):
-                    mapping_content = replace_text_in_json(mapping_content, src, dst)
-                    self._logger.warning(f"Replacing '{src}' with '{dst}' for pattern '{pattern}'")
-
-        return mapping_content
 
     def get_mapping(
         self,
@@ -332,6 +219,177 @@ class EOPFMappingFactory:
         )
 
         return normalized_mapping_content
+
+    def _register_dir(self, mapping_dir: Path) -> None:
+        """
+        Register all mappings from a directory given by mapping_dir parameter
+
+        Parameters
+        ----------
+        mapping_dir : Path
+            path to the mapping folder
+
+        Raises
+        ----------
+        FileNotFoundError
+        MappingMissingError
+        MappingRegistrationError
+        """
+        if not mapping_dir.is_dir():
+            raise FileNotFoundError(f"Given mapping_dir is not a directory: {str(mapping_dir)}")
+        try:
+            map_paths = list(mapping_dir.glob(MAPPING_FILE_PATTERN))
+            if len(map_paths) == 0:
+                raise MappingRegistrationError(
+                    f"No file inside the mapping_dir {str(mapping_dir)} "
+                    f"match the required mapping pattern: {MAPPING_FILE_PATTERN}",
+                )
+
+            for map_path in map_paths:
+                self._register_file(map_path)
+        except Exception as err:
+            raise MappingRegistrationError(f"{err}") from err
+
+    def _register_file(self, map_path: Path) -> None:
+        """
+        Register a mapping given at location given by map_path
+
+        Parameters
+        ----------
+        map_path : Path
+            path to the mapping
+
+        Raises
+        ----------
+        FileNotFoundError
+        MappingRegistrationError
+        MappingDefinitionError
+        """
+        if not map_path.is_file():
+            raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
+        try:
+            json_data = load_json_file(map_path)
+            if MAPPING_RECOGNITION_SECTION not in json_data:
+                raise MappingDefinitionError(
+                    f"Map at: {str(map_path)}; does not have the mandatory recognition section",
+                )
+            file_name_pattern_present = FILENAME_RECO in json_data[MAPPING_RECOGNITION_SECTION]
+            recognition_function_present = FUNCTION_RECO in json_data[MAPPING_RECOGNITION_SECTION]
+            if not file_name_pattern_present and not recognition_function_present:
+                raise MappingDefinitionError(
+                    f"Map at: {str(map_path)}; doest not have any product recognition method specified",
+                )
+
+            if PRODUCT_TYPE_FLAG not in json_data:
+                raise MappingDefinitionError(
+                    f"Map at: {str(map_path)}; doest not have any product_type defined",
+                )
+
+            map_description = MapDescription(
+                path=map_path,
+                product_type=json_data[PRODUCT_TYPE_FLAG],
+                product_version=json_data[PRODUCT_VERSION_FLAG],
+                mapping_version=json_data[MAPPING_VERSION_FLAG],
+            )
+            self._logger.debug(f"Registered mapping: {map_description}")
+            self._mapping_set.add(map_description)
+        except Exception as err:
+            raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
+
+    def _apply_normalization_rules(
+        self,
+        mapping_content: MappingContentType,
+        product_path: str | AnyPath,
+    ) -> MappingContentType:
+        """
+        Apply optional normalization rules based on product file contents.
+
+        Each rule may request a text replacement in the mapping when a given
+        text pattern is missing from files matched in the product.
+
+        Parameters
+        ----------
+        mapping_content : MappingContentType
+            Mapping content that may define normalization rules.
+        product_path : str | AnyPath
+            Product path used to evaluate file-based normalization conditions.
+
+        Returns
+        -------
+        MappingContentType
+            Mapping content after applying the configured normalization rules.
+        """
+        rules: list[dict[str, Any]] = mapping_content.get(NORMALIZATION_RULES_KEY, [])
+        if not rules:
+            return mapping_content
+
+        for rule in rules:
+            condition = self._load_normalization_condition(rule)
+            if condition is None:
+                continue
+
+            if self._should_apply_normalization(product_path, condition):
+                mapping_content = self._apply_normalization_replacements(
+                    mapping_content,
+                    condition,
+                    self._load_normalization_replacements(rule),
+                )
+
+        return mapping_content
+
+    @staticmethod
+    def _load_normalization_condition(rule: dict[str, Any]) -> dict[str, str] | None:
+        condition = rule.get("if_pattern_missing")
+        if condition is None:
+            return None
+        if not isinstance(condition, dict):
+            raise ValueError("Invalid if_pattern_missing rule definition")
+
+        file_search = condition.get("file_search")
+        text_pattern = condition.get("text_pattern")
+        if not isinstance(file_search, str) or not isinstance(text_pattern, str):
+            raise ValueError("if_pattern_missing must define string values for file_search and text_pattern")
+        return {"file_search": file_search, "text_pattern": text_pattern}
+
+    @staticmethod
+    def _load_normalization_replacements(rule: dict[str, Any]) -> list[dict[str, str]]:
+        replace_rules = rule.get("replace_in_mapping", [])
+        if not isinstance(replace_rules, list):
+            raise ValueError("replace_in_mapping must be a list")
+        return [EOPFMappingFactory._load_normalization_replacement(replace) for replace in replace_rules]
+
+    @staticmethod
+    def _load_normalization_replacement(replace: dict[str, Any]) -> dict[str, str]:
+        src = replace.get("from")
+        dst = replace.get("to")
+        if not isinstance(src, str) or not isinstance(dst, str):
+            raise ValueError("Each replace_in_mapping entry must define string values for from and to")
+        return {"from": src, "to": dst}
+
+    @staticmethod
+    def _should_apply_normalization(product_path: str | AnyPath, condition: dict[str, str]) -> bool:
+        return pattern_missing_in_matching_files(
+            product_path,
+            condition["file_search"],
+            condition["text_pattern"],
+        )
+
+    def _apply_normalization_replacements(
+        self,
+        mapping_content: MappingContentType,
+        condition: dict[str, str],
+        replace_rules: list[dict[str, str]],
+    ) -> MappingContentType:
+        for replace in replace_rules:
+            src = replace["from"]
+            dst = replace["to"]
+            mapping_content = replace_text_in_json(mapping_content, src, dst)
+            self._logger.debug(
+                f"Normalization applied: replacing '{src}' with '{dst}' "
+                f"because pattern '{condition['text_pattern']}' was not found in files "
+                f"matching '{condition['file_search']}'",
+            )
+        return mapping_content
 
     def _get_mapping_product_path(
         self,
@@ -408,7 +466,7 @@ class EOPFMappingFactory:
         normalized_mapping_content = self._apply_normalization_rules(mapping_content, normalized_product_path)
         return normalized_mapping_content
 
-    def guess_compatible(
+    def _guess_compatible(
         self,
         mapping_content: MappingContentType,
         product_path: str | AnyPath,
@@ -436,7 +494,7 @@ class EOPFMappingFactory:
             return re.match(filename_pattern, used_path.basename) is not None
         if FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
             function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
-            recognition_cls = self.product_recognition_factory.get_recognition_function(function_uid)
+            recognition_cls = self._product_recognition_factory.get_recognition_function(function_uid)
             return recognition_cls().guess_compatible(used_path, **mapping_content.get(PARAM_RECO, {}))
         return False
 
@@ -534,14 +592,14 @@ class EOPFMappingFactory:
         """Load all mapping candidates matching a product type."""
         return [
             (mapping_description, load_json_file(mapping_description.path))
-            for mapping_description in self.mapping_set
+            for mapping_description in self._mapping_set
             if mapping_description.product_type == product_type
         ]
 
     def _load_all_candidates(self) -> list[tuple[MapDescription, MappingContentType]]:
         """Load all registered mapping candidates."""
         return [
-            (mapping_description, load_json_file(mapping_description.path)) for mapping_description in self.mapping_set
+            (mapping_description, load_json_file(mapping_description.path)) for mapping_description in self._mapping_set
         ]
 
     def _filter_compatible_candidates(
@@ -556,7 +614,7 @@ class EOPFMappingFactory:
         return [
             (mapping_description, mapping_content)
             for mapping_description, mapping_content in candidates
-            if self.guess_compatible(mapping_content, normalized_product_path)
+            if self._guess_compatible(mapping_content, normalized_product_path)
         ]
 
     @staticmethod

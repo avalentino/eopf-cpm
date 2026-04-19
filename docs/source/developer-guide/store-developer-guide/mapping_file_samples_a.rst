@@ -57,7 +57,7 @@ This can be observed in _ARRAY_DIMENSIONS set to ('rows', 'columns') instead of 
     #add tutorial mapping files to mapping manager
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE02_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE02_S3B_OL_2_LFR_VARIANT01.SEN3")
     eop = open_datatree(product_path, engine="safe", mask_and_scale=False, mapping_manager=mm)
@@ -225,7 +225,7 @@ As you can see now the new EOProduct has data in the Coordinates property of the
     #add tutorial mapping files to mapping manager
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE03_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE03_S3B_OL_2_LFR_VARIANT02.SEN3")
     eop = open_datatree(product_path, engine="safe", mapping_manager=mm)

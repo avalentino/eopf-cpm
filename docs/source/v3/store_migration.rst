@@ -138,8 +138,11 @@ Example:
     {
     "normalization_rules": [
       {
-        "file_search_pattern": "annotation/calibration/noise*.xml",
-        "replace_text": [
+        "if_pattern_missing": {
+          "file_search": "annotation/calibration/noise*.xml",
+          "text_pattern": "noiseRange"
+        },
+        "replace_in_mapping": [
           {
             "from": "noiseRange",
             "to": "noise"

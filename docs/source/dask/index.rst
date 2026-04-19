@@ -10,5 +10,8 @@ Dask in EOPF CPM Guide
    :caption: Dask usage within EOPF CPM
 
    How to setup dask within eopf cpm ? <dask_setup>
+   Dask Overview <dask_overview>
+   Dask Context Setup <dask_context_setup>
+   Dask Usage from Python <dask_python_usage>
    Profiling with Dask <dask_profiling>
    DaskClusterMonitor <dask_monitor>

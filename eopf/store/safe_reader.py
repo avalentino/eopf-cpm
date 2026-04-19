@@ -144,7 +144,7 @@ class EODataTreeSafeReader(EOReader):
 
     def __init__(self) -> None:
         """
-        Initializes the EOSafeStore internal state
+        Initializes the EODataTreeSafeReader internal state
 
         Parameters
         ----------
@@ -170,6 +170,12 @@ class EODataTreeSafeReader(EOReader):
         self._url: Optional[AnyPath] = None
 
     def __reset(self) -> None:
+        """
+        Resets the internal state of the EODataTreeSafeReader internal state.
+        Returns
+        -------
+
+        """
         self.close_accessors()
         self._original_url = None
         self._mapping = None
@@ -186,21 +192,87 @@ class EODataTreeSafeReader(EOReader):
         self,
         filename_or_obj: str | Path | Any,
         *,
+        mapping_path: Path | str | None = "default",
         mapping_manager: EOPFMappingManager | None = None,
         name: str | None = None,
         metadata_only: bool = False,
         storage_options: dict[str, Any] | None = None,
         init_eop_kwargs: dict[str, Any] | None = None,
         finalize_eop_kwargs: dict[str, Any] | None = None,
-        product_version: Optional[str] = None,
-        mapping_version: Optional[str] = None,
+        product_version: str | None = None,
+        mapping_version: str | None = None,
         **kwargs: Any,
     ) -> DataTree:
+        """
+        Open a SAFE-like product and load it as an xarray DataTree.
+
+        This method resolves the appropriate mapping for the input product,
+        initializes the root DataTree, populates it with metadata and,
+        unless ``metadata_only`` is enabled, loads mapped variables and
+        applies configured transformations. Optional initialization and
+        finalization hooks declared by the mapping are executed when present.
+
+        Parameters
+        ----------
+        filename_or_obj : str | Path | Any
+            Path to the product to open. Supported inputs typically include
+            SAFE or SEN3 products such as ``.SAFE``, ``.SAFE.zip``,
+            ``.SEN3``, or ``.SEN3.zip``.
+        mapping_path : Path | str | None, optional
+            Path used to initialize an internal ``EOPFMappingManager`` when
+            ``mapping_manager`` is not provided. The default is ``"default"``.
+
+            If set to ``None``, a fully configured ``mapping_manager`` must
+            be supplied.
+        mapping_manager : EOPFMappingManager | None, optional
+            Mapping manager used to resolve and parse mappings for the input
+            product. When provided, it takes precedence over ``mapping_path``.
+        name : str | None, optional
+            Name of the returned root DataTree. If omitted, the name is
+            derived from the input product path.
+        metadata_only : bool, optional
+            If ``True``, only metadata and structure are loaded. Data
+            variables are not read. Default is ``False``.
+        storage_options : dict[str, Any] | None, optional
+            Extra keyword arguments forwarded to ``AnyPath.cast`` when
+            resolving the input path.
+        init_eop_kwargs : dict[str, Any] | None, optional
+            Additional keyword arguments passed to the mapping-defined
+            initialization hook, if present.
+        finalize_eop_kwargs : dict[str, Any] | None, optional
+            Additional keyword arguments passed to the mapping-defined
+            finalization hook, if present.
+        product_version : str | None, optional
+            Explicit product version used during mapping resolution. If not
+            provided, compatibility is determined automatically.
+        mapping_version : str | None, optional
+            Explicit mapping version to load. If not provided, the mapping
+            manager selects the most appropriate version.
+        **kwargs : Any
+            Reserved for future extensions.
+
+        Returns
+        -------
+        DataTree
+            The loaded product as a DataTree enriched with CPM metadata.
+
+        Raises
+        ------
+        ValueError
+            If ``mapping_path`` is ``None`` and no ``mapping_manager`` is
+            provided.
+        StoreReadFailure
+            If the product cannot be opened by this reader or if loading
+            fails.
+        """
+        if mapping_path is None and mapping_manager is None:
+            raise ValueError("mapping_path cannot be None when mapping_manager is not provided")
+
         if not self.guess_can_open(filename_or_obj):
             raise StoreReadFailure(f"EOSafeStore can not read product at: {filename_or_obj}")
         try:
             self.__reset()
-            mapping_manager = mapping_manager or EOPFMappingManager()
+            mapping_manager = mapping_manager or EOPFMappingManager(mapping_path=mapping_path)
             self._prepare_open_inputs(
                 filename_or_obj=filename_or_obj,
                 mapping_manager=mapping_manager,
@@ -296,8 +368,11 @@ class EODataTreeSafeReader(EOReader):
         root = self._finalize_root(root, finalize_eop_kwargs, mapping_manager)
         root = self._fill_stac_id(root)
         root.cpm.product_type = product_type
-        root.cpm.processing_version = product_version
+        root.cpm.product_version = product_version
+        root.cpm.rebuild_short_names_from_tree()
+        root.cpm.populate_assets_with_shortnames()
         self._attach_version_info(root, product_type, product_version, mapping_version)
+        self._logger.info(root.attrs)
         return root
 
     def _attach_version_info(
@@ -1147,7 +1222,7 @@ class EODataTreeSafeReader(EOReader):
         else:
             dtree = DataTree(name=name)
             dtree.cpm.product_type = product_type
-            dtree.cpm.processing_version = product_version
+            dtree.cpm.product_version = product_version
             dtree.attrs = copy.copy(root_obj.attrs)
         return dtree
 
@@ -1189,7 +1264,7 @@ class EODataTreeSafeReader(EOReader):
                 self._fill_stac_id(sub)
         elif eo_object.cpm.product_kind == EOPRODUCT_CATEGORY:
             try:
-                stac_id = eo_object.cpm.product_id
+                stac_id = eo_object.cpm.product_id()
                 eo_object.attrs["stac_discovery"]["id"] = stac_id
             except InvalidProductError as e:
                 self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")

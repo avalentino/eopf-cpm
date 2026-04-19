@@ -43,7 +43,7 @@ class DefaultInitClass(EODataTreeSafeInit):
         eop.attrs = copy(attrs)
         eop.cpm.product_type = product_type
         eop.cpm.product_kind = EOPRODUCT_CATEGORY
-        eop.cpm.processing_version = product_version
+        eop.cpm.product_version = product_version
         eop["/measurements/image/b01"] = DataArray(
             name="b01_radiance",
             data=da.random.random((1000, 1000), chunks=(100, 100)),
@@ -68,7 +68,7 @@ class DefaultInitClass(EODataTreeSafeInit):
         eop = DataTree(name="p1")
         eop.cpm.product_type = product_type
         eop.cpm.product_kind = EOPRODUCT_CATEGORY
-        eop.cpm.processing_version = processing_version
+        eop.cpm.product_version = processing_version
         eop["/measurements/image/b01"] = DataArray(
             name="b01_radiance",
             data=da.random.random((1000, 1000), chunks=(100, 100)),
@@ -81,7 +81,7 @@ class DefaultInitClass(EODataTreeSafeInit):
         eoc = DataTree(name=name)
         eoc.cpm.product_type = product_type
         eoc.cpm.product_kind = EOCONTAINER_CATEGORY
-        eoc.cpm.processing_version = processing_version
+        eoc.cpm.product_version = processing_version
         eoc["p1"] = eop
         print(eoc)
         return eoc

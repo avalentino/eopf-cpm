@@ -74,32 +74,48 @@ if TYPE_CHECKING:
 @xr.register_datatree_accessor("cpm")
 class CPMProductAccessor:
     """
-    Unified CPM accessor for DataTree-based EO products.
-    Combines:
-     - EOProduct product-level logic
-     - EOGroup hierarchical logic
-     - CPM-specific metadata logic
-     - DataTree integration
+    CPM accessor for DataTree-based EO products.
 
-    Usage:
-        tree.cpm.product_type = "S2-L2A"
-        tree.cpm.walk()
-        tree.cpm.subset((0,1000,0,1000))
-        tree.cpm.short_names
-        tree.cpm.validate()
+    This accessor exposes CPM convenience methods and metadata helpers on
+    top of ``xarray.DataTree``. It provides a single entry point for
+    product-level operations, hierarchical traversal, validation, selected
+    STAC manipulations, and CPM-specific utilities such as short-name
+    resolution.
 
+    Typical usage
+    -------------
+    >>> tree.cpm.product_type = "S2-L2A"
+    >>> tree.cpm.walk()
+    >>> tree.cpm.short_names
+    >>> tree.cpm.validate()
+    >>> tree.cpm.get_item("B02")
 
-    Warnings:
-        This accessor is intentionally designed to avoid implicit behaviour.
+    Design principles
+    -----------------
+    - No implicit mutations.
+    - No hidden side effects.
+    - Metadata updates and synchronization steps must always be explicit.
+    - Consistent with xarray conventions, operations that alter the DataTree
+      structure should return a new object rather than mutate in place.
+    - Convenience helpers must remain predictable and opt-in.
 
-        No automatic side effects are performed.
-        All operations that modify the product structure or metadata must be
-        explicitly invoked by the user.
+    Developer warning
+    -----------------
+    Xarray accessors are attached to a DataTree instance at runtime and
+    must not be treated as persistent product storage.
 
-        Developers:
-            Do not introduce hidden or automatic mutations in this accessor.
-            Any transformation must remain opt-in and triggered by an explicit method call.
+    Any information that must survive DataTree copies, serialization,
+    deserialization, or product reconstruction must be stored in the
+    DataTree itself (for example in ``attrs`` or variable metadata), not
+    only in accessor instance attributes.
 
+    Accessor instance attributes may be used for transient runtime state,
+    caches, or convenience registries only when their lifecycle is clearly
+    documented and their loss does not corrupt persisted product metadata.
+
+    Developers must not introduce hidden or automatic mutations in this
+    accessor. Any transformation or synchronization step must remain
+    explicit and triggered by a dedicated method call.
     """
 
     # ======================================================================
@@ -108,7 +124,6 @@ class CPMProductAccessor:
     def __init__(self, tree: DataTree):
         self.tree = tree
         self._short_names: Mapping[str, str] = MappingProxyType({})
-        self._mission_specific: Optional[str] = None
         self._logger = EOLogging().get_logger("eopf.datatree.extension")
 
     # ======================================================================
@@ -182,19 +197,21 @@ class CPMProductAccessor:
         """
         if self.tree.parent is not None:
             raise RuntimeError(
-                f"CPM accessor must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'",
+                f"This CPM accessor function must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'",
             )
 
     def _assert_product_or_container_child(self) -> None:
         """
-        Can only be called at top level of in container's children
+        Can only be called at top level or in container's children
 
         Returns
         -------
 
         """
         if self.tree.parent is not None and self.tree.parent.cpm.product_kind != EOCONTAINER_CATEGORY:
-            raise RuntimeError(f"This CPM accessor must be used on products or containers products'{self.tree.path}'")
+            raise RuntimeError(
+                f"This CPM accessor function must be used on products or containers products'{self.tree.path}'",
+            )
 
     # ======================================================================
     # PRODUCT METADATA (product type, version, STAC...)
@@ -255,27 +272,39 @@ class CPMProductAccessor:
         self._assert_product_or_container_child()
         self.product_kind = EOCONTAINER_CATEGORY
 
-    @property
-    def mission_specific(self) -> Optional[str]:
-        self._assert_product_or_container_child()
-        return self._mission_specific
-
-    @mission_specific.setter
-    def mission_specific(self, amission_specific: str) -> None:
-        self._assert_product_or_container_child()
-        self._mission_specific = amission_specific
-
-    @property
-    def product_id(self) -> str:
+    def product_id(self, mission_specific: str | None = None) -> str:
         """
-        See eopf.product.conveniences.get_product_id
+        Return the product identifier.
+
+        Parameters
+        ----------
+        mission_specific : str, optional
+            Optional mission-specific discriminator forwarded to
+            ``eopf.product.conveniences.get_product_id``.
+
+        Returns
+        -------
+        str
+            Computed product identifier.
+
+        Raises
+        ------
+        InvalidProductError
+            If the product type is missing.
         """
         self._assert_product_or_container_child()
         if self.product_type is None:
             raise InvalidProductError("Product Type is mandatory to request the product_id")
-        return get_product_id(self.product_type, self.tree.attrs, mission_specific=self.mission_specific)
 
-    # ================ Versioning section ======================
+        return get_product_id(
+            self.product_type,
+            self.tree.attrs,
+            mission_specific=mission_specific,
+        )
+
+    # ======================================================================
+    # VERSIONING
+    # ======================================================================
 
     def add_version_entry(self, entry: VersionEntry) -> None:
         """
@@ -294,15 +323,15 @@ class CPMProductAccessor:
         self.add_processing_software_entry("EOPF_CPM", __version__)
 
     @property
-    def processing_version(self) -> Optional[str]:
+    def product_version(self) -> Optional[str]:
         self._assert_product_or_container_child()
         try:
             return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
         except KeyError:
             return None
 
-    @processing_version.setter
-    def processing_version(self, v: str) -> None:
+    @product_version.setter
+    def product_version(self, v: str) -> None:
         self._assert_product_or_container_child()
         validate_semver(v, "processing:version")
         self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
@@ -368,17 +397,43 @@ class CPMProductAccessor:
     # ======================================================================
     @property
     def short_names(self) -> Mapping[str, str]:
+        """
+        Return the internal CPM short-name registry.
+
+        Short names are aliases mapping a compact name (for example ``"B01"``)
+        to a variable path in the current DataTree.
+
+        Returns
+        -------
+        Mapping[str, str]
+            Read-only mapping of short names to DataTree variable paths.
+
+        Notes
+        -----
+        This registry is accessor-managed runtime state. It is not
+        automatically synchronized with the underlying DataTree and is not
+        guaranteed to persist across DataTree copies, reloads, or rebuilds.
+
+        Use:
+
+        - ``rebuild_short_names_from_tree()`` to replace the registry from
+          ``short_name`` variable attributes found in the tree.
+        - ``merge_short_names_from_tree()`` to import tree-defined short names
+          while preserving existing registry entries.
+        - ``write_short_names_to_variables()`` to write the registry back to
+          variable attributes.
+
+        The returned mapping is read-only. Modify the registry through the
+        dedicated accessor methods or setter.
+        """
         self._assert_root()
         return MappingProxyType(dict(self._short_names))
 
     @short_names.setter
     def short_names(self, mapping: Mapping[str, str]) -> None:
-        self._assert_root()
-        previous_short_names = self._short_names
         self._short_names = MappingProxyType(dict(mapping))
-        self._populate_assets_with_shortnames(previous_short_names)
 
-    def dump_short_names_to_variables(self) -> None:
+    def write_short_names_to_variables(self) -> None:
         """
         Assign each shortname to the corresponding xarray variable
         as attrs['short_name'], consistent with CF conventions.
@@ -413,40 +468,176 @@ class CPMProductAccessor:
 
             ds[var_name].attrs["short_name"] = short
 
-    def update_short_names_from_tree(self) -> None:
+    def rebuild_short_names_from_tree(self) -> None:
         """
-        Will get the shortnames attributes from data arrays to populate shortnames
-
-        Returns
-        -------
-
+        Replace the internal short-name registry using ``short_name``
+        attributes found in the current DataTree.
         """
-        self._assert_root()
+        collected: dict[str, str] = {}
+
+        self._iterate_for_shortnames(collected)
+
+        self._short_names = MappingProxyType(collected)
+
+    def merge_short_names_from_tree(self) -> None:
+        """
+        Merge ``short_name`` attributes found in the current DataTree subtree
+        into the internal short-name registry.
+
+        Notes
+        -----
+        Existing registry entries are preserved unless a short name is found
+        again in the tree, in which case the tree-derived path overwrites the
+        previous value.
+
+        This method differs from ``rebuild_short_names_from_tree()``, which
+        replaces the registry entirely.
+        """
         collected = dict(self._short_names)
 
+        self._iterate_for_shortnames(collected)
+
+        self._short_names = MappingProxyType(collected)
+
+    def _iterate_for_shortnames(self, collected: dict[str, str]) -> None:
         for node in self.tree.subtree:
             for var_name, var in node.data_vars.items():
-                if "short_name" in var.attrs:
-                    collected[var.attrs["short_name"]] = node.path.rstrip("/") + "/" + str(var_name)
-        previous_short_names = self._short_names
-        self._short_names = MappingProxyType(collected)
-        self._populate_assets_with_shortnames(previous_short_names)
+                short = var.attrs.get("short_name")
+                if short:
+                    collected[str(short)] = node.path.rstrip("/") + "/" + str(var_name)
 
-    def _populate_assets_with_shortnames(self, previous_short_names: Mapping[str, str]) -> None:
+    # ======================================================================
+    # ASSETS
+    # ======================================================================
+
+    def populate_assets_with_shortnames(self) -> None:
+        """
+        Populate or update root-level STAC assets from the current short-name registry.
+
+        Notes
+        -----
+        STAC metadata is currently managed only on the root DataTree.
+        Therefore this method must be called on the top-level product tree.
+
+        This method only adds or updates assets for currently registered
+        short names. It does not remove existing assets.
+        """
         self._assert_root()
         stac = self.tree.attrs.setdefault("stac_discovery", {})
         assets = stac.setdefault("assets", {})
-
-        # remove invalidated from the previous shortnames
-        for k in list(assets.keys()):
-            if k not in self._short_names and k in previous_short_names:
-                del assets[k]
 
         # add/update while preserving existing metadata
         for short, path in self._short_names.items():
             asset = assets.setdefault(short, {})
             asset["href"] = path
             asset["title"] = short
+
+    @property
+    def assets(self) -> Mapping[str, Mapping[str, Any]]:
+        """
+        Return a read-only view of the STAC assets mapping.
+
+        Returns
+        -------
+        Mapping[str, Mapping[str, Any]]
+            Read-only mapping of asset keys to asset definitions.
+            Returns an empty mapping if no assets are defined.
+
+        Notes
+        -----
+        The returned mapping is a snapshot view intended for inspection.
+        Mutate assets through ``set_asset()``, ``remove_asset()``, or
+        ``clear_assets()``.
+        """
+        self._assert_root()
+        assets = self.tree.attrs.get("stac_discovery", {}).get("assets", {})
+        return MappingProxyType({k: dict(v) for k, v in assets.items()})
+
+    def get_asset(self, key: str) -> Optional[dict[str, Any]]:
+        """
+        Return a copy of a STAC asset definition.
+
+        Parameters
+        ----------
+        key : str
+            Asset key.
+
+        Returns
+        -------
+        Optional[dict[str, Any]]
+            Copy of the asset definition if present, else ``None``.
+        """
+        self._assert_root()
+        assets = self.tree.attrs.get("stac_discovery", {}).get("assets", {})
+        asset = assets.get(key)
+        return None if asset is None else dict(asset)
+
+    def set_asset(self, key: str, asset: Mapping[str, Any]) -> None:
+        """
+        Create or replace a STAC asset entry.
+
+        Parameters
+        ----------
+        key : str
+            Asset key.
+        asset : Mapping[str, Any]
+            STAC asset definition.
+
+        Raises
+        ------
+        TypeError
+            If ``key`` is not a string or ``asset`` is not a mapping.
+        ValueError
+            If ``key`` is empty.
+        """
+        self._assert_root()
+
+        if not isinstance(key, str):
+            raise TypeError("Asset key must be a string")
+
+        key = key.strip()
+        if not key:
+            raise ValueError("Asset key cannot be empty")
+
+        if not isinstance(asset, Mapping):
+            raise TypeError("Asset must be a mapping")
+
+        assets = self.tree.attrs.setdefault("stac_discovery", {}).setdefault("assets", {})
+        assets[key] = dict(asset)
+
+    def remove_asset(self, key: str, *, missing_ok: bool = True) -> None:
+        """
+        Remove a STAC asset entry.
+
+        Parameters
+        ----------
+        key : str
+            Asset key.
+        missing_ok : bool, default=True
+            If ``False``, raise ``KeyError`` when the asset does not exist.
+
+        Raises
+        ------
+        KeyError
+            If the asset is missing and ``missing_ok`` is ``False``.
+        """
+        self._assert_root()
+
+        assets = self.tree.attrs.get("stac_discovery", {}).get("assets", {})
+        if key in assets:
+            del assets[key]
+        elif not missing_ok:
+            raise KeyError(f"Asset '{key}' does not exist")
+
+    def clear_assets(self) -> None:
+        """
+        Remove all STAC assets.
+        """
+        self._assert_root()
+        stac = self.tree.attrs.get("stac_discovery")
+        if stac is None:
+            return
+        stac["assets"] = {}
 
     # ======================================================================
     # PROCESSING HISTORY

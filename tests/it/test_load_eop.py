@@ -34,23 +34,23 @@ DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list()
 
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if (item.product_type.startswith("S01") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S02_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if (item.product_type.startswith("S02") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S03_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if (item.product_type.startswith("S03") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 
 SUPPORTED_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if item.path.name not in set(EXCEPTED_MAPPINGS)
 ]
 
@@ -89,12 +89,12 @@ def find_test_products(
     # Get a test product as per the provided mapping content
     if return_only_one:
         for test_product in test_products_list:
-            if EOPFMappingFactory().guess_compatible(mapping_content, test_product):
+            if EOPFMappingFactory()._guess_compatible(mapping_content, test_product):
                 return test_product  # Return the first product that matches the given mapping_content
     else:
         test_products: list[AnyPath] = list()
         for product in test_products_list:
-            if EOPFMappingFactory().guess_compatible(mapping_content, product):
+            if EOPFMappingFactory()._guess_compatible(mapping_content, product):
                 test_products.append(product)
         return test_products  # Return all products that matches the given mapping_content
 

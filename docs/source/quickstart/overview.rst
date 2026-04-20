@@ -16,7 +16,7 @@ processors for these products.
 
 To better understand how eopf-cpm works, the following diagram shows the overall eopf-cpm architecture:
 
-.. figure:: ../_static/v3_cpm_global_architecture.svg
+.. figure:: ../_static/v3_cpm_global_architecture.png
     :width: 600
     :height: 850
     :align: center
@@ -159,7 +159,7 @@ collects all necessary attributes/variables to write a DataTree.
 One can see below a diagram showing the CPM V3 relationship between
 external representations, readers, canonical DataTrees and writers:
 
-.. figure:: ../_static/v3_store_architecture.svg
+.. figure:: ../_static/v3_store_architecture.png
   :width: 700
   :align: center
   :alt: eopf.product module

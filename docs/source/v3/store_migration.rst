@@ -319,7 +319,7 @@ Drop V2 encodings before writing to V3.
 
 Example:
 
-.. code-block:: yaml
+.. code-block:: text
 
       writer_params:
         default_codec: !ZarrCompressor

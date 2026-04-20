@@ -33,7 +33,7 @@ At a high level:
 In CPM, Dask is commonly used to run chunked array processing in
 parallel, either on a local machine or on a remote cluster.
 
-.. figure:: ../_static/v3_dask_overview.svg
+.. figure:: ../_static/v3_dask_overview.png
    :width: 860
    :align: center
    :alt: V3 overview of Dask in EOPF CPM

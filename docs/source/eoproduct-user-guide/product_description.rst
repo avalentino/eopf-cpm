@@ -29,7 +29,7 @@ standard hierarchy of groups and sub-groups to harmonise products.
 
 The following UML diagram shows the relationships between the three main components forming this new structure.
 
-.. figure:: ../_static/v3_datatree_product_model.svg
+.. figure:: ../_static/v3_datatree_product_model.png
   :width: 600
   :align: center
   :alt: DataTree product model

@@ -5,7 +5,7 @@ How to develop and orchestrate a new processor based on eopf-cpm ?
 
 Here's a reminder of the structure of a processor:
 
-.. figure:: ../_static/v3_processor_architecture.svg
+.. figure:: ../_static/v3_processor_architecture.png
     :width: 500
     :height: 400
     :align: center

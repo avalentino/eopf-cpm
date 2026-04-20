@@ -146,7 +146,7 @@ unit-tests-gateway:
       python tests/data_retrieval.py
     - >-
       uv run --extra tests --extra notebook --frozen --link-mode=copy
-      python -m pytest
+      python -m pytest --capture=no
       --s3
       -m only_ci
       --durations=0
@@ -214,7 +214,7 @@ integration-tests-s2:
 integration-tests-s3:
   stage: test
   only:
-   - schedules
+    - schedules
   before_script:
     - pip install uv
   needs:
@@ -384,7 +384,7 @@ install-asgard:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - uv pip install --link-mode=copy .
-    -  uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc5"
+    - uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc5"
     - uv pip check
 
 install-asgard-legacy:

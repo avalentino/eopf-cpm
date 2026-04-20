@@ -111,8 +111,7 @@ def test_gateway():
         cluster_config={
             "address": dask_gateway_address,
             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:3.0.0rc1",
-            "worker_memory": 2,
+            "worker_memory": 1,
             "n_workers": 1,
             "connect_timeout": 600,
             "wait_for_workers": True,
@@ -282,6 +281,7 @@ def test_gateway_mock():
                         client_config={"timeout": "320s"},
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
+
 
 @pytest.mark.unit
 def test_address_cluster_success():

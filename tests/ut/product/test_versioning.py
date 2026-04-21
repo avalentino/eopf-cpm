@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from eopf.product import versioning
-from eopf.product.versioning import load_versioning_table, VersionEntry, get_version_info
+from eopf.product.versioning import VersionEntry, get_version_info, load_versioning_table
 
 
 @pytest.fixture
@@ -29,13 +29,13 @@ def fake_versioning_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path
         """
 versioning_table:
   S01SEWRAW:
-    - product_version: "1.0.0"
+    - processing_version: "1.0.0"
       eopf_cpm_version: "3.0.2"
       common_pfsd_version: "3.0.0"
       specific_pfsd_version: "1.4.3"
       mapping_version: "1.0.1"
 
-    - product_version: "1.1.0"
+    - processing_version: "1.1.0"
       eopf_cpm_version: "3.1.0"
       common_pfsd_version: "3.1.0"
       specific_pfsd_version: "1.5.0"
@@ -47,14 +47,14 @@ versioning_table:
         """
 versioning_table:
   S02MSIL1C:
-    - product_version: "1.0.0"
+    - processing_version: "1.0.0"
       eopf_cpm_version: "3.0.0"
       common_pfsd_version: "3.0.0"
       specific_pfsd_version: "1.1.0"
       mapping_version: "1.0.0"
 
   S02MSIL2A:
-    - product_version: "1.0.0"
+    - processing_version: "1.0.0"
       eopf_cpm_version: "3.0.0"
       common_pfsd_version: "3.0.0"
       specific_pfsd_version: "1.1.0"
@@ -66,7 +66,7 @@ versioning_table:
         """
 versioning_table:
   S03SYNVGT:
-    - product_version: "1.0.0"
+    - processing_version: "1.0.0"
       eopf_cpm_version: "3.0.0"
       common_pfsd_version: "3.0.0"
       specific_pfsd_version: "1.0.0"
@@ -90,7 +90,7 @@ def test_load_versioning_table(fake_versioning_dir: Path) -> None:
     first = table["S01SEWRAW"][0]
     assert isinstance(first, VersionEntry)
     assert first.product_type == "S01SEWRAW"
-    assert first.product_version == "1.0.0"
+    assert first.processing_version == "1.0.0"
     assert first.mapping_version == "1.0.1"
     assert first.eopf_cpm_version == "3.0.2"
 
@@ -101,21 +101,21 @@ def test_get_version_info_returns_entry(fake_versioning_dir: Path) -> None:
 
     assert entry is not None
     assert entry.product_type == "S01SEWRAW"
-    assert entry.product_version == "1.0.0"
+    assert entry.processing_version == "1.0.0"
     assert entry.mapping_version == "1.0.1"
     assert entry.common_pfsd_version == "3.0.0"
     assert entry.specific_pfsd_version == "1.4.3"
 
 
 @pytest.mark.unit
-def test_get_version_info_returns_entry_with_mapping_version_for_newer_product_version(
+def test_get_version_info_returns_entry_with_mapping_version_for_newer_processing_version(
         fake_versioning_dir: Path,
 ) -> None:
     entry = get_version_info("S01SEWRAW", "1.1.0")
 
     assert entry is not None
     assert entry.product_type == "S01SEWRAW"
-    assert entry.product_version == "1.1.0"
+    assert entry.processing_version == "1.1.0"
     assert entry.mapping_version == "1.1.0"
     assert entry.eopf_cpm_version == "3.1.0"
 
@@ -128,7 +128,7 @@ def test_get_version_info_returns_entry_without_mapping_version_for_non_mapped_p
 
     assert entry is not None
     assert entry.product_type == "S03SYNVGT"
-    assert entry.product_version == "1.0.0"
+    assert entry.processing_version == "1.0.0"
     assert entry.mapping_version is None
 
 
@@ -142,7 +142,7 @@ def test_get_version_info_returns_none_for_unknown_product_type(
 
 
 @pytest.mark.unit
-def test_get_version_info_returns_none_for_unknown_product_version(
+def test_get_version_info_returns_none_for_unknown_processing_version(
         fake_versioning_dir: Path,
 ) -> None:
     entry = get_version_info("S01SEWRAW", "9.9.9")
@@ -151,7 +151,7 @@ def test_get_version_info_returns_none_for_unknown_product_version(
 
 
 @pytest.mark.unit
-def test_load_versioning_table_raises_on_duplicate_product_version(
+def test_load_versioning_table_raises_on_duplicate_processing_version(
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -162,13 +162,13 @@ def test_load_versioning_table_raises_on_duplicate_product_version(
         """
 versioning_table:
   S01SEWRAW:
-    - product_version: "1.0.0"
+    - processing_version: "1.0.0"
       eopf_cpm_version: "3.0.0"
       common_pfsd_version: "3.0.0"
       specific_pfsd_version: "1.4.3"
       mapping_version: "1.0.0"
 
-    - product_version: "1.0.0"
+    - processing_version: "1.0.0"
       eopf_cpm_version: "3.0.2"
       common_pfsd_version: "3.0.0"
       specific_pfsd_version: "1.4.3"

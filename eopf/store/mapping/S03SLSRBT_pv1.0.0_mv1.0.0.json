@@ -1,6 +1,6 @@
 {
     "product_type": "S03SLSRBT",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S3._SL_1_RBT.*SEN3|S03SLSRBT.*"

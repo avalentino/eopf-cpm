@@ -1,6 +1,6 @@
 {
     "product_type": "S01SSMRAW",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "variables": {
         "/conditions/hh/packet_sequence_count_hh": {

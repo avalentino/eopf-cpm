@@ -1,6 +1,6 @@
 {
     "product_type": "S03OLCRAC",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S3._OL_1_RAC___.*SEN3|S03OLCRAC.*"

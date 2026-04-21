@@ -1,6 +1,6 @@
 {
     "product_type": "S02MSIL1C",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "variables": {
         "/measurements/reflectance/r60m/b01": {

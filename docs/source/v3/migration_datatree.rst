@@ -270,13 +270,13 @@ Access:
 
 .. code:: python
 
-   tree.cpm.product_version
+   tree.cpm.processing_version
 
 Set explicitly:
 
 .. code:: python
 
-   tree.cpm.product_version = "03.01"
+   tree.cpm.processing_version = "03.01"
 
 Implementation detail:
 
@@ -340,7 +340,7 @@ Migration guidance
 When migrating from CPM V2:
 
 -  Replace implicit ``EOProduct`` fields with explicit accessor calls
--  Set ``product_type`` and ``product_version`` early in the
+-  Set ``product_type`` and ``processing_version`` early in the
    processing chain
 -  Declare product vs container roles explicitly when building
    hierarchical products

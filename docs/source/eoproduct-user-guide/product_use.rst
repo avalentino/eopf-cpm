@@ -286,7 +286,7 @@ short names from the selected mapping and assign them to the product:
     mapping_short_names = get_short_names_from_mappings(
         mapping_manager=mapping_manager,
         product_type="S02MSIL2A",
-        product_version="1.0.0",
+        processing_version="1.0.0",
     )
     eop2.cpm.short_names = mapping_short_names
     list(eop2.cpm.short_names.items())[:2]
@@ -299,13 +299,13 @@ registry, populate them explicitly:
     eop2.cpm.populate_assets_with_shortnames()
     eop2.cpm.assets
 
-**Setting product version and software list**
+**Setting processing version and software list**
 
-The product version and software list can be updated using semantic versioning:
+The processing version and software list can be updated using semantic versioning:
 
 .. jupyter-execute::
 
-    eop.cpm.product_version = "1.0.0"
+    eop.cpm.processing_version = "1.0.0"
     eop.cpm.add_processing_software_entry("myprocessor","1.0.0")
 
 
@@ -330,7 +330,7 @@ To add the current CPM version:
 
 .. jupyter-execute::
 
-    eop.cpm.add_cpm_version_entry()
+    eop.cpm.add_cpm_software_entry()
     eop.cpm.processing_software
 
 

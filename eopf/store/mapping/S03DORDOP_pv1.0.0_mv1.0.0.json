@@ -1,6 +1,6 @@
 {
     "product_type": "S03DORDOP",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S3._DO_0_DOP.*SEN3|S03DORDOP.*"

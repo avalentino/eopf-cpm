@@ -1,6 +1,6 @@
 {
     "product_type": "S03ALTL2H",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S3._SR_2_LAN_HY.*SEN3|S03ALTL2H.*"

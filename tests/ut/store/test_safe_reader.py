@@ -23,5 +23,5 @@ def test_safe_read(S2_MSIL2A_unit):
     product = store.load()
     print(product)
     assert product is not None
-    assert product.cpm.product_version == "1.0.0"
+    assert product.cpm.processing_version == "1.0.0"
     assert product.cpm.processing_software is not None

@@ -1,6 +1,6 @@
 {
     "product_type": "S03SYNVGT",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S3._SY_2_VGP___.*SEN3|S03SYNVGT.*"

@@ -2,7 +2,7 @@
     "identifier": "FAKEY",
     "version": "1.0.0",
     "product_type": "FAKEONE",
-    "product_version": "1.1.0",
+    "processing_version": "1.1.0",
     "inspection_list": {
         "fake_inspection": "0.0.1",
         "fake_inspection_group": "0.0.1"

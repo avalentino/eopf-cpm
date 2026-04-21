@@ -1,6 +1,6 @@
 {
     "product_type": "S02MSIRAW",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_.*|S2[A-Z]_OPER_PRD_MSIL0P_.*|S02MSIRAW.*"

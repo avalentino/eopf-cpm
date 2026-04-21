@@ -1,6 +1,6 @@
 {
     "product_type": "S03ALTL2H",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "variables": {
         "/conditions/01/atm_cor_sig0_01_c": {

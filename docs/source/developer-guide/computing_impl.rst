@@ -96,8 +96,8 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       from eopf.logging import EOLogging
 
       # import cpm xarray extensions
-      import eopf.product.datatree_cpm_extension
-      import eopf.product.dataarray_cpm_extension
+      import eopf.product.datatree_cpm_accessor
+      import eopf.product.dataarray_cpm_accessor
 
       from copy import copy
 
@@ -129,7 +129,7 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
   .. note::
 
      - One can check if the DataTree is valid against EOPF CPM DataTree constraints using method
-       :py:meth:`~eopf.product.datatree_cpm_extension.CPMProductAccessor.is_valid` through the xarray `cpm` extension
+       :py:meth:`~eopf.product.datatree_cpm_accessor.CPMProductAccessor.is_valid` through the xarray `cpm` extension
 
 - Once the product is created, write it on disk:
 

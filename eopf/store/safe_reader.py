@@ -199,7 +199,7 @@ class EODataTreeSafeReader(EOReader):
         storage_options: dict[str, Any] | None = None,
         init_eop_kwargs: dict[str, Any] | None = None,
         finalize_eop_kwargs: dict[str, Any] | None = None,
-        product_version: str | None = None,
+        processing_version: str | None = None,
         mapping_version: str | None = None,
         **kwargs: Any,
     ) -> DataTree:
@@ -242,8 +242,8 @@ class EODataTreeSafeReader(EOReader):
         finalize_eop_kwargs : dict[str, Any] | None, optional
             Additional keyword arguments passed to the mapping-defined
             finalization hook, if present.
-        product_version : str | None, optional
-            Explicit product version used during mapping resolution. If not
+        processing_version : str | None, optional
+            Explicit processing version used during mapping resolution. If not
             provided, compatibility is determined automatically.
         mapping_version : str | None, optional
             Explicit mapping version to load. If not provided, the mapping
@@ -276,7 +276,7 @@ class EODataTreeSafeReader(EOReader):
             self._prepare_open_inputs(
                 filename_or_obj=filename_or_obj,
                 mapping_manager=mapping_manager,
-                product_version=product_version,
+                processing_version=processing_version,
                 mapping_version=mapping_version,
                 storage_options=storage_options,
             )
@@ -304,7 +304,7 @@ class EODataTreeSafeReader(EOReader):
         self,
         filename_or_obj: str | Path | Any,
         mapping_manager: EOPFMappingManager,
-        product_version: str | None,
+        processing_version: str | None,
         mapping_version: str | None,
         storage_options: dict[str, Any] | None,
     ) -> None:
@@ -315,7 +315,7 @@ class EODataTreeSafeReader(EOReader):
         if not self.url.exists():
             raise FileNotFoundError("{self.url} does not exist")
 
-        self._initialize_mapping(mapping_manager, product_version, mapping_version)
+        self._initialize_mapping(mapping_manager, processing_version, mapping_version)
 
     def _resolve_root_name(self, name: str | None) -> str:
         """Return the requested root name or derive it from the input path."""
@@ -332,15 +332,15 @@ class EODataTreeSafeReader(EOReader):
     ) -> DataTree:
         """Create the root object and populate it from the mapping."""
         init_eop_kwargs = init_eop_kwargs or {}
-        product_version, product_type, _ = self._resolve_type_version()
-        self._logger.info(f"Found product type : {product_type} with processing version: {product_version}")
+        processing_version, product_type, _ = self._resolve_type_version()
+        self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
 
         root = self._initialize_root(
             init_eop_kwargs,
             mapping_manager,
             metadata_only,
             name,
-            product_version,
+            processing_version,
             product_type,
         )
         if root is None:
@@ -351,7 +351,7 @@ class EODataTreeSafeReader(EOReader):
         return self.__load_fill_root(
             root,
             metadata_only,
-            product_version,
+            processing_version,
             product_type,
         )
 
@@ -363,15 +363,15 @@ class EODataTreeSafeReader(EOReader):
     ) -> DataTree:
         """Finalize the loaded root and attach versioning metadata."""
         finalize_eop_kwargs = finalize_eop_kwargs or {}
-        product_version, product_type, mapping_version = self._resolve_type_version()
+        processing_version, product_type, mapping_version = self._resolve_type_version()
 
         root = self._finalize_root(root, finalize_eop_kwargs, mapping_manager)
         root = self._fill_stac_id(root)
         root.cpm.product_type = product_type
-        root.cpm.product_version = product_version
+        root.cpm.processing_version = processing_version
         root.cpm.rebuild_short_names_from_tree()
         root.cpm.populate_assets_with_shortnames()
-        self._attach_version_info(root, product_type, product_version, mapping_version)
+        self._attach_version_info(root, product_type, processing_version, mapping_version)
         self._logger.info(root.attrs)
         return root
 
@@ -379,40 +379,40 @@ class EODataTreeSafeReader(EOReader):
         self,
         root: DataTree,
         product_type: str,
-        product_version: str,
+        processing_version: str,
         mapping_version: str,
     ) -> None:
         """Attach product and CPM versioning metadata to the root object."""
-        version_entry = get_version_info(product_type, product_version)
+        version_entry = get_version_info(product_type, processing_version)
         if version_entry is None:
             self._logger.warning(
-                f"No version info found for product type {product_type} and version {product_version}",
+                f"No version info found for product type {product_type} and version {processing_version}",
             )
             return
 
         if version_entry.mapping_version is None:
             raise ValueError(
                 f"Versioning table missing mapping_version for product_type={product_type}, "
-                f"product_version={product_version} while a mapping ({mapping_version}) was used",
+                f"processing_version={processing_version} while a mapping ({mapping_version}) was used",
             )
         if version_entry.mapping_version != mapping_version:
             self._logger.warning(
                 f"Selected {mapping_version} does not match documented {version_entry.mapping_version} "
-                f"or product type {product_type} and version {product_version}",
+                f"or product type {product_type} and version {processing_version}",
             )
         root.cpm.add_version_entry(version_entry)
-        root.cpm.add_cpm_version_entry()
+        root.cpm.add_cpm_software_entry()
 
     def _initialize_mapping(
         self,
         mapping_manager: EOPFMappingManager,
-        product_version: Optional[str] = None,
+        processing_version: Optional[str] = None,
         mapping_version: Optional[str] = None,
     ) -> None:
         # in order read the product we need the mapping
         self._mapping, _, new_url = mapping_manager.parse_mapping(
             self.url,
-            product_version=product_version,
+            processing_version=processing_version,
             mapping_version=mapping_version,
         )
 
@@ -1135,14 +1135,14 @@ class EODataTreeSafeReader(EOReader):
         self,
         root: DataTree,
         metadata_only: bool,
-        product_version: str,
+        processing_version: str,
         product_type: str,
     ) -> DataTree:
         if root is None:
             raise StoreLoadFailure("root object is None !!!!")
 
         root.cpm.product_type = product_type
-        root.cpm.product_version = product_version
+        root.cpm.processing_version = processing_version
         # determine the length of each attrs eopath
         attrs_eopath_len = {}
         for attr_key in self._attrs_map:
@@ -1160,7 +1160,7 @@ class EODataTreeSafeReader(EOReader):
             dtree = DataTree(name=name)
             dtree.attrs = new_attrs
             dtree.cpm.product_type = product_type
-            dtree.cpm.product_version = product_version
+            dtree.cpm.processing_version = processing_version
             root[eo_path] = dtree
         # If has variables
         if not metadata_only:
@@ -1185,15 +1185,15 @@ class EODataTreeSafeReader(EOReader):
                     root[var_path] = eov
 
     def _resolve_type_version(self) -> Tuple[str, str, str]:
-        product_version = ""
+        processing_version = ""
         product_type = ""
         mapping_version = ""
         # determine EOProduct type, version, and mapping version
         if self._mapping is not None:
             product_type = self._mapping["product_type"]
-            product_version = self._mapping["product_version"]
+            processing_version = self._mapping["processing_version"]
             mapping_version = self._mapping["mapping_version"]
-        return product_version, product_type, mapping_version
+        return processing_version, product_type, mapping_version
 
     def _initialize_root(
         self,
@@ -1201,7 +1201,7 @@ class EODataTreeSafeReader(EOReader):
         eop_mapping_manager: EOPFMappingManager,
         metadata_only: bool,
         name: str,
-        product_version: str,
+        processing_version: str,
         product_type: str,
     ) -> DataTree:
         root_obj = self._get_data("attrs:/:/")
@@ -1212,7 +1212,7 @@ class EODataTreeSafeReader(EOReader):
                 url=self.url,
                 name=name,
                 product_type=product_type,
-                product_version=product_version,
+                processing_version=processing_version,
                 attrs=root_obj.attrs,
                 mapping=self._mapping,
                 mapping_manager=eop_mapping_manager,
@@ -1222,7 +1222,7 @@ class EODataTreeSafeReader(EOReader):
         else:
             dtree = DataTree(name=name)
             dtree.cpm.product_type = product_type
-            dtree.cpm.product_version = product_version
+            dtree.cpm.processing_version = processing_version
             dtree.attrs = copy.copy(root_obj.attrs)
         return dtree
 

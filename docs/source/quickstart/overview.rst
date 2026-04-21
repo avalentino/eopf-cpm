@@ -68,8 +68,8 @@ Versioning
 Each product or container has its own:
 
 - ``product_type``
-- ``product_version`` represented in CPM runtime metadata as
-  ``processing:version`` / ``dtree.cpm.product_version``
+- ``processing_version`` represented in CPM runtime metadata as
+  ``processing:version`` / ``dtree.cpm.processing_version``
 
 This enables:
 
@@ -83,7 +83,7 @@ Example:
 .. code-block:: python
 
     dtree.cpm.product_type = "S02MSIL1C"
-    dtree.cpm.product_version = "1.0.0"
+    dtree.cpm.processing_version = "1.0.0"
 
 Which maps to STAC metadata such as:
 
@@ -96,7 +96,7 @@ Which maps to STAC metadata such as:
       }
     }
 
-``product_version`` follows Semantic Versioning (SemVer) and represents
+``processing_version`` follows Semantic Versioning (SemVer) and represents
 the version of the EOPF product specification implemented by the resource,
 not the version of the source legacy product.
 

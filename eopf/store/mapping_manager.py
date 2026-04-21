@@ -571,7 +571,7 @@ class EOPFMappingManager:
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
-        product_version: Optional[str] = None,
+        processing_version: Optional[str] = None,
         mapping_version: Optional[str] = None,
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
@@ -581,7 +581,7 @@ class EOPFMappingManager:
         Selection rules
         ---------------
         - If ``product_type`` is provided, mapping selection is performed explicitly.
-        - If ``product_version`` is not provided, the latest available product version
+        - If ``processing_version`` is not provided, the latest available product version
           for the selected product type is used.
         - If ``mapping_version`` is not provided, the latest available mapping version
           for the selected product type and product version is used.
@@ -598,9 +598,9 @@ class EOPFMappingManager:
             for formatters requiring access to the input product.
         product_type : Optional[str]
             Normalized product type used for explicit mapping selection.
-        product_version : Optional[str]
-            Product version of the selected mapping. If not provided, the latest
-            available product version is selected.
+        processing_version : Optional[str]
+            processing_version of the selected mapping. If not provided, the latest
+            available processing_version is selected.
         mapping_version : Optional[str]
             Version of the mapping to use. If not provided, the latest available
             mapping version for the selected product type and product version is selected.
@@ -627,7 +627,7 @@ class EOPFMappingManager:
             unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
                 product_path=self._url,
                 product_type=product_type,
-                product_version=product_version,
+                processing_version=processing_version,
                 mapping_version=mapping_version,
             )
         except MappingMissingError:
@@ -654,7 +654,7 @@ class EOPFMappingManager:
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
-        product_version: Optional[str] = None,
+        processing_version: Optional[str] = None,
         mapping_version: Optional[str] = None,
         **kwargs: Any,
     ) -> Optional[list[tuple[str, str]]]:
@@ -665,7 +665,7 @@ class EOPFMappingManager:
         Selection rules
         ---------------
         - If ``product_type`` is provided, mapping selection is performed explicitly.
-        - If ``product_version`` is not provided, the latest available product version
+        - If ``processing_version`` is not provided, the latest available processing version
           for the selected product type is used.
         - If ``mapping_version`` is not provided, the latest available mapping version
           for the selected product type and product version is used.
@@ -682,9 +682,9 @@ class EOPFMappingManager:
             compatible mode.
         product_type : Optional[str]
             Normalized product type used for explicit mapping selection.
-        product_version : Optional[str]
-            Product version of the selected mapping. If not provided, the latest
-            available product version is selected.
+        processing_version : Optional[str]
+            Processing version of the selected mapping. If not provided, the latest
+            available processing version is selected.
         mapping_version : Optional[str]
             Version of the mapping to use. If not provided, the latest available
             mapping version for the selected product type and product version is selected.
@@ -706,7 +706,7 @@ class EOPFMappingManager:
         unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
             product_path=self._url,
             product_type=product_type,
-            product_version=product_version,
+            processing_version=processing_version,
             mapping_version=mapping_version,
         )
 
@@ -923,7 +923,7 @@ def get_short_names_from_mappings(
     *,
     mapping_manager: "EOPFMappingManager",
     product_type: str,
-    product_version: Optional[str] = None,
+    processing_version: Optional[str] = None,
     mapping_version: Optional[str] = None,
     relative_path: Optional[str] = None,
 ) -> dict[str, str]:
@@ -933,7 +933,7 @@ def get_short_names_from_mappings(
     Selection rules
     ---------------
     - ``product_type`` is used for explicit mapping selection.
-    - If ``product_version`` is not provided, the latest available product version
+    - If ``processing_version`` is not provided, the latest available processing version
       for ``product_type`` is used.
     - If ``mapping_version`` is not provided, the latest available mapping version
       for the selected product type and product version is used.
@@ -944,9 +944,9 @@ def get_short_names_from_mappings(
         Mapping manager used to retrieve and parse short names.
     product_type : str
         Normalized product type used for explicit mapping selection.
-    product_version : Optional[str]
-        Product version of the selected mapping. If not provided, the latest
-        available product version is selected.
+    processing_version : Optional[str]
+        Processing version of the selected mapping. If not provided, the latest
+        available processing version is selected.
     mapping_version : Optional[str]
         Version of the mapping to use. If not provided, the latest available
         mapping version for the selected product type and product version is selected.
@@ -966,7 +966,7 @@ def get_short_names_from_mappings(
     if product_type not in ["", " ", "\x00"]:
         mapping_short_names = mapping_manager.parse_shortnames(
             product_type=product_type,
-            product_version=product_version,
+            processing_version=processing_version,
             mapping_version=mapping_version,
         )
         if mapping_short_names is None:

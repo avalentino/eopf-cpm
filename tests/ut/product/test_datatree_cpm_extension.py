@@ -62,15 +62,15 @@ def test_product_type_trimmed(fake_quality_datatree):
 
 
 @pytest.mark.unit
-def test_product_version_set_get(fake_quality_datatree):
+def test_processing_version_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
 
-    dt.cpm.product_version = "1.0.0"
-    assert dt.cpm.product_version == "1.0.0"
+    dt.cpm.processing_version = "1.0.0"
+    assert dt.cpm.processing_version == "1.0.0"
     assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "1.0.0"
 
     with pytest.raises(ValueError, match=".* is not a valid semantic version "):
-        dt.cpm.product_version = "01.0"
+        dt.cpm.processing_version = "01.0"
 
 
 # ---------------------------------------------------------------------
@@ -111,7 +111,7 @@ def test_add_processing_software_entry_creates_first_entry(fake_quality_datatree
 def test_add_cpm_version_entry(fake_quality_datatree_no_processing_software):
     dt = fake_quality_datatree_no_processing_software
 
-    dt.cpm.add_cpm_version_entry()
+    dt.cpm.add_cpm_software_entry()
 
     assert dt.cpm.processing_software == {"EOPF_CPM": __version__}
     assert dt.attrs["stac_discovery"]["properties"]["processing:software"] == {"EOPF_CPM": __version__}
@@ -737,10 +737,12 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
                 else:
                     mapping_short_name_not_optional += 1
         type = mappin_data["product_type"]
-        version = mappin_data["product_version"]
+        version = mappin_data["processing_version"]
 
     shortnames = get_short_names_from_mappings(
-        mapping_manager=EOPFMappingManager(), product_type=type, product_version=version,
+        mapping_manager=EOPFMappingManager(),
+        product_type=type,
+        processing_version=version,
     )
     fake_quality_datatree.cpm.short_names = shortnames
     assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional

@@ -91,7 +91,7 @@ def test_register_single_model_file(model_dir: Path):
         model_file,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
             "title": "test",
         },
@@ -104,7 +104,7 @@ def test_register_single_model_file(model_dir: Path):
     model = next(iter(factory.model_set))
     assert model.path == model_file
     assert model.product_type == "S01SEWRAW"
-    assert model.product_version == "1.0.0"
+    assert model.processing_version == "1.0.0"
     assert model.model_version == "1.0.0"
 
 
@@ -114,7 +114,7 @@ def test_register_directory_with_multiple_models(model_dir: Path):
         model_dir / "S01SEWRAW_pv1.0.0_mv1.0.0.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -122,7 +122,7 @@ def test_register_directory_with_multiple_models(model_dir: Path):
         model_dir / "S01SEWRAW_pv1.0.0_mv1.1.0.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.1.0",
         },
     )
@@ -130,7 +130,7 @@ def test_register_directory_with_multiple_models(model_dir: Path):
         model_dir / "S01SEWRAW_pv2.0.0_mv1.0.0.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "2.0.0",
+            "processing_version": "2.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -146,7 +146,7 @@ def test_register_file_missing_product_type_raises(model_dir: Path):
     _write_json(
         model_file,
         {
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -156,7 +156,7 @@ def test_register_file_missing_product_type_raises(model_dir: Path):
 
 
 @pytest.mark.unit
-def test_register_file_missing_product_version_raises(model_dir: Path):
+def test_register_file_missing_processing_version_raises(model_dir: Path):
     model_file = model_dir / "S01SEWRAW_pv1.0.0_mv1.0.0.json"
     _write_json(
         model_file,
@@ -166,7 +166,7 @@ def test_register_file_missing_product_version_raises(model_dir: Path):
         },
     )
 
-    with pytest.raises(ModelDefinitionError, match="product_version"):
+    with pytest.raises(ModelDefinitionError, match="processing_version"):
         EOPFModelFactory(model_dir)
 
 
@@ -177,7 +177,7 @@ def test_register_file_missing_model_version_raises(model_dir: Path):
         model_file,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
         },
     )
 
@@ -191,7 +191,7 @@ def test_register_duplicate_model_raises(model_dir: Path):
         model_dir / "model_a.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -199,7 +199,7 @@ def test_register_duplicate_model_raises(model_dir: Path):
         model_dir / "model_b.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -209,17 +209,17 @@ def test_register_duplicate_model_raises(model_dir: Path):
 
 
 @pytest.mark.unit
-def test_register_invalid_product_version_raises(model_dir: Path):
+def test_register_invalid_processing_version_raises(model_dir: Path):
     _write_json(
         model_dir / "model.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0",
+            "processing_version": "1.0",
             "model_version": "1.0.0",
         },
     )
 
-    with pytest.raises(Exception, match="product_version"):
+    with pytest.raises(Exception, match="processing_version"):
         EOPFModelFactory(model_dir)
 
 
@@ -229,7 +229,7 @@ def test_register_invalid_model_version_raises(model_dir: Path):
         model_dir / "model.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0",
         },
     )
@@ -248,7 +248,7 @@ def test_get_model_path_exact_match(model_dir: Path):
         model_file,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.2.0",
             "foo": "bar",
         },
@@ -258,7 +258,7 @@ def test_get_model_path_exact_match(model_dir: Path):
 
     selected = factory.get_model_path(
         product_type="S01SEWRAW",
-        product_version="1.0.0",
+        processing_version="1.0.0",
         model_version="1.2.0",
     )
 
@@ -272,7 +272,7 @@ def test_get_model_content_exact_match(model_dir: Path):
         model_file,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.2.0",
             "foo": "bar",
         },
@@ -282,12 +282,12 @@ def test_get_model_content_exact_match(model_dir: Path):
 
     content = factory.get_model_content(
         product_type="S01SEWRAW",
-        product_version="1.0.0",
+        processing_version="1.0.0",
         model_version="1.2.0",
     )
 
     assert content["product_type"] == "S01SEWRAW"
-    assert content["product_version"] == "1.0.0"
+    assert content["processing_version"] == "1.0.0"
     assert content["model_version"] == "1.2.0"
     assert content["foo"] == "bar"
 
@@ -301,7 +301,7 @@ def test_get_model_latest_model_version_when_not_provided(model_dir: Path):
         model_v1,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -309,7 +309,7 @@ def test_get_model_latest_model_version_when_not_provided(model_dir: Path):
         model_v2,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.2.0",
         },
     )
@@ -318,14 +318,14 @@ def test_get_model_latest_model_version_when_not_provided(model_dir: Path):
 
     selected = factory.get_model_path(
         product_type="S01SEWRAW",
-        product_version="1.0.0",
+        processing_version="1.0.0",
     )
 
     assert selected == model_v2
 
 
 @pytest.mark.unit
-def test_get_model_latest_product_version_when_not_provided(model_dir: Path):
+def test_get_model_latest_processing_version_when_not_provided(model_dir: Path):
     model_v1 = model_dir / "m1.json"
     model_v2 = model_dir / "m2.json"
 
@@ -333,7 +333,7 @@ def test_get_model_latest_product_version_when_not_provided(model_dir: Path):
         model_v1,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "9.9.9",
         },
     )
@@ -341,7 +341,7 @@ def test_get_model_latest_product_version_when_not_provided(model_dir: Path):
         model_v2,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "2.0.0",
+            "processing_version": "2.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -354,7 +354,7 @@ def test_get_model_latest_product_version_when_not_provided(model_dir: Path):
 
 
 @pytest.mark.unit
-def test_get_model_latest_product_version_then_latest_model_version(model_dir: Path):
+def test_get_model_latest_processing_version_then_latest_model_version(model_dir: Path):
     old_prod_high_model = model_dir / "old_prod_high_model.json"
     new_prod_low_model = model_dir / "new_prod_low_model.json"
     new_prod_high_model = model_dir / "new_prod_high_model.json"
@@ -363,7 +363,7 @@ def test_get_model_latest_product_version_then_latest_model_version(model_dir: P
         old_prod_high_model,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "9.9.9",
         },
     )
@@ -371,7 +371,7 @@ def test_get_model_latest_product_version_then_latest_model_version(model_dir: P
         new_prod_low_model,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "2.0.0",
+            "processing_version": "2.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -379,7 +379,7 @@ def test_get_model_latest_product_version_then_latest_model_version(model_dir: P
         new_prod_high_model,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "2.0.0",
+            "processing_version": "2.0.0",
             "model_version": "1.2.0",
         },
     )
@@ -400,7 +400,7 @@ def test_get_model_unknown_product_type_raises(model_dir: Path):
         model_dir / "model.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -412,22 +412,22 @@ def test_get_model_unknown_product_type_raises(model_dir: Path):
 
 
 @pytest.mark.unit
-def test_get_model_unknown_product_version_raises(model_dir: Path):
+def test_get_model_unknown_processing_version_raises(model_dir: Path):
     _write_json(
         model_dir / "model.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
 
     factory = EOPFModelFactory(model_dir)
 
-    with pytest.raises(ModelMissingError, match="product_version=2.0.0"):
+    with pytest.raises(ModelMissingError, match="processing_version=2.0.0"):
         factory.get_model_path(
             product_type="S01SEWRAW",
-            product_version="2.0.0",
+            processing_version="2.0.0",
         )
 
 
@@ -437,7 +437,7 @@ def test_get_model_unknown_model_version_raises(model_dir: Path):
         model_dir / "model.json",
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -447,7 +447,7 @@ def test_get_model_unknown_model_version_raises(model_dir: Path):
     with pytest.raises(ModelMissingError, match="model_version=2.0.0"):
         factory.get_model_path(
             product_type="S01SEWRAW",
-            product_version="1.0.0",
+            processing_version="1.0.0",
             model_version="2.0.0",
         )
 
@@ -457,15 +457,15 @@ def test_get_model_unknown_model_version_raises(model_dir: Path):
 # ---------------------------------------------------------------------
 @pytest.mark.unit
 def test_default_constructor_uses_model_folder(
-        model_dir: Path,
-        configured_model_folders,
+    model_dir: Path,
+    configured_model_folders,
 ):
     model_file = model_dir / "main_model.json"
     _write_json(
         model_file,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -478,15 +478,15 @@ def test_default_constructor_uses_model_folder(
 
 @pytest.mark.unit
 def test_default_constructor_uses_alt_folder_when_main_empty(
-        alt_model_dir: Path,
-        configured_model_folders,
+    alt_model_dir: Path,
+    configured_model_folders,
 ):
     model_file = alt_model_dir / "alt_model.json"
     _write_json(
         model_file,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -499,9 +499,9 @@ def test_default_constructor_uses_alt_folder_when_main_empty(
 
 @pytest.mark.unit
 def test_default_constructor_prefers_highest_version_across_main_and_alt(
-        model_dir: Path,
-        alt_model_dir: Path,
-        configured_model_folders,
+    model_dir: Path,
+    alt_model_dir: Path,
+    configured_model_folders,
 ):
     main_model = model_dir / "main_model.json"
     alt_model = alt_model_dir / "alt_model.json"
@@ -510,7 +510,7 @@ def test_default_constructor_prefers_highest_version_across_main_and_alt(
         main_model,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "1.0.0",
+            "processing_version": "1.0.0",
             "model_version": "1.0.0",
         },
     )
@@ -518,7 +518,7 @@ def test_default_constructor_prefers_highest_version_across_main_and_alt(
         alt_model,
         {
             "product_type": "S01SEWRAW",
-            "product_version": "2.0.0",
+            "processing_version": "2.0.0",
             "model_version": "1.0.0",
         },
     )

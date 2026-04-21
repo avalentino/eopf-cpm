@@ -16,7 +16,7 @@ components:
 The objective is to make all produced products explicitly versioned and
 traceable.
 
-Product versioning
+Processing versioning
 ------------------
 
 Products must now populate ``processing:version`` using **Semantic
@@ -25,8 +25,8 @@ Versioning (SemVer)** format.
 In CPM V3, this field is the runtime representation of the product
 specification version on the ``tree.cpm`` accessor. In practice:
 
-- documentation often says *product version*
-- the accessor property is ``tree.cpm.product_version``
+- documentation often says *processing version*
+- the accessor property is ``tree.cpm.processing_version``
 
 This can be done through the CPM accessor (recommended) or directly in the
 STAC attributes.
@@ -35,7 +35,7 @@ Example:
 
 .. code-block:: python
 
-    root.cpm.product_version = "1.0.0"
+    root.cpm.processing_version = "1.0.0"
 
 Which results in:
 
@@ -47,12 +47,12 @@ Which results in:
 
 When converting a legacy product using mappings, users may explicitly force:
 
-- the generated EOPF product version
+- the generated EOPF processing version
 - the mapping version to use
 
 If not specified, the default behavior is:
 
-- select the latest compatible product version
+- select the latest compatible processing version
 - select the latest compatible mapping version
 
 from the configured mapping folder.
@@ -90,11 +90,11 @@ Example usage:
     root = DataTree()
 
     root.cpm.product_type = "S02MSIL1C"
-    root.cpm.product_version = "1.0.0"
+    root.cpm.processing_version = "1.0.0"
 
     version_entry = versioning.get_version_info(
         root.cpm.product_type,
-        root.cpm.product_version,
+        root.cpm.processing_version,
     )
 
     root.cpm.add_version_entry(version_entry)
@@ -134,7 +134,7 @@ The same versioning mechanism now applies to pydantic product models.
 Model files now include additional metadata headers such as:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 - ``model_version``
 
 Example:
@@ -143,7 +143,7 @@ Example:
 
     {
       "product_type": "S02MSIL1C",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "model_version": "1.0.0",
       "title": "S02MSIL1C model"
     }
@@ -151,7 +151,7 @@ Example:
 For a given:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 
 the latest compatible model version is automatically selected.
 
@@ -162,7 +162,7 @@ Recommended filename format:
 
 .. code-block:: text
 
-    <product_type>_pv<product_version>_mv<model_version>.json
+    <product_type>_pv<processing_version>_mv<model_version>.json
 
 Example:
 
@@ -179,13 +179,13 @@ files.
 Checklist files now contain:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 - ``version``
 
 For a given:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 
 the latest compatible checklist version is automatically selected.
 
@@ -203,7 +203,7 @@ Mappings now support explicit version metadata.
 Each mapping should now declare:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 - ``mapping_version``
 
 Example:
@@ -212,7 +212,7 @@ Example:
 
     {
       "product_type": "S02MSIL1C",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "mapping_version": "1.0.0"
     }
 
@@ -220,7 +220,7 @@ Recommended filename format:
 
 .. code-block:: text
 
-    <product_type>_pv<product_version>_mv<mapping_version>.json
+    <product_type>_pv<processing_version>_mv<mapping_version>.json
 
 Example:
 
@@ -271,7 +271,7 @@ When upgrading to CPM V3:
 
 1. Populate ``processing:version`` using SemVer.
 2. Populate ``processing:software`` using version registry entries.
-3. Add ``product_version`` to mappings, models, EOQC checklists.
+3. Add ``processing_version`` to mappings, models, EOQC checklists.
 4. Add ``mapping_version`` to mappings.
 5. Add ``model_version`` to models.
 6. Ensure versioned filenames are used where possible.

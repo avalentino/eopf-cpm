@@ -150,7 +150,7 @@ class EODataTreeSafeInit(ABC):
         name: str,
         attrs: Dict[str, Any],
         product_type: str,
-        product_version: str,
+        processing_version: str,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
@@ -163,7 +163,7 @@ class EODataTreeSafeInit(ABC):
         name : name of the product
         attrs : attribute dict loaded from the attr section in the mapping
         product_type : product type
-        product_version : product version
+        processing_version : processing version
         mapping : Optional[dict[str, Any]] origin mapping
         mapping_manager : EOPFMappingManager
         eop_kwargs : other kwargs passed to the load call in eop_kwargs

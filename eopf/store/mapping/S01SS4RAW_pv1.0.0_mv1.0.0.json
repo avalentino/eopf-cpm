@@ -1,6 +1,6 @@
 {
     "product_type": "S01SS4RAW",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S1[A-D]_S4_RAW__0S.*SAFE|S01SS4RAW.*"

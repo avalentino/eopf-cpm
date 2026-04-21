@@ -25,7 +25,7 @@ Let's now take a look at the content of a mapping file: all mapping files respec
 
    {
         "product_type": "SAMPLE01_S03OLCLFR",
-        "product_version": "1.0.0",
+        "processing_version": "1.0.0",
         "mapping_version": "1.0.0",
         "recognition": {},
         "data_mapping": []

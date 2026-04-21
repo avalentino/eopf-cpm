@@ -3,7 +3,7 @@
    :header-rows: 1
 
    * - Product type
-     - Product version
+     - Processing version
      - EOPF CPM version
      - Common PFSD version
      - Specific PFSD version

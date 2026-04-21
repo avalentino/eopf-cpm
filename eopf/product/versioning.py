@@ -62,7 +62,7 @@ class VersionEntry:
     """
 
     product_type: str
-    product_version: str
+    processing_version: str
     eopf_cpm_version: str
     common_pfsd_version: str
     specific_pfsd_version: str
@@ -71,7 +71,7 @@ class VersionEntry:
 
     def __post_init__(self) -> None:
         """Validate all semantic-version fields."""
-        validate_semver(self.product_version, "product_version")
+        validate_semver(self.processing_version, "processing_version")
         validate_semver(self.eopf_cpm_version, "eopf_cpm_version")
         validate_semver(self.common_pfsd_version, "common_pfsd_version")
         validate_semver(self.specific_pfsd_version, "specific_pfsd_version")
@@ -100,7 +100,7 @@ def _load_versioning_dir(base: Any) -> dict[str, list[VersionEntry]]:
             merged.setdefault(product_type, []).extend(
                 VersionEntry(
                     product_type=product_type,
-                    product_version=e["product_version"],
+                    processing_version=e["processing_version"],
                     eopf_cpm_version=e["eopf_cpm_version"],
                     common_pfsd_version=e["common_pfsd_version"],
                     specific_pfsd_version=e["specific_pfsd_version"],
@@ -132,13 +132,13 @@ def _check_no_duplicates(table: dict[str, list[VersionEntry]]) -> None:
     for product_type, entries in table.items():
         seen: set[str] = set()
         for entry in entries:
-            if entry.product_version in seen:
+            if entry.processing_version in seen:
                 raise ValueError(
                     f"Duplicate versioning entry for "
                     f"product_type={product_type}, "
-                    f"product_version={entry.product_version}",
+                    f"product_version={entry.processing_version}",
                 )
-            seen.add(entry.product_version)
+            seen.add(entry.processing_version)
 
 
 # ---------------------------------------------------------------------
@@ -163,7 +163,7 @@ def get_version_info(
     entries = load_versioning_table().get(product_type, [])
 
     for entry in entries:
-        if entry.product_version == product_version:
+        if entry.processing_version == product_version:
             return entry
 
     return None

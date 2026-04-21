@@ -68,6 +68,8 @@ class EOQCConfig:
         Unique identifier of the selected checklist configuration.
     product_type : str
         Product type the configuration applies to.
+    processing_version : str
+        Processing version of the product to apply to
     version : str
         Version of the checklist configuration itself.
     inspection_map : Mapping[tuple[str, str], EOQC]
@@ -77,7 +79,7 @@ class EOQCConfig:
 
     identifier: str
     product_type: str
-    product_version: str
+    processing_version: str
     version: str
     inspection_map: Mapping[str, EOQC]
 
@@ -90,7 +92,7 @@ class EOQCConfigRepository:
     - checklist configuration files
     - inspection definition files
 
-    For a given `(product_type, product_version)`, it selects the highest
+    For a given `(product_type, processing_version)`, it selects the highest
     checklist version among matching configurations, resolves parameter
     placeholders, instantiates inspection objects, and caches the result.
 
@@ -159,7 +161,7 @@ class EOQCConfigRepository:
     def get_config(
         self,
         product_type: str,
-        product_version: str,
+        processing_version: str,
         parameters: Optional[dict[str, Any]] = None,
     ) -> EOQCConfig:
         """
@@ -173,7 +175,7 @@ class EOQCConfigRepository:
         ----------
         product_type : str
             Product type to resolve.
-        product_version : str
+        processing_version : str
             Product version to resolve.
         parameters : dict[str, Any], optional
             Placeholder replacement values used when building inspections.
@@ -190,14 +192,14 @@ class EOQCConfigRepository:
         EOQCConfigMalformed
             If a matching checklist file is invalid.
         """
-        validate_semver(product_version, "product_version")
+        validate_semver(processing_version, "processing_version")
         # caching
-        if (product_type, product_version) in self._configs:
-            return self._configs[(product_type, product_version)]
+        if (product_type, processing_version) in self._configs:
+            return self._configs[(product_type, processing_version)]
 
-        qc_config_dict = self._select_config_dict(product_type, product_version)
+        qc_config_dict = self._select_config_dict(product_type, processing_version)
         config = self._build_config(qc_config_dict, parameters)
-        self._configs[(product_type, product_version)] = config
+        self._configs[(product_type, processing_version)] = config
         return config
 
     def load_config_file(
@@ -234,34 +236,34 @@ class EOQCConfigRepository:
             raise EOQCConfigMalformed(f"No identifier found in {config_file}")
         if "product_type" not in config_content:
             raise EOQCConfigMalformed(f"No Product type info in {config_file}")
-        if "product_version" not in config_content:
-            raise EOQCConfigMalformed(f"No Product version info in {config_file}")
+        if "processing_version" not in config_content:
+            raise EOQCConfigMalformed(f"No Processing version info in {config_file}")
         if "version" not in config_content:
             raise EOQCConfigMalformed(f"No Version info in {config_file}")
         if "inspection_list" not in config_content:
             raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
 
         validate_semver(config_content["version"], "version")
-        validate_semver(config_content["product_version"], "product_version")
+        validate_semver(config_content["processing_version"], "processing_version")
         return self._build_config(config_content, parameters=parameters)
 
     def _select_config_dict(
         self,
         product_type: str,
-        product_version: str,
+        processing_version: str,
     ) -> dict[str, Any]:
         """
         Select the checklist configuration dictionary matching a product.
 
         All discovered checklist files are inspected. Among files matching the
-        requested `product_type` and `product_version`, the checklist with the
+        requested `product_type` and `processing_version`, the checklist with the
         highest configuration `version` is returned.
 
         Parameters
         ----------
         product_type : str
             Product type to match.
-        product_version : str
+        processing_version : str
             Product version to match.
 
         Returns
@@ -281,17 +283,20 @@ class EOQCConfigRepository:
             config_content = load_json_file(config_file)
             if "product_type" not in config_content:
                 raise EOQCConfigMalformed(f"No Product type info in {config_file}")
-            if "product_version" not in config_content:
-                raise EOQCConfigMalformed(f"No Product version info in {config_file}")
+            if "processing_version" not in config_content:
+                raise EOQCConfigMalformed(f"No Processing version info in {config_file}")
             if "version" not in config_content:
                 raise EOQCConfigMalformed(f"No Version info in {config_file}")
-            validate_semver(config_content["product_version"], "product_version")
+            validate_semver(config_content["processing_version"], "processing_version")
             validate_semver(config_content["version"], "version")
 
-            if config_content["product_type"] == product_type and config_content["product_version"] == product_version:
+            if (
+                config_content["product_type"] == product_type
+                and config_content["processing_version"] == processing_version
+            ):
                 if "inspection_list" not in config_content:
                     raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
-                self._logger.debug(f"Found config file {config_file} : {product_type}:{product_version}")
+                self._logger.debug(f"Found config file {config_file} : {product_type}:{processing_version}")
                 matching_configs.append((config_content["version"], config_content))
 
         if matching_configs:
@@ -303,7 +308,7 @@ class EOQCConfigRepository:
             return selected_config_checklist
 
         raise EOQCConfigMissing(
-            f"No config was found for product_type : {product_type}/{product_version} in {self._qc_config_files}",
+            f"No config was found for product_type : {product_type}/{processing_version} in {self._qc_config_files}",
         )
 
     def _build_config(self, config_dict: dict[str, Any], parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
@@ -343,7 +348,7 @@ class EOQCConfigRepository:
 
         return EOQCConfig(
             product_type=config_dict["product_type"],
-            product_version=config_dict["product_version"],
+            processing_version=config_dict["processing_version"],
             version=config_dict["version"],
             identifier=config_dict["identifier"],
             inspection_map=resolved_inspections,

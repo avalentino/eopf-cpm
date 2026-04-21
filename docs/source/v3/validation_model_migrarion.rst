@@ -9,7 +9,7 @@ container schemas.
 
 These changes improve:
 
-- explicit compatibility with product versions
+- explicit compatibility with processing versions
 - reproducible historical validation
 - independent evolution of model definitions
 - simpler automatic model selection
@@ -17,9 +17,9 @@ These changes improve:
 
 The same guiding rule used for EOQC checklists now applies here:
 
-**One model compatibility target = one product version**
+**One model compatibility target = one processing version**
 
-A schema should target a single product version rather than broad version
+A schema should target a single processing version rather than broad version
 ranges or implicit compatibility groups.
 
 Model metadata versioning
@@ -31,7 +31,7 @@ resource and schema version.
 New required metadata fields:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 - ``model_version``
 
 Example:
@@ -40,7 +40,7 @@ Example:
 
     {
       "product_type": "S02MSIL1C",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "model_version": "1.0.0",
       "title": "S02MSIL1C model"
 
@@ -49,7 +49,7 @@ Example:
 Where:
 
 - ``product_type`` identifies the targeted EOPF product/container type
-- ``product_version`` identifies the compatible product specification version
+- ``processing_version`` identifies the compatible product specification version
 - ``model_version`` identifies the schema definition version itself
 
 Automatic model selection
@@ -58,7 +58,7 @@ Automatic model selection
 For a given:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 
 CPM automatically selects the latest compatible ``model_version``.
 
@@ -236,7 +236,7 @@ Updated CPM V3 model:
 
     {
       "product_type": "S02MSIL1C",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "model_version": "1.0.0",
       "title": "CPM V3 schema"
     }
@@ -247,7 +247,7 @@ Container migration:
 
     {
       "product_type": "S02MSI___",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "model_version": "1.0.0"
     }
 
@@ -258,7 +258,7 @@ Versioned filenames are strongly recommended.
 
 .. code-block:: text
 
-    <product_type>_pv<product_version>_mv<model_version>.json
+    <product_type>_pv<processing_version>_mv<model_version>.json
 
 Example:
 
@@ -274,10 +274,10 @@ When upgrading legacy model files:
 1. Replace ``product_type_regex`` with ``product_type`` for top-level models.
 2. Replace ``container_type_regex`` with ``product_type``.
 3. Keep regex matching only for nested sub-products or sub-containers if needed.
-4. Add ``product_version`` using SemVer.
+4. Add ``processing_version`` using SemVer.
 5. Add ``model_version`` using SemVer.
 6. Restrict each model to a single top-level product/container type.
-7. Restrict each model to a single product version.
+7. Restrict each model to a single processing version.
 8. Publish a new ``model_version`` when evolving schema content.
 9. Rename files using the versioned naming convention.
 
@@ -290,7 +290,7 @@ compatibility logic, but this is deprecated.
 All new models should use explicit:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 - ``model_version``
 
 metadata, while nested members may still rely on regex matching where

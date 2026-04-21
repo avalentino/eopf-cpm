@@ -66,7 +66,7 @@ Here is a possible JSON mapping file for this example:
 
     {
         "product_type": "SAMPLE07b_S03OLCLFR",
-        "product_version": "1.0.0",
+        "processing_version": "1.0.0",
         "mapping_version": "1.0.0",
         "recognition": {
             "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*"
@@ -156,7 +156,7 @@ To correct this the "transpose" attribute will be added to add the correlation i
 
     {
         "product_type": "SAMPLE07_S03OLCLFR",
-        "product_version": "1.0.0",
+        "processing_version": "1.0.0",
         "mapping_version": "1.0.0",
         "recognition": {
             "filename_pattern": "SAMPLE07_S3._OL_2_LFR.*SEN3|SAMPLE07_S03OLCLFR.*"

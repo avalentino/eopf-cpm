@@ -1,6 +1,6 @@
 {
     "product_type": "S03OLCERR",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "regexp_recognition"

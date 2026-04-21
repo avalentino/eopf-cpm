@@ -35,9 +35,9 @@ from eopf.product.datatree_product_validation import (
     EOProductModel,
     check_coherent_dimension_product,
     check_eoproduct_validity,
-    validate_product_against_installed_model,
     model_to_product,
     product_to_model,
+    validate_product_against_installed_model,
     validate_product_against_model,
 )
 from eopf.product.datatree_validation import (
@@ -52,7 +52,6 @@ from eopf.product.datatree_validation import (
     validate_attrs_against_model,
 )
 from eopf.product.model_factory import EOPFModelFactory
-
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -199,7 +198,7 @@ class EOContainerModel(BaseModel):
     """
 
     product_type: str | None = None
-    product_version: str | None = None
+    processing_version: str | None = None
     model_version: str | None = None
 
     sub_products: Optional[Dict[str, EOProductModel]] = None
@@ -222,7 +221,7 @@ class EOContainerModel(BaseModel):
 
         return value
 
-    @field_validator("product_version", "model_version")
+    @field_validator("processing_version", "model_version")
     @classmethod
     def _validate_versions(cls, value: str | None) -> str | None:
         if value is None:
@@ -278,11 +277,11 @@ def validate_container_against_installed_model(
             logger,
         )
         return
-    if container.cpm.product_version is None:
+    if container.cpm.processing_version is None:
         append_to_anomalies(
             out_anomalies,
             "MODEL",
-            f"No product_version found in container '{container.name}' for product_type={container.cpm.product_type}",
+            f"No processing_version found in container '{container.name}' for product_type={container.cpm.product_type}",
             logger,
         )
         return
@@ -290,7 +289,7 @@ def validate_container_against_installed_model(
         model_factory = EOPFModelFactory()
         model_local = model_factory.get_model_path(
             product_type=container.cpm.product_type,
-            product_version=container.cpm.product_version,
+            processing_version=container.cpm.processing_version,
         )
     except Exception as exc:
         append_to_anomalies(
@@ -465,20 +464,20 @@ def _validate_container_version(
     -------
     None
     """
-    if model.product_version is not None:
-        if container.cpm.product_version is None:
+    if model.processing_version is not None:
+        if container.cpm.processing_version is None:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
                 "Input container product version is None",
                 logger,
             )
-        elif container.cpm.product_version != model.product_version:
+        elif container.cpm.processing_version != model.processing_version:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"Wrong container product version detected on product {container.cpm.product_version} "
-                f"doesn't match model {model.product_version} on container {container.name}",
+                f"Wrong container product version detected on product {container.cpm.processing_version} "
+                f"doesn't match model {model.processing_version} on container {container.name}",
                 logger,
             )
 

@@ -1,6 +1,6 @@
 {
     "product_type": "S01SEWGRD",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "sub_products": {
         "S01SEWGRD_20240923T071611_0065_A319_9061_06D0F8_VV": {

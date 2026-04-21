@@ -22,8 +22,8 @@ from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
-from eopf.config import EOConfiguration
 from eopf.common.functions_utils import semver_key
+from eopf.config import EOConfiguration
 from eopf.product.versioning import load_versioning_table
 
 test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "ut" / "data").absolute()
@@ -47,13 +47,13 @@ def _generate_pfsd_versioning_table() -> None:
     for product_type in sorted(versioning_table):
         entries = sorted(
             versioning_table[product_type],
-            key=lambda entry: semver_key(entry.product_version),
+            key=lambda entry: semver_key(entry.processing_version),
         )
         for entry in entries:
             rows.append(
                 (
                     product_type,
-                    entry.product_version,
+                    entry.processing_version,
                     entry.eopf_cpm_version,
                     entry.common_pfsd_version,
                     entry.specific_pfsd_version,
@@ -70,7 +70,7 @@ def _generate_pfsd_versioning_table() -> None:
         "   :header-rows: 1",
         "",
         "   * - Product type",
-        "     - Product version",
+        "     - Processing version",
         "     - EOPF CPM version",
         "     - Common PFSD version",
         "     - Specific PFSD version",

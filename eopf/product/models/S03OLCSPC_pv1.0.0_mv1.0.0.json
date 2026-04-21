@@ -1,6 +1,6 @@
 {
     "product_type": "S03OLCSPC",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "variables": {
         "/quality/rows_index": {

@@ -189,12 +189,12 @@ class EOQCProcessor:
         product_type = eo_object.cpm.product_type
         if not product_type:
             raise InvalidProductError(f"Missing product type in {sub_path}__{eo_object.name}")
-        product_version = eo_object.cpm.product_version
-        if not product_version:
+        processing_version = eo_object.cpm.processing_version
+        if not processing_version:
             raise InvalidProductError(f"Missing version in {sub_path}__{eo_object.name}")
         qc_config: EOQCConfig = self._qc_config_repository.get_config(
             product_type,
-            product_version,
+            processing_version,
             self._qc_parameters,
         )
 
@@ -300,7 +300,7 @@ class EOQCProcessor:
         report: dict[str, Any] = {
             "product_name": eo_object.name,
             "product_type": eo_object.cpm.product_type,
-            "product_version": eo_object.cpm.product_version,
+            "processing_version": eo_object.cpm.processing_version,
             "qc_config_version": qc_config.version,
             "qc_config_identifier": qc_config.identifier,
             "inspection_date": date_utils.get_utc_str_now(),

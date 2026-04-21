@@ -1,6 +1,6 @@
 {
     "product_type": "S01SSMSLC",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "normalization_rules": [
         {

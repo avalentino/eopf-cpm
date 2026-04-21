@@ -126,8 +126,8 @@ def test_init_one_mapping(valid_mapping_path: Path) -> None:
 
 @pytest.mark.unit
 def test_register_non_existing_dir(
-        EMBEDED_TEST_DATA_FOLDER_UNIT: Path,
-        valid_mapping_path: Path,
+    EMBEDED_TEST_DATA_FOLDER_UNIT: Path,
+    valid_mapping_path: Path,
 ) -> None:
     """Test error is raised when trying to register a non-existing dir."""
     dir_path = Path(EMBEDED_TEST_DATA_FOLDER_UNIT) / "DOES_NOT_EXIST"
@@ -139,8 +139,8 @@ def test_register_non_existing_dir(
 
 @pytest.mark.unit
 def test_register_non_existing_file(
-        EMBEDED_TEST_DATA_FOLDER_UNIT: Path,
-        valid_mapping_path: Path,
+    EMBEDED_TEST_DATA_FOLDER_UNIT: Path,
+    valid_mapping_path: Path,
 ) -> None:
     """Test error is raised when trying to register a non-existing file."""
     file_path = Path(EMBEDED_TEST_DATA_FOLDER_UNIT) / "DOES_NOT_EXIST.json"
@@ -163,8 +163,8 @@ def test_register_empty_dir(valid_mapping_path: Path) -> None:
 
 @pytest.mark.unit
 def test_register_map_with_no_recognition_section(
-        mapping_factory_data_dir: Path,
-        valid_mapping_path: Path,
+    mapping_factory_data_dir: Path,
+    valid_mapping_path: Path,
 ) -> None:
     """Test error is raised when trying to register a map without recognition section."""
     map_path = mapping_factory_data_dir / "map_without_recognition.json"
@@ -176,8 +176,8 @@ def test_register_map_with_no_recognition_section(
 
 @pytest.mark.unit
 def test_register_map_with_no_recognition_methods(
-        mapping_factory_data_dir: Path,
-        valid_mapping_path: Path,
+    mapping_factory_data_dir: Path,
+    valid_mapping_path: Path,
 ) -> None:
     """Test error is raised when trying to register a map without recognition methods."""
     map_path = mapping_factory_data_dir / "map_without_recognition_methods.json"
@@ -189,9 +189,9 @@ def test_register_map_with_no_recognition_methods(
 
 @pytest.mark.unit
 def test_get_mapping_from_product_path_selects_latest_product_and_mapping_version(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
-    """When only product_path is provided, latest compatible product_version and mapping_version are selected."""
+    """When only product_path is provided, latest compatible processing_version and mapping_version are selected."""
     expected_mapping_path = versioned_mappings_dir / "type_a_v2_map_v2.json"
     expected_mapping = load_json_file(expected_mapping_path)
 
@@ -203,9 +203,9 @@ def test_get_mapping_from_product_path_selects_latest_product_and_mapping_versio
 
 @pytest.mark.unit
 def test_get_mapping_explicit_product_type_selects_latest_product_and_mapping_version(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
-    """When only product_type is provided, latest product_version and mapping_version are selected."""
+    """When only product_type is provided, latest processing_version and mapping_version are selected."""
     expected_mapping_path = versioned_mappings_dir / "type_a_v2_map_v2.json"
     expected_mapping = load_json_file(expected_mapping_path)
 
@@ -216,17 +216,17 @@ def test_get_mapping_explicit_product_type_selects_latest_product_and_mapping_ve
 
 
 @pytest.mark.unit
-def test_get_mapping_explicit_product_type_and_product_version_selects_latest_mapping_version(
-        versioned_mappings_dir: Path,
+def test_get_mapping_explicit_product_type_and_processing_version_selects_latest_mapping_version(
+    versioned_mappings_dir: Path,
 ) -> None:
-    """When product_type and product_version are provided, latest mapping_version is selected."""
+    """When product_type and processing_version are provided, latest mapping_version is selected."""
     expected_mapping_path = versioned_mappings_dir / "type_a_v1_map_v2.json"
     expected_mapping = load_json_file(expected_mapping_path)
 
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
     mf_mapping = mf.get_mapping(
         product_type="TYPE_A",
-        product_version="1.0.0",
+        processing_version="1.0.0",
     )
 
     assert expected_mapping == mf_mapping
@@ -234,7 +234,7 @@ def test_get_mapping_explicit_product_type_and_product_version_selects_latest_ma
 
 @pytest.mark.unit
 def test_get_mapping_explicit_all_versions_returns_requested_mapping(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
     """When all selectors are provided, the exact mapping is returned."""
     expected_mapping_path = versioned_mappings_dir / "type_a_v2_map_v1.json"
@@ -243,7 +243,7 @@ def test_get_mapping_explicit_all_versions_returns_requested_mapping(
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
     mf_mapping = mf.get_mapping(
         product_type="TYPE_A",
-        product_version="2.0.0",
+        processing_version="2.0.0",
         mapping_version="1.0.0",
     )
 
@@ -252,7 +252,7 @@ def test_get_mapping_explicit_all_versions_returns_requested_mapping(
 
 @pytest.mark.unit
 def test_get_mapping_explicit_product_type_checks_compatibility_when_product_path_is_given(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
     """Explicit selection must still be compatible with product_path when product_path is provided."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -266,7 +266,7 @@ def test_get_mapping_explicit_product_type_checks_compatibility_when_product_pat
 
 @pytest.mark.unit
 def test_get_mapping_missing_when_requested_mapping_version_does_not_exist(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
     """A missing explicitly requested mapping version must raise MappingMissingError."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -274,14 +274,14 @@ def test_get_mapping_missing_when_requested_mapping_version_does_not_exist(
     with pytest.raises(MappingMissingError):
         mf.get_mapping(
             product_type="TYPE_A",
-            product_version="2.0.0",
+            processing_version="2.0.0",
             mapping_version="9.9.9",
         )
 
 
 @pytest.mark.unit
-def test_get_mapping_missing_when_requested_product_version_does_not_exist(
-        versioned_mappings_dir: Path,
+def test_get_mapping_missing_when_requested_processing_version_does_not_exist(
+    versioned_mappings_dir: Path,
 ) -> None:
     """A missing explicitly requested product version must raise MappingMissingError."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -289,13 +289,13 @@ def test_get_mapping_missing_when_requested_product_version_does_not_exist(
     with pytest.raises(MappingMissingError):
         mf.get_mapping(
             product_type="TYPE_A",
-            product_version="9.9.9",
+            processing_version="9.9.9",
         )
 
 
 @pytest.mark.unit
 def test_get_mapping_missing_when_no_mapping_matches_product_path(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
     """Unknown product path must raise MappingMissingError."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -306,7 +306,7 @@ def test_get_mapping_missing_when_no_mapping_matches_product_path(
 
 @pytest.mark.unit
 def test_get_mapping_missing_when_product_type_does_not_exist(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
     """Unknown product type must raise MappingMissingError."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -317,7 +317,7 @@ def test_get_mapping_missing_when_product_type_does_not_exist(
 
 @pytest.mark.unit
 def test_get_mapping_missing_argument_when_no_product_path_and_no_product_type(
-        versioned_mappings_dir: Path,
+    versioned_mappings_dir: Path,
 ) -> None:
     """At least one of product_path or product_type must be provided."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -328,15 +328,15 @@ def test_get_mapping_missing_argument_when_no_product_path_and_no_product_type(
 
 @pytest.mark.unit
 def test_get_mapping_applies_normalization_rules_when_pattern_file_does_not_contain_source_text(
-        versioned_mappings_dir: Path,
-        normalization_product_without_old_token: Path,
+    versioned_mappings_dir: Path,
+    normalization_product_without_old_token: Path,
 ) -> None:
     """Normalization rules must replace text in mapping content when the searched file does not contain the source token."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
 
     mapping = mf.get_mapping(
         product_type="TYPE_A_NORMALIZED",
-        product_version="1.0.0",
+        processing_version="1.0.0",
         mapping_version="1.0.0",
         product_path=normalization_product_without_old_token,
     )
@@ -348,15 +348,15 @@ def test_get_mapping_applies_normalization_rules_when_pattern_file_does_not_cont
 
 @pytest.mark.unit
 def test_get_mapping_does_not_apply_normalization_rules_when_pattern_file_contains_source_text(
-        versioned_mappings_dir: Path,
-        normalization_product_with_old_token: Path,
+    versioned_mappings_dir: Path,
+    normalization_product_with_old_token: Path,
 ) -> None:
     """Normalization rules must not replace text when the searched file already contains the source token."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
 
     mapping = mf.get_mapping(
         product_type="TYPE_A_NORMALIZED",
-        product_version="1.0.0",
+        processing_version="1.0.0",
         mapping_version="1.0.0",
         product_path=normalization_product_with_old_token,
     )
@@ -368,8 +368,8 @@ def test_get_mapping_does_not_apply_normalization_rules_when_pattern_file_contai
 
 @pytest.mark.unit
 def test_get_mapping_from_product_path_applies_normalization_rules(
-        versioned_mappings_dir: Path,
-        normalization_product_without_old_token: Path,
+    versioned_mappings_dir: Path,
+    normalization_product_without_old_token: Path,
 ) -> None:
     """Normalization must also be applied when mapping is selected from product_path compatibility."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
@@ -383,16 +383,16 @@ def test_get_mapping_from_product_path_applies_normalization_rules(
 
 @pytest.mark.unit
 def test_get_mapping_explicit_product_type_filters_compatible_candidates_before_version_selection(
-        overlapping_mappings_dir: Path,
+    overlapping_mappings_dir: Path,
 ) -> None:
     """
-    When several mappings share the same product_type, product_version and mapping_version,
+    When several mappings share the same product_type, processing_version and mapping_version,
     explicit selection with product_path must first filter on compatibility before selecting
     the mapping.
 
     This is a regression test for the case where the factory used to:
     1. filter by product_type
-    2. select product_version
+    2. select processing_version
     3. select mapping_version
     4. only then check compatibility
 
@@ -402,32 +402,32 @@ def test_get_mapping_explicit_product_type_filters_compatible_candidates_before_
 
     mapping = mf.get_mapping(
         product_type="TYPE_C",
-        product_version="1.0.0",
+        processing_version="1.0.0",
         mapping_version="1.0.0",
         product_path="TYPEC_SPECIAL_SAMPLE.SAFE",
     )
 
     assert mapping["selected_id"] == "TYPE_C_SPECIAL__PV_1_0_0__MV_1_0_0"
     assert mapping["product_type"] == "TYPE_C"
-    assert mapping["product_version"] == "1.0.0"
+    assert mapping["processing_version"] == "1.0.0"
     assert mapping["mapping_version"] == "1.0.0"
 
 
 @pytest.mark.unit
 def test_get_mapping_explicit_product_type_keeps_generic_mapping_when_it_is_the_compatible_one(
-        overlapping_mappings_dir: Path,
+    overlapping_mappings_dir: Path,
 ) -> None:
     """Explicit selection with product_path must return the generic compatible mapping when appropriate."""
     mf = EOPFMappingFactory(mapping_path=overlapping_mappings_dir)
 
     mapping = mf.get_mapping(
         product_type="TYPE_C",
-        product_version="1.0.0",
+        processing_version="1.0.0",
         mapping_version="1.0.0",
         product_path="TYPEC_GENERIC_SAMPLE.SAFE",
     )
 
     assert mapping["selected_id"] == "TYPE_C_GENERIC__PV_1_0_0__MV_1_0_0"
     assert mapping["product_type"] == "TYPE_C"
-    assert mapping["product_version"] == "1.0.0"
+    assert mapping["processing_version"] == "1.0.0"
     assert mapping["mapping_version"] == "1.0.0"

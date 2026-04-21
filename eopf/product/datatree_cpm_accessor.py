@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """
-datatree_cpm_extension.py
+datatree_cpm_accessor.py
 
 Extension for supporting CPM operation on xarray datatree
 
@@ -319,19 +319,19 @@ class CPMProductAccessor:
         if entry.model_version is not None:
             self.add_processing_software_entry("EOPF_MODEL", entry.model_version)
 
-    def add_cpm_version_entry(self) -> None:
+    def add_cpm_software_entry(self) -> None:
         self.add_processing_software_entry("EOPF_CPM", __version__)
 
     @property
-    def product_version(self) -> Optional[str]:
+    def processing_version(self) -> Optional[str]:
         self._assert_product_or_container_child()
         try:
             return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
         except KeyError:
             return None
 
-    @product_version.setter
-    def product_version(self, v: str) -> None:
+    @processing_version.setter
+    def processing_version(self, v: str) -> None:
         self._assert_product_or_container_child()
         validate_semver(v, "processing:version")
         self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v

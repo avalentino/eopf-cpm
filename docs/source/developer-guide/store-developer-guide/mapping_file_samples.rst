@@ -14,7 +14,7 @@ the filename pattern, the paths (source and target) for the variable 'otci' and 
 
     {
         "product_type": "SAMPLE01_S03OLCLFR",
-        "product_version": "1.0.0",
+        "processing_version": "1.0.0",
         "mapping_version": "1.0.0",
         "recognition": {
             "filename_pattern": "SAMPLE01_S3._OL_2_LFR.*SEN3|SAMPLE01_S03OLCLFR.*"

@@ -1,6 +1,6 @@
 {
     "product_type": "S02SADRAW",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
         "filename_pattern": "S2[A-Z]_OPER_AUX_SADATA|S02SADRAW.*"

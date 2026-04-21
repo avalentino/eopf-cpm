@@ -44,7 +44,7 @@ Here is an example of a valid EOProduct :
     import xarray as xr
     import dask.array as da
     # Import the cpm xarray datatree extension
-    import eopf.product.datatree_cpm_extension
+    import eopf.product.datatree_cpm_accessor
     product = DataTree(name="product_name")
     product.cpm.product_type = "FAKEONE"
     # Create groups
@@ -263,7 +263,7 @@ overridden by configuration.
 Model lookup is now based on:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 
 inside the JSON file and selects the latest compatible model version for that pair.
 
@@ -271,7 +271,7 @@ The recommended filename format is (even if it is not used in any cases):
 
 .. code-block:: text
 
-    <product_type>_pv<product_version>_mv<model_version>.json
+    <product_type>_pv<processing_version>_mv<model_version>.json
 
 For example:
 
@@ -281,7 +281,7 @@ For example:
 
 Automatic validation does not allow choosing a specific model version.
 It will select the latest available model version compatible with the
-requested ``product_type`` and ``product_version``.
+requested ``product_type`` and ``processing_version``.
 
 If you want to provide an additional model repository, you can set the
 EOConfiguration parameter ``model__alt_folder``. This folder is searched as
@@ -292,7 +292,7 @@ EOConfiguration parameter ``model__folder`` to your own folder. In that
 case CPM will search your model repository instead of the installed one.
 
 Model files themselves now also contain explicit metadata such as
-``product_type``, ``product_version`` and ``model_version``, so the file
+``product_type``, ``processing_version`` and ``model_version``, so the file
 content and the filename-based discovery remain aligned.
 
 These json models can be created by either using the cli command line:

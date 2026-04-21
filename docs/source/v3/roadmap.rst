@@ -147,7 +147,7 @@ Legacy-to-EOProduct conversion mappings are now version-aware.
 Mappings can declare:
 
 - target ``product_type``
-- target ``product_version``
+- target ``processing_version``
 - ``mapping_version``
 
 When several mappings exist, CPM can automatically select the latest

@@ -1,6 +1,6 @@
 {
     "product_type": "S01SSMGRD",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "sub_products": {
         "S01SS5GRD_20240925T052642_0024_A319_6A95_06D20B_HH": {

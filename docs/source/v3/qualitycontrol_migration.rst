@@ -10,7 +10,7 @@ to align quality control resources with the new global versioning framework.
 These changes improve:
 
 - checklist traceability
-- compatibility with product versions
+- compatibility with processing versions
 - controlled evolution of inspections over time
 - reproducibility of historical quality checks
 
@@ -18,14 +18,14 @@ Checklist metadata versioning
 -----------------------------
 
 As described in the versioning migration guide, EOQC checklist files now
-include explicit metadata indicating for which product version they apply.
+include explicit metadata indicating for which processing version they apply.
 
 New required fields:
 
 - ``identifier``
 - ``version`` (checklist version)
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 
 Example:
 
@@ -35,7 +35,7 @@ Example:
       "identifier": "DUMMY",
       "version": "1.0.0",
       "product_type": "DUMMY_PRODUCT_TYPE",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "inspection_list": {
         "example" : "1.0.0"
       }
@@ -44,7 +44,7 @@ Example:
 Why this changed
 ----------------
 
-Historically, a checklist could implicitly apply to multiple product
+Historically, a checklist could implicitly apply to multiple processing
 versions.
 
 Although technically possible, this creates a risk of unintentionally
@@ -52,12 +52,12 @@ changing historical validation behavior when updating a checklist.
 
 To preserve reproducibility, CPM V3 adopts the rule:
 
-**One checklist compatibility target = one product version**
+**One checklist compatibility target = one processing version**
 
 This means:
 
-- a checklist explicitly targets one ``product_version``
-- if several product versions need support, separate checklist entries
+- a checklist explicitly targets one ``processing_version``
+- if several processing versions need support, separate checklist entries
   should be created
 - previous product validations remain stable over time
 
@@ -69,14 +69,14 @@ Checklist automatic selection
 For a given:
 
 - ``product_type``
-- ``product_version``
+- ``processing_version``
 
 CPM automatically selects the latest compatible checklist version.
 
 Example:
 
 - product type = ``S02MSIL1C``
-- product version = ``1.0.0``
+- processing version = ``1.0.0``
 
 If available:
 
@@ -157,7 +157,7 @@ Updated CPM V3 format:
       "identifier": "DUMMY",
       "version": "1.0.0",
       "product_type": "DUMMY_PRODUCT_TYPE",
-      "product_version": "1.0.0",
+      "processing_version": "1.0.0",
       "inspection_list": {
         "always_true": "1.0.0"
       }
@@ -170,10 +170,10 @@ When updating old EOQC checklist files:
 
 1. Add ``version`` using SemVer format.
 2. Add ``product_type``.
-3. Add ``product_version``.
+3. Add ``processing_version``.
 4. Replace boolean / legacy inspection declarations with explicit
    inspection versions.
-5. Ensure each checklist targets only one product version.
+5. Ensure each checklist targets only one processing version.
 6. Create new checklist versions instead of modifying historical ones.
 
 Recommended naming convention
@@ -189,7 +189,7 @@ Example:
 
 Where:
 
-- ``pv`` = product version
+- ``pv`` = processing version
 - ``cv`` = checklist version
 
 Backward compatibility

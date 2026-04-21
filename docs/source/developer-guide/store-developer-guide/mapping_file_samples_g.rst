@@ -91,7 +91,7 @@ Here is the JSON mapping used for the product above:
 
     {
         "product_type": "SAMPLE08_S03OLCLFR",
-        "product_version": "1.0.0",
+        "processing_version": "1.0.0",
         "mapping_version": "1.0.0",
         "recognition": {
             "filename_pattern": "SAMPLE08_S3._OL_2_LFR.*SEN3|SAMPLE08_S03OLCLFR.*"

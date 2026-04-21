@@ -56,15 +56,15 @@ def test_EOQCProcessor_noproducttype(eoqcProcessorFakeConfig):
 def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
     product = DataTree(name="my_product")
     product.cpm.product_type = "machinbidule"
-    product.cpm.product_version = "1.0.0"
+    product.cpm.processing_version = "1.0.0"
     with pytest.raises(EOQCConfigMissing):
         eoqcProcessorFakeConfig.check(product)
 
 
 @pytest.mark.unit
 def test_EOQCProcessor_with_replaced(
-        fake_quality_repla_product,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    fake_quality_repla_product,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     qc_processor = EOQCProcessor(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol")],
@@ -76,8 +76,8 @@ def test_EOQCProcessor_with_replaced(
 
 @pytest.mark.unit
 def test_EOQCProcessor_with_replaced_error(
-        fake_quality_repla_product,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    fake_quality_repla_product,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     with pytest.raises(KeyError):
         qc_rocessor = EOQCProcessor(
@@ -89,9 +89,9 @@ def test_EOQCProcessor_with_replaced_error(
 
 @pytest.mark.unit
 def test_EOQCProcessor_check(
-        fake_quality_datatree,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        OUTPUT_DIR,
+    fake_quality_datatree,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    OUTPUT_DIR,
 ):
     report_folder = Path(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)
@@ -111,7 +111,7 @@ def test_EOQCProcessor_check(
         "qc": {
             "product_name": "test",
             "product_type": "FAKEONE",
-            "product_version": "1.1.0",
+            "processing_version": "1.1.0",
             "qc_config_version": "1.0.0",
             "qc_config_identifier": "FAKEY",
             "inspection_date": "UTC=2024-12-10T23:17:14",
@@ -153,9 +153,9 @@ def test_EOQCProcessor_check(
 
 @pytest.mark.unit
 def test_EOQCProcessor_template_check(
-        fake_template_product,
-        OUTPUT_DIR,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    fake_template_product,
+    OUTPUT_DIR,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     EOConfiguration().qualitycontrol__folder = Path(EOPF_CPM_PATH) / "qualitycontrol/config/"
     print(EOConfiguration().qualitycontrol__folder)
@@ -178,7 +178,7 @@ def test_EOQCProcessor_template_check(
         "qc": {
             "product_name": "test",
             "product_type": "TEMPLATE_PRODUCT_TYPE",
-            "product_version": "1.1.0",
+            "processing_version": "1.1.0",
             "qc_config_version": "1.0.0",
             "qc_config_identifier": "TEMPLATE",
             "inspection_date": "UTC=2024-12-10T23:17:14",
@@ -245,9 +245,9 @@ def test_EOQCProcessor_template_check(
 
 @pytest.mark.unit
 def test_EOQCProcessor_container_check(
-        fake_quality_container,
-        OUTPUT_DIR,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    fake_quality_container,
+    OUTPUT_DIR,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     EOConfiguration().qualitycontrol__folder = os.path.join(
         EMBEDED_TEST_DATA_FOLDER_UNIT,

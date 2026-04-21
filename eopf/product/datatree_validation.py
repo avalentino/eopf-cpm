@@ -38,7 +38,7 @@ from xarray import DataArray, Dataset, DataTree
 from eopf.common import file_utils
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPF_CPM_PATH, EOPRODUCT_CATEGORY
 from eopf.common.functions_utils import get_all_paths_in_dict, resolve_path_in_dict
-from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
+from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
 
 MANDATORY_TOP_ATTR_CATEGORY = ("stac_discovery", "other_metadata")
 

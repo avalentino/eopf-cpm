@@ -96,7 +96,7 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
 
     {
         "product_type": "new_product_type",
-        "product_version": "1.0.0",
+        "processing_version": "1.0.0",
         "mapping_version": "1.0.0",
         "recognition": {
             "filename_pattern": "test_product.SEN3"

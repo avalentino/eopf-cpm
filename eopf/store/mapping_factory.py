@@ -47,7 +47,7 @@ FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
 PARAM_RECO = "function_params"
 PRODUCT_TYPE_FLAG = "product_type"
-PRODUCT_VERSION_FLAG = "product_version"
+PROCESSING_VERSION_FLAG = "processing_version"
 MAPPING_VERSION_FLAG = "mapping_version"
 NORMALIZATION_RULES_KEY = "normalization_rules"
 MAPPING_RECOGNITION_SECTION = "recognition"
@@ -68,12 +68,12 @@ class MapDescription:
 
     path: Path
     product_type: str
-    product_version: str
+    processing_version: str
     mapping_version: str
 
     def __post_init__(self) -> None:
         """Validate semantic versions after initialization."""
-        validate_semver(self.product_version, "product_version")
+        validate_semver(self.processing_version, "processing_version")
         validate_semver(self.mapping_version, "mapping_version")
 
 
@@ -148,9 +148,9 @@ class EOPFMappingFactory:
 
     def get_mapping(
         self,
-        product_path: Optional[str | AnyPath] = None,
+        product_path: Optional[str | Path | AnyPath] = None,
         product_type: Optional[str] = None,
-        product_version: Optional[str] = None,
+        processing_version: Optional[str] = None,
         mapping_version: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingContentType:
@@ -160,19 +160,19 @@ class EOPFMappingFactory:
         Selection rules
         ---------------
         - If product_type is provided, explicit selection is used.
-        - If product_version is not provided, the latest product_version is selected.
+        - If processing_version is not provided, the latest processing_version is selected.
         - If mapping_version is not provided, the latest mapping_version is selected.
         - If product_path is also provided, the selected mapping must be compatible with it.
         - If product_type is not provided, selection is guessed from product_path.
 
         Parameters
         ----------
-        product_path : str | AnyPath | None
+        product_path : str | AnyPath | Path | None
             Path to the legacy product.
         product_type : str | None
             Normalized product type of the mapping.
-        product_version : str | None
-            Normalized product version of the mapping.
+        processing_version : str | None
+            Normalized processing version of the mapping.
         mapping_version : str | None
             Mapping version to select.
         kwargs : Any
@@ -207,7 +207,7 @@ class EOPFMappingFactory:
                 mapping_version,
                 normalized_product_path,
                 product_type,
-                product_version,
+                processing_version,
             )
 
             return mapping_content
@@ -215,7 +215,7 @@ class EOPFMappingFactory:
         normalized_mapping_content = self._get_mapping_product_path(
             mapping_version,
             normalized_product_path,
-            product_version,
+            processing_version,
         )
 
         return normalized_mapping_content
@@ -288,7 +288,7 @@ class EOPFMappingFactory:
             map_description = MapDescription(
                 path=map_path,
                 product_type=json_data[PRODUCT_TYPE_FLAG],
-                product_version=json_data[PRODUCT_VERSION_FLAG],
+                processing_version=json_data[PROCESSING_VERSION_FLAG],
                 mapping_version=json_data[MAPPING_VERSION_FLAG],
             )
             self._logger.debug(f"Registered mapping: {map_description}")
@@ -395,7 +395,7 @@ class EOPFMappingFactory:
         self,
         mapping_version: str | None,
         normalized_product_path: AnyPath | None,
-        product_version: str | None,
+        processing_version: str | None,
     ) -> dict[str, Any]:
         """
         Resolve a mapping when only the product path is available.
@@ -406,8 +406,8 @@ class EOPFMappingFactory:
             Specific mapping version to select, or ``None`` for the latest.
         normalized_product_path : AnyPath | None
             Product path used to identify compatible mappings.
-        product_version : str | None
-            Specific product version to select, or ``None`` for the latest.
+        processing_version : str | None
+            Specific processing_version to select, or ``None`` for the latest.
 
         Returns
         -------
@@ -428,20 +428,20 @@ class EOPFMappingFactory:
                 self._format_product_path_missing_error(normalized_product_path),
             )
 
-        selected_product_version = self._resolve_selected_product_version(
+        selected_processing_version = self._resolve_selected_processing_version(
             compatible_candidates,
-            product_version,
+            processing_version,
         )
-        compatible_candidates = self._filter_candidates_by_product_version(
+        compatible_candidates = self._filter_candidates_by_processing_version(
             compatible_candidates,
-            selected_product_version,
+            selected_processing_version,
         )
 
         if not compatible_candidates:
             raise MappingMissingError(
                 self._format_product_path_missing_error(
                     normalized_product_path,
-                    product_version=selected_product_version,
+                    processing_version=selected_processing_version,
                 ),
             )
 
@@ -453,14 +453,14 @@ class EOPFMappingFactory:
             raise MappingMissingError(
                 self._format_product_path_missing_error(
                     normalized_product_path,
-                    product_version=selected_product_version,
+                    processing_version=selected_processing_version,
                     mapping_version=mapping_version,
                 ),
             )
 
         self._logger.debug(
             f"Found {selected_mapping.path} for product {normalized_product_path}"
-            f" with product_version={selected_mapping.product_version} and mapping_version={selected_mapping.mapping_version}",
+            f" with processing_version={selected_mapping.processing_version} and mapping_version={selected_mapping.mapping_version}",
         )
 
         normalized_mapping_content = self._apply_normalization_rules(mapping_content, normalized_product_path)
@@ -503,7 +503,7 @@ class EOPFMappingFactory:
         mapping_version: str | None,
         normalized_product_path: AnyPath | None,
         product_type: str,
-        product_version: str | None,
+        processing_version: str | None,
     ) -> MappingContentType:
         """
         Resolve a mapping when the product type is already known.
@@ -516,8 +516,8 @@ class EOPFMappingFactory:
             Optional product path used to filter by compatibility.
         product_type : str
             Product type to match.
-        product_version : str | None
-            Specific product version to select, or ``None`` for the latest.
+        processing_version : str | None
+            Specific processing_version to select, or ``None`` for the latest.
 
         Returns
         -------
@@ -540,20 +540,20 @@ class EOPFMappingFactory:
                 ),
             )
 
-        selected_product_version = self._resolve_selected_product_version(
+        selected_processing_version = self._resolve_selected_processing_version(
             compatible_candidates,
-            product_version,
+            processing_version,
         )
-        compatible_candidates = self._filter_candidates_by_product_version(
+        compatible_candidates = self._filter_candidates_by_processing_version(
             compatible_candidates,
-            selected_product_version,
+            selected_processing_version,
         )
 
         if not compatible_candidates:
             raise MappingMissingError(
                 self._format_mapping_missing_error(
                     product_type=product_type,
-                    product_version=selected_product_version,
+                    processing_version=selected_processing_version,
                     normalized_product_path=normalized_product_path,
                 ),
             )
@@ -567,7 +567,7 @@ class EOPFMappingFactory:
             raise MappingMissingError(
                 self._format_mapping_missing_error(
                     product_type=product_type,
-                    product_version=selected_product_version,
+                    processing_version=selected_processing_version,
                     mapping_version=mapping_version,
                     normalized_product_path=normalized_product_path,
                 ),
@@ -575,7 +575,7 @@ class EOPFMappingFactory:
 
         self._logger.debug(
             f"Found {selected_mapping.path} for product {normalized_product_path}"
-            f" with product_version={selected_mapping.product_version} and mapping_version={selected_mapping.mapping_version}",
+            f" with processing_version={selected_mapping.processing_version} and mapping_version={selected_mapping.mapping_version}",
         )
 
         if normalized_product_path is not None:
@@ -618,29 +618,30 @@ class EOPFMappingFactory:
         ]
 
     @staticmethod
-    def _resolve_selected_product_version(
+    def _resolve_selected_processing_version(
         candidates: list[tuple[MapDescription, MappingContentType]],
-        product_version: str | None,
+        processing_version: str | None,
     ) -> str:
-        """Return the requested product version or the latest available one."""
-        if product_version is not None:
-            return product_version
+        """Return the requested produc
+        version or the latest available one."""
+        if processing_version is not None:
+            return processing_version
 
         return max(
-            {mapping_description.product_version for mapping_description, _ in candidates},
+            {mapping_description.processing_version for mapping_description, _ in candidates},
             key=semver_key,
         )
 
     @staticmethod
-    def _filter_candidates_by_product_version(
+    def _filter_candidates_by_processing_version(
         candidates: list[tuple[MapDescription, MappingContentType]],
-        product_version: str,
+        processing_version: str,
     ) -> list[tuple[MapDescription, MappingContentType]]:
         """Keep only candidates matching the selected product version."""
         return [
             (mapping_description, mapping_content)
             for mapping_description, mapping_content in candidates
-            if mapping_description.product_version == product_version
+            if mapping_description.processing_version == processing_version
         ]
 
     @staticmethod
@@ -667,7 +668,7 @@ class EOPFMappingFactory:
     @staticmethod
     def _format_mapping_missing_error(
         product_type: str,
-        product_version: str | None = None,
+        processing_version: str | None = None,
         mapping_version: str | None = None,
         normalized_product_path: AnyPath | None = None,
     ) -> str:
@@ -675,14 +676,14 @@ class EOPFMappingFactory:
         qualifier = "compatible mapping" if normalized_product_path is not None else "mapping"
         message = f"No {qualifier} found for product_type={product_type}"
 
-        if product_version is not None:
-            message += f", product_version={product_version}"
+        if processing_version is not None:
+            message += f", processing_version={processing_version}"
 
         if mapping_version is not None:
             message += f", mapping_version={mapping_version}"
 
         if normalized_product_path is not None:
-            if product_version is None and mapping_version is None:
+            if processing_version is None and mapping_version is None:
                 message += f" and product={normalized_product_path}"
             else:
                 message += f" and product='{normalized_product_path}'."
@@ -693,16 +694,16 @@ class EOPFMappingFactory:
     @staticmethod
     def _format_product_path_missing_error(
         normalized_product_path: AnyPath,
-        product_version: str | None = None,
+        processing_version: str | None = None,
         mapping_version: str | None = None,
     ) -> str:
         """Build a missing-mapping error message for product-path lookup."""
-        if product_version is None and mapping_version is None:
+        if processing_version is None and mapping_version is None:
             return f"No compatible mapping found for product '{normalized_product_path}'."
 
         message = (
             f"No compatible mapping found for product '{normalized_product_path}' "
-            f"with product_version={product_version}"
+            f"with processing_version={processing_version}"
         )
         if mapping_version is not None:
             message += f" and mapping_version={mapping_version}"

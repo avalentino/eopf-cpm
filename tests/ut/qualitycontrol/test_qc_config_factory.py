@@ -19,12 +19,12 @@ def test_eoqc_config_init():
         identifier="truc",
         inspection_map={},
         product_type="S2MSI",
-        product_version="1.0.0",
+        processing_version="1.0.0",
     )
     assert qc_config
     assert qc_config.identifier == "truc"
     assert qc_config.product_type == "S2MSI"
-    assert qc_config.product_version == "1.0.0"
+    assert qc_config.processing_version == "1.0.0"
     assert qc_config.version == "1.0.0"
     assert qc_config.inspection_map == {}
 
@@ -35,14 +35,14 @@ def eoqcConfigFactory():
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type, product_version", [("FAKEONE", "1.1.0")])
-def test_eoqcConfigFactory_get_qc_configs(product_type, product_version, EMBEDED_TEST_DATA_FOLDER_UNIT):
+@pytest.mark.parametrize("product_type, processing_version", [("FAKEONE", "1.1.0")])
+def test_eoqcConfigFactory_get_qc_configs(product_type, processing_version, EMBEDED_TEST_DATA_FOLDER_UNIT):
     qc_configFactory = EOQCConfigRepository(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol")],
     )
-    config = qc_configFactory.get_config(product_type, product_version=product_version)
+    config = qc_configFactory.get_config(product_type, processing_version=processing_version)
     assert config.product_type == product_type
-    assert config.product_version == product_version
+    assert config.processing_version == processing_version
     assert config.identifier == "FAKEY"
 
 
@@ -97,8 +97,8 @@ def test_eoqcConfigFactory_direct_config_load_with_replaced_error(eoqcConfigFact
 # SEMVER VALIDATION
 # ---------------------------------------------------------------------
 @pytest.mark.unit
-def test_get_config_rejects_invalid_product_version(eoqcConfigFactory):
-    with pytest.raises(ValueError, match="product_version"):
+def test_get_config_rejects_invalid_processing_version(eoqcConfigFactory):
+    with pytest.raises(ValueError, match="processing_version"):
         eoqcConfigFactory.get_config("FAKEONE", "01.0.0")
 
 
@@ -130,7 +130,7 @@ def test_load_config_file_rejects_invalid_checklist_version(tmp_path):
         {
           "identifier": "FAKE",
           "product_type": "FAKEONE",
-          "product_version": "1.0.0",
+          "processing_version": "1.0.0",
           "version": "01.0.0",
           "inspection_list": {"fake_inspection": "1.0.0"}
         }
@@ -199,7 +199,7 @@ def test_selects_highest_checklist_semver(tmp_path):
         {
           "identifier": "CFG_1",
           "product_type": "FAKEONE",
-          "product_version": "1.1.0",
+          "processing_version": "1.1.0",
           "version": "1.0.0",
           "inspection_list": {"fake_inspection": "1.0.0"}
         }
@@ -213,7 +213,7 @@ def test_selects_highest_checklist_semver(tmp_path):
         {
           "identifier": "CFG_2",
           "product_type": "FAKEONE",
-          "product_version": "1.1.0",
+          "processing_version": "1.1.0",
           "version": "1.2.0",
           "inspection_list": {"fake_inspection": "1.0.0"}
         }
@@ -231,7 +231,7 @@ def test_selects_highest_checklist_semver(tmp_path):
 # CACHE BEHAVIOR
 # ---------------------------------------------------------------------
 @pytest.mark.unit
-def test_get_config_uses_cache_for_same_product_version(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_get_config_uses_cache_for_same_processing_version(EMBEDED_TEST_DATA_FOLDER_UNIT):
     repo = EOQCConfigRepository(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol")],
     )
@@ -251,25 +251,26 @@ def test_get_config_uses_cache_for_same_product_version(EMBEDED_TEST_DATA_FOLDER
     [
         ({}, "No identifier found"),
         ({"identifier": "X"}, "No Product type info"),
-        ({"identifier": "X", "product_type": "FAKE"}, "No Product version info"),
+        ({"identifier": "X", "product_type": "FAKE"}, "No Processing version info"),
         (
-                {"identifier": "X", "product_type": "FAKE", "product_version": "1.0.0"},
-                "No Version info",
+            {"identifier": "X", "product_type": "FAKE", "processing_version": "1.0.0"},
+            "No Version info",
         ),
         (
-                {
-                    "identifier": "X",
-                    "product_type": "FAKE",
-                    "product_version": "1.0.0",
-                    "version": "1.0.0",
-                },
-                "No inspection_list found",
+            {
+                "identifier": "X",
+                "product_type": "FAKE",
+                "processing_version": "1.0.0",
+                "version": "1.0.0",
+            },
+            "No inspection_list found",
         ),
     ],
 )
 def test_load_config_file_missing_required_fields(tmp_path, payload, expected_message):
     config_file = tmp_path / "broken_checklist.json"
     import json
+
     config_file.write_text(json.dumps(payload), encoding="utf-8")
 
     repo = EOQCConfigRepository(config_folders=[])
@@ -355,7 +356,7 @@ def test_build_config_raises_when_inspection_reference_missing(tmp_path):
         {
           "identifier": "FAKE",
           "product_type": "FAKEONE",
-          "product_version": "1.0.0",
+          "processing_version": "1.0.0",
           "version": "1.0.0",
           "inspection_list": {"missing_inspection": "1.0.0"}
         }

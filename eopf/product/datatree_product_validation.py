@@ -640,7 +640,7 @@ class EOProductModel(BaseModel):
     """
 
     product_type: str | None = None
-    product_version: str | None = None
+    processing_version: str | None = None
     model_version: str | None = None
 
     variables: Optional[Dict[str, "EOVariableModel"]] = None
@@ -660,7 +660,7 @@ class EOProductModel(BaseModel):
 
         return value
 
-    @field_validator("product_version", "model_version")
+    @field_validator("processing_version", "model_version")
     @classmethod
     def _validate_semver(cls, value: str | None) -> str | None:
         if value is None:
@@ -706,11 +706,11 @@ def validate_product_against_installed_model(
         )
         return
 
-    if product.cpm.product_version is None:
+    if product.cpm.processing_version is None:
         append_to_anomalies(
             out_anomalies,
             "MODEL",
-            f"No product_version found in productr '{product.name}' for product_type={product.cpm.product_type}",
+            f"No processing_version found in product '{product.name}' for product_type={product.cpm.product_type}",
             logger,
         )
         return
@@ -719,7 +719,7 @@ def validate_product_against_installed_model(
         model_factory = EOPFModelFactory()
         model_local = model_factory.get_model_path(
             product_type=product.cpm.product_type,
-            product_version=product.cpm.product_version,
+            processing_version=product.cpm.processing_version,
         )
     except Exception as exc:
         append_to_anomalies(
@@ -826,20 +826,20 @@ def _validate_product_version(
     out_anomalies: list["AnomalyDescriptor"],
     logger: Optional[Logger],
 ) -> None:
-    if model.product_version is not None:
-        if product.cpm.product_version is None:
+    if model.processing_version is not None:
+        if product.cpm.processing_version is None:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
                 "Input product version is None",
                 logger,
             )
-        elif product.cpm.product_version != model.product_version:
+        elif product.cpm.processing_version != model.processing_version:
             append_to_anomalies(
                 out_anomalies,
                 "MODEL",
-                f"Wrong product version detected on product {product.cpm.product_version} "
-                f"doesn't match model {model.product_version} on product {product.name}",
+                f"Wrong product version detected on product {product.cpm.processing_version} "
+                f"doesn't match model {model.processing_version} on product {product.name}",
                 logger,
             )
 
@@ -1035,7 +1035,7 @@ def product_to_model(product: DataTree) -> EOProductModel:
         Generated product model.
     """
     product_type: str | None = product.cpm.product_type
-    product_version: str | None = product.cpm.product_version
+    product_version: str | None = product.cpm.processing_version
 
     product_attrs_model = {path: AttributeModel() for path in get_all_paths_in_dict(dict(product.attrs))}
 
@@ -1043,7 +1043,7 @@ def product_to_model(product: DataTree) -> EOProductModel:
 
     model = EOProductModel(
         product_type=product_type,
-        product_version=product_version,
+        processing_version=product_version,
         attrs=product_attrs_model,
         variables=variables_model,
     )
@@ -1173,8 +1173,8 @@ def model_to_product(model: EOProductModel) -> DataTree:
     if model.product_type is not None:
         result.cpm.product_type = model.product_type
 
-    if model.product_version is not None:
-        result.cpm.product_version = model.product_version
+    if model.processing_version is not None:
+        result.cpm.processing_version = model.processing_version
 
     if model.variables is not None:
         for var_path, constraint in model.variables.items():

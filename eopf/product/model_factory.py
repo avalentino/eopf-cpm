@@ -23,7 +23,7 @@ from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import semver_key, validate_semver
 from eopf.config.config import EOConfiguration
-from eopf.exceptions.errors import ModelMissingError, ModelDefinitionError
+from eopf.exceptions.errors import ModelDefinitionError, ModelMissingError
 from eopf.logging import EOLogging
 
 # Pattern used to discover model files in directories
@@ -31,7 +31,7 @@ MODEL_FILE_PATTERN = "*.json"
 
 # Mandatory keys expected inside model JSON files
 PRODUCT_TYPE_FLAG = "product_type"
-PRODUCT_VERSION_FLAG = "product_version"
+PROCESSING_VERSION_FLAG = "processing_version"
 MODEL_VERSION_FLAG = "model_version"
 
 # Alias for loaded model JSON content
@@ -56,7 +56,7 @@ class ModelDescription:
         Path to the model JSON file.
     product_type : str
         Product type this model applies to.
-    product_version : str
+    processing_version : str
         Version of the product specification.
     model_version : str
         Version of the model itself.
@@ -64,12 +64,12 @@ class ModelDescription:
 
     path: Path
     product_type: str
-    product_version: str
+    processing_version: str
     model_version: str
 
     def __post_init__(self) -> None:
         """Validate semantic versions after initialization."""
-        validate_semver(self.product_version, "product_version")
+        validate_semver(self.processing_version, "processing_version")
         validate_semver(self.model_version, "model_version")
 
 
@@ -111,14 +111,14 @@ class EOPFModelFactory:
     - scans configured model folders
     - registers model files with version metadata
     - selects the appropriate model based on product_type,
-      product_version and model_version
+      processing_version and model_version
 
     Selection rules
     ---------------
     - product_type is mandatory
-    - product_version defaults to latest if not provided
+    - processing_version defaults to latest if not provided
     - model_version defaults to latest if not provided
-    - duplicates (same product_type, product_version, model_version) are forbidden
+    - duplicates (same product_type, processing_version, model_version) are forbidden
     """
 
     def __init__(self, model_path: Optional[str | Path] = "default") -> None:
@@ -239,24 +239,24 @@ class EOPFModelFactory:
         content = load_json_file(model_path)
 
         # Validate mandatory metadata fields
-        for key in (PRODUCT_TYPE_FLAG, PRODUCT_VERSION_FLAG, MODEL_VERSION_FLAG):
+        for key in (PRODUCT_TYPE_FLAG, PROCESSING_VERSION_FLAG, MODEL_VERSION_FLAG):
             if key not in content:
                 raise ModelDefinitionError(f"Model at {model_path} does not define mandatory field '{key}'.")
 
         model_description = ModelDescription(
             path=model_path,
             product_type=content[PRODUCT_TYPE_FLAG],
-            product_version=content[PRODUCT_VERSION_FLAG],
+            processing_version=content[PROCESSING_VERSION_FLAG],
             model_version=content[MODEL_VERSION_FLAG],
         )
 
-        # Ensure uniqueness of (product_type, product_version, model_version)
+        # Ensure uniqueness of (product_type, processing_version, model_version)
         duplicate = next(
             (
                 existing
                 for existing in self.model_set
                 if existing.product_type == model_description.product_type
-                and existing.product_version == model_description.product_version
+                and existing.processing_version == model_description.processing_version
                 and existing.model_version == model_description.model_version
             ),
             None,
@@ -264,7 +264,7 @@ class EOPFModelFactory:
         if duplicate is not None:
             raise ModelDefinitionError(
                 f"Duplicate model registration for product_type={model_description.product_type}, "
-                f"product_version={model_description.product_version}, "
+                f"processing_version={model_description.processing_version}, "
                 f"model_version={model_description.model_version}: "
                 f"{duplicate.path} and {model_path}",
             )
@@ -274,7 +274,7 @@ class EOPFModelFactory:
     def get_model_path(
         self,
         product_type: str,
-        product_version: str | None = None,
+        processing_version: str | None = None,
         model_version: str | None = None,
     ) -> Path:
         """
@@ -287,12 +287,12 @@ class EOPFModelFactory:
         """
         selected_model = self._select_model(
             product_type=product_type,
-            product_version=product_version,
+            processing_version=processing_version,
             model_version=model_version,
         )
         self._logger.debug(
             f"Found model file: {selected_model.path} "
-            f"with product_version={selected_model.product_version} "
+            f"with processing_version={selected_model.processing_version} "
             f"and model_version={selected_model.model_version}",
         )
         return selected_model.path
@@ -300,7 +300,7 @@ class EOPFModelFactory:
     def get_model_content(
         self,
         product_type: str,
-        product_version: str | None = None,
+        processing_version: str | None = None,
         model_version: str | None = None,
     ) -> ModelContentType:
         """
@@ -313,13 +313,13 @@ class EOPFModelFactory:
         """
         selected_model = self._select_model(
             product_type=product_type,
-            product_version=product_version,
+            processing_version=processing_version,
             model_version=model_version,
         )
         content = load_json_file(selected_model.path)
         self._logger.debug(
             f"Found model file: {selected_model.path} "
-            f"with product_version={selected_model.product_version} "
+            f"with processing_version={selected_model.processing_version} "
             f"and model_version={selected_model.model_version}",
         )
         return content
@@ -327,7 +327,7 @@ class EOPFModelFactory:
     def _select_model(
         self,
         product_type: str,
-        product_version: str | None = None,
+        processing_version: str | None = None,
         model_version: str | None = None,
     ) -> ModelDescription:
         """
@@ -339,28 +339,28 @@ class EOPFModelFactory:
         if not candidates:
             raise ModelMissingError(
                 f"No model found for product_type={product_type}, "
-                f"product_version={product_version}, "
+                f"processing_version={processing_version}, "
                 f"model_version={model_version}",
             )
 
-        selected_product_version = self._resolve_product_version(
+        selected_processing_version = self._resolve_processing_version(
             candidates,
-            product_version,
+            processing_version,
         )
-        candidates = self._filter_models_by_product_version(
+        candidates = self._filter_models_by_processing_version(
             candidates,
-            selected_product_version,
+            selected_processing_version,
         )
 
         if not candidates:
             raise ModelMissingError(
-                f"No model found for product_type={product_type}, product_version={selected_product_version}",
+                f"No model found for product_type={product_type}, processing_version={selected_processing_version}",
             )
 
         return self._select_model_version(
             candidates,
             product_type,
-            selected_product_version,
+            selected_processing_version,
             model_version,
         )
 
@@ -371,32 +371,32 @@ class EOPFModelFactory:
         ]
 
     @staticmethod
-    def _resolve_product_version(
+    def _resolve_processing_version(
         candidates: list[ModelDescription],
-        product_version: str | None,
+        processing_version: str | None,
     ) -> str:
         """Return the requested product version or the latest available one."""
-        if product_version is not None:
-            return product_version
-        return _select_latest_model(candidates, lambda item: item.product_version).product_version
+        if processing_version is not None:
+            return processing_version
+        return _select_latest_model(candidates, lambda item: item.processing_version).processing_version
 
     @staticmethod
-    def _filter_models_by_product_version(
+    def _filter_models_by_processing_version(
         candidates: list[ModelDescription],
-        product_version: str,
+        processing_version: str,
     ) -> list[ModelDescription]:
         """Keep only models matching the selected product version."""
         return [
             model_description
             for model_description in candidates
-            if model_description.product_version == product_version
+            if model_description.processing_version == processing_version
         ]
 
     @staticmethod
     def _select_model_version(
         candidates: list[ModelDescription],
         product_type: str,
-        selected_product_version: str,
+        selected_processing_version: str,
         model_version: str | None,
     ) -> ModelDescription:
         """Select a model by explicit version or fall back to the latest one."""
@@ -410,14 +410,14 @@ class EOPFModelFactory:
         if not candidates:
             raise ModelMissingError(
                 f"No model found for product_type={product_type}, "
-                f"product_version={selected_product_version}, "
+                f"processing_version={selected_processing_version}, "
                 f"model_version={model_version}",
             )
 
         if len(candidates) > 1:
             raise ModelDefinitionError(
                 f"Multiple models found for product_type={product_type}, "
-                f"product_version={selected_product_version}, "
+                f"processing_version={selected_processing_version}, "
                 f"model_version={model_version}",
             )
 

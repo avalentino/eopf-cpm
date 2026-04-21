@@ -1,6 +1,6 @@
 {
     "product_type": "S01SSMSLC",
-    "product_version": "1.0.0",
+    "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "sub_products": {
         "S01SS6SLC_20240923T195131_0019_A319_E690_06D144_VH": {

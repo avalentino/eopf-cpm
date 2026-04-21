@@ -31,13 +31,13 @@ from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.product.datatree_container_validation import (
     EOContainerModel,
-    check_container_model_validity,
+    validate_container_against_installed_model,
     container_to_model_json_file,
     validate_container_against_model,
 )
 from eopf.product.datatree_product_validation import (
     EOProductModel,
-    check_product_model_validity,
+    validate_product_against_installed_model,
     product_to_model_json_file,
     validate_product_against_model,
 )
@@ -158,11 +158,11 @@ def _validate_container(
             mode="EXACT",
         )
     else:
-        check_container_model_validity(
+        validate_container_against_installed_model(
             eop,
             out_anomalies=anomalies,
             logger=logger,
-            check_submodels=False,
+            validate_children_against_installed_models=False,
         )
 
 
@@ -183,7 +183,7 @@ def _validate_product(
             mode="EXACT",
         )
     else:
-        check_product_model_validity(
+        validate_product_against_installed_model(
             eop,
             out_anomalies=anomalies,
             logger=logger,

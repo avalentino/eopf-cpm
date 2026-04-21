@@ -29,8 +29,8 @@ from datetime import datetime
 from functools import reduce
 from importlib import import_module
 from os.path import basename
-from pathlib import PurePosixPath
-from typing import Any, Callable, Dict, List, Optional, Tuple, Type, Union
+from pathlib import Path, PurePosixPath
+from typing import Any, Callable, Dict, List, Optional, Type, Union
 
 from lxml import etree
 
@@ -43,7 +43,7 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     MissingArgumentsMappingFormatterError,
 )
-from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
+from eopf.store.mapping_factory import EOPFMappingFactory
 
 
 class EOPreprocess(ABC):
@@ -543,58 +543,7 @@ class BurstFormatter(FindUnrollFormatter):
         return product_burst_eo_obj_templates
 
 
-class EOPFAbstractMappingManager(ABC):
-    """
-    Mapping manager abstract base class
-    """
-
-    @abstractmethod
-    def parse_mapping(
-        self,
-        product_url: Optional[Union[AnyPath, str]] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
-        """
-        Parse a mapping
-
-        Parameters
-        ----------
-        product_url
-        product_type
-        processing_version
-        kwargs
-
-        Returns
-        -------
-        parsed_mapping, short_names, temporary product url
-        """
-
-    @abstractmethod
-    def parse_shortnames(
-        self,
-        product_url: Optional[Union[AnyPath, str]] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        **kwargs: Any,
-    ) -> Optional[list[tuple[str, str]]]:
-        """
-        Parse shortname
-        Parameters
-        ----------
-        product_url
-        product_type
-        processing_version
-        kwargs
-
-        Returns
-        -------
-
-        """
-
-
-class EOPFMappingManager(EOPFAbstractMappingManager):
+class EOPFMappingManager:
     """
     Mapping manager implementation
     """
@@ -605,12 +554,168 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self, mapping_factory: Optional[EOPFAbstractMappingFactory] = None) -> None:
+    def __init__(
+        self,
+        mapping_path: Optional[Union[Path, str]] = "default",
+        mapping_factory: Optional[EOPFMappingFactory] = None,
+    ) -> None:
         self._map: dict[str, Any] = {}
         self._url: Optional[AnyPath] = None
-        self._type: Optional[str] = ""
+        self._type: Optional[str] = None
         self._mapping_formatter_factory = MappingFormatterFactory
-        self._mapping_factory = mapping_factory if mapping_factory is not None else EOPFMappingFactory()
+        self._mapping_factory = (
+            mapping_factory if mapping_factory is not None else EOPFMappingFactory(mapping_path=mapping_path)
+        )
+
+    def parse_mapping(
+        self,
+        product_url: Optional[Union[AnyPath, str]] = None,
+        product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
+        mapping_version: Optional[str] = None,
+        **kwargs: Any,
+    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
+        """
+        Retrieve a mapping from the factory, parse it, and return the parsed mapping.
+
+        Selection rules
+        ---------------
+        - If ``product_type`` is provided, mapping selection is performed explicitly.
+        - If ``processing_version`` is not provided, the latest available product version
+          for the selected product type is used.
+        - If ``mapping_version`` is not provided, the latest available mapping version
+          for the selected product type and product version is used.
+        - If both ``product_url`` and ``product_type`` are provided, the selected
+          mapping must also be compatible with ``product_url``.
+        - If ``product_type`` is not provided, mapping selection is inferred from
+          ``product_url``.
+
+        Parameters
+        ----------
+        product_url : Optional[Union[AnyPath, str]]
+            Path or URL to the legacy product. It is used both for mapping selection
+            when no explicit ``product_type`` is provided, and later during parsing
+            for formatters requiring access to the input product.
+        product_type : Optional[str]
+            Normalized product type used for explicit mapping selection.
+        processing_version : Optional[str]
+            processing_version of the selected mapping. If not provided, the latest
+            available processing_version is selected.
+        mapping_version : Optional[str]
+            Version of the mapping to use. If not provided, the latest available
+            mapping version for the selected product type and product version is selected.
+        **kwargs : Any
+            Additional keyword arguments forwarded to ``AnyPath.cast``.
+
+        Returns
+        -------
+        tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]
+            A tuple containing:
+            - the parsed mapping,
+            - the extracted short names as ``(short_name, target_path)`` pairs,
+            - the possibly updated product path, for example after preprocessing.
+
+            If no mapping can be found, returns ``(None, None, None)``.
+        """
+        self._type = product_type
+        # retrieve the product name from the path
+        if product_url is not None:
+            self._url = AnyPath.cast(product_url, kwargs=kwargs)
+
+        # get the unparsed map from the factory
+        try:
+            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
+                product_path=self._url,
+                product_type=product_type,
+                processing_version=processing_version,
+                mapping_version=mapping_version,
+            )
+        except MappingMissingError:
+            unparsed_map = None
+
+        preprocess_class, preprocess_kwargs = self._detect_preprocess(unparsed_map)
+
+        if preprocess_class is not None:
+            # preprocessing might need to change the contents of the input
+            # to avoid changing the input the preprocessing should create a temporary folder
+            # copy the input and do the operations in the temporary folder
+            # folder which will now be considered the self._url
+            self._url = preprocess_class().run(self._url, **preprocess_kwargs)
+
+        if unparsed_map is not None:
+            self._map = unparsed_map
+            parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
+            short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
+            return parsed_map, short_names, self._url
+
+        return None, None, None
+
+    def parse_shortnames(
+        self,
+        product_url: Optional[Union[AnyPath, str]] = None,
+        product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
+        mapping_version: Optional[str] = None,
+        **kwargs: Any,
+    ) -> Optional[list[tuple[str, str]]]:
+        """
+        Retrieve a mapping from the factory, parse it in short-names mode, and return
+        the extracted short names.
+
+        Selection rules
+        ---------------
+        - If ``product_type`` is provided, mapping selection is performed explicitly.
+        - If ``processing_version`` is not provided, the latest available processing version
+          for the selected product type is used.
+        - If ``mapping_version`` is not provided, the latest available mapping version
+          for the selected product type and product version is used.
+        - If both ``product_url`` and ``product_type`` are provided, the selected
+          mapping must also be compatible with ``product_url``.
+        - If ``product_type`` is not provided, mapping selection is inferred from
+          ``product_url``.
+
+        Parameters
+        ----------
+        product_url : Optional[Union[AnyPath, str]]
+            Path or URL to the legacy product. It can be used for mapping selection,
+            and may also be required by some formatters when not running in short-names
+            compatible mode.
+        product_type : Optional[str]
+            Normalized product type used for explicit mapping selection.
+        processing_version : Optional[str]
+            Processing version of the selected mapping. If not provided, the latest
+            available processing version is selected.
+        mapping_version : Optional[str]
+            Version of the mapping to use. If not provided, the latest available
+            mapping version for the selected product type and product version is selected.
+        **kwargs : Any
+            Additional keyword arguments forwarded to ``AnyPath.cast``.
+
+        Returns
+        -------
+        Optional[list[tuple[str, str]]]
+            The extracted short names as ``(short_name, target_path)`` pairs.
+
+            Returns ``None`` if no mapping can be found.
+        """
+        # retrieve the product name from the path
+        if product_url is not None:
+            self._url = AnyPath.cast(product_url, kwargs=kwargs)
+        self._type = product_type
+        # get the unparsed map from the factory, we only have the type in our case
+        unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
+            product_path=self._url,
+            product_type=product_type,
+            processing_version=processing_version,
+            mapping_version=mapping_version,
+        )
+
+        if unparsed_map is not None:
+            self._map = unparsed_map
+            parsed_map: dict[str, Any] = self._parse_map(unparsed_map, shortnames_mode=True)
+            short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
+            return short_names
+        return None
 
     def _parse_formatter_parameters(
         self,
@@ -776,7 +881,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return short_names
 
-    def _detect_preprocess(self, mapping: dict[str, Any] | None) -> Tuple[Any, Any]:
+    def _detect_preprocess(self, mapping: dict[str, Any] | None) -> tuple[Any, Any]:
         # detect preprocessing function and run it
         if mapping is not None and "preprocess_function" in mapping:
             module_name: str = mapping["preprocess_function"]["module"]
@@ -813,132 +918,48 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return None, None
 
-    def parse_mapping(
-        self,
-        product_url: Optional[Union[AnyPath, str]] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
-        """
-        Retrieve the map and parse it
-
-        Parameters
-        ----------
-        product_url : Optional[Union[AnyPath, str]]
-            path to the product, needed for the find formatters in the mapping
-        product_type: Optional[str] = None
-            the type of the product
-        processing_version: Optional[str] = None
-            the processing_version of the product_type
-        kwargs:
-            kwargs relevant to AnyPath
-
-        Returns
-        -------
-        tuple[Optional[dict[str, Any]], Optional[dict[str, Any]], Optional[AnyPath]]
-            mapping, short_names, path to temporary product input
-
-        """
-        self._type = product_type
-        # retrieve the product name from the path
-        if product_url is not None:
-            self._url = AnyPath.cast(product_url, kwargs=kwargs)
-
-        # get the unparsed map from the factory
-        try:
-            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
-                product_path=self._url,
-                product_type=product_type,
-                processing_version=processing_version,
-            )
-        except MappingMissingError:
-            unparsed_map = None
-
-        preprocess_class, preprocess_kwargs = self._detect_preprocess(unparsed_map)
-
-        if preprocess_class is not None:
-            # preprocessing might need to change the contents of the input
-            # to avoid changing the input the preprocessing should create a temporary folder
-            # copy the input and do the operations in the temporary folder
-            # folder which will now be considered the self._url
-            self._url = preprocess_class().run(self._url, **preprocess_kwargs)
-
-        if unparsed_map is not None:
-            self._map = unparsed_map
-            parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
-            short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
-            return parsed_map, short_names, self._url
-
-        return None, None, None
-
-    def parse_shortnames(
-        self,
-        product_url: Optional[Union[AnyPath, str]] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        **kwargs: Any,
-    ) -> Optional[list[tuple[str, str]]]:
-        """
-        Retrieve the map and return short_names dict
-
-        Parameters
-        ----------
-        product_url : Optional[Union[AnyPath, str]]
-            path to the product, needed for the find formatters in the mapping
-        product_type: Optional[str] = None
-            the type of the product
-        processing_version: Optional[str] = None
-            the processing_version of the product_type
-        kwargs:
-            kwargs relevant to AnyPath
-
-        Returns
-        -------
-        Optional[dict[str, str]]
-
-        """
-        # retrieve the product name from the path
-        if product_url is not None:
-            self._url = AnyPath.cast(product_url, kwargs=kwargs)
-        self._type = product_type
-        # get the unparsed map from the factory, we only have the type in our case
-        try:
-            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
-                product_path=self._url,
-                product_type=product_type,
-                processing_version=processing_version,
-            )
-        except MappingMissingError:
-            unparsed_map = None
-
-        if unparsed_map is not None:
-            self._map = unparsed_map
-            parsed_map: dict[str, Any] = self._parse_map(unparsed_map, shortnames_mode=True)
-            short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
-            return short_names
-        return None
-
 
 def get_short_names_from_mappings(
-    mapping_manager: "EOPFAbstractMappingManager",
+    *,
+    mapping_manager: "EOPFMappingManager",
     product_type: str,
-    processing_version: str,
+    processing_version: Optional[str] = None,
+    mapping_version: Optional[str] = None,
     relative_path: Optional[str] = None,
 ) -> dict[str, str]:
     """
-    Retrieve short_names from mapping based on product_type
+    Retrieve short names from a mapping selected by product type and optional versions.
+
+    Selection rules
+    ---------------
+    - ``product_type`` is used for explicit mapping selection.
+    - If ``processing_version`` is not provided, the latest available processing version
+      for ``product_type`` is used.
+    - If ``mapping_version`` is not provided, the latest available mapping version
+      for the selected product type and product version is used.
 
     Parameters
     ----------
-    mapping_manager: the mapping manager to get shortnames from
-    product_type: str
-    processing_version: str
-        version of product_type
+    mapping_manager : EOPFMappingManager
+        Mapping manager used to retrieve and parse short names.
+    product_type : str
+        Normalized product type used for explicit mapping selection.
+    processing_version : Optional[str]
+        Processing version of the selected mapping. If not provided, the latest
+        available processing version is selected.
+    mapping_version : Optional[str]
+        Version of the mapping to use. If not provided, the latest available
+        mapping version for the selected product type and product version is selected.
+    relative_path : Optional[str]
+        Optional EOPF path used to filter and relativize returned target paths.
+        If ``None`` or ``"/"``, all short names are returned with their absolute
+        target paths from the mapping. Otherwise, only short names under this path
+        are returned, with paths made relative to it.
 
     Returns
     -------
-    short names dictionary dict[str, str]
+    dict[str, str]
+        Dictionary mapping short names to target paths.
     """
 
     eop_short_names: dict[str, str] = {}
@@ -946,6 +967,7 @@ def get_short_names_from_mappings(
         mapping_short_names = mapping_manager.parse_shortnames(
             product_type=product_type,
             processing_version=processing_version,
+            mapping_version=mapping_version,
         )
         if mapping_short_names is None:
             return eop_short_names

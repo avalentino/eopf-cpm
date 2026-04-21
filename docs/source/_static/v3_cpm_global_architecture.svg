@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title desc">
+  <title id="title">CPM V3 global architecture</title>
+  <desc id="desc">High-level diagram of CPM V3 showing external products, mapping files, readers and accessors, canonical DataTree products, computing, quality control, triggering, and writers.</desc>
+  <style>
+    .title { font: 700 28px sans-serif; fill: #16324f; }
+    .section { font: 700 20px sans-serif; fill: #16324f; }
+    .label { font: 600 17px sans-serif; fill: #16324f; }
+    .text { font: 15px sans-serif; fill: #1f2933; }
+    .small { font: 13px sans-serif; fill: #486581; }
+    .outer { fill: #ffffff; stroke: #cbd2d9; stroke-width: 2; }
+    .yellow { fill: #fff7d6; stroke: #b7791f; stroke-width: 2.5; }
+    .blue { fill: #d9f0ff; stroke: #1d6fa5; stroke-width: 2.5; }
+    .purple { fill: #efe3ff; stroke: #805ad5; stroke-width: 2.5; }
+    .green { fill: #e7f7e7; stroke: #2f855a; stroke-width: 2.5; }
+    .gray { fill: #f5f7fa; stroke: #7b8794; stroke-width: 2; }
+    .line { stroke: #486581; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#486581"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="24" width="1120" height="700" rx="24" class="outer"/>
+  <text x="55" y="62" class="title">EOPF CPM V3 architecture</text>
+
+  <rect x="70" y="110" width="260" height="86" rx="16" class="yellow"/>
+  <text x="200" y="143" text-anchor="middle" class="label">External products</text>
+  <text x="200" y="170" text-anchor="middle" class="text">SAFE, Zarr, NetCDF, COG</text>
+
+  <rect x="70" y="226" width="260" height="72" rx="16" class="yellow"/>
+  <text x="200" y="257" text-anchor="middle" class="label">Mapping / model files</text>
+  <text x="200" y="280" text-anchor="middle" class="text">conversion and validation</text>
+
+  <rect x="390" y="100" width="350" height="120" rx="18" class="blue"/>
+  <text x="565" y="136" text-anchor="middle" class="section">Readers</text>
+  <text x="565" y="167" text-anchor="middle" class="text">open_datatree, SAFE, xarray, accessors</text>
+  <text x="565" y="194" text-anchor="middle" class="small">legacy input to canonical tree</text>
+
+  <rect x="410" y="270" width="310" height="132" rx="18" class="green"/>
+  <text x="565" y="306" text-anchor="middle" class="section">Canonical DataTree</text>
+  <text x="565" y="337" text-anchor="middle" class="label">xarray.DataTree + tree.cpm</text>
+  <text x="565" y="366" text-anchor="middle" class="text">measurements, quality, conditions</text>
+
+  <rect x="800" y="98" width="280" height="98" rx="18" class="gray"/>
+  <text x="940" y="132" text-anchor="middle" class="label">Triggering</text>
+  <text x="940" y="158" text-anchor="middle" class="text">workflow definition and chaining</text>
+
+  <rect x="800" y="234" width="280" height="124" rx="18" class="purple"/>
+  <text x="940" y="269" text-anchor="middle" class="section">Computing</text>
+  <text x="940" y="299" text-anchor="middle" class="text">EOProcessor and EOProcessingUnit</text>
+  <text x="940" y="326" text-anchor="middle" class="small">optional Dask execution</text>
+
+  <rect x="800" y="394" width="280" height="88" rx="18" class="gray"/>
+  <text x="940" y="428" text-anchor="middle" class="label">Validation and QC</text>
+  <text x="940" y="454" text-anchor="middle" class="text">schema, EOQC, provenance</text>
+
+  <rect x="410" y="464" width="310" height="108" rx="18" class="blue"/>
+  <text x="565" y="500" text-anchor="middle" class="section">Writers</text>
+  <text x="565" y="529" text-anchor="middle" class="text">write_datatree and EOWriter</text>
+  <text x="565" y="556" text-anchor="middle" class="small">persist to target storage</text>
+
+  <rect x="70" y="486" width="260" height="86" rx="16" class="yellow"/>
+  <text x="200" y="518" text-anchor="middle" class="label">Target representations</text>
+  <text x="200" y="545" text-anchor="middle" class="text">Zarr V2/V3 and supported targets</text>
+
+  <rect x="800" y="534" width="280" height="72" rx="18" class="gray"/>
+  <text x="940" y="565" text-anchor="middle" class="label">Convenience layer</text>
+  <text x="940" y="588" text-anchor="middle" class="text">config, logging, tracing, utilities</text>
+
+  <path d="M330 153 L390 153" class="line"/>
+  <path d="M330 262 L430 262 L430 220" class="line"/>
+  <path d="M565 220 L565 270" class="line"/>
+  <path d="M720 336 L800 296" class="line"/>
+  <path d="M940 196 L940 234" class="line"/>
+  <path d="M940 358 L940 394" class="line"/>
+  <path d="M800 438 L720 438 L720 518" class="line"/>
+  <path d="M410 518 L330 529" class="line"/>
+</svg>

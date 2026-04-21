@@ -25,7 +25,7 @@ from kerchunk import hdf
 
 from eopf.common.file_utils import (
     AnyPath,
-    check_for_substring,
+    any_matching_file_contains_pattern,
     file_md5,
     format_s3_cloud_config,
     load_json_file,
@@ -64,6 +64,7 @@ SAMPLE_NOISE = """
 @pytest.fixture
 def embedbed_test_data_folder_str(EMBEDED_TEST_DATA_FOLDER_UNIT):
     return str(EMBEDED_TEST_DATA_FOLDER_UNIT)
+
 
 @pytest.mark.unit
 def test_load_yaml_file(embedbed_test_data_folder_str):
@@ -176,7 +177,14 @@ def test_any_path_get_s3(
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_dir", "olci_zip", "olci_zip_alt"],
 )
 def test_any_path_local(
-        embedbed_test_data_folder_str, prefix, path, exists, isfile, isdir, size, iscompressed,
+    embedbed_test_data_folder_str,
+    prefix,
+    path,
+    exists,
+    isfile,
+    isdir,
+    size,
+    iscompressed,
     protocol,
 ):
     """
@@ -568,7 +576,16 @@ def test_any_path_cat(embedbed_test_data_folder_str):
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_zip"],
 )
 def test_any_path_remote(
-    path, auto_zip, exists, isfile, isdir, size, iscompressed, protocol, s3_test_data, s3_config_real,
+    path,
+    auto_zip,
+    exists,
+    isfile,
+    isdir,
+    size,
+    iscompressed,
+    protocol,
+    s3_test_data,
+    s3_config_real,
 ):
     """
     Unit test for AnyPath wrapper functions
@@ -908,7 +925,7 @@ def test_any_path_protocol_list(
     raw_path: str,
     use_real_s3_options: bool,
     protocols: list[str],
-        embedbed_test_data_folder_str: str,
+    embedbed_test_data_folder_str: str,
     s3_test_data: tuple[str | None, str],
     s3_config_real: dict,
 ) -> None:
@@ -975,9 +992,9 @@ def test_check_for_substring(tmp_path):
     d.mkdir(parents=True)
     noise = d / "noise-s1a-wv2-slc-vv-20250331t193928-20250331t193931-058553-073efb-001.xml"
     noise.write_text(SAMPLE_LEGACY_NOISE, encoding="utf-8")
-    assert not check_for_substring(tmp_path, pattern, text)
+    assert not any_matching_file_contains_pattern(tmp_path, pattern, text)
     noise.write_text(SAMPLE_NOISE, encoding="utf-8")
-    assert check_for_substring(tmp_path, pattern, text)
+    assert any_matching_file_contains_pattern(tmp_path, pattern, text)
 
 
 @pytest.mark.unit

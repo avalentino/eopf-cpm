@@ -29,7 +29,7 @@ Let's analyse an EOProduct Attributes that contains 'stac_discovery' data under 
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE08_S03OLCLFR.json")
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE08_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     path = Path("./docs/source/_data/mapping_tutorial/SAMPLE08_S3B_OL_2_LFR_VARIANT02.SEN3")
     eop = open_datatree(path, engine="safe", mapping_manager=mm)
@@ -90,10 +90,11 @@ Here is the JSON mapping used for the product above:
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE08_S03OLCLFR",
+        "processing_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE08_S3._OL_2_LFR.*SEN3|SAMPLE08_S03OLCLFR.*",
-            "product_type": "SAMPLE08_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE08_S3._OL_2_LFR.*SEN3|SAMPLE08_S03OLCLFR.*"
         },
         "data_mapping": [
             {

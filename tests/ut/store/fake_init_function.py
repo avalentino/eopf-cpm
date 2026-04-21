@@ -20,7 +20,7 @@ from xarray import DataArray, DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY, get_product_kind
 from eopf.common.file_utils import AnyPath
-from eopf.store.mapping_manager import EOPFAbstractMappingManager
+from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize, EODataTreeSafeInit
 
 
@@ -28,22 +28,36 @@ class DefaultInitClass(EODataTreeSafeInit):
     def init(self, url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs):
         if get_product_kind(attrs) == EOPRODUCT_CATEGORY:
             return self.init_product(
-                url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs,
+                url,
+                name,
+                attrs,
+                product_type,
+                processing_version,
+                mapping,
+                mapping_manager,
+                **eop_kwargs,
             )
         elif get_product_kind(attrs) == EOCONTAINER_CATEGORY:
             return self.init_container(
-                url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs,
+                url,
+                name,
+                attrs,
+                product_type,
+                processing_version,
+                mapping,
+                mapping_manager,
+                **eop_kwargs,
             )
         raise ValueError("Unhandled product kind")
 
-    def init_product(self, url, name, attrs, product_type, processing_version, mapping, mapping_manager, **eop_kwargs):
+    def init_product(self, url, name, attrs, product_type, product_version, mapping, mapping_manager, **eop_kwargs):
         eop = DataTree(
             name=name,
         )
         eop.attrs = copy(attrs)
         eop.cpm.product_type = product_type
         eop.cpm.product_kind = EOPRODUCT_CATEGORY
-        eop.cpm.processing_version = processing_version
+        eop.cpm.processing_version = product_version
         eop["/measurements/image/b01"] = DataArray(
             name="b01_radiance",
             data=da.random.random((1000, 1000), chunks=(100, 100)),
@@ -62,7 +76,7 @@ class DefaultInitClass(EODataTreeSafeInit):
         product_type: str,
         processing_version: str,
         mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
+        mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         eop = DataTree(name="p1")
@@ -139,7 +153,7 @@ class DefaultFinalizeClass(EODataTreeSafeFinalize):
         container: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
+        mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         container["/p1/measurements/image/b02"] = DataArray(

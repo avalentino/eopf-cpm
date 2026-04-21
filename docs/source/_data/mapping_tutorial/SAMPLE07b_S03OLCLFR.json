@@ -1,8 +1,9 @@
 {
+    "product_type": "SAMPLE07b_S03OLCLFR",
+    "processing_version": "1.0.0",
+    "mapping_version": "1.0.0",
     "recognition": {
-        "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*",
-        "product_type": "SAMPLE07b_S03OLCLFR",
-        "processing_version": "0.0"
+        "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*"
     },
     "data_mapping": [
         {

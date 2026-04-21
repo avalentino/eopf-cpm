@@ -26,7 +26,7 @@
                     "type": "container",
                     "min_occurs": 1,
                     "spec": {
-                        "container_type_regex": "S01.*",
+                        "product_type": "S01.*",
                         "sub_products": {},
                         "sub_containers": {}
                     }

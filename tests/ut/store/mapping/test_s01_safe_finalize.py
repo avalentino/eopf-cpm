@@ -18,7 +18,7 @@ import pandas as pd
 import pytest
 from xarray import DataArray, DataTree
 
-from eopf.store.mapping.S01 import (
+from eopf.store.product_specific.S01 import (
     _generate_geolocation_grid,
     assign_axis_coord_to_orbit_vars,
     assign_degree_coord_to_doppler_centroid_vars,
@@ -194,6 +194,7 @@ def test_assign_axis_coord_to_orbit_vars_matches_current_code():
     # Current implementation also replaces the data with NaNs.
     assert result.shape == (2, 3)
     assert np.isnan(result.values).all()
+
 
 @pytest.mark.unit
 def test_assign_range_coord_to_antena_pattern_vars_updates_count_coord():

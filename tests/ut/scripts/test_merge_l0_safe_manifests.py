@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 import pytest
 from defusedxml.ElementTree import fromstring
 
-from eopf.store.mapping.merge_l0_safe_manifests import merge_manifests
+from eopf.store.product_specific.merge_l0_safe_manifests import merge_manifests
 
 # HH Manifest (only differentiating elements change)
 MANIFEST_HH_XML = """<?xml version="1.0" encoding="UTF-8"?>

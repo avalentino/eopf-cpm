@@ -21,6 +21,7 @@ hold the constants and enums of the project
 
 import os.path
 from enum import Enum
+from pathlib import Path
 from typing import Any, Final, Literal
 
 import numpy as np
@@ -144,7 +145,7 @@ def get_product_kind(attrs: dict[str, Any]) -> str:
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 # Path constants
-EOPF_CPM_PATH = eopf.__path__[0]
+EOPF_CPM_PATH = Path(eopf.__file__).parent
 EOPF_CPM_DEFAULT_CONFIG_FILE = os.path.join(EOPF_CPM_PATH, "config", "default", "eopf.toml")
 
 ROOT_PATH_DATATREE = "/"

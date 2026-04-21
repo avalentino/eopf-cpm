@@ -1,0 +1,9 @@
+{
+    "identifier": "DUMMY",
+    "version": "1.0.0",
+    "product_type": "DUMMY_PRODUCT_TYPE",
+    "processing_version": "1.0.0",
+    "inspection_list": {
+        "always_true": "1.0.0"
+    }
+}

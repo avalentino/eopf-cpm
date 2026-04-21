@@ -19,14 +19,20 @@ mapping factory pattern for EOSafeStore conversion
 
 """
 
+import os
 import re
-from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Optional, TypeAlias, Union
+from typing import Any, Callable, Iterable, Optional, TypeAlias, TypeVar, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath, check_for_substring, load_json_file, replace_text_in_json
+from eopf.common.file_utils import (
+    AnyPath,
+    load_json_file,
+    pattern_missing_in_matching_files,
+    replace_text_in_json,
+)
+from eopf.common.functions_utils import semver_key, validate_semver
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
@@ -39,75 +45,56 @@ from eopf.store.product_recognition import EOPFProductRecognitionFactory
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
-PRODUCT_TYPE_REGOCNITION = "product_type"
-REPLACE_FOR_LEGACY_KEY = "replace_for_legacy"
-VERSION_RECOGNITION = "processing_version"
+PARAM_RECO = "function_params"
+PRODUCT_TYPE_FLAG = "product_type"
+PROCESSING_VERSION_FLAG = "processing_version"
+MAPPING_VERSION_FLAG = "mapping_version"
+NORMALIZATION_RULES_KEY = "normalization_rules"
 MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
 MappingContentType: TypeAlias = dict[str, Any]
 
 EOConfiguration().register_requested_parameter(
-    name="mapping__folder",
-    default_value="store/mapping/",
+    name="mapping__default_folder",
+    default_value=os.path.join(EOPF_CPM_PATH, "store/mapping/"),
     param_is_optional=False,
     description="path to the folder where mappings are stored",
 )
 
 
-@dataclass
+@dataclass(frozen=True)
 class MapDescription:
     """Class to define the description of a mapping"""
 
     path: Path
     product_type: str
     processing_version: str
+    mapping_version: str
 
-    def __hash__(self) -> int:
-        return hash((self.product_type, self.processing_version, self.path))
-
-
-class EOPFAbstractMappingFactory(ABC):
-    """
-    Abstract mapping factory
-    """
-
-    @abstractmethod
-    def get_mapping(self, *args: Any, **kwargs: Any) -> Any:
-        """
-        Get a mapping
-        Parameters
-        ----------
-        args
-        kwargs
-
-        Returns
-        -------
-
-        """
-
-    @abstractmethod
-    def register_mapping(self, *args: Any, **kwargs: Any) -> Any:
-        """
-        Register a mapping to the factory
-
-        Parameters
-        ----------
-        args
-        kwargs
-
-        Returns
-        -------
-
-        """
+    def __post_init__(self) -> None:
+        """Validate semantic versions after initialization."""
+        validate_semver(self.processing_version, "processing_version")
+        validate_semver(self.mapping_version, "mapping_version")
 
 
-class EOPFMappingFactory(EOPFAbstractMappingFactory):
+T = TypeVar("T")
+
+
+def _select_latest_by_version(
+    candidates: Iterable[T],
+    version_getter: Callable[[T], str],
+) -> T:
+    """Return the candidate with the highest semantic version."""
+    try:
+        return max(candidates, key=lambda candidate: semver_key(version_getter(candidate)))
+    except ValueError as exc:
+        raise MappingMissingError("No mapping candidate available for version selection.") from exc
+
+
+class EOPFMappingFactory:
     """
     Class allowing the matching of legacy products with mappings
     """
-
-    # Initialize the product recognition factory
-    my_pr_factory = EOPFProductRecognitionFactory()
 
     def __init__(self, mapping_path: Optional[Union[Path, str]] = "default") -> None:
         """
@@ -120,19 +107,17 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
 
         """
+
         self._logger = EOLogging().get_logger("eopf.mapping_factory")
-        self.mapping_set: set[MapDescription] = set()
+        self._mapping_set: set[MapDescription] = set()
+        # Initialize the product recognition factory
+        self._product_recognition_factory = EOPFProductRecognitionFactory()
         if mapping_path == "default":
             # use the default mappings
-            mapping_folder = EOConfiguration().get("mapping__folder")
+            mapping_folder = EOConfiguration().get("mapping__default_folder")
             if mapping_folder is None:
                 raise MappingMissingError("mapping_folder EOOConfiguration is  not set")
-            config_mapping_folder = Path(str(mapping_folder))
-            if not config_mapping_folder.is_absolute():
-                # if the mapping_folder path is not absolute consider it as relative to EOPF-CPM
-                path = Path(EOPF_CPM_PATH) / config_mapping_folder
-            else:
-                path = config_mapping_folder
+            path = Path(str(mapping_folder))
         elif mapping_path is None:
             raise FileNotFoundError("The mapping folder can not be None")
         else:
@@ -140,8 +125,100 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             path = Path(mapping_path)
 
         if not path.exists():
-            raise FileNotFoundError(f"The mapping folder {str(path)} does not exist")
+            raise FileNotFoundError(f"The mapping folder/file {str(path)} does not exist")
         self.register_mapping(path)
+
+    def register_mapping(self, path: str | Path, *args: Any, **kwargs: Any) -> None:
+        """
+        Method to register new mappings
+
+        Parameters
+        ----------
+        path : str | Path
+            path to the mappings
+        kwargs: Any
+            kwargs relative to Path
+        """
+        path_used: Path = Path(path)
+        if path_used.is_dir():
+            self._register_dir(path_used)
+        else:
+            # should be a file
+            self._register_file(path_used)
+
+    def get_mapping(
+        self,
+        product_path: Optional[str | Path | AnyPath] = None,
+        product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
+        mapping_version: Optional[str] = None,
+        **kwargs: Any,
+    ) -> MappingContentType:
+        """
+        Get the mapping content associated with a product.
+
+        Selection rules
+        ---------------
+        - If product_type is provided, explicit selection is used.
+        - If processing_version is not provided, the latest processing_version is selected.
+        - If mapping_version is not provided, the latest mapping_version is selected.
+        - If product_path is also provided, the selected mapping must be compatible with it.
+        - If product_type is not provided, selection is guessed from product_path.
+
+        Parameters
+        ----------
+        product_path : str | AnyPath | Path | None
+            Path to the legacy product.
+        product_type : str | None
+            Normalized product type of the mapping.
+        processing_version : str | None
+            Normalized processing version of the mapping.
+        mapping_version : str | None
+            Mapping version to select.
+        kwargs : Any
+            Additional kwargs forwarded to ``AnyPath.cast``.
+
+        Raises
+        ------
+        MissingArgumentError
+            If neither product_path nor product_type is provided.
+        MappingMissingError
+            If no matching mapping is found.
+        ValueError
+            If an explicitly selected mapping is not compatible with product_path.
+
+        Returns
+        -------
+        MappingContentType
+            Loaded mapping content.
+        """
+        normalized_product_path: AnyPath | None = None
+        if product_path is not None:
+            normalized_product_path = AnyPath.cast(product_path, kwargs=kwargs)
+
+        if normalized_product_path is None and product_type is None:
+            raise MissingArgumentError(
+                "One must provide either product_path or product_type.",
+            )
+
+        # Explicit selection path
+        if product_type is not None:
+            mapping_content = self._get_mapping_explicit_product_type(
+                mapping_version,
+                normalized_product_path,
+                product_type,
+                processing_version,
+            )
+
+            return mapping_content
+
+        normalized_mapping_content = self._get_mapping_product_path(
+            mapping_version,
+            normalized_product_path,
+            processing_version,
+        )
+
+        return normalized_mapping_content
 
     def _register_dir(self, mapping_dir: Path) -> None:
         """
@@ -203,93 +280,193 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                     f"Map at: {str(map_path)}; doest not have any product recognition method specified",
                 )
 
-            if PRODUCT_TYPE_REGOCNITION not in json_data[MAPPING_RECOGNITION_SECTION]:
+            if PRODUCT_TYPE_FLAG not in json_data:
                 raise MappingDefinitionError(
                     f"Map at: {str(map_path)}; doest not have any product_type defined",
                 )
 
-            if VERSION_RECOGNITION not in json_data[MAPPING_RECOGNITION_SECTION]:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; does not have any processing_version defined",
-                )
-
             map_description = MapDescription(
                 path=map_path,
-                product_type=json_data[MAPPING_RECOGNITION_SECTION][PRODUCT_TYPE_REGOCNITION],
-                processing_version=json_data[MAPPING_RECOGNITION_SECTION][VERSION_RECOGNITION],
+                product_type=json_data[PRODUCT_TYPE_FLAG],
+                processing_version=json_data[PROCESSING_VERSION_FLAG],
+                mapping_version=json_data[MAPPING_VERSION_FLAG],
             )
-            self.mapping_set.add(map_description)
+            self._logger.debug(f"Registered mapping: {map_description}")
+            self._mapping_set.add(map_description)
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
 
-    def _replace_for_legacy(self, mapping_content: MappingContentType, product_path: AnyPath) -> MappingContentType:
-        """Ensure S01 mapping use the right tag for noise for different product version"""
-        recognition = mapping_content["recognition"]
-        if REPLACE_FOR_LEGACY_KEY not in recognition:
-            return mapping_content
-        replace_info = recognition[REPLACE_FOR_LEGACY_KEY]
-        for info in replace_info:
-            pattern = info.pop("pattern")
-            for text, replacement in info.items():
-                if not check_for_substring(product_path, pattern, text):
-                    mapping_content = replace_text_in_json(mapping_content, text, replacement)
-                    self._logger.warning(f"Replacing '{text}' with '{replacement}' for '{pattern}' in mapping.")
-        return mapping_content
-
-    def get_mapping(
+    def _apply_normalization_rules(
         self,
-        product_path: Optional[str | AnyPath] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        **kwargs: Any,
-    ) -> Optional[MappingContentType]:
+        mapping_content: MappingContentType,
+        product_path: str | AnyPath,
+    ) -> MappingContentType:
         """
-        Get the mapping contents associated with a product at product_path
+        Apply optional normalization rules based on product file contents.
+
+        Each rule may request a text replacement in the mapping when a given
+        text pattern is missing from files matched in the product.
 
         Parameters
         ----------
-        product_type
-        processing_version
+        mapping_content : MappingContentType
+            Mapping content that may define normalization rules.
         product_path : str | AnyPath
-            path to the product
-        kwargs: Any
-            kwargs relative to AnyPath
-
-        Raises
-        ----------
-        MappingMissingError
+            Product path used to evaluate file-based normalization conditions.
 
         Returns
-        ----------
-        mapping contents Optional[MappingContentType]
+        -------
+        MappingContentType
+            Mapping content after applying the configured normalization rules.
         """
-        if product_path is not None:
-            product_path = AnyPath.cast(product_path, kwargs=kwargs)
-        for mapping_description in self.mapping_set:
-            if product_path is not None:
-                mapping_content = load_json_file(mapping_description.path)
-                if self.guess_can_read(mapping_content, product_path):
-                    self._logger.debug(f"Found {mapping_description.path} for product {product_path}")
-                    mapping_content = self._replace_for_legacy(mapping_content, product_path)
-                    return mapping_content
-            elif (product_type is not None) and (processing_version is not None):
-                if (product_type == mapping_description.product_type) and (
-                    processing_version == mapping_description.processing_version
-                ):
-                    mapping_content = load_json_file(mapping_description.path)
-                    self._logger.debug(
-                        f"Found {mapping_description.path} for product_type {product_type}"
-                        f" with processing_version {processing_version}",
-                    )
-                    return mapping_content
-            else:
-                raise MissingArgumentError(
-                    "One must provider the product_path or the product_type and processing_version",
+        rules: list[dict[str, Any]] = mapping_content.get(NORMALIZATION_RULES_KEY, [])
+        if not rules:
+            return mapping_content
+
+        for rule in rules:
+            condition = self._load_normalization_condition(rule)
+            if condition is None:
+                continue
+
+            if self._should_apply_normalization(product_path, condition):
+                mapping_content = self._apply_normalization_replacements(
+                    mapping_content,
+                    condition,
+                    self._load_normalization_replacements(rule),
                 )
 
-        raise MappingMissingError(f"No mapping was found for product: {product_path}")
+        return mapping_content
 
-    def guess_can_read(
+    @staticmethod
+    def _load_normalization_condition(rule: dict[str, Any]) -> dict[str, str] | None:
+        condition = rule.get("if_pattern_missing")
+        if condition is None:
+            return None
+        if not isinstance(condition, dict):
+            raise ValueError("Invalid if_pattern_missing rule definition")
+
+        file_search = condition.get("file_search")
+        text_pattern = condition.get("text_pattern")
+        if not isinstance(file_search, str) or not isinstance(text_pattern, str):
+            raise ValueError("if_pattern_missing must define string values for file_search and text_pattern")
+        return {"file_search": file_search, "text_pattern": text_pattern}
+
+    @staticmethod
+    def _load_normalization_replacements(rule: dict[str, Any]) -> list[dict[str, str]]:
+        replace_rules = rule.get("replace_in_mapping", [])
+        if not isinstance(replace_rules, list):
+            raise ValueError("replace_in_mapping must be a list")
+        return [EOPFMappingFactory._load_normalization_replacement(replace) for replace in replace_rules]
+
+    @staticmethod
+    def _load_normalization_replacement(replace: dict[str, Any]) -> dict[str, str]:
+        src = replace.get("from")
+        dst = replace.get("to")
+        if not isinstance(src, str) or not isinstance(dst, str):
+            raise ValueError("Each replace_in_mapping entry must define string values for from and to")
+        return {"from": src, "to": dst}
+
+    @staticmethod
+    def _should_apply_normalization(product_path: str | AnyPath, condition: dict[str, str]) -> bool:
+        return pattern_missing_in_matching_files(
+            product_path,
+            condition["file_search"],
+            condition["text_pattern"],
+        )
+
+    def _apply_normalization_replacements(
+        self,
+        mapping_content: MappingContentType,
+        condition: dict[str, str],
+        replace_rules: list[dict[str, str]],
+    ) -> MappingContentType:
+        for replace in replace_rules:
+            src = replace["from"]
+            dst = replace["to"]
+            mapping_content = replace_text_in_json(mapping_content, src, dst)
+            self._logger.debug(
+                f"Normalization applied: replacing '{src}' with '{dst}' "
+                f"because pattern '{condition['text_pattern']}' was not found in files "
+                f"matching '{condition['file_search']}'",
+            )
+        return mapping_content
+
+    def _get_mapping_product_path(
+        self,
+        mapping_version: str | None,
+        normalized_product_path: AnyPath | None,
+        processing_version: str | None,
+    ) -> dict[str, Any]:
+        """
+        Resolve a mapping when only the product path is available.
+
+        Parameters
+        ----------
+        mapping_version : str | None
+            Specific mapping version to select, or ``None`` for the latest.
+        normalized_product_path : AnyPath | None
+            Product path used to identify compatible mappings.
+        processing_version : str | None
+            Specific processing_version to select, or ``None`` for the latest.
+
+        Returns
+        -------
+        MappingContentType
+            Loaded mapping content matching the requested criteria.
+        """
+        if normalized_product_path is None:
+            raise MissingArgumentError(
+                "product_path must be provided.",
+            )
+
+        compatible_candidates = self._filter_compatible_candidates(
+            self._load_all_candidates(),
+            normalized_product_path,
+        )
+        if not compatible_candidates:
+            raise MappingMissingError(
+                self._format_product_path_missing_error(normalized_product_path),
+            )
+
+        selected_processing_version = self._resolve_selected_processing_version(
+            compatible_candidates,
+            processing_version,
+        )
+        compatible_candidates = self._filter_candidates_by_processing_version(
+            compatible_candidates,
+            selected_processing_version,
+        )
+
+        if not compatible_candidates:
+            raise MappingMissingError(
+                self._format_product_path_missing_error(
+                    normalized_product_path,
+                    processing_version=selected_processing_version,
+                ),
+            )
+
+        selected_mapping, mapping_content = self._select_mapping_candidate(
+            compatible_candidates,
+            mapping_version,
+        )
+        if selected_mapping is None or mapping_content is None:
+            raise MappingMissingError(
+                self._format_product_path_missing_error(
+                    normalized_product_path,
+                    processing_version=selected_processing_version,
+                    mapping_version=mapping_version,
+                ),
+            )
+
+        self._logger.debug(
+            f"Found {selected_mapping.path} for product {normalized_product_path}"
+            f" with processing_version={selected_mapping.processing_version} and mapping_version={selected_mapping.mapping_version}",
+        )
+
+        normalized_mapping_content = self._apply_normalization_rules(mapping_content, normalized_product_path)
+        return normalized_mapping_content
+
+    def _guess_compatible(
         self,
         mapping_content: MappingContentType,
         product_path: str | AnyPath,
@@ -311,33 +488,223 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         ----------
         bool
         """
-        product_path = AnyPath.cast(product_path, kwargs=kwargs)
-        try:
-            if FILENAME_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
-                filename_pattern = mapping_content[MAPPING_RECOGNITION_SECTION][FILENAME_RECO]
-                return re.match(filename_pattern, product_path.basename) is not None
-            if FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
-                function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
-                recognition_cls = self.my_pr_factory.get_recognition_function(function_uid)
-                return recognition_cls().guess_can_read(product_path)
-            return False
-        except Exception:
-            return False
+        used_path: AnyPath = AnyPath.cast(product_path, kwargs=kwargs)
+        if FILENAME_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
+            filename_pattern = mapping_content[MAPPING_RECOGNITION_SECTION][FILENAME_RECO]
+            return re.match(filename_pattern, used_path.basename) is not None
+        if FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
+            function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
+            recognition_cls = self._product_recognition_factory.get_recognition_function(function_uid)
+            return recognition_cls().guess_compatible(used_path, **mapping_content.get(PARAM_RECO, {}))
+        return False
 
-    def register_mapping(self, path: str | Path, *args: Any, **kwargs: Any) -> None:
+    def _get_mapping_explicit_product_type(
+        self,
+        mapping_version: str | None,
+        normalized_product_path: AnyPath | None,
+        product_type: str,
+        processing_version: str | None,
+    ) -> MappingContentType:
         """
-        Method to register new mappings
+        Resolve a mapping when the product type is already known.
 
         Parameters
         ----------
-        path : str | Path
-            path to the mappings
-        kwargs: Any
-            kwargs relative to Path
+        mapping_version : str | None
+            Specific mapping version to select, or ``None`` for the latest.
+        normalized_product_path : AnyPath | None
+            Optional product path used to filter by compatibility.
+        product_type : str
+            Product type to match.
+        processing_version : str | None
+            Specific processing_version to select, or ``None`` for the latest.
+
+        Returns
+        -------
+        MappingContentType
+            Loaded mapping content matching the requested criteria.
         """
-        path = Path(path)
-        if path.is_dir():
-            self._register_dir(path)
-        else:
-            # should be a file
-            self._register_file(path)
+        candidates = self._load_candidates_for_product_type(product_type)
+        if not candidates:
+            raise MappingMissingError(f"No mapping found for product_type={product_type}")
+
+        compatible_candidates = self._filter_compatible_candidates(
+            candidates,
+            normalized_product_path,
+        )
+        if not compatible_candidates:
+            raise MappingMissingError(
+                self._format_mapping_missing_error(
+                    product_type=product_type,
+                    normalized_product_path=normalized_product_path,
+                ),
+            )
+
+        selected_processing_version = self._resolve_selected_processing_version(
+            compatible_candidates,
+            processing_version,
+        )
+        compatible_candidates = self._filter_candidates_by_processing_version(
+            compatible_candidates,
+            selected_processing_version,
+        )
+
+        if not compatible_candidates:
+            raise MappingMissingError(
+                self._format_mapping_missing_error(
+                    product_type=product_type,
+                    processing_version=selected_processing_version,
+                    normalized_product_path=normalized_product_path,
+                ),
+            )
+
+        selected_mapping, mapping_content = self._select_mapping_candidate(
+            compatible_candidates,
+            mapping_version,
+        )
+
+        if selected_mapping is None or mapping_content is None:
+            raise MappingMissingError(
+                self._format_mapping_missing_error(
+                    product_type=product_type,
+                    processing_version=selected_processing_version,
+                    mapping_version=mapping_version,
+                    normalized_product_path=normalized_product_path,
+                ),
+            )
+
+        self._logger.debug(
+            f"Found {selected_mapping.path} for product {normalized_product_path}"
+            f" with processing_version={selected_mapping.processing_version} and mapping_version={selected_mapping.mapping_version}",
+        )
+
+        if normalized_product_path is not None:
+            mapping_content = self._apply_normalization_rules(
+                mapping_content,
+                normalized_product_path,
+            )
+        return mapping_content
+
+    def _load_candidates_for_product_type(
+        self,
+        product_type: str,
+    ) -> list[tuple[MapDescription, MappingContentType]]:
+        """Load all mapping candidates matching a product type."""
+        return [
+            (mapping_description, load_json_file(mapping_description.path))
+            for mapping_description in self._mapping_set
+            if mapping_description.product_type == product_type
+        ]
+
+    def _load_all_candidates(self) -> list[tuple[MapDescription, MappingContentType]]:
+        """Load all registered mapping candidates."""
+        return [
+            (mapping_description, load_json_file(mapping_description.path)) for mapping_description in self._mapping_set
+        ]
+
+    def _filter_compatible_candidates(
+        self,
+        candidates: list[tuple[MapDescription, MappingContentType]],
+        normalized_product_path: AnyPath | None,
+    ) -> list[tuple[MapDescription, MappingContentType]]:
+        """Filter candidates by product compatibility when a product path is provided."""
+        if normalized_product_path is None:
+            return candidates
+
+        return [
+            (mapping_description, mapping_content)
+            for mapping_description, mapping_content in candidates
+            if self._guess_compatible(mapping_content, normalized_product_path)
+        ]
+
+    @staticmethod
+    def _resolve_selected_processing_version(
+        candidates: list[tuple[MapDescription, MappingContentType]],
+        processing_version: str | None,
+    ) -> str:
+        """Return the requested produc
+        version or the latest available one."""
+        if processing_version is not None:
+            return processing_version
+
+        return max(
+            {mapping_description.processing_version for mapping_description, _ in candidates},
+            key=semver_key,
+        )
+
+    @staticmethod
+    def _filter_candidates_by_processing_version(
+        candidates: list[tuple[MapDescription, MappingContentType]],
+        processing_version: str,
+    ) -> list[tuple[MapDescription, MappingContentType]]:
+        """Keep only candidates matching the selected product version."""
+        return [
+            (mapping_description, mapping_content)
+            for mapping_description, mapping_content in candidates
+            if mapping_description.processing_version == processing_version
+        ]
+
+    @staticmethod
+    def _select_mapping_candidate(
+        candidates: list[tuple[MapDescription, MappingContentType]],
+        mapping_version: str | None,
+    ) -> tuple[MapDescription | None, MappingContentType | None]:
+        """Select a mapping candidate by explicit or latest mapping version."""
+        if mapping_version is not None:
+            matching_candidates = [
+                (mapping_description, mapping_content)
+                for mapping_description, mapping_content in candidates
+                if mapping_description.mapping_version == mapping_version
+            ]
+            if not matching_candidates:
+                return None, None
+            return matching_candidates[0]
+
+        return _select_latest_by_version(
+            candidates,
+            lambda item: item[0].mapping_version,
+        )
+
+    @staticmethod
+    def _format_mapping_missing_error(
+        product_type: str,
+        processing_version: str | None = None,
+        mapping_version: str | None = None,
+        normalized_product_path: AnyPath | None = None,
+    ) -> str:
+        """Build a consistent missing-mapping error message."""
+        qualifier = "compatible mapping" if normalized_product_path is not None else "mapping"
+        message = f"No {qualifier} found for product_type={product_type}"
+
+        if processing_version is not None:
+            message += f", processing_version={processing_version}"
+
+        if mapping_version is not None:
+            message += f", mapping_version={mapping_version}"
+
+        if normalized_product_path is not None:
+            if processing_version is None and mapping_version is None:
+                message += f" and product={normalized_product_path}"
+            else:
+                message += f" and product='{normalized_product_path}'."
+                return message
+
+        return message
+
+    @staticmethod
+    def _format_product_path_missing_error(
+        normalized_product_path: AnyPath,
+        processing_version: str | None = None,
+        mapping_version: str | None = None,
+    ) -> str:
+        """Build a missing-mapping error message for product-path lookup."""
+        if processing_version is None and mapping_version is None:
+            return f"No compatible mapping found for product '{normalized_product_path}'."
+
+        message = (
+            f"No compatible mapping found for product '{normalized_product_path}' "
+            f"with processing_version={processing_version}"
+        )
+        if mapping_version is not None:
+            message += f" and mapping_version={mapping_version}"
+        return f"{message}."

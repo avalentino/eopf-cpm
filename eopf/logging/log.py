@@ -302,7 +302,6 @@ class EOLogging:
         LoggingConfigurationFileTypeNotSupported
             When the logging file name does not have a .json extension
         """
-
         # if the configuration does not exists register it
         if cfg_name not in self._cfgs:
             if not isinstance(cfg_path, Path):

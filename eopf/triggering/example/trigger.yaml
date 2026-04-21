@@ -198,7 +198,7 @@ io:
       path: "./finals/minimal.zarr"
 # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
 dask_context: # Optional
-  # on of ClusterType
+  # one of ClusterType: local, gateway, address
   cluster_type: local
   # All these parameters will be directly given to the dask cluster constructor for example LocalCluster
   cluster_config:

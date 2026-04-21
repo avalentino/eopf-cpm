@@ -1,8 +1,10 @@
 {
-    "container_type_regex": "S3SLSLSTC",
+    "product_type": "S3SLSLSTC",
+    "processing_version": "1.0.1",
+    "model_version": "1.0.0",
     "sub_products": {
         "product": {
-            "product_type_regex": "S3SLSLST",
+            "product_type": "S3SLSLST",
             "variables": {
                 "/measurements/image/b01": {
                     "dtype": "int64",

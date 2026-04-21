@@ -73,10 +73,11 @@ Let's consider the following mapping file:
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE05_S03OLCLFR",
+        "processing_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE05_S3._OL_2_LFR.*SEN3|SAMPLE05_S03OLCLFR.*",
-            "product_type": "SAMPLE05_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE05_S3._OL_2_LFR.*SEN3|SAMPLE05_S03OLCLFR.*"
         },
         "data_mapping": [
             {
@@ -124,7 +125,7 @@ The new EOProduct is created:
     #add tutorial mapping files to mapping manager
     mp = Path("./docs/source/_data/mapping_tutorial/SAMPLE05_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mp)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE05_S3B_OL_2_LFR_VARIANT03.SEN3")
     eop = open_datatree(product_path, engine="safe", mapping_manager=mm)

@@ -8,7 +8,7 @@ from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import AccessorInitError, StoreOpenFailure
-from eopf.store.mapping_manager import EOPFAbstractMappingManager
+from eopf.store.mapping_manager import EOPFMappingManager
 
 
 class EOSafeReaderAccessorHandler:
@@ -152,7 +152,7 @@ class EODataTreeSafeInit(ABC):
         product_type: str,
         processing_version: str,
         mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
+        mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         """
@@ -206,7 +206,7 @@ class EODataTreeSafeFinalize(ABC):
         eop: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
+        mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         """

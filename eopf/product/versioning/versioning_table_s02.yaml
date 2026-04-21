@@ -1,0 +1,10 @@
+versioning_table:
+  S02MSIL0_: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02SADL0_: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02HKMRAW: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.4.3", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02MSIDCA: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.1.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02MSISCA: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.1.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02MSIL1A: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.1.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02MSIL1B: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.1.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02MSIL1C: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.1.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S02MSIL2A: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.1.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]

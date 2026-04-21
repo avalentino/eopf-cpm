@@ -48,9 +48,9 @@ Then it can be registered to the EOQCFactory with a meaningfully type name in th
         # docstr-coverage: inherited
         def _check(self, eoproduct: DataTree) -> EOQCPartialCheckResult:
 
-            # Do some stuff
+            # Do some thing
             result = True
-            message = "PASSED: successfully checked stuff"
+            message = "PASSED: successfully checked thing"
             return EOQCPartialCheckResult(status=result, message=message)
 
 
@@ -59,7 +59,7 @@ It can then be used in an inspection file:
 .. code-block:: json
 
     {
-            "identifier": "check_stuff",
+            "identifier": "check_thing",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Check that ...",

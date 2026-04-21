@@ -146,7 +146,10 @@ def tasktable_command(
 @trigger_cli.command(
     name="local",
     help=(
-        "Trigger a specific EOProcessingUnit locally from the given YAML data.\n\n"
+        "Run the payload on the current machine from the given YAML data.\n\n"
+        "This command only selects where triggering itself is executed.\n"
+        "It does not force local Dask resources: the payload dask_context still decides\n"
+        "whether the run uses local, gateway, or address-based Dask execution.\n\n"
         "If working dir is not provided, it is set to YAML_DATA_FILE.parent.\n"
         "Relative paths in the YAML file are resolved from that working directory."
     ),
@@ -160,7 +163,7 @@ def local_command(
     yaml_data_file: str,
     working_dir: str | None,
 ) -> None:
-    """Run the processing unit locally from a YAML file."""
+    """Run the payload on the current machine from a YAML file."""
     logger = EOLogging().get_logger("eopf.trigger.local")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"RUN with {yaml_data_file}")

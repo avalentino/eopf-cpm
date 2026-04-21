@@ -11,8 +11,8 @@ from xarray import DataTree
 from eopf import open_datatree, write_datatree
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
-
 # from eopf.exceptions import InvalidProductError
+from eopf.product import EOProduct
 # from eopf.product.eo_validation import ValidationMode
 from eopf.store.mapping_factory import EOPFMappingFactory
 from tests.it.utils import (
@@ -34,23 +34,23 @@ DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list()
 
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if (item.product_type.startswith("S01") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S02_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if (item.product_type.startswith("S02") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S03_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if (item.product_type.startswith("S03") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 
 SUPPORTED_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory().mapping_set
+    for item in EOPFMappingFactory()._mapping_set
     if item.path.name not in set(EXCEPTED_MAPPINGS)
 ]
 
@@ -62,8 +62,8 @@ for pdt in SUPPORTED_PRODUCT_TYPES:
 
 
 def check_tested_mapping(
-    product_type: str,
-    processing_version: str,
+        product_type: str,
+        processing_version: str,
 ) -> dict[str, Any] | None:
     """
     .
@@ -73,15 +73,15 @@ def check_tested_mapping(
     # Get the mapping content associated with product type and product version
     mapping_content = EOPFMappingFactory().get_mapping(
         product_type=product_type,
-        processing_version=processing_version,
+        legacy_processing_version=processing_version,
     )
     return mapping_content
 
 
 def find_test_products(
-    mapping_content: dict[str, Any],  # MappingContentType
-    test_products_list: list[AnyPath],
-    return_only_one: Optional[bool] = True,
+        mapping_content: dict[str, Any],  # MappingContentType
+        test_products_list: list[AnyPath],
+        return_only_one: Optional[bool] = True,
 ) -> Union[AnyPath, list[AnyPath]] | None:
     """
     .
@@ -89,12 +89,12 @@ def find_test_products(
     # Get a test product as per the provided mapping content
     if return_only_one:
         for test_product in test_products_list:
-            if EOPFMappingFactory().guess_can_read(mapping_content, test_product):
+            if EOPFMappingFactory()._guess_compatible(mapping_content, test_product):
                 return test_product  # Return the first product that matches the given mapping_content
     else:
         test_products: list[AnyPath] = list()
         for product in test_products_list:
-            if EOPFMappingFactory().guess_can_read(mapping_content, product):
+            if EOPFMappingFactory()._guess_compatible(mapping_content, product):
                 test_products.append(product)
         return test_products  # Return all products that matches the given mapping_content
 
@@ -169,7 +169,6 @@ def compare_conversion_performance(product_name: str, zarr_product: Path, conver
 
     # Check if product has a ref size
     if product_ref_dict is None:
-
         raise ValueError(
             "Missing product ref performances json (located here: eopf-cpm/tests/data/integration/"
             f"ref_performances.json). Add the following: {actual_perfs}",
@@ -179,8 +178,8 @@ def compare_conversion_performance(product_name: str, zarr_product: Path, conver
     # Check if new product size is less than 110% of original size
     if not zarr_size < ref_size * 1.1:
         raise ValueError(
-            f"File size changed too much. Previous file size was {ref_size/1e6} MB, new size "
-            f"is {zarr_size/1e6}MB. Full performances dictionnary is: {actual_perfs}.",
+            f"File size changed too much. Previous file size was {ref_size / 1e6} MB, new size "
+            f"is {zarr_size / 1e6}MB. Full performances dictionnary is: {actual_perfs}.",
         )
 
     ref_nb_files = product_ref_dict["nb_files"]

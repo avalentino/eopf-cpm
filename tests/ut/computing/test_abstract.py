@@ -14,7 +14,6 @@
 # limitations under the License.
 import copy
 import gc
-from pathlib import Path
 from time import sleep
 from typing import Any, Optional, Type, cast
 from unittest import mock
@@ -54,10 +53,10 @@ class TestAbstractProcessStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self,
-        *inputs: np.ndarray[Any, np.dtype[Any]],
-        dtype: DTypeLike = float,
-        **kwargs: Any,
+            self,
+            *inputs: np.ndarray[Any, np.dtype[Any]],
+            dtype: DTypeLike = float,
+            **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -65,9 +64,9 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: dict[str, DataTree],
-        **kwargs: Any,
+            self,
+            inputs: dict[str, DataTree],
+            **kwargs: Any,
     ) -> dict[str, DataTree]: ...
 
 
@@ -86,11 +85,11 @@ class TestAbstractProcessor(EOProcessingUnit):
 
     @eopf_breakpoint_decorator(identifier="test_abstract_processor")
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         shouldbehere = EOConfiguration()["shouldbehere"]
         if not shouldbehere:
@@ -106,7 +105,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         output_product.attrs["stac_discovery"]["properties"].update(
             {
                 "product:type": "FAKEONE",
-                "processing:version": "04.00",
+                "processing:version": "1.1.0",
                 "start_datetime": "2021-01-01T01:01:01",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
@@ -168,7 +167,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         multi1.attrs["stac_discovery"]["properties"].update(
             {
                 "product:type": "FAKEONE",
-                "processing:version": "04.00",
+                "processing:version": "1.1.0",
                 "start_datetime": "2021-01-01T01:01:02",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
@@ -218,7 +217,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         multi2.attrs["stac_discovery"]["properties"].update(
             {
                 "product:type": "FAKEONE",
-                "processing:version": "04.00",
+                "processing:version": "1.1.0",
                 "start_datetime": "2021-01-01T01:01:01",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
@@ -283,9 +282,9 @@ class TestAbstractProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -294,11 +293,11 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> dict[str, DataTree]:  # pragma: no cover
         # ------------------------------------------------------------
         # INPUT HANDLING
@@ -440,9 +439,9 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
@@ -471,11 +470,11 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         logger = EOLogging().get_logger("eopf.testsleeppro")
         logger.info("Start sleep")
@@ -486,9 +485,9 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
@@ -500,8 +499,8 @@ def test_abstract_sleep_processor(fake_quality_datatree):
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
 
     assert processing_unit.identifier == "identifier"
@@ -514,11 +513,11 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
 
     @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
     def run(
-        self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: dict[str, DataType],
+            adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> dict[str, DataTree]:  # pragma: no cover
         # ------------------------------------------------------------
         # CREATE PRODUCT AS A DATATREE
@@ -576,7 +575,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 "eopf:datatake_id": "350542",
                 "product:type": "FAKEONE",
                 "product:timeliness": "PT1H30M",
-                "processing:version": "1.1",
+                "processing:version": "1.1.1",
                 "processing:datetime": "2022-06-14T13:57:37Z",
                 "processing:facility": "ESA S3MPC",
                 "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -683,7 +682,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 "eopf:datatake_id": "350542",
                 "product:type": "FAKEONE",
                 "product:timeliness": "PT1H30M",
-                "processing:version": "1.1",
+                "processing:version": "1.1.0",
                 "processing:datetime": "2022-06-14T13:57:37Z",
                 "processing:facility": "ESA S3MPC",
                 "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -706,9 +705,9 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -720,8 +719,8 @@ def test_abstract_container_processor(fake_quality_datatree):
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
 
     assert processing_unit.identifier == "identifier"
@@ -733,9 +732,9 @@ class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self,
-        *inputs: np.ndarray[Any, np.dtype[Any]],
-        **kwargs: Any,
+            self,
+            *inputs: np.ndarray[Any, np.dtype[Any]],
+            **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -743,9 +742,9 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self,
-        *inputs: np.ndarray[Any, np.dtype[Any]],
-        **kwargs: Any,
+            self,
+            *inputs: np.ndarray[Any, np.dtype[Any]],
+            **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -753,11 +752,11 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
 
@@ -772,11 +771,11 @@ class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise CriticalException("test", exit_code=50)
 
@@ -880,7 +879,7 @@ def valide_output_expected_product(variable_paths):
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -943,35 +942,35 @@ def valide_output_expected_product(variable_paths):
     "dasks_arrays, processing_step_type, kwargs, expected_id",
     [
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractProcessStep,
-            {},
-            "identifier",
+                [da.asarray(np.array([1])) for _ in range(10)],
+                TestAbstractProcessStep,
+                {},
+                "identifier",
         ),
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractBlockProcessingStep,
-            {},
-            "identifier",
+                [da.asarray(np.array([1])) for _ in range(10)],
+                TestAbstractBlockProcessingStep,
+                {},
+                "identifier",
         ),
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractOverlapProcessingStep,
-            {},
-            "identifier",
+                [da.asarray(np.array([1])) for _ in range(10)],
+                TestAbstractOverlapProcessingStep,
+                {},
+                "identifier",
         ),
     ],
 )
 def test_abstract_processing_step(
-    dasks_arrays: da.Array,
-    processing_step_type: Type[EOProcessingStep],
-    kwargs,
-    expected_id,
+        dasks_arrays: da.Array,
+        processing_step_type: Type[EOProcessingStep],
+        kwargs,
+        expected_id,
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
-        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+            f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_apply:
         processing_step.apply(*dasks_arrays, **kwargs)
     mock_apply.assert_called_once_with(*dasks_arrays, **kwargs)
@@ -984,29 +983,29 @@ def test_abstract_processing_step(
     "dasks_arrays, processing_step_type, kwargs, expected_id",
     [
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractBlockProcessingStep,
-            {},
-            "identifier",
+                [da.asarray(np.array([1])) for _ in range(10)],
+                TestAbstractBlockProcessingStep,
+                {},
+                "identifier",
         ),
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractOverlapProcessingStep,
-            {},
-            "identifier",
+                [da.asarray(np.array([1])) for _ in range(10)],
+                TestAbstractOverlapProcessingStep,
+                {},
+                "identifier",
         ),
     ],
 )
 def test_maps_processing_step(
-    dasks_arrays: da.Array,
-    processing_step_type: Type[EOProcessingStep],
-    kwargs,
-    expected_id,
+        dasks_arrays: da.Array,
+        processing_step_type: Type[EOProcessingStep],
+        kwargs,
+        expected_id,
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
-        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+            f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
@@ -1026,37 +1025,37 @@ def test_maps_processing_step(
     " kwargs, processing_unit_type, expected_id",
     [
         (
-            {
-                "variables_paths": [
-                    "measurements/images/oa10_radiance",
-                    "measurements/images/oa4_radiance",
-                    "measurements/images/oa1_radiance",
-                    "measurements/images/oa2_reflectance",
-                    "condition/missing_value",
-                    "condition/radiometry/mm",
-                ],
-                "dest_path": "/measurements/variable",
-            },
-            TestAbstractProcessingUnit,
-            "identifier",
+                {
+                    "variables_paths": [
+                        "measurements/images/oa10_radiance",
+                        "measurements/images/oa4_radiance",
+                        "measurements/images/oa1_radiance",
+                        "measurements/images/oa2_reflectance",
+                        "condition/missing_value",
+                        "condition/radiometry/mm",
+                    ],
+                    "dest_path": "/measurements/variable",
+                },
+                TestAbstractProcessingUnit,
+                "identifier",
         ),
     ],
 )
 def test_abstract_processing_unit(
-    fake_quality_datatree,
-    kwargs,
-    processing_unit_type: Type[EOProcessingUnit],
-    expected_id,
+        fake_quality_datatree,
+        kwargs,
+        processing_unit_type: Type[EOProcessingUnit],
+        expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
     assert processing_unit.identifier == expected_id
     with mock.patch(
-        f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
+            f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
     ) as mock_run:
         processing_unit.run({"in": fake_quality_datatree}, **kwargs)
     mock_run.assert_called_once_with({"in": fake_quality_datatree}, **kwargs)
@@ -1071,36 +1070,36 @@ def test_abstract_processing_unit(
     "kwargs, processing_unit_type, expected_id",
     [
         (
-            {
-                "variables_paths": [
-                    "measurements/images/oa10_radiance",
-                    "measurements/images/oa4_radiance",
-                    "measurements/images/oa1_radiance",
-                    "measurements/images/oa2_reflectance",
-                    "condition/missing_value",
-                    "condition/radiometry/mm",
-                ],
-                "dest_path": "/measurements/variable",
-            },
-            TestAbstractProcessor,
-            "identifier",
+                {
+                    "variables_paths": [
+                        "measurements/images/oa10_radiance",
+                        "measurements/images/oa4_radiance",
+                        "measurements/images/oa1_radiance",
+                        "measurements/images/oa2_reflectance",
+                        "condition/missing_value",
+                        "condition/radiometry/mm",
+                    ],
+                    "dest_path": "/measurements/variable",
+                },
+                TestAbstractProcessor,
+                "identifier",
         ),
     ],
 )
 def test_abstract_processor(
-    fake_quality_datatree,
-    kwargs,
-    processing_unit_type: Type[EOProcessingUnit],
-    valide_output_expected_product,
-    expected_id,
+        fake_quality_datatree,
+        kwargs,
+        processing_unit_type: Type[EOProcessingUnit],
+        valide_output_expected_product,
+        expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
 
     assert processing_unit.identifier == expected_id
@@ -1141,17 +1140,17 @@ class TestHistoryProcessor(EOProcessingUnit):
         self._additional_history = {"eopf_asgard_version": "2.1.0"}
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         output: DataTree = copy.deepcopy(cast(DataTree, inputs["in"]))
         output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
-        output.attrs["stac_discovery"]["id"] = output.cpm.product_id
+        output.attrs["stac_discovery"]["id"] = output.cpm.product_id()
         output.cpm.product_type = "L2FAKEY"
-        output.name = output.cpm.product_id
+        output.name = output.cpm.product_id()
         return {"out": output}
 
 
@@ -1160,15 +1159,15 @@ class TestHistoryProcessor(EOProcessingUnit):
     "kwargs, processing_unit_type",
     [
         (
-            {"band": "b10"},
-            TestHistoryProcessor,
+                {"band": "b10"},
+                TestHistoryProcessor,
         ),
     ],
 )
 def test_processor_history(
-    fake_quality_datatree,
-    kwargs,
-    processing_unit_type: Type[EOProcessingUnit],
+        fake_quality_datatree,
+        kwargs,
+        processing_unit_type: Type[EOProcessingUnit],
 ):
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
@@ -1222,10 +1221,10 @@ def test_adf_construct_from_str():
     ids=["real_file", "fake_file", "real_dir"],
 )
 def test_adf_file_exists_s3(
-    raw_url: str,
-    result: bool,
-    s3_test_data: tuple[str | None, str],
-    s3_config_real: dict[str, object],
+        raw_url: str,
+        result: bool,
+        s3_test_data: tuple[str | None, str],
+        s3_config_real: dict[str, object],
 ) -> None:
     protocol, base_path = s3_test_data
     if protocol is None:

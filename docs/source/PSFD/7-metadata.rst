@@ -277,6 +277,7 @@ Table 7‑1-1-2: STAC properties and EOPF extension
      - Optional
 
 
+
 A **datetime** field is required to be present by STAC specification. As for
 satellite data, a single time stamp is not sufficient to describe the
 acquisition process, so this field is required to be set to the middle
@@ -347,7 +348,7 @@ and the specific PFSD of each product type. A table linking all versions for all
 is provided and maintained in the first chapter of this document (the common PFSD).
 Here is a short dummy example:
 
-Table 7‑1-1-4: Example Table of Version Correspondence for Product Type S02MSIL2A:
+Table 7‑1-1-4: Dummy example Table of Version Correspondence for Product Type S02MSIL2A:
 
 .. list-table:: Table Example
    :widths: 10 10 10 10
@@ -374,10 +375,12 @@ This information is provided in processing:software; a dummy example is provided
 
     {
        "processing:software": {
-         "sentinel-1 level-1": "2.0.1",
+         "EOPF sentinel-1 level-1": "2.0.1",
          "EOPF CPM": "3.0.0",
          "EOPF SLC mapping model": "1.0.0",
-         "EOPF GRD mapping model": "1.0.0"
+         "EOPF GRD mapping model": "1.0.0",
+         "EOPF PDFS common specification": "3.0.0",
+         "EOPF PDFS S1 L1 specification": "1.0.0"
        }
     }
 

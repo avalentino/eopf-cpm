@@ -1302,7 +1302,7 @@ class EOProcessorWorkFlow:
         writer_extension = EOWriterRegistry.get_by_name(engine).get_default_extension()
 
         if EOConfiguration().triggering__use_default_filename:
-            product_name = eo_product.cpm.product_id
+            product_name = eo_product.cpm.product_id()
         else:
             product_name = eo_product.name if eo_product.name is not None else ""
 

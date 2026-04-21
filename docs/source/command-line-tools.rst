@@ -212,7 +212,7 @@ trigger
 
     Commands:
         kafka      Trigger a specific EOProcessingUnit on the target kafka...
-        local      Trigger a specific EOProcessingUnit locally from the given...
+        local      Run the payload on the current machine from the given...
         request    Trigger a specific EOProcessingUnit on the target web server...
         tasktable  Request the tasktable description from module_name/pu_name
 
@@ -220,7 +220,11 @@ trigger
 
     Usage: eopf trigger local [OPTIONS] YAML_DATA_FILE
 
-    Trigger a specific EOProcessingUnit locally from the given json data
+    Run the payload on the current machine from the given YAML data
+
+    This command only selects where triggering itself is executed.
+    It does not force local Dask resources: the payload dask_context still decides
+    whether the run uses local, gateway, or address-based Dask execution.
 
     If working dir is not provided the working directory will be set to the YAML_DATA_FILE.parent.
     Thus all relative path in the YAML_DATA_FILE will be resolved using the working dir.

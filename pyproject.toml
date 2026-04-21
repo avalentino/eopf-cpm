@@ -32,7 +32,6 @@ dependencies = [
     "dask[array] >=2024",
     "dask_image >=2024",
     "distributed >=2024",
-    "dask-expr >= 2.0.0",
     "xarray >=2024",
     "netcdf4 >=1", # huge issue starting with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
     "numpy >=2",
@@ -79,7 +78,6 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-jobqueue >=0",
     "dask-gateway >=2024",
     "eopf[visualize]", # neede to have performance report and dashboard on gateway run
 ]

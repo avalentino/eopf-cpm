@@ -34,10 +34,14 @@ in the EOQC processor, in addition to the generic QC part. So the EOQC module is
 EOQC design
 ===========
 
-**eopf.qualitycontrol** provides a generic EOPF QC processor (EOQC) that allows applying
-series of quality control checks on the processor’s output products.
-The objective of the eopf.qualitycontrol module is to perform systematic quality control inspection
-of the EOProducts received as input, providing an EOPF QC report as output.
+**eopf.qualitycontrol** provides a generic QC processor that applies
+quality control checks to processor outputs.
+
+In CPM V3:
+
+- the inspected object is a ``DataTree``
+- QC results can be stored in the root ``quality`` node attributes
+- a JSON report can also be written separately
 
 The eopf.qualitycontrol component is designed to be used in the following modes:
 
@@ -47,15 +51,16 @@ just before the final output product generation.
 
 It performs a series of automated checks which result in passed/failed criteria.
 The checks results are gathered in a QC report, which is the main output of the eopf.qualitycontrol module.
-The QC report is a part of the EOProduct by default for the zarr format.
-However, this feature is configurable and it may also be provided as a standalone json report.
+By default, the QC report can be attached to the product in the
+``quality`` branch for Zarr outputs. This behavior is configurable, and
+the report can also be written as a standalone JSON file.
 The eopf.qualitycontrol module comes with common quality checks for all product types.
 
 This EOQC processor is adapted to nominal Sentinel EOProduct types in priority.
 For on-demand EOProduct generated with a non-nominal workflow,
 a specific json configuration or inspection file can be created by the user for QC purpose.
 
-The command is “eopf qualitycontrol check product_path”
+The command is ``eopf qualitycontrol check product_path``
 
         "Args:"
         " product_path = Path and file name of the zarr eoproduct"
@@ -69,12 +74,13 @@ The thresholds and formulas are provided in the inspection file (*_inspections.j
 in the configuration folder. By default, there is a search to find matching check list and
 inspection parameters with the product type.
 
-The harmonized EOProduct data structure and format are cloud optimized and improves the user experience
-and reduces the entry barrier to the Copernicus data usage. With the EOProduct Python module,
-the end user is able to easily load a selected part of a desired Sentinel product.
+The harmonized DataTree structure is cloud-oriented and lets users load
+only the part of a product they need.
 
-The harmonized EOProduct data structure is made of 3 groups: measurements, conditions and quality.
-The QC report can be an annexed json report or the QC results can be added in the quality group or both.
+The harmonized DataTree structure is made of 3 top-level branches:
+``measurements``, ``conditions`` and ``quality``.
+The QC report can be an annexed JSON report or the QC results can be
+added in the ``quality`` branch or both.
 This option is chosen in the triggering configuration.
 
 With the option of the annexed QC report, the report filename can be specified
@@ -82,7 +88,7 @@ or the default name “QC_report_{eoproduct_name}.json” is used by default.
 
 The QC is performed optionally at the end of the workflow once the output product is ready.
 
-In the nominal production, the QC is mandatory for any released EOProduct.
+In nominal production, QC is mandatory for any released product.
 
 QC_config json file is versioned, and QC_report indicates the QC_config file name and version.
 
@@ -90,8 +96,9 @@ The EOQC does not control the coherence of a specific processing unit results.
 This is managed by the data processor itself to decide to exit in error
 in case important problem or bad value occurs.
 
-EOQC Processor takes a single EOProduct and generates a single quality report as per the legacy.
-EOQC does not take container of several EOProducts in input, this should be managed at higher level if needed.
+EOQCProcessor takes a single DataTree product and generates a single
+quality report. Containers holding multiple products must be handled at
+a higher orchestration level.
 
 EOQC Processor takes
 
@@ -272,6 +279,7 @@ Usage
 
     product = init_datatree("test")
     product.cpm.product_type = "DUMMY_PRODUCT_TYPE"
+    product.cpm.processing_version = "1.0.0"
     product.attrs["stac_discovery"]["properties"].update(
         {
             "start_datetime": "2022-06-14T13:00:43.45Z",
@@ -298,11 +306,12 @@ The checklist :
 
     {
     "identifier": "DUMMY",
-    "version": "01.00.00",
+    "version": "1.0.0",
     "product_type": "DUMMY_PRODUCT_TYPE",
-    "inspection_list": [
-        "always_true"
-    ]
+    "processing_version": "1.0.0",
+    "inspection_list": {
+        "always_true" : "0.0.1"
+    }
     }
 
 The inspection definition :
@@ -332,12 +341,15 @@ The inspection definition :
 .. jupyter-execute::
 
     import json
-    my_checklist_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_checklist.json'))
-    with open(my_checklist_file,"w") as f:
-        json.dump({"identifier": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
-                "inspection_list": ["check_datatake_type","always_true"]},f)
+    from pathlib import Path
 
-    my_inspection_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_inspections.json'))
+    my_checklist_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'checklists','my_checklist.json'))
+    Path(os.path.join(os.getcwd(), 'docs', 'build', 'checklists')).mkdir(exist_ok=True)
+    with open(my_checklist_file,"w") as f:
+        json.dump({"identifier": "MY_CHECKLIST","version": "1.4.0", "product_type": "MY_PRODUCT_TYPE","processing_version": "1.1.0",
+                "inspection_list": {"check_datatake_type":"0.0.1","always_true":"0.0.1"}},f)
+
+    my_inspection_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'checklists','my_inspections.json'))
     with open(my_inspection_file,"w") as f:
         json.dump({"quality_inspections": [
             {
@@ -366,11 +378,12 @@ The inspection definition :
         }
         ]},f)
 
-    eoqc_proc: EOQCProcessor = EOQCProcessor(config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))],
+    eoqc_proc: EOQCProcessor = EOQCProcessor(config_folders=[osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','checklists'))],
                 report_folder=DIR_TO_WRITE_YOUR_REPORT)
 
     product = init_datatree("test")
     product.cpm.product_type = "MY_PRODUCT_TYPE"
+    product.cpm.processing_version = "1.1.0"
     product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
     product.attrs["stac_discovery"]["properties"].update(
         {

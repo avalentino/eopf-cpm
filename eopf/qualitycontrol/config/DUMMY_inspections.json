@@ -2,7 +2,7 @@
     "quality_inspections": [
         {
             "identifier": "always_true",
-            "version": "0.0.1",
+            "version": "1.0.0",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
             "description": "Fake inspection always returning True",

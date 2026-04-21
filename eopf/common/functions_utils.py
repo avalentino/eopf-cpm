@@ -50,8 +50,31 @@ from typing import (
 )
 
 import cloudpickle
+from packaging.version import Version
 
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
+
+_SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\."
+    r"(0|[1-9]\d*)\."
+    r"(0|[1-9]\d*)"
+    r"(?:-("
+    r"(?:0|[1-9]\d*|[0-9A-Za-z-]+)"
+    r"(?:\.(?:0|[1-9]\d*|[0-9A-Za-z-]+))*"
+    r"))?"
+    r"(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$",
+)
+
+
+def validate_semver(value: str, field_name: str = "version") -> None:
+    if not _SEMVER_RE.match(value):
+        raise ValueError(
+            f"{field_name}='{value}' is not a valid semantic version (expected MAJOR.MINOR.PATCH(pre-release-tag)  )",
+        )
+
+
+def semver_key(version: str) -> Version:
+    return Version(version)
 
 
 def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:

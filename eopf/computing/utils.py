@@ -30,7 +30,7 @@ from xarray import DataTree
 
 from eopf.computing import DataType, MappingAuxiliary, MappingDataType, eopf_breakpoint_decorator
 from eopf.computing.abstract import EOProcessingUnit
-from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
+from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
 
 
 class EOExtractRoiUnit(EOProcessingUnit):

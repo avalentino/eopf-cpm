@@ -37,21 +37,18 @@ Before anything let's setup the various cpm :
 Create your first product
 -------------------------
 
-- As a first step, let's create a new product :
+- As a first step, let's create a new product using the simplest V3 path:
 
   .. jupyter-execute::
 
-    # The first thing to do is to import the EOProduct module from eopf.product
-    from eopf.product import *
+    from eopf.product.conveniences import init_datatree
     import numpy as np
     from eopf.common.constants import EOPRODUCT_CATEGORY,EOCONTAINER_CATEGORY
     from xarray import DataTree, Dataset, DataArray
 
-    # Create an EOProduct and give it a name
+    # Create a valid product root and give it a name
     name = "eoproduct"
-    new_eoproduct = DataTree(name = "start_name")
-    # Change the name of the product
-    new_eoproduct.name = name
+    new_eoproduct = init_datatree(name)
 
 
 - Now that your product is created, you can add some groups (xarray DataTree),
@@ -74,6 +71,7 @@ Create your first product
      new_eoproduct.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "1.0.0",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
@@ -81,19 +79,29 @@ Create your first product
                     "product:timeline": "NR",
                 },
             }
-     new_eoproduct.cpm.product_kind = EOPRODUCT_CATEGORY
+     new_eoproduct.cpm.declare_as_product()
+     # Add your processor to the list of software entry
+     new_eoproduct.cpm.add_processing_software_entry("MyProcessor","1.0.0")
 
      # Check if your new product is valid (it should be the case if it contains
      # mandatory groups)
      new_eoproduct.cpm.is_valid()
 
-- To be valid, your product should at least contain groups ``measurements``. You can also directly automatically create a valid
-  product using the :py:meth:`~eopf.product.conveniences.init_datatree`:
+- ``init_datatree`` is the recommended entry point for beginners because
+  it creates the mandatory EOProduct root structure for you. At the
+  moment this means ensuring the ``measurements`` node exists. If you
+  need lower level control, you can still build a ``DataTree`` manually
+  and then declare it explicitly as product or container:
 
   .. jupyter-execute::
 
      from eopf.product.conveniences import init_datatree
      valid_product: DataTree = init_datatree("product_test")
+
+  .. jupyter-execute::
+
+     manual_product = DataTree(name="manual_product")
+     manual_product.cpm.declare_as_product()
 
 - You can now access and navigate in the structure of your entire product:
 
@@ -145,7 +153,7 @@ Apply simple computations on your product variables
 Write your new product on disk (zarr format)
 --------------------------------------------
 
-- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.writer_dispatcher.write_datatree`
+- To write your new product in ``zarr`` format on disk, call :py:func:`~eopf.store.writer_dispatcher.write_datatree`
   the path where you want to create your product and the writing mode (from :py:class:`~eopf.common.constants.OpeningMode` that is just a literal enum for standard `w` etc).
   Use the following snippet to write your product:
 
@@ -154,7 +162,7 @@ Write your new product on disk (zarr format)
     import os
     import os.path as osp
 
-    # The first thing to do is importing the desired Store
+    # Import the high-level writer
     from eopf.store.writer_dispatcher import write_datatree
     from pathlib import Path
     import json
@@ -166,16 +174,14 @@ Write your new product on disk (zarr format)
     # It will be automatically deleted at the end of execution
     DIR_TO_WRITE_YOUR_PRODUCT = EOTemporaryFolder().get()
     FILE_TO_WRITE_YOUR_PRODUCT = DIR_TO_WRITE_YOUR_PRODUCT / "new_zarr_product.zarr"
-    # write an EOProduct in zarr format
-    # Edit url with an existing path to make it work
-    # Edit the opening mode
+    # Write a DataTree in Zarr format
     # AnyPath can't be passed to datatree functions due to xarray incompatibility
     url, params = FILE_TO_WRITE_YOUR_PRODUCT.get_url_and_params()
     # You can either call write_datatree
     # write_datatree(new_eoproduct, url)
-    # Or directly to
+    # Or call the accessor helper directly
     new_eoproduct.cpm.to_zarr(url)
-    # Or even use direcly Xarray to_zarr, but you loose the CPM default settings
+    # Or use Xarray directly, but you lose CPM defaults
     # new_eoproduct.to_zarr(url)
 
 
@@ -208,9 +214,10 @@ Write your new product on disk (zarr format)
 Open an existing product
 -------------------------
 
-- Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product)
-  and open_datatree will automatically choose the correct reader. You can still specify the `engine` parameter
-  to dictate the reader to use
+- Let's now open the ``zarr`` product you have just written. In V3,
+  ``open_datatree`` is the public entry point and will automatically
+  resolve the right reader in most cases. You can still force an
+  ``engine`` when needed.
 
   .. jupyter-execute::
 
@@ -237,7 +244,8 @@ Update/Append to an existing zarr product
 Open a legacy product
 ------------------------
 
-- To open a legacy product just use open_datatree, it will detect a SAFE product and open it.
+- To open a legacy product, use ``open_datatree``. It will detect a SAFE
+  product and select the matching reader.
   See :ref:`supported_formats` for the list of supported formats :
 
   .. jupyter-execute::
@@ -285,7 +293,7 @@ Write your new product as a container
 
      # Edit the following path
     DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
-    # write an EOProduct in zarr format
+    # write a DataTree container in zarr format
     # Edit url with an existing path to make it work
     # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
     write_datatree(new_eocontainer,os.path.join(DIR_TO_WRITE_YOUR_PRODUCT,'new_zarr_container.zarr'))
@@ -294,9 +302,9 @@ Write your new product as a container
 Open an existing container
 --------------------------
 
-- Let's now open the ``zarr`` container you have just written. Specify the right url (path to your product) and the right store to use
-  (here EODataTreeStore). For products in the container you can either open the container and explore the containing products or open directly
-  an EOProduct within the container.
+- Let's now open the ``zarr`` container you have just written. In V3
+  you still use ``open_datatree`` for both whole containers and nested
+  products inside them.
 
   .. jupyter-execute::
 

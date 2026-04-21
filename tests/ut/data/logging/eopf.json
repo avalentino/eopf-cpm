@@ -3,7 +3,7 @@
     "loggers": {
         "eopf": {
             "level": "DEBUG",
-            "propagate": 0
+            "propagate": 1
         }
     }
 }

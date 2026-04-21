@@ -19,7 +19,6 @@ Dask context manager implementation
 
 """
 
-import importlib
 import math
 import warnings
 from importlib.util import find_spec
@@ -60,22 +59,12 @@ class DaskContext:
 
             * **None**: don't create a new cluster, just connect to one
             * **local**: configure a :py:class:`~dask.distributed.LocalCluster`
-            * **ssh**: configure a :py:func:`~dask.distributed.SSHCluster`
-            * **kubernetes**: configure a :py:class:`~dask_kubernetes.KubeCluster`
-            * **pbs**: configure a :py:class:`~dask_jobqueue.PBSCluster`
-            * **sge**: configure a :py:class:`~dask_jobqueue.SGECluster`
-            * **lsf**: configure a :py:class:`~dask_jobqueue.LSFCluster`
-            * **slurm**: configure a :py:class:`~dask_jobqueue.SLURMCluster`
-            * **slurm**: configure a :py:class:`~dask_jobqueue.SLURMCluster`
-            * **yarn**: configure a :py:class:`~dask_yarn.YarnCluster`
             * **gateway**: configure a :py:class:`~dask_gateway.GatewayCluster`
             * **address**: to pass simple cluster address in the addr parameter
-            * **custom**: to use Custom cluster class specified by following element in **cluster_config** element.
-
-                - **module**: python path to module containing custom cluster
-                - **cluster**: cluster class name
     address: str
-        only for **str** cluster_type, specified cluster address to join.
+        deprecated shortcut for the scheduler address. Prefer
+        ``cluster_type=ClusterType.ADDRESS`` with the address in
+        ``client_config``.
     cluster_config: dict
         key value pairs of parameters to give to the cluster constructor
     client_config: dict
@@ -137,16 +126,8 @@ class DaskContext:
 
         setup_dict: dict[ClusterType | None, Callable[[], None]] = {
             ClusterType.LOCAL: self._setup_local_cluster,
-            ClusterType.SSH: self._setup_ssh_cluster,
-            ClusterType.KUBERNETES: self._setup_kubernetes_cluster,
-            ClusterType.PBS: self._setup_pbs_cluster,
-            ClusterType.SGE: self._setup_sge_cluster,
-            ClusterType.LSF: self._setup_lsf_cluster,
-            ClusterType.SLURM: self._setup_slurm_cluster,
-            ClusterType.YARN: self._setup_yarn_cluster,
             ClusterType.GATEWAY: self._setup_gateway_cluster,
             ClusterType.ADDRESS: self._setup_address_cluster,
-            ClusterType.CUSTOM: self._setup_custom_cluster,
             None: self._setup_none_cluster,
         }
 
@@ -207,62 +188,6 @@ class DaskContext:
                 "address parameter or in client config is mandatory for STR cluster connexion",
             )
 
-    def _setup_yarn_cluster(self) -> None:
-        try:
-            from dask_yarn import YarnCluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = YarnCluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask_yarn should be installed.") from exc
-
-    def _setup_slurm_cluster(self) -> None:
-        try:
-            from dask_jobqueue import SLURMCluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = SLURMCluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
-
-    def _setup_lsf_cluster(self) -> None:
-        try:
-            from dask_jobqueue import LSFCluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = LSFCluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
-
-    def _setup_sge_cluster(self) -> None:
-        try:
-            from dask_jobqueue import SGECluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = SGECluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
-
-    def _setup_pbs_cluster(self) -> None:
-        try:
-            from dask_jobqueue import PBSCluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = PBSCluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
-
-    def _setup_kubernetes_cluster(self) -> None:
-        try:
-            from dask_kubernetes import KubeCluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = KubeCluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask_kubernetes should be installed.") from exc
-
-    def _setup_ssh_cluster(self) -> None:
-        try:
-            from dask.distributed import SSHCluster  # pylint: disable=import-outside-toplevel
-
-            self._cluster = SSHCluster(**self._cluster_config)
-        except ModuleNotFoundError as exc:
-            raise PackageNotFoundError("Package dask distributed ssh should be installed.") from exc
-
     def _setup_local_cluster(self) -> None:
         """
         Starts a local cluster. Options from dask documentation
@@ -304,20 +229,6 @@ class DaskContext:
             # Minimum one worker
             n_workers = max(n_workers, 1)
             self._cluster_config["n_workers"] = n_workers
-
-    def _setup_custom_cluster(self) -> None:
-        module_name: str = "NotFound"
-        try:
-            module_name = self._cluster_config.pop("module")
-            cluster_class_name = self._cluster_config.pop("cluster")
-            cluster = getattr(importlib.import_module(module_name), cluster_class_name)(
-                **self._cluster_config,
-            )
-            self._cluster = cluster
-        except ModuleNotFoundError as exc:
-            raise ModuleNotFoundError(
-                f"Module {module_name} not found, corresponding package should be installed",
-            ) from exc
 
     def _setup_gateway_cluster(self) -> None:
         try:

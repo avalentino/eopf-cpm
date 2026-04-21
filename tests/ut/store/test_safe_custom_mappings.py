@@ -21,6 +21,7 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader import EODataTreeSafeReader
 
+
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
 # python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping -k "S2 and zarr"
@@ -29,22 +30,22 @@ from eopf.store.safe_reader import EODataTreeSafeReader
 
 @pytest.fixture
 def custom_safe_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "simple_mapping_file.json")
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "simple_mapping_file_v1.0.0.json")
 
 
 @pytest.fixture
 def custom_safe_container_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "simple_mapping_container_file.json")
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "simple_mapping_container_file_v1.0.0.json")
 
 
 @pytest.fixture
 def from_legacy_attr_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "from_legacy_attr.json")
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "from_legacy_attr_v1.0.0.json")
 
 
 @pytest.fixture
 def custom_transformer_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "transformer_test_mapping_file.json")
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "custom_mappings", "transformer_test_mapping_file_v1.0.0.json")
 
 
 @pytest.fixture

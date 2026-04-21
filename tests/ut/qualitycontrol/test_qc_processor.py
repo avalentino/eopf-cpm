@@ -20,7 +20,6 @@ from xarray import DataTree
 
 from eopf import EOConfiguration
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath
 from eopf.exceptions import EOQCConfigMissing, InvalidProductError
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
@@ -57,6 +56,7 @@ def test_EOQCProcessor_noproducttype(eoqcProcessorFakeConfig):
 def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
     product = DataTree(name="my_product")
     product.cpm.product_type = "machinbidule"
+    product.cpm.processing_version = "1.0.0"
     with pytest.raises(EOQCConfigMissing):
         eoqcProcessorFakeConfig.check(product)
 
@@ -64,7 +64,7 @@ def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
 @pytest.mark.unit
 def test_EOQCProcessor_with_replaced(
     fake_quality_repla_product,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     qc_processor = EOQCProcessor(
         config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol")],
@@ -77,7 +77,7 @@ def test_EOQCProcessor_with_replaced(
 @pytest.mark.unit
 def test_EOQCProcessor_with_replaced_error(
     fake_quality_repla_product,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     with pytest.raises(KeyError):
         qc_rocessor = EOQCProcessor(
@@ -90,7 +90,7 @@ def test_EOQCProcessor_with_replaced_error(
 @pytest.mark.unit
 def test_EOQCProcessor_check(
     fake_quality_datatree,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
     OUTPUT_DIR,
 ):
     report_folder = Path(os.path.join(OUTPUT_DIR, "reports"))
@@ -111,7 +111,8 @@ def test_EOQCProcessor_check(
         "qc": {
             "product_name": "test",
             "product_type": "FAKEONE",
-            "qc_config_version": "01.00.00",
+            "processing_version": "1.1.0",
+            "qc_config_version": "1.0.0",
             "qc_config_identifier": "FAKEY",
             "inspection_date": "UTC=2024-12-10T23:17:14",
             "global_status": "PASSED",
@@ -154,7 +155,7 @@ def test_EOQCProcessor_check(
 def test_EOQCProcessor_template_check(
     fake_template_product,
     OUTPUT_DIR,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     EOConfiguration().qualitycontrol__folder = Path(EOPF_CPM_PATH) / "qualitycontrol/config/"
     print(EOConfiguration().qualitycontrol__folder)
@@ -177,7 +178,8 @@ def test_EOQCProcessor_template_check(
         "qc": {
             "product_name": "test",
             "product_type": "TEMPLATE_PRODUCT_TYPE",
-            "qc_config_version": "01.00.00",
+            "processing_version": "1.1.0",
+            "qc_config_version": "1.0.0",
             "qc_config_identifier": "TEMPLATE",
             "inspection_date": "UTC=2024-12-10T23:17:14",
             "global_status": "PASSED",
@@ -196,7 +198,7 @@ def test_EOQCProcessor_template_check(
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (2032) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (2034) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "identifier": "validate_product",
@@ -208,7 +210,7 @@ def test_EOQCProcessor_template_check(
                 },
                 "absolute_orbit": {
                     "identifier": "absolute_orbit",
-                    "version": "0.0.1",
+                    "version": "1.0.0",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that absolute orbit number is between value",
                     "status": True,
@@ -216,7 +218,7 @@ def test_EOQCProcessor_template_check(
                 },
                 "relative_orbit": {
                     "identifier": "relative_orbit",
-                    "version": "0.0.1",
+                    "version": "1.0.0",
                     "thematic": "GENERAL_QUALITY",
                     "description": "validate that relative orbit number is between value",
                     "status": True,
@@ -245,7 +247,7 @@ def test_EOQCProcessor_template_check(
 def test_EOQCProcessor_container_check(
     fake_quality_container,
     OUTPUT_DIR,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     EOConfiguration().qualitycontrol__folder = os.path.join(
         EMBEDED_TEST_DATA_FOLDER_UNIT,
@@ -258,7 +260,7 @@ def test_EOQCProcessor_container_check(
     assert qc_processor is not None
     print(fake_quality_container)
     res_product = qc_processor.check(fake_quality_container)
-    EOConfiguration().qualitycontrol__folder = AnyPath(EOPF_CPM_PATH) / "qualitycontrol/config/"
+    EOConfiguration().qualitycontrol__folder = EOPF_CPM_PATH / "qualitycontrol/config/"
     assert res_product is not None
     # Should have container, subcontainer and the product report
     print(report_folder)

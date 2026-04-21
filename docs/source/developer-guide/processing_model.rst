@@ -57,6 +57,7 @@ You define a **contract** (``EOProcessingModel``) in a Json file or in the Proce
 ensures everything matches it before execution.
 
 
+
 Defining a Model Manually
 ----------------------------
 
@@ -72,6 +73,16 @@ Defining a Model Manually
            )
        },
    )
+
+
+``DataTypeModel.spec`` contains the model used to validate the corresponding
+data object. For product-like data, this specification is either an
+:class:`eopf.product.datatree_product_validation.EOProductModel` or an
+:class:`eopf.product.datatree_container_validation.EOContainerModel`, depending on whether the
+declared input/output is a product or a container.
+
+See also the product and container model definitions in the
+:ref:`product_validation` guide.
 
 
 Generating Models Automatically

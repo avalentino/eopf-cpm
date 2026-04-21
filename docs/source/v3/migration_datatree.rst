@@ -313,13 +313,13 @@ from:
 
 -  ``product_type``
 -  DataTree attributes
--  Optional ``mission_specific`` information
+-  Optional ``mission_specific`` information provided in the call product_id(mission_specific="MCI")
 
 Access:
 
 .. code:: python
 
-   tree.cpm.product_id
+   tree.cpm.product_id()
 
 Behavioral notes:
 
@@ -370,11 +370,20 @@ Processor Entry Point (``EOProcessingUnit.run``)
    class MyPU(EOProcessingUnit):
        def run(self, inputs, adfs=None, mode=None, **kwargs):
            tree = inputs["l1"]
-           tree.cpm.add_history("processing applied")
+           tree.cpm.add_processing_event(
+               level="L2",
+               entry={"time": "2026-01-01T00:00:00Z", "message": "processing applied"},
+           )
            return {"l2": tree}
 
 The processor contract is unchanged, but the values in ``inputs`` and
 outputs are now ``DataTree`` objects.
+
+For a quick migration:
+
+- replace direct EOProduct history helpers with ``tree.cpm`` methods
+- use ``add_processing_event(...)`` when you want a structured history entry
+- use direct ``tree.attrs`` updates only for advanced low-level cases
 
 --------------
 
@@ -467,7 +476,7 @@ variables using the conventional attribute ``attrs["short_name"]``:
 
 .. code:: python
 
-   tree.cpm.dump_short_names_to_variables()
+   tree.cpm.write_short_names_to_variables()
 
 Rebuild short-names from an existing DataTree
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -478,7 +487,7 @@ tree:
 
 .. code:: python
 
-   tree.cpm.update_short_names_from_tree()
+   tree.cpm.rebuild_short_names_from_tree()
 
 Interaction with discovery metadata (assets)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

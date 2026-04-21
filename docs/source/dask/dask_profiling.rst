@@ -189,6 +189,10 @@ Example:
 - use it to compare two chunking strategies or two implementations of the
   same algorithm
 
+If you do not need direct programmatic access to ``MemorySampler``,
+``DaskContext`` can also manage it for you and export the samples to CSV
+through ``memory_sampler_file`` and ``memory_sampler_config``.
+
 
 Other useful distributed diagnostics
 ++++++++++++++++++++++++++++++++++++

@@ -22,7 +22,7 @@ Dask computation tools
 import gc
 import time
 from asyncio import CancelledError
-from typing import Any, Optional, Callable
+from typing import Any, Callable, Optional
 
 import dask
 from dask.array import Array
@@ -32,13 +32,6 @@ from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
 from eopf.logging.log import EOLogging
-
-EOConfiguration().register_requested_parameter(
-    "dask_utils__compute__step",
-    9999,
-    True,
-    description="Number of dask future computed simultaneously in dask_utils",
-)
 
 EOConfiguration().register_requested_parameter(
     "dask_utils__timeout",

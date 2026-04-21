@@ -36,6 +36,18 @@ The Dask context is split into the following parts:
   and client are created
 - ``performance_report_file``: CPM convenience to activate a Dask
   performance report
+- ``memory_sampler_file``: CPM convenience to export distributed memory
+  samples to a CSV file
+- ``memory_sampler_config``: parameters forwarded to
+  ``distributed.diagnostics.memory_sampler.MemorySampler.sample(...)``.
+  For multiple measures you can set ``measures`` and CPM will write one
+  CSV file per measure with the pattern "{self._memory_sampler_file.stem}_{measure}{self._memory_sampler_file.suffix}".
+  If not provided default Dask sampler will be used.
+- ``forward_worker_logger``: CPM convenience to call
+  ``Client.forward_logging(...)`` for this logger after the Dask client
+  starts
+- ``forward_worker_logger_level``: logging level passed to
+  ``Client.forward_logging(...)``
 
 As a rule of thumb:
 
@@ -54,6 +66,11 @@ Top level of the Dask context:
 - ``cluster_type``: cluster backend to use
 - ``dask_config``: applied with ``dask.config.set(...)``
 - ``performance_report_file``: output path for a Dask performance report
+- ``memory_sampler_file``: output path for sampled cluster memory CSV
+- ``forward_worker_logger``: logger name to forward from distributed
+  workers to the local process
+- ``forward_worker_logger_level``: logging level used when forwarding
+  worker logs
 
 Additional CPM keys in ``cluster_config``:
 
@@ -84,10 +101,13 @@ The most common ones are:
 - ``local``: start a local distributed cluster
 - ``gateway``: create or reuse a Dask Gateway cluster
 - ``address``: connect a client to an existing scheduler address
+- ``disabled``: do not create a distributed cluster or client, but let you set the dask_config
 
 These are now the only supported CPM Dask context backends. CPM no
 longer provisions jobqueue, Kubernetes, SSH, Yarn, or custom cluster
 classes directly from ``DaskContext``.
+
+``disabled`` is useful when the processing run wants to override the dask config at runtime.
 
 
 Specific local cluster handling
@@ -145,7 +165,17 @@ Use this table when you need to decide where to put a parameter:
 - ``cluster_type``:
   CPM selection of the backend
 - ``performance_report_file``:
+  CPM helper to use the performance report from dask distributed
+- ``memory_sampler_file``:
   CPM helper
+- ``memory_sampler_config``:
+  forwarded to ``MemorySampler.sample(...)`` when memory sampling is
+  enabled
+- ``forward_worker_logger``:
+  CPM helper to use ``Client.forward_logging(...)`` on workers
+- ``forward_worker_logger_level``:
+  CPM helper to set the forwarding level used by
+  ``Client.forward_logging(...)``
 - ``dask_config``:
   forwarded to ``dask.config.set(...)``
 - ``cluster_config``:
@@ -161,6 +191,26 @@ Typical examples:
 - ``timeout`` for :py:class:`~distributed.Client`: ``client_config``
 - distributed config keys such as local directories:
   ``dask_config``
+
+
+Memory sampler output
+=====================
+
+Set ``memory_sampler_file`` to ask CPM to export sampled distributed
+memory usage to CSV when the context exits.
+
+Use ``memory_sampler_config`` to tune the underlying
+``MemorySampler.sample(...)`` call. Typical keys are:
+
+- ``interval``: sampling interval in seconds
+- ``measure``: one Dask memory measure such as ``process`` or
+  ``managed``
+- ``measures``: list of Dask memory measures to export
+
+When ``measures`` is used, CPM starts one sampler per requested measure
+and writes one CSV file per measure. The requested
+``memory_sampler_file`` is used as the base name and CPM appends the
+measure label before the suffix : "{self._memory_sampler_file.stem}_{measure_name}{self._memory_sampler_file.suffix}".
 
 
 Additional functionality

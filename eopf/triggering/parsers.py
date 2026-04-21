@@ -21,6 +21,7 @@ parsers for all
 """
 
 import importlib
+import logging
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,7 +32,7 @@ from dacite import Config, MissingValueError, WrongTypeError, from_dict
 from eopf import EOLogging
 from eopf.common.functions_utils import AllowedMultiplicity
 from eopf.dask_utils import DaskContext
-from eopf.dask_utils.dask_cluster_type import get_enum_from_value
+from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.store.reader_dispatcher import assert_reader_available
@@ -63,7 +64,12 @@ def _load_path(raw: str) -> Path:
 
 def build_dacite_config() -> Config:
     """Build the shared dacite configuration for raw dataclass deserialization."""
-    return Config(strict=False, type_hooks={Path: _load_path})
+    return Config(
+        strict=False,
+        type_hooks={
+            Path: _load_path,
+        },
+    )
 
 
 def load_section(data: dict[str, Any], section: type[T]) -> T:
@@ -128,6 +134,10 @@ class DaskRaw:
     client_config: Optional[dict[str, Any]] = None
     dask_config: Optional[dict[str, Any]] = None
     performance_report_file: Optional[Union[str, Path]] = None
+    memory_sampler_file: Optional[Union[str, Path]] = None
+    memory_sampler_config: Optional[dict[str, Any]] = None
+    forward_worker_logger: Optional[str] = None
+    forward_worker_logger_level: int = logging.NOTSET
 
 
 @dataclass
@@ -282,11 +292,15 @@ def build_dask_context(raw: Optional[DaskRaw]) -> DaskContext | nullcontext[None
     logger = EOLogging().get_logger("eopf.triggering.parser")
     try:
         return DaskContext(
-            cluster_type=get_enum_from_value(raw.cluster_type),
+            cluster_type=ClusterType(raw.cluster_type),
             cluster_config=raw.cluster_config,
             client_config=raw.client_config,
             dask_config=raw.dask_config,
             performance_report_file=raw.performance_report_file,
+            memory_sampler_file=raw.memory_sampler_file,
+            memory_sampler_config=raw.memory_sampler_config,
+            forward_worker_logger=raw.forward_worker_logger,
+            forward_worker_logger_level=raw.forward_worker_logger_level,
         )
     except Exception as e:
         logger.exception(f"Encountered an exception in Dask Context parsing : {e}")

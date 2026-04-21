@@ -32,6 +32,10 @@ The EOConfiguration keys are:
 - ``dask_context__cluster_config__*``
 - ``dask_context__client_config__*``
 - ``dask_context__performance_report_file``
+- ``dask_context__memory_sampler_file``
+- ``dask_context__memory_sampler_config__*``
+- ``dask_context__forward_worker_logger``
+- ``dask_context__forward_worker_logger_level``
 
 Example:
 
@@ -47,6 +51,13 @@ Example:
             "dask_context": {
                 "cluster_type": "local",
                 "performance_report_file": "./report.html",
+                "memory_sampler_file": "./memory.csv",
+                "memory_sampler_config": {
+                    "interval": 0.5,
+                    "measures": ["process", "managed"],
+                },
+                "forward_worker_logger": "distributed.worker",
+                "forward_worker_logger_level": 20,
                 "cluster_config": {
                     "n_workers": 5,
                     "memory_limit": "2GiB",
@@ -86,6 +97,13 @@ Local cluster example:
         },
         client_config={},
         performance_report_file="./report.html",
+        memory_sampler_file="./memory.csv",
+        memory_sampler_config={
+            "interval": 0.5,
+            "measures": ["process", "managed"],
+        },
+        forward_worker_logger="distributed.worker",
+        forward_worker_logger_level=20,
     ) as ctx:
         print(ctx.client.dashboard_link)
 
@@ -124,3 +142,16 @@ Address example:
         },
     ) as ctx:
         print(ctx.client.dashboard_link)
+
+Disabled example:
+
+.. code-block:: python
+
+    import eopf.dask_utils
+    from eopf.dask_utils import DaskContext
+
+    with DaskContext(
+        cluster_type=eopf.dask_utils.ClusterType.DISABLED,
+    ) as ctx:
+        print(ctx.cluster)
+        print(ctx.client)

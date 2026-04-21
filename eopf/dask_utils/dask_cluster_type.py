@@ -12,12 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""
-dask_cluster_type.py
-
-List of possible dask cluster type
-
-"""
+"""List of supported Dask cluster types."""
 
 from enum import Enum
 
@@ -30,26 +25,4 @@ class ClusterType(Enum):
     LOCAL = "local"
     GATEWAY = "gateway"
     ADDRESS = "address"
-
-
-def get_enum_from_value(value: str) -> ClusterType:
-    """
-    Get the corresponding enum from value
-
-    Parameters
-    ----------
-    value
-
-    Returns
-    -------
-    the cluster type
-
-    Raises
-    ---------
-    ValueError if not founc
-
-    """
-    for member in ClusterType:
-        if member.value == value:
-            return member
-    raise ValueError("Value not found in the enum")
+    DISABLED = "disabled"

@@ -19,6 +19,7 @@ Utility functions for dask context creation
 
 """
 
+import logging
 from functools import wraps
 from typing import Any, Callable
 
@@ -37,6 +38,21 @@ EOConfiguration().register_requested_parameter(
     param_is_optional=True,
     description="Dask performance file to use in init_from_eo_configuration",
 )
+EOConfiguration().register_requested_parameter(
+    "dask_context__memory_sampler_file",
+    param_is_optional=True,
+    description="Dask memory sampler CSV file to use in init_from_eo_configuration",
+)
+EOConfiguration().register_requested_parameter(
+    "dask_context__forward_worker_logger",
+    param_is_optional=True,
+    description="Logger name to forward from distributed workers in init_from_eo_configuration",
+)
+EOConfiguration().register_requested_parameter(
+    "dask_context__forward_worker_logger_level",
+    param_is_optional=True,
+    description="Logging level used when forwarding distributed worker logs in init_from_eo_configuration",
+)
 
 
 def init_from_eo_configuration() -> DaskContext:
@@ -54,18 +70,15 @@ def init_from_eo_configuration() -> DaskContext:
     auth_config = {}
     client_config = {}
     performance_report_file = None
-    address = None
-
+    memory_sampler_file = None
+    memory_sampler_config: dict[str, Any] = {}
+    forward_worker_logger = None
+    forward_worker_logger_level = logging.NOTSET
     try:
         cluster_type_str = conf.dask_context__cluster_type
         cluster_type = ClusterType(cluster_type_str)
     except KeyError:
         cluster_type = None
-
-    if cluster_type == ClusterType.ADDRESS:
-        if not conf.has_value("dask_context__addr"):
-            raise KeyError("missing dask_context__addr in EOConfiguration for ADDRESS cluster")
-        address = conf.dask_context__addr
 
     for c in conf.param_list_available:
         if c.startswith("dask_context__cluster_config__"):
@@ -77,16 +90,27 @@ def init_from_eo_configuration() -> DaskContext:
             client_config[c.replace("dask_context__client_config__", "")] = getattr(conf, c)
         elif c == "dask_context__performance_report_file":
             performance_report_file = getattr(conf, c)
+        elif c == "dask_context__memory_sampler_file":
+            memory_sampler_file = getattr(conf, c)
+        elif c == "dask_context__forward_worker_logger":
+            forward_worker_logger = getattr(conf, c)
+        elif c == "dask_context__forward_worker_logger_level":
+            forward_worker_logger_level = int(getattr(conf, c))
+        elif c.startswith("dask_context__memory_sampler_config__"):
+            client_config[c.replace("dask_context__memory_sampler_config__", "")] = getattr(conf, c)
 
     if len(auth_config) > 0:
         cluster_config["auth"] = auth_config
 
     return DaskContext(
-        address=address,
         cluster_type=cluster_type,
         client_config=client_config,
         cluster_config=cluster_config,
         performance_report_file=performance_report_file,
+        memory_sampler_file=memory_sampler_file,
+        memory_sampler_config=memory_sampler_config,
+        forward_worker_logger=forward_worker_logger,
+        forward_worker_logger_level=forward_worker_logger_level,
     )
 
 

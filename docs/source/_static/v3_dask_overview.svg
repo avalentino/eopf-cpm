@@ -52,7 +52,7 @@
   <rect class="warm" x="650" y="72" width="278" height="92"/>
   <text class="label" x="670" y="104">CPM DaskContext utility</text>
   <text class="text" x="670" y="132">creates and closes client / cluster</text>
-  <text class="small" x="670" y="152">local, gateway or address setup helper</text>
+  <text class="small" x="670" y="152">local, gateway, address or disabled helper</text>
 
   <rect class="soft" x="674" y="198" width="110" height="84"/>
   <text class="label" x="694" y="228">Client</text>

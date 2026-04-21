@@ -10,6 +10,7 @@ runtime model:
 - ``local``
 - ``gateway``
 - ``address``
+- ``disabled``
 
 The following cluster types were removed from the CPM Dask context API:
 
@@ -48,6 +49,9 @@ If your platform already creates the cluster for you, switch to
 If your platform exposes Dask Gateway, switch to ``gateway``.
 
 If you only need a local execution environment, switch to ``local``.
+
+If the run should stay outside distributed execution entirely or use the dask internal scheduler, switch to
+``disabled`` and set the dask_config accordingly.
 
 
 Python migration examples
@@ -97,6 +101,17 @@ Recommended replacement when the platform uses Dask Gateway:
     ) as ctx:
         ...
 
+Recommended replacement when distributed execution must be disabled, but still want to set dask_config:
+
+.. code-block:: python
+
+    from eopf.dask_utils import ClusterType, DaskContext
+
+    with DaskContext(
+        cluster_type=ClusterType.DISABLED,
+    ) as ctx:
+        ...
+
 
 Triggering payload migration
 ============================
@@ -132,10 +147,17 @@ Replacement when using Dask Gateway:
         n_workers: 4
       client_config: {}
 
+Replacement when distributed execution must be disabled:
+
+.. code-block:: yaml
+
+    dask_context:
+      cluster_type: disabled
+
 
 Impact on validation
 ====================
 
 Old payloads or configuration values using removed cluster types will
 now fail during cluster type parsing. Update them to ``local``,
-``gateway``, or ``address`` before running CPM.
+``gateway``, ``address`` or ``disabled`` before running CPM.

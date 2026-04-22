@@ -35,10 +35,10 @@ versioning_table:
   S03MWRL1_: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
   S03MWRCAL: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
 
-  S03ALTL1A: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
-  S03ALTL1B: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
-  S03ALTL1R: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
-  S03ALTCAL: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SRAL1A: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03SRAL1B: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
+  S03SRAL1R: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]
+  S03SRACAL: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
 
   S03ALTL2H: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0" , model_version: "1.0.0" } ]
   S03ALTL2S: [ { processing_version: "1.0.0", eopf_cpm_version: "3.0.0", common_pfsd_version: "3.0.0", specific_pfsd_version: "1.0.0", mapping_version: "1.0.0", model_version: "1.0.0" } ]

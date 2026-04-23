@@ -22,7 +22,7 @@ Quick Start
 --------------
 
 Once you have defined a processing model for your EOProcessingUnit and activated it by setting a "version" and "name"
-to it the run_validating method will validate the run parameters by passing all the "run" parameters to this validation
+to it, the ``run_validating`` method will validate the run parameters by passing all the "run" parameters to this validation
 function:
 
 .. code:: python
@@ -35,18 +35,18 @@ function:
        validate_product_model=True,
    )
 
-It will then applies the checks defined in the processing model and log all the anomalies.
+It will then apply the checks defined in the processing model and log all the anomalies.
 If any anomaly is detected the processing will not be started.
 
-If validate_product_model is true it will applies the product models available in the model on the
-corresponding inputs
+If ``validate_product_model`` is true, it will apply the product models available in the model on the
+corresponding inputs.
 
 
 Iterable Handling
 --------------------
 
-If an input is tagged as 'Iterable' in the model than the input provided should be an Iterable.
-However, given the nature of Iterable in python that can be Generators ( consumable only once) the validation will
+If an input is tagged as 'Iterable' in the model, then the input provided should be an Iterable.
+However, given the nature of Iterable in Python that can be Generators (consumable only once) the validation will
 not try to validate the iterable products and it is up to the processor to apply validation on received products.
 
 

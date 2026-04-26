@@ -888,7 +888,7 @@ name = "eccodeslib"
 version = "2.46.2.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "eckitlib" },
+    { name = "eckitlib", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d3/12/e48ea960e13791b033c08b25045eeb8221df8beb3a9e58d0753bf5bd42fe/eccodeslib-2.46.2.19-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:f5fe6a0787381115929ba521d9dafae7cb9c0c9b72790e4f92db1a09a043625f", size = 8899996, upload-time = "2026-04-01T12:30:10.847Z" },
@@ -1138,12 +1138,11 @@ requires-dist = [
     { name = "cloudpickle", specifier = ">=3" },
     { name = "configparser", specifier = ">=7" },
     { name = "dacite", specifier = ">=1" },
-    { name = "dask", extras = ["array"], specifier = ">=2024" },
-    { name = "dask", extras = ["distributed"], specifier = ">=2024" },
+    { name = "dask", extras = ["distributed", "array"], specifier = ">=2026" },
     { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024" },
-    { name = "dask-image", specifier = ">=2024" },
+    { name = "dask-image", specifier = ">=2025.11" },
     { name = "deepdiff", specifier = ">=8.6.1" },
-    { name = "distributed", specifier = ">=2024" },
+    { name = "distributed", specifier = ">=2026" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2" },
     { name = "eccodes", specifier = ">=2.43.0" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
@@ -1183,7 +1182,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'typing'", specifier = ">=1" },
     { name = "myst-nb", marker = "extra == 'doc'", specifier = ">=1,<2" },
     { name = "nbsphinx", marker = "extra == 'doc'", specifier = ">=0,<1" },
-    { name = "netcdf4", specifier = ">=1" },
+    { name = "netcdf4", specifier = ">1.7.3" },
     { name = "numpy", specifier = ">=2" },
     { name = "numpydoc", marker = "extra == 'doc'", specifier = ">=1,<2" },
     { name = "obstore" },
@@ -1236,7 +1235,7 @@ requires-dist = [
     { name = "types-toml", marker = "extra == 'typing'", specifier = ">=0" },
     { name = "urllib3", marker = "extra == 'doc'", specifier = ">=2.6.3" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0" },
-    { name = "xarray", specifier = ">=2024" },
+    { name = "xarray", specifier = ">=2026" },
     { name = "xenon", marker = "extra == 'complexity'", specifier = ">=0" },
     { name = "xmlschema", specifier = ">=4" },
     { name = "zarr", specifier = ">=2.12.8,<4.0" },
@@ -2886,7 +2885,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "platform_machine != 'ARM64' or sys_platform != 'win32'" },
+    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

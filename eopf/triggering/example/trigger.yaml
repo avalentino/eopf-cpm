@@ -208,6 +208,8 @@ dask_context: # Optional
   client_config: { }
   # Optional : Activate the dask performance report file writing in this file
   performance_report_file: report.html
+  # Optional : Export the dashboard task stream as a standalone HTML file
+  task_stream_file: task-stream.html
   # Optional : Export sampled distributed memory usage to this CSV file
   memory_sampler_file: memory.csv
   # Optional : Memory sampler config forwarded to distributed.diagnostics.MemorySampler.sample

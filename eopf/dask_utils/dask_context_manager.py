@@ -31,7 +31,7 @@ import psutil
 from dask.distributed import Client
 from dask.system import CPU_COUNT
 from dask.utils import parse_bytes
-from distributed import LocalCluster, get_client, performance_report
+from distributed import LocalCluster, get_client, get_task_stream, performance_report
 from distributed.diagnostics import MemorySampler
 from importlib_metadata import PackageNotFoundError
 
@@ -72,6 +72,8 @@ class DaskContext:
         element to configure :py:class:`~dask.distributed.Client`
     performance_report_file : Optional[str]
         path to report file
+    task_stream_file : Optional[str]
+        path to task stream HTML file
     memory_sampler_file : Optional[str]
         path to CSV file containing sampled memory usage
     memory_sampler_config : Optional[dict]
@@ -91,6 +93,7 @@ class DaskContext:
         client_config: Optional[dict[str, Any]] = None,
         dask_config: Optional[dict[str, Any]] = None,
         performance_report_file: Optional[Union[str, Path]] = None,
+        task_stream_file: Optional[Union[str, Path]] = None,
         memory_sampler_file: Optional[Union[str, Path]] = None,
         memory_sampler_config: Optional[dict[str, Any]] = None,
         forward_worker_logger: Optional[str] = None,
@@ -105,6 +108,7 @@ class DaskContext:
         self._wait_raises: bool = self._cluster_config.pop("wait_raises", True)
         self._dask_config: dict[str, Any] = dask_config if dask_config else {}
         self._performance_report_file = performance_report_file
+        self._task_stream_file = task_stream_file
         self._memory_sampler_file = Path(memory_sampler_file) if memory_sampler_file is not None else None
         self._memory_sampler_config: dict[str, Any] = memory_sampler_config if memory_sampler_config is not None else {}
         self._forward_worker_logger: Optional[str] = forward_worker_logger
@@ -115,6 +119,7 @@ class DaskContext:
         self._logger = EOLogging().get_logger("eopf.dask_utils.dask_context_manager")
         self._client: Optional[Client] = None
         self._performance_report: Optional[performance_report] = None
+        self._task_stream: Optional[get_task_stream] = None
         self._memory_sampler: Optional[MemorySampler] = None
         self._memory_sampler_contexts: list[Any] = []
         self._dask_config_set: Optional[dask.config.set] = None
@@ -123,6 +128,7 @@ class DaskContext:
         # See https://distributed.dask.org/en/latest/diagnosing-performance.html
         # init performance report
         self._init_performance_report()
+        self._init_task_stream()
 
         # Init memory sampler
         self._init_memory_sampler(self._cluster_type)
@@ -186,6 +192,7 @@ class DaskContext:
         self._client = None
         self._dask_config_set = None
         self._performance_report = None
+        self._task_stream = None
         self._memory_sampler = None
         self._memory_sampler_contexts = []
 
@@ -236,6 +243,8 @@ class DaskContext:
 
         if self._performance_report:
             self._performance_report.__enter__()
+        if self._task_stream:
+            self._task_stream.__enter__()
         if self._memory_sampler is not None:
             self._memory_sampler_contexts = self._start_memory_sampler_contexts()
         return self
@@ -263,6 +272,8 @@ class DaskContext:
                     self._logger.error(
                         "Well known dask recursion error in performance report writing, skipping the generation",
                     )
+            if self._task_stream:
+                self._task_stream.__exit__(*args, **kwargs)
             for memory_sampler_context in reversed(self._memory_sampler_contexts):
                 memory_sampler_context.__exit__(*args, **kwargs)
             if self._memory_sampler_contexts:
@@ -361,6 +372,27 @@ class DaskContext:
             self._logger.info(f"Performance report file requested : {self._performance_report_file}")
         else:
             self._logger.warning("Performance report can't be produced in a no dask distributed environment")
+
+    def _init_task_stream(self) -> None:
+        if not self._task_stream_file:
+            return
+
+        if self._cluster_type in (
+            ClusterType.LOCAL,
+            ClusterType.GATEWAY,
+            ClusterType.ADDRESS,
+        ):
+            if find_spec("bokeh") is None:
+                self._logger.warning(
+                    "Task stream requested but 'bokeh' is not installed. "
+                    "Install it with pip or use the eopf[visualize] target",
+                )
+                self._task_stream = None
+                return
+            self._task_stream = get_task_stream(plot="save", filename=str(self._task_stream_file))
+            self._logger.info(f"Task stream file requested : {self._task_stream_file}")
+        else:
+            self._logger.warning("Task stream can't be produced in a no dask distributed environment")
 
     def _detect_existing_client(self) -> None:
         """

@@ -22,7 +22,9 @@ import dask
 import pytest
 
 from eopf.common.file_utils import AnyPath
+from eopf.config.config import EOConfiguration
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
+from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
     DaskClusterNotFound,
     DaskClusterTimeout,
@@ -77,6 +79,29 @@ def test_performance_report(OUTPUT_DIR):
 
     assert (Path(OUTPUT_DIR) / "test-dask-report.html").is_file()
     (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
+
+
+@pytest.mark.unit
+def test_task_stream_report(OUTPUT_DIR):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,
+        },
+        client_config={"timeout": "320s"},
+        task_stream_file=Path(OUTPUT_DIR) / "test-task-stream.html",
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        x = dask.array.arange(100, chunks=10)
+        x.sum().compute()
+
+    assert (Path(OUTPUT_DIR) / "test-task-stream.html").is_file()
+    (AnyPath(OUTPUT_DIR) / "test-task-stream.html").rm()
 
 
 @pytest.mark.unit
@@ -379,3 +404,26 @@ def test_none_cluster_promotes_to_disabled():
 def test_str_handles_missing_cluster_and_client():
     ctx = DaskContext(cluster_type=ClusterType.DISABLED)
     assert str(ctx) == "cluster_type : disabled, cluster : None, client : None"
+
+
+@pytest.mark.unit
+def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_path):
+    conf = EOConfiguration()
+    conf.clear_loaded_configurations()
+    conf.load_dict(
+        {
+            "dask_context__cluster_type": "disabled",
+            "dask_context__task_stream_file": str(tmp_path / "task-stream.html"),
+            "dask_context__memory_sampler_file": str(tmp_path / "memory.csv"),
+            "dask_context__memory_sampler_config__interval": 0.5,
+        },
+    )
+
+    try:
+        ctx = init_from_eo_configuration()
+        assert ctx._task_stream_file == str(tmp_path / "task-stream.html")
+        assert ctx._memory_sampler_file == tmp_path / "memory.csv"
+        assert ctx._memory_sampler_config == {"interval": 0.5}
+        assert "interval" not in ctx._client_config
+    finally:
+        conf.clear_loaded_configurations()

@@ -134,8 +134,9 @@ When going distributed a lot of external elements are adding complexity in the e
 The dask documentation on this topic is enough to have an idea of the tasks to perform to optimize the computation:
 https://distributed.dask.org/en/stable/diagnosing-performance.html
 
-This relies mostly on the dashboard and performance report file (activated in the eopf dask context) but you can also
-use distributed.client.profile function to profile a specific computation.
+This relies mostly on the dashboard, the performance report file, and the
+task stream export available in ``DaskContext``. You can also use
+``distributed.client.profile`` to profile a specific computation.
 
 
 Distributed diagnostics helpers
@@ -149,6 +150,28 @@ inspect one aspect of the execution more closely.
 These helpers are not specific to CPM. They are part of
 ``distributed.diagnostics`` and can be used directly inside a
 ``DaskContext``.
+
+
+Export the task stream from ``DaskContext``
++++++++++++++++++++++++++++++++++++++++++++
+
+If you want a standalone HTML view focused on task scheduling and task
+durations, configure ``task_stream_file`` on ``DaskContext``.
+
+.. code-block:: python
+
+    from eopf.dask_utils import ClusterType, DaskContext
+
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"n_workers": 2, "threads_per_worker": 1},
+        task_stream_file="task-stream.html",
+    ):
+        result = x.mean().compute()
+
+This wraps Dask's ``distributed.get_task_stream(..., plot="save")``
+context manager and writes a dedicated HTML file for the computations
+executed inside the ``DaskContext`` lifetime.
 
 
 Track cluster memory with ``MemorySampler``

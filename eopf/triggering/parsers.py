@@ -134,6 +134,7 @@ class DaskRaw:
     client_config: Optional[dict[str, Any]] = None
     dask_config: Optional[dict[str, Any]] = None
     performance_report_file: Optional[Union[str, Path]] = None
+    task_stream_file: Optional[Union[str, Path]] = None
     memory_sampler_file: Optional[Union[str, Path]] = None
     memory_sampler_config: Optional[dict[str, Any]] = None
     forward_worker_logger: Optional[str] = None
@@ -297,6 +298,7 @@ def build_dask_context(raw: Optional[DaskRaw]) -> DaskContext | nullcontext[None
             client_config=raw.client_config,
             dask_config=raw.dask_config,
             performance_report_file=raw.performance_report_file,
+            task_stream_file=raw.task_stream_file,
             memory_sampler_file=raw.memory_sampler_file,
             memory_sampler_config=raw.memory_sampler_config,
             forward_worker_logger=raw.forward_worker_logger,

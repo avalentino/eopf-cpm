@@ -128,7 +128,6 @@ class DaskContext:
         # See https://distributed.dask.org/en/latest/diagnosing-performance.html
         # init performance report
         self._init_performance_report()
-        self._init_task_stream()
 
         # Init memory sampler
         self._init_memory_sampler(self._cluster_type)
@@ -243,6 +242,7 @@ class DaskContext:
 
         if self._performance_report:
             self._performance_report.__enter__()
+        self._init_task_stream()
         if self._task_stream:
             self._task_stream.__enter__()
         if self._memory_sampler is not None:

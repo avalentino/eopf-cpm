@@ -90,7 +90,7 @@ repos:
           - --max-average=B
           - --max-modules=B
           - --max-absolute=B
-        exclude: '(?x)^(tests/.*|docs/.*|scripts/.*|eopf/dask_utils/dask_context_utils.py
+        exclude: '(?x)^(tests/.*|docs/.*|scripts/.*
 
         )$
 

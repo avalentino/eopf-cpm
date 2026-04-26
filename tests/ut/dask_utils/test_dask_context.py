@@ -101,6 +101,8 @@ def test_task_stream_report(OUTPUT_DIR):
         x.sum().compute()
 
     assert (Path(OUTPUT_DIR) / "test-task-stream.html").is_file()
+    print(Path(OUTPUT_DIR) / "test-task-stream.html")
+    assert False
     (AnyPath(OUTPUT_DIR) / "test-task-stream.html").rm()
 
 

@@ -24,6 +24,7 @@ env utils to set/get env variables etc
 
 import contextlib
 import os
+import re
 from pathlib import Path
 from typing import Any, ContextManager, Iterator
 
@@ -47,6 +48,20 @@ def env_context_eopf() -> ContextManager[os._Environ[str]]:
     return env_context({"EOPF_ROOT": eopf_path})
 
 
+# Matches $VAR or ${VAR}
+_ENV_VAR_PATTERN = re.compile(
+    r"""
+    \$\{(?P<braced>[A-Za-z_][A-Za-z0-9_]*)\} |
+    \$(?P<plain>[A-Za-z_][A-Za-z0-9_]*)
+    """,
+    re.VERBOSE,
+)
+
+
+def _find_unresolved_env_vars(s: str) -> set[str]:
+    return {m.group("braced") or m.group("plain") for m in _ENV_VAR_PATTERN.finditer(s)}
+
+
 def resolve_env_vars(data: Any) -> Any:
     """
     Recursively resolve env var in dict/str etc
@@ -61,7 +76,15 @@ def resolve_env_vars(data: Any) -> Any:
     if isinstance(data, list):
         return [resolve_env_vars(it) for it in data]
     if isinstance(data, str):
-        return os.path.expandvars(data)
+        expanded = os.path.expandvars(data)
+        unresolved = _find_unresolved_env_vars(expanded)
+        if unresolved:
+            raise ValueError(f"Unresolved env vars {sorted(unresolved)}")
+        return expanded
     if isinstance(data, Path):
-        return Path(os.path.expandvars(str(data)))
+        expanded = os.path.expandvars(str(data))
+        unresolved = _find_unresolved_env_vars(expanded)
+        if unresolved:
+            raise ValueError(f"Unresolved env vars {sorted(unresolved)}")
+        return Path(expanded)
     return data

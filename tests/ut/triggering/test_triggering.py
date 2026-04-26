@@ -38,17 +38,22 @@ from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.parsers import (
     BreakPointSectionRaw,
     ConfigFilesSection,
+    DaskContextSectionRaw,
     DotEnvSection,
     EOIOSectionRaw,
     SecretSection,
     WorkflowSectionRaw,
+    build_dask_context,
     load_section,
 )
 from eopf.triggering.runner import ParsersResults
 
 
 @pytest.mark.unit
-def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
+def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
+
+    monkeypatch.setenv("S3_OUTPUT_TEST_DATA_PATH", "...")
+    monkeypatch.setenv("SECRET_PASS", "...")
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
     parser_results = EORunner().extract_from_payload_and_init_conf_logging(
         payload,
@@ -136,6 +141,7 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
             pf.rm(recursive=True)
     EOTemporaryFolder.clear(gc_collect=True)
 
+
 @pytest.mark.unit
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
     EOTemporaryFolder.clear(gc_collect=True)
@@ -194,7 +200,7 @@ def run_runner(yaml_file):
 def run_runner_data(yaml_data):
     runner = EORunner()
     with mock.patch(
-            "tests.ut.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        "tests.ut.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1"]
         runner.run(yaml_data)
@@ -238,7 +244,10 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
 
 
 @pytest.mark.unit
-def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
+def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
+
+    monkeypatch.setenv("S3_OUTPUT_TEST_DATA_PATH", "...")
+    monkeypatch.setenv("SECRET_PASS", "...")
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
     if "I/O" in payload:
         warn("Use io instead of I/O", DeprecationWarning)
@@ -261,3 +270,24 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET):
     assert secrets is not None
     io = load_section(payload, EOIOSectionRaw).io
     assert io is not None
+
+
+@pytest.mark.unit
+def test_dask_context_forward_worker_logger_parsing():
+    payload = {
+        "dask_context": {
+            "cluster_type": "disabled",
+            "forward_worker_logger": "distributed.worker",
+            "forward_worker_logger_level": 20,
+        },
+    }
+
+    raw = load_section(payload, DaskContextSectionRaw).dask_context
+    assert raw is not None
+    assert raw.forward_worker_logger == "distributed.worker"
+    assert raw.forward_worker_logger_level == 20
+
+    ctx = build_dask_context(raw)
+    assert isinstance(ctx, DaskContext)
+    assert ctx._forward_worker_logger == "distributed.worker"
+    assert ctx._forward_worker_logger_level == 20

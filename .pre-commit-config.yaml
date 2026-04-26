@@ -84,6 +84,8 @@ repos:
     rev: cc59b0431a5d072786b59430e9b342b2881064f6
     hooks:
       - id: xenon
+        # dask_context_utils enumerates EOConfiguration prefixes; the
+        # cyclomatic score is metric-driven rather than a readability issue.
         args:
           - --max-average=B
           - --max-modules=B

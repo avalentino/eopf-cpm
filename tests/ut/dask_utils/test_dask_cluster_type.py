@@ -15,12 +15,17 @@
 
 import pytest
 
-from eopf.dask_utils.dask_cluster_type import ClusterType, get_enum_from_value
+from eopf.dask_utils.dask_cluster_type import ClusterType
 
 
 @pytest.mark.unit
 def test_supported_cluster_types_are_local_gateway_and_address():
-    assert {cluster_type.value for cluster_type in ClusterType} == {"local", "gateway", "address"}
+    assert {cluster_type.value for cluster_type in ClusterType} == {"local", "gateway", "address", "disabled"}
+
+
+@pytest.mark.unit
+def test_cluster_type_can_be_built_from_value():
+    assert ClusterType("local") is ClusterType.LOCAL
 
 
 @pytest.mark.unit
@@ -30,4 +35,4 @@ def test_supported_cluster_types_are_local_gateway_and_address():
 )
 def test_removed_cluster_types_are_rejected(removed_cluster_type):
     with pytest.raises(ValueError):
-        get_enum_from_value(removed_cluster_type)
+        ClusterType(removed_cluster_type)

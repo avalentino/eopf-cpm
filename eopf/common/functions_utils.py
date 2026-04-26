@@ -103,30 +103,6 @@ def not_none(obj: Optional[T]) -> T:
     return obj
 
 
-def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
-    """
-    Recursively go through the dict to expand the env vars in it
-    Parameters
-    ----------
-    indict
-
-    Returns
-    -------
-    resolved env var dict
-
-    """
-    out_dict = {}
-    for key in indict.keys():
-        if isinstance(indict[key], dict):
-            out_dict[key] = expand_env_var_in_dict(indict[key])
-        else:
-            if isinstance(indict[key], (str, bytes, os.PathLike)):
-                out_dict[key] = os.path.expandvars(indict[key])
-            else:
-                out_dict[key] = indict[key]
-    return out_dict
-
-
 def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
     """
     Utility function to iterate on collections and having the info if it is the last one or not

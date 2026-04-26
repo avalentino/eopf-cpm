@@ -24,12 +24,10 @@ from typing import Any, Sized
 import pytest
 
 from eopf.common import functions_utils
-from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import (
     AllowedMultiplicity,
     change_working_dir,
     compute_crc,
-    expand_env_var_in_dict,
     is_last,
     nested_apply,
     not_none,
@@ -55,15 +53,6 @@ def test_not_none():
         not_none(None)
     obj = 3
     assert not_none(obj) == obj
-
-
-@pytest.mark.unit
-def test_expand_env_var_in_dict():
-    in_dict = {"truc": {"bidule": 3}, "machin": "$TEST"}
-    res_dict = {"truc": {"bidule": 3}, "machin": "2"}
-    os.environ.setdefault("TEST", "2")
-    out_dict = expand_env_var_in_dict(in_dict)
-    assert out_dict == res_dict
 
 
 @pytest.mark.unit

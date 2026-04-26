@@ -22,7 +22,9 @@ import dask
 import pytest
 
 from eopf.common.file_utils import AnyPath
+from eopf.config.config import EOConfiguration
 from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
+from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
     DaskClusterNotFound,
     DaskClusterTimeout,
@@ -77,6 +79,74 @@ def test_performance_report(OUTPUT_DIR):
 
     assert (Path(OUTPUT_DIR) / "test-dask-report.html").is_file()
     (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
+
+
+@pytest.mark.unit
+def test_task_stream_report(OUTPUT_DIR):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,
+        },
+        client_config={"timeout": "320s"},
+        task_stream_file=Path(OUTPUT_DIR) / "test-task-stream.html",
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        x = dask.array.arange(100, chunks=10)
+        x.sum().compute()
+
+    assert (Path(OUTPUT_DIR) / "test-task-stream.html").is_file()
+    print(Path(OUTPUT_DIR) / "test-task-stream.html")
+    (AnyPath(OUTPUT_DIR) / "test-task-stream.html").rm()
+
+
+@pytest.mark.unit
+def test_export_memory_sampler_csv(OUTPUT_DIR):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "processes": True,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
+        },
+        client_config={"timeout": "320s"},
+        memory_sampler_file=Path(OUTPUT_DIR) / "test-dask_sampler.csv",
+        memory_sampler_config={"interval": 0.25, "measures": ["process", "managed"]},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        # some dask computation
+        x = dask.array.arange(100, chunks=10)
+        x.sum().compute()
+
+    process_csv_path = Path(OUTPUT_DIR) / "test-dask_sampler_dask_context_process.csv"
+    managed_csv_path = Path(OUTPUT_DIR) / "test-dask_sampler_dask_context_managed.csv"
+    assert process_csv_path.is_file()
+    assert managed_csv_path.is_file()
+
+    process_csv_content = process_csv_path.read_text(encoding="utf-8")
+    managed_csv_content = managed_csv_path.read_text(encoding="utf-8")
+    assert "timestamp" in process_csv_content
+    assert "dask_context_process" in process_csv_content
+    assert "dask_context_process_mib" in process_csv_content
+    assert "dask_context_managed" not in process_csv_content
+    assert ",," not in process_csv_content
+    assert "timestamp" in managed_csv_content
+    assert "dask_context_managed" in managed_csv_content
+    assert "dask_context_managed_mib" in managed_csv_content
+    assert "dask_context_process" not in managed_csv_content
+    assert ",," not in managed_csv_content
+    print(managed_csv_content)
+    print(process_csv_content)
+    (AnyPath(OUTPUT_DIR) / process_csv_path.name).rm()
+    (AnyPath(OUTPUT_DIR) / managed_csv_path.name).rm()
 
 
 @pytest.mark.unit
@@ -166,6 +236,7 @@ class FakeClient:
         self.status = "running"
         self.started_time = None
         self.cluster = "dummy_cluster"
+        self.forward_logging_calls = []
 
     def __enter__(self):
         self.started_time = time.time()
@@ -188,6 +259,9 @@ class FakeClient:
 
     def unregister_worker_plugin(self, name, nanny=None):
         pass
+
+    def forward_logging(self, logger_name=None, level=0):
+        self.forward_logging_calls.append((logger_name, level))
 
     def scheduler_info(self):
         """Simulate workers arriving over time"""
@@ -295,17 +369,62 @@ def test_address_cluster_success():
 
 
 @pytest.mark.unit
+def test_forward_worker_logger_level_is_forwarded():
+    client = FakeClient()
+
+    with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
+        with DaskContext(
+            cluster_type=ClusterType.ADDRESS,
+            client_config={"address": "tcp://scheduler:8786"},
+            forward_worker_logger="distributed.worker",
+            forward_worker_logger_level=20,
+        ):
+            pass
+
+    assert client.forward_logging_calls == [("distributed.worker", 20)]
+
+
+@pytest.mark.unit
 def test_address_cluster_missing_address():
     with pytest.raises(TriggeringConfigurationError):
         DaskContext(cluster_type=ClusterType.ADDRESS, client_config={})
 
 
 @pytest.mark.unit
-def test_none_cluster_promotes_to_address():
-    """None cluster_type should call _setup_none_cluster and become ADDRESS."""
+def test_none_cluster_promotes_to_disabled():
+    """None cluster_type should become DISABLED."""
     ctx = DaskContext(
         cluster_type=None,
         client_config={"address": "tcp://scheduler:8786"},
     )
-    assert ctx._cluster_type == ClusterType.ADDRESS
+    assert ctx._cluster_type == ClusterType.DISABLED
     assert ctx._cluster is None
+
+
+@pytest.mark.unit
+def test_str_handles_missing_cluster_and_client():
+    ctx = DaskContext(cluster_type=ClusterType.DISABLED)
+    assert str(ctx) == "cluster_type : disabled, cluster : None, client : None"
+
+
+@pytest.mark.unit
+def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_path):
+    conf = EOConfiguration()
+    conf.clear_loaded_configurations()
+    conf.load_dict(
+        {
+            "dask_context__cluster_type": "disabled",
+            "dask_context__task_stream_file": str(tmp_path / "task-stream.html"),
+            "dask_context__memory_sampler_file": str(tmp_path / "memory.csv"),
+            "dask_context__memory_sampler_config__interval": 0.5,
+        },
+    )
+
+    try:
+        ctx = init_from_eo_configuration()
+        assert ctx._task_stream_file == str(tmp_path / "task-stream.html")
+        assert ctx._memory_sampler_file == tmp_path / "memory.csv"
+        assert ctx._memory_sampler_config == {"interval": 0.5}
+        assert "interval" not in ctx._client_config
+    finally:
+        conf.clear_loaded_configurations()

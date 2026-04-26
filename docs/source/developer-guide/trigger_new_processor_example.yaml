@@ -65,7 +65,7 @@ I/O:
       writer_params: { }
 # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
 dask_context: # Optional
-  # one of ClusterType: local, gateway, address
+  # one of ClusterType: local, gateway, address, disabled
   cluster_type: local
   # All these parameters will be directly given to the dask cluster constructor for example LocalCluster
   cluster_config:
@@ -75,6 +75,17 @@ dask_context: # Optional
   client_config: { }
   # Activate the dask performance report file writing in this file
   performance_report_file: report.html
+  # Export sampled distributed memory usage to this CSV file.
+  # If measures is set, one file per measure will be written from this base name: ex memory_process.csv .
+  memory_sampler_file: memory.csv
+  # Forwarded to distributed.diagnostics.MemorySampler.sample
+  memory_sampler_config:
+    interval: 0.5
+    measures: [ process, managed ]
+  # Forward distributed worker logs from this logger name
+  forward_worker_logger: distributed.worker
+  # Logging level used when forwarding distributed worker logs
+  forward_worker_logger_level: 20
 # > logging : Any logging file(s) to load to the EOLogging facility
 logging: # Optional
   - "$EOPF_ROOT/docs/source/quickstart/demo/logging_conf/logging_proto_s2_msi.json" # EXPORT THE ENVIRONMENT VARIABLE

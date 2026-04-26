@@ -208,6 +208,18 @@ dask_context: # Optional
   client_config: { }
   # Optional : Activate the dask performance report file writing in this file
   performance_report_file: report.html
+  # Optional : Export the dashboard task stream as a standalone HTML file
+  task_stream_file: task-stream.html
+  # Optional : Export sampled distributed memory usage to this CSV file
+  memory_sampler_file: memory.csv
+  # Optional : Memory sampler config forwarded to distributed.diagnostics.MemorySampler.sample
+  memory_sampler_config:
+    interval: 0.5
+    measures: [process, managed, unmanaged]
+  # Optional : Forward distributed worker logs from this logger name
+  forward_worker_logger: distributed.worker
+  # Optional : Logging level used when forwarding distributed worker logs
+  forward_worker_logger_level: 20
   # Optional : Set config on dask side, dict same as in dask.config.set
   dask_config: { }
 # > logging : Any logging file(s) to load to the EOLogging facility

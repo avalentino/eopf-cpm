@@ -77,7 +77,11 @@ EOConfiguration().register_requested_parameter(
 EOConfiguration().register_requested_parameter(
     "triggering__validate_mode",
     "STRUCTURE",
-    description="Validation mode, python Flags : STRUCTURE | STAC, NONE, MODEL | STAC, FULL ( full validation)",
+    description=(
+        "Validation mode, python Flags : STRUCTURE | CONFORMANCE, NONE, "
+        "MODEL | CONFORMANCE, FULL (full validation). CONFORMANCE enforces "
+        "the ProductConvention, including STAC and CPM metadata rules."
+    ),
 )
 EOConfiguration().register_requested_parameter(
     "triggering__use_default_filename",

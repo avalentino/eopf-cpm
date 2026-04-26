@@ -6,11 +6,14 @@ Validate a DataTree EOProduct/EOContainer
 Multiple levels of product/container datatree validation are provided:
 
 - STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
-- STAC : Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
-  and that a listed extension is used in the properties.
+- CONFORMANCE : Validation against the ProductConvention. This includes
+  validation of STAC metadata, mandatory core extensions, additional
+  extensions used, and CPM-specific metadata rules. It also checks that an
+  extension used in properties is listed in the extensions element and that
+  a listed extension is used in the properties.
 - MODEL : Validation against a pydantic model.
 - NONE : Placeholder to deactivate validation. Only when developing
-- FULL : Activate STRUCTURE + STAC + MODEL
+- FULL : Activate STRUCTURE + CONFORMANCE + MODEL
 
 
 These are Python Flags meaning that that can be aggregated :
@@ -22,14 +25,14 @@ These are Python Flags meaning that that can be aggregated :
     mode = parse_flag_expr("STRUCTURE | MODEL", ValidationMode)
     print("STRUCTURE | MODEL")
     print(mode)
-    mode =  ValidationMode.STAC|ValidationMode.STRUCTURE
-    print("STRUCTURE | STAC")
+    mode =  ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE
+    print("STRUCTURE | CONFORMANCE")
     print(mode)
     mode = ValidationMode.FULL
     print("FULL")
     print(mode)
     print(mode)                  # ValidationMode.FULL
-    print(mode & ValidationMode.STAC)    # ValidationMode.STAC
+    print(mode & ValidationMode.CONFORMANCE)    # ValidationMode.CONFORMANCE
     print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
     print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
@@ -216,7 +219,7 @@ Here is an example of a valid EOProduct :
     product.cpm.sort_processing_history()
 
 
-    result = product.cpm.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
+    result = product.cpm.is_valid(validation_mode=ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE)
     assert result
     print(result)
 

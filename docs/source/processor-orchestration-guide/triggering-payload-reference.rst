@@ -42,8 +42,9 @@ following template can be found in the installation folder
       triggering__temporary_shared: true
       # Validate the outputs of the processing units
       triggering__validate_run: true
-      # Validation mode on product if validate_run is True, can be STAC/STRUCTURE/NONE ( see ValidationMode)
-      triggering__validate_mode: STAC
+      # Validation mode on product if validate_run is True, can be CONFORMANCE/STRUCTURE/NONE
+      # CONFORMANCE enforces the ProductConvention, including STAC and CPM metadata rules
+      triggering__validate_mode: CONFORMANCE
       # Triggering error policy, FAIL_FAST, FAIL_ON_CRITICAL and BEST_EFFORTS
       triggering__error_policy: FAIL_FAST
       # Temporary folder parameters, optional, folder default to gettempdir()

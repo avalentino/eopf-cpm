@@ -240,9 +240,9 @@ def container_model() -> EOContainerModel:
     "validation_mode",
     [
         (ValidationMode.STRUCTURE),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE),
+        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE),
         (ValidationMode.STRUCTURE | ValidationMode.MODEL),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE | ValidationMode.MODEL),
         ValidationMode.NONE,
     ],
 )

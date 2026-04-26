@@ -238,7 +238,7 @@ class CPMProductAccessor:
         self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = value
 
     @property
-    def product_kind(self) -> str:
+    def product_kind(self) -> ProductKind:
         """
         Returns one of:
             - "eoproduct"

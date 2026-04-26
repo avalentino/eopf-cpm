@@ -40,6 +40,7 @@ from eopf.product.datatree_product_validation import (
     validate_product_against_installed_model,
     validate_product_against_model,
 )
+from eopf.product.datatree_stac_validation import check_stac_validity
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
@@ -47,7 +48,6 @@ from eopf.product.datatree_validation import (
     ValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
-    check_stac_validity,
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
@@ -85,7 +85,8 @@ def is_valid_container(
         container (EOContainer): input EOContainer
         validation_mode (str): selected validation mode: possible values:
             - STRUCTURE : only verify structure
-            - STAC : STAC attr validation
+            - CONFORMANCE : validate conformance with the ProductConvention,
+              including STAC and CPM metadata rules
             - MODEL : validate against pydantic model
     Returns
     -------
@@ -97,7 +98,7 @@ def is_valid_container(
     anomalies: List[AnomalyDescriptor] = []
     checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
         ValidationMode.STRUCTURE: [check_eocontainer_validity],
-        ValidationMode.STAC: [check_stac_validity],
+        ValidationMode.CONFORMANCE: [check_stac_validity],
         ValidationMode.MODEL: [validate_container_against_installed_model],
         ValidationMode.NONE: [],
     }

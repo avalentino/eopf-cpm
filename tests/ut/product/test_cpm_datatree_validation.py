@@ -253,7 +253,8 @@ def product_model() -> EOProductModel:
             ),
             "processing_history": AttributeModel(required=False, dont_look_under=True),
             "stac_discovery/properties/processing:software": AttributeModel(
-                required=False, dont_look_under=True,
+                required=False,
+                dont_look_under=True,
             ),
         },
         variables={
@@ -275,8 +276,8 @@ def product_model() -> EOProductModel:
 @pytest.mark.parametrize(
     "validation_mode",
     [
-        (ValidationMode.STAC | ValidationMode.STRUCTURE),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE),
+        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE | ValidationMode.MODEL),
         ValidationMode.NONE,
     ],
 )
@@ -289,8 +290,8 @@ def test_product_is_valid(product, validation_mode):
 @pytest.mark.parametrize(
     "validation_mode",
     [
-        (ValidationMode.STAC | ValidationMode.STRUCTURE),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE),
+        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE | ValidationMode.MODEL),
     ],
 )
 def test_product_is_invalid(invalid_product, validation_mode):
@@ -299,10 +300,7 @@ def test_product_is_invalid(invalid_product, validation_mode):
     assert not flag
     found_standard_error = False
     for anom in anoms:
-        if (
-                anom.description.find("standard_name") != -1
-                and anom.description.find("invalid") != -1
-        ):
+        if anom.description.find("standard_name") != -1 and anom.description.find("invalid") != -1:
             found_standard_error = True
             print(anom)
     assert found_standard_error
@@ -313,7 +311,9 @@ def test_product_dimensions(product):
     anomalies = []
 
     check_coherent_dimension_product(
-        out_anomalies=anomalies, product=product, logger=None,
+        out_anomalies=anomalies,
+        product=product,
+        logger=None,
     )
 
     assert len(anomalies) == 0
@@ -323,7 +323,9 @@ def test_product_dimensions(product):
 def test_product_invalid_dimensions(invalid_product):
     anomalies = []
     check_coherent_dimension_product(
-        out_anomalies=anomalies, product=invalid_product, logger=None,
+        out_anomalies=anomalies,
+        product=invalid_product,
+        logger=None,
     )
     assert len(anomalies) != 0
 

@@ -142,7 +142,7 @@ class EOQCValid(EOQC):
 
     """
 
-    validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE
+    validation_mode: ValidationMode = ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE
 
     def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         if eo_object.cpm.product_kind == EOPRODUCT_CATEGORY:

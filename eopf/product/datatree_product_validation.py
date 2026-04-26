@@ -57,6 +57,7 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
+from eopf.product.datatree_stac_validation import check_stac_validity
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
@@ -64,7 +65,6 @@ from eopf.product.datatree_validation import (
     ValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
-    check_stac_validity,
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
@@ -173,7 +173,8 @@ def is_valid_product(
         product (DataTree): input DataTree
         validation_mode (str): selected validation mode: possible values:
             - STRUCTURE : only verify structure
-            - STAC : STAC attr validation
+            - CONFORMANCE : validate conformance with the ProductConvention (STAC/GEOZarr etc),
+              including STAC and CPM metadata rules
             - MODEL : validate against pydantic model
     Returns
     -------
@@ -186,7 +187,7 @@ def is_valid_product(
     anomalies: List[AnomalyDescriptor] = []
     checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
         ValidationMode.STRUCTURE: [check_eoproduct_validity],
-        ValidationMode.STAC: [check_stac_validity],
+        ValidationMode.CONFORMANCE: [check_stac_validity],
         ValidationMode.MODEL: [validate_product_against_installed_model],
         ValidationMode.NONE: [],
     }

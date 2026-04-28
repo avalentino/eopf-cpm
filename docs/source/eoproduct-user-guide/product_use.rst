@@ -203,7 +203,7 @@ DataTree, not a native xarray or DataTree feature.
     olci_l1.cpm.get_item("OA03")
     olci_l1
 
-|**Setting DataTree short_names**
+**Setting DataTree short_names**
 
 Short names are managed independently from ``product_type`` contrary to
 V2. Once ``tree.cpm.short_names`` is defined, you can use
@@ -296,8 +296,10 @@ registry, populate them explicitly:
 
 .. jupyter-execute::
 
-    eop2.cpm.populate_assets_with_shortnames()
-    eop2.cpm.assets
+    from eopf.product.product_stac_convention import StacProductConvention
+
+    StacProductConvention.populate_assets_with_shortnames(eop2, eop2.cpm.short_names)
+    StacProductConvention.assets(eop2)
 
 **Setting processing version and software list**
 
@@ -306,7 +308,7 @@ The processing version and software list can be updated using semantic versionin
 .. jupyter-execute::
 
     eop.cpm.processing_version = "1.0.0"
-    eop.cpm.add_processing_software_entry("myprocessor","1.0.0")
+    StacProductConvention.add_processing_software_entry(eop,"myprocessor","1.0.0")
 
 
 You can also retrieve the official versions of PFSD/CPM to put in the software list:
@@ -323,15 +325,15 @@ Then add it to the product:
 
 .. jupyter-execute::
 
-    eop.cpm.add_version_entry(version_entry)
-    eop.cpm.processing_software
+    StacProductConvention.add_version_entry(eop,version_entry)
+    StacProductConvention.processing_software(eop)
 
 To add the current CPM version:
 
 .. jupyter-execute::
 
-    eop.cpm.add_cpm_software_entry()
-    eop.cpm.processing_software
+    StacProductConvention.add_cpm_software_entry(eop)
+    StacProductConvention.processing_software(eop)
 
 
 **Registering a new product type and version**
@@ -388,7 +390,7 @@ writers, in other supported formats. However there are some limitations:
 | SAFE original        | Best-effort back-conversion, some formats are not possible, might have missing information           |
 +----------------------+------------------------------------------------------------------------------------------------------+
 
-|br| **DataTree writing**
+**DataTree writing**
 
 eopf-cpm provides ``write_datatree`` and helper methods such as
 ``tree.cpm.to_zarr()``. The selected writer applies CPM defaults for

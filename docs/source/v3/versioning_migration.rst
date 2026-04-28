@@ -17,7 +17,7 @@ The objective is to make all produced products explicitly versioned and
 traceable.
 
 Processing versioning
-------------------
+---------------------
 
 Products must now populate ``processing:version`` using **Semantic
 Versioning (SemVer)** format.

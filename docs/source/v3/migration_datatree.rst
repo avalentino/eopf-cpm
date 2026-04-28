@@ -69,8 +69,7 @@ The DataTree:
 - Contains ``xarray.Dataset`` objects at each node
 - Is compatible with the wider scientific Python ecosystem
 
-See the `xarray DataTree
-documentation `__
+See the `xarray DataTree documentation <https://docs.xarray.dev/en/stable/user-guide/data-structures.html#datatree>`_
 for details on the DataTree data model.
 
 Change in object semantics: xarray vs EOProduct/EOVariable…
@@ -111,8 +110,7 @@ To preserve CPM-specific concepts, CPM V3 introduces a **custom xarray
 accessor**, available directly on the DataTree (and its underlying
 Datatrees).
 
-See the `xarray custom accessor
-documentation `__
+See the `xarray custom accessor documentation <https://docs.xarray.dev/en/stable/internals/extending-xarray.html>`_
 for details on defining and using xarray accessors.
 
 .. code:: python
@@ -203,8 +201,7 @@ See :ref:`product_convention` and
    in native xarray attributes.
 
    This behavior follows xarray’s design philosophy. See the `xarray
-   custom accessor
-   documentation `__.
+   custom accessor documentation <https://docs.xarray.dev/en/stable/internals/extending-xarray.html>`_.
 
 --------------
 

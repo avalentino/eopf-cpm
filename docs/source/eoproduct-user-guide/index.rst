@@ -18,6 +18,7 @@ examples that describe many common tasks that you can accomplish when using a Da
    Processing History in EOProduct <processing_history>
    How to use a DataArray in CPM <variable>
    Supported product formats <supported_formats>
+   DataTree compatibility <datatree_compatibility>
    Converting products <convert>
    Scaling and masking <scale_mask>
    Product Merge <product_merge>

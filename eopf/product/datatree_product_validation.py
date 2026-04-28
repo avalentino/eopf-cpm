@@ -332,16 +332,17 @@ def check_coherent_dimension_product(
     """
     Perform a full traversal of a DataTree and validate global dimension coherence.
 
-    Rules enforced:
-    ---------------
+    Rules enforced
+    --------------
     1. No variable may reuse the same dimension name twice.
        Example: dims=("x", "x") → anomaly.
 
     2. If two variables share the same dimension *name*, then that dimension
        must have consistent:
-         - length
-         - presence of coordinates (either all have coords or none)
-         - coordinate values (must be identical)
+
+       - length
+       - presence of coordinates (either all have coords or none)
+       - coordinate values (must be identical)
 
     3. If the product intentionally mixes resolutions, different dimension *names*
        must be used (e.g. x_10m, x_20m). Length mismatches are treated as anomalies.

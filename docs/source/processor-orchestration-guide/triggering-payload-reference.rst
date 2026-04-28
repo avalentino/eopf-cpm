@@ -238,8 +238,8 @@ following template can be found in the installation folder
 Rules by section
 ================
 
-*_params:
-    Any "*_params" tag in the payload file allows those parameters ::
+``*_params``:
+    Any ``*_params`` tag in the payload file allows those parameters ::
 
       ---
       *_params:

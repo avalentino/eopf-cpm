@@ -147,7 +147,7 @@ Apply simple computations on your product variables
   .. note::
 
      Since Xarray variables use Dask arrays, you have to launch the `compute` method
-     to launch the previous computations. For more information on how to use Dask, please consult :ref:`dask` section.
+     to launch the previous computations. For more information on how to use Dask, please consult :ref:`dask-guide` section.
 
 - You can also plot your array variables:
 

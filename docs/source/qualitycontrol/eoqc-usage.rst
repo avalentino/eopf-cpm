@@ -47,7 +47,7 @@ The eopf.qualitycontrol component is designed to be used in the following modes:
 
 - As a standalone post-processor that can be executed by the master workflow as an independent processor.
 - As a python module that can be imported and used by other processors or inside the triggering module
-just before the final output product generation.
+  just before the final output product generation.
 
 It performs a series of automated checks which result in passed/failed criteria.
 The checks results are gathered in a QC report, which is the main output of the eopf.qualitycontrol module.
@@ -70,7 +70,7 @@ The command is ``eopf qualitycontrol check product_path``
         " [--add-config-folder] = Additional configuration folder path to use"
         " [--checklist-file] = Checklist file name with path, if not provided default file is used"
 
-The thresholds and formulas are provided in the inspection file (*_inspections.json)
+The thresholds and formulas are provided in the inspection file (``*_inspections.json``)
 in the configuration folder. By default, there is a search to find matching check list and
 inspection parameters with the product type.
 
@@ -237,7 +237,7 @@ The overall quality flag is OK if all checks are passed; and KO in case of one o
 
 
 What is the EOQC Processor and how to use it ?
-===========================================
+==============================================
 
 .. spelling:word-list::
 
@@ -259,7 +259,7 @@ The main entry point for the EOQC Processor is :py:class:`~eopf.qualitycontrol.e
 .. autoclass:: eopf.qualitycontrol.eo_qc_processor.EOQCProcessor
 
 
-Additional checklists and inspection files (files with "*_inspections.json" nams) can be registered at the EOQCProcessor
+Additional checklists and inspection files (files with ``*_inspections.json`` names) can be registered at the EOQCProcessor
 creation using the config_folders parameters.
 
 

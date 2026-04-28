@@ -602,7 +602,9 @@ class CPMProductAccessor:
     def resolve(self, path: str) -> xr.DataArray | xr.Dataset | DataTree:
         """
         Resolve a product-relative path to a node or variable.
-        Accepts:
+
+        Accepted forms::
+
             /a/b/c
             a/b/c
             a/b/c/var

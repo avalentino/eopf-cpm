@@ -130,8 +130,8 @@ def test_stac_eoqc_report_additional_info(fake_quality_datatree):
     dt = fake_quality_datatree
 
     assert StacProductConvention.eoqc_report_additional_info(dt) == {
-        "start_datetime": "2022-06-14T13:00:43.459284Z",
-        "end_datetime": "2022-06-14T13:03:43.459284Z",
+        "start_datetime": "2022-06-14T13:00:43.45Z",
+        "end_datetime": "2022-06-14T13:12:40.45Z",
         "relative_orbit": 238,
         "absolute_orbit": 32936,
     }

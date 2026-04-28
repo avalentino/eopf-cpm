@@ -24,24 +24,23 @@ from eopf import EOLogging
 from eopf.common.constants import EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_product_validation import (
-    MANDATORY_GROUPS,
     EOProductModel,
     EOVariableModel,
-    ValidationMode,
     check_coherent_dimension_product,
-    is_valid_product,
     model_to_product,
     product_to_model,
     validate_product_against_model,
 )
-from eopf.product.datatree_validation import AttributeModel
+from eopf.product.datatree_validation import AttributeModel, ValidationMode
+from eopf.product.product_stac_convention import StacProductConvention
+from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
 
 
 @pytest.fixture
 def product() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in MANDATORY_GROUPS:
+    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
@@ -120,7 +119,7 @@ def product() -> DataTree:
 def invalid_product() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in MANDATORY_GROUPS:
+    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
@@ -282,7 +281,7 @@ def product_model() -> EOProductModel:
     ],
 )
 def test_product_is_valid(product, validation_mode):
-    flag, anoms = is_valid_product(product, validation_mode=validation_mode)
+    flag, anoms = StacProductConvention.is_valid_product(product, validation_mode=validation_mode)
     assert flag
 
 
@@ -295,7 +294,7 @@ def test_product_is_valid(product, validation_mode):
     ],
 )
 def test_product_is_invalid(invalid_product, validation_mode):
-    flag, anoms = is_valid_product(invalid_product, validation_mode=validation_mode)
+    flag, anoms = StacProductConvention.is_valid_product(invalid_product, validation_mode=validation_mode)
     print(anoms)
     assert not flag
     found_standard_error = False

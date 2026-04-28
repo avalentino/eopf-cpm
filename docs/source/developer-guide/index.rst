@@ -19,5 +19,6 @@ cpm library in a processor.
    How to handle exceptions of the processor ? <exception_handling>
    How to handle temporary files <temporary_folder>
    How to use breakpoint objects (debugging output data) ? <breakpoint>
+   ProductConvention implications <product_convention_implications>
    How to use stores, accessors and mapping files ? <store-developer-guide/index>
    Other modules <additional-modules/index>

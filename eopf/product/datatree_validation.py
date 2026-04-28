@@ -31,7 +31,6 @@ from jsonschema import ValidationError
 from pydantic import BaseModel, Field, PlainSerializer, PrivateAttr, field_serializer, field_validator
 from xarray import DataArray, Dataset, DataTree
 
-from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.functions_utils import get_all_paths_in_dict, resolve_path_in_dict
 from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
 
@@ -86,22 +85,6 @@ def append_to_anomalies(
     )
     if logger is not None:
         logger.debug(reason)
-
-
-def is_valid(
-    eop: DataTree,
-    validation_mode: Optional[ValidationMode] = None,
-) -> tuple[bool, List[AnomalyDescriptor]]:
-    if eop.cpm.product_kind == EOPRODUCT_CATEGORY:
-        from eopf.product.datatree_product_validation import is_valid_product
-
-        return is_valid_product(eop, validation_mode=validation_mode)
-    if eop.cpm.product_kind == EOCONTAINER_CATEGORY:
-        from eopf.product.datatree_container_validation import is_valid_container
-
-        return is_valid_container(eop, validation_mode=validation_mode)
-
-    raise ValueError("Unknown product kind")
 
 
 ############################################

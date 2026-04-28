@@ -24,7 +24,7 @@ from xarray import DataTree
 from eopf import __version__, open_datatree
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.logging import EOLogging
-from eopf.product.datatree_validation import ValidationMode, is_valid
+from eopf.product.datatree_validation import ValidationMode
 
 
 @click.command(
@@ -55,7 +55,7 @@ def validate_cli(source_path: str, mode: str | None) -> None:
         eop: DataTree = open_datatree(filename_or_obj=source_path)
         logger.info(f"EO {eop.name} successfully loaded, starting to validate")
 
-        _, anomalies = is_valid(eop, validation_mode=validation_mode)
+        _, anomalies = eop.cpm.is_valid(validation_mode=validation_mode)
 
         if anomalies:
             logger.error(f"Product {eop.name} is not valid !!!")

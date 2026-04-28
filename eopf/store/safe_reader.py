@@ -63,6 +63,8 @@ from eopf.exceptions.errors import (
 )
 from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.logging.log import EOLogging
+from eopf.product.product_convention_provider import get_product_convention
+from eopf.product.product_stac_convention import StacProductConvention
 from eopf.product.utils.dtree_transformers_utils import (
     transformation_apply_spacing,
     transformation_astype,
@@ -265,6 +267,7 @@ class EODataTreeSafeReader(EOReader):
             If the product cannot be opened by this reader or if loading
             fails.
         """
+        self._assert_stac_product_convention()
         if mapping_path is None and mapping_manager is None:
             raise ValueError("mapping_path cannot be None when mapping_manager is not provided")
 
@@ -299,6 +302,15 @@ class EODataTreeSafeReader(EOReader):
                 self.__reset()
             except Exception as cleanup_err:
                 self._logger.warning(f"Cleanup failed during open_datatree: {cleanup_err}")
+
+    def _assert_stac_product_convention(self) -> type[StacProductConvention]:
+
+        convention = get_product_convention()
+        if not issubclass(convention, StacProductConvention):
+            raise StoreLoadFailure(
+                "EOSafeStore requires StacProductConvention; configure it before calling open_datatree()",
+            )
+        return convention
 
     def _prepare_open_inputs(
         self,
@@ -370,7 +382,8 @@ class EODataTreeSafeReader(EOReader):
         root.cpm.product_type = product_type
         root.cpm.processing_version = processing_version
         root.cpm.rebuild_short_names_from_tree()
-        root.cpm.populate_assets_with_shortnames()
+        stac_product_convention = self._assert_stac_product_convention()
+        stac_product_convention.populate_assets_with_shortnames(root, root.cpm.short_names)
         self._attach_version_info(root, product_type, processing_version, mapping_version)
         self._logger.info(root.attrs)
         return root
@@ -400,8 +413,9 @@ class EODataTreeSafeReader(EOReader):
                 f"Selected {mapping_version} does not match documented {version_entry.mapping_version} "
                 f"or product type {product_type} and version {processing_version}",
             )
-        root.cpm.add_version_entry(version_entry)
-        root.cpm.add_cpm_software_entry()
+        stac_product_convention = self._assert_stac_product_convention()
+        stac_product_convention.add_version_entry(root, version_entry)
+        stac_product_convention.add_cpm_software_entry(root)
 
     def _initialize_mapping(
         self,

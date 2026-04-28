@@ -22,12 +22,11 @@ EOContainer validation implementation
 import re
 from logging import Logger
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, field_validator
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
@@ -40,12 +39,10 @@ from eopf.product.datatree_product_validation import (
     validate_product_against_installed_model,
     validate_product_against_model,
 )
-from eopf.product.datatree_stac_validation import check_stac_validity
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
-    ValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
     validate_attrs_against_jsonschema,
@@ -70,45 +67,6 @@ from eopf.product.model_factory import EOPFModelFactory
 # * Other metadata:
 # 	- Generic validation: No particular restrictions
 #   - Template validation: other metadata should respect the template
-
-
-def is_valid_container(
-    container: DataTree,
-    validation_mode: Optional[ValidationMode] = None,
-) -> tuple[bool, List[AnomalyDescriptor]]:
-    """
-    Returns a boolean indicating the validity of the product
-    And the list of anomalies
-
-    Parameters
-    ----------
-        container (EOContainer): input EOContainer
-        validation_mode (str): selected validation mode: possible values:
-            - STRUCTURE : only verify structure
-            - CONFORMANCE : validate conformance with the ProductConvention,
-              including STAC and CPM metadata rules
-            - MODEL : validate against pydantic model
-    Returns
-    -------
-        Boolean indicating whether a product is valid
-        List of anomalies, empty if none found
-    """
-    logger = EOLogging().get_logger("eopf.container.validation")
-    validation_mode = validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
-    anomalies: List[AnomalyDescriptor] = []
-    checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
-        ValidationMode.STRUCTURE: [check_eocontainer_validity],
-        ValidationMode.CONFORMANCE: [check_stac_validity],
-        ValidationMode.MODEL: [validate_container_against_installed_model],
-        ValidationMode.NONE: [],
-    }
-
-    # try:
-    for m in ValidationMode:
-        if (validation_mode & m) == m:
-            for check in checks_to_do[m]:
-                check(container, anomalies, logger)
-    return len(anomalies) == 0, anomalies
 
 
 ############################################

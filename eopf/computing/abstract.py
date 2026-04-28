@@ -497,7 +497,7 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         for p in products.values():
-            # input is a list of productss
+            # input is a list of products
             if is_iterable(p):
                 for pp in p:
                     if isinstance(pp, DataTree):
@@ -525,9 +525,9 @@ def _build_id_list(mapping_data: MappingDataType) -> List[str]:
         if is_iterable(input_ptr):
             for sub_input in input_ptr:
                 if isinstance(sub_input, DataTree):
-                    id_list.append(sub_input.attrs["stac_discovery"]["id"])
+                    id_list.append(sub_input.cpm.id)
         elif isinstance(input_ptr, DataTree):
-            id_list.append(input_ptr.attrs["stac_discovery"]["id"])
+            id_list.append(input_ptr.cpm.id)
         else:
             raise ValueError("Can't handle id for non DataTree types")
     return id_list

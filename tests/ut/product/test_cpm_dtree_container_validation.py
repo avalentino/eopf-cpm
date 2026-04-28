@@ -26,23 +26,23 @@ from eopf.common.file_utils import load_json_file
 from eopf.product.datatree_container_validation import (
     EOContainerModel,
     container_to_model,
-    is_valid_container,
     model_to_container,
     validate_container_against_model,
 )
 from eopf.product.datatree_product_validation import (
-    MANDATORY_GROUPS,
     EOProductModel,
     EOVariableModel,
 )
 from eopf.product.datatree_validation import AttributeModel, ValidationMode
+from eopf.product.product_stac_convention import StacProductConvention
+from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
 
 
 @pytest.fixture
 def container() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in MANDATORY_GROUPS:
+    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
@@ -248,7 +248,7 @@ def container_model() -> EOContainerModel:
 )
 def test_container_is_valid(container, validation_mode):
     print(container.attrs)
-    flag, anom = is_valid_container(container, validation_mode=validation_mode)
+    flag, anom = StacProductConvention.is_valid_container(container, validation_mode=validation_mode)
     print(anom)
     assert flag
 

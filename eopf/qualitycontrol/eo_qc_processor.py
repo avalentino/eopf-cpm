@@ -36,6 +36,7 @@ from eopf import EOLogging
 from eopf.common import date_utils
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.exceptions import InvalidProductError
+from eopf.product.product_convention_provider import get_product_convention
 from eopf.qualitycontrol.eo_qc import EOQCCheckResult
 from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
 
@@ -310,12 +311,7 @@ class EOQCProcessor:
 
         try:
             report.update(
-                {
-                    "start_datetime": eo_object.attrs["stac_discovery"]["properties"]["start_datetime"],
-                    "end_datetime": eo_object.attrs["stac_discovery"]["properties"]["end_datetime"],
-                    "relative_orbit": eo_object.attrs["stac_discovery"]["properties"]["sat:relative_orbit"],
-                    "absolute_orbit": eo_object.attrs["stac_discovery"]["properties"]["sat:absolute_orbit"],
-                },
+                get_product_convention().eoqc_report_additional_info(eo_object),
             )
         except KeyError as e:
             self._logger.error(f"Missing attributes in product : {e}")

@@ -81,7 +81,13 @@ Create your first product
             }
      new_eoproduct.cpm.declare_as_product()
      # Add your processor to the list of software entry
-     new_eoproduct.cpm.add_processing_software_entry("MyProcessor","1.0.0")
+     from eopf.product.product_stac_convention import StacProductConvention
+
+     StacProductConvention.add_processing_software_entry(
+         new_eoproduct,
+         "MyProcessor",
+         "1.0.0",
+     )
 
      # Check if your new product is valid (it should be the case if it contains
      # mandatory groups)

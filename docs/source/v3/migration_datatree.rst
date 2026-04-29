@@ -161,14 +161,14 @@ Migration impact:
 -  Configure custom conventions during application startup, before
    opening products, creating processor inputs, running validation, or
    generating EOQC reports
--  STAC validation is now the default ``CONFORMANCE`` check provided by
+-  STAC validation is now the default ``METADATA`` check provided by
    ``StacProductConvention``. In practice, code that previously treated
    STAC validation as product-structure validation must now request
-   ``ValidationMode.CONFORMANCE``.
+   ``ValidationMode.METADATA``.
 -  ``tree.cpm.is_valid(...)`` and ``tree.cpm.validate(...)`` are the
    preferred validation entry points. The CPM accessor dispatches to the
    active product convention, which then decides how ``STRUCTURE``,
-   ``CONFORMANCE`` and ``MODEL`` are implemented.
+   ``METADATA`` and ``MODEL`` are implemented.
 -  ``datatree_product_validation`` still contains reusable structural
    check functions such as ``check_eoproduct_validity``, but it is no
    longer the place where application code should select the global

@@ -55,8 +55,8 @@ whether the root is an EOProduct or EOContainer, then delegates to the
 active convention through ``is_valid_product(...)`` or
 ``is_valid_container(...)``.
 
-``ValidationMode.CONFORMANCE`` is implemented by the active convention.
-With the default ``StacProductConvention``, ``CONFORMANCE`` is the STAC
+``ValidationMode.METADATA`` is implemented by the active convention.
+With the default ``StacProductConvention``, ``METADATA`` is the STAC
 metadata validation mode. Changing the convention can therefore change
 which metadata rules are enforced by ``tree.cpm.is_valid(...)`` and
 ``tree.cpm.validate(...)``.

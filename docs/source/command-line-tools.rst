@@ -249,8 +249,8 @@ validate
 
         source_path = Source product to validate (SAFE/ZARR)
 
-        [--mode] = mode to use to validate python Flags : STRUCTURE | CONFORMANCE, NONE,
-        MODEL | CONFORMANCE, FULL (full validation). CONFORMANCE enforces the
+        [--mode] = mode to use to validate python Flags : STRUCTURE | METADATA, NONE,
+        MODEL | METADATA, FULL (full validation). METADATA enforces the
         ProductConvention, including STAC and CPM metadata rules.
 
     Options:

@@ -6,14 +6,14 @@ Validate a DataTree EOProduct/EOContainer
 Multiple levels of product/container datatree validation are provided:
 
 - STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
-- CONFORMANCE : Validation against the ProductConvention. This includes
+- METADATA : Validation against the ProductConvention. This includes
   validation of STAC metadata, mandatory core extensions, additional
   extensions used, and CPM-specific metadata rules. It also checks that an
   extension used in properties is listed in the extensions element and that
   a listed extension is used in the properties.
 - MODEL : Validation against a pydantic model.
 - NONE : Placeholder to deactivate validation. Only when developing
-- FULL : Activate STRUCTURE + CONFORMANCE + MODEL
+- FULL : Activate STRUCTURE + METADATA + MODEL
 
 
 These are Python Flags meaning that that can be aggregated :
@@ -25,14 +25,14 @@ These are Python Flags meaning that that can be aggregated :
     mode = parse_flag_expr("STRUCTURE | MODEL", ValidationMode)
     print("STRUCTURE | MODEL")
     print(mode)
-    mode =  ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE
-    print("STRUCTURE | CONFORMANCE")
+    mode =  ValidationMode.METADATA | ValidationMode.STRUCTURE
+    print("STRUCTURE | METADATA")
     print(mode)
     mode = ValidationMode.FULL
     print("FULL")
     print(mode)
     print(mode)                  # ValidationMode.FULL
-    print(mode & ValidationMode.CONFORMANCE)    # ValidationMode.CONFORMANCE
+    print(mode & ValidationMode.METADATA)    # ValidationMode.METADATA
     print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
     print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
@@ -218,7 +218,7 @@ Here is an example of a valid EOProduct :
     product.cpm.sort_processing_history()
 
 
-    result, anoms = product.cpm.is_valid(validation_mode=ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE)
+    result, anoms = product.cpm.is_valid(validation_mode=ValidationMode.METADATA | ValidationMode.STRUCTURE)
     assert result
     print(result)
 

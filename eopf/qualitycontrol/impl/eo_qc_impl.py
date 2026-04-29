@@ -142,7 +142,7 @@ class EOQCValid(EOQC):
 
     """
 
-    validation_mode: ValidationMode = ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE
+    validation_mode: ValidationMode = ValidationMode.METADATA | ValidationMode.STRUCTURE
 
     def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
         result_valid, anomalies = eo_object.cpm.is_valid(validation_mode=self.validation_mode)

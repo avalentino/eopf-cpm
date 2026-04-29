@@ -31,10 +31,10 @@ validation mode. STAC validation is now the default
 
 With the default ``StacProductConvention``, this means:
 
-- previous STAC validation maps to ``ValidationMode.CONFORMANCE``
+- previous STAC validation maps to ``ValidationMode.METADATA``
 - product hierarchy checks remain ``ValidationMode.STRUCTURE``
 - pydantic schema checks remain ``ValidationMode.MODEL``
-- ``ValidationMode.FULL`` runs ``STRUCTURE | CONFORMANCE | MODEL``
+- ``ValidationMode.FULL`` runs ``STRUCTURE | METADATA | MODEL``
 
 Previous intent:
 
@@ -49,7 +49,7 @@ Updated CPM V3 usage:
 
     from eopf.product.datatree_validation import ValidationMode
 
-    product.cpm.validate(validation_mode=ValidationMode.CONFORMANCE)
+    product.cpm.validate(validation_mode=ValidationMode.METADATA)
 
 For workflows that previously combined product structure and STAC
 metadata validation, request both flags explicitly:
@@ -57,10 +57,10 @@ metadata validation, request both flags explicitly:
 .. code-block:: python
 
     product.cpm.validate(
-        validation_mode=ValidationMode.STRUCTURE | ValidationMode.CONFORMANCE,
+        validation_mode=ValidationMode.STRUCTURE | ValidationMode.METADATA,
     )
 
-The name ``CONFORMANCE`` is intentional: this validation step is
+The name ``METADATA`` is intentional: this validation step is
 implemented by the active product convention. For the default
 ``StacProductConvention`` it validates STAC metadata and extension
 conformance. A custom product convention may implement different

@@ -275,8 +275,8 @@ def product_model() -> EOProductModel:
 @pytest.mark.parametrize(
     "validation_mode",
     [
-        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE),
-        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL),
         ValidationMode.NONE,
     ],
 )
@@ -289,8 +289,8 @@ def test_product_is_valid(product, validation_mode):
 @pytest.mark.parametrize(
     "validation_mode",
     [
-        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE),
-        (ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL),
     ],
 )
 def test_product_is_invalid(invalid_product, validation_mode):

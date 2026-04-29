@@ -78,8 +78,8 @@ EOConfiguration().register_requested_parameter(
     "triggering__validate_mode",
     "STRUCTURE",
     description=(
-        "Validation mode, python Flags : STRUCTURE | CONFORMANCE, NONE, "
-        "MODEL | CONFORMANCE, FULL (full validation). CONFORMANCE enforces "
+        "Validation mode, python Flags : STRUCTURE | METADATA, NONE, "
+        "MODEL | METADATA, FULL (full validation). METADATA enforces "
         "the ProductConvention, including STAC and CPM metadata rules."
     ),
 )

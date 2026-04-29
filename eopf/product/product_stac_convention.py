@@ -321,7 +321,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
             product (DataTree): input DataTree
             validation_mode (str): selected validation mode: possible values:
                 - STRUCTURE : only verify structure
-                - CONFORMANCE : validate conformance with the ProductConvention (STAC/GEOZarr etc),
+                - METADATA : validate conformance with the ProductConvention (STAC/GEOZarr etc),
                   including STAC and CPM metadata rules
                 - MODEL : validate against pydantic model
         Returns
@@ -335,7 +335,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
         anomalies: list[AnomalyDescriptor] = []
         checks_to_do: dict[ValidationMode, list[Callable[[Any, list[AnomalyDescriptor], Logger], None]]] = {
             ValidationMode.STRUCTURE: [check_eoproduct_validity],
-            ValidationMode.CONFORMANCE: [check_stac_validity],
+            ValidationMode.METADATA: [check_stac_validity],
             ValidationMode.MODEL: [validate_product_against_installed_model],
             ValidationMode.NONE: [],
         }
@@ -361,7 +361,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
             container (EOContainer): input EOContainer
             validation_mode (str): selected validation mode: possible values:
                 - STRUCTURE : only verify structure
-                - CONFORMANCE : validate conformance with the ProductConvention,
+                - METADATA : validate conformance with the ProductConvention,
                   including STAC and CPM metadata rules
                 - MODEL : validate against pydantic model
         Returns
@@ -374,7 +374,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
         anomalies: list[AnomalyDescriptor] = []
         checks_to_do: dict[ValidationMode, list[Callable[[Any, list[AnomalyDescriptor], Logger], None]]] = {
             ValidationMode.STRUCTURE: [check_eocontainer_validity],
-            ValidationMode.CONFORMANCE: [check_stac_validity],
+            ValidationMode.METADATA: [check_stac_validity],
             ValidationMode.MODEL: [validate_container_against_installed_model],
             ValidationMode.NONE: [],
         }

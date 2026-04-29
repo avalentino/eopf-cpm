@@ -40,15 +40,15 @@ MANDATORY_TOP_ATTR_CATEGORY = ("stac_discovery", "other_metadata")
 #  Generic functions
 ################################
 
-ValidationAnomalyCategories = Literal["STRUCTURE", "CONFORMANCE", "MODEL"]
+ValidationAnomalyCategories = Literal["STRUCTURE", "METADATA", "MODEL"]
 
 
 class ValidationMode(Flag):
     NONE = 0
     STRUCTURE = auto()
-    CONFORMANCE = auto()
+    METADATA = auto()
     MODEL = auto()
-    FULL = STRUCTURE | CONFORMANCE | MODEL
+    FULL = STRUCTURE | METADATA | MODEL
 
 
 @dataclass

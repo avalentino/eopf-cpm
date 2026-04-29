@@ -196,12 +196,12 @@ structural checks.
            if ValidationMode.STRUCTURE in mode:
                check_eoproduct_validity(product, anomalies, logger=None)
 
-           if ValidationMode.CONFORMANCE in mode:
+           if ValidationMode.METADATA in mode:
                geozarr = product.attrs.get("geozarr", {})
                if "id" not in geozarr:
                    anomalies.append(
                        AnomalyDescriptor(
-                           category="CONFORMANCE",
+                           category="METADATA",
                            description="Missing GeoZarr product id",
                        ),
                    )
@@ -232,7 +232,7 @@ Register the convention before any product metadata is accessed:
    product.cpm.processing_version = "1.0.0"
 
    is_valid, anomalies = product.cpm.is_valid(
-       validation_mode=ValidationMode.STRUCTURE | ValidationMode.CONFORMANCE,
+       validation_mode=ValidationMode.STRUCTURE | ValidationMode.METADATA,
    )
 
 Configuration lifetime
@@ -263,7 +263,7 @@ SAFE reading and writing populate STAC discovery metadata. Configure a
 custom convention only for workflows that can read, write, and validate
 that convention consistently.
 
-Validation mode ``CONFORMANCE`` is convention-aware. With the default
-convention, ``CONFORMANCE`` is the STAC validation mode: it validates
+Validation mode ``METADATA`` is convention-aware. With the default
+convention, ``METADATA`` is the STAC validation mode: it validates
 STAC metadata, mandatory core extensions, declared extension usage, and
 CPM metadata rules.

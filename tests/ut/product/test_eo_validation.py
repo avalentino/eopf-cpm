@@ -33,16 +33,16 @@ from eopf.product.datatree_validation import (
     "validation_mode, list_mode",
     [
         (
-                ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE,
-                [ValidationMode.CONFORMANCE, ValidationMode.STRUCTURE],
+                ValidationMode.METADATA | ValidationMode.STRUCTURE,
+                [ValidationMode.METADATA, ValidationMode.STRUCTURE],
         ),
         (
-                ValidationMode.CONFORMANCE | ValidationMode.STRUCTURE | ValidationMode.MODEL,
-                [ValidationMode.CONFORMANCE, ValidationMode.STRUCTURE, ValidationMode.MODEL],
+                ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL,
+                [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
         ),
         (
             ValidationMode.FULL,
-            [ValidationMode.CONFORMANCE, ValidationMode.STRUCTURE, ValidationMode.MODEL],
+            [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
         ),
         (ValidationMode.NONE, [ValidationMode.NONE]),
     ],
@@ -56,10 +56,10 @@ def test_validation_mode_flags(validation_mode, list_mode):
 @pytest.mark.parametrize(
     "validation_mode, list_mode",
     [
-        (ValidationMode.CONFORMANCE, [ValidationMode.CONFORMANCE, ValidationMode.STRUCTURE]),
+        (ValidationMode.METADATA, [ValidationMode.METADATA, ValidationMode.STRUCTURE]),
         (
-                ValidationMode.CONFORMANCE | ValidationMode.MODEL,
-                [ValidationMode.CONFORMANCE, ValidationMode.STRUCTURE, ValidationMode.MODEL],
+                ValidationMode.METADATA | ValidationMode.MODEL,
+                [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
         ),
     ],
 )

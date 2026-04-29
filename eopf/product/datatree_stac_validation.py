@@ -79,7 +79,7 @@ def check_stac_validity(
     if "stac_discovery" not in product.attrs:
         append_to_anomalies(
             out_anomalies,
-            "CONFORMANCE",
+            "METADATA",
             "No stac_discovery dict in products attributes, cancelling STAC validation",
             logger,
         )
@@ -89,7 +89,7 @@ def check_stac_validity(
     if not isinstance(stac_discovery_data, dict):
         append_to_anomalies(
             out_anomalies,
-            "CONFORMANCE",
+            "METADATA",
             "stac_discovery in products attributes is not a dict, cancelling STAC validation",
             logger,
         )
@@ -138,7 +138,7 @@ def check_stac_mandatory_list(
         except KeyError:
             append_to_anomalies(
                 out_anomalies,
-                "CONFORMANCE",
+                "METADATA",
                 f"STAC attributes {p} not found in STAC metadatas",
                 logger,
             )
@@ -157,7 +157,7 @@ def check_stac_extensions_list(
         if ext not in extensions:
             append_to_anomalies(
                 out_anomalies,
-                "CONFORMANCE",
+                "METADATA",
                 f"Mandatory extension {ext} not listed in stac_extensions",
                 logger,
             )
@@ -186,7 +186,7 @@ def check_stac_extension_usage(
         if ext not in extensions:
             append_to_anomalies(
                 out_anomalies,
-                "CONFORMANCE",
+                "METADATA",
                 f"Extension {ext} used in properties but not listed in stac_extensions",
                 logger,
             )
@@ -194,7 +194,7 @@ def check_stac_extension_usage(
         if ext not in ext_to_search:
             append_to_anomalies(
                 out_anomalies,
-                "CONFORMANCE",
+                "METADATA",
                 f"Extension {ext} listed in stac_extensions but not used",
                 logger,
             )
@@ -215,7 +215,7 @@ def check_stac_geometry(
                     if linear_ring[0] != linear_ring[-1]:
                         append_to_anomalies(
                             out_anomalies,
-                            "CONFORMANCE",
+                            "METADATA",
                             f"Linear ring {idx} in polygon is not closed",
                             logger,
                         )
@@ -254,7 +254,7 @@ def validate_against_jsonschema_file(
     except FileNotFoundError:
         append_to_anomalies(
             out_anomalies,
-            "CONFORMANCE",
+            "METADATA",
             f"STAC Extension {extension_file_to_validate} not found !!!",
             logger,
         )
@@ -267,7 +267,7 @@ def validate_against_jsonschema_file(
     except ValidationError as e:
         append_to_anomalies(
             out_anomalies,
-            "CONFORMANCE",
+            "METADATA",
             f"Error validating STAC metadata with extension {extension_file_to_validate}: {e}",
             logger,
         )

@@ -22,8 +22,8 @@ general_configuration: # Optional
   # Validate the outputs of the processing units
   triggering__validate_run: true
   # Validation mode on product if validate_run is True
-  # CONFORMANCE enforces the ProductConvention, including STAC and CPM metadata rules
-  triggering__validate_mode: CONFORMANCE
+  # METADATA enforces the ProductConvention, including STAC and CPM metadata rules
+  triggering__validate_mode: METADATA
   # Triggering error policy
   triggering__error_policy: FAIL_FAST
   # Temporary folder parameters, optional, folder default to gettempdir()

@@ -34,9 +34,9 @@ from eopf.product.datatree_validation import ValidationMode
         f"CPM Version {__version__}\n\n"
         "Options:\n"
         "  --mode  Validation mode expression using ValidationMode flags, for example:\n"
-        "          STRUCTURE | CONFORMANCE\n"
+        "          STRUCTURE | METADATA\n"
         "          NONE\n"
-        "          MODEL | CONFORMANCE\n"
+        "          MODEL | METADATA\n"
         "          FULL"
     ),
 )

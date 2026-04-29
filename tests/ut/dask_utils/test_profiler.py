@@ -14,9 +14,11 @@
 # limitations under the License.
 from pathlib import Path
 
-import dask.array as da
 import pytest
-from dask import delayed
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
+delayed = pytest.importorskip("dask").delayed
 
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import SingleThreadProfilerError

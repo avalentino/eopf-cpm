@@ -949,6 +949,7 @@ def test_any_path_protocol_list(
     assert path_obj.protocol_list() == protocols
 
 
+@pytest.mark.unit
 def test_any_path_add():
     """
     Unit test for path composition with "+" operator

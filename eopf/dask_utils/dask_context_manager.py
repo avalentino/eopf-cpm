@@ -36,7 +36,6 @@ from distributed.diagnostics import MemorySampler
 from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
-from eopf.common.functions_utils import check_conflicts, flatten_dict
 from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
@@ -87,11 +86,10 @@ class DaskContext:
 
     def __init__(
         self,
-        cluster_type: Optional[ClusterType] = None,
+        cluster_type: ClusterType,
         *,
         cluster_config: Optional[dict[str, Any]] = None,
         client_config: Optional[dict[str, Any]] = None,
-        dask_config: Optional[dict[str, Any]] = None,
         performance_report_file: Optional[Union[str, Path]] = None,
         task_stream_file: Optional[Union[str, Path]] = None,
         memory_sampler_file: Optional[Union[str, Path]] = None,
@@ -100,13 +98,14 @@ class DaskContext:
         forward_worker_logger_level: int = logging.NOTSET,
     ) -> None:
         # from params
-        self._cluster_type: Optional[ClusterType] = cluster_type if cluster_type is not None else ClusterType.DISABLED
+        if cluster_type is None:
+            raise ValueError("Cluster type cannot be None")
+        self._cluster_type: ClusterType = cluster_type
         self._client_config: dict[str, Any] = client_config if client_config else {}
         self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
         self._wait_workers: bool = self._cluster_config.pop("wait_for_workers", False)
         self._wait_timeout: int = self._cluster_config.pop("wait_timeout", 120)
         self._wait_raises: bool = self._cluster_config.pop("wait_raises", True)
-        self._dask_config: dict[str, Any] = dask_config if dask_config else {}
         self._performance_report_file = performance_report_file
         self._task_stream_file = task_stream_file
         self._memory_sampler_file = Path(memory_sampler_file) if memory_sampler_file is not None else None
@@ -122,7 +121,6 @@ class DaskContext:
         self._task_stream: Optional[get_task_stream] = None
         self._memory_sampler: Optional[MemorySampler] = None
         self._memory_sampler_contexts: list[Any] = []
-        self._dask_config_set: Optional[dask.config.set] = None
         self._minimum_workers: int = 0
 
         # See https://distributed.dask.org/en/latest/diagnosing-performance.html
@@ -134,40 +132,29 @@ class DaskContext:
 
         self._logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {self._client_config} "
-            f",cluster config {self._cluster_config} and dask config {self._dask_config}",
+            f"and cluster config {self._cluster_config}",
         )
 
         # detect any other client, this might cause conflict on the cluster
-        if cluster_type != ClusterType.DISABLED:
+        if self._cluster_type is not None:
             self._detect_existing_client()
-
-        # need to setup dask config before instance clusters and so on
-        self._init_dask_config()
 
         # setup cluster
         self._setup_cluster(self._cluster_type)
 
-    def _setup_cluster(self, cluster_type: ClusterType) -> None:
+    def _setup_cluster(self, cluster_type: ClusterType | None) -> None:
         setup_dict: dict[ClusterType | None, Callable[[], None]] = {
+            None: lambda: self._logger.info("No cluster requested"),
             ClusterType.LOCAL: self._setup_local_cluster,
             ClusterType.GATEWAY: self._setup_gateway_cluster,
             ClusterType.ADDRESS: self._setup_address_cluster,
-            ClusterType.DISABLED: lambda: self._logger.info("No cluster requested"),
         }
         if self._cluster_type not in setup_dict:
             raise TriggeringConfigurationError("Unhandled dask context cluster type")
         # Setup the cluster
         setup_dict[self._cluster_type]()
-        if cluster_type != ClusterType.DISABLED:
+        if cluster_type is not None:
             self._logger.info(f"DASK Cluster : {str(self._cluster)}")
-
-    def _init_dask_config(self) -> None:
-        if len(self._dask_config) != 0:
-            flat = flatten_dict(self._dask_config)
-            check_conflicts(flat)
-            self._logger.debug(f"Setting dask config flatten : {flat}")
-            self._dask_config_set = dask.config.set(self._dask_config)
-            self._dask_config_set.__enter__()
 
     def __str__(self) -> str:
         cluster_type = self._cluster_type.value if self._cluster_type is not None else None
@@ -185,11 +172,8 @@ class DaskContext:
             self._client.close()
         if self._cluster is not None:
             self._cluster.close()
-        if self._dask_config_set is not None:
-            self._dask_config_set.__exit__(None, None, None)
         self._cluster = None
         self._client = None
-        self._dask_config_set = None
         self._performance_report = None
         self._task_stream = None
         self._memory_sampler = None
@@ -203,10 +187,6 @@ class DaskContext:
         -------
 
         """
-
-        if self._cluster_type is ClusterType.DISABLED:
-            self._logger.debug("Dask cluster disabled, doing nothing.")
-            return self
 
         self._logger.debug("Starting dask client and cluster")
 
@@ -263,40 +243,34 @@ class DaskContext:
 
         """
 
-        if self._cluster_type != ClusterType.DISABLED:
-            self._logger.debug(f"Stopping dask client and cluster {self}")
-            if self._performance_report:
-                try:
-                    self._performance_report.__exit__(*args, **kwargs)
-                except RecursionError:
-                    self._logger.error(
-                        "Well known dask recursion error in performance report writing, skipping the generation",
-                    )
-            if self._task_stream:
-                self._task_stream.__exit__(*args, **kwargs)
-            for memory_sampler_context in reversed(self._memory_sampler_contexts):
-                memory_sampler_context.__exit__(*args, **kwargs)
-            if self._memory_sampler_contexts:
-                self._export_memory_sampler_csv()
+        self._logger.debug(f"Stopping dask client and cluster {self}")
+        if self._performance_report:
+            try:
+                self._performance_report.__exit__(*args, **kwargs)
+            except RecursionError:
+                self._logger.error(
+                    "Well known dask recursion error in performance report writing, skipping the generation",
+                )
+        if self._task_stream:
+            self._task_stream.__exit__(*args, **kwargs)
+        for memory_sampler_context in reversed(self._memory_sampler_contexts):
+            memory_sampler_context.__exit__(*args, **kwargs)
+        if self._memory_sampler_contexts:
+            self._export_memory_sampler_csv()
 
-            if self._client is not None:
-                self._logger.debug(f"Stopping dask client : {id(self._client)}")
-                self._logger.debug(f"processing : {self._client.processing()}")
-                self._client.unregister_worker_plugin(name="auto-gc")
-                self._client.__exit__(*args, **kwargs)
+        if self._client is not None:
+            self._logger.debug(f"Stopping dask client : {id(self._client)}")
+            self._logger.debug(f"processing : {self._client.processing()}")
+            self._client.unregister_worker_plugin(name="auto-gc")
+            self._client.__exit__(*args, **kwargs)
 
-            if self._cluster is not None:
-                self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
-                self._cluster.__exit__(*args, **kwargs)
-
-        if self._dask_config_set is not None:
-            self._logger.debug("Reset the dask config")
-            self._dask_config_set.__exit__(*args, **kwargs)
+        if self._cluster is not None:
+            self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
+            self._cluster.__exit__(*args, **kwargs)
 
         self._client = None
         self._memory_sampler_contexts = []
         self._cluster = None
-        self._dask_config_set = None
         self._memory_sampler_context = None
 
     @property
@@ -323,6 +297,10 @@ class DaskContext:
         """
         if self._client is None:
             raise ValueError("No dask client !!!")
+        return self._client
+
+    @property
+    def client_or_none(self) -> Client | None:
         return self._client
 
     def _init_memory_sampler(self, cluster_type: ClusterType | None) -> None:

@@ -23,7 +23,7 @@ from eopf.exceptions import AccessorNotDefinedError
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "file, format, params",
-    [("truc.jp2", "jp2", {}), ("truc.jp2", None, {})],
+    [("truc.nc", "netcdf", {}), ("truc.nc", None, {})],
 )
 def test_get_accessor(file: str, format: Optional[str], params: dict):
     accessor = EOAccessorRegistry.get_accessor_class(file, format)(file, **params)

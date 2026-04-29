@@ -30,7 +30,6 @@ from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
-from eopf.dask_utils import DaskContext
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
@@ -50,7 +49,9 @@ from eopf.triggering.runner import ParsersResults
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     monkeypatch.setenv("S3_OUTPUT_TEST_DATA_PATH", "...")
     monkeypatch.setenv("SECRET_PASS", "...")
@@ -125,6 +126,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
     data = run_runner(TRIGGER_YAML_REGEX_FILE_FILLED)
 
@@ -143,6 +145,7 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
     EOTemporaryFolder.clear(gc_collect=True)
     with open(TRIGGER_YAML_FILE_FILLED) as f:
@@ -155,6 +158,7 @@ def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
+@pytest.mark.dask_only
 def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED, s3_output_config_real, s3_output_test_data):
     test_data_secret = {
         "test_data": s3_output_config_real,
@@ -178,6 +182,7 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED, s3_ou
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
     with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
         yaml_data = yaml.safe_load(f)
@@ -219,6 +224,7 @@ def run_runner_data(yaml_data):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
     runner = CliRunner()
     r = runner.invoke(trigger_cli, args=" ".join(["local", TRIGGER_YAML_BAD_OPEN_FILE_FILLED]))
@@ -231,6 +237,7 @@ def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED):
     runner = CliRunner()
     r = runner.invoke(trigger_cli, args=" ".join(["local", TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED]))
@@ -244,6 +251,7 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
 
     monkeypatch.setenv("S3_OUTPUT_TEST_DATA_PATH", "...")
@@ -276,7 +284,7 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
 def test_dask_context_forward_worker_logger_parsing():
     payload = {
         "dask_context": {
-            "cluster_type": "disabled",
+            "cluster_type": "local",
             "forward_worker_logger": "distributed.worker",
             "forward_worker_logger_level": 20,
         },
@@ -287,6 +295,22 @@ def test_dask_context_forward_worker_logger_parsing():
     assert raw.forward_worker_logger == "distributed.worker"
     assert raw.forward_worker_logger_level == 20
 
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+def test_dask_context_forward_worker_logger_building():
+    from eopf.dask_utils.dask_context_manager import DaskContext
+
+    payload = {
+        "dask_context": {
+            "cluster_type": "local",
+            "forward_worker_logger": "distributed.worker",
+            "forward_worker_logger_level": 20,
+        },
+    }
+
+    raw = load_section(payload, DaskContextSectionRaw).dask_context
+    assert raw is not None
     ctx = build_dask_context(raw)
     assert isinstance(ctx, DaskContext)
     assert ctx._forward_worker_logger == "distributed.worker"

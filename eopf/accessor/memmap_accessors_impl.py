@@ -20,20 +20,19 @@ Actual data access implementation for the memmap_accessors
 
 """
 
-import ctypes
-from typing import Any, List, Optional, Sequence
+from __future__ import annotations
 
-import dask
-import dask.array as da
+import ctypes
+from typing import TYPE_CHECKING, Any, List, Optional, Sequence
+
 import numpy as np
-from dask.array import Array
 from numpy._typing import NDArray
 from s3fs import S3File
 
 from eopf.common.file_utils import AnyPath
 from eopf.common.numpy_utils import froms3file
+from eopf.common.type_utils import dask_array_module, module_available, require_dask
 from eopf.config.config import EOConfiguration
-from eopf.dask_utils.dask_helpers import scatter
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
@@ -46,6 +45,26 @@ EOConfiguration().register_requested_parameter(
     True,
     description="Number of packet kept in cache for dask delayed",
 )
+
+if TYPE_CHECKING:
+    from dask.array import Array
+
+
+def _dask_modules() -> tuple[Any, Any]:
+    require_dask("memmap_accessor")
+
+    import dask
+
+    return dask, dask_array_module("memmap_accessor")
+
+
+def _scatter_if_distributed(data: Any) -> Any:
+    if not module_available("distributed"):
+        return data
+
+    from eopf.dask_utils.dask_helpers import scatter
+
+    return scatter(data)
 
 
 def _load_chunk(
@@ -323,6 +342,7 @@ class MultipleFileMemMap:
         Dask array containing the data requested
         """
         # General case
+        dask, da = _dask_modules()
         nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
         chunk_delayed_loader = dask.delayed(_load_chunk)
         chunks: List[Any] = []
@@ -331,7 +351,7 @@ class MultipleFileMemMap:
         start_byte = offset_in_bits // 8
         end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
         shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-        mask = np.sum(2 ** np.arange(length_in_bits))
+        mask: Any = np.sum(2 ** np.arange(length_in_bits))
         count_byte = end_byte - start_byte
         k_global = 0
         for url in self.urls:
@@ -339,7 +359,9 @@ class MultipleFileMemMap:
             output_packets = int(self._n_packets_per_file[url])
             while k < output_packets:
                 nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                scattered_length = _scatter_if_distributed(
+                    self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded],
+                )
                 chunk = da.from_delayed(
                     chunk_delayed_loader(
                         url,
@@ -379,11 +401,12 @@ class MultipleFileMemMap:
         -------
         Dask array containing the data requested
         """
+        _, da = _dask_modules()
         parameter = np.zeros(1, dtype=output_type)
         start_byte = offset_in_bits // 8
         end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
         shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-        mask = np.sum(2 ** np.arange(length_in_bits))
+        mask: Any = np.sum(2 ** np.arange(length_in_bits))
         offset = start_byte
         count_byte = end_byte - start_byte
         with self.urls[0].open("rb") as f:
@@ -408,6 +431,7 @@ class MultipleFileMemMap:
         -------
         Dask array containing the data requested
         """
+        dask, da = _dask_modules()
         nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
         chunk_delayed_loader = dask.delayed(_load_chunk)
         chunks: List[Any] = []
@@ -422,7 +446,9 @@ class MultipleFileMemMap:
             output_packets = int(self._n_packets_per_file[url])
             while k < output_packets:
                 nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                scattered_length = _scatter_if_distributed(
+                    self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded],
+                )
                 chunk = da.from_delayed(
                     chunk_delayed_loader(
                         url,
@@ -460,6 +486,7 @@ class MultipleFileMemMap:
         -------
 
         """
+        dask, da = _dask_modules()
         nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
         chunk_delayed_loader = dask.delayed(_load_chunk)
         chunks: List[Any] = []
@@ -476,7 +503,9 @@ class MultipleFileMemMap:
             output_packets = int(self._n_packets_per_file[url])
             while k < output_packets:
                 nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                scattered_length = _scatter_if_distributed(
+                    self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded],
+                )
                 chunk = da.from_delayed(
                     chunk_delayed_loader(
                         url,

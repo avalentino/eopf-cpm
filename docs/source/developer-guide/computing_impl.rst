@@ -45,8 +45,9 @@ EOPF-CPM provide the concept of :py:class:`~eopf.computing.abstract.EOProcessing
   generates an updated version of this product in output. To do so, a processing unit can be composed with one or many
   sub processing unit or function implementing specific algorithms.
   The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not
-  mandatory: using Dask is up to the developer choices and aims.
-  Please note that the input DataTree contains Dask Arrays as variables and a call of the Dask
+  mandatory: using Dask is up to the developer choices and aims. If your processor requires Dask, declare the
+  ``eopf[parallel]`` extra or equivalent Dask dependencies in your own project.
+  When DataTree variables are Dask arrays, a call to the Dask
   `compute <https://docs.dask.org/en/latest/generated/dask.array.Array.compute.html>`_ method is needed
   to launch Dask computations and to get variables as numpy arrays.
 

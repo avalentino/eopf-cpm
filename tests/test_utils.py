@@ -15,10 +15,9 @@
 import glob
 import logging
 import os
-from pathlib import Path
+from importlib.util import find_spec
 from typing import Any, Optional, Union
 
-import dask
 import numpy as np
 import pytest
 from hypothesis import strategies as st
@@ -232,11 +231,15 @@ def assert_dataarray_equal(variable1: DataArray, variable2: DataArray):
     """Check both variables have the same data."""
     from eopf.common.constants import SCALE_FACTOR
 
+    dask_array = None
+    if find_spec("dask") is not None:
+        import dask.array as dask_array
+
     source_data = variable1.data
     target_data = variable2.data
-    if isinstance(source_data, dask.array.Array):
+    if dask_array is not None and isinstance(source_data, dask_array.Array):
         source_data = source_data.compute()
-    if isinstance(target_data, dask.array.Array):
+    if dask_array is not None and isinstance(target_data, dask_array.Array):
         target_data = target_data.compute()
 
     # some variable are scalled int (self.scale * int) and can have large atol.
@@ -253,17 +256,17 @@ def assert_dataarray_equal(variable1: DataArray, variable2: DataArray):
         if source_data.dtype == np.dtype("datetime64[us]"):
             source_data = source_data.astype("datetime64[s]").astype(np.int32)
         if variable1.is_masked and variable2.is_masked:
-            compResult = dask.array.allclose(source_data, target_data, atol=atol)
+            compResult = np.allclose(source_data, target_data, atol=atol)
         else:
             if np.issubdtype(source_data.dtype, np.inexact):
-                compResult = dask.array.allclose(source_data, target_data, equal_nan=True, atol=atol)
+                compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
                 compResult = np.array_equal(
                     source_data,
                     target_data,
                     equal_nan=(source_data.dtype.path_type is not np.bytes_),
                 )
-        if isinstance(compResult, dask.array.Array):
+        if dask_array is not None and isinstance(compResult, dask_array.Array):
             compResult = compResult.compute()
         assert compResult
 

@@ -23,6 +23,20 @@ Once your project is created, you have to add `eopf` as a dependency depending o
 - **Pipfile**: following `Pipenv usage documentation`_
 - **uv.lock** : for UV managed projects
 
+Optional Dask dependency
+------------------------
+
+The base ``eopf`` dependency does not install Dask, Distributed or dask-image. This allows projects that do not use
+parallel execution to import and use CPM without pulling the Dask stack.
+
+If your processor requires Dask arrays, a Dask scheduler, Distributed clients or dask-image algorithms, declare that
+requirement in your own project. For example, depend on ``eopf[parallel]`` or declare explicit dependencies on
+``dask``, ``distributed`` and ``dask-image`` as appropriate.
+
+Processor code should fail early with a clear message when a Dask-only feature is used without the required optional
+dependency. Generic modules and configuration parsing code should not import Dask at module import time unless the
+module itself is explicitly Dask-only.
+
 .. _flit: https://flit.pypa.io/en/latest/
 .. _poetry: https://python-poetry.org/
 .. _setuptools: https://setuptools.pypa.io/en/latest/

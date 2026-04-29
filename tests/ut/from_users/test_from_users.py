@@ -15,13 +15,17 @@
 import os
 from typing import Any
 
-import dask
 import pytest
 import yaml
 from xarray import DataTree
 
+pytestmark = pytest.mark.dask_only
+dask = pytest.importorskip("dask")
+pytest.importorskip("distributed")
+
 from eopf.common.temp_utils import EOLocalTemporaryFolder
-from eopf.dask_utils import ClusterType, DaskContext
+from eopf.dask_utils.dask_cluster_type import ClusterType
+from eopf.dask_utils.dask_context_manager import DaskContext
 
 
 @pytest.mark.unit

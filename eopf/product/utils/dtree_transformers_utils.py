@@ -23,8 +23,6 @@ from copy import copy
 from typing import Any, Callable, Dict, Hashable, List, Mapping, Tuple, Union, cast
 from warnings import warn
 
-import dask.array as da
-import dask.dataframe as dd
 import lxml
 import numpy as np
 from lxml import etree
@@ -41,6 +39,16 @@ from eopf.common.constants import (
     VALID_MIN,
     XARRAY_FILL_VALUE,
 )
+from eopf.common.type_utils import dask_array_module, require_dask
+
+
+def _dask_dataframe_module(feature: str) -> Any:
+    require_dask(feature)
+
+    import dask.dataframe as dd
+
+    return dd
+
 
 # ---------------------------------------------------------------------------
 # Type change
@@ -105,6 +113,7 @@ def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dic
 
     if "axis" not in parameter or "dimensions" not in parameter:
         raise KeyError("Missing parameters")
+    da = dask_array_module("expand dims transformation")
     data = da.expand_dims(da_in.data, axis=tuple(parameter["axis"]))
     return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
 
@@ -114,6 +123,7 @@ def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[st
         raise TypeError("Only DataArray accepted")
     if "axis" not in parameter or "dimensions" not in parameter:
         raise KeyError("Missing parameters")
+    da = dask_array_module("squeeze transformation")
     data = da.squeeze(da_in.data, axis=tuple(parameter["axis"]))
     return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
 
@@ -121,6 +131,7 @@ def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[st
 def transformation_transpose(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
+    da = dask_array_module("transpose transformation")
     data = da.transpose(da_in.data, axes=parameter)
     return DataArray(name=da_in.name, data=data, dims=da_in.dims, attrs=da_in.attrs)
 
@@ -137,6 +148,7 @@ def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Uni
     """
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
+    dd = _dask_dataframe_module("doppler time transformation")
     input_data = da_in.data
     if len(input_data.shape) == 4:
         input_data = input_data.transpose(0, 1, 3, 2)
@@ -283,7 +295,8 @@ def _xarray_to_data_map_block(
     data_array: DataArray,
     *args: Any,
     **kwargs: Any,
-) -> da.Array:
+) -> Any:
+    da = dask_array_module("pack bits transformation")
     array = data_array.data
     if isinstance(array, da.Array):
         return da.map_blocks(func, array, *args, **kwargs)

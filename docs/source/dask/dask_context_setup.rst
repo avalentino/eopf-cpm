@@ -6,6 +6,11 @@ Dask Context Setup
 
 This page documents the CPM Dask context structure. It focuses on the
 meaning of the fields and on how CPM maps them to Dask.
+``DaskContext`` manages a ``dask.distributed`` client/cluster lifecycle.
+It requires the optional ``parallel`` dependencies.
+For plain Dask configuration without distributed, use the standard Dask
+configuration mechanisms or the top-level triggering payload
+``dask_config`` section.
 
 
 Upstream references
@@ -32,8 +37,6 @@ The Dask context is split into the following parts:
 - ``cluster_type``: selects which cluster backend CPM should use
 - ``cluster_config``: mostly passed to the cluster constructor
 - ``client_config``: mostly passed to :py:class:`~distributed.Client`
-- ``dask_config``: passed to ``dask.config.set(...)`` before the cluster
-  and client are created
 - ``performance_report_file``: CPM convenience to activate a Dask
   performance report
 - ``memory_sampler_file``: CPM convenience to export distributed memory
@@ -53,7 +56,9 @@ As a rule of thumb:
 
 - put scheduler or cluster creation parameters in ``cluster_config``
 - put client connection parameters in ``client_config``
-- put Dask configuration keys in ``dask_config``
+- put Dask configuration keys in the top-level triggering payload
+  ``dask_config``, or in Dask's normal ``dask.yaml`` / ``DASK_*``
+  environment variables
 
 
 CPM-specific parameters
@@ -64,7 +69,6 @@ The following parameters are interpreted directly by ``eopf-cpm``.
 Top level of the Dask context:
 
 - ``cluster_type``: cluster backend to use
-- ``dask_config``: applied with ``dask.config.set(...)``
 - ``performance_report_file``: output path for a Dask performance report
 - ``memory_sampler_file``: output path for sampled cluster memory CSV
 - ``forward_worker_logger``: logger name to forward from distributed
@@ -101,13 +105,15 @@ The most common ones are:
 - ``local``: start a local distributed cluster
 - ``gateway``: create or reuse a Dask Gateway cluster
 - ``address``: connect a client to an existing scheduler address
-- ``disabled``: do not create a distributed cluster or client, but let you set the dask_config
 
 These are now the only supported CPM Dask context backends. CPM no
 longer provisions jobqueue, Kubernetes, SSH, Yarn, or custom cluster
 classes directly from ``DaskContext``.
 
-``disabled`` is useful when the processing run wants to override the dask config at runtime.
+``DaskContext`` no longer has a disabled/config-only mode. If the
+processing run only needs to override Dask configuration, use the
+top-level triggering payload ``dask_config`` section, a Dask
+``dask.yaml`` file, or ``DASK_*`` environment variables.
 
 
 Specific local cluster handling
@@ -177,7 +183,8 @@ Use this table when you need to decide where to put a parameter:
   CPM helper to set the forwarding level used by
   ``Client.forward_logging(...)``
 - ``dask_config``:
-  forwarded to ``dask.config.set(...)``
+  top-level triggering payload section forwarded to
+  ``dask.config.set(...)`` before creating any distributed cluster/client
 - ``cluster_config``:
   mostly forwarded to the selected cluster constructor
 - ``client_config``:
@@ -190,7 +197,7 @@ Typical examples:
 - ``memory_limit``: ``cluster_config``
 - ``timeout`` for :py:class:`~distributed.Client`: ``client_config``
 - distributed config keys such as local directories:
-  ``dask_config``
+  top-level ``dask_config``
 
 
 Memory sampler output

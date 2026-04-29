@@ -3,7 +3,6 @@ import os.path
 from pathlib import Path
 from typing import Any, Optional
 
-import dask.array as da
 import numpy as np
 import pytest
 import xarray as xr
@@ -27,8 +26,14 @@ from eopf.computing.validation import (
     validate_output_models,
     validate_run_parameters,
 )
-from eopf.computing.validation_model import DataTypeModel, AdfSpec, ParameterSpec, AdfRegexSpec, ModeConfig, \
-    EOProcessingModel
+from eopf.computing.validation_model import (
+    AdfRegexSpec,
+    AdfSpec,
+    DataTypeModel,
+    EOProcessingModel,
+    ModeConfig,
+    ParameterSpec,
+)
 from eopf.exceptions.errors import EOComputingModelError
 from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_container_validation import EOContainerModel
@@ -169,7 +174,7 @@ def valid_product():
 
     product["measurements"] = DataTree(name="measurements")
 
-    arr = da.random.random((1000, 1000), chunks=(250, 250)).astype(np.float32) * 2048
+    arr = np.random.random((1000, 1000)).astype(np.float32) * 2048
     arr = arr.astype(np.float32)
 
     xda = xr.DataArray(

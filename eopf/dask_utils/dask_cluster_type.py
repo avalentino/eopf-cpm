@@ -25,4 +25,3 @@ class ClusterType(Enum):
     LOCAL = "local"
     GATEWAY = "gateway"
     ADDRESS = "address"
-    DISABLED = "disabled"

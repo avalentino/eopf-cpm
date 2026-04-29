@@ -19,6 +19,9 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader import EODataTreeSafeReader
 
+pytestmark = pytest.mark.dask_only
+dask = pytest.importorskip("dask")
+pytest.importorskip("distributed")
 
 @pytest.fixture
 def mapping_factory_data_folder(EMBEDED_TEST_DATA_FOLDER_UNIT):

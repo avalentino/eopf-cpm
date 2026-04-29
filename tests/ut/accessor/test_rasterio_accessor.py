@@ -24,9 +24,11 @@ from rioxarray.crs import crs_from_user_input
 from rioxarray.raster_array import RasterArray
 from xarray import DataArray, Dataset
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor, EORasterIOAccessor, EORasterIOAccessorToAttr
-from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorNotOpenError,
@@ -213,7 +215,7 @@ class DataArrayWithRio(xarray.DataArray):
         rio._crs = crs_from_user_input(32633)
         return rio
 
-
+@pytest.mark.unit
 def test_rasterio_to_attr_accessor():
     mapping = {
         "properties": {
@@ -241,8 +243,8 @@ def test_rasterio_to_attr_accessor():
         mock_function.return_value = array
 
         accessor = EORasterIOAccessorToAttr("fakepath")
-        accessor.open(OpeningMode.OPEN, mapping=mapping)
-        eog = accessor[""]
+        accessor.open(mapping=mapping)
+        eog = accessor.get_data("")
 
         assert eog.attrs == {
             "properties": {
@@ -253,7 +255,3 @@ def test_rasterio_to_attr_accessor():
                 "p5": attrs["crs_wkt"],
             },
         }
-
-
-if __name__ == "__main__":
-    test_rasterio_to_attr_accessor()

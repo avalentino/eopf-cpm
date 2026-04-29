@@ -19,7 +19,6 @@ __version__ = "3.0.0rc3"
 from eopf.common import OpeningMode
 from eopf.config import EOConfiguration
 from eopf.logging import EOLogging
-from eopf.store.convert import convert
 from eopf.store.reader_dispatcher import open_datatree
 from eopf.store.writer_dispatcher import write_datatree
 
@@ -28,7 +27,6 @@ __all__ = [
     "__version__",
     "open_datatree",
     "write_datatree",
-    "convert",
     "EOConfiguration",
     "EOLogging",
     "OpeningMode",

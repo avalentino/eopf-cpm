@@ -28,8 +28,9 @@ import numpy as np
 import xarray as xr
 from xarray import DataTree
 
-from eopf.computing import DataType, MappingAuxiliary, MappingDataType, eopf_breakpoint_decorator
+from eopf.computing import DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
+from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
 
 

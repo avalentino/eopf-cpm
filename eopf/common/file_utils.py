@@ -645,6 +645,21 @@ class AnyPath:
             return out
         return NotImplemented
 
+    def __add__(self, other: Any) -> Self:
+        """
+        Append a string to the current path (e.g., add a suffix or extension)
+        """
+        if isinstance(other, str):
+            out = self.copy()
+
+            # Append to the last part of the path
+            out._path = self._path + other
+            out._original_url = self._original_url + other
+
+            return out
+
+        return NotImplemented
+
     def mkdir(self, exist_ok: bool = False) -> Self:
         """
         Create the directory where I am pointing

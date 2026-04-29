@@ -24,7 +24,6 @@ from logging import Logger
 from pathlib import Path
 from typing import Any, Callable, Dict, Hashable, List, Optional
 
-import dask.array as da
 import numpy as np
 import xarray
 from pydantic import BaseModel, field_validator
@@ -57,6 +56,7 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
+from eopf.common.type_utils import dask_array_module
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
@@ -1289,6 +1289,8 @@ def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataT
     # -------------------------------
     # 3. Create dummy DataArray
     # -------------------------------
+    da = dask_array_module("Model To Variable")
+
     data = da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use)
 
     # Use model dims explicitly

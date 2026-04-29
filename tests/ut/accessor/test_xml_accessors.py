@@ -18,8 +18,10 @@ from typing import Optional
 
 import numpy
 import pytest
-from dask import array as da
 from xarray import DataArray
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.accessor import (
     EOAccessor,

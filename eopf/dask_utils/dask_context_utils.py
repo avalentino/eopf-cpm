@@ -24,7 +24,8 @@ from functools import wraps
 from typing import Any, Callable
 
 from eopf.config.config import EOConfiguration
-from eopf.dask_utils import ClusterType, DaskContext
+from eopf.dask_utils.dask_cluster_type import ClusterType
+from eopf.dask_utils.dask_context_manager import DaskContext
 from eopf.logging.log import EOLogging
 
 EOConfiguration().register_requested_parameter(
@@ -103,11 +104,8 @@ def init_from_eo_configuration() -> DaskContext:
         "forward_worker_logger": None,
         "forward_worker_logger_level": logging.NOTSET,
     }
-    try:
-        cluster_type_str = conf.dask_context__cluster_type
-        cluster_type = ClusterType(cluster_type_str)
-    except KeyError:
-        cluster_type = None
+    cluster_type_str = conf.dask_context__cluster_type
+    cluster_type = ClusterType(cluster_type_str)
 
     for param_name in conf.param_list_available:
         for prefix, target in _NESTED_CONFIG_PREFIXES.items():

@@ -22,8 +22,6 @@ from eopf.computing.abstract import (
     EOProcessingStep,
     EOProcessingUnit,
 )
-from eopf.computing.breakpoint import declare_as_breakpoint, eopf_breakpoint_decorator
-from eopf.computing.overlap import map_overlap
 from eopf.computing.types import ADF, AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
 
 __all__ = [
@@ -34,7 +32,4 @@ __all__ = [
     "AuxiliaryDataFile",
     "MappingAuxiliary",
     "ADF",
-    "eopf_breakpoint_decorator",
-    "declare_as_breakpoint",
-    "map_overlap",
 ]

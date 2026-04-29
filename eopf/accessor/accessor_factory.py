@@ -35,6 +35,7 @@ class EOAccessorRegistry:
 
     accessor_ids: dict[str, Type[EOAccessor]] = {}
     accessor_types: set[Type[EOAccessor]] = set()
+    unavailable_accessor_ids: dict[str, str] = {}
 
     @classmethod
     def register_accessor(cls, *args: str) -> Callable[[Type[EOAccessor]], Type[EOAccessor]]:
@@ -64,9 +65,22 @@ class EOAccessorRegistry:
             cls.accessor_types.add(wrapped)
             for mapping in args:
                 cls.accessor_ids[mapping] = wrapped
+                cls.unavailable_accessor_ids.pop(mapping, None)
             return wrapped
 
         return inner_register
+
+    @classmethod
+    def register_unavailable_accessor(cls, *args: str, dependency: str) -> None:
+        """
+        Register accessor identifiers that are known but unavailable because an
+        optional dependency is missing.
+        """
+        for mapping in args:
+            registered = cls.accessor_ids.pop(mapping, None)
+            if registered is not None and registered not in cls.accessor_ids.values():
+                cls.accessor_types.discard(registered)
+            cls.unavailable_accessor_ids[mapping] = dependency
 
     @classmethod
     def get_accessor_class(
@@ -94,6 +108,11 @@ class EOAccessorRegistry:
         if accessor_id is not None:
             if accessor_id in cls.accessor_ids:
                 return cls.accessor_ids[accessor_id]
+            if accessor_id in cls.unavailable_accessor_ids:
+                dependency = cls.unavailable_accessor_ids[accessor_id]
+                raise AccessorNotDefinedError(
+                    f"Accessor {accessor_id!r} requires the optional dependency {dependency!r}",
+                )
             raise AccessorNotDefinedError(f"No registered accessor with format : {accessor_id}")
         for accessor_type in cls.accessor_types:
             if accessor_type.guess_can_read(file_path):

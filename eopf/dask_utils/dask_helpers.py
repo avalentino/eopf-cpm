@@ -19,19 +19,21 @@ Dask computation tools
 
 """
 
+from __future__ import annotations
+
 import gc
 import time
 from asyncio import CancelledError
-from typing import Any, Callable, Optional
+from typing import TYPE_CHECKING, Any, Callable, Optional
 
-import dask
-from dask.array import Array
-from distributed import Client, Future, as_completed, get_client
-
+from eopf.common.type_utils import module_available
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
 from eopf.logging.log import EOLogging
+
+if TYPE_CHECKING:
+    from distributed import Client, Future
 
 EOConfiguration().register_requested_parameter(
     "dask_utils__timeout",
@@ -86,7 +88,7 @@ def compute(
     priority: int = 0,
     retries: int | None = None,
     **kwargs: Any,
-) -> list[ImmediateFuture | Future[Any]]:
+) -> list[ImmediateFuture | "Future[Any]"]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
@@ -101,7 +103,11 @@ def compute(
 
     if client is None:
         logger.debug("Computing without client")
-        return [ImmediateFuture(v) for v in dask.compute(items, **kwargs)]
+        if module_available("dask"):
+            import dask
+
+            return [ImmediateFuture(v) for v in dask.compute(*items, **kwargs)]
+        return [ImmediateFuture(v) for v in items]
 
     logger.debug(f"Computing using client {id(client)}")
     logger.debug(f"Sending {items} to the client with priority {priority}")
@@ -114,7 +120,7 @@ def compute(
 
 
 def wait_and_get_results(
-    futures: list[ImmediateFuture | Future[Any]],
+    futures: list[ImmediateFuture | "Future[Any]"],
     cancel_at_first_error: Optional[bool] = True,
     **kwargs: Any,
 ) -> list[Any]:
@@ -129,7 +135,7 @@ def wait_and_get_results(
         enumerate(futures),
     )  # Store index-future mapping to return the results in the same order as input
     results = [None] * len(futures)  # Pre-allocate results list
-    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+    real_futures = {i: f for i, f in indexed_futures.items() if _is_distributed_future(f)}
     fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, ImmediateFuture)}
     # No real found
     if len(real_futures) != 0:
@@ -147,8 +153,8 @@ def wait_and_get_results(
 
 
 def _wait_and_get_results_dask(
-    client: Client,
-    real_futures: dict[int, Future[Any]],
+    client: "Client",
+    real_futures: dict[int, "Future[Any]"],
     results: list[Any],
     cancel_at_first_error: Optional[bool] = True,
     **kwargs: Any,
@@ -172,6 +178,7 @@ def _wait_and_get_results_dask(
 
     # Process real Dask Futures as they complete
     timeout = kwargs.pop("timeout", EOConfiguration()["dask_utils__timeout"])
+    from distributed import as_completed
 
     for future in as_completed(real_futures.values(), timeout=timeout):
         try:
@@ -198,7 +205,7 @@ def _wait_and_get_results_dask(
 
 
 def cancel_futures(
-    futures: list[ImmediateFuture | Future[Any]],
+    futures: list[ImmediateFuture | "Future[Any]"],
     **kwargs: Any,
 ) -> None:
     """
@@ -209,7 +216,7 @@ def cancel_futures(
     """
 
     indexed_futures = dict(enumerate(futures))  # Store index-future mapping
-    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+    real_futures = {i: f for i, f in indexed_futures.items() if _is_distributed_future(f)}
 
     # Process real Dask Futures as they complete
     if len(real_futures) != 0:
@@ -222,7 +229,7 @@ def cancel_futures(
         gc.collect()
 
 
-def scatter(data: Array, **kwargs: Any) -> Future[Any] | Array:
+def scatter(data: Any, **kwargs: Any) -> Any:
     """
     Generalized scatter function
     works also in case no distributed client is available
@@ -248,15 +255,29 @@ def scatter(data: Array, **kwargs: Any) -> Future[Any] | Array:
     return data
 
 
-def get_distributed_client() -> Client | None:
+def get_distributed_client() -> "Client | None":
     """
     Get the client, None if not available
     """
+    if not module_available("distributed"):
+        return None
+
+    from distributed import get_client
+
     try:
         client = get_client()
     except ValueError:
         client = None
     return client
+
+
+def _is_distributed_future(value: Any) -> bool:
+    if not module_available("distributed"):
+        return False
+
+    from distributed import Future
+
+    return isinstance(value, Future)
 
 
 def is_distributed() -> bool:

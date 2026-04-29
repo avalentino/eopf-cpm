@@ -38,7 +38,6 @@ from typing import (
 )
 from weakref import WeakValueDictionary
 
-import dask.array as da
 import lxml
 import lxml.etree
 import numpy as np
@@ -53,6 +52,7 @@ from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import dask_array_module
 from eopf.common.types import ChunkType
 from eopf.exceptions import (
     MissingConfigurationParameterError,
@@ -378,6 +378,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
             else:
                 ndarray[*array_idx] = self._target_type["default_value"]
         # Lazy dask-backed array instead of eager obj[:]
+        da = dask_array_module("XML array accessors")
         try:
             lazy_data = da.asarray(ndarray)
         except NotImplementedError:

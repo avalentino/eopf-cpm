@@ -15,6 +15,38 @@ It is split by reading level:
   cluster provisioning backends.
 - Continue with profiling and monitoring once the setup already works.
 
+Dask and ``distributed`` are optional dependencies
+==================================================
+
+The base ``eopf-cpm`` installation does not require Dask or
+``distributed``. Core product opening, validation, triggering payload
+parsing and non-Dask execution paths can be imported without those
+packages installed.
+
+Install the ``parallel`` optional dependency group when you need Dask
+arrays, Dask dataframe transformations, or a distributed client/cluster:
+
+.. code-block:: bash
+
+   pip install "eopf[parallel]"
+
+For an editable checkout:
+
+.. code-block:: bash
+
+   pip install -e ".[parallel]"
+
+Install ``cluster-plugin`` only when you also need Dask Gateway support:
+
+.. code-block:: bash
+
+   pip install -e ".[parallel,cluster-plugin]"
+
+Without Dask installed, CPM avoids requesting xarray's Dask chunk
+manager by default. If you explicitly pass Dask-specific options such as
+``chunks="auto"``, use ``DaskContext``, or call helpers that create Dask
+arrays/dataframes, Dask must be installed.
+
 This is not the triggering payload guide.
 Triggering can embed the same ``dask_context`` structure in a payload,
 but the payload syntax is documented in :ref:`triggering-usage`.

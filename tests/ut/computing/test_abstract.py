@@ -21,10 +21,6 @@ from unittest import mock
 import numpy as np
 import pytest
 import xarray as xr
-from dask import array as da
-from dask_image.ndfilters import gaussian_filter, sobel
-from dask_image.ndinterp import rotate
-from dask_image.ndmorph import binary_opening
 from numpy.fft import fft2
 from numpy.typing import DTypeLike
 from scipy.ndimage import median_filter
@@ -49,6 +45,22 @@ from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_validation import ValidationMode
 
 
+def _dask_array_module():
+    return pytest.importorskip("dask.array")
+
+
+def _dask_image_functions():
+    dask_ndfilters = pytest.importorskip("dask_image.ndfilters")
+    dask_ndinterp = pytest.importorskip("dask_image.ndinterp")
+    dask_ndmorph = pytest.importorskip("dask_image.ndmorph")
+    return (
+        dask_ndfilters.gaussian_filter,
+        dask_ndfilters.sobel,
+        dask_ndinterp.rotate,
+        dask_ndmorph.binary_opening,
+    )
+
+
 class TestAbstractProcessStep(EOProcessingStep):
     __test__ = False
 
@@ -70,7 +82,7 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     ) -> dict[str, DataTree]: ...
 
 
-def add_variable(tree: DataTree, path: str, data: da.Array, dims, attrs: dict):
+def add_variable(tree: DataTree, path: str, data: Any, dims, attrs: dict):
     """
     path is like 'measurements/image/b0'
     """
@@ -91,6 +103,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             mode: Optional[str] = None,
             **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
+        da = _dask_array_module()
         shouldbehere = EOConfiguration()["shouldbehere"]
         if not shouldbehere:
             raise KeyError("Conf shouldbehere is not here")
@@ -299,6 +312,7 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
             mode: Optional[str] = None,
             **kwargs: Any,
     ) -> dict[str, DataTree]:  # pragma: no cover
+        gaussian_filter, sobel, rotate, binary_opening = _dask_image_functions()
         # ------------------------------------------------------------
         # INPUT HANDLING
         # ------------------------------------------------------------
@@ -447,11 +461,12 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
 
 @pytest.mark.unit
-def test_abstract_heavy_processor(fake_quality_datatree, dask_context_threads):
+@pytest.mark.dask_only
+def test_abstract_heavy_processor(dask_context_threads):
     heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
         inputs={},
-        size_x=5000,
-        size_y=5000,
+        size_x=500,
+        size_y=500,
         chunk_x=500,
         chunk_y=500,
         min_value=0,
@@ -505,7 +520,7 @@ def test_abstract_sleep_processor(fake_quality_datatree):
 
     assert processing_unit.identifier == "identifier"
 
-    p = processing_unit.run_validating({"in": fake_quality_datatree}, time=1)
+    processing_unit.run_validating({"in": fake_quality_datatree}, time=1)
 
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
@@ -604,7 +619,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
             product[group] = DataTree(name=group)
 
             # Add /measurements/image/b01
-            data = da.random.randint(0, 100, size=(50, 50))
+            data = np.random.randint(0, 100, size=(50, 50))
             xda = xr.DataArray(
                 data,
                 dims=("x", "y"),
@@ -762,7 +777,7 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
 
 
 @pytest.mark.unit
-def test_critical_error_processor():
+def test_error_processor():
     with pytest.raises(ExceptionWithExitCode):
         TestAbstractErrorProcessor().run(inputs={})
 
@@ -918,7 +933,7 @@ def valide_output_expected_product(variable_paths):
     product["measurements"] = DataTree(name="measurements")
     product["measurements/image"] = DataTree(name="image")
 
-    data = da.random.randint(0, 100, size=(50, 50))
+    data = np.random.randint(0, 100, size=(50, 50))
     xda = xr.DataArray(
         data,
         dims=("x", "y"),
@@ -939,22 +954,22 @@ def valide_output_expected_product(variable_paths):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "dasks_arrays, processing_step_type, kwargs, expected_id",
+    "arrays, processing_step_type, kwargs, expected_id",
     [
         (
-                [da.asarray(np.array([1])) for _ in range(10)],
+                [np.asarray([1]) for _ in range(10)],
                 TestAbstractProcessStep,
                 {},
                 "identifier",
         ),
         (
-                [da.asarray(np.array([1])) for _ in range(10)],
+                [np.asarray([1]) for _ in range(10)],
                 TestAbstractBlockProcessingStep,
                 {},
                 "identifier",
         ),
         (
-                [da.asarray(np.array([1])) for _ in range(10)],
+                [np.asarray([1]) for _ in range(10)],
                 TestAbstractOverlapProcessingStep,
                 {},
                 "identifier",
@@ -962,7 +977,7 @@ def valide_output_expected_product(variable_paths):
     ],
 )
 def test_abstract_processing_step(
-        dasks_arrays: da.Array,
+        arrays: list[np.ndarray],
         processing_step_type: Type[EOProcessingStep],
         kwargs,
         expected_id,
@@ -972,24 +987,25 @@ def test_abstract_processing_step(
     with mock.patch(
             f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_apply:
-        processing_step.apply(*dasks_arrays, **kwargs)
-    mock_apply.assert_called_once_with(*dasks_arrays, **kwargs)
-    assert all(isinstance(i, da.Array) for i in mock_apply.call_args.args)
+        processing_step.apply(*arrays, **kwargs)
+    mock_apply.assert_called_once_with(*arrays, **kwargs)
+    assert all(isinstance(i, np.ndarray) for i in mock_apply.call_args.args)
     assert kwargs == mock_apply.call_args.kwargs
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
-    "dasks_arrays, processing_step_type, kwargs, expected_id",
+    "arrays, processing_step_type, kwargs, expected_id",
     [
         (
-                [da.asarray(np.array([1])) for _ in range(10)],
+                [np.asarray([1]) for _ in range(10)],
                 TestAbstractBlockProcessingStep,
                 {},
                 "identifier",
         ),
         (
-                [da.asarray(np.array([1])) for _ in range(10)],
+                [np.asarray([1]) for _ in range(10)],
                 TestAbstractOverlapProcessingStep,
                 {},
                 "identifier",
@@ -997,11 +1013,13 @@ def test_abstract_processing_step(
     ],
 )
 def test_maps_processing_step(
-        dasks_arrays: da.Array,
+        arrays: list[np.ndarray],
         processing_step_type: Type[EOProcessingStep],
         kwargs,
         expected_id,
 ):
+    da = _dask_array_module()
+    dasks_arrays = [da.asarray(array) for array in arrays]
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
@@ -1109,7 +1127,7 @@ def test_abstract_processor(
             return_value={"out": valide_output_expected_product},
         ) as mock_run,
     ):
-        p = processing_unit.run_validating({"in": fake_quality_datatree}, **kwargs)
+        processing_unit.run_validating({"in": fake_quality_datatree}, **kwargs)
     mock_run.assert_called_once_with({"in": fake_quality_datatree}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(

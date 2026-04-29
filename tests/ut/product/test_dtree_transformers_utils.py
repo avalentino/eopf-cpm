@@ -2,7 +2,6 @@ import sys
 from cmath import inf
 from typing import Any, Mapping
 
-import dask.array as da
 import hypothesis.extra.numpy as xps
 import hypothesis.extra.pytz as xptz
 import hypothesis.strategies as st
@@ -10,6 +9,9 @@ import numpy as np
 import pytest
 from hypothesis import assume, given
 from xarray import DataArray
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.common.constants import (
     ADD_OFFSET,

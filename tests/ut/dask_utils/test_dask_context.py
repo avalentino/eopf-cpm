@@ -18,12 +18,17 @@ from pathlib import Path
 from typing import Optional, Tuple
 from unittest import mock
 
-import dask
 import pytest
+
+pytestmark = pytest.mark.dask_only
+dask = pytest.importorskip("dask")
+pytest.importorskip("distributed")
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
-from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
+from eopf.dask_utils import dask_helpers
+from eopf.dask_utils.dask_cluster_type import ClusterType
+from eopf.dask_utils.dask_context_manager import DaskContext
 from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
     DaskClusterNotFound,
@@ -391,29 +396,12 @@ def test_address_cluster_missing_address():
 
 
 @pytest.mark.unit
-def test_none_cluster_promotes_to_disabled():
-    """None cluster_type should become DISABLED."""
-    ctx = DaskContext(
-        cluster_type=None,
-        client_config={"address": "tcp://scheduler:8786"},
-    )
-    assert ctx._cluster_type == ClusterType.DISABLED
-    assert ctx._cluster is None
-
-
-@pytest.mark.unit
-def test_str_handles_missing_cluster_and_client():
-    ctx = DaskContext(cluster_type=ClusterType.DISABLED)
-    assert str(ctx) == "cluster_type : disabled, cluster : None, client : None"
-
-
-@pytest.mark.unit
 def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_path):
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     conf.load_dict(
         {
-            "dask_context__cluster_type": "disabled",
+            "dask_context__cluster_type": "local",
             "dask_context__task_stream_file": str(tmp_path / "task-stream.html"),
             "dask_context__memory_sampler_file": str(tmp_path / "memory.csv"),
             "dask_context__memory_sampler_config__interval": 0.5,

@@ -21,19 +21,12 @@ All accessor are based on the main abstract EOAccessor class.
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.accessor_factory import EOAccessorRegistry
-from eopf.accessor.attribute_to_flag_var import FromAttributesToVariableAccessor, FromAttributesToFlagValueAccessor
-
-# from eopf.accessor.attribute_to_flag_var import FromAttributesToFlagValueAccessor, FromAttributesToVariableAccessor
+from eopf.accessor.attribute_to_flag_var import FromAttributesToFlagValueAccessor, FromAttributesToVariableAccessor
 from eopf.accessor.filename_to_variable import FilenameToVariableAccessor, PathToAttrAccessor
 from eopf.accessor.grib import EOGribAccessor
-from eopf.accessor.memmap_accessors import FixedMemMapAccessor, MemMapAccessor, MultipleFilesMemMapAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFDAttrAccessor, EONetCDFDimensionAccessor
-from eopf.accessor.rasterio import (
-    EOFoldedMultiSourceRasterIOAccessor,
-    EOMultiSourceRasterIOAccessor,
-    EORasterIOAccessor,
-)
 from eopf.accessor.xml_accessors import XMLAnglesAccessor, XMLManifestAccessor, XMLMultipleFilesAccessor, XMLTPAccessor
+from eopf.common.type_utils import module_available
 
 __all__ = [
     "EOAccessor",
@@ -43,19 +36,53 @@ __all__ = [
     "XMLAnglesAccessor",
     "XMLTPAccessor",
     "EOGribAccessor",
-    "EORasterIOAccessor",
     "FromAttributesToVariableAccessor",
     "FromAttributesToFlagValueAccessor",
-    "MemMapAccessor",
-    "FixedMemMapAccessor",
     "FilenameToVariableAccessor",
     "PathToAttrAccessor",
-    "EOMultiSourceRasterIOAccessor",
     "XMLMultipleFilesAccessor",
-    "EOFoldedMultiSourceRasterIOAccessor",
-    "MultipleFilesMemMapAccessor",
     "EONetCDFDAttrAccessor",
 ]
+
+if module_available("dask"):
+    from eopf.accessor.memmap_accessors import FixedMemMapAccessor as FixedMemMapAccessor
+    from eopf.accessor.memmap_accessors import MemMapAccessor as MemMapAccessor
+    from eopf.accessor.memmap_accessors import MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor
+    from eopf.accessor.rasterio import (
+        EOFoldedMultiSourceRasterIOAccessor as EOFoldedMultiSourceRasterIOAccessor,
+    )
+    from eopf.accessor.rasterio import (
+        EOMultiSourceRasterIOAccessor as EOMultiSourceRasterIOAccessor,
+    )
+    from eopf.accessor.rasterio import (
+        EORasterIOAccessor as EORasterIOAccessor,
+    )
+    from eopf.accessor.xml_accessors import XMLSingleFileAccessor as XMLSingleFileAccessor
+
+    __all__.extend(
+        [
+            "EORasterIOAccessor",
+            "MemMapAccessor",
+            "FixedMemMapAccessor",
+            "EOMultiSourceRasterIOAccessor",
+            "EOFoldedMultiSourceRasterIOAccessor",
+            "MultipleFilesMemMapAccessor",
+            "XMLSingleFileAccessor",
+        ],
+    )
+else:
+    EOAccessorRegistry.register_unavailable_accessor(
+        "MemMap",
+        "S2MemMap",
+        "FixedMemMap",
+        "MemMapToAttrAccessor",
+        "jp2",
+        "jp2metadata",
+        "multi_source_raster",
+        "folded_multi_source_raster",
+        "xmlsinglefile",
+        dependency="dask",
+    )
 
 try:
     from l0.common.eopf_converters.l0_accessors import L0Accessor  # noqa: F401

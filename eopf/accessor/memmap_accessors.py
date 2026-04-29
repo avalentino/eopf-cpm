@@ -20,20 +20,22 @@ Accessors for all the binary data stuff with packet like format
 
 """
 
+from __future__ import annotations
+
 import errno
 import os
 from ast import literal_eval
 from pathlib import PurePath
-from typing import Any, Dict, MutableMapping, Optional
+from typing import TYPE_CHECKING, Any, Dict, MutableMapping, Optional, cast
 
 import numpy as np
 from xarray import DataArray
 
 from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
-from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import require_dask
 from eopf.common.types import ChunkType
 from eopf.exceptions.errors import (
     AccessorError,
@@ -45,6 +47,9 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.logging.log import EOLogging
+
+if TYPE_CHECKING:
+    from eopf.accessor.memmap_accessors_impl import MultipleFileMemMap
 
 
 @EOAccessorRegistry.register_accessor("MemMap")
@@ -86,6 +91,7 @@ class MemMapAccessor(EOAccessor):
              "packet_length_stop_position_bytes" : packet length info in packets stop position
         """
         super().__init__(url, *args, **kwargs)
+        self.url = cast(AnyPath, getattr(self, "url"))
         if not self.url.exists():
             # resolve regex, assuming the pattern is inside the basename only
             file_regex = self.url.basename
@@ -100,6 +106,9 @@ class MemMapAccessor(EOAccessor):
             self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {self.url}") from e
+
+        require_dask("MemMapAccessor")
+        from eopf.accessor.memmap_accessors_impl import MemMap
 
         self._memmap: Any = MemMap(
             self.url,
@@ -271,6 +280,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         kwargs
         """
         super().__init__(url, *args, **kwargs)
+        self.url = cast(AnyPath, getattr(self, "url"))
         self._urls = sorted(self.url.glob(""))
 
         try:
@@ -280,6 +290,9 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for pattern {url}") from e
+        require_dask("MultipleFilesMemMapAccessor")
+        from eopf.accessor.memmap_accessors_impl import MultipleFileMemMap
+
         if len(self._urls) == 0:
             self._memmap: MultipleFileMemMap = MultipleFileMemMap(
                 [self.url],
@@ -444,6 +457,7 @@ class FixedMemMapAccessor(EOAccessor):
             should at least contains 'packet_length_bytes', the fixed length of each packet
         """
         super().__init__(url, *args, **kwargs)
+        self.url = cast(AnyPath, getattr(self, "url"))
         existing_urls = self.url.glob("")
         if len(existing_urls) > 0:
             self.url = existing_urls[0]
@@ -452,6 +466,9 @@ class FixedMemMapAccessor(EOAccessor):
             self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for pattern {url}") from e
+        require_dask("FixedMemMapAccessor")
+        from eopf.accessor.memmap_accessors_impl import FixedMemMap
+
         self._memmap: Any = FixedMemMap(self.url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
         self._target_type = None
 
@@ -841,6 +858,9 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                         )
             else:
                 # create a memmap for each file and retrieve all requested data from it
+                require_dask("MemMapToAttrAccessor")
+                from eopf.accessor.memmap_accessors_impl import MemMap
+
                 memmap = MemMap(
                     url=file_path,
                     primary_header_length_bytes=self.kwargs["primary_header_length_bytes"],

@@ -10,7 +10,6 @@ runtime model:
 - ``local``
 - ``gateway``
 - ``address``
-- ``disabled``
 
 The following cluster types were removed from the CPM Dask context API:
 
@@ -22,6 +21,7 @@ The following cluster types were removed from the CPM Dask context API:
 - ``slurm``
 - ``yarn``
 - ``custom``
+- ``disabled``
 
 
 Why this changed
@@ -50,8 +50,10 @@ If your platform exposes Dask Gateway, switch to ``gateway``.
 
 If you only need a local execution environment, switch to ``local``.
 
-If the run should stay outside distributed execution entirely or use the dask internal scheduler, switch to
-``disabled`` and set the dask_config accordingly.
+If the run should stay outside distributed execution entirely or use a
+plain Dask scheduler, do not configure ``dask_context``. Put config-only
+keys in the top-level triggering payload ``dask_config`` section, a
+Dask ``dask.yaml`` file, or ``DASK_*`` environment variables.
 
 
 Python migration examples
@@ -61,7 +63,8 @@ Removed direct provisioning style:
 
 .. code-block:: python
 
-    from eopf.dask_utils import ClusterType, DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
         cluster_type=ClusterType.SLURM,
@@ -77,7 +80,8 @@ Recommended replacement when the scheduler already exists:
 
 .. code-block:: python
 
-    from eopf.dask_utils import ClusterType, DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
         cluster_type=ClusterType.ADDRESS,
@@ -89,7 +93,8 @@ Recommended replacement when the platform uses Dask Gateway:
 
 .. code-block:: python
 
-    from eopf.dask_utils import ClusterType, DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
         cluster_type=ClusterType.GATEWAY,
@@ -101,15 +106,13 @@ Recommended replacement when the platform uses Dask Gateway:
     ) as ctx:
         ...
 
-Recommended replacement when distributed execution must be disabled, but still want to set dask_config:
+Recommended replacement when distributed execution is not needed, but the run still needs Dask config:
 
 .. code-block:: python
 
-    from eopf.dask_utils import ClusterType, DaskContext
+    import dask.config
 
-    with DaskContext(
-        cluster_type=ClusterType.DISABLED,
-    ) as ctx:
+    with dask.config.set({"scheduler": "threads"}):
         ...
 
 
@@ -147,12 +150,12 @@ Replacement when using Dask Gateway:
         n_workers: 4
       client_config: {}
 
-Replacement when distributed execution must be disabled:
+Replacement when distributed execution is not needed:
 
 .. code-block:: yaml
 
-    dask_context:
-      cluster_type: disabled
+    dask_config:
+      scheduler: threads
 
 
 Impact on validation
@@ -160,4 +163,6 @@ Impact on validation
 
 Old payloads or configuration values using removed cluster types will
 now fail during cluster type parsing. Update them to ``local``,
-``gateway``, ``address`` or ``disabled`` before running CPM.
+``gateway`` or ``address`` before running CPM. If no distributed client
+is needed, remove ``dask_context`` and use top-level ``dask_config`` or
+standard Dask configuration instead.

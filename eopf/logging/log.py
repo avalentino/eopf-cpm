@@ -93,6 +93,7 @@ SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key
 def obfuscate_passwords(text: str, mask: str = "****") -> str:
     """
     Obfuscates sensitive data in a given string.
+
     Supports common formats like key-value pairs and JSON-like structures.
 
     Parameters
@@ -100,7 +101,7 @@ def obfuscate_passwords(text: str, mask: str = "****") -> str:
     text: str
         the input string containing sensitive data.
     mask: str
-        the mask to replace sensitive data with (default: "****").
+        the mask to replace sensitive data with (default: ``"****"``).
 
     Returns
     --------

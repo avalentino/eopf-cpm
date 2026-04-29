@@ -63,9 +63,7 @@ class EOPreprocess(ABC):
                     "class" : "default_init_function",
                     "kwargs": {}
                 },
-                "data_mapping": [
-                    ...
-                ]
+                "data_mapping": []
         }
 
     """

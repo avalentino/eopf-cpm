@@ -226,26 +226,27 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
         - jp2metadata:epgs
         - jp2metadata:crs_wkt
 
-    Example of use in mapping
+    Example of use in mapping:
 
-    ```json
-    {
-    "stac_discovery": {
-        "properties": {
-            "proj:bbox": "jp2metadata:bounds"
-        }
-    },
-    "data_mapping": [
+    .. code-block:: json
+
         {
-            "target_path": "attrs:/:stac_discovery",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
-            "accessor_id": "jp2metadata",
-            "accessor_config": {
-                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+          "stac_discovery": {
+            "properties": {
+              "proj:bbox": "jp2metadata:bounds"
             }
-       }
-    ]
-    }
+          },
+          "data_mapping": [
+            {
+              "target_path": "attrs:/:stac_discovery",
+              "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
+              "accessor_id": "jp2metadata",
+              "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+              }
+            }
+          ]
+        }
 
     Parameters
     ----------

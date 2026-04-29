@@ -16,7 +16,7 @@ In **CPM V3** the file naming_strategy is a provided parameter to the convert fu
   - PRODUCT_NAME : target_path / product.name + engine extension ( engine parameter in target_store_kwargs is mandatory)
   - PRODUCT_ID: target_path / product.id + engine extension ( engine parameter in target_store_kwargs is mandatory)
 
-The target_format parameter has been removed as "engine" in *_store_kwargs is the parameter to distinguish the format.
+The target_format parameter has been removed as "engine" in ``*_store_kwargs`` is the parameter to distinguish the format.
 Even though there is no need to specify it if the eop.open_datatree function can infer it.
 
 Of course the convert cli tool has been updated too.

@@ -27,6 +27,7 @@ import lxml.etree
 import numpy
 
 from eopf.common import date_utils, xml_utils
+from eopf.common.xml_utils import xml_tag_text
 from eopf.common.constants import (
     PROCESSING_HISTORY_ADFS_FIELD,
     PROCESSING_HISTORY_FACILITY_FIELD,
@@ -168,7 +169,7 @@ class ToPosList(EOAbstractXMLFormatter):
 
         """
 
-        if xpath_input.tag.endswith("posList") and xpath_input.text is not None:
+        if xml_tag_text(xpath_input.tag).endswith("posList") and xpath_input.text is not None:
             values = xpath_input.text.split(" ")
             match_list = ", ".join(" ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2))
             return f"POLYGON(({match_list}))"
@@ -293,7 +294,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
     ) -> None:
         # only nodes which have processing are of interest
         # we filter by outputLevel not to add the processing for each adf
-        if node.tag.endswith("processing"):
+        if xml_tag_text(node.tag).endswith("processing"):
             # extract data only from processing nodes
 
             cur_node_data, level = self._retrieve_node_data(node, output_level=output_level)
@@ -302,7 +303,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             else:
                 self._processing_history[level] = [cur_node_data]
 
-        for child_node in node.getchildren():  # type: ignore
+        for child_node in node.getchildren():
             # parse children
             if "name" in child_node.keys() and self._auxiliary_data_marker not in child_node.attrib["name"]:
                 # the adf processing history is not of interest
@@ -339,7 +340,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             node_data[PROCESSING_HISTORY_FACILITY_FIELD] = f"{organisation}"
 
     def _retrieve_adfs_and_inputs(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> None:
-        for child_node in node.getchildren():  # type: ignore
+        for child_node in node.getchildren():
             if "role" in child_node.keys():
                 if self._auxiliary_data_marker in child_node.attrib["name"]:
                     # all adf should have an AX marker in the name
@@ -706,7 +707,7 @@ class ToBandSets(EOAbstractGenericXMLFormatter):
 
     def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
         if xpath_input:
-            if xpath_input[0].tag.endswith("bandSetConfiguration"):
+            if xml_tag_text(xpath_input[0].tag).endswith("bandSetConfiguration"):
                 xpath_input = [elem for elem in xpath_input[0]]
         band_sets = []
 
@@ -717,7 +718,7 @@ class ToBandSets(EOAbstractGenericXMLFormatter):
             if not isinstance(band_set, lxml.etree._Element):
                 continue
 
-            elems = {node.tag.split("}")[-1]: node.text if node.text else 0 for node in band_set}
+            elems = {xml_tag_text(node.tag).split("}")[-1]: node.text if node.text else 0 for node in band_set}
             band_sets.append(
                 {
                     "first_row_index": int(elems["firstRowIndex"]),

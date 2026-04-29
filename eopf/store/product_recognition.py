@@ -21,11 +21,12 @@ Recognition functions to establish matching mapping
 
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Type, Callable, Optional
+from typing import Any, Callable, Optional, Type
 
 from lxml import etree
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.xml_utils import xml_tag_text
 from eopf.exceptions.errors import RecognitionFunctionNotDefinedError
 
 
@@ -133,7 +134,7 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-15" in tree.tag
+            return "psd-15" in xml_tag_text(tree.tag)
         return False
 
 
@@ -154,7 +155,7 @@ class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-14" in tree.tag
+            return "psd-14" in xml_tag_text(tree.tag)
         return False
 
 
@@ -175,7 +176,7 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-14" in tree.tag
+            return "psd-14" in xml_tag_text(tree.tag)
         return False
 
 
@@ -196,6 +197,6 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-15" in tree.tag
+            return "psd-15" in xml_tag_text(tree.tag)
 
         return False

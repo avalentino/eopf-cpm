@@ -391,9 +391,13 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
 
-    "finalize_function": {
-           "class" : "S01GRHSafeFinalize"
-       }
+    Example configuration::
+
+        {
+            "finalize_function": {
+                "class": "S01GRHSafeFinalize"
+            }
+        }
     """
 
     def finalize(
@@ -476,9 +480,13 @@ class S01OCNSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 OCN products.
 
-    "finalize_function": {
-           "class" : "S01OCNSafeFinalize"
-       }
+    Example configuration::
+
+        {
+            "finalize_function": {
+                "class": "S01OCNSafeFinalize"
+            }
+        }
     """
 
     def finalize(
@@ -509,9 +517,13 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 SLC products.
 
-    "finalize_function": {
-           "class" : "S01SLCSafeFinalize"
-       }
+    Example configuration::
+
+        {
+            "finalize_function": {
+                "class": "S01SLCSafeFinalize"
+            }
+        }
     """
 
     def finalize(
@@ -595,9 +607,13 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 SLC TOPSAR products.
 
-    "finalize_function": {
-           "class" : "S01SXWSLCSafeFinalize"
-       }
+    Example configuration::
+
+        {
+            "finalize_function": {
+                "class": "S01SXWSLCSafeFinalize"
+            }
+        }
     """
 
     def finalize(

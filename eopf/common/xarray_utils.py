@@ -170,10 +170,12 @@ def get_default_xarray_zarr_encoding(
     encoding : mapping, optional
         Partial user encoding to merge on top of defaults.
 
-        Expected shapes:
-        - DataArray:
+        Expected shapes::
+
+            # DataArray
             {array_name: {...}}
-        - DataTree:
+
+            # DataTree
             {
                 "/group/path": {
                     "var1": {...},

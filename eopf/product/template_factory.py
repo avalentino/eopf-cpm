@@ -104,18 +104,26 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         context_overcharge: Optional[Dict[str, Any]] = None,
     ) -> Optional[Dict[str, Any]]:
         """
-        :param file_path: file path if provided uses regex pattern matching to get the template
-        :param product_type: if no path provided will try with the product type
-        :return:
-        the template
-
-        :exception:
-        MissingArgumentError if no file_name or product type provided
-        TemplateMissingError if not template is found
-
         Parameters
         ----------
-        context_overcharge
+        file_path : str, optional
+            File path used for regex pattern matching to get the template.
+        product_type : str, optional
+            Product type used when no file path is provided.
+        context_overcharge : dict[str, Any], optional
+            Values used to override the selected template context.
+
+        Returns
+        -------
+        dict[str, Any] | None
+            The matching template.
+
+        Raises
+        ------
+        MissingArgumentError
+            If neither file_path nor product_type is provided.
+        TemplateMissingError
+            If no template is found.
         """
         if product_type:
             recognised = product_type

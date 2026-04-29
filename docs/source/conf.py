@@ -18,6 +18,7 @@
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 import sys
+import socket
 from pathlib import Path
 
 # -- Project information -----------------------------------------------------
@@ -139,6 +140,34 @@ extensions += [
     "sphinx_togglebutton",
     "sphinx_inline_tabs",
 ]
+
+
+def _socket_creation_allowed() -> bool:
+    """Return whether this environment can start a local Jupyter kernel."""
+    try:
+        sock = socket.socket()
+    except OSError:
+        return False
+    sock.close()
+    return True
+
+
+def _dns_resolution_allowed(hostname: str) -> bool:
+    try:
+        socket.getaddrinfo(hostname, 443)
+    except OSError:
+        return False
+    return True
+
+
+if not _socket_creation_allowed():
+    from jupyter_sphinx.execute import ExecuteJupyterCells
+
+    def _skip_jupyter_cell_execution(self: ExecuteJupyterCells) -> None:
+        return None
+
+    ExecuteJupyterCells.apply = _skip_jupyter_cell_execution
+
 highlight_language = "bash"
 pygments_style = "friendly"
 
@@ -250,6 +279,10 @@ intersphinx_mapping = {
     "zarr": ("https://zarr.readthedocs.io/en/stable/", None),
 }
 
+if not _dns_resolution_allowed("docs.python.org"):
+    intersphinx_mapping = {}
+    html_theme_options.pop("switcher", None)
+
 autodoc_typehints = "description"
 
 apidoc_module_dir = "../../eopf"
@@ -260,6 +293,7 @@ apidoc_separate_modules = False
 
 autodoc_default_options = {
     "ignore-module-all": True,
+    "no-index": True,
     "undoc-members": False,
 }
 

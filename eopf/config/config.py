@@ -59,7 +59,7 @@ ENVIRON_PREFIX = "EOPF_"
 class EOConfiguration(metaclass=Singleton):
     """Store and manage current configurations parameters
 
-    Dict parameters coming from config files or dict are flattened and sublevel is separated with a __:
+    Dict parameters coming from config files or dict are flattened and sublevel is separated with ``__``:
      { logging : {level : "DEBUG" } will become logging__level = "DEBUG"
 
     To register a parameter :
@@ -207,15 +207,15 @@ class EOConfiguration(metaclass=Singleton):
 
     def resolve_secret(self, path: str) -> Optional[str]:
         """
-        If secret file has bindings :
+        Resolve a secret binding for a path.
 
-        {
-        "secret_bindings" :
-        {
-            "s3://dpr-cpm-input" : "dpr-cpm-input"
-        }
-        ... nominal secrets containing dpr-cpm-input one
-        }
+        Example secret file structure::
+
+            {
+                "secret_bindings": {
+                    "s3://dpr-cpm-input": "dpr-cpm-input"
+                }
+            }
 
         Parameters
         ----------
@@ -237,7 +237,7 @@ class EOConfiguration(metaclass=Singleton):
     def param_list_available(self) -> Set[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
-        Convention is with __ for sub dicts
+        Convention is with ``__`` for sub dicts
 
         Returns
         -------
@@ -295,7 +295,7 @@ class EOConfiguration(metaclass=Singleton):
 
     def load_secret_file(self, secret_file: str | Path) -> None:
         """
-        Parse a secret JSON file and add these params to the SECRETS__ group or params
+        Parse a secret JSON file and add these params to the ``SECRETS__`` group or params
 
         """
         try:
@@ -320,7 +320,7 @@ class EOConfiguration(metaclass=Singleton):
             path to config file that store settings
         file_config_type: ConfigFileType, optional
             type of the config file given if not provided will use extension to define format
-        prefix: prefix to register the file with, for example for logging params "logging__"
+        prefix: prefix to register the file with, for example for logging params ``"logging__"``
 
         Return
         ------
@@ -397,7 +397,7 @@ class EOConfiguration(metaclass=Singleton):
         ----------
         policy
         entry_dict : A dict to load
-        prefix: prefix to register the dict with, for example for logging params "logging__"
+        prefix: prefix to register the dict with, for example for logging params ``"logging__"``
 
         Return
         ------
@@ -461,7 +461,7 @@ class EOConfiguration(metaclass=Singleton):
         Test if the param_name has a value in the config
         Parameters
         ----------
-        param_name: The name of the param in canonical form i.e with subgroup separated by __or .
+        param_name: The name of the param in canonical form i.e with subgroup separated by ``__`` or ``.``.
 
         Returns
         -------
@@ -482,7 +482,7 @@ class EOConfiguration(metaclass=Singleton):
         Parameters
         ----------
         default : default value to return if not found, will also set the value
-        param_name: The name of the param in canonical form i.e with subgroup separated by __
+        param_name: The name of the param in canonical form i.e with subgroup separated by ``__``.
         throws: flag to throw or not in case of unavailable value
 
         Returns

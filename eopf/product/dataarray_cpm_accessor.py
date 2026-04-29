@@ -28,9 +28,6 @@ Usage:
     size_bytes = da.cpm.datasize
 
 """
-# ruff: noqa: F401
-
-from __future__ import annotations
 
 import xarray as xr
 from xarray import DataArray

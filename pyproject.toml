@@ -103,7 +103,7 @@ typing = [
     "types-toml >=0",
     "types-PyYAML",
     "types-requests",
-    "lxml-stubs >=0",
+    "types-lxml",
     "eopf[cluster-plugin]",
 ]
 formatter = [

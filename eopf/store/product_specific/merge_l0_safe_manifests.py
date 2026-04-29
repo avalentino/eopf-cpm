@@ -79,10 +79,12 @@ def merge_data(merged_root: ET.Element, source_root: ET.Element) -> None:
     Note:
         Modifies merged_root in place by adding complete xmlData blocks
 
-    <xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1">
-    <metadataSection>
-        <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
-            <metadataWrap mimeType="text/xml" vocabularyName="SAFE">
+    Example structure::
+
+        <xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1">
+          <metadataSection>
+            <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+              <metadataWrap mimeType="text/xml" vocabularyName="SAFE">
                 <xmlData>
     """
 

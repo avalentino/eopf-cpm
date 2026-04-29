@@ -50,7 +50,7 @@ ParameterValueType = Literal["int", "float", "str", "bool"]
 
 
 class ParameterSpec(BaseModel):
-    """Defines an optional runtime parameter (a **kwarg)."""
+    """Define an optional runtime keyword parameter."""
 
     required: bool = Field(
         default=True,

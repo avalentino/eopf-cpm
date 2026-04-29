@@ -6,11 +6,14 @@ Validate a DataTree EOProduct/EOContainer
 Multiple levels of product/container datatree validation are provided:
 
 - STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
-- STAC : Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
-  and that a listed extension is used in the properties.
+- METADATA : Validation against the ProductConvention. This includes
+  validation of STAC metadata, mandatory core extensions, additional
+  extensions used, and CPM-specific metadata rules. It also checks that an
+  extension used in properties is listed in the extensions element and that
+  a listed extension is used in the properties.
 - MODEL : Validation against a pydantic model.
 - NONE : Placeholder to deactivate validation. Only when developing
-- FULL : Activate STRUCTURE + STAC + MODEL
+- FULL : Activate STRUCTURE + METADATA + MODEL
 
 
 These are Python Flags meaning that that can be aggregated :
@@ -22,14 +25,14 @@ These are Python Flags meaning that that can be aggregated :
     mode = parse_flag_expr("STRUCTURE | MODEL", ValidationMode)
     print("STRUCTURE | MODEL")
     print(mode)
-    mode =  ValidationMode.STAC|ValidationMode.STRUCTURE
-    print("STRUCTURE | STAC")
+    mode =  ValidationMode.METADATA | ValidationMode.STRUCTURE
+    print("STRUCTURE | METADATA")
     print(mode)
     mode = ValidationMode.FULL
     print("FULL")
     print(mode)
     print(mode)                  # ValidationMode.FULL
-    print(mode & ValidationMode.STAC)    # ValidationMode.STAC
+    print(mode & ValidationMode.METADATA)    # ValidationMode.METADATA
     print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
     print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
@@ -39,7 +42,6 @@ Here is an example of a valid EOProduct :
 
     import numpy
     from eopf.product.datatree_validation import ValidationMode
-    from eopf.product import datatree_product_validation
     from xarray import DataTree
     import xarray as xr
     import dask.array as da
@@ -216,7 +218,7 @@ Here is an example of a valid EOProduct :
     product.cpm.sort_processing_history()
 
 
-    result = product.cpm.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
+    result, anoms = product.cpm.is_valid(validation_mode=ValidationMode.METADATA | ValidationMode.STRUCTURE)
     assert result
     print(result)
 
@@ -232,7 +234,7 @@ Anomalies are printed to log if any. In order to retrieve them, one can instead 
     product.attrs["stac_discovery"]["stac_extensions"] = [
             "https://cs-si.github.io/eopf-stac-extension/v1.0.0/schema.json"]
     product["falseone/radiance/oa01_radiance"] = oa01
-    flag, anomalies = datatree_product_validation.is_valid_product(product, validation_mode=ValidationMode.STRUCTURE)
+    flag, anomalies = product.cpm.is_valid(validation_mode=ValidationMode.STRUCTURE)
     print(flag)
     for anom in anomalies:
         print(f"category : {anom.category}, descr: {anom.description}")
@@ -254,7 +256,7 @@ Three modes are available for model validation:
  - AT_LEAST: must contains and validate at least the model, extra elements authorized
  - ANY: Will validate the model constraints on existing elements. Can have more or less elements than the model
 
-Official product type models used in ``product.is_valid()`` are now versioned.
+Official product type models used in ``product.cpm.is_valid(ValidationMode.MODEL)`` are now versioned.
 
 By default, CPM looks for models in the configured model folder, which points
 to the installed model repository under ``eopf/product/models`` unless

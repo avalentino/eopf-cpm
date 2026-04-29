@@ -123,16 +123,17 @@ ZARR_EOV_ATTRS = "_eopf_attrs"
 
 # EOProduct/EOContainer
 EOPF_CATEGORY_ATTR: Final = "eopf_category"
+
+# Static type
+ProductKind = Literal["eoproduct", "eocontainer", "unknown"]
+
 # Runtime constants
 EOPRODUCT_CATEGORY: Literal["eoproduct"] = "eoproduct"
 EOCONTAINER_CATEGORY: Literal["eocontainer"] = "eocontainer"
-UNKNOWN_CATEGORY = "unknown"
-
-# Static type
-ProductKind = Literal["eoproduct", "eocontainer"]
+UNKNOWN_CATEGORY: Literal["unknown"] = "unknown"
 
 
-def get_product_kind(attrs: dict[str, Any]) -> str:
+def get_product_kind(attrs: dict[str, Any]) -> ProductKind:
     if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
         if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (
             EOCONTAINER_CATEGORY,

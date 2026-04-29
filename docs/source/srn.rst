@@ -64,6 +64,7 @@ Product related:
 
   - add support for old Level-0 products
   - Level-1 product corrections
+
 - S02:
 
   - add support for old Level-0 products
@@ -82,7 +83,7 @@ Dask improvements:
 - ...
 
 
-Please find the technical changes since the previous version in the :ref:`changelog` file.
+Please find the technical changes since the previous version in the project changelog file.
 
 
 Known problems or limitations

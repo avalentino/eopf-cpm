@@ -1,4 +1,4 @@
-Model validation migration guide
+Validation migration guide
 ============================================================================
 
 Overview
@@ -21,6 +21,50 @@ The same guiding rule used for EOQC checklists now applies here:
 
 A schema should target a single processing version rather than broad version
 ranges or implicit compatibility groups.
+
+STAC validation mode migration
+------------------------------
+
+CPM V3 no longer exposes STAC validation as a separate top-level
+validation mode. STAC validation is now the default
+``ProductConvention`` conformance check.
+
+With the default ``StacProductConvention``, this means:
+
+- previous STAC validation maps to ``ValidationMode.METADATA``
+- product hierarchy checks remain ``ValidationMode.STRUCTURE``
+- pydantic schema checks remain ``ValidationMode.MODEL``
+- ``ValidationMode.FULL`` runs ``STRUCTURE | METADATA | MODEL``
+
+Previous intent:
+
+.. code-block:: python
+
+    # Validate STAC metadata.
+    product.validate(validation_mode=ValidationMode.STAC)
+
+Updated CPM V3 usage:
+
+.. code-block:: python
+
+    from eopf.product.datatree_validation import ValidationMode
+
+    product.cpm.validate(validation_mode=ValidationMode.METADATA)
+
+For workflows that previously combined product structure and STAC
+metadata validation, request both flags explicitly:
+
+.. code-block:: python
+
+    product.cpm.validate(
+        validation_mode=ValidationMode.STRUCTURE | ValidationMode.METADATA,
+    )
+
+The name ``METADATA`` is intentional: this validation step is
+implemented by the active product convention. For the default
+``StacProductConvention`` it validates STAC metadata and extension
+conformance. A custom product convention may implement different
+conformance rules.
 
 Model metadata versioning
 -------------------------
@@ -139,7 +183,7 @@ For the root validated object:
 This ensures stable and predictable schema resolution.
 
 Sub-product and sub-container behavior
--------------------------------------
+--------------------------------------
 
 Regex behavior is still supported **inside container schemas** for nested
 elements such as child products or child containers.

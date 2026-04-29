@@ -39,8 +39,8 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
-from eopf.product.datatree_container_validation import check_coherent_dimension_container, is_valid_container
-from eopf.product.datatree_product_validation import check_coherent_dimension_product, is_valid_product
+from eopf.product.datatree_container_validation import check_coherent_dimension_container
+from eopf.product.datatree_product_validation import check_coherent_dimension_product
 from eopf.product.datatree_validation import AnomalyDescriptor, ValidationMode
 from eopf.product.history_utils import check_history_entry
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCCheckResult, EOQCPartialCheckResult
@@ -142,15 +142,10 @@ class EOQCValid(EOQC):
 
     """
 
-    validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE
+    validation_mode: ValidationMode = ValidationMode.METADATA | ValidationMode.STRUCTURE
 
     def _check(self, eo_object: DataTree) -> EOQCPartialCheckResult:
-        if eo_object.cpm.product_kind == EOPRODUCT_CATEGORY:
-            result_valid, anomalies = is_valid_product(eo_object, validation_mode=self.validation_mode)
-        elif eo_object.cpm.product_kind == EOCONTAINER_CATEGORY:
-            result_valid, anomalies = is_valid_container(eo_object, validation_mode=self.validation_mode)
-        else:
-            raise ValueError(f"Unhandled datatree of type {eo_object.cpm.product_kind}, should be product or container")
+        result_valid, anomalies = eo_object.cpm.is_valid(validation_mode=self.validation_mode)
 
         message_sensing, result_sensing_time = self._check_datetime(eo_object)
         if result_valid:

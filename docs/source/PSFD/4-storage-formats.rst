@@ -917,7 +917,7 @@ The other_metadata part should at least provide eopf_category = eocontainer or e
 - Sentinel-1 Level-0 EOContainer for several IW burst EOProducts (of the same product:type): S01SIWRAW_20220406T130116_0032_A056_T4D6_5025C_HH.zarr
 
 - Sentinel-2 Level-2A EOContainer for several UTM zone EOProducts (of the same product:type):
-S02MSIL2A_20240503T120923_0185_A122_T90B.zarr
+  S02MSIL2A_20240503T120923_0185_A122_T90B.zarr
 
 
 

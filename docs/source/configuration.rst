@@ -40,7 +40,7 @@ Here are some examples of parameters found in a configuration file:
 
 - General information concerning the application
 - Logging folder and level (:ref:`logging`)
-- Dask parameters to connect to a remote cluster (:ref:`dask`)
+- Dask parameters to connect to a remote cluster (:ref:`dask-guide`)
 - Technical parameters (specific to the product or processor)
 
 eopf-cpm provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml`` that is

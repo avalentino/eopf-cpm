@@ -141,7 +141,7 @@ in the **setup.cfg** or **pyproject.toml**.
 .. code-block:: toml
 
    [project.entry-points.store.mapping_folder]
-   newfoldername = path.to.my.mapping.folder
+   newfoldername = "path.to.my.mapping.folder"
 
 * ``setup.cfg`` (**setuptools** format):
 

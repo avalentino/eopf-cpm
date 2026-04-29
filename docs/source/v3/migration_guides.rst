@@ -13,5 +13,5 @@ Table of contents
    Triggering migration guide <triggering_migration>
    Zarr V3 migration guide <zarrv3_migration>
    QualityControl migration guide <qualitycontrol_migration>
-   Validation model migration guide <validation_model_migrarion>
+   Validation migration guide <validation_migration>
    Versioning migration <versioning_migration>

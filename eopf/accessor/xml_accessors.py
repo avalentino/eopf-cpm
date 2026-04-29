@@ -565,8 +565,8 @@ class XMLAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
         array = []
         try:
-            for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
-                row_str = xml_row_of_values.text.split(" ")  # type: ignore
+            for xml_row_of_values in values_elem.xpath("VALUES"):
+                row_str = xml_row_of_values.text.split(" ")
                 array.append(row_str)
         except Exception as err:
             raise XmlParsingError(f"Values XML list not according to specifications: {err}") from err
@@ -634,8 +634,8 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
     ) -> np.ndarray[Any, Any]:
         array = []
         try:
-            for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
-                row_str = xml_row_of_values.text.split(" ")  # type: ignore
+            for xml_row_of_values in values_elem.xpath("VALUES"):
+                row_str = xml_row_of_values.text.split(" ")
                 array.append(row_str)
         except Exception as err:
             raise XmlParsingError(f"Values XML list not according to specifications: {err}") from err
@@ -1393,13 +1393,9 @@ class NDimensionalXPath:
         if len(xpath_list) == 1:
             # return [elem.xpath(xpath_list[0]) for elem in elem_list]
             return [
-                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted  # type: ignore # noqa
-                for elem in elem_list
+                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list
             ]
-        return [
-            self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:])  # type: ignore # noqa
-            for elem in elem_list
-        ]
+        return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
     def _expand_array_nodes(self, sep: Optional[str] = None) -> None:
         """Expand each XML element having a 'count' attribute to a list of values.

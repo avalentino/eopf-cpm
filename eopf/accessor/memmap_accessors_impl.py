@@ -295,10 +295,11 @@ class MultipleFileMemMap:
         """
         Parse a key data packets.
 
-        output type has special trigger:
+        Output type has special triggers:
+
         - var_bytearray : will get all the data as bits type starting from offset to the end of each packet
         - bytearray : same as var_bytearray but this time don't extract all but to the given length
-        - s_'type' : extract a single element formatted as 'type' from each packet using the params
+        - s_type : extract a single element formatted as type from each packet using the params
         - Any other type : extract the data using the params given
 
         Parameters

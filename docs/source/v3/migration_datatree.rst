@@ -69,8 +69,7 @@ The DataTree:
 - Contains ``xarray.Dataset`` objects at each node
 - Is compatible with the wider scientific Python ecosystem
 
-See the `xarray DataTree
-documentation `__
+See the `xarray DataTree documentation <https://docs.xarray.dev/en/stable/user-guide/data-structures.html#datatree>`_
 for details on the DataTree data model.
 
 Change in object semantics: xarray vs EOProduct/EOVariable…
@@ -111,8 +110,7 @@ To preserve CPM-specific concepts, CPM V3 introduces a **custom xarray
 accessor**, available directly on the DataTree (and its underlying
 Datatrees).
 
-See the `xarray custom accessor
-documentation `__
+See the `xarray custom accessor documentation <https://docs.xarray.dev/en/stable/internals/extending-xarray.html>`_
 for details on defining and using xarray accessors.
 
 .. code:: python
@@ -128,8 +126,63 @@ The accessor provides structured access to:
 -  CPM-specific metadata conventions
 -  STAC tools
 
+The accessor keeps the public ``tree.cpm`` API stable, but the STAC
+metadata behavior is implemented by the configured product convention
+(``StacProductConvention`` by default).
+
 This avoids reintroducing custom classes while keeping CPM functionality
 explicit and discoverable.
+
+ProductConvention layer
+^^^^^^^^^^^^^^^^^^^^^^^
+
+CPM V3 introduces a ``ProductConvention`` layer behind the ``tree.cpm``
+accessor. In the default configuration, ``StacProductConvention`` stores
+metadata in ``tree.attrs["stac_discovery"]`` and validates STAC
+conformance. Applications can configure another convention before the
+first product-convention lookup:
+
+.. code:: python
+
+   from eopf.product.product_convention_provider import configure_product_convention
+
+   configure_product_convention(MyProductConvention)
+
+The configuration is process-wide. Once any code calls
+``get_product_convention()`` directly or indirectly through ``tree.cpm``,
+the convention is locked and cannot be changed.
+
+Migration impact:
+
+-  Use ``tree.cpm`` for product metadata instead of hard-coding
+   ``stac_discovery`` paths in general processor code
+-  Keep direct ``StacProductConvention`` calls only where the workflow is
+   explicitly STAC-specific
+-  Configure custom conventions during application startup, before
+   opening products, creating processor inputs, running validation, or
+   generating EOQC reports
+-  STAC validation is now the default ``METADATA`` check provided by
+   ``StacProductConvention``. In practice, code that previously treated
+   STAC validation as product-structure validation must now request
+   ``ValidationMode.METADATA``.
+-  ``tree.cpm.is_valid(...)`` and ``tree.cpm.validate(...)`` are the
+   preferred validation entry points. The CPM accessor dispatches to the
+   active product convention, which then decides how ``STRUCTURE``,
+   ``METADATA`` and ``MODEL`` are implemented.
+-  ``datatree_product_validation`` still contains reusable structural
+   check functions such as ``check_eoproduct_validity``, but it is no
+   longer the place where application code should select the global
+   product-convention validation strategy.
+
+Custom conventions that want to reuse CPM structural validation must
+also satisfy ``ProductStructureConventionProtocol``. This protocol
+provides the mandatory and optional group and variable-attribute lists
+consumed by ``check_eoproduct_validity`` and related structural checks.
+The default ``StacProductConvention`` gets these methods from
+``DefaultProductStructureConventionMixin``.
+
+See :ref:`product_convention` and
+:ref:`product_convention_implications` for usage and developer guidance.
 
 .. container:: {warning}
 
@@ -148,8 +201,7 @@ explicit and discoverable.
    in native xarray attributes.
 
    This behavior follows xarray’s design philosophy. See the `xarray
-   custom accessor
-   documentation `__.
+   custom accessor documentation <https://docs.xarray.dev/en/stable/internals/extending-xarray.html>`_.
 
 --------------
 
@@ -212,6 +264,7 @@ Implementation detail:
    ``tree.attrs["stac_discovery"]["properties"]["product:type"]``
 -  Access is restricted to *container child* nodes (i.e. nodes
    representing products)
+-  The accessor forwards to the configured product convention
 
 If the product type is not defined, the accessor returns ``None``.
 
@@ -257,6 +310,8 @@ Explicit declaration helpers are provided:
    tree.cpm.declare_as_container()
 
 These helpers should be preferred over direct attribute manipulation.
+The product kind behavior is also implemented by the configured
+product convention.
 
 --------------
 
@@ -283,6 +338,7 @@ Implementation detail:
 -  Stored in
    ``tree.attrs["stac_discovery"]["properties"]["processing:version"]``
 -  Optional, but strongly recommended for traceability
+-  The accessor forwards to the configured product convention
 
 --------------
 
@@ -299,6 +355,7 @@ directly by the accessor:
 
 This value is not stored directly in attrs by default but is used during
 product identifier computation.
+The product identifier is computed by the configured product convention.
 
 --------------
 
@@ -492,13 +549,18 @@ tree:
 Interaction with discovery metadata (assets)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When short-names are set or updated, CPM may propagate them into a
+STAC-aware readers and writers may propagate short-name mappings into a
 discovery-oriented structure on the root node:
 
 -  ``tree.attrs["stac_discovery"]["assets"]``
 
-This is updated to reflect the current mapping and to remove stale
-entries.
+This can be updated from a short-name mapping by calling the active
+convention's asset helper, for example
+``StacProductConvention.populate_assets_with_shortnames(...)``.
+
+The asset mutation helpers are implemented by the product convention so
+STAC-specific store and conversion code can keep this behavior outside
+the generic ``tree.cpm`` metadata API.
 
 --------------
 

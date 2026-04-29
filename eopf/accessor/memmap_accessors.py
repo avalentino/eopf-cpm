@@ -228,7 +228,7 @@ class MemMapAccessor(EOAccessor):
         ----------
         key : slice containing the first bit to set in start and the length in step for each packet,
              stop is not used, example (startbits,..., lengthinbits)
-        value : values to set to each packet, should be array of array in car of *bytearray target_type
+        value : values to set to each packet, should be array of arrays for bytearray target types
 
         Returns
         -------
@@ -401,7 +401,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ----------
         key : slice containing the first bit to set in start and the length in step for each packet,
              stop is not used, example (startbits,..., lengthinbits)
-        value : values to set to each packet, should be array of array in car of *bytearray target_type
+        value : values to set to each packet, should be array of arrays for bytearray target types
 
         Returns
         -------
@@ -558,7 +558,7 @@ class FixedMemMapAccessor(EOAccessor):
         ----------
         key : slice containing the first bit to set in start and the length in step for each packet,
              stop is not used, example (startbits,..., lengthinbits)
-        value : values to set to each packet, should be array of array in car of *bytearray target_type
+        value : values to set to each packet, should be array of arrays for bytearray target types
 
         Returns
         -------

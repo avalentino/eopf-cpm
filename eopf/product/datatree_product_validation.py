@@ -22,101 +22,38 @@ EOProduct validation implementation
 import re
 from logging import Logger
 from pathlib import Path
-from typing import Any, Callable, Dict, Hashable, List, Optional
+from typing import Any, Dict, Hashable, List, Optional, cast
 
 import numpy as np
 import xarray
 from pydantic import BaseModel, field_validator
 from xarray import DataArray, DataTree
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOConfiguration
 from eopf.common.constants import (
-    ADD_OFFSET,
-    COORDINATES,
-    DIMENSIONS,
-    DIMENSIONS_NAME,
-    DTYPE,
-    EOV_IS_MASKED,
-    EOV_IS_SCALED,
-    FILL_VALUE,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    FLAG_VALUES,
-    LONG_NAME,
     PROCESSING_HISTORY_ATTR,
-    SCALE_FACTOR,
-    SHORT_NAME,
-    STANDARD_NAME,
-    TARGET_DTYPE,
-    UNITS,
-    VALID_MAX,
-    VALID_MIN,
-    XARRAY_FILL_VALUE,
-    ZARR_EOV_ATTRS,
 )
 from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
+from eopf.product.product_convention_provider import get_product_convention
 from eopf.common.type_utils import dask_array_module
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
-    ValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
-    check_stac_validity,
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
 from eopf.product.model_factory import EOPFModelFactory
+from eopf.product.structure_convention_protocol import ProductStructureConventionProtocol
 
 EOConfiguration().register_requested_parameter(
     name="model__alt_folder",
     param_is_optional=True,
     description="Alternative path to the folder where pydantic models are stored",
 )
-
-# Definition of mandatory and optional elements
-MANDATORY_GROUPS = ("measurements",)
-OPTIONAL_GROUPS = ("quality", "conditions")
-
-MANDATORY_VARIABLE_ATTRS = ("long_name", "short_name", "dtype")
-OPTIONAL_VARIABLE_ATTRS = (
-    "units",
-    "standard_name",
-    "flag_masks",
-    "flag_values",
-    "flag_meanings",
-    "scale_factor",
-    "add_offset",
-    "valid_min",
-    "valid_max",
-    "fill_value",
-    "coordinates",
-    "dimensions",
-    VALID_MIN,
-    VALID_MAX,
-    FILL_VALUE,
-    ADD_OFFSET,
-    SCALE_FACTOR,
-    DTYPE,
-    LONG_NAME,
-    STANDARD_NAME,
-    SHORT_NAME,
-    COORDINATES,
-    UNITS,
-    FLAG_VALUES,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    DIMENSIONS,
-    DIMENSIONS_NAME,
-    XARRAY_FILL_VALUE,
-    TARGET_DTYPE,
-    EOV_IS_SCALED,
-    EOV_IS_MASKED,
-    ZARR_EOV_ATTRS,
-)
-
 
 # ------------------------------------ EOPRODUCT validation rules ------------------------------------
 
@@ -158,45 +95,6 @@ OPTIONAL_VARIABLE_ATTRS = (
 # * Other metadata:
 # 	- Generic validation: No particular restrictions
 #   - Template validation: other metadata should respect the template
-
-
-def is_valid_product(
-    product: DataTree,
-    validation_mode: Optional[ValidationMode] = None,
-) -> tuple[bool, List[AnomalyDescriptor]]:
-    """
-    Returns a boolean indicating the validity of the product
-    And the list of anomalies
-
-    Parameters
-    ----------
-        product (DataTree): input DataTree
-        validation_mode (str): selected validation mode: possible values:
-            - STRUCTURE : only verify structure
-            - STAC : STAC attr validation
-            - MODEL : validate against pydantic model
-    Returns
-    -------
-        Boolean indicating whether a product is valid
-        List of anomalies, empty if none found
-    """
-    logger = EOLogging().get_logger("eopf.product.validation")
-    validation_mode = validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
-
-    anomalies: List[AnomalyDescriptor] = []
-    checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
-        ValidationMode.STRUCTURE: [check_eoproduct_validity],
-        ValidationMode.STAC: [check_stac_validity],
-        ValidationMode.MODEL: [validate_product_against_installed_model],
-        ValidationMode.NONE: [],
-    }
-
-    # try:
-    for m in ValidationMode:
-        if m in validation_mode:
-            for check in checks_to_do[m]:
-                check(product, anomalies, logger)
-    return len(anomalies) == 0, anomalies
 
 
 ############################################
@@ -259,9 +157,11 @@ def check_eoproduct_groups(
 
     """
     # Top-level group names in the DataTree
+    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
     present_groups = set(product.children.keys())
     # -- 1. Check mandatory groups are present --
-    missing = [g for g in MANDATORY_GROUPS if g not in present_groups]
+    mandatory_groups = product_convention.get_mandatory_groups()
+    missing = [g for g in mandatory_groups if g not in present_groups]
     if missing:
         append_to_anomalies(
             out_anomalies,
@@ -271,14 +171,15 @@ def check_eoproduct_groups(
         )
     # -- 2. Check OPTIONAL groups correctness --
     # optional groups appearing in the product
-    optionals_present = present_groups - set(MANDATORY_GROUPS)
+    optionals_present = present_groups - set(mandatory_groups)
     # groups that are NOT in the allowed optional list
-    invalid_optionals = [g for g in optionals_present if g not in OPTIONAL_GROUPS]
+    optional_groups = product_convention.get_optional_groups()
+    invalid_optionals = [g for g in optionals_present if g not in optional_groups]
     if invalid_optionals:
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {OPTIONAL_GROUPS}",
+            f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {optional_groups}",
             logger,
         )
 
@@ -390,9 +291,11 @@ def check_variable_attributes(
 
     """
     # Check variable attributes
+    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
     attr_list = list(variable.attrs.keys())
     # Check the mandatory and optional variable attributes
-    for mandat_attr in MANDATORY_VARIABLE_ATTRS:
+    mandatory_variable_attrs = product_convention.get_mandatory_variable_atts()
+    for mandat_attr in mandatory_variable_attrs:
         if mandat_attr not in attr_list:
             append_to_anomalies(
                 out_anomalies,
@@ -401,13 +304,14 @@ def check_variable_attributes(
                 logger,
             )
     # This needs to be simplified
-    for attr in [opt_attr for opt_attr in attr_list if opt_attr not in MANDATORY_VARIABLE_ATTRS]:
-        if attr not in OPTIONAL_VARIABLE_ATTRS:
+    optional_variable_attrs = product_convention.get_optional_variable_attrs()
+    for attr in [opt_attr for opt_attr in attr_list if opt_attr not in mandatory_variable_attrs]:
+        if attr not in optional_variable_attrs:
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
                 f"""{variable.name}/{attr} not in optional variable attributes list:"""
-                f"""{list(OPTIONAL_VARIABLE_ATTRS)}""",
+                f"""{list(optional_variable_attrs)}""",
                 logger,
             )
     # Check if standard_name has unknown value
@@ -428,16 +332,17 @@ def check_coherent_dimension_product(
     """
     Perform a full traversal of a DataTree and validate global dimension coherence.
 
-    Rules enforced:
-    ---------------
+    Rules enforced
+    --------------
     1. No variable may reuse the same dimension name twice.
        Example: dims=("x", "x") → anomaly.
 
     2. If two variables share the same dimension *name*, then that dimension
        must have consistent:
-         - length
-         - presence of coordinates (either all have coords or none)
-         - coordinate values (must be identical)
+
+       - length
+       - presence of coordinates (either all have coords or none)
+       - coordinate values (must be identical)
 
     3. If the product intentionally mixes resolutions, different dimension *names*
        must be used (e.g. x_10m, x_20m). Length mismatches are treated as anomalies.
@@ -1104,6 +1009,8 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
     model.attrs = new_attrs
 
+    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
+    optional_variable_attrs = product_convention.get_optional_variable_attrs()
     if model.variables is not None:
         for _, vv in model.variables.items():
             new_attrs = {}
@@ -1111,7 +1018,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
                 return model
             for pp, a in vv.attrs.items():
                 # Make optional the attr declared as optional in PDFS
-                if pp in OPTIONAL_VARIABLE_ATTRS:
+                if pp in optional_variable_attrs:
                     new_attrs[pp] = AttributeModel(required=False, dont_look_under=a.dont_look_under)
                     continue
                 new_attrs[pp] = a

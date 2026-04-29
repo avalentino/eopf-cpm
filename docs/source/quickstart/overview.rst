@@ -151,7 +151,7 @@ function that will be handled by a EOWriter :py:class:`~eopf.store.abstract.EOWr
 
 
 Readers/Writers (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 These are internal classes for reading and writing xarray pieces of data from external format. For example, an
 `eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOReader that

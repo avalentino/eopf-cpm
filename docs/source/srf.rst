@@ -8,7 +8,7 @@ capabilities, data interoperability, service interfaces, validation, and
 documentation production.
 
 .. The parameters in the below tables need some special attention.
-Mainly, the names of the libraries are ignored by the spell checker.
+   Mainly, the names of the libraries are ignored by the spell checker.
 
 .. spelling:word-list::
 

@@ -108,6 +108,7 @@ class EOPFModelFactory:
     Factory responsible for discovering and selecting model files.
 
     This factory:
+
     - scans configured model folders
     - registers model files with version metadata
     - selects the appropriate model based on product_type,

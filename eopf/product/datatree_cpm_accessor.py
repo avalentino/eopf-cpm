@@ -29,12 +29,10 @@ from typing import (
     Dict,
     Hashable,
     Iterator,
-    Literal,
     Mapping,
     Optional,
     Tuple,
     cast,
-    overload,
 )
 from warnings import warn
 
@@ -61,14 +59,14 @@ from eopf.common.yaml_codecs import BloscSpec
 from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
-from eopf.product.conveniences import get_product_id
+from eopf.product.product_convention_provider import get_product_convention
 from eopf.product.versioning import VersionEntry
 from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 # CPM imports
 
 if TYPE_CHECKING:
-    from eopf.product.datatree_validation import ValidationMode
+    from eopf.product.datatree_validation import AnomalyDescriptor, ValidationMode
 
 
 @xr.register_datatree_accessor("cpm")
@@ -217,28 +215,27 @@ class CPMProductAccessor:
     # PRODUCT METADATA (product type, version, STAC...)
     # ======================================================================
     @property
+    def id(self) -> Optional[str]:
+        self._assert_product_or_container_child()
+        return get_product_convention().id(self.tree)
+
+    @id.setter
+    def id(self, value: str) -> None:
+        self._assert_product_or_container_child()
+        get_product_convention().set_id(self.tree, value)
+
+    @property
     def product_type(self) -> Optional[str]:
         self._assert_product_or_container_child()
-        try:
-            return self.tree.attrs["stac_discovery"]["properties"]["product:type"]
-        except KeyError:
-            return None
+        return get_product_convention().product_type(self.tree)
 
     @product_type.setter
     def product_type(self, value: str) -> None:
         self._assert_product_or_container_child()
-        if not isinstance(value, str):
-            raise TypeError("product_type must be a string")
-
-        value = value.strip()
-
-        if not value:
-            raise ValueError("product_type cannot be empty")
-
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = value
+        get_product_convention().set_product_type(self.tree, value)
 
     @property
-    def product_kind(self) -> str:
+    def product_kind(self) -> ProductKind:
         """
         Returns one of:
             - "eoproduct"
@@ -248,21 +245,12 @@ class CPMProductAccessor:
         The default is "eoproduct" unless explicitly set otherwise.
         """
         self._assert_product_or_container_child()
-        other = self.tree.attrs.get("other_metadata", {})
-        kind = other.get(EOPF_CATEGORY_ATTR)
-
-        if kind == EOPRODUCT_CATEGORY:
-            return EOPRODUCT_CATEGORY
-        if kind == EOCONTAINER_CATEGORY:
-            return EOCONTAINER_CATEGORY
-
-        # Something else
-        return UNKNOWN_CATEGORY
+        return get_product_convention().product_kind(self.tree)
 
     @product_kind.setter
     def product_kind(self, v: ProductKind) -> None:
         self._assert_product_or_container_child()
-        self.tree.attrs.setdefault("other_metadata", {})[EOPF_CATEGORY_ATTR] = cast(str, v)
+        get_product_convention().set_product_kind(self.tree, v)
 
     def declare_as_product(self) -> None:
         self._assert_product_or_container_child()
@@ -280,7 +268,7 @@ class CPMProductAccessor:
         ----------
         mission_specific : str, optional
             Optional mission-specific discriminator forwarded to
-            ``eopf.product.conveniences.get_product_id``.
+            ``eopf.product.conveniences.get_product_id_stac_based``.
 
         Returns
         -------
@@ -293,85 +281,24 @@ class CPMProductAccessor:
             If the product type is missing.
         """
         self._assert_product_or_container_child()
-        if self.product_type is None:
-            raise InvalidProductError("Product Type is mandatory to request the product_id")
-
-        return get_product_id(
-            self.product_type,
-            self.tree.attrs,
-            mission_specific=mission_specific,
-        )
+        return get_product_convention().product_id(self.tree, mission_specific)
 
     # ======================================================================
     # VERSIONING
     # ======================================================================
 
-    def add_version_entry(self, entry: VersionEntry) -> None:
-        """
-        Populate processing:software from a VersionEntry from versioning module.
-        """
-        self.add_processing_software_entry("EOPF_CPM", entry.eopf_cpm_version)
-        self.add_processing_software_entry("COMMON_PFSD", entry.common_pfsd_version)
-        self.add_processing_software_entry("SPECIFIC_PFSD", entry.specific_pfsd_version)
-
-        if entry.mapping_version is not None:
-            self.add_processing_software_entry("EOPF_MAPPING", entry.mapping_version)
-        if entry.model_version is not None:
-            self.add_processing_software_entry("EOPF_MODEL", entry.model_version)
-
-    def add_cpm_software_entry(self) -> None:
-        self.add_processing_software_entry("EOPF_CPM", __version__)
-
     @property
     def processing_version(self) -> Optional[str]:
         self._assert_product_or_container_child()
-        try:
-            return self.tree.attrs["stac_discovery"]["properties"]["processing:version"]
-        except KeyError:
-            return None
+        return get_product_convention().processing_version(self.tree)
 
     @processing_version.setter
     def processing_version(self, v: str) -> None:
         self._assert_product_or_container_child()
-        validate_semver(v, "processing:version")
-        self.tree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
-
-    @property
-    def processing_software(self) -> Optional[dict[str, str]]:
-        self._assert_product_or_container_child()
-        value = self._get_processing_software_dict(create=False)
-        return None if value is None else dict(value)
-
-    def add_processing_software_entry(self, software_name: str, software_version: str) -> None:
-        self._get_processing_software_dict(create=True)[software_name] = software_version
-
-    def remove_processing_software_entry(self, software_name: str) -> None:
-        self._get_processing_software_dict(create=True).pop(software_name, None)
-
-    def clear_processing_software(self) -> None:
-        self._get_processing_software_dict(create=True).clear()
-
-    @overload
-    def _get_processing_software_dict(self, *, create: Literal[True]) -> dict[str, str]: ...
-
-    @overload
-    def _get_processing_software_dict(self, *, create: Literal[False]) -> Optional[dict[str, str]]: ...
-
-    def _get_processing_software_dict(self, create: bool = False) -> Optional[dict[str, str]]:
-        if create:
-            return (
-                self.tree.attrs.setdefault("stac_discovery", {})
-                .setdefault("properties", {})
-                .setdefault("processing:software", {})
-            )
-
-        try:
-            return self.tree.attrs["stac_discovery"]["properties"]["processing:software"]
-        except KeyError:
-            return None
+        get_product_convention().set_processing_version(self.tree, v)
 
     # ======================================================================
-    # STAC + ATTR ORDERING
+    #  ATTR ORDERING
     # ======================================================================
 
     def sort_attributes(self) -> None:
@@ -507,139 +434,6 @@ class CPMProductAccessor:
                     collected[str(short)] = node.path.rstrip("/") + "/" + str(var_name)
 
     # ======================================================================
-    # ASSETS
-    # ======================================================================
-
-    def populate_assets_with_shortnames(self) -> None:
-        """
-        Populate or update root-level STAC assets from the current short-name registry.
-
-        Notes
-        -----
-        STAC metadata is currently managed only on the root DataTree.
-        Therefore this method must be called on the top-level product tree.
-
-        This method only adds or updates assets for currently registered
-        short names. It does not remove existing assets.
-        """
-        self._assert_root()
-        stac = self.tree.attrs.setdefault("stac_discovery", {})
-        assets = stac.setdefault("assets", {})
-
-        # add/update while preserving existing metadata
-        for short, path in self._short_names.items():
-            asset = assets.setdefault(short, {})
-            asset["href"] = path
-            asset["title"] = short
-
-    @property
-    def assets(self) -> Mapping[str, Mapping[str, Any]]:
-        """
-        Return a read-only view of the STAC assets mapping.
-
-        Returns
-        -------
-        Mapping[str, Mapping[str, Any]]
-            Read-only mapping of asset keys to asset definitions.
-            Returns an empty mapping if no assets are defined.
-
-        Notes
-        -----
-        The returned mapping is a snapshot view intended for inspection.
-        Mutate assets through ``set_asset()``, ``remove_asset()``, or
-        ``clear_assets()``.
-        """
-        self._assert_root()
-        assets = self.tree.attrs.get("stac_discovery", {}).get("assets", {})
-        return MappingProxyType({k: dict(v) for k, v in assets.items()})
-
-    def get_asset(self, key: str) -> Optional[dict[str, Any]]:
-        """
-        Return a copy of a STAC asset definition.
-
-        Parameters
-        ----------
-        key : str
-            Asset key.
-
-        Returns
-        -------
-        Optional[dict[str, Any]]
-            Copy of the asset definition if present, else ``None``.
-        """
-        self._assert_root()
-        assets = self.tree.attrs.get("stac_discovery", {}).get("assets", {})
-        asset = assets.get(key)
-        return None if asset is None else dict(asset)
-
-    def set_asset(self, key: str, asset: Mapping[str, Any]) -> None:
-        """
-        Create or replace a STAC asset entry.
-
-        Parameters
-        ----------
-        key : str
-            Asset key.
-        asset : Mapping[str, Any]
-            STAC asset definition.
-
-        Raises
-        ------
-        TypeError
-            If ``key`` is not a string or ``asset`` is not a mapping.
-        ValueError
-            If ``key`` is empty.
-        """
-        self._assert_root()
-
-        if not isinstance(key, str):
-            raise TypeError("Asset key must be a string")
-
-        key = key.strip()
-        if not key:
-            raise ValueError("Asset key cannot be empty")
-
-        if not isinstance(asset, Mapping):
-            raise TypeError("Asset must be a mapping")
-
-        assets = self.tree.attrs.setdefault("stac_discovery", {}).setdefault("assets", {})
-        assets[key] = dict(asset)
-
-    def remove_asset(self, key: str, *, missing_ok: bool = True) -> None:
-        """
-        Remove a STAC asset entry.
-
-        Parameters
-        ----------
-        key : str
-            Asset key.
-        missing_ok : bool, default=True
-            If ``False``, raise ``KeyError`` when the asset does not exist.
-
-        Raises
-        ------
-        KeyError
-            If the asset is missing and ``missing_ok`` is ``False``.
-        """
-        self._assert_root()
-
-        assets = self.tree.attrs.get("stac_discovery", {}).get("assets", {})
-        if key in assets:
-            del assets[key]
-        elif not missing_ok:
-            raise KeyError(f"Asset '{key}' does not exist")
-
-    def clear_assets(self) -> None:
-        """
-        Remove all STAC assets.
-        """
-        self._assert_root()
-        stac = self.tree.attrs.get("stac_discovery")
-        if stac is None:
-            return
-        stac["assets"] = {}
-
-    # ======================================================================
     # PROCESSING HISTORY
     # ======================================================================
     def add_processing_event(self, level: str, entry: Dict[str, Any]) -> None:
@@ -694,23 +488,19 @@ class CPMProductAccessor:
     # ======================================================================
     # VALIDATION
     # ======================================================================
-    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
+    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> tuple[bool, list["AnomalyDescriptor"]]:
         self._assert_root()
         if self.product_kind == EOPRODUCT_CATEGORY:
-            from eopf.product import datatree_product_validation
-
-            flag, _ = datatree_product_validation.is_valid_product(self.tree, validation_mode=validation_mode)
-            return flag
+            return get_product_convention().is_valid_product(self.tree, validation_mode=validation_mode)
         if self.product_kind == EOCONTAINER_CATEGORY:
-            from eopf.product import datatree_container_validation
+            return get_product_convention().is_valid_container(self.tree, validation_mode=validation_mode)
 
-            flag, _ = datatree_container_validation.is_valid_container(self.tree, validation_mode=validation_mode)
-            return flag
         raise ValueError(f"Unknown product kind : {self.product_kind}")
 
     def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
         self._assert_root()
-        if not self.is_valid(validation_mode=validation_mode):
+        flag, _ = self.is_valid(validation_mode=validation_mode)
+        if not flag:
             raise InvalidProductError(f"Invalid product {self.tree.name}")
 
     # ======================================================================
@@ -812,7 +602,9 @@ class CPMProductAccessor:
     def resolve(self, path: str) -> xr.DataArray | xr.Dataset | DataTree:
         """
         Resolve a product-relative path to a node or variable.
-        Accepts:
+
+        Accepted forms::
+
             /a/b/c
             a/b/c
             a/b/c/var

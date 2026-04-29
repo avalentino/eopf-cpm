@@ -14,6 +14,8 @@
 # limitations under the License.
 import pytest
 
+from eopf.exceptions.errors import StoreLoadFailure, StoreReadFailure
+from eopf.product.product_stac_convention import StacProductConvention
 from eopf.store.safe_reader import EODataTreeSafeReader
 
 pytestmark = pytest.mark.dask_only
@@ -26,4 +28,30 @@ def test_safe_read(S2_MSIL2A_unit):
     print(product)
     assert product is not None
     assert product.cpm.processing_version == "1.0.0"
-    assert product.cpm.processing_software is not None
+    assert StacProductConvention.processing_software(product) is not None
+
+
+@pytest.mark.unit
+def test_safe_reader_rejects_non_stac_convention(monkeypatch):
+    class DummyConvention:
+        pass
+
+    monkeypatch.setattr(
+        "eopf.store.safe_reader.get_product_convention",
+        lambda: DummyConvention,
+    )
+
+    with pytest.raises(StoreLoadFailure, match="requires StacProductConvention"):
+        EODataTreeSafeReader().open_datatree(filename_or_obj="dummy.SAFE")
+
+
+@pytest.mark.unit
+def test_safe_reader_accepts_stac_convention(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.store.safe_reader.get_product_convention",
+        lambda: StacProductConvention,
+    )
+    monkeypatch.setattr(EODataTreeSafeReader, "guess_can_open", lambda self, *_args, **_kwargs: False)
+
+    with pytest.raises(StoreReadFailure, match="can not read product"):
+        EODataTreeSafeReader().open_datatree(filename_or_obj="dummy.SAFE")

@@ -32,7 +32,7 @@ from xarray import DataTree
 from eopf.common.type_utils import require_distributed
 from eopf.config import EOConfiguration
 from eopf.logging import EOLogging
-from eopf.product.datatree_validation import ValidationMode, is_valid
+from eopf.product.datatree_validation import ValidationMode
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import open_datatree, write_datatree
 from eopf.store.writer_registry import EOWriterRegistry
@@ -142,7 +142,7 @@ def _init_args(
 
 def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
     validation_mode = ValidationMode.NONE
-    _, anomalies = is_valid(eop, validation_mode=validation_mode)
+    _, anomalies = eop.cpm.is_valid(validation_mode=validation_mode)
 
     if len(anomalies) != 0:
         logger.warning(f"Product {eop.name} is not valid !!!")

@@ -67,6 +67,7 @@ def resolve_storage_options_from_eoconfiguration(
     Resolve S3 credentials using EOConfiguration if not explicitly provided.
 
     Behaviour:
+
     - Only applies to s3:// URLs
     - If "key" already present in storage_options, nothing is modified
     - If EOConfiguration.resolve_secret(url) returns a secret name,
@@ -1138,20 +1139,29 @@ def file_md5(file_path: AnyPath | str) -> str:
 def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
     """
     Validate and format the S3 cloud configuration
+
     Parameters
     ----------
     s3_cloud :
-           key: <key>
-           secret: <secret>
-           client_kwargs:
-            endpoint_url: <url>
-            region_name: <region>
-    or deprecated:
-    s3_cloud :
-           key: <key>
-           secret: <secret>
-           endpoint_url: <url>
-           region_name: <region>
+        Cloud configuration mapping. Expected format::
+
+            {
+                "key": "<key>",
+                "secret": "<secret>",
+                "client_kwargs": {
+                    "endpoint_url": "<url>",
+                    "region_name": "<region>",
+                },
+            }
+
+        Deprecated format::
+
+            {
+                "key": "<key>",
+                "secret": "<secret>",
+                "endpoint_url": "<url>",
+                "region_name": "<region>",
+            }
 
     Returns
     -------

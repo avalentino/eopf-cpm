@@ -102,7 +102,7 @@ FilenameProperties = namedtuple(
 )
 
 
-def get_product_id(
+def get_product_id_stac_based(
     product_type: str,
     attributes_dict: dict[Hashable, Any],
     mission_specific: Optional[str] = None,

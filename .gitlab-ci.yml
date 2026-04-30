@@ -93,16 +93,16 @@ unit-tests-no-dask:
     - pip install uv
   script:
     - >-
-    - export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
+      export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
     - >-
-    - echo \"S3_TEST_DATA_FOLDER: ${S3_TEST_DATA_FOLDER}\"
+      echo \"S3_TEST_DATA_FOLDER: ${S3_TEST_DATA_FOLDER}\"
     - >-
-    - echo \"TEST_DATA_FOLDER: ${TEST_DATA_FOLDER}\"
+      echo \"TEST_DATA_FOLDER: ${TEST_DATA_FOLDER}\"
     - >-
-    - echo \"S3_OUTPUT_TEST_DATA_FOLDER: ${S3_OUTPUT_TEST_DATA_FOLDER}\"
+      echo \"S3_OUTPUT_TEST_DATA_FOLDER: ${S3_OUTPUT_TEST_DATA_FOLDER}\"
     - >-
-    - uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
-    - python tests/data_retrieval.py
+      uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
+      python tests/data_retrieval.py
     - >-
       uv run --extra tests --frozen --link-mode=copy
       python -m pytest

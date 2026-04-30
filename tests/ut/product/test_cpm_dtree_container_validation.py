@@ -15,7 +15,7 @@
 from copy import deepcopy
 from pathlib import Path
 
-import dask
+import numpy as np
 import pytest
 import xarray as xr
 from xarray import DataTree
@@ -46,7 +46,7 @@ def container() -> DataTree:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
-            dask.array.random.randint(0, 100, size=(50, 50)),
+            np.random.randint(0, 100, size=(50, 50)),
             name="b01",
         )
         product[f"{group}/image/b01"].attrs["long_name"] = "truc"
@@ -313,6 +313,7 @@ def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_model_to_container(container_model):
     container = model_to_container(container_model)
     assert container is not None

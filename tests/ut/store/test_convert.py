@@ -16,7 +16,13 @@ import os
 
 import pytest
 
-from eopf import convert
+from eopf.store.convert import convert
+
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+pytest.importorskip("distributed")
+
+
 from eopf.common.file_utils import AnyPath
 
 

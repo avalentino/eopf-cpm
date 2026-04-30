@@ -51,6 +51,12 @@ def pytest_addoption(parser):
         help="run real s3 tests",
     )
     parser.addoption(
+        "--no-dask",
+        action="store_true",
+        default=False,
+        help="run tests that do not require dask or distributed",
+    )
+    parser.addoption(
         "--integration",
         action="store_true",
         default=False,
@@ -60,16 +66,27 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "real_s3: mark test as requiring real s3")
+    config.addinivalue_line("markers", "dask_only: mark test as requiring dask or distributed")
     config.addinivalue_line("markers", "no_autouse_fixture: no autouse on this test")
-    config.addinivalue_line("markers", "only_ci: only possible on CI")
+    config.addinivalue_line("markers", "gateway: mark test as requiring dask gateway")
 
 
 def pytest_collection_modifyitems(config, items):
     s3_opt = config.getoption("--s3")
+    no_dask_opt = config.getoption("--no-dask")
     skip_s3 = pytest.mark.skip(reason="need --s3 option to run")
+    selected_items = []
+    deselected_items = []
     for item in items:
         if "real_s3" in item.keywords and not s3_opt:
             item.add_marker(skip_s3)
+        if "dask_only" in item.keywords and no_dask_opt:
+            deselected_items.append(item)
+        else:
+            selected_items.append(item)
+    if deselected_items:
+        config.hook.pytest_deselected(items=deselected_items)
+        items[:] = selected_items
 
 
 def pytest_ignore_collect(collection_path: Path, config):

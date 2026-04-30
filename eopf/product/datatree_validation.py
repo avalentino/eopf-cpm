@@ -44,6 +44,8 @@ ValidationAnomalyCategories = Literal["STRUCTURE", "METADATA", "MODEL"]
 
 
 class ValidationMode(Flag):
+    """Bit flags selecting which validation families to run."""
+
     NONE = 0
     STRUCTURE = auto()
     METADATA = auto()
@@ -105,6 +107,8 @@ ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
 
 
 class AttributeModel(BaseModel):
+    """Validation model for a DataTree attribute."""
+
     required: bool = True  # attribute must be present
     dont_look_under: bool = False  # Don't look for sub node as they are instance dependent (creation date etc)
     # Optional compiled regex pattern
@@ -116,6 +120,7 @@ class AttributeModel(BaseModel):
     _regex_compiled: Optional[Pattern[str]] = PrivateAttr(default=None)
 
     @field_validator("value_regex", mode="before")
+    @classmethod
     def validate_regex_input(cls, v: object) -> object:
         """Allow string, compiled regex, or None. Normalization happens in model_post_init."""
         if v is None or isinstance(v, (str, re.Pattern)):
@@ -279,6 +284,7 @@ def check_attributes_top_category(
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """Validate mandatory top-level attribute categories."""
     # Check mandatory attribute categories exist in the EOProduct
     if any(key not in product.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
         append_to_anomalies(

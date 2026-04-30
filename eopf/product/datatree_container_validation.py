@@ -240,7 +240,10 @@ def validate_container_against_installed_model(
         append_to_anomalies(
             out_anomalies,
             "MODEL",
-            f"No processing_version found in container '{container.name}' for product_type={container.cpm.product_type}",
+            (
+                f"No processing_version found in container '{container.name}' "
+                f"for product_type={container.cpm.product_type}"
+            ),
             logger,
         )
         return

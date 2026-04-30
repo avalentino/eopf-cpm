@@ -86,7 +86,7 @@ def test_grib_store_get_item(
     attrs: dict[str, Any],
     sampled_values: dict[tuple[int, ...], float],
 ):
-    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "AUX_ECMWFT.grib")
+    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "grib", "AUX_ECMWFT.grib")
     _grib_store_get_item(attrs, eo_path, filein, sampled_values, shape)
 
 
@@ -137,7 +137,7 @@ def _grib_store_get_item(attrs, eo_path, filein, sampled_values, shape):
 
 @pytest.mark.unit
 def test_grib_exceptions(EMBEDED_TEST_DATA_FOLDER_UNIT: str):
-    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "AUX_ECMWFT.grib")
+    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "grib", "AUX_ECMWFT.grib")
     _grib_exceptions(filein)
 
 

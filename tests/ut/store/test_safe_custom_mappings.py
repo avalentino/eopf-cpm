@@ -21,7 +21,9 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader import EODataTreeSafeReader
 
-
+pytestmark = pytest.mark.dask_only
+dask = pytest.importorskip("dask")
+pytest.importorskip("distributed")
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
 # python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping -k "S2 and zarr"

@@ -15,11 +15,16 @@
 import os
 import time
 
-import dask.array as da
 import pytest
 
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
+pytest.importorskip("distributed")
+
 from eopf.common.file_utils import AnyPath
-from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
+from eopf.dask_utils import dask_helpers
+from eopf.dask_utils.dask_cluster_type import ClusterType
+from eopf.dask_utils.dask_context_manager import DaskContext
 from eopf.dask_utils.dask_helpers import (
     ImmediateFuture,
     cancel_futures,

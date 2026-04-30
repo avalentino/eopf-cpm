@@ -18,8 +18,10 @@ from typing import Optional
 
 import numpy
 import pytest
-from dask import array as da
 from xarray import DataArray
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.accessor import (
     EOAccessor,
@@ -110,7 +112,7 @@ def test_xml_manifest(
         "namespaces": map_config["xml_mapping"]["namespace"],
         "mapping": mapping_dict,
     }
-    xml_accessor = XMLManifestAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S2B_MSIL1C_MTD_TL.xml"), **config)
+    xml_accessor = XMLManifestAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "xml", "S2B_MSIL1C_MTD_TL.xml"), **config)
     with open_accessor(xml_accessor, **config):
         data = xml_accessor.get_data("")
         assert data is not None
@@ -165,7 +167,7 @@ def test_xml_angles_accessor(
     with open(mapping) as mapping_file:
         map_config = json.load(mapping_file)
     config = {"namespace": map_config["xml_mapping"]["namespace"]}
-    xml_accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+    xml_accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "common", "MTD_TL.xml"))
     with pytest.raises(AccessorNotOpenError):
         xml_accessor.get_data(xpath)
 
@@ -259,9 +261,8 @@ def test_xml_angles_accessor_s3(
 @pytest.mark.parametrize("mapping", ["S02MSIL1C_MAPPING"], indirect=["mapping"])
 def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER_UNIT, mapping):
     with open(mapping) as mapping_file:
-        map_config = json.load(mapping_file)
-    config = {"namespace": map_config["xml_mapping"]["namespace"]}
-    accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+        json.load(mapping_file)
+    accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "common", "MTD_TL.xml"))
 
     with pytest.raises(NotImplementedError):
         accessor.open(mode="wrong_mode")
@@ -308,11 +309,11 @@ def test_xml_tiepoints_accessor(
         "step_path": map_config["xml_mapping"]["xmltp_angles"][f"step_{kind}_angle"],
         "values_path": map_config["xml_mapping"]["xmltp_angles"]["angle_values"],
     }
-    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "common", "MTD_TL.xml"))
     dummy_array = [ul + (dummy_array_factor * idx) * COL_STEP for idx in range(array_size[0])]
 
     # Create XMLAccessors
-    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "common", "MTD_TL.xml"))
     with pytest.raises(MissingArgumentError):
         tp_accessor.open()
     # No effects
@@ -343,7 +344,7 @@ xml manifest tests
     ["S03OLCEFR_MAPPING"], indirect=["mapping"],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER_UNIT, mapping):
-    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_*_1_xfdumanifest.xml")
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_*_1_xfdumanifest.xml")
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open(mapping) as mapping_file:
         map_olci = json.load(mapping_file)
@@ -462,7 +463,7 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER_UNIT, OUTPUT_DIR):
             manifest,
             mode="w",
             path_template={
-                "template_folder": EMBEDED_TEST_DATA_FOLDER_UNIT,
+                "template_folder": os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "xml"),
                 "template_name": "xml_manifest_template.xml",
             },
         ):
@@ -484,7 +485,7 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER_UNIT, OUTPUT_DIR):
 
 @pytest.mark.unit
 def test_to_str_lower_list(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "to_lower_test.xml")
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "xml", "to_lower_test.xml")
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     config = {
         "namespaces": {},
@@ -630,7 +631,7 @@ def test_xml_single_file(xpath, target_type, EMBEDED_TEST_DATA_FOLDER_UNIT):
     ],
 )
 def test_xml_angles_s02(mapping, xpath, accessor_type, shape, expected, EMBEDED_TEST_DATA_FOLDER_UNIT):
-    accessor = accessor_type(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S2B_MSIL1C_MTD_TL.xml"))
+    accessor = accessor_type(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "xml", "S2B_MSIL1C_MTD_TL.xml"))
 
     # Create XMLAccessors configuration
     with open(mapping) as mapping_file:
@@ -661,7 +662,7 @@ def test_common_open_accessor_exceptions_with_existing_file(EMBEDED_TEST_DATA_FO
         def get_data(self, key):
             raise NotImplementedError
 
-    good_xml = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/MTD_TL.xml"
+    good_xml = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/common/MTD_TL.xml"
     # missing namespace
     with pytest.raises(TypeError):
         DummyAccessor(good_xml).open()
@@ -669,7 +670,7 @@ def test_common_open_accessor_exceptions_with_existing_file(EMBEDED_TEST_DATA_FO
     with pytest.raises(FileNotFoundError):
         DummyAccessor(good_xml + "_missing").open(namespace={})
     # broken xml content (copy the file then corrupt it)
-    bad_xml = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/bad.xml"
+    bad_xml = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/accessor/xml/bad.xml"
     with open(bad_xml, "w") as f:
         f.write("<bad")
     with pytest.raises(XmlParsingError):
@@ -681,7 +682,7 @@ def test_xmltp_accessor_error_branches(EMBEDED_TEST_DATA_FOLDER_UNIT, S02MSIL1C_
     """Reuse MTD_TL.xml to exercise XMLTPAccessor error branches."""
     with open(S02MSIL1C_MAPPING) as f:
         map_conf = __import__("json").load(f)
-    tp = XMLTPAccessor(f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/MTD_TL.xml")
+    tp = XMLTPAccessor(f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/common/MTD_TL.xml")
     # missing mandatory arguments
     with pytest.raises(MissingArgumentError):
         tp.open()
@@ -700,7 +701,7 @@ def test_xmltp_accessor_error_branches(EMBEDED_TEST_DATA_FOLDER_UNIT, S02MSIL1C_
 @pytest.mark.unit
 def test_xml_manifest_open_and_translate_errors(EMBEDED_TEST_DATA_FOLDER_UNIT):
     """Exercise XMLManifestAccessor open() and _translate_attributes() exception branches."""
-    manifest_file = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/S3_*_1_xfdumanifest.xml"
+    manifest_file = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/formatting/S3_*_1_xfdumanifest.xml"
     m = XMLManifestAccessor(manifest_file)
     # missing mapping
     with pytest.raises(MissingArgumentError):
@@ -718,7 +719,7 @@ def test_xml_manifest_open_and_translate_errors(EMBEDED_TEST_DATA_FOLDER_UNIT):
 @pytest.mark.unit
 def test_decode_function_from_target_type_not_implemented_with_real_xml(EMBEDED_TEST_DATA_FOLDER_UNIT):
     """Use a real xml file with XMLSingleFileAccessor and XMLMultipleFilesAccessor to hit NotImplementedError."""
-    file_path = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/MTD_TL.xml"
+    file_path = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/common/MTD_TL.xml"
     # Single file accessor
     sfa = XMLSingleFileAccessor(file_path)
     sfa.open(mode="r", target_type={"name": "unknown", "default_value": 0})
@@ -737,7 +738,7 @@ def test_decode_function_from_target_type_not_implemented_with_real_xml(EMBEDED_
 
 @pytest.mark.unit
 def test_singlefile_get_data_keyerror_with_real_xml(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    file_path = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/MTD_TL.xml"
+    file_path = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/common/MTD_TL.xml"
     sfa = XMLSingleFileAccessor(file_path)
     sfa.open(mode="r", target_type={"name": "int32", "default_value": 0})
     with pytest.raises(KeyError):
@@ -747,7 +748,7 @@ def test_singlefile_get_data_keyerror_with_real_xml(EMBEDED_TEST_DATA_FOLDER_UNI
 @pytest.mark.unit
 def test_angles_s02_and_incidence_s02_keyerrors(EMBEDED_TEST_DATA_FOLDER_UNIT):
     """Check that S2 angle accessors raise KeyError for bad xpath using the S2 test xml."""
-    s2_file = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/S2B_MSIL1C_MTD_TL.xml"
+    s2_file = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/accessor/xml/S2B_MSIL1C_MTD_TL.xml"
     a = XMLAnglesAccessorS02(s2_file)
     a.open(mode="r", namespace={})
     with pytest.raises(NotImplementedError):

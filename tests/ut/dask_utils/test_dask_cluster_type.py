@@ -15,12 +15,15 @@
 
 import pytest
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+
 from eopf.dask_utils.dask_cluster_type import ClusterType
 
 
 @pytest.mark.unit
 def test_supported_cluster_types_are_local_gateway_and_address():
-    assert {cluster_type.value for cluster_type in ClusterType} == {"local", "gateway", "address", "disabled"}
+    assert {cluster_type.value for cluster_type in ClusterType} == {"local", "gateway", "address"}
 
 
 @pytest.mark.unit

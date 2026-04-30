@@ -232,7 +232,7 @@ class AnyPath:
         elif protocol == "zip":
             path = self._init_zip_fs(path)
 
-        elif protocol == "local" or protocol == "file":
+        elif protocol in ("local", "file"):
             # remove redundant // or /./
             path = os.path.normpath(path)
             self._fs = fsspec.filesystem("file", **self._fs_kwargs)
@@ -646,6 +646,21 @@ class AnyPath:
             return out
         return NotImplemented
 
+    def __add__(self, other: Any) -> Self:
+        """
+        Append a string to the current path (e.g., add a suffix or extension)
+        """
+        if isinstance(other, str):
+            out = self.copy()
+
+            # Append to the last part of the path
+            out._path = self._path + other
+            out._original_url = self._original_url + other
+
+            return out
+
+        return NotImplemented
+
     def mkdir(self, exist_ok: bool = False) -> Self:
         """
         Create the directory where I am pointing
@@ -923,10 +938,10 @@ class AnyPath:
     def get_size(self) -> float:
         if self.isfile():
             return self.info()["size"]
-        else:
-            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
+        return sum([Path(f.__str__()).stat().st_size for f in self.find()])
 
     def get_number_of_files(self) -> int:
+        """Return the number of files contained in this directory-like path."""
         if self.isfile():
             raise NotADirectoryError(
                 f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
@@ -935,6 +950,7 @@ class AnyPath:
 
 
 def is_local_path(url: str | Path) -> bool:
+    """Return whether a URL or path points to a local filesystem resource."""
     if isinstance(url, Path):
         # Path is always local by construction
         return True
@@ -944,6 +960,7 @@ def is_local_path(url: str | Path) -> bool:
 
 
 def local_url_to_path(url: str) -> Path:
+    """Convert a local URL or plain local path string to a pathlib path."""
     if not url.startswith("file://"):
         return Path(url)
 
@@ -952,6 +969,7 @@ def local_url_to_path(url: str) -> Path:
 
 
 def join_uri(base: str, child: str) -> str:
+    """Join a child path segment to a local path or URI base."""
     protocol = get_protocol(base)
 
     if protocol is None:
@@ -966,6 +984,7 @@ def join_uri(base: str, child: str) -> str:
 
 
 def make_absolute_path(path: Path | str, reference: Path | None = None) -> Path:
+    """Resolve a path against an optional reference path."""
     path = Path(path)
     if path.is_absolute():
         return path

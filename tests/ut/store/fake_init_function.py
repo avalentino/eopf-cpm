@@ -15,8 +15,11 @@
 from copy import copy
 from typing import Any, Dict, Optional
 
-import dask.array as da
+import pytest
 from xarray import DataArray, DataTree
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY, get_product_kind
 from eopf.common.file_utils import AnyPath

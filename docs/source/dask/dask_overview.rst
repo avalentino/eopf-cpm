@@ -21,8 +21,9 @@ the YAML structure and use this section to understand the meaning of the
 What Dask is used for in CPM
 ============================
 
-Dask is the parallel execution backend used by ``eopf-cpm`` when a
-processor or workflow needs distributed computation.
+Dask is an optional parallel execution backend used by ``eopf-cpm`` when
+a processor or workflow needs chunked or distributed computation.
+``eopf-cpm`` can be imported and used without Dask for non-Dask paths.
 
 At a high level:
 
@@ -32,6 +33,12 @@ At a high level:
 
 In CPM, Dask is commonly used to run chunked array processing in
 parallel, either on a local machine or on a remote cluster.
+
+Install the ``parallel`` extra to enable these paths:
+
+.. code-block:: bash
+
+   pip install "eopf[parallel]"
 
 .. figure:: ../_static/v3_dask_overview.png
    :width: 860

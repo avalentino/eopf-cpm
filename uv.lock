@@ -101,21 +101,21 @@ wheels = [
 
 [[package]]
 name = "aiokafka"
-version = "0.13.0"
+version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "async-timeout" },
     { name = "packaging" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/87/18/d3a4f8f9ad099fc59217b8cdf66eeecde3a9ef3bb31fe676e431a3b0010f/aiokafka-0.13.0.tar.gz", hash = "sha256:7d634af3c8d694a37a6c8535c54f01a740e74cccf7cc189ecc4a3d64e31ce122", size = 598580, upload-time = "2026-01-02T13:55:18.911Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/5f/dfc1180fd22d1acdc91949ec36e97199c43742dacb057cb8efed3679ed04/aiokafka-0.14.0.tar.gz", hash = "sha256:8ffdc945798ba4d3d132b705d4244d0a1f493925efb57c637a2ca88ee82794e1", size = 601374, upload-time = "2026-04-29T10:43:03.574Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e3/f6/a74c49759233e98b61182ba3d49d5ac9c8de0643651892acba2704fba1cc/aiokafka-0.13.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:39d71c40cff733221a6b2afff4beeac5dacbd119fb99eec5198af59115264a1a", size = 343733, upload-time = "2026-01-02T13:54:58.536Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/52/4f7e80eee2c69cd8b047c18145469bf0dc27542a5dca3f96ff81ade575b0/aiokafka-0.13.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:faa2f5f3d0d2283a0c1a149748cc7e3a3862ef327fa5762e2461088eedde230a", size = 346258, upload-time = "2026-01-02T13:55:00.947Z" },
-    { url = "https://files.pythonhosted.org/packages/81/9b/d2766bb3b0bad53eb25a88e51a884be4b77a1706053ad717b893b4daea4b/aiokafka-0.13.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b890d535e55f5073f939585bef5301634df669e97832fda77aa743498f008662", size = 1114744, upload-time = "2026-01-02T13:55:02.475Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/00/12e0a39cd4809149a09b4a52b629abc9bf80e7b8bad9950040b1adae99fc/aiokafka-0.13.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e22eb8a1475b9c0f45b553b6e2dcaf4ec3c0014bf4e389e00a0a0ec85d0e3bdc", size = 1105676, upload-time = "2026-01-02T13:55:04.036Z" },
-    { url = "https://files.pythonhosted.org/packages/38/4a/0bc91e90faf55533fe6468461c2dd31c22b0e1d274b9386f341cca3f7eb7/aiokafka-0.13.0-cp313-cp313-win32.whl", hash = "sha256:ae507c7b09e882484f709f2e7172b3a4f75afffcd896d00517feb35c619495bb", size = 308257, upload-time = "2026-01-02T13:55:05.873Z" },
-    { url = "https://files.pythonhosted.org/packages/23/63/5433d1aa10c4fb4cf85bd73013263c36d7da4604b0c77ed4d1ad42fae70c/aiokafka-0.13.0-cp313-cp313-win_amd64.whl", hash = "sha256:fec1a7e3458365a72809edaa2b990f65ca39b01a2a579f879ac4da6c9b2dbc5c", size = 326968, upload-time = "2026-01-02T13:55:07.351Z" },
+    { url = "https://files.pythonhosted.org/packages/30/b0/c9384541b2e4cc52a16402fc53fb9d44af0d78d37954cf8c7271c376ad47/aiokafka-0.14.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:db16e43fac4c1c5006131046c1bf370c580d6ac4495a10ac7778245710943179", size = 345859, upload-time = "2026-04-29T10:42:45.449Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/d1/fc266d9f4ffba4f197356c6ffdfbb0fe32e7cb874e240f299935d058ac06/aiokafka-0.14.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:32a8e91d88cf3ccf0778927715610d6579888c5f4748db4c2022cda25d628a48", size = 348284, upload-time = "2026-04-29T10:42:47.104Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/8e/0c4c270786dac79f3fca74c6166c3a25b61b0d26132be0d69f0d7f206f0a/aiokafka-0.14.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:aad4a575a506e7784e25e430f27026fe2f4378560b21b7f4e8c9a54f0d06eaee", size = 1117867, upload-time = "2026-04-29T10:42:48.394Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/7f/3b89fbd0a3be9edfd5b51e20bb5cd695c851219b63c501c051cf84367fa9/aiokafka-0.14.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:75e4a003502c9c3b5c705fa7c00d634ba146bf38fa5d525b80bb6ff6e3e779fe", size = 1108860, upload-time = "2026-04-29T10:42:50.249Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/59/849aba75cff93277bf6bf8b630de79e902949ff7ec48e4b12a64e6e32cae/aiokafka-0.14.0-cp313-cp313-win32.whl", hash = "sha256:a128e213cbc2bce0ea3db65a68920e52cebeeb8209bf001ac7aa022a8bd54d7d", size = 310889, upload-time = "2026-04-29T10:42:52.038Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/e5/52eab8f8515d23da7b5d90e2c5ba10eab9494a0314f749e3f73e003f4a50/aiokafka-0.14.0-cp313-cp313-win_amd64.whl", hash = "sha256:d6fa16bef3544be87bd1a7a8317b9d85e3da59f3202326d9ff22735ed052746e", size = 329470, upload-time = "2026-04-29T10:42:53.536Z" },
 ]
 
 [[package]]
@@ -897,7 +897,7 @@ name = "eccodeslib"
 version = "2.46.2.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "eckitlib" },
+    { name = "eckitlib", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d3/12/e48ea960e13791b033c08b25045eeb8221df8beb3a9e58d0753bf5bd42fe/eccodeslib-2.46.2.19-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:f5fe6a0787381115929ba521d9dafae7cb9c0c9b72790e4f92db1a09a043625f", size = 8899996, upload-time = "2026-04-01T12:30:10.847Z" },
@@ -938,10 +938,7 @@ dependencies = [
     { name = "cloudpickle" },
     { name = "configparser" },
     { name = "dacite" },
-    { name = "dask", extra = ["array", "distributed"] },
-    { name = "dask-image" },
     { name = "deepdiff" },
-    { name = "distributed" },
     { name = "eccodes" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "fastapi" },
@@ -978,7 +975,10 @@ dependencies = [
 [package.optional-dependencies]
 cluster-plugin = [
     { name = "bokeh" },
+    { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
+    { name = "dask-image" },
+    { name = "distributed" },
     { name = "graphviz" },
 ]
 complexity = [
@@ -988,7 +988,11 @@ dev = [
     { name = "bandit" },
     { name = "bokeh" },
     { name = "breathe" },
+    { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
+    { name = "dask-image" },
+    { name = "defusedxml" },
+    { name = "distributed" },
     { name = "docstr-coverage" },
     { name = "fonttools" },
     { name = "gitpython" },
@@ -1017,6 +1021,7 @@ dev = [
     { name = "rstcheck" },
     { name = "rstcheck-core" },
     { name = "ruff" },
+    { name = "scipy" },
     { name = "sphinx" },
     { name = "sphinx-autodoc-typehints" },
     { name = "sphinx-book-theme" },
@@ -1045,7 +1050,10 @@ dev = [
 doc = [
     { name = "bokeh" },
     { name = "breathe" },
+    { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
+    { name = "dask-image" },
+    { name = "distributed" },
     { name = "fonttools" },
     { name = "gitpython" },
     { name = "graphviz" },
@@ -1099,13 +1107,32 @@ notebook = [
     { name = "jupyter" },
     { name = "matplotlib" },
 ]
+parallel = [
+    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask-image" },
+    { name = "distributed" },
+]
 security = [
     { name = "bandit" },
     { name = "pip-audit" },
 ]
 tests = [
+    { name = "defusedxml" },
+    { name = "hypothesis" },
+    { name = "kerchunk" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-cov" },
+    { name = "pytest-error-for-skips" },
+    { name = "scipy" },
+]
+tests-parallel = [
     { name = "bokeh" },
+    { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
+    { name = "dask-image" },
+    { name = "defusedxml" },
+    { name = "distributed" },
     { name = "graphviz" },
     { name = "hypothesis" },
     { name = "kerchunk" },
@@ -1113,10 +1140,14 @@ tests = [
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "pytest-error-for-skips" },
+    { name = "scipy" },
 ]
 typing = [
     { name = "bokeh" },
+    { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
+    { name = "dask-image" },
+    { name = "distributed" },
     { name = "graphviz" },
     { name = "mypy" },
     { name = "types-jsonschema" },
@@ -1147,22 +1178,26 @@ requires-dist = [
     { name = "cloudpickle", specifier = ">=3" },
     { name = "configparser", specifier = ">=7" },
     { name = "dacite", specifier = ">=1" },
-    { name = "dask", extras = ["distributed", "array"], specifier = ">=2026" },
+    { name = "dask", extras = ["distributed", "array"], marker = "extra == 'parallel'", specifier = ">=2026" },
     { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024" },
-    { name = "dask-image", specifier = ">=2025.11" },
+    { name = "dask-image", marker = "extra == 'parallel'", specifier = ">=2025.11" },
     { name = "deepdiff", specifier = ">=8.6.1" },
-    { name = "distributed", specifier = ">=2026" },
+    { name = "defusedxml", marker = "extra == 'tests'" },
+    { name = "distributed", marker = "extra == 'parallel'", specifier = ">=2026" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2" },
     { name = "eccodes", specifier = ">=2.43.0" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'doc'" },
-    { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'tests'" },
+    { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'tests-parallel'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'typing'" },
     { name = "eopf", extras = ["complexity", "tests", "doc-cov", "doc-check"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["linter", "typing", "formatter"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["notebook"], marker = "extra == 'doc'" },
+    { name = "eopf", extras = ["parallel"], marker = "extra == 'cluster-plugin'" },
+    { name = "eopf", extras = ["parallel"], marker = "extra == 'tests-parallel'" },
     { name = "eopf", extras = ["security", "doc", "notebook"], marker = "extra == 'dev'" },
+    { name = "eopf", extras = ["tests"], marker = "extra == 'tests-parallel'" },
     { name = "eopf", extras = ["visualize"], marker = "extra == 'cluster-plugin'" },
     { name = "eopf", extras = ["visualize"], marker = "extra == 'notebook'" },
     { name = "fastapi", specifier = ">=0.103" },
@@ -1216,6 +1251,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'formatter'" },
     { name = "ruff", marker = "extra == 'linter'" },
     { name = "s3fs", specifier = ">=2025.10.0" },
+    { name = "scipy", marker = "extra == 'tests'" },
     { name = "setuptools", specifier = ">=78.1.1" },
     { name = "shapely", specifier = ">=2" },
     { name = "sphinx", marker = "extra == 'doc'", specifier = ">=7" },
@@ -1249,7 +1285,7 @@ requires-dist = [
     { name = "xmlschema", specifier = ">=4" },
     { name = "zarr", specifier = ">=2.12.8,<4.0" },
 ]
-provides-extras = ["cluster-plugin", "complexity", "dev", "doc", "doc-check", "doc-cov", "formatter", "linter", "notebook", "security", "tests", "typing", "visualize"]
+provides-extras = ["cluster-plugin", "complexity", "dev", "doc", "doc-check", "doc-cov", "formatter", "linter", "notebook", "parallel", "security", "tests", "tests-parallel", "typing", "visualize"]
 
 [[package]]
 name = "executing"
@@ -1419,14 +1455,14 @@ wheels = [
 
 [[package]]
 name = "gitpython"
-version = "3.1.48"
+version = "3.1.49"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "gitdb" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a6/c3/e4a9656f3cdb280f5dc65a68cc6fc46e79f897d27c1a36bbb4f0f47aaac5/gitpython-3.1.48.tar.gz", hash = "sha256:b7c49ff4a49946fce38ac84116efa311b15e7dad06dc3787fc9e206bf9ef75e1", size = 217288, upload-time = "2026-04-28T05:35:45.328Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e1/63/210aaa302d6a0a78daa67c5c15bbac2cad361722841278b0209b6da20855/gitpython-3.1.49.tar.gz", hash = "sha256:42f9399c9eb33fc581014bedd76049dfbaf6375aa2a5754575966387280315e1", size = 219367, upload-time = "2026-04-29T00:31:20.478Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/50/bb9703c364c00e7be67ccda03536f3d684766ce109d184c9d1f072d866ca/gitpython-3.1.48-py3-none-any.whl", hash = "sha256:737698b05889cca0f9aba7054d796620df2092c68926ee1470e5c7f5ac886680", size = 209800, upload-time = "2026-04-28T05:35:42.543Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/6f/b842bfa6f21d6f87c57f9abf7194225e55279d96d869775e19e9f7236fc5/gitpython-3.1.49-py3-none-any.whl", hash = "sha256:024b0422d7f84d15cd794844e029ffebd4c5d42a7eb9b936b458697ef550a02c", size = 212190, upload-time = "2026-04-29T00:31:18.412Z" },
 ]
 
 [[package]]
@@ -1966,7 +2002,7 @@ wheels = [
 
 [[package]]
 name = "jupyterlab"
-version = "4.5.6"
+version = "4.5.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "async-lru" },
@@ -1983,9 +2019,9 @@ dependencies = [
     { name = "tornado" },
     { name = "traitlets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ac/d5/730628e03fff2e8a8e8ccdaedde1489ab1309f9a4fa2536248884e30b7c7/jupyterlab-4.5.6.tar.gz", hash = "sha256:642fe2cfe7f0f5922a8a558ba7a0d246c7bc133b708dfe43f7b3a826d163cf42", size = 23970670, upload-time = "2026-03-11T14:17:04.531Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2b/22/8440ec827762146e7cdecf04335bd348795899d29dc6ae82238707353a2c/jupyterlab-4.5.7.tar.gz", hash = "sha256:55a9822c4754da305f41e113452c68383e214dcf96de760146af89ce5d5117b0", size = 23992763, upload-time = "2026-04-29T16:43:51.328Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/1b/dad6fdcc658ed7af26fdf3841e7394072c9549a8b896c381ab49dd11e2d9/jupyterlab-4.5.6-py3-none-any.whl", hash = "sha256:d6b3dac883aa4d9993348e0f8e95b24624f75099aed64eab6a4351a9cdd1e580", size = 12447124, upload-time = "2026-03-11T14:17:00.229Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/aa/537b8f7d80e799af19af35fb3ddfc970b951088a13c57dd9387dcfbb7f61/jupyterlab-4.5.7-py3-none-any.whl", hash = "sha256:fba4cb0e2c44a52859669d8c98b45de029d5e515f8407bf8534d2a8fc5f0964d", size = 12450123, upload-time = "2026-04-29T16:43:46.639Z" },
 ]
 
 [[package]]
@@ -2885,7 +2921,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "platform_machine != 'ARM64' or sys_platform != 'win32'" },
+    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

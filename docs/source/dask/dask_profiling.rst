@@ -160,7 +160,8 @@ durations, configure ``task_stream_file`` on ``DaskContext``.
 
 .. code-block:: python
 
-    from eopf.dask_utils import ClusterType, DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
@@ -189,7 +190,8 @@ Example:
     import dask.array as da
     from distributed.diagnostics.memory_sampler import MemorySampler
 
-    from eopf.dask_utils import ClusterType, DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     x = da.random.random((20_000, 20_000), chunks=(2_000, 2_000))
 

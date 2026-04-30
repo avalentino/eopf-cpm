@@ -177,7 +177,7 @@ def map_overlap(
     --------
     >>> import numpy as np
     >>> import xarray as xr
-    >>> from eopf.computing import map_overlap
+    >>> from eopf.computing.overlap import map_overlap
     >>> def correlate(obj, kernel):
     ...     return (
     ...         obj.rolling(dict(zip(obj.dims, kernel.shape)), center=True)

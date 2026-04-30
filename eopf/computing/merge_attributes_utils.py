@@ -228,7 +228,6 @@ def merge_ignore(key: str, values_key: list[Any], logger: Logger) -> Any:
     -------
     """
     logger.debug(f"   {key} computation is not taken into account")
-    return None
 
 
 def compute_get_image_size_info(dt: DataTree) -> list[Any]:

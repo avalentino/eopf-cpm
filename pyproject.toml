@@ -28,9 +28,6 @@ dependencies = [
     "cloudpickle >=3",
     "future >= 1.0.0",
     "dacite >=1",
-    "dask[distributed,array] >=2026",
-    "dask_image >=2025.11",
-    "distributed >=2026",
     "xarray >=2026",
     "netcdf4 >1.7.3", # huge issue with 1.7.3 https://github.com/Unidata/netcdf4-python/issues/1438
     "numpy >=2",
@@ -76,9 +73,15 @@ Issues = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues"
 Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
+parallel = [
+    "dask[distributed,array] >=2026",
+    "dask_image >=2025.11",
+    "distributed >=2026",
+]
 cluster-plugin = [
     "dask-gateway >=2024",
     "eopf[visualize]", # neede to have performance report and dashboard on gateway run
+    "eopf[parallel]",
 ]
 tests = [
     "pytest",
@@ -87,6 +90,12 @@ tests = [
     "hypothesis >=6",
     "pytest-error-for-skips >=2",
     "kerchunk >=0",
+    "scipy",
+    "defusedxml"
+]
+tests-parallel = [
+    "eopf[parallel]",
+    "eopf[tests]",
     "eopf[cluster-plugin]",
 ]
 linter = [
@@ -203,7 +212,9 @@ markers = [
     "integration",
     "unit",
     "need_files",
-    "only_ci",
+    "no_dask",
+    "dask_only",
+    "gateway",
 ]
 
 [tool.rstcheck]

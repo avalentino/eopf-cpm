@@ -246,6 +246,7 @@ class EOTemporaryFolder(metaclass=Singleton):
         warnings.warn(warn_message, ResourceWarning)
 
     def cleanup(self) -> None:
+        """Clean the managed temporary folder unless cleanup was disabled."""
         if self._dont_clean or isinstance(self._tmp_dir, AnyPath):
             # It has been explicitly created with dontclean
             return
@@ -291,6 +292,7 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
         )
 
     def get(self) -> AnyPath:
+        """Return the managed local temporary folder."""
         if self._user_anypath is None:
             raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
         if not self._user_anypath.exists():
@@ -298,6 +300,7 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
         return self._user_anypath
 
     def get_uuid_subfolder(self) -> AnyPath:
+        """Create and return a UUID-named subfolder in the temporary folder."""
         if self._user_anypath is None:
             raise ValueError("EOTemporaryFolder has been cleaned up, clear the instance to create new one")
         if not self._user_anypath.exists():

@@ -12,7 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import dask
+import pytest
 
 
 class CountingScheduler:
@@ -25,6 +25,7 @@ class CountingScheduler:
         self.max_computes = max_computes
 
     def __call__(self, dsk, keys, **kwargs):
+        dask = pytest.importorskip("dask")
         self.total_computes += 1
         if self.total_computes > self.max_computes:
             raise RuntimeError("Too many computes. Total: %d > max: %d." % (self.total_computes, self.max_computes))
@@ -32,5 +33,6 @@ class CountingScheduler:
 
 
 def raise_if_dask_computes(max_computes=0):
+    dask = pytest.importorskip("dask")
     scheduler = CountingScheduler(max_computes)
     return dask.config.set(scheduler=scheduler)

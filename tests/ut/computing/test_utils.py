@@ -14,6 +14,9 @@
 # limitations under the License.
 import pytest
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+
 from eopf.computing.utils import EORechunkingUnit
 
 

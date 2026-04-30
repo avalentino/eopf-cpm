@@ -455,7 +455,7 @@ class EOLogging:
         if EOConfiguration().has_value("logging__dask_level"):
             dask_logging_level = EOConfiguration().logging__dask_level
             dask_logger_prefixes = ["distributed", "dask"]
-            logger_dict = logging.root.manager.loggerDict
+            logger_dict = logging.Logger.manager.loggerDict
             for name, logger in logger_dict.items():
                 if isinstance(logger, logging.Logger) and any(name.startswith(p) for p in dask_logger_prefixes):
                     logger.setLevel(dask_logging_level)

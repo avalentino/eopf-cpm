@@ -15,12 +15,14 @@
 import os
 from tempfile import TemporaryDirectory
 
-import dask.array as da
 import numpy as np
 import pytest
 import zarr
 from numpy import arange
 from xarray import DataArray, DataTree
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.store.zarr_reader import EODataTreeZarrReader
 from eopf.store.zarr_writer import EODataTreeZarrWriter

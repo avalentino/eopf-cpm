@@ -31,6 +31,9 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
 )
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+
 
 @pytest.mark.unit
 def test_fixed_memmap_strip_config():

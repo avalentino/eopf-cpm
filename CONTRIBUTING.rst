@@ -98,6 +98,24 @@ Development environment::
     pip install -r requirements-dev.txt
     pip install -e ".[dev]"
 
+Optional Dask dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dask, Distributed and dask-image are optional dependencies. The base ``eopf`` package and the default test
+dependencies must remain importable without them.
+
+Install the parallel extras only when working on code paths that require Dask::
+
+    uv pip install -e ".[parallel]"
+
+For tests that require the parallel stack, install::
+
+    uv pip install -e ".[tests-parallel]"
+
+If your own processor or downstream project requires Dask, enforce it in that project dependencies
+(``eopf[parallel]`` or explicit ``dask``/``distributed``/``dask-image`` requirements). Do not rely on Dask being
+installed by the base ``eopf`` dependency.
+
 Editable mode only::
 
     uv pip install -e .
@@ -142,11 +160,16 @@ CPM use marking to categorise tests, so it is easy to execute unit tests and int
 - to mark integration tests, please mark them with ``@pytest.mark.integration``
 - to mark tests that need an external file, please mark them with ``@pytest.mark.need_files``
 - to mark tests that need s3 storage, please mark them with ``@pytest.mark.real_s3``
+- to mark tests that require Dask, Distributed or dask-image, please mark them with ``@pytest.mark.dask_only``
 
 CPM tests use ``@pytest.fixture``, ``@pytest.mark.parametrize``, `hypothesis`_ decorators to make them configurable.
 
 `pytest`_ uses the ``conftest.py`` file to provide fixtures for all tests without importing them.
 CPM also use the plugin ``pytest-lazy-fixture`` to retrieve fixtures inside ``@pytest.mark.parametrize``.
+
+Use ``pytest --no-dask`` to collect and run the test subset that must work without Dask installed.
+Tests that are not intrinsically Dask-dependent should avoid top-level Dask imports and should only import Dask
+inside the specific test, fixture or code path that needs it.
 
 External test data
 ------------------

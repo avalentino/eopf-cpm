@@ -23,9 +23,9 @@ cli implementation for conversion tool
 
 import click
 
-from eopf import EOConfiguration, __version__, convert
+from eopf import EOConfiguration, __version__
 from eopf.logging import EOLogging
-from eopf.store.convert import NamingStrategy
+from eopf.store.convert import NamingStrategy, convert
 
 
 @click.command(

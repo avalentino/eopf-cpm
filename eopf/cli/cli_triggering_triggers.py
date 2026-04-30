@@ -75,7 +75,6 @@ class CustomClickException(click.ClickException):
 )
 def trigger_cli() -> None:
     """Trigger-related commands."""
-    pass
 
 
 @trigger_cli.command(

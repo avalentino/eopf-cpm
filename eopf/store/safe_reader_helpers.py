@@ -1,3 +1,5 @@
+"""Helpers for SAFE reader initialization, finalization, and extension loading."""
+
 import importlib
 from abc import ABC, abstractmethod
 from typing import Any, Dict, Optional
@@ -119,6 +121,7 @@ class EODataTreeSafeFinalize(ABC):
 
 
 def get_init_function(mapping: dict[str, Any] | None) -> None | EODataTreeSafeInit:
+    """Instantiate the SAFE init function configured in a mapping."""
     # detect eo init function
     if mapping is not None and "init_function" in mapping:
         module_name: str = mapping["init_function"]["module"]
@@ -154,6 +157,7 @@ def get_init_function(mapping: dict[str, Any] | None) -> None | EODataTreeSafeIn
 def get_finalize_function(
     mapping: dict[str, Any] | None,
 ) -> None | EODataTreeSafeFinalize:
+    """Instantiate the SAFE finalize function configured in a mapping."""
     # detect eo finalize function
     if mapping is not None and "finalize_function" in mapping:
         module_name = mapping["finalize_function"]["module"]
@@ -186,6 +190,7 @@ def get_finalize_function(
 
 
 def load_external_accessors(mapping: dict[str, Any]) -> None:
+    """Import external accessor modules declared in a mapping."""
     # load external eoaccessor
     if mapping is not None and "external_accessors" in mapping:
         external_accessors: list[dict[str, str]] = mapping["external_accessors"]

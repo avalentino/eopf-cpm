@@ -18,9 +18,9 @@ import pytest
 
 from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath
-from eopf.computing import eopf_breakpoint_decorator
 from eopf.computing.breakpoint import (
     declare_as_breakpoint,
+    eopf_breakpoint_decorator,
     get_breakpoints_config,
 )
 from eopf.product.conveniences import init_datatree
@@ -62,6 +62,7 @@ def setup_breakpoint_configuration_all(breakpoints_dir):
 
 @pytest.fixture
 def setup_breakpoint_configuration(breakpoints_dir):
+    eopf_breakpoint_decorator(identifier="test")(real_func)
     EOConfiguration()["breakpoints__test"] = True
     EOConfiguration()["breakpoints__folder"] = breakpoints_dir
 
@@ -71,6 +72,7 @@ def setup_breakpoint_configuration(breakpoints_dir):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_breakpoint_on_func_all(setup_breakpoint_configuration_all, breakpoints_dir):
     print(breakpoints_dir)
     wrapper = eopf_breakpoint_decorator(identifier="test")(real_func)
@@ -83,6 +85,7 @@ def test_breakpoint_on_func_all(setup_breakpoint_configuration_all, breakpoints_
 
 @pytest.mark.unit
 @pytest.mark.real_s3
+@pytest.mark.dask_only
 def test_breakpoint_on_func_all_s3(setup_breakpoint_configuration_all, breakpoints_dir_s3, s3_output_config_real):
     print(breakpoints_dir_s3)
     EOConfiguration()["breakpoints__folder"] = breakpoints_dir_s3
@@ -96,6 +99,7 @@ def test_breakpoint_on_func_all_s3(setup_breakpoint_configuration_all, breakpoin
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_breakpoint_on_func(setup_breakpoint_configuration, breakpoints_dir):
     print(breakpoints_dir)
     wrapper = eopf_breakpoint_decorator(identifier="testko")(real_func)
@@ -111,6 +115,7 @@ def test_breakpoint_on_func(setup_breakpoint_configuration, breakpoints_dir):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_breakpoint_on_data(setup_breakpoint_configuration, breakpoints_dir):
     data = init_datatree("testdata")
     brkp_tri = declare_as_breakpoint(data, "testko")

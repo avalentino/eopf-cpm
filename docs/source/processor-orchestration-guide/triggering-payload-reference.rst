@@ -187,7 +187,7 @@ following template can be found in the installation folder
             mode: "w"
     # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
     dask_context: # Optional
-      # Cluster type: local, gateway, address or disabled
+      # Cluster type: local, gateway or address
       cluster_type: local
       # All these parameters are directly given to the dask cluster constructor for example LocalCluster
       cluster_config:
@@ -210,9 +210,10 @@ following template can be found in the installation folder
       forward_worker_logger: distributed.worker
       # Optional: Logging level used when forwarding distributed worker logs
       forward_worker_logger_level: 20
-      # Optional : Set config on dask side, dict same as in dask.config.set
-      dask_config:
-        distributed.worker.local_directory: "~/eopf/output"
+    # > dask_config : Optional Dask configuration applied before the processing run
+    dask_config:
+      scheduler: threads
+      distributed.worker.local_directory: "~/eopf/output"
     # > logging : Any logging file(s) to load to the EOLogging facility
     logging: # Optional
       - "$EOPF_ROOT/logging/conf/default.json"
@@ -372,22 +373,31 @@ io:
 
 
 dask_context
-    (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
+    (``optional``) configuration for :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext`
 
     See :ref:`dask_context_setup` for the full standalone Dask context guide and
     the meaning of the CPM-specific fields. This page only documents how
     that configuration is embedded in a triggering payload.
+    ``dask_context`` requires the optional ``parallel`` dependencies
+    because it creates or connects to a ``dask.distributed`` client.
 
     * **"cluster_type"**: type of dask cluster that should be used.
-      Supported values are ``local``, ``gateway``, ``address`` and ``disabled``.
+      Supported values are ``local``, ``gateway`` and ``address``.
     * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
     * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
-    * **"dask_config"**: configuration to dask config
     * **"performance_report_file"**: Dask performance report file to write to for example 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
     * **"memory_sampler_file"**: CSV file written by CPM with sampled distributed memory usage
     * **"memory_sampler_config"**: parameters forwarded to ``distributed.diagnostics.memory_sampler.MemorySampler.sample(...)``. Common keys are ``interval``, ``measure`` and ``measures``.
     * **"forward_worker_logger"**: logger name forwarded with ``Client.forward_logging(...)`` after the client starts
     * **"forward_worker_logger_level"**: logging level passed to ``Client.forward_logging(...)``
+
+dask_config
+    (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.
+    This section is entered before ``dask_context``, so distributed cluster/client creation sees these values.
+    You can also use the standard Dask mechanisms, such as ``dask.yaml`` or ``DASK_*`` environment variables,
+    when the configuration should be external to the triggering payload.
+    This section is ignored when absent and only requires Dask when it is
+    present.
 
 logging:
     (``optional``) list of configuration files for EOLogging. See :ref:`logging`

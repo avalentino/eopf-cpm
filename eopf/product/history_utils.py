@@ -1,3 +1,5 @@
+"""Utilities for building and updating product processing history."""
+
 from copy import deepcopy
 from datetime import datetime, timezone
 from re import match

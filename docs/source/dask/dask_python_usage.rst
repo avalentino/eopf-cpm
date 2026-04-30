@@ -86,11 +86,11 @@ Local cluster example:
 
 .. code-block:: python
 
-    import eopf.dask_utils
-    from eopf.dask_utils import DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
-        cluster_type=eopf.dask_utils.ClusterType.LOCAL,
+        cluster_type=ClusterType.LOCAL,
         cluster_config={
             "n_workers": 5,
             "memory_limit": "2GiB",
@@ -111,11 +111,11 @@ Gateway example:
 
 .. code-block:: python
 
-    import eopf.dask_utils
-    from eopf.dask_utils import DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
-        cluster_type=eopf.dask_utils.ClusterType.GATEWAY,
+        cluster_type=ClusterType.GATEWAY,
         cluster_config={
             "address": "<gateway-url>",
             "auth": {
@@ -132,26 +132,22 @@ Address example:
 
 .. code-block:: python
 
-    import eopf.dask_utils
-    from eopf.dask_utils import DaskContext
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
     with DaskContext(
-        cluster_type=eopf.dask_utils.ClusterType.ADDRESS,
+        cluster_type=ClusterType.ADDRESS,
         client_config={
             "address": "tcp://scheduler-host:8786",
         },
     ) as ctx:
         print(ctx.client.dashboard_link)
 
-Disabled example:
+Plain Dask config example without distributed:
 
 .. code-block:: python
 
-    import eopf.dask_utils
-    from eopf.dask_utils import DaskContext
+    import dask.config
 
-    with DaskContext(
-        cluster_type=eopf.dask_utils.ClusterType.DISABLED,
-    ) as ctx:
-        print(ctx.cluster)
-        print(ctx.client)
+    with dask.config.set({"scheduler": "threads"}):
+        ...

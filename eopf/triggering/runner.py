@@ -19,17 +19,17 @@ Workflow runner
 
 """
 
+from __future__ import annotations
+
 import importlib
 import sys
 import time
 from abc import ABC
-from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, List, Optional, Union
 from warnings import warn
 
-import dask.config
 from dotenv import load_dotenv
 
 from eopf import EOConfiguration, __version__
@@ -38,9 +38,8 @@ from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import make_absolute_path
 from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.common.type_utils import module_available
 from eopf.common.yaml_codecs import register_yaml_codecs
-from eopf.dask_utils import DaskContext
-from eopf.dask_utils.dask_helpers import is_worker_reachable
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.triggering.interfaces import (
@@ -52,6 +51,7 @@ from eopf.triggering.interfaces import (
 from eopf.triggering.parsers import (
     BreakPointSectionRaw,
     ConfigFilesSection,
+    DaskConfigSectionRaw,
     DaskContextSectionRaw,
     DotEnvSection,
     EOIOSectionRaw,
@@ -62,6 +62,7 @@ from eopf.triggering.parsers import (
     SecretSection,
     WorkflowSectionRaw,
     build_breakpoints,
+    build_dask_config_context,
     build_dask_context,
     build_io,
     build_workflow,
@@ -167,7 +168,8 @@ class ParsersResults:
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow
     io_config: EOIOParserResult
-    dask_context: DaskContext | nullcontext[None]
+    dask_config: dict[str, Any] | None
+    dask_context: Any
     logging_config: list[Path]
     config: list[Path]
     secret_files: list[Path]
@@ -234,36 +236,23 @@ class EORunner(ABC):
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
         # Create the temporary folder if needed
         self._create_temporary()
-        # Dask/Null context manager instance
+        # Dask config context and Dask distributed/null context manager instances
         dask_context = parsers_results.dask_context
         try:
-            with dask_context as dc:
-                self._log_dask_context(dask_context)
-                parsers_results.processing_workflow.run_workflow(
-                    parsers_results.io_config,
-                    dc,
-                    parsers_results.eoqc_config,
-                )
+            with build_dask_config_context(parsers_results.dask_config):
+                with dask_context as dc:
+                    parsers_results.processing_workflow.run_workflow(
+                        parsers_results.io_config,
+                        dc,
+                        parsers_results.eoqc_config,
+                    )
 
-                # Wait to let the user check the local dask dashboard
-                self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
-                if isinstance(dask_context, DaskContext) and dask_context.client is not None:
-                    self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
-                time.sleep(EOConfiguration().triggering__wait_before_exit)
+                    # Wait to let the user check the local dask dashboard
+                    self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+                    time.sleep(EOConfiguration().triggering__wait_before_exit)
         finally:
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
-
-    def _log_dask_context(self, dask_context: DaskContext | nullcontext[None]) -> None:
-        if isinstance(dask_context, DaskContext):
-            self.logger.info(f"Dask context : {dask_context}")
-            if dask_context.client is not None:
-                self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
-        else:
-            dask_scheduler_type = (
-                scheduler_type if (scheduler_type := dask.base.get_scheduler()) is not None else "threads"
-            )
-            self.logger.info(f"No dask distributed, using default dask scheduler {dask_scheduler_type}")
 
     def _clean_temporary(self) -> None:
         if (
@@ -285,7 +274,13 @@ class EORunner(ABC):
                 dont_clean=bool(EOConfiguration().get("triggering__clean_temporary", True)),
             ).get()
             if EOConfiguration().get("triggering__temporary_shared", False):
-                if not is_worker_reachable(temp_dir):
+                if module_available("distributed"):
+                    from eopf.dask_utils.dask_helpers import is_worker_reachable
+
+                    reachable = is_worker_reachable(temp_dir)
+                else:
+                    reachable = temp_dir.exists()
+                if not reachable:
                     raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
 
     def extract_from_payload_and_init_conf_logging(self, payload: dict[str, Any]) -> ParsersResults:
@@ -355,6 +350,7 @@ class EORunner(ABC):
         # Load the other elements ( breakpoints, workflow, I/O)
 
         # Worflow stuff
+        dask_config = load_section(payload, DaskConfigSectionRaw).dask_config
         dask_context = build_dask_context(load_section(payload, DaskContextSectionRaw).dask_context)
         io_config = build_io(load_section(payload, EOIOSectionRaw).io)
 
@@ -366,6 +362,7 @@ class EORunner(ABC):
             general_config=general_config,
             processing_workflow=processing_workflow,
             io_config=io_config,
+            dask_config=dask_config,
             dask_context=dask_context,
             logging_config=logging_config,
             config=config,

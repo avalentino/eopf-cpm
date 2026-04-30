@@ -20,9 +20,10 @@ datatree utils
 """
 
 import json
+from collections.abc import Hashable
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Hashable, Literal, Mapping, Optional, Sequence, Union
+from typing import Any, Literal, Mapping, Optional, Sequence, Union
 
 import numpy as np
 from numcodecs import Blosc
@@ -36,6 +37,7 @@ from eopf.common.type_utils import (
     BloscCnameLiteral,
     get_blosc_codec,
     installed_zarr_format,
+    module_available,
     zarr_v3,
 )
 
@@ -364,6 +366,7 @@ def _normalize_filename(filename_or_obj: str | Path | Any) -> str | None:
 
 
 def validate_xarray_zarr_write_kwargs(**kwargs: Any) -> None:
+    """Validate keyword arguments forwarded to xarray Zarr writing."""
     if "mode" in kwargs and kwargs["mode"] not in ZARR_XARRAY_ALLOWED_MODES:
         raise ValueError(f"Invalid Zarr mode: {kwargs['mode']}")
     zarr_format = kwargs.get(
@@ -390,10 +393,12 @@ def get_xarray_zarr_read_kwargs(*, filename_or_obj: str | Path | Any, **kwargs: 
     -------
 
     """
+    default_chunks: str | None = "auto" if module_available("dask") else None
     used_read_kwargs: dict[str, Any] = {
         "engine": "zarr",
-        # Lazy reading (xarray default anyway)
-        "chunks": "auto",  # preserve store chunking
+        # Preserve store chunking with Dask when available. Without Dask,
+        # xarray must use its non-Dask backend arrays.
+        "chunks": default_chunks,
         # CF decoding ON (xarray default)
         "decode_cf": True,
         "mask_and_scale": True,

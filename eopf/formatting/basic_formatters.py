@@ -308,8 +308,10 @@ class ToNumber(EOAbstractSingleValueFormatter):
                 type_info: Any = numpy.finfo(tested_type)
                 # get the maximum possible value of the number
                 potential_number = float(xpath_input)
+                min_value = type_info.min  # pylint: disable=no-member
+                max_value = type_info.max  # pylint: disable=no-member
                 # check in case we have overflow
-                if type_info.min <= potential_number <= type_info.max and xpath_input == str(
+                if min_value <= potential_number <= max_value and xpath_input == str(
                     tested_type(xpath_input),
                 ):
                     return tested_type(xpath_input)

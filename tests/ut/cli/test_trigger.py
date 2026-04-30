@@ -15,10 +15,8 @@
 import datetime
 import logging
 import re
-import time
 import traceback
 from contextlib import nullcontext
-from multiprocessing import Process
 from typing import Optional
 from unittest import mock
 
@@ -32,7 +30,6 @@ from eopf.cli.cli_triggering_triggers import trigger_cli
 from eopf.cli.services.kafka_server import kafka_consumer_cli
 from eopf.cli.services.web_server import create_web_app, web_services_cli
 from eopf.common.file_utils import AnyPath
-from eopf.dask_utils.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.conveniences import init_datatree
@@ -42,6 +39,7 @@ from eopf.triggering.runner import EORunner
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
@@ -62,6 +60,7 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
@@ -87,6 +86,7 @@ def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
@@ -156,6 +156,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
     "args, match_output",
     [
@@ -194,6 +195,7 @@ def test_cli_trigger_exception_missing_input(
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_cli_trigger_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED):
     cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, ["local"], 30)
 
@@ -216,17 +218,20 @@ def cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, args, exit_code):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_cli_trigger_best_exit_code(TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED):
     cli_test_exit_code(TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED, ["local"], 1796)
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_cli_trigger_critical_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED):
     cli_test_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED, ["local"], 50)
 
 
 @pytest.mark.real_s3
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
@@ -285,6 +290,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*")],
@@ -374,6 +380,7 @@ def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
     return FakeKafkaConsumer(1)
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
     """This test mocks Kafka to test the Kafka triggers sending a message.
 
@@ -400,6 +407,7 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_kafka_consume(fake_kafka_consumer):
     """This test mocks Kafka to test the Kafka triggers consuming a message.
 
@@ -435,6 +443,7 @@ def client():
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     with open(TRIGGER_YAML_FILE_FILLED, encoding="utf-8") as f:
         data = yaml.safe_load(f)
@@ -473,6 +482,7 @@ def test_web_services_cli(monkeypatch):
     assert called["port"] == 9999
     assert called["log_level"] == "debug"
 
+
 @pytest.mark.unit
 @pytest.mark.parametrize("trigger_class", [EORunner])
 @pytest.mark.parametrize(
@@ -481,8 +491,8 @@ def test_web_services_cli(monkeypatch):
         {
             "workflow": [
                 {
-                    "module": "tests.ut.computing.test_abstract",
-                    "processing_unit": "TestAbstractProcessor",
+                    "module": "tests.ut.computing.test_dummy",
+                    "processing_unit": "TestDummyProcessor",
                     "parameters": {"key": "value"},
                     "name": "unit_1",
                 },
@@ -509,8 +519,8 @@ def test_web_services_cli(monkeypatch):
         {
             "workflow": [
                 {
-                    "module": "tests.ut.computing.test_abstract",
-                    "processing_unit": "TestAbstractProcessor",
+                    "module": "tests.ut.computing.test_dummy",
+                    "processing_unit": "TestDummyProcessor",
                     "parameters": {"key": "value"},
                     "name": "unit_1",
                 },
@@ -538,15 +548,15 @@ def test_web_services_cli(monkeypatch):
         {
             "workflow": [
                 {
-                    "module": "tests.ut.computing.test_abstract",
-                    "processing_unit": "TestAbstractProcessor",
+                    "module": "tests.ut.computing.test_dummy",
+                    "processing_unit": "TestDummyProcessor",
                     "parameters": {"key": "value"},
                     "name": "unit_1",
                     "inputs": {"in1": "OLCI"},
                 },
                 {
-                    "module": "tests.ut.computing.test_abstract",
-                    "processing_unit": "TestAbstractProcessor",
+                    "module": "tests.ut.computing.test_dummy",
+                    "processing_unit": "TestDummyProcessor",
                     "parameters": {"key": "value"},
                     "inputs": {"in1": "unit_1"},
                     "name": "unit_2",
@@ -568,7 +578,8 @@ def test_web_services_cli(monkeypatch):
         },
     ],
 )
-def test_extract_payload(trigger_class, payload):
+def test_extract_payload(trigger_class, payload, monkeypatch):
+    monkeypatch.setenv("EOPF_ROOT", "eopf")
     parsers_results = trigger_class().extract_from_payload_and_init_conf_logging(
         payload,
     )
@@ -628,7 +639,7 @@ def test_extract_payload(trigger_class, payload):
             {
                 "workflow": [
                     {
-                        "module": "tests.ut.computing.test_abstract",
+                        "module": "tests.ut.computing.test_dummy",
                         "processing_unit": "",
                         "name": "truc",
                     },
@@ -647,14 +658,14 @@ def test_extract_payload(trigger_class, payload):
                 },
             },
             TriggeringConfigurationError,
-            ".*Class  not found in module tests.ut.computing.*",
+            ".*Class  not found in module tests.ut.computing.test_dummy.*",
         ),
         (
             {
                 "workflow": [
                     {
                         "module": "",
-                        "processing_unit": "TestAbstractProcessor",
+                        "processing_unit": "TestDummyProcessor",
                         "name": "truc",
                     },
                 ],
@@ -679,7 +690,7 @@ def test_extract_payload(trigger_class, payload):
                 "workflow": [
                     {
                         "module": "aaaa",
-                        "processing_unit": "TestAbstractProcessor",
+                        "processing_unit": "TestDummyProcessor",
                         "name": "truc",
                     },
                 ],
@@ -703,8 +714,8 @@ def test_extract_payload(trigger_class, payload):
             {
                 "workflow": [
                     {
-                        "module": "tests.ut.computing.test_abstract",
-                        "processing_unit": "TestAbstractProcessor",
+                        "module": "tests.ut.computing.test_dummy",
+                        "processing_unit": "TestDummyProcessor",
                         "parameters": {"key": "value"},
                     },
                 ],
@@ -725,7 +736,7 @@ def test_extract_payload(trigger_class, payload):
             TriggeringConfigurationError,
             ".*missing value for field .*",
         ),
-        (
+        pytest.param(
             {
                 "workflow": [
                     {
@@ -750,14 +761,19 @@ def test_extract_payload(trigger_class, payload):
             },
             TriggerInvalidWorkflow,
             ".*Missing input for unit tests.ut.computing.test_abstract.TestAbstractProcesso.*",
+            marks=pytest.mark.dask_only,
         ),
     ],
 )
 def test_failed_extract_payload(trigger_class, payload, exception, cause):
-    with mock.patch(
+    patch_context = nullcontext()
+    if any(unit.get("module") == "tests.ut.computing.test_abstract" for unit in payload["workflow"]):
+        patch_context = mock.patch(
             "tests.ut.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-        return_value=["in1"],
-    ):
+            return_value=["in1"],
+        )
+
+    with patch_context:
         with pytest.raises(exception) as r:
             trigger_class().extract_from_payload_and_init_conf_logging(payload)
 
@@ -802,7 +818,10 @@ def test_failed_extract_payload(trigger_class, payload, exception, cause):
         },
     ],
 )
+@pytest.mark.dask_only
 def test_configuration_logging(log_conf):
+    from eopf.dask_utils.dask_logging import configure_dask_logging
+
     configure_dask_logging("local", log_conf)
     if "version" in log_conf:
         for logger_name, logger_config in log_conf.get("loggers", {}).items():

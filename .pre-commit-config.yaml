@@ -121,5 +121,6 @@ repos:
       - id: mypy
         entry: ./pre-commit-hook/check-mypy.sh
         exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
+        files: ^eopf/.*\.py$
         language: script
         name: mypy

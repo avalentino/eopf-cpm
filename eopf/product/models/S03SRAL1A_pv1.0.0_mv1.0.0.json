@@ -1,5 +1,5 @@
 {
-    "product_type": "S03ALTL1A",
+    "product_type": "S03SRAL1A",
     "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "variables": {
@@ -1503,7 +1503,7 @@
                 }
             }
         },
-        "/conditions/echo_sar_ku/lat_l1a": {
+        "/conditions/echo_sar_ku/latitude": {
             "dtype": "float64",
             "dims": [
                 "time_l1a"
@@ -1559,7 +1559,7 @@
                 }
             }
         },
-        "/conditions/echo_sar_ku/lon_l1a": {
+        "/conditions/echo_sar_ku/longitude": {
             "dtype": "float64",
             "dims": [
                 "time_l1a"
@@ -2929,10 +2929,10 @@
         "stac_discovery/assets/i_meas_ku_l1a/title": {},
         "stac_discovery/assets/int_path_cor_ku_l1a/href": {},
         "stac_discovery/assets/int_path_cor_ku_l1a/title": {},
-        "stac_discovery/assets/lat_l1a/href": {},
-        "stac_discovery/assets/lat_l1a/title": {},
-        "stac_discovery/assets/lon_l1a/href": {},
-        "stac_discovery/assets/lon_l1a/title": {},
+        "stac_discovery/assets/latitude/href": {},
+        "stac_discovery/assets/latitude/title": {},
+        "stac_discovery/assets/longitude/href": {},
+        "stac_discovery/assets/longitude/title": {},
         "stac_discovery/assets/loss_track_l1a/href": {},
         "stac_discovery/assets/loss_track_l1a/title": {},
         "stac_discovery/assets/nav_bul_source_l1a/href": {},

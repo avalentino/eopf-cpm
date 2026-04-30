@@ -260,7 +260,7 @@ class EOProcessingUnit(EOProcessingBase):
             ),
         )
         if conf_file_path.is_file():
-            EOConfiguration().load_file(conf_file_path)
+            EOConfiguration().load_file(conf_file_path, policy="old")
 
     @classmethod
     def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:

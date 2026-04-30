@@ -842,8 +842,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -885,8 +883,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -925,8 +921,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -969,8 +963,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1009,8 +1001,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1053,8 +1043,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1097,8 +1085,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1141,8 +1127,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1189,8 +1173,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1233,8 +1215,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1276,8 +1256,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1319,8 +1297,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1359,8 +1335,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1403,8 +1377,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "standard_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1450,8 +1422,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -1489,8 +1459,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1532,8 +1500,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1575,8 +1541,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1618,8 +1582,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1661,8 +1623,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1704,8 +1664,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -1747,8 +1705,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "model": {},
-                "parameter": {},
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
@@ -3317,7 +3273,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -3867,7 +3822,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "dtype": {
                     "required": false,
                     "dont_look_under": false
@@ -4617,7 +4571,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "source": {},
                 "dtype": {
                     "required": false,
                     "dont_look_under": false
@@ -4823,10 +4776,10 @@
         "stac_discovery/assets/pointing_in/title": {},
         "stac_discovery/assets/confidence_in/href": {},
         "stac_discovery/assets/confidence_in/title": {},
-        "stac_discovery/assets/elevation/href": {},
-        "stac_discovery/assets/elevation/title": {},
-        "stac_discovery/assets/elevation_auxiliary_inadir/href": {},
-        "stac_discovery/assets/elevation_auxiliary_inadir/title": {},
+        "stac_discovery/assets/elevation_fnadir/href": {},
+        "stac_discovery/assets/elevation_fnadir/title": {},
+        "stac_discovery/assets/elevation_inadir/href": {},
+        "stac_discovery/assets/elevation_inadir/title": {},
         "stac_discovery/assets/solar_zenith_tn/href": {},
         "stac_discovery/assets/solar_zenith_tn/title": {},
         "stac_discovery/assets/solar_azimuth_tn/href": {},
@@ -4895,90 +4848,90 @@
         "stac_discovery/assets/total_column_ozone_tp/title": {},
         "stac_discovery/assets/snow_albedo_tp/href": {},
         "stac_discovery/assets/snow_albedo_tp/title": {},
-        "stac_discovery/assets/time_stamp/href": {},
-        "stac_discovery/assets/time_stamp/title": {},
-        "stac_discovery/assets/nadir_first_scan/href": {},
-        "stac_discovery/assets/nadir_first_scan/title": {},
-        "stac_discovery/assets/oblique_first_scan/href": {},
-        "stac_discovery/assets/oblique_first_scan/title": {},
-        "stac_discovery/assets/nadir_last_scan/href": {},
-        "stac_discovery/assets/nadir_last_scan/title": {},
-        "stac_discovery/assets/oblique_last_scan/href": {},
-        "stac_discovery/assets/oblique_last_scan/title": {},
-        "stac_discovery/assets/nadir_minimal_ts/href": {},
-        "stac_discovery/assets/nadir_minimal_ts/title": {},
-        "stac_discovery/assets/oblique_minimal_ts/href": {},
-        "stac_discovery/assets/oblique_minimal_ts/title": {},
-        "stac_discovery/assets/nadir_maximal_ts/href": {},
-        "stac_discovery/assets/nadir_maximal_ts/title": {},
-        "stac_discovery/assets/oblique_maximal_ts/href": {},
-        "stac_discovery/assets/oblique_maximal_ts/title": {},
-        "stac_discovery/assets/time_stamp_time_bnadir/href": {},
-        "stac_discovery/assets/time_stamp_time_bnadir/title": {},
-        "stac_discovery/assets/nadir_first_scan_time_bnadir/href": {},
-        "stac_discovery/assets/nadir_first_scan_time_bnadir/title": {},
-        "stac_discovery/assets/oblique_first_scan_time_bnadir/href": {},
-        "stac_discovery/assets/oblique_first_scan_time_bnadir/title": {},
-        "stac_discovery/assets/nadir_last_scan_time_bnadir/href": {},
-        "stac_discovery/assets/nadir_last_scan_time_bnadir/title": {},
-        "stac_discovery/assets/oblique_last_scan_time_bnadir/href": {},
-        "stac_discovery/assets/oblique_last_scan_time_bnadir/title": {},
-        "stac_discovery/assets/nadir_minimal_ts_time_bnadir/href": {},
-        "stac_discovery/assets/nadir_minimal_ts_time_bnadir/title": {},
-        "stac_discovery/assets/oblique_minimal_ts_time_bnadir/href": {},
-        "stac_discovery/assets/oblique_minimal_ts_time_bnadir/title": {},
-        "stac_discovery/assets/nadir_maximal_ts_time_bnadir/href": {},
-        "stac_discovery/assets/nadir_maximal_ts_time_bnadir/title": {},
-        "stac_discovery/assets/oblique_maximal_ts_time_bnadir/href": {},
-        "stac_discovery/assets/oblique_maximal_ts_time_bnadir/title": {},
-        "stac_discovery/assets/time_stamp_time_inadir/href": {},
-        "stac_discovery/assets/time_stamp_time_inadir/title": {},
-        "stac_discovery/assets/nadir_first_scan_time_inadir/href": {},
-        "stac_discovery/assets/nadir_first_scan_time_inadir/title": {},
-        "stac_discovery/assets/oblique_first_scan_time_inadir/href": {},
-        "stac_discovery/assets/oblique_first_scan_time_inadir/title": {},
-        "stac_discovery/assets/nadir_last_scan_time_inadir/href": {},
-        "stac_discovery/assets/nadir_last_scan_time_inadir/title": {},
-        "stac_discovery/assets/oblique_last_scan_time_inadir/href": {},
-        "stac_discovery/assets/oblique_last_scan_time_inadir/title": {},
-        "stac_discovery/assets/nadir_minimal_ts_time_inadir/href": {},
-        "stac_discovery/assets/nadir_minimal_ts_time_inadir/title": {},
-        "stac_discovery/assets/oblique_minimal_ts_time_inadir/href": {},
-        "stac_discovery/assets/oblique_minimal_ts_time_inadir/title": {},
-        "stac_discovery/assets/nadir_maximal_ts_time_inadir/href": {},
-        "stac_discovery/assets/nadir_maximal_ts_time_inadir/title": {},
-        "stac_discovery/assets/oblique_maximal_ts_time_inadir/href": {},
-        "stac_discovery/assets/oblique_maximal_ts_time_inadir/title": {},
-        "stac_discovery/assets/i/href": {},
-        "stac_discovery/assets/i/title": {},
-        "stac_discovery/assets/j/href": {},
-        "stac_discovery/assets/j/title": {},
-        "stac_discovery/assets/time/href": {},
-        "stac_discovery/assets/time/title": {},
-        "stac_discovery/assets/frp_swir/href": {},
-        "stac_discovery/assets/frp_swir/title": {},
-        "stac_discovery/assets/frp_uncertainty_swir/href": {},
-        "stac_discovery/assets/frp_uncertainty_swir/title": {},
-        "stac_discovery/assets/transmittance_swir/href": {},
-        "stac_discovery/assets/transmittance_swir/title": {},
-        "stac_discovery/assets/ratio_s56/href": {},
-        "stac_discovery/assets/ratio_s56/title": {},
-        "stac_discovery/assets/s5_confirm/href": {},
-        "stac_discovery/assets/s5_confirm/title": {},
-        "stac_discovery/assets/classification/href": {},
-        "stac_discovery/assets/classification/title": {},
-        "stac_discovery/assets/s6_fire_pixel_radiance/href": {},
-        "stac_discovery/assets/s6_fire_pixel_radiance/title": {},
-        "stac_discovery/assets/s5_fire_pixel_radiance/href": {},
-        "stac_discovery/assets/s5_fire_pixel_radiance/title": {},
-        "stac_discovery/assets/radiance_window_s6/href": {},
-        "stac_discovery/assets/radiance_window_s6/title": {},
-        "stac_discovery/assets/ifov_area/href": {},
-        "stac_discovery/assets/ifov_area/title": {},
-        "stac_discovery/assets/tcwv/href": {},
-        "stac_discovery/assets/tcwv/title": {},
-        "stac_discovery/assets/flags/href": {},
-        "stac_discovery/assets/flags/title": {},
+        "stac_discovery/assets/time_stamp_anadir/href": {},
+        "stac_discovery/assets/time_stamp_anadir/title": {},
+        "stac_discovery/assets/nadir_first_scan_anadir/href": {},
+        "stac_discovery/assets/nadir_first_scan_anadir/title": {},
+        "stac_discovery/assets/oblique_first_scan_anadir/href": {},
+        "stac_discovery/assets/oblique_first_scan_anadir/title": {},
+        "stac_discovery/assets/nadir_last_scan_anadir/href": {},
+        "stac_discovery/assets/nadir_last_scan_anadir/title": {},
+        "stac_discovery/assets/oblique_last_scan_anadir/href": {},
+        "stac_discovery/assets/oblique_last_scan_anadir/title": {},
+        "stac_discovery/assets/nadir_minimal_ts_anadir/href": {},
+        "stac_discovery/assets/nadir_minimal_ts_anadir/title": {},
+        "stac_discovery/assets/oblique_minimal_ts_anadir/href": {},
+        "stac_discovery/assets/oblique_minimal_ts_anadir/title": {},
+        "stac_discovery/assets/nadir_maximal_ts_anadir/href": {},
+        "stac_discovery/assets/nadir_maximal_ts_anadir/title": {},
+        "stac_discovery/assets/oblique_maximal_ts_anadir/href": {},
+        "stac_discovery/assets/oblique_maximal_ts_anadir/title": {},
+        "stac_discovery/assets/time_stamp_bnadir/href": {},
+        "stac_discovery/assets/time_stamp_bnadir/title": {},
+        "stac_discovery/assets/nadir_first_scan_bnadir/href": {},
+        "stac_discovery/assets/nadir_first_scan_bnadir/title": {},
+        "stac_discovery/assets/oblique_first_scan_bnadir/href": {},
+        "stac_discovery/assets/oblique_first_scan_bnadir/title": {},
+        "stac_discovery/assets/nadir_last_scan_bnadir/href": {},
+        "stac_discovery/assets/nadir_last_scan_bnadir/title": {},
+        "stac_discovery/assets/oblique_last_scan_bnadir/href": {},
+        "stac_discovery/assets/oblique_last_scan_bnadir/title": {},
+        "stac_discovery/assets/nadir_minimal_ts_bnadir/href": {},
+        "stac_discovery/assets/nadir_minimal_ts_bnadir/title": {},
+        "stac_discovery/assets/oblique_minimal_ts_bnadir/href": {},
+        "stac_discovery/assets/oblique_minimal_ts_bnadir/title": {},
+        "stac_discovery/assets/nadir_maximal_ts_bnadir/href": {},
+        "stac_discovery/assets/nadir_maximal_ts_bnadir/title": {},
+        "stac_discovery/assets/oblique_maximal_ts_bnadir/href": {},
+        "stac_discovery/assets/oblique_maximal_ts_bnadir/title": {},
+        "stac_discovery/assets/time_stamp_inadir/href": {},
+        "stac_discovery/assets/time_stamp_inadir/title": {},
+        "stac_discovery/assets/nadir_first_scan_inadir/href": {},
+        "stac_discovery/assets/nadir_first_scan_inadir/title": {},
+        "stac_discovery/assets/oblique_first_scan_inadir/href": {},
+        "stac_discovery/assets/oblique_first_scan_inadir/title": {},
+        "stac_discovery/assets/nadir_last_scan_inadir/href": {},
+        "stac_discovery/assets/nadir_last_scan_inadir/title": {},
+        "stac_discovery/assets/oblique_last_scan_inadir/href": {},
+        "stac_discovery/assets/oblique_last_scan_inadir/title": {},
+        "stac_discovery/assets/nadir_minimal_ts_inadir/href": {},
+        "stac_discovery/assets/nadir_minimal_ts_inadir/title": {},
+        "stac_discovery/assets/oblique_minimal_ts_inadir/href": {},
+        "stac_discovery/assets/oblique_minimal_ts_inadir/title": {},
+        "stac_discovery/assets/nadir_maximal_ts_inadir/href": {},
+        "stac_discovery/assets/nadir_maximal_ts_inadir/title": {},
+        "stac_discovery/assets/oblique_maximal_ts_inadir/href": {},
+        "stac_discovery/assets/oblique_maximal_ts_inadir/title": {},
+        "stac_discovery/assets/i_anadir/href": {},
+        "stac_discovery/assets/i_anadir/title": {},
+        "stac_discovery/assets/j_anadir/href": {},
+        "stac_discovery/assets/j_anadir/title": {},
+        "stac_discovery/assets/time_anadir/href": {},
+        "stac_discovery/assets/time_anadir/title": {},
+        "stac_discovery/assets/frp_swir_anadir/href": {},
+        "stac_discovery/assets/frp_swir_anadir/title": {},
+        "stac_discovery/assets/frp_uncertainty_swir_anadir/href": {},
+        "stac_discovery/assets/frp_uncertainty_swir_anadir/title": {},
+        "stac_discovery/assets/transmittance_swir_anadir/href": {},
+        "stac_discovery/assets/transmittance_swir_anadir/title": {},
+        "stac_discovery/assets/ratio_s56_anadir/href": {},
+        "stac_discovery/assets/ratio_s56_anadir/title": {},
+        "stac_discovery/assets/s5_confirm_anadir/href": {},
+        "stac_discovery/assets/s5_confirm_anadir/title": {},
+        "stac_discovery/assets/classification_anadir/href": {},
+        "stac_discovery/assets/classification_anadir/title": {},
+        "stac_discovery/assets/s6_fire_pixel_radiance_anadir/href": {},
+        "stac_discovery/assets/s6_fire_pixel_radiance_anadir/title": {},
+        "stac_discovery/assets/s5_fire_pixel_radiance_anadir/href": {},
+        "stac_discovery/assets/s5_fire_pixel_radiance_anadir/title": {},
+        "stac_discovery/assets/radiance_window_s6_anadir/href": {},
+        "stac_discovery/assets/radiance_window_s6_anadir/title": {},
+        "stac_discovery/assets/ifov_area_anadir/href": {},
+        "stac_discovery/assets/ifov_area_anadir/title": {},
+        "stac_discovery/assets/tcwv_anadir/href": {},
+        "stac_discovery/assets/tcwv_anadir/title": {},
+        "stac_discovery/assets/flags_anadir/href": {},
+        "stac_discovery/assets/flags_anadir/title": {},
         "stac_discovery/assets/i_bnadir/href": {},
         "stac_discovery/assets/i_bnadir/title": {},
         "stac_discovery/assets/j_bnadir/href": {},
@@ -5017,32 +4970,32 @@
         "stac_discovery/assets/time_inadir/title": {},
         "stac_discovery/assets/frp_mwir_inadir/href": {},
         "stac_discovery/assets/frp_mwir_inadir/title": {},
-        "stac_discovery/assets/frp_uncertainty_mwir/href": {},
-        "stac_discovery/assets/frp_uncertainty_mwir/title": {},
-        "stac_discovery/assets/transmittance_mwir/href": {},
-        "stac_discovery/assets/transmittance_mwir/title": {},
+        "stac_discovery/assets/frp_uncertainty_mwir_inadir/href": {},
+        "stac_discovery/assets/frp_uncertainty_mwir_inadir/title": {},
+        "stac_discovery/assets/transmittance_mwir_inadir/href": {},
+        "stac_discovery/assets/transmittance_mwir_inadir/title": {},
         "stac_discovery/assets/classification_inadir/href": {},
         "stac_discovery/assets/classification_inadir/title": {},
-        "stac_discovery/assets/s7_fire_pixel_radiance/href": {},
-        "stac_discovery/assets/s7_fire_pixel_radiance/title": {},
-        "stac_discovery/assets/f1_fire_pixel_radiance/href": {},
-        "stac_discovery/assets/f1_fire_pixel_radiance/title": {},
+        "stac_discovery/assets/s7_fire_pixel_radiance_inadir/href": {},
+        "stac_discovery/assets/s7_fire_pixel_radiance_inadir/title": {},
+        "stac_discovery/assets/f1_fire_pixel_radiance_inadir/href": {},
+        "stac_discovery/assets/f1_fire_pixel_radiance_inadir/title": {},
         "stac_discovery/assets/used_channel_inadir/href": {},
         "stac_discovery/assets/used_channel_inadir/title": {},
-        "stac_discovery/assets/radiance_window/href": {},
-        "stac_discovery/assets/radiance_window/title": {},
-        "stac_discovery/assets/glint_angle/href": {},
-        "stac_discovery/assets/glint_angle/title": {},
-        "stac_discovery/assets/bt_mir/href": {},
-        "stac_discovery/assets/bt_mir/title": {},
-        "stac_discovery/assets/bt_window/href": {},
-        "stac_discovery/assets/bt_window/title": {},
-        "stac_discovery/assets/sun_zenith_angle/href": {},
-        "stac_discovery/assets/sun_zenith_angle/title": {},
-        "stac_discovery/assets/satellite_zenith_angle/href": {},
-        "stac_discovery/assets/satellite_zenith_angle/title": {},
-        "stac_discovery/assets/day_night/href": {},
-        "stac_discovery/assets/day_night/title": {},
+        "stac_discovery/assets/radiance_window_inadir/href": {},
+        "stac_discovery/assets/radiance_window_inadir/title": {},
+        "stac_discovery/assets/glint_angle_inadir/href": {},
+        "stac_discovery/assets/glint_angle_inadir/title": {},
+        "stac_discovery/assets/bt_mir_inadir/href": {},
+        "stac_discovery/assets/bt_mir_inadir/title": {},
+        "stac_discovery/assets/bt_window_inadir/href": {},
+        "stac_discovery/assets/bt_window_inadir/title": {},
+        "stac_discovery/assets/sun_zenith_angle_inadir/href": {},
+        "stac_discovery/assets/sun_zenith_angle_inadir/title": {},
+        "stac_discovery/assets/satellite_zenith_angle_inadir/href": {},
+        "stac_discovery/assets/satellite_zenith_angle_inadir/title": {},
+        "stac_discovery/assets/day_night_inadir/href": {},
+        "stac_discovery/assets/day_night_inadir/title": {},
         "stac_discovery/assets/ifov_area_inadir/href": {},
         "stac_discovery/assets/ifov_area_inadir/title": {},
         "stac_discovery/assets/tcwv_inadir/href": {},

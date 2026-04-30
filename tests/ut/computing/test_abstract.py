@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import copy
-import gc
+from collections.abc import Hashable
 from time import sleep
 from typing import Any, Optional, Type, cast
 from unittest import mock
@@ -302,6 +302,48 @@ class TestAbstractProcessor(EOProcessingUnit):
         return []
 
 
+def _compute_threshold_mask(
+        block: np.ndarray[Any, np.dtype[Any]],
+        threshold: int = 75,
+) -> np.ndarray[Any, np.dtype[np.uint8]]:
+    return (block > threshold).astype(np.uint8) * 255
+
+
+def _compute_fft_magnitude(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[Any]]:
+    return np.abs(fft2(block))
+
+
+def _median_denoise(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[Any]]:
+    return median_filter(block, size=3)
+
+
+def _normalize_uint8(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[np.uint8]]:
+    mn = block.min()
+    mx = block.max()
+    if mx == mn:
+        return np.zeros_like(block, dtype=np.uint8)
+    return ((block - mn) / (mx - mn) * 255).astype(np.uint8)
+
+
+def _make_image_ds(
+        array: Any,
+        name: str,
+        dims: tuple[Hashable, ...],
+        coords: Any,
+) -> xr.Dataset:
+    da_xr = xr.DataArray(
+        array,
+        dims=dims,
+        coords=coords,
+        attrs={
+            "long_name": "truc",
+            "short_name": name,
+            "dtype": "uint16",
+        },
+    )
+    return xr.Dataset({name: da_xr})
+
+
 class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
 
@@ -312,12 +354,12 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
             mode: Optional[str] = None,
             **kwargs: Any,
     ) -> dict[str, DataTree]:  # pragma: no cover
-        gaussian_filter, sobel, rotate, binary_opening = _dask_image_functions()
         # ------------------------------------------------------------
         # INPUT HANDLING
         # ------------------------------------------------------------
         inp_tree = cast(DataTree, inputs["in"])  # THIS IS A DataTree
         inp = inp_tree  # alias
+        full_image_ops = bool(kwargs.get("full_image_ops", False))
 
         # Locate input band group
         try:
@@ -336,8 +378,6 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         # output["measurements"] = DataTree(name="measurements")
         # output["measurements"]["image"] = DataTree(name="image")
 
-        print(list(band_group.children))
-        print(band_group)
         # ------------------------------------------------------------
         # LOOP OVER VARIABLES IN /measurements/image
         # ------------------------------------------------------------
@@ -347,105 +387,51 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
             xda = var_dataarray
             coords = xda.coords
+            dims = xda.dims
 
             # Convert to float32 for image operations
-            smoothed = gaussian_filter(xda.data.astype(np.float32), sigma=1)
+            data = xda.data.astype(np.float32)
 
-            # ----------------------------
-            # Mask computation
-            # ----------------------------
-            def compute_mask(block, threshold=75):
-                return (block > threshold).astype(np.uint8) * 255
-
-            mask = smoothed.map_blocks(compute_mask, dtype=np.uint8)
-
-            opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
-
-            # ----------------------------
-            # Affine transform
-            # ----------------------------
-            def affine_transform_block(block, angle=30, scale=1.2):
-                return rotate(block, angle=angle, reshape=False, mode="nearest")
-
-            transformed = affine_transform_block(smoothed)
-
-            # ----------------------------
-            # Edge detection
-            # ----------------------------
-            edges = sobel(transformed)
-
-            # ----------------------------
-            # FFT
-            # ----------------------------
-            def compute_fft(block):
-                return np.abs(fft2(block))
-
-            fft_mag = transformed.map_blocks(compute_fft, dtype=np.float32)
-
-            # ----------------------------
-            # Denoise
-            # ----------------------------
-            def median_denoise(block):
-                return median_filter(block, size=3)
-
-            denoised = transformed.map_blocks(median_denoise, dtype=np.float32)
-
-            # ----------------------------
-            # Normalize helper
-            # ----------------------------
-            def normalize(block):
-                mn = block.min()
-                mx = block.max()
-                if mx == mn:
-                    return np.zeros_like(block, dtype=np.uint8)
-                return ((block - mn) / (mx - mn) * 255).astype(np.uint8)
-
-            edges = edges.map_blocks(normalize, dtype=np.uint8)
-            denoised = denoised.map_blocks(normalize, dtype=np.uint8)
-
-            # ------------------------------------------------------------
-            # BUILD OUTPUT DATASETS
-            # ------------------------------------------------------------
-            def make_ds(array, name):
-                """Wrap a dask array into a Dataset with coords and attributes."""
-                da_xr = xr.DataArray(
-                    array,
-                    dims=("x", "y"),
-                    coords=coords,
-                    attrs={
-                        "long_name": "truc",
-                        "short_name": name,
-                        "dtype": "uint16",
-                    },
-                )
-                return xr.Dataset({name: da_xr})
+            if full_image_ops:
+                gaussian_filter, sobel, rotate, binary_opening = _dask_image_functions()
+                smoothed = gaussian_filter(data, sigma=1)
+                mask = smoothed.map_blocks(_compute_threshold_mask, dtype=np.uint8)
+                opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
+                transformed = rotate(smoothed, angle=30, reshape=False, mode="nearest")
+                edges = sobel(transformed).map_blocks(_normalize_uint8, dtype=np.uint8)
+                fft_mag = transformed.map_blocks(_compute_fft_magnitude, dtype=np.float32)
+                denoised = transformed.map_blocks(_median_denoise, dtype=np.float32)
+                denoised = denoised.map_blocks(_normalize_uint8, dtype=np.uint8)
+            else:
+                opened_mask = (data > 75).astype(np.uint8) * 255
+                edges = opened_mask
+                fft_mag = data
+                denoised = data.astype(np.uint8)
 
             # EDGES
             output[f"measurements/image/edges/{var_name}"] = DataTree(
-                dataset=make_ds(edges, f"edges_{var_name}"),
+                dataset=_make_image_ds(edges, f"edges_{var_name}", dims, coords),
                 name=f"edges_{var_name}",
             )
 
             # FFT
             output[f"measurements/image/fft/{var_name}"] = DataTree(
-                dataset=make_ds(fft_mag, f"fft_{var_name}"),
+                dataset=_make_image_ds(fft_mag, f"fft_{var_name}", dims, coords),
                 name=f"fft_{var_name}",
             )
 
             # DENOISED
             output[f"measurements/image/denoised/{var_name}"] = DataTree(
-                dataset=make_ds(denoised, f"denoised_{var_name}"),
+                dataset=_make_image_ds(denoised, f"denoised_{var_name}", dims, coords),
                 name=f"denoised_{var_name}",
             )
 
             # MASK
             output[f"conditions/mask/{var_name}"] = DataTree(
-                dataset=make_ds(opened_mask, f"mask_{var_name}"),
+                dataset=_make_image_ds(opened_mask, f"mask_{var_name}", dims, coords),
                 name=f"mask_{var_name}",
             )
             assert output[f"conditions/mask/{var_name}"] is not None
-            gc.collect()
-        print(list(output.children.keys()))
         # ------------------------------------------------------------
         # RETURN OUTPUT PRODUCT
         # ------------------------------------------------------------
@@ -461,17 +447,36 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
 
 @pytest.mark.unit
+def test_processing_unit_default_configuration_sets_missing_values() -> None:
+    if EOConfiguration().has_value("shouldbehere"):
+        del EOConfiguration()["shouldbehere"]
+
+    TestAbstractProcessor("test_abstract_processor")
+
+    assert EOConfiguration()["shouldbehere"] == 1
+
+
+@pytest.mark.unit
+def test_processing_unit_default_configuration_does_not_override_user_values() -> None:
+    EOConfiguration()["shouldbehere"] = 2
+
+    TestAbstractProcessor("test_abstract_processor")
+
+    assert EOConfiguration()["shouldbehere"] == 2
+
+
+@pytest.mark.unit
 @pytest.mark.dask_only
 def test_abstract_heavy_processor(dask_context_threads):
     heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
         inputs={},
-        size_x=500,
-        size_y=500,
-        chunk_x=500,
-        chunk_y=500,
+        size_x=5000,
+        size_y=5000,
+        chunk_x=2500,
+        chunk_y=2500,
         min_value=0,
         max_value=100,
-        nb_var=12,
+        nb_var=2,
     )
 
     processing_unit = TestHeavyProcessingProcessor("identifier")

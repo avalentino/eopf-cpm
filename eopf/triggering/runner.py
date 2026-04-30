@@ -407,6 +407,8 @@ class EORunner(ABC):
             load_dotenv(
                 str(envfile),
             )
+        if dotenvs:
+            EOConfiguration().refresh_environ()
 
     @staticmethod
     def activate_breakpoints(io_breakpoint: EOBreakPointParserResult | None) -> None:

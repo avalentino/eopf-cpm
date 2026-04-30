@@ -31,30 +31,30 @@
     },
     "data_mapping": [
         {
-            "target_path": "coords:tn:rows",
-            "source_path": "geometry.nc:rows",
+            "target_path": "coords:tie_point:rows",
+            "source_path": "geometry_tn.nc:rows",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
                     "rows"
                 ],
                 "attributes": {
-                    "long_name": "rows of solar nadir view",
+                    "long_name": "along track grid size",
                     "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "target_path": "coords:tn:columns",
-            "source_path": "geometry.nc:columns",
+            "target_path": "coords:tie_point:columns",
+            "source_path": "geometry_tn.nc:columns",
             "accessor_id": "netcdf-dimension",
             "transform": {
                 "dimensions": [
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "columns of solar nadir view",
+                    "long_name": "across track grid size",
                     "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -84,7 +84,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                    "long_name": "geolocated x (across track) coordinate of detector field-of-view centre",
                     "dtype": "<i4",
                     "units": "m"
                 },
@@ -115,7 +115,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                    "long_name": "geolocated y (along track) coordinate of detector field-of-view centre",
                     "dtype": "<i4",
                     "units": "m"
                 },
@@ -146,7 +146,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                    "long_name": "geolocated x (across track) coordinate of detector field-of-view centre",
                     "dtype": "<i4",
                     "units": "m"
                 },
@@ -177,7 +177,7 @@
                     "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
-                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                    "long_name": "geolocated y (along track) coordinate of detector field-of-view centre",
                     "dtype": "<i4",
                     "units": "m"
                 },
@@ -200,7 +200,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                    "long_name": "geolocated x (across track) coordinate of detector field-of-view centre",
                     "dtype": "<f8",
                     "units": "m"
                 },
@@ -223,7 +223,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                    "long_name": "geolocated y (along track) coordinate of detector field-of-view centre",
                     "dtype": "<f8",
                     "units": "m"
                 },
@@ -491,7 +491,7 @@
                 },
                 "attributes": {
                     "standard_name": "latitude",
-                    "long_name": "latitude of detector FOV centre on the earth's surface",
+                    "long_name": "latitude of detector field-of-view centre on the earth's surface",
                     "dtype": "<i4",
                     "units": "degrees_north"
                 },
@@ -523,7 +523,7 @@
                 },
                 "attributes": {
                     "standard_name": "longitude",
-                    "long_name": "longitude of detector FOV centre on the earth's surface",
+                    "long_name": "longitude of detector field-of-view centre on the earth's surface",
                     "dtype": "<i4",
                     "units": "degrees_east"
                 },
@@ -555,14 +555,14 @@
                 },
                 "attributes": {
                     "standard_name": "surface_altitude",
-                    "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
+                    "long_name": "surface elevation of detector field-of-view centre above reference ellipsoid",
                     "dtype": "<i2",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fn]>'}#@"
             },
             "coords_namespace": "aux_fn",
-            "short_name": "elevation"
+            "short_name": "elevation_fnadir"
         },
         {
             "target_path": "coords:aux_in:latitude",
@@ -589,7 +589,7 @@
                 },
                 "attributes": {
                     "standard_name": "latitude",
-                    "long_name": "latitude of detector FOV centre on the earth's surface",
+                    "long_name": "latitude of detector field-of-view centre on the earth's surface",
                     "dtype": "<i4",
                     "units": "degrees_north"
                 },
@@ -621,7 +621,7 @@
                 },
                 "attributes": {
                     "standard_name": "longitude",
-                    "long_name": "longitude of detector FOV centre on the earth's surface",
+                    "long_name": "longitude of detector field-of-view centre on the earth's surface",
                     "dtype": "<i4",
                     "units": "degrees_east"
                 },
@@ -653,14 +653,14 @@
                 },
                 "attributes": {
                     "standard_name": "surface_altitude",
-                    "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
+                    "long_name": "surface elevation of detector field-of-view centre above reference ellipsoid",
                     "dtype": "<i2",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
             "coords_namespace": "aux_in",
-            "short_name": "elevation_auxiliary_inadir"
+            "short_name": "elevation_inadir"
         },
         {
             "target_path": "coords:tie_point:latitude",
@@ -683,7 +683,7 @@
                 },
                 "attributes": {
                     "standard_name": "latitude",
-                    "long_name": "latitude of detector FOV centre on the earth's surface",
+                    "long_name": "latitude of detector field-of-view centre on the earth's surface",
                     "dtype": "<f8",
                     "units": "degrees_north"
                 },
@@ -711,7 +711,7 @@
                 },
                 "attributes": {
                     "standard_name": "longitude",
-                    "long_name": "longitude of detector FOV centre on the earth's surface",
+                    "long_name": "longitude of detector field-of-view centre on the earth's surface",
                     "dtype": "<f8",
                     "units": "degrees_east"
                 },
@@ -737,7 +737,7 @@
                     "long_name": "solar zenith angle",
                     "standard_name": "solar_zenith_angle",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -763,7 +763,7 @@
                     "long_name": "solar azimuth angle",
                     "standard_name": "solar_azimuth_angle",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -814,7 +814,7 @@
                     "long_name": "satellite zenith angle",
                     "standard_name": "satellite_zenith_angle",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -840,7 +840,7 @@
                     "long_name": "satellite azimuth angle",
                     "standard_name": "satellite_azimuth_angle",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -1046,8 +1046,6 @@
                     "long_name": "synoptic times of time series fields",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "axis": "T",
-                    "bounds": "t_bound",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1065,7 +1063,6 @@
                     "long_name": "atmospheric pressure level coordinates",
                     "standard_name": "air_pressure",
                     "dtype": "<i2",
-                    "axis": "Z",
                     "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1100,8 +1097,6 @@
                     "standard_name": "sea_surface_temperature",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "34",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1138,9 +1133,7 @@
                     "long_name": "sea ice fraction from ECMWF parameter 31 at synoptic time",
                     "standard_name": "sea_ice_area_fraction",
                     "coordinates": "latitude longitude",
-                    "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "31"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -1175,12 +1168,10 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "10m U wind component from ECMWF parameter 165 at synoptic times",
+                    "long_name": "10m u wind component from ECMWF parameter 165 at synoptic times",
                     "standard_name": "eastward_wind",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "165",
                     "units": "m s-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1216,12 +1207,10 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "10m V wind component from ECMWF parameter 166 at synoptic times",
+                    "long_name": "10m v wind component from ECMWF parameter 166 at synoptic times",
                     "standard_name": "northward_wind",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "166",
                     "units": "m s-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1251,8 +1240,6 @@
                     "long_name": "integrated surface sensible heat flux from ECMWF parameter 146 at synoptic times",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "146",
                     "standard_name": "integral_of_surface_downward_sensible_heat_flux_wrt_time",
                     "units": "W m-2 s"
                 },
@@ -1283,8 +1270,6 @@
                     "long_name": "integrated surface latent heat flux from ECMWF parameter 147 at synoptic times",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "147",
                     "standard_name": "integral_of_surface_downward_latent_heat_flux_wrt_time",
                     "units": "W m-2 s"
                 },
@@ -1315,8 +1300,6 @@
                     "long_name": "integrated surface solar radiation from ECMWF parameter 176 at synoptic times",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "176",
                     "standard_name": "integral_of_surface_net_downward_shortwave_flux_wrt_time",
                     "units": "W m-2 s"
                 },
@@ -1347,8 +1330,6 @@
                     "long_name": "integrated surface thermal radiation from ECMWF parameter 177 at synoptic times",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "177",
                     "standard_name": "integral_of_surface_net_downward_longwave_flux_wrt_time",
                     "units": "W m-2 s"
                 },
@@ -1389,8 +1370,6 @@
                     "standard_name": "air_temperature",
                     "coordinates": "p_atmos latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "130",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1430,8 +1409,6 @@
                     "standard_name": "specific_humidity",
                     "coordinates": "p_atmos latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "133",
                     "units": "kg/kg"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1469,8 +1446,6 @@
                     "standard_name": "atmosphere_water_vapor_content",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "137",
                     "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1508,8 +1483,6 @@
                     "standard_name": "surface_air_pressure",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "134",
                     "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1539,8 +1512,6 @@
                     "long_name": "east-west integrated surface wind stress from ECMWF parameter 180 at synoptic times",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "180",
                     "standard_name": "integral_of_surface_downward_eastward_stress_wrt_time",
                     "units": "N m-2 s"
                 },
@@ -1571,8 +1542,6 @@
                     "long_name": "north-south integrated surface wind stress from ECMWF parameter 181 at synoptic times",
                     "coordinates": "t_series latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "181",
                     "standard_name": "integral_of_surface_downward_northward_stress_wrt_time",
                     "units": "N m-2 s"
                 },
@@ -1610,9 +1579,7 @@
                     "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
                     "standard_name": "cloud_area_fraction",
                     "coordinates": "latitude longitude",
-                    "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "164"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -1649,9 +1616,7 @@
                     "standard_name": "lwe_thickness_of_moisture_content_of_soil_layer",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "39",
-                    "units": "metre"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -1691,8 +1656,6 @@
                     "standard_name": "air_temperature",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "167",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1733,8 +1696,6 @@
                     "standard_name": "dew_point_temperature",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "168",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1772,8 +1733,6 @@
                     "standard_name": "surface_temperature",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "235",
                     "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1811,9 +1770,7 @@
                     "standard_name": "lwe_thickness_of_surface_snow_amount",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "141",
-                    "units": "metre"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -1850,8 +1807,6 @@
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "coordinates": "latitude longitude",
                     "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "206",
                     "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
@@ -1888,9 +1843,7 @@
                     "long_name": "snow albedo from ECMWF parameter 32 at synoptic time",
                     "standard_name": "surface_albedo_assuming_deep_snow",
                     "coordinates": "latitude longitude",
-                    "dtype": "<f4",
-                    "model": "ECMWF_F",
-                    "parameter": "32"
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             },
@@ -1922,7 +1875,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "time_stamp"
+            "short_name": "time_stamp_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/nadir_first_scan",
@@ -1949,7 +1902,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "nadir_first_scan"
+            "short_name": "nadir_first_scan_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/oblique_first_scan",
@@ -1976,7 +1929,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "oblique_first_scan"
+            "short_name": "oblique_first_scan_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/nadir_last_scan",
@@ -2003,7 +1956,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "nadir_last_scan"
+            "short_name": "nadir_last_scan_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/oblique_last_scan",
@@ -2030,7 +1983,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "oblique_last_scan"
+            "short_name": "oblique_last_scan_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/nadir_minimal_ts",
@@ -2050,13 +2003,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
+                    "long_name": "time at scansync of the first scan contributing to each nadir image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "nadir_minimal_ts"
+            "short_name": "nadir_minimal_ts_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/oblique_minimal_ts",
@@ -2076,13 +2029,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
+                    "long_name": "time at scansync of the first scan contributing to each oblique image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "oblique_minimal_ts"
+            "short_name": "oblique_minimal_ts_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/nadir_maximal_ts",
@@ -2102,13 +2055,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
+                    "long_name": "time at scansync of the last scan contributing to each nadir image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "nadir_maximal_ts"
+            "short_name": "nadir_maximal_ts_anadir"
         },
         {
             "target_path": "/conditions/time/anadir/oblique_maximal_ts",
@@ -2128,13 +2081,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
+                    "long_name": "time at scansync of the last scan contributing to each oblique image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "oblique_maximal_ts"
+            "short_name": "oblique_maximal_ts_anadir"
         },
         {
             "target_path": "/conditions/time/bnadir/time_stamp",
@@ -2160,7 +2113,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "time_stamp_time_bnadir"
+            "short_name": "time_stamp_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/nadir_first_scan",
@@ -2187,7 +2140,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "nadir_first_scan_time_bnadir"
+            "short_name": "nadir_first_scan_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/oblique_first_scan",
@@ -2214,7 +2167,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "oblique_first_scan_time_bnadir"
+            "short_name": "oblique_first_scan_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/nadir_last_scan",
@@ -2241,7 +2194,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "nadir_last_scan_time_bnadir"
+            "short_name": "nadir_last_scan_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/oblique_last_scan",
@@ -2268,7 +2221,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "oblique_last_scan_time_bnadir"
+            "short_name": "oblique_last_scan_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/nadir_minimal_ts",
@@ -2288,13 +2241,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
+                    "long_name": "time at scansync of the first scan contributing to each nadir image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "nadir_minimal_ts_time_bnadir"
+            "short_name": "nadir_minimal_ts_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/oblique_minimal_ts",
@@ -2314,13 +2267,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
+                    "long_name": "time at scansync of the first scan contributing to each oblique image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "oblique_minimal_ts_time_bnadir"
+            "short_name": "oblique_minimal_ts_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/nadir_maximal_ts",
@@ -2340,13 +2293,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
+                    "long_name": "time at scansync of the last scan contributing to each nadir image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "nadir_maximal_ts_time_bnadir"
+            "short_name": "nadir_maximal_ts_bnadir"
         },
         {
             "target_path": "/conditions/time/bnadir/oblique_maximal_ts",
@@ -2366,13 +2319,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
+                    "long_name": "time at scansync of the last scan contributing to each oblique image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_bn]>'}#@"
             },
-            "short_name": "oblique_maximal_ts_time_bnadir"
+            "short_name": "oblique_maximal_ts_bnadir"
         },
         {
             "target_path": "/conditions/time/inadir/time_stamp",
@@ -2398,7 +2351,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "time_stamp_time_inadir"
+            "short_name": "time_stamp_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/nadir_first_scan",
@@ -2425,7 +2378,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "nadir_first_scan_time_inadir"
+            "short_name": "nadir_first_scan_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/oblique_first_scan",
@@ -2452,7 +2405,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "oblique_first_scan_time_inadir"
+            "short_name": "oblique_first_scan_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/nadir_last_scan",
@@ -2479,7 +2432,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "nadir_last_scan_time_inadir"
+            "short_name": "nadir_last_scan_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/oblique_last_scan",
@@ -2506,7 +2459,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "oblique_last_scan_time_inadir"
+            "short_name": "oblique_last_scan_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/nadir_minimal_ts",
@@ -2526,13 +2479,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
+                    "long_name": "time at scansync of the first scan contributing to each nadir image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "nadir_minimal_ts_time_inadir"
+            "short_name": "nadir_minimal_ts_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/oblique_minimal_ts",
@@ -2552,13 +2505,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
+                    "long_name": "time at scansync of the first scan contributing to each oblique image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "oblique_minimal_ts_time_inadir"
+            "short_name": "oblique_minimal_ts_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/nadir_maximal_ts",
@@ -2578,13 +2531,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
+                    "long_name": "time at scansync of the last scan contributing to each nadir image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "nadir_maximal_ts_time_inadir"
+            "short_name": "nadir_maximal_ts_inadir"
         },
         {
             "target_path": "/conditions/time/inadir/oblique_maximal_ts",
@@ -2604,13 +2557,13 @@
                 },
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
+                    "long_name": "time at scansync of the last scan contributing to each oblique image row",
                     "dtype": "<M8[ns]",
                     "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
-            "short_name": "oblique_maximal_ts_time_inadir"
+            "short_name": "oblique_maximal_ts_inadir"
         },
         {
             "target_path": "/measurements/anadir/i",
@@ -2632,7 +2585,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "i"
+            "short_name": "i_anadir"
         },
         {
             "target_path": "/measurements/anadir/j",
@@ -2654,7 +2607,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "j"
+            "short_name": "j_anadir"
         },
         {
             "target_path": "/measurements/anadir/time",
@@ -2678,7 +2631,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "time"
+            "short_name": "time_anadir"
         },
         {
             "target_path": "coords:an:latitude",
@@ -2746,14 +2699,14 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire radiative power computed from SWIR channels (S6 channel)",
+                    "long_name": "fire radiative power computed from swir s6 channel",
                     "dtype": "<f8",
                     "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "frp_swir"
+            "short_name": "frp_swir_anadir"
         },
         {
             "target_path": "/measurements/anadir/frp_uncertainty_swir",
@@ -2769,14 +2722,14 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire radiative power total uncertainty computed from SWIR channels",
+                    "long_name": "fire radiative power total uncertainty computed from swir channels",
                     "dtype": "<f8",
                     "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "frp_uncertainty_swir"
+            "short_name": "frp_uncertainty_swir_anadir"
         },
         {
             "target_path": "/measurements/anadir/transmittance_swir",
@@ -2798,7 +2751,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "transmittance_swir"
+            "short_name": "transmittance_swir_anadir"
         },
         {
             "target_path": "/measurements/anadir/ratio_s56",
@@ -2814,13 +2767,13 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
+                    "long_name": "ratio of the radiances measured in s5 and s6 indicating whether the active fire pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "ratio_s56"
+            "short_name": "ratio_s56_anadir"
         },
         {
             "target_path": "/measurements/anadir/s5_confirm",
@@ -2839,13 +2792,13 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
-                    "long_name": "this flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
+                    "long_name": "flag indicating if this fire has been detected using both s6 and s5 radiances (value = 1) or only using s6 (value = 0)",
                     "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "s5_confirm"
+            "short_name": "s5_confirm_anadir"
         },
         {
             "target_path": "/measurements/anadir/classification",
@@ -2888,7 +2841,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "classification"
+            "short_name": "classification_anadir"
         },
         {
             "target_path": "/measurements/anadir/s6_fire_pixel_radiance",
@@ -2904,15 +2857,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "s6 Fire pixel radiance",
+                    "long_name": "s6 fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "s6_fire_pixel_radiance"
+            "short_name": "s6_fire_pixel_radiance_anadir"
         },
         {
             "target_path": "/measurements/anadir/s5_fire_pixel_radiance",
@@ -2928,15 +2881,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "s5 Fire pixel radiance",
+                    "long_name": "s5 fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "s5_fire_pixel_radiance"
+            "short_name": "s5_fire_pixel_radiance_anadir"
         },
         {
             "target_path": "/measurements/anadir/radiance_window_s6",
@@ -2952,15 +2905,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "average S6 background window radiance used in the FRP equation.",
+                    "long_name": "average s6 background window radiance used in the FRP equation",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "radiance_window_s6"
+            "short_name": "radiance_window_s6_anadir"
         },
         {
             "target_path": "/measurements/anadir/ifov_area",
@@ -2976,14 +2929,14 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "projected area of detector IFOV on surface",
+                    "long_name": "projected area of detector instantaneous field of view on surface",
                     "dtype": "<f8",
                     "units": "m2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "ifov_area"
+            "short_name": "ifov_area_anadir"
         },
         {
             "target_path": "/measurements/anadir/tcwv",
@@ -2999,16 +2952,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "total column water vapour above fire",
+                    "long_name": "total column water vapour above fire (from ECMWF)",
                     "standard_name": "atmosphere_water_vapor_content",
                     "dtype": "<f8",
-                    "source": "ECMWF files",
                     "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "an",
-            "short_name": "tcwv"
+            "short_name": "tcwv_anadir"
         },
         {
             "target_path": "/measurements/anadir/flags",
@@ -3060,7 +3012,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_an]>'}#@"
             },
-            "short_name": "flags"
+            "short_name": "flags_anadir"
         },
         {
             "target_path": "/measurements/bnadir/i",
@@ -3196,7 +3148,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire radiative power computed from SWIR channels (S6 channel)",
+                    "long_name": "fire radiative power computed from swir s6 channel",
                     "dtype": "<f8",
                     "units": "MW"
                 },
@@ -3219,7 +3171,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire radiative power total uncertainty computed from SWIR channels (S6)",
+                    "long_name": "fire radiative power total uncertainty computed from swir s6 channel",
                     "dtype": "<f8",
                     "units": "MW"
                 },
@@ -3242,7 +3194,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "transmittance of path to fire computed from SWIR channels (S6 channel)",
+                    "long_name": "transmittance of path to fire computed from swir s6 channel",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -3264,7 +3216,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
+                    "long_name": "ratio of the radiances measured in s5 and s6 indicating whether the active fire pixel detection is likely to be from a vegetation fire or a gas flare (values sup. or equal to 0.9)",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -3289,7 +3241,7 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
-                    "long_name": "this flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
+                    "long_name": "flag indicating if this fire has been detected using both s6 and s5 radiances (value = 1) or only using s6 (value = 0)",
                     "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -3354,10 +3306,10 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "s6 Fire pixel radiance",
+                    "long_name": "s6 fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3378,10 +3330,10 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "s5 Fire pixel radiance",
+                    "long_name": "s5 fire pixel radiance",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3402,10 +3354,10 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "average S6 background window radiance used in the FRP equation.",
+                    "long_name": "average s6 background window radiance used in the FRP equation",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
@@ -3426,7 +3378,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "projected area of detector IFOV on surface",
+                    "long_name": "projected area of detector instantaneous field of view on surface",
                     "dtype": "<f8",
                     "units": "m2"
                 },
@@ -3449,9 +3401,8 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "total column water vapour above fire",
+                    "long_name": "total column water vapour above fire (from ECMWF)",
                     "standard_name": "atmosphere_water_vapor_content",
-                    "source": "ECMWF files",
                     "dtype": "<f8",
                     "units": "kg m-2"
                 },
@@ -3646,7 +3597,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire radiative power computed from MWIR channels (S7 and F1)",
+                    "long_name": "fire radiative power computed from mwir channels (s7 and f1)",
                     "dtype": "<f8",
                     "units": "MW"
                 },
@@ -3669,14 +3620,14 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire radiative power total uncertainty computed from MWIR channels (S7 and F1)",
+                    "long_name": "fire radiative power total uncertainty computed from mwir channels (s7 and f1)",
                     "dtype": "<f8",
                     "units": "MW"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "frp_uncertainty_mwir"
+            "short_name": "frp_uncertainty_mwir_inadir"
         },
         {
             "target_path": "/measurements/inadir/transmittance_mwir",
@@ -3692,13 +3643,13 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "transmittance of path to fire computed from MWIR channels (S7 and F1)",
+                    "long_name": "transmittance of path to fire computed from mwir channels (s7 and f1)",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "transmittance_mwir"
+            "short_name": "transmittance_mwir_inadir"
         },
         {
             "target_path": "/measurements/inadir/classification",
@@ -3757,15 +3708,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire pixel radiance computed from S7 brightness Temperature",
+                    "long_name": "fire pixel radiance computed from s7 brightness temperature",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "s7_fire_pixel_radiance"
+            "short_name": "s7_fire_pixel_radiance_inadir"
         },
         {
             "target_path": "/measurements/inadir/f1_fire_pixel_radiance",
@@ -3781,15 +3732,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "fire pixel radiance computed from F1 brightness Temperature",
+                    "long_name": "fire pixel radiance computed from f1 brightness temperature",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "f1_fire_pixel_radiance"
+            "short_name": "f1_fire_pixel_radiance_inadir"
         },
         {
             "target_path": "/measurements/inadir/used_channel",
@@ -3808,7 +3759,7 @@
                     "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
-                    "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
+                    "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to s7 channel and 1 to f1 channel",
                     "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -3830,15 +3781,15 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "average background window radiance used in the FRP equation. This radiance is associated with the channel defined by the used_channel parameter",
+                    "long_name": "average background window radiance used in the FRP equation; this radiance is associated with the channel defined by the used_channel parameter",
                     "standard_name": "toa_radiance",
                     "dtype": "<f8",
-                    "units": "W.m-2.sr-1._udcc2_udcb5m-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "radiance_window"
+            "short_name": "radiance_window_inadir"
         },
         {
             "target_path": "/measurements/inadir/glint_angle",
@@ -3856,12 +3807,12 @@
                 "attributes": {
                     "long_name": "angle between SLSTR viewing direction and the direction of the sun rays specifically reflected from the horizontal surface",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "glint_angle"
+            "short_name": "glint_angle_inadir"
         },
         {
             "target_path": "/measurements/inadir/bt_mir",
@@ -3877,7 +3828,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "mIR Brightness Temperature from the fire",
+                    "long_name": "mir brightness temperature from the fire",
                     "standard_name": "toa_brightness_temperature",
                     "dtype": "<f8",
                     "units": "K"
@@ -3885,7 +3836,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "bt_mir"
+            "short_name": "bt_mir_inadir"
         },
         {
             "target_path": "/measurements/inadir/bt_window",
@@ -3901,7 +3852,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "mean Brightness Temperature of the valid pixels in the background window",
+                    "long_name": "mean brightness temperature of the valid pixels in the background window",
                     "standard_name": "toa_brightness_temperature",
                     "dtype": "<f8",
                     "units": "K"
@@ -3909,7 +3860,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "bt_window"
+            "short_name": "bt_window_inadir"
         },
         {
             "target_path": "/measurements/inadir/sun_zenith_angle",
@@ -3925,14 +3876,14 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "solar Zenith angle",
+                    "long_name": "solar zenith angle",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "sun_zenith_angle"
+            "short_name": "sun_zenith_angle_inadir"
         },
         {
             "target_path": "/measurements/inadir/satellite_zenith_angle",
@@ -3948,14 +3899,14 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "satellite View Zenith angle",
+                    "long_name": "satellite view zenith angle",
                     "dtype": "<f8",
-                    "units": "degrees"
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "satellite_zenith_angle"
+            "short_name": "satellite_zenith_angle_inadir"
         },
         {
             "target_path": "/measurements/inadir/day_night",
@@ -3974,13 +3925,13 @@
                     "eopf_target_dtype": "<i1"
                 },
                 "attributes": {
-                    "long_name": "daytime or nighttime fire flag set to 1 in case of daytime(i.e. solar zenith angle .lt. 85 degree)",
+                    "long_name": "daytime or nighttime fire flag, set to 1 in case of daytime (i.e. solar zenith angle lt 85 deg)",
                     "dtype": "<i1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
             },
             "coords_namespace": "in",
-            "short_name": "day_night"
+            "short_name": "day_night_inadir"
         },
         {
             "target_path": "/measurements/inadir/ifov_area",
@@ -3996,7 +3947,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "projected area of detector IFOV on surface",
+                    "long_name": "projected area of detector instantaneous field of view on surface",
                     "dtype": "<f8",
                     "units": "m2"
                 },
@@ -4019,9 +3970,8 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "total column water vapour above fire",
+                    "long_name": "total column water vapour above fire (from ECMWF)",
                     "standard_name": "atmosphere_water_vapor_content",
-                    "source": "ECMWF files",
                     "dtype": "<f8",
                     "units": "kg m-2"
                 },
@@ -4044,7 +3994,7 @@
                     ]
                 },
                 "attributes": {
-                    "long_name": "background window size",
+                    "long_name": "background window size in pixels",
                     "dtype": "<i2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_fires]>'}#@"
@@ -4218,13 +4168,13 @@
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
-            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eo/v2.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/view/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/projection/v2.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/product/v1.0.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",

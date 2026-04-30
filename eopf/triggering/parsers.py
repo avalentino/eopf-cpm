@@ -135,6 +135,8 @@ class ConfigFilesSection:
 
 @dataclass
 class DaskRaw:
+    """Raw Dask context configuration parsed from workflow files."""
+
     cluster_type: str = "address"
     cluster_config: Optional[dict[str, Any]] = None
     client_config: Optional[dict[str, Any]] = None
@@ -173,6 +175,8 @@ class GeneralConfigurationSection:
 
 @dataclass
 class EOOutputRaw:
+    """Raw output product declaration parsed from workflow files."""
+
     id: str
     path: str
     engine: str | None = None
@@ -184,6 +188,8 @@ class EOOutputRaw:
 
 @dataclass
 class EOInputRaw:
+    """Raw input product declaration parsed from workflow files."""
+
     id: str
     path: str
     engine: str | None = None
@@ -229,6 +235,8 @@ class SecretSection:
 
 @dataclass
 class WorkflowRaw:
+    """Raw workflow unit declaration parsed from workflow files."""
+
     name: str
     module: str
     processing_unit: str

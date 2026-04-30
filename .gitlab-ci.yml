@@ -156,10 +156,10 @@ unit-tests-gateway:
     - >-
       echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
     - >-
-      uv run --extra tests-gateway --extra notebook --frozen --link-mode=copy
+      uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py
     - >-
-      uv run --extra tests-gateway --extra notebook --frozen --link-mode=copy
+      uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest --capture=no
       --s3
       -m only_ci

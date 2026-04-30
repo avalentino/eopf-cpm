@@ -516,6 +516,7 @@ class EOVariableModel(BaseModel):
     required: bool = True
 
     @field_validator("dtype", mode="before")
+    @classmethod
     def normalize_dtype(cls, v: Any) -> Optional[str]:
         return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v) if v is not None else None
 

@@ -100,6 +100,8 @@ def _compute_dask_collection(collection: Any) -> list[Any]:
 
 @dataclass
 class DaskWriteJob(Job):
+    """Job wrapper for one or more Dask futures produced by write operations."""
+
     futures: list[Any]
 
     def done(self) -> bool:
@@ -535,6 +537,7 @@ class EOProcessorWorkFlow:
         dask_context: DaskContext | None,
         eoqc_cfg: Optional[EOQCTriggeringConf],
     ) -> None:
+        """Run the configured workflow and write its declared outputs."""
         # Reset error policy
         self._init_error_policy()
         # If datatree option then deactivate validation

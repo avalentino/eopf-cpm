@@ -773,8 +773,9 @@ class FixedMemMap(MultipleFileMemMap):
         self.url: AnyPath = AnyPath.cast(url)
         self.fixed_packet_length_bytes: int = fixed_packet_length_bytes
 
-    def build_buffer(self, packet_number: int) -> None:
+    def build_buffer(self, packet_len_bytes: int) -> None:
         if self._buffer is None:
+            packet_number = packet_len_bytes
             self._n_packets = packet_number
             self._size = self.fixed_packet_length_bytes * self._n_packets
             self._packet_length_bytes = np.full(

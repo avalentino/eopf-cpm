@@ -175,7 +175,7 @@ def test_local_cluster_without_dashboard():
         x.sum().compute()
 
 
-@pytest.mark.only_ci
+@pytest.mark.gateway
 def test_gateway():
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")

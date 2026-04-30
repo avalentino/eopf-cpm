@@ -127,11 +127,14 @@ class EOADFStoreParserResult:
 
 @dataclass
 class EOIOParserResult:
+    """Resolved workflow input, output, and ADF store configuration."""
+
     output_products: list[EOOutputProductParserResult]
     input_products: list[EOInputProductParserResult]
     adfs: list[EOADFStoreParserResult]
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        """Resolve all local paths against an optional reference path."""
         for output in self.output_products:
             output.make_absolute(reference)
         for input_ in self.input_products:
@@ -143,12 +146,15 @@ class EOIOParserResult:
 
 @dataclass
 class EOQCTriggeringConf:
+    """Quality-control configuration attached to a triggered workflow."""
+
     config_folders: Sequence[Path | str] | None = None
     parameters: dict[str, Any] | None = None
     update_attrs: bool = True
     report_folder: str | None = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        """Resolve local quality-control paths against an optional reference path."""
         if self.report_folder is not None and is_local_path(self.report_folder):
             self.report_folder = str(make_absolute_path(local_url_to_path(self.report_folder), reference))
         if self.config_folders is not None:

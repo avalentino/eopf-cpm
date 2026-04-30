@@ -21,7 +21,8 @@ Utilities for processor implementation
 """
 
 import ast
-from typing import Any, Dict, Hashable, List, Optional, Tuple
+from collections.abc import Hashable
+from typing import Any, Dict, List, Optional, Tuple
 
 import dask.array as da
 import numpy as np
@@ -201,7 +202,8 @@ class EOConstantUnit(EOProcessingUnit):
         variable_path: str,
         shape: Tuple[int, ...],
     ) -> MappingDataType:
-        for key, tree in inputs.items():
+        """Add a constant DataArray at the given variable path in each input tree."""
+        for tree in inputs.values():
             if not isinstance(tree, DataTree):
                 raise TypeError("Only DataTree allowed on this ProcessingUnit")
 

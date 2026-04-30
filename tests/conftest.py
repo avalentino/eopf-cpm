@@ -68,7 +68,7 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "real_s3: mark test as requiring real s3")
     config.addinivalue_line("markers", "dask_only: mark test as requiring dask or distributed")
     config.addinivalue_line("markers", "no_autouse_fixture: no autouse on this test")
-    config.addinivalue_line("markers", "only_ci: only possible on CI")
+    config.addinivalue_line("markers", "gateway: mark test as requiring dask gateway")
 
 
 def pytest_collection_modifyitems(config, items):

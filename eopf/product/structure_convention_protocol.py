@@ -12,6 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""Protocols and defaults for product structure conventions."""
+
 from typing import ClassVar, Protocol, runtime_checkable
 
 from eopf.common.constants import (
@@ -46,22 +48,18 @@ class ProductStructureConventionProtocol(Protocol):
     @classmethod
     def get_mandatory_groups(cls) -> tuple[str, ...]:
         """Return top-level groups that must be present in a product."""
-        ...
 
     @classmethod
     def get_optional_groups(cls) -> tuple[str, ...]:
         """Return top-level groups allowed in addition to mandatory groups."""
-        ...
 
     @classmethod
     def get_mandatory_variable_atts(cls) -> tuple[str, ...]:
         """Return variable attributes that must be present."""
-        ...
 
     @classmethod
     def get_optional_variable_attrs(cls) -> tuple[str, ...]:
         """Return variable attributes allowed in addition to mandatory ones."""
-        ...
 
 
 class DefaultProductStructureConventionMixin:

@@ -1,3 +1,5 @@
+"""Sentinel-1 product-specific SAFE preprocessing and metadata helpers."""
+
 import copy
 import datetime
 import glob
@@ -27,6 +29,7 @@ ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
 def to_snake_recursive(
     struct: dict[str, Any] | list[Any],
 ) -> dict[str, Any] | list[Any]:
+    """Recursively convert mapping keys to snake_case."""
     if isinstance(struct, dict):
         struct = {alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
     elif isinstance(struct, list):
@@ -35,6 +38,7 @@ def to_snake_recursive(
 
 
 def sanitize_dollar_values(values: Any) -> Any:
+    """Convert xmlschema dollar-text values to numeric lists when needed."""
     fixed = values
     if isinstance(values, str):
         fixed = list(map(np.float64, values.split(" ")))
@@ -42,6 +46,7 @@ def sanitize_dollar_values(values: Any) -> Any:
 
 
 def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    """Normalize xmlschema list and text-value conventions."""
     fixed = {}
     if isinstance(struct, dict):
         for k, v in struct.items():
@@ -65,6 +70,7 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
 
 
 def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    """Normalize decoded annotation metadata keys and list structures."""
     image_information = to_snake_recursive(image_information)
     image_information = fix_lists(image_information)
     return image_information
@@ -76,6 +82,7 @@ def parse_tag(
     query: str,
     validation: str = "skip",
 ) -> dict[str, Any]:
+    """Decode a selected XML tag using the Sentinel-1 annotation schema."""
     schema = xmlschema.XMLSchema(schema_path)
     if hasattr(xml_fp, "seek"):
         xml_fp.seek(0)
@@ -85,6 +92,7 @@ def parse_tag(
 
 
 def parse_annotations(safe_path: str) -> Dict[str, Any]:
+    """Parse Sentinel-1 annotation XML files from a SAFE product."""
     schema = f"{safe_path}/{ANNOTATION_SCHEMA}"
     annotations = glob.glob(f"{safe_path}/annotation/*.xml")
     annotations_metadata = {}
@@ -111,6 +119,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
 
 
 def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]) -> Dict[str, Any]:
+    """Merge annotation metadata into the matching other_metadata entry."""
     image_number = other_metadata["image_number"]
     for a in annotations_metadata:
         if a.endswith(f"-{image_number}.xml"):
@@ -148,6 +157,7 @@ def sanitize_quality_ground_range_coord(
     var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
+    """Convert quality variables from pixel to ground-range coordinates."""
     var = eoc[var_path]
     if not isinstance(var, DataArray):
         raise TypeError(f"There is no DataArray at path {var_path}")
@@ -169,6 +179,7 @@ def sanitize_quality_slant_range_coord(
     var_path: str,
     additional_info: Dict[Any, Any],
 ) -> None:
+    """Convert quality variables from pixel to slant-range coordinates."""
     var = eoc[var_path]
     if not isinstance(var, DataArray):
         raise TypeError(f"There is no DataArray at path {var_path}")
@@ -191,6 +202,7 @@ def sanitize_quality_slant_range_coord(
 
 
 def prepare_noise_azimuth(product: DataTree) -> None:
+    """Split noise azimuth lookup tables into per-swath nodes."""
     noise_azimuth_node = product["quality/noise_azimuth"]
     noise_azimuth = noise_azimuth_node.ds.compute()
 
@@ -223,6 +235,7 @@ def prepare_noise_azimuth(product: DataTree) -> None:
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
+    """Compute the azimuth time associated with a GCP line index."""
     delta = azimuth_time.diff().mean()
     if line >= len(azimuth_time):
         azimuth_time_val = np.datetime64(azimuth_time[-1] + ((line - len(azimuth_time)) * delta), "ns")
@@ -234,6 +247,7 @@ def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
 
 
 def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_coord_name: str) -> Any:
+    """Compute a GCP range coordinate for ground or slant range."""
     if "slant" in range_coord_name:
         range_coord_val = additional_info["image_slant_range_time"] + (pixel / additional_info["range_sampling_rate"])
     else:  # "ground" in range_coord_name
@@ -319,6 +333,7 @@ def _generate_geolocation_grid(gcp: DataTree) -> List[Dict[str, Any]]:
 
 
 def assign_degree_coord_to_doppler_centroid_vars(product: DataTree) -> None:
+    """Assign degree coordinates to Doppler centroid polynomial variables."""
     for var in ("data_dc_polynomial", "geometry_dc_polynomial"):
         if var in product.conditions.doppler_centroid:
             data_var = product.conditions.doppler_centroid[var]
@@ -336,6 +351,7 @@ def assign_degree_coord_to_doppler_centroid_vars(product: DataTree) -> None:
 
 
 def assign_axis_coord_to_orbit_vars(product: DataTree) -> None:
+    """Assign axis coordinates to orbit position and velocity variables."""
     for var in ("position", "velocity"):
         if var in product.conditions.orbit:
             data_var = product.conditions.orbit[var]
@@ -350,6 +366,7 @@ def assign_axis_coord_to_orbit_vars(product: DataTree) -> None:
 
 
 def assign_range_coord_to_antena_pattern_vars(product: DataTree) -> None:
+    """Assign range-related coordinates to antenna pattern variables."""
     for var in ("slant_range_time_ap", "elevation_angle", "incidence_angle"):
         if var in product.conditions.antenna_pattern:
             data_var = product.conditions.antenna_pattern[var]
@@ -365,6 +382,7 @@ def assign_range_coord_to_antena_pattern_vars(product: DataTree) -> None:
 
 
 def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
+    """Build a GeoJSON polygon from burst corner coordinates."""
     corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
     gcp = burst_data["conditions"]["gcp"]
     latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
@@ -761,6 +779,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
 
 class S01SL0_SafePreprocess(EOPreprocess):
+    """Preprocess Sentinel-1 level-0 SAFE manifest metadata."""
+
     def __init__(self) -> None:
         XML_NAMESPACES = {
             "sdf": "http://www.gael.fr/2004/12/drb/sdf",

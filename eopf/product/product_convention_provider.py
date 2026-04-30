@@ -12,6 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""Process-wide product convention provider."""
+
 from eopf.product.product_convention import ProductConvention
 
 _product_convention: type[ProductConvention] | None = None
@@ -25,7 +27,7 @@ def configure_product_convention(convention: type[ProductConvention]) -> None:
     ``get_product_convention()``. Once requested, the convention is locked
     to avoid mixing metadata semantics in a single execution.
     """
-    global _product_convention, _product_convention_locked
+    global _product_convention
 
     if _product_convention_locked:
         raise RuntimeError("Product convention has already been requested, can't be changed !!!")

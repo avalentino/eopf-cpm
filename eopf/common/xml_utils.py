@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, TextIO, Union, overload
 
 import xarray as xr
 from lxml import etree
-from lxml.etree import _ElementUnicodeResult
+from lxml.etree import _ElementUnicodeResult  # pylint: disable=no-name-in-module
 
 from eopf.exceptions.errors import XmlXpathError
 
@@ -193,11 +193,10 @@ def flatten_str_list(xpath_result: list[etree._Element]) -> Optional[str]:
             if len(xpath_result) == 1:
                 if xpath_result[0].text is not None:
                     return xpath_result[0].text
-                else:
-                    ret = ""
-                    for val in xpath_result[0].values():
-                        ret = ret + " " + str(val)
-                    return ret[1:]
+                ret = ""
+                for val in xpath_result[0].values():
+                    ret = ret + " " + str(val)
+                return ret[1:]
             else:
                 return ",".join([elt.text for elt in xpath_result])
 

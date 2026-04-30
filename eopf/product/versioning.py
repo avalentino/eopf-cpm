@@ -12,7 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
+"""Product versioning catalog loading and lookup utilities."""
 
 from __future__ import annotations
 
@@ -115,6 +115,7 @@ def _load_versioning_dir(base: Any) -> dict[str, list[VersionEntry]]:
 
 @lru_cache(maxsize=1)
 def load_versioning_table() -> dict[str, list[VersionEntry]]:
+    """Load the bundled versioning table and merge optional external entries."""
     merged = _load_versioning_dir(_VERSIONING_RESOURCE)
 
     if EOConfiguration().has_value("versioning__alt_folder"):
@@ -129,6 +130,7 @@ def load_versioning_table() -> dict[str, list[VersionEntry]]:
 
 
 def _check_no_duplicates(table: dict[str, list[VersionEntry]]) -> None:
+    """Validate that each product type has unique processing versions."""
     for product_type, entries in table.items():
         seen: set[str] = set()
         for entry in entries:

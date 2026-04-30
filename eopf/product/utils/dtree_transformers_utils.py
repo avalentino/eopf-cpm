@@ -108,6 +108,7 @@ def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> U
 
 
 def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+    """Expand DataArray dimensions according to mapping parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
 
@@ -119,6 +120,7 @@ def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dic
 
 
 def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+    """Squeeze DataArray dimensions according to mapping parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
     if "axis" not in parameter or "dimensions" not in parameter:
@@ -129,6 +131,7 @@ def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[st
 
 
 def transformation_transpose(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
+    """Transpose a DataArray using the provided axis order."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
     da = dask_array_module("transpose transformation")
@@ -226,6 +229,7 @@ def transformation_attributes(
     da_in: Union[DataArray | Dataset],
     parameter: Dict[str, Any],
 ) -> Union[DataArray | Dataset]:
+    """Update DataArray attributes and optionally cast its dtype."""
     if not isinstance(da_in, DataArray):
         return da_in
     attrs = dict(da_in.attrs)
@@ -249,6 +253,7 @@ def transformation_attributes(
 
 
 def transformation_sub_array(da_in: Union[DataArray | Dataset], parameter: dict[str, Any]) -> DataArray:
+    """Select a sub-array using xarray indexer parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
     indexers: Mapping[Any, Any] = parameter.pop("indexers", {})

@@ -169,6 +169,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
 
     @staticmethod
     def process_dict_root_attrs(d: Dict[str, Any]) -> Dict[str, Any] | None:
+        """Normalize root-attribute template dictionaries."""
         # Check if the dict has the required structure
         if "required" in d and "value" in d and "dtype" in d:
             # If 'required' is True, replace the dict with the 'value'

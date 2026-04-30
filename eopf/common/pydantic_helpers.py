@@ -37,6 +37,7 @@ class BaseRegexSpec(BaseModel):
     ] = None
 
     @model_validator(mode="before")
+    @classmethod
     def normalize_unbounded(cls, values: dict[str, Any]) -> dict[str, Any]:
         """
         Normalize min/max

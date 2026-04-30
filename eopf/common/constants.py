@@ -134,6 +134,7 @@ UNKNOWN_CATEGORY: Literal["unknown"] = "unknown"
 
 
 def get_product_kind(attrs: dict[str, Any]) -> ProductKind:
+    """Infer the CPM product kind from root attributes."""
     if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
         if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (
             EOCONTAINER_CATEGORY,

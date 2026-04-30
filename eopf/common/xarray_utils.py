@@ -20,9 +20,10 @@ datatree utils
 """
 
 import json
+from collections.abc import Hashable
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Hashable, Literal, Mapping, Optional, Sequence, Union
+from typing import Any, Literal, Mapping, Optional, Sequence, Union
 
 import numpy as np
 from numcodecs import Blosc
@@ -365,6 +366,7 @@ def _normalize_filename(filename_or_obj: str | Path | Any) -> str | None:
 
 
 def validate_xarray_zarr_write_kwargs(**kwargs: Any) -> None:
+    """Validate keyword arguments forwarded to xarray Zarr writing."""
     if "mode" in kwargs and kwargs["mode"] not in ZARR_XARRAY_ALLOWED_MODES:
         raise ValueError(f"Invalid Zarr mode: {kwargs['mode']}")
     zarr_format = kwargs.get(

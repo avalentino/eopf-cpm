@@ -1,3 +1,5 @@
+"""Utilities for merging Sentinel-1 level-0 SAFE manifest fragments."""
+
 import xml.etree.ElementTree as ET
 
 from defusedxml.ElementTree import fromstring, tostring

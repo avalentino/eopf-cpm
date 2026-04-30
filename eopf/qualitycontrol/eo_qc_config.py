@@ -468,7 +468,8 @@ class EOQCConfigRepository:
                     return inspection
 
         raise EOQCInspectionMissing(
-            f"No inspection was found for identifier : {inspection_id} and version : {inspection_version} in {self._qc_inspection_files}",
+            f"No inspection was found for identifier : {inspection_id} and version : "
+            f"{inspection_version} in {self._qc_inspection_files}",
         )
 
     @staticmethod

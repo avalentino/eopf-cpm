@@ -45,19 +45,19 @@ __all__ = [
 ]
 
 if module_available("dask"):
-    from eopf.accessor.memmap_accessors import FixedMemMapAccessor as FixedMemMapAccessor
-    from eopf.accessor.memmap_accessors import MemMapAccessor as MemMapAccessor
-    from eopf.accessor.memmap_accessors import MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor
+    from eopf.accessor.memmap_accessors import FixedMemMapAccessor as FixedMemMapAccessor  # pylint: disable=useless-import-alias
+    from eopf.accessor.memmap_accessors import MemMapAccessor as MemMapAccessor  # pylint: disable=useless-import-alias
+    from eopf.accessor.memmap_accessors import MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor  # pylint: disable=useless-import-alias
     from eopf.accessor.rasterio import (
-        EOFoldedMultiSourceRasterIOAccessor as EOFoldedMultiSourceRasterIOAccessor,
+        EOFoldedMultiSourceRasterIOAccessor as EOFoldedMultiSourceRasterIOAccessor,  # pylint: disable=useless-import-alias
     )
     from eopf.accessor.rasterio import (
-        EOMultiSourceRasterIOAccessor as EOMultiSourceRasterIOAccessor,
+        EOMultiSourceRasterIOAccessor as EOMultiSourceRasterIOAccessor,  # pylint: disable=useless-import-alias
     )
     from eopf.accessor.rasterio import (
-        EORasterIOAccessor as EORasterIOAccessor,
+        EORasterIOAccessor as EORasterIOAccessor,  # pylint: disable=useless-import-alias
     )
-    from eopf.accessor.xml_accessors import XMLSingleFileAccessor as XMLSingleFileAccessor
+    from eopf.accessor.xml_accessors import XMLSingleFileAccessor as XMLSingleFileAccessor  # pylint: disable=useless-import-alias
 
     __all__.extend(
         [

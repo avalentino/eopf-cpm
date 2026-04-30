@@ -897,7 +897,7 @@ name = "eccodeslib"
 version = "2.46.2.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "eckitlib" },
+    { name = "eckitlib", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d3/12/e48ea960e13791b033c08b25045eeb8221df8beb3a9e58d0753bf5bd42fe/eccodeslib-2.46.2.19-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:f5fe6a0787381115929ba521d9dafae7cb9c0c9b72790e4f92db1a09a043625f", size = 8899996, upload-time = "2026-04-01T12:30:10.847Z" },
@@ -991,6 +991,7 @@ dev = [
     { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
+    { name = "defusedxml" },
     { name = "distributed" },
     { name = "docstr-coverage" },
     { name = "fonttools" },
@@ -1020,6 +1021,7 @@ dev = [
     { name = "rstcheck" },
     { name = "rstcheck-core" },
     { name = "ruff" },
+    { name = "scipy" },
     { name = "sphinx" },
     { name = "sphinx-autodoc-typehints" },
     { name = "sphinx-book-theme" },
@@ -1115,18 +1117,21 @@ security = [
     { name = "pip-audit" },
 ]
 tests = [
+    { name = "defusedxml" },
     { name = "hypothesis" },
     { name = "kerchunk" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "pytest-error-for-skips" },
+    { name = "scipy" },
 ]
-tests-gateway = [
+tests-parallel = [
     { name = "bokeh" },
     { name = "dask", extra = ["array", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
+    { name = "defusedxml" },
     { name = "distributed" },
     { name = "graphviz" },
     { name = "hypothesis" },
@@ -1135,17 +1140,7 @@ tests-gateway = [
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "pytest-error-for-skips" },
-]
-tests-parallel = [
-    { name = "dask", extra = ["array", "distributed"] },
-    { name = "dask-image" },
-    { name = "distributed" },
-    { name = "hypothesis" },
-    { name = "kerchunk" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-cov" },
-    { name = "pytest-error-for-skips" },
+    { name = "scipy" },
 ]
 typing = [
     { name = "bokeh" },
@@ -1187,13 +1182,14 @@ requires-dist = [
     { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024" },
     { name = "dask-image", marker = "extra == 'parallel'", specifier = ">=2025.11" },
     { name = "deepdiff", specifier = ">=8.6.1" },
+    { name = "defusedxml", marker = "extra == 'tests'" },
     { name = "distributed", marker = "extra == 'parallel'", specifier = ">=2026" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2" },
     { name = "eccodes", specifier = ">=2.43.0" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'doc'" },
-    { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'tests-gateway'" },
+    { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'tests-parallel'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'typing'" },
     { name = "eopf", extras = ["complexity", "tests", "doc-cov", "doc-check"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["linter", "typing", "formatter"], marker = "extra == 'dev'" },
@@ -1202,7 +1198,6 @@ requires-dist = [
     { name = "eopf", extras = ["parallel"], marker = "extra == 'tests-parallel'" },
     { name = "eopf", extras = ["security", "doc", "notebook"], marker = "extra == 'dev'" },
     { name = "eopf", extras = ["tests"], marker = "extra == 'tests-parallel'" },
-    { name = "eopf", extras = ["tests-parallel"], marker = "extra == 'tests-gateway'" },
     { name = "eopf", extras = ["visualize"], marker = "extra == 'cluster-plugin'" },
     { name = "eopf", extras = ["visualize"], marker = "extra == 'notebook'" },
     { name = "fastapi", specifier = ">=0.103" },
@@ -1256,6 +1251,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'formatter'" },
     { name = "ruff", marker = "extra == 'linter'" },
     { name = "s3fs", specifier = ">=2025.10.0" },
+    { name = "scipy", marker = "extra == 'tests'" },
     { name = "setuptools", specifier = ">=78.1.1" },
     { name = "shapely", specifier = ">=2" },
     { name = "sphinx", marker = "extra == 'doc'", specifier = ">=7" },
@@ -1289,7 +1285,7 @@ requires-dist = [
     { name = "xmlschema", specifier = ">=4" },
     { name = "zarr", specifier = ">=2.12.8,<4.0" },
 ]
-provides-extras = ["cluster-plugin", "complexity", "dev", "doc", "doc-check", "doc-cov", "formatter", "linter", "notebook", "parallel", "security", "tests", "tests-gateway", "tests-parallel", "typing", "visualize"]
+provides-extras = ["cluster-plugin", "complexity", "dev", "doc", "doc-check", "doc-cov", "formatter", "linter", "notebook", "parallel", "security", "tests", "tests-parallel", "typing", "visualize"]
 
 [[package]]
 name = "executing"
@@ -2925,7 +2921,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "platform_machine != 'ARM64' or sys_platform != 'win32'" },
+    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

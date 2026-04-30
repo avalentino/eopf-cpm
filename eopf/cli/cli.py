@@ -65,6 +65,7 @@ class EOPFCLI(click.Group):
     message="%(prog)s %(version)s",  # optional custom format
 )
 def eopf_cli() -> None:  # pragma: no cover
+    """Root command group for CPM command-line tools."""
     ...
 
 
@@ -72,6 +73,8 @@ T = TypeVar("T")
 
 
 def async_cmd(func: Callable[..., Coroutine[Any, Any, T]]) -> Callable[..., T]:
+    """Wrap an async Click command so it runs in an event loop."""
+
     @wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> T:
         return asyncio.run(func(*args, **kwargs))

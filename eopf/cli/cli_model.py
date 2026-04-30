@@ -50,7 +50,6 @@ from eopf.product.datatree_validation import AnomalyDescriptor
 )
 def model_cli() -> None:
     """Model-related commands."""
-    pass
 
 
 @model_cli.command(

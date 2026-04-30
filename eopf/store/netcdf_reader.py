@@ -32,7 +32,12 @@ from eopf.store.reader_registry import EOReaderRegistry
 
 @EOReaderRegistry.register("cpm_netcdf")
 class EODataTreeNetCdfReader(EOReader):
-    """ """
+    """
+    Netcdf Datatree reader
+
+    Unflatten in a best effort sttrategy the stac/other_metadata attrs
+
+    """
 
     EXTENSIONS = (".nc", ".nc.zip")
 

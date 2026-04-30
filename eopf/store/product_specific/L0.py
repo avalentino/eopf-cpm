@@ -1,3 +1,5 @@
+"""Level-0 product-specific metadata finalization helpers."""
+
 import copy
 from typing import Any, Hashable, Optional
 

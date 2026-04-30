@@ -90,14 +90,13 @@ tests = [
     "hypothesis >=6",
     "pytest-error-for-skips >=2",
     "kerchunk >=0",
+    "scipy",
+    "defusedxml"
 ]
 tests-parallel = [
     "eopf[parallel]",
     "eopf[tests]",
-]
-tests-gateway = [
     "eopf[cluster-plugin]",
-    "eopf[tests-parallel]",
 ]
 linter = [
     "pylint >=3",
@@ -215,7 +214,7 @@ markers = [
     "need_files",
     "no_dask",
     "dask_only",
-    "only_ci",
+    "gateway",
 ]
 
 [tool.rstcheck]

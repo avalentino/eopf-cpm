@@ -20,8 +20,6 @@ Extension for supporting CPM operation on xarray datatree
 """
 
 from pathlib import Path
-
-# ruff: noqa: F401
 from types import MappingProxyType
 from typing import (
     TYPE_CHECKING,
@@ -39,19 +37,15 @@ from warnings import warn
 import xarray as xr
 from xarray import DataArray, Dataset, DataTree
 
-from eopf import __version__
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
-    EOPF_CATEGORY_ATTR,
     EOPRODUCT_CATEGORY,
     PROCESSING_HISTORY_ATTR,
     PROCESSING_HISTORY_TIME_FIELD,
     PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
-    UNKNOWN_CATEGORY,
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
-from eopf.common.functions_utils import validate_semver
 from eopf.common.types import ZarrFormat
 from eopf.common.yaml_codecs import BloscSpec
 
@@ -60,7 +54,6 @@ from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.logging import EOLogging
 from eopf.product.product_convention_provider import get_product_convention
-from eopf.product.versioning import VersionEntry
 from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 # CPM imports
@@ -302,6 +295,7 @@ class CPMProductAccessor:
     # ======================================================================
 
     def sort_attributes(self) -> None:
+        """Sort root attributes into the canonical CPM order."""
         self._assert_root()
         a = self.tree.attrs
         out: dict[Hashable, Any] = {}
@@ -442,6 +436,7 @@ class CPMProductAccessor:
         ph.setdefault(level, []).append(entry)
 
     def sort_processing_history(self) -> None:
+        """Sort processing history entries by level and timestamp."""
         self._assert_root()
         ph = self.tree.attrs.get(PROCESSING_HISTORY_ATTR, {})
         if not ph:
@@ -489,6 +484,7 @@ class CPMProductAccessor:
     # VALIDATION
     # ======================================================================
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> tuple[bool, list["AnomalyDescriptor"]]:
+        """Validate the current DataTree according to its product kind."""
         self._assert_root()
         if self.product_kind == EOPRODUCT_CATEGORY:
             return get_product_convention().is_valid_product(self.tree, validation_mode=validation_mode)

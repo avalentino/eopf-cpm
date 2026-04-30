@@ -837,8 +837,7 @@ class EODataTreeSafeReader(EOReader):
             # optional eo_obj should not be reported as missing
             if is_optional:
                 return NONE_Array
-            else:
-                raise AccessorRetrieveError(f"{err}") from err
+            raise AccessorRetrieveError(f"{err}") from err
 
         # apply transformers in necessary or return the object as read by the accessor
         return self._apply_transformers(eo_obj_description, eo_obj)
@@ -890,9 +889,9 @@ class EODataTreeSafeReader(EOReader):
             accessor.open(**{**accessor_config, **dynamic_params})
             self._accessors_cache[accessor_key] = accessor
             return accessor, dynamic_params, False
-        else:
-            accessor = self._accessors_cache[accessor_key]
-            return accessor, dynamic_params, True
+
+        accessor = self._accessors_cache[accessor_key]
+        return accessor, dynamic_params, True
 
     def __get_eo_obj_data(
         self,

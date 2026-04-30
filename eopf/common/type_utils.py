@@ -168,7 +168,7 @@ def get_blosc_codec(
 
         return Blosc(cname=cname, clevel=clevel, shuffle=shuffle, blocksize=0 if blocksize is None else blocksize)
 
-    elif zarr_format == 3:
+    if zarr_format == 3:
         if not zarr_v3():
             raise RuntimeError("Lib zarr v3 is not installed while requesting zarr format 3")
         # Ensure blosc2 backend is installed for Zarr v3
@@ -213,8 +213,7 @@ def get_blosc_codec(
             blocksize=0 if blocksize is None else blocksize,
         )
 
-    else:
-        raise ValueError(f"Unsupported zarr_format={zarr_format}")
+    raise ValueError(f"Unsupported zarr_format={zarr_format}")
 
 
 def convert_to_native_python_type(obj: Any) -> Any:

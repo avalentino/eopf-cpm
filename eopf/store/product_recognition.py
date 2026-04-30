@@ -43,6 +43,7 @@ class EOPFAbstractProductRecognitionFactory(ABC):
     Product version recognition abstract factory
     """
 
+    @classmethod
     @abstractmethod
     def get_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         """
@@ -57,6 +58,7 @@ class EOPFAbstractProductRecognitionFactory(ABC):
 
         """
 
+    @classmethod
     @abstractmethod
     def register_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         """ """

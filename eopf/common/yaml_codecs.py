@@ -12,7 +12,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-""" """
+"""
+yaml codec setup for special constructor handling
+"""
 
 from dataclasses import dataclass
 from typing import Any, Mapping
@@ -47,6 +49,18 @@ def compressor_cstr(loader: Any, node: Any) -> BloscSpec:
 
 
 def compressor_repr(dumper: Any, obj: BloscSpec) -> Any:
+    """
+    compressor representer to export to yaml
+
+    Parameters
+    ----------
+    dumper
+    obj
+
+    Returns
+    -------
+
+    """
     mapping = {
         "cname": obj.cname,
         "clevel": obj.clevel,
@@ -70,17 +84,18 @@ def build_blosc_codec(spec: BloscSpec, *, zarr_format: ZarrFormat) -> Any:
     )
 
 
-def replace_blosc_codec(input: Any, *, zarr_format: ZarrFormat) -> Any:
-    if isinstance(input, BloscSpec):
-        return build_blosc_codec(input, zarr_format=zarr_format)
+def replace_blosc_codec(input_element: Any, *, zarr_format: ZarrFormat) -> Any:
+    """Recursively replace serialized Blosc specifications by codec instances."""
+    if isinstance(input_element, BloscSpec):
+        return build_blosc_codec(input_element, zarr_format=zarr_format)
 
-    if isinstance(input, Mapping):
-        return {key: replace_blosc_codec(value, zarr_format=zarr_format) for key, value in input.items()}
+    if isinstance(input_element, Mapping):
+        return {key: replace_blosc_codec(value, zarr_format=zarr_format) for key, value in input_element.items()}
 
-    if isinstance(input, list):
-        return [replace_blosc_codec(item, zarr_format=zarr_format) for item in input]
+    if isinstance(input_element, list):
+        return [replace_blosc_codec(item, zarr_format=zarr_format) for item in input_element]
 
-    if isinstance(input, tuple):
-        return tuple(replace_blosc_codec(item, zarr_format=zarr_format) for item in input)
+    if isinstance(input_element, tuple):
+        return tuple(replace_blosc_codec(item, zarr_format=zarr_format) for item in input_element)
 
-    return input
+    return input_element

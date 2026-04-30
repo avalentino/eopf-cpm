@@ -271,7 +271,6 @@ class DaskContext:
         self._client = None
         self._memory_sampler_contexts = []
         self._cluster = None
-        self._memory_sampler_context = None
 
     @property
     def cluster(self) -> Any:

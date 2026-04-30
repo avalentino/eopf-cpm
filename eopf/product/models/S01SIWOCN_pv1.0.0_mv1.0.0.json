@@ -1892,8 +1892,9 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
-                "stac_discovery/assets/S01SIWOCN_20240926T124332_0035_A319_2A06_06D2D5_VV/href": {},
+                "stac_discovery/assets/S01SIWOCN_20241104T061551_0025_A322_39B6_06E91F_VV/href": {},
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true
@@ -1903,7 +1904,7 @@
         "owi": {
             "product_type": ".*",
             "sub_products": {
-                "S01SIWOCN_20240926T124332_0035_A319_2A06_06D2D5_VV": {
+                "S01SIWOCN_.*_VV": {
                     "product_type": "S01SIWOCN",
                     "variables": {
                         "/measurements/wind_speed": {
@@ -2682,8 +2683,9 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
-                "stac_discovery/assets/S01SIWOCN_20240926T124332_0035_A319_2A06_06D2D5_VV/href": {},
+                "stac_discovery/assets": {"dont_look_under": true},
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true
@@ -2693,7 +2695,7 @@
         "rvl": {
             "product_type": ".*",
             "sub_products": {
-                "S01SIWOCN_20240926T124332_0035_A319_2A06_06D2D5_VV": {
+                "S01SIWOCN_.*_VV": {
                     "product_type": "S01SIWOCN",
                     "variables": {
                         "/measurements/radial_velocity": {
@@ -3765,8 +3767,9 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
-                "stac_discovery/assets/S01SIWOCN_20240926T124332_0035_A319_2A06_06D2D5_VV/href": {},
+                "stac_discovery/assets": {"dont_look_under": true},
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true

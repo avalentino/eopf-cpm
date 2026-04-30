@@ -1053,7 +1053,7 @@
             }
         },
         "/measurements/orphans/oa01_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1122,7 +1122,7 @@
             }
         },
         "/measurements/orphans/oa02_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1191,7 +1191,7 @@
             }
         },
         "/measurements/orphans/oa03_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1260,7 +1260,7 @@
             }
         },
         "/measurements/orphans/oa04_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1329,7 +1329,7 @@
             }
         },
         "/measurements/orphans/oa05_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1398,7 +1398,7 @@
             }
         },
         "/measurements/orphans/oa06_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1467,7 +1467,7 @@
             }
         },
         "/measurements/orphans/oa07_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1536,7 +1536,7 @@
             }
         },
         "/measurements/orphans/oa08_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1605,7 +1605,7 @@
             }
         },
         "/measurements/orphans/oa09_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1674,7 +1674,7 @@
             }
         },
         "/measurements/orphans/oa10_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1743,7 +1743,7 @@
             }
         },
         "/measurements/orphans/oa11_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1812,7 +1812,7 @@
             }
         },
         "/measurements/orphans/oa12_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1881,7 +1881,7 @@
             }
         },
         "/measurements/orphans/oa13_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -1950,7 +1950,7 @@
             }
         },
         "/measurements/orphans/oa14_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2019,7 +2019,7 @@
             }
         },
         "/measurements/orphans/oa15_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2088,7 +2088,7 @@
             }
         },
         "/measurements/orphans/oa16_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2157,7 +2157,7 @@
             }
         },
         "/measurements/orphans/oa17_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2226,7 +2226,7 @@
             }
         },
         "/measurements/orphans/oa18_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2295,7 +2295,7 @@
             }
         },
         "/measurements/orphans/oa19_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2364,7 +2364,7 @@
             }
         },
         "/measurements/orphans/oa20_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2433,7 +2433,7 @@
             }
         },
         "/measurements/orphans/oa21_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -2502,7 +2502,7 @@
             }
         },
         "/measurements/oa01_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2571,7 +2571,7 @@
             }
         },
         "/measurements/oa02_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2640,7 +2640,7 @@
             }
         },
         "/measurements/oa03_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2709,7 +2709,7 @@
             }
         },
         "/measurements/oa04_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2778,7 +2778,7 @@
             }
         },
         "/measurements/oa05_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2847,7 +2847,7 @@
             }
         },
         "/measurements/oa06_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2916,7 +2916,7 @@
             }
         },
         "/measurements/oa07_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -2985,7 +2985,7 @@
             }
         },
         "/measurements/oa08_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3054,7 +3054,7 @@
             }
         },
         "/measurements/oa09_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3123,7 +3123,7 @@
             }
         },
         "/measurements/oa10_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3192,7 +3192,7 @@
             }
         },
         "/measurements/oa11_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3261,7 +3261,7 @@
             }
         },
         "/measurements/oa12_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3330,7 +3330,7 @@
             }
         },
         "/measurements/oa13_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3399,7 +3399,7 @@
             }
         },
         "/measurements/oa14_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3468,7 +3468,7 @@
             }
         },
         "/measurements/oa15_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3537,7 +3537,7 @@
             }
         },
         "/measurements/oa16_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3606,7 +3606,7 @@
             }
         },
         "/measurements/oa17_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3675,7 +3675,7 @@
             }
         },
         "/measurements/oa18_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3744,7 +3744,7 @@
             }
         },
         "/measurements/oa19_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3813,7 +3813,7 @@
             }
         },
         "/measurements/oa20_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3882,7 +3882,7 @@
             }
         },
         "/measurements/oa21_radiance": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -3996,7 +3996,7 @@
             }
         },
         "/quality/orphans/oa01_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4061,7 +4061,7 @@
             }
         },
         "/quality/orphans/oa02_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4126,7 +4126,7 @@
             }
         },
         "/quality/orphans/oa03_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4191,7 +4191,7 @@
             }
         },
         "/quality/orphans/oa04_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4256,7 +4256,7 @@
             }
         },
         "/quality/orphans/oa05_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4321,7 +4321,7 @@
             }
         },
         "/quality/orphans/oa06_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4386,7 +4386,7 @@
             }
         },
         "/quality/orphans/oa07_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4451,7 +4451,7 @@
             }
         },
         "/quality/orphans/oa08_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4516,7 +4516,7 @@
             }
         },
         "/quality/orphans/oa09_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4581,7 +4581,7 @@
             }
         },
         "/quality/orphans/oa10_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4646,7 +4646,7 @@
             }
         },
         "/quality/orphans/oa11_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4711,7 +4711,7 @@
             }
         },
         "/quality/orphans/oa12_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4776,7 +4776,7 @@
             }
         },
         "/quality/orphans/oa13_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4841,7 +4841,7 @@
             }
         },
         "/quality/orphans/oa14_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4906,7 +4906,7 @@
             }
         },
         "/quality/orphans/oa15_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -4971,7 +4971,7 @@
             }
         },
         "/quality/orphans/oa16_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -5036,7 +5036,7 @@
             }
         },
         "/quality/orphans/oa17_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -5101,7 +5101,7 @@
             }
         },
         "/quality/orphans/oa18_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -5166,7 +5166,7 @@
             }
         },
         "/quality/orphans/oa19_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -5231,7 +5231,7 @@
             }
         },
         "/quality/orphans/oa20_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -5296,7 +5296,7 @@
             }
         },
         "/quality/orphans/oa21_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "removed_pixels"
@@ -5406,7 +5406,7 @@
             }
         },
         "/quality/oa01_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5471,7 +5471,7 @@
             }
         },
         "/quality/oa02_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5536,7 +5536,7 @@
             }
         },
         "/quality/oa03_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5601,7 +5601,7 @@
             }
         },
         "/quality/oa04_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5666,7 +5666,7 @@
             }
         },
         "/quality/oa05_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5731,7 +5731,7 @@
             }
         },
         "/quality/oa06_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5796,7 +5796,7 @@
             }
         },
         "/quality/oa07_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5861,7 +5861,7 @@
             }
         },
         "/quality/oa08_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5926,7 +5926,7 @@
             }
         },
         "/quality/oa09_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -5991,7 +5991,7 @@
             }
         },
         "/quality/oa10_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6056,7 +6056,7 @@
             }
         },
         "/quality/oa11_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6121,7 +6121,7 @@
             }
         },
         "/quality/oa12_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6186,7 +6186,7 @@
             }
         },
         "/quality/oa13_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6251,7 +6251,7 @@
             }
         },
         "/quality/oa14_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6316,7 +6316,7 @@
             }
         },
         "/quality/oa15_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6381,7 +6381,7 @@
             }
         },
         "/quality/oa16_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6446,7 +6446,7 @@
             }
         },
         "/quality/oa17_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6511,7 +6511,7 @@
             }
         },
         "/quality/oa18_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6576,7 +6576,7 @@
             }
         },
         "/quality/oa19_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6641,7 +6641,7 @@
             }
         },
         "/quality/oa20_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6706,7 +6706,7 @@
             }
         },
         "/quality/oa21_radiance_unc": {
-            "dtype": "float32",
+            "dtype": "float64",
             "dims": [
                 "rows",
                 "columns"
@@ -6801,16 +6801,15 @@
         "stac_discovery/properties/sat:orbit_state": {},
         "stac_discovery/properties/sat:platform_international_designator": {},
         "stac_discovery/properties/processing:lineage": {},
-        "stac_discovery/properties/processing:facility": {},
         "stac_discovery/properties/processing:level": {},
         "stac_discovery/properties/bands": {},
         "stac_discovery/properties/mission": {},
         "stac_discovery/properties/processing:version": {},
         "stac_discovery/links": {},
-        "stac_discovery/assets/frame_offset/href": {},
-        "stac_discovery/assets/frame_offset/title": {},
-        "stac_discovery/assets/detector_index/href": {},
-        "stac_discovery/assets/detector_index/title": {},
+        "stac_discovery/assets/frame_offset_image/href": {},
+        "stac_discovery/assets/frame_offset_image/title": {},
+        "stac_discovery/assets/detector_index_image/href": {},
+        "stac_discovery/assets/detector_index_image/title": {},
         "stac_discovery/assets/frame_offset_orphans/href": {},
         "stac_discovery/assets/frame_offset_orphans/title": {},
         "stac_discovery/assets/detector_index_orphans/href": {},

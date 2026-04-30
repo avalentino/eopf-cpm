@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.7.0 - Due date: 24/02/2026
+## Release 2.8.0 - Due date: 09/04/2026
 
 ### Description
 
@@ -19,37 +19,28 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 1023 | closed | Add mappings for S03OLCSPC and S03OLCRAC |
-| 1017 | closed | S03MWRL1_ mapping corrections |
-| 1010 | closed | Add working dir option in trigger local cli |
-| 1009 | closed | CPM 2.6.3 kafka import error |
-| 1008 | closed | No traceback with the triggering |
-| 1003 | closed | Incorrect handling of payload path |
-| 1001 | closed | Secrets for object storage in the triggering |
-| 1000 | closed | Unclear MissingConfigurationParameterError in secrets handling |
-| 998 | closed | AnyPath concatenation |
-| 997 | closed | Use of store_params in AuxiliaryDataFile |
-| 995 | closed | sentinel-3-olci-l1-efr: /quality/orphans contains variables with inconsistent dimension names (dim_0/dim_1 vs rows/removed_pixels) |
-| 992 | closed | recursion error for root variable with short name |
-| 979 | closed | Progress bar raises exception 'not 100%' when processor fails |
-| 977 | closed | Remaining issues in the S2 L1C/L2A mapping |
-| 974 | closed | orbit number should refer to the start time of the product |
-| 972 | closed | EOInputSection fails to recognize CADU store type in EOPF 2.6.4 (cadu not recognized, should be one of (zarr, safe)) |
-| 970 | closed | EOConfiguration mapping_folder should not be relative to CPM install if absolute path given |
-| 969 | closed | Activating all breakpoints in the triggering file |
-| 955 | closed | Documentation / status of type conversion in mappings |
-| 946 | closed | Sentinel-3 product conversion: OLCI conditions/meteorology/pressure_level values not copied from SAFE |
-| 939 | closed | Processing history is failing in parsing time info correctly |
-| 929 | closed | Sentinel-3 products missleading geolocation since v.2.6.2 |
-| 876 | closed | Add support for scalling and masking Xarray index Coordinates |
-| 848 | closed | instrument_mode metadata corrections |
-| 796 | closed | CPM needs bokeh library for dask report to be generated |
+| 1052 | closed | correct units in S03SLSFRP |
+| 1056 | closed | rename S03ALTL1A and S03ALTL1R products |
+| 1054 | closed | Update pydantic models |
+| 1044 | closed | Missleading representation of SCL array as float64 in Sentinel-2 Level-2A products |
+| 1036 | closed | Issue with S03 SYN mappings |
+| 1021 | closed | Product types discrepancies between CPM and L0 |
+| 1002 | closed | S03OLCLFR mapping corrections |
+| 993 | closed | S03OLCEFR mapping corrections |
+| 964 | closed | Multiple MR CI conflicting |
+| 948 | closed | Converting an SLSTR SAFE to Zarr |
+| 936 | closed | STAC metadata at product level |
+| 887 | closed | S1 L1 mapping quality, noise group |
+| 861 | closed | Fix raw_data_analysis dictionary |
+| 845 | closed | Re activate integration tests |
+| 816 | closed | Sentinel-1 SLC missing burst geometry polygon |
+| 423 | closed | Replace pytest-lazyfixture in future releases |
 
 
 
 # Future/unreleased milestones
 
-## Milestone 2.7.1 - Due date: Unknown
+## Milestone 3.0.0rc3 - Due date: 2026-04-10
 
 ### Description
 
@@ -60,36 +51,49 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 980 | opened | L0 very long conversion time |
-| 948 | opened | Converting an SLSTR SAFE orbit to Zarr |
-| 894 | opened | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
-| 851 | opened | Fields not found in the provided new .zarr L0 format |
-| 845 | opened | Re activate integration tests |
-| 816 | opened | Sentinel-1 SLC missing burst geometry polygon |
-| 815 | opened | Additional guidance required for accessing test data |
-
-
-
-## Milestone 3.0.0rc2 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
+| 1053 | opened | Modify and simplify mappings for CPM V3.0 |
+| 1029 | opened | Make possible to use dask multithread/process/synchronous scheduler and not distributed in triggering |
+| 1028 | opened | Error not obvious when missing a mandatory input or adf |
+| 1027 | opened | move Distributed/Dask out of the main target |
+| 1026 | opened | update mapping for altimetry products |
+| 1018 | opened | S03ALTL1R mapping corrections |
 | 982 | opened | Separate secrets from EOConfiguration |
-| 966 | opened | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
-| 962 | opened | NetCDF 1.7.3 and beyond compatiblity issue |
-| 942 | opened | Refactor stores |
 | 924 | opened | Converting product with eopf convert outputs invalid NRT FRP products |
 | 828 | opened | Test obstore instead of s3fs |
-| 614 | opened | Zarr V3 switch |
+| 823 | opened | Huge amount of warnings in tests |
+| 803 | opened | possible merge of OLCI mapping models |
 | 252 | opened | Refactor netcdfaccessor |
-| 973 | closed | Deactivate delayed computing in Zarr if target folder is not worker reachable |
+| 1045 | closed | Payload dask_context section fails: "can not match type "dict" to any type of "dask_context" union" |
+| 1040 | closed | EOPF does not allow asset STAC metadata |
+| 1034 | closed | Missing configuration parameters in triggering is not obvious |
+| 1030 | closed | Unable to open Sentinel-1 GRD using `EODataTreeSafeStore` |
+| 966 | closed | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
+| 962 | closed | NetCDF 1.7.3 and beyond compatiblity issue |
+| 867 | closed | Refactor click command |
+
+
+
+## Milestone 2.8.1 - Due date: Unknown
+
+### Description
+
+
+2.8.0 Corrections and Sentinel 1/2 L0 corrections
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 1041 | opened | S1 SAFE to Zarr Conversion Error: "ValueError: At least one manifest must be provided" |
+| 1038 | opened | Add the task table ICD to the documentation |
+| 1035 | opened | Issue with S02 RAW mappings |
+| 980 | opened | L0 very long conversion time |
+| 919 | opened | Checklist for DPR processor Integration |
+| 894 | opened | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
+| 880 | opened | Check and correct the products using the Pydantic models |
+| 851 | opened | Fields not found in the provided new .zarr L0 format |
+| 815 | opened | Additional guidance required for accessing test data |
+
 
 # Past releases
 

@@ -139,7 +139,7 @@
             }
         },
         "/conditions/mask/l2a_classification/r60m/scl": {
-            "dtype": "int64",
+            "dtype": "uint8",
             "dims": [
                 "y",
                 "x"
@@ -154,38 +154,6 @@
                     "dont_look_under": false
                 },
                 "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
                     "required": false,
                     "dont_look_under": false
                 },

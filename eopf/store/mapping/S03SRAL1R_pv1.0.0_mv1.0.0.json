@@ -1,9 +1,9 @@
 {
-    "product_type": "S03ALTL1R",
+    "product_type": "S03SRAL1R",
     "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
-        "filename_pattern": "S3._SR_1_LAN_RD.*SEN3|S03ALTL1R.*"
+        "filename_pattern": "S3._SR_1_LAN_RD.*SEN3|S03SRAL1R.*"
     },
     "chunk_sizes": {
         "time_l1a": 8192,
@@ -7409,10 +7409,10 @@
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/altimetry/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/view/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
-            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/product/v1.0.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
@@ -7430,7 +7430,7 @@
             "constellation": "Text(sentinel-3)",
             "altm:instrument_type": "Text(sar)",
             "altm:instrument_mode": "Text(sar)",
-            "product:type": "Text(S03ALTL1R)",
+            "product:type": "Text(S03SRAL1R)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",

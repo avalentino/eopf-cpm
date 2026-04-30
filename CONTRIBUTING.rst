@@ -178,9 +178,10 @@ CPM test data is managed as ``@pytest.fixture``.
 
 An environment variable ``TEST_DATA_FOLDER`` is used to retrieve them, or in ``/<project-folder>/data`` by default.
 
-Currently, external test data concern legacy products (S3, S2, S1, etc ...).
-These data are available in zip archive in the public buckets
-s3://dpr-common/cpm-test-data/unit-test-data/ and in s3://dpr-common/cpm-test-data/integration-test-data/
+Currently, external test data concern legacy products (S1, S2, S3, etc ...).
+These data are available in zip archive in the public bucket
+s3://dpr-common/cpm-test-data/unit-test-data/ and in s3://dpr-common/cpm-test-data/integration-test-data/.
+In order to get the access keys for this public bucket, please open an issue ticket in https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues
 
 The user can setup an output folder, to write data, by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
 If it is not set, a temporary folder is used.
@@ -189,13 +190,13 @@ If it is not set, a temporary folder is used.
 unit test data
 --------------
 
-unit test data are kept in a private s3 bucket.
+Unit test data are kept in a private s3 bucket.
 
 However a public copy is available in this public bucket:
-dpr-common (URL : https://dpr-common.s3.sbg.io.cloud.ovh.net/cpm/unit_test_data/)
+dpr-common (URL : https://dpr-common.s3.sbg.io.cloud.ovh.net/cpm-test-data/unit-test-data/)
 Region: sbg
 
-You can then synchronize this s3 folder to a local folder that you will set as TEST_DATA_FOLDER env variables.
+You can then synchronize this s3 folder to a local folder that you should set as TEST_DATA_FOLDER env variables.
 
 
 .. note::
@@ -206,10 +207,10 @@ s3 test cases
 ---------------
 
 Some tests marked as `real_s3` necessitate additional environment variables to be executed.
-They use as input the same unit_test_data as other tests but they target the s3 directly.
+They use as input the same unit test data folder as other tests but they target the s3 directly.
 
-You will also need an output temporary bucket. We have our own dpr-cpm-output on our side but we can't make it public
-so you have to provide it yourself
+You also need an output temporary bucket. CPM team has its own dpr-cpm-output but it cannot be public
+so you have to provide it yourself.
 
 .. code-block:: bash
 
@@ -226,7 +227,7 @@ so you have to provide it yourself
     export S3_OUTPUT_TEST_DATA_FOLDER=s3://dpr-cpm-output
 
 
-Also some processor necessitate the AWS version of keys for both input and output:
+Also some processors necessitate the AWS version of keys for both input and output:
 
 .. code-block:: bash
 

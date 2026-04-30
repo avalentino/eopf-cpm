@@ -5,7 +5,7 @@
     "sub_products": {},
     "sub_containers": {
         "osw": {
-            "product_type": ".*",
+            "product_type": "S01SEWOCN",
             "sub_products": {
                 "S01SEWOCN_20240926T132021_0030_A319_95AA_06D2D7_HH": {
                     "product_type": "S01SEWOCN",
@@ -1891,9 +1891,10 @@
             },
             "sub_containers": {},
             "attrs": {
-                "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
                 "stac_discovery/assets/S01SEWOCN_20240926T132021_0030_A319_95AA_06D2D7_HH/href": {},
+                "other_metadata/eopf_category": {},
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true
@@ -1901,7 +1902,7 @@
             }
         },
         "owi": {
-            "product_type": ".*",
+            "product_type": "S01SEWOCN",
             "sub_products": {
                 "S01SEWOCN_20240926T132021_0030_A319_95AA_06D2D7_HH": {
                     "product_type": "S01SEWOCN",
@@ -2593,6 +2594,7 @@
                         "stac_discovery/geometry/type": {},
                         "stac_discovery/geometry/coordinates": {},
                         "stac_discovery/bbox": {},
+                        "stac_discovery/properties/product:type": {},
                         "stac_discovery/properties/datetime": {},
                         "stac_discovery/properties/start_datetime": {},
                         "stac_discovery/properties/end_datetime": {},
@@ -2600,7 +2602,6 @@
                         "stac_discovery/properties/platform": {},
                         "stac_discovery/properties/instruments": {},
                         "stac_discovery/properties/constellation": {},
-                        "stac_discovery/properties/product:type": {},
                         "stac_discovery/properties/product:timeliness_category": {},
                         "stac_discovery/properties/product:timeliness": {},
                         "stac_discovery/properties/processing:lineage": {},
@@ -2682,6 +2683,7 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
                 "stac_discovery/assets/S01SEWOCN_20240926T132021_0030_A319_95AA_06D2D7_HH/href": {},
                 "stac_discovery/properties/processing:software": {
@@ -2691,7 +2693,7 @@
             }
         },
         "rvl": {
-            "product_type": ".*",
+            "product_type": "S01SEWOCN",
             "sub_products": {
                 "S01SEWOCN_20240926T132021_0030_A319_95AA_06D2D7_HH": {
                     "product_type": "S01SEWOCN",
@@ -3667,6 +3669,7 @@
                         "stac_discovery/geometry/type": {},
                         "stac_discovery/geometry/coordinates": {},
                         "stac_discovery/bbox": {},
+                        "stac_discovery/properties/product:type": {},
                         "stac_discovery/properties/datetime": {},
                         "stac_discovery/properties/start_datetime": {},
                         "stac_discovery/properties/end_datetime": {},
@@ -3674,7 +3677,6 @@
                         "stac_discovery/properties/platform": {},
                         "stac_discovery/properties/instruments": {},
                         "stac_discovery/properties/constellation": {},
-                        "stac_discovery/properties/product:type": {},
                         "stac_discovery/properties/product:timeliness_category": {},
                         "stac_discovery/properties/product:timeliness": {},
                         "stac_discovery/properties/processing:lineage": {},
@@ -3765,6 +3767,7 @@
             "sub_containers": {},
             "attrs": {
                 "other_metadata/eopf_category": {},
+                "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
                 "stac_discovery/assets/S01SEWOCN_20240926T132021_0030_A319_95AA_06D2D7_HH/href": {},
                 "stac_discovery/properties/processing:software": {
@@ -3782,6 +3785,7 @@
         "stac_discovery/geometry/type": {},
         "stac_discovery/geometry/coordinates": {},
         "stac_discovery/bbox": {},
+        "stac_discovery/properties/product:type": {},
         "stac_discovery/properties/datetime": {},
         "stac_discovery/properties/start_datetime": {},
         "stac_discovery/properties/end_datetime": {},
@@ -3789,7 +3793,6 @@
         "stac_discovery/properties/platform": {},
         "stac_discovery/properties/instruments": {},
         "stac_discovery/properties/constellation": {},
-        "stac_discovery/properties/product:type": {},
         "stac_discovery/properties/product:timeliness_category": {},
         "stac_discovery/properties/product:timeliness": {},
         "stac_discovery/properties/processing:lineage": {},

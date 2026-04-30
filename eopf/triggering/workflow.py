@@ -1312,7 +1312,7 @@ class EOProcessorWorkFlow:
             eoqc_processor.check(eo_data)
         # Effectively write it down
         self._logger.info(f"Writing : {eo_data} to {product_path}")
-        writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, **writer_params)
+        writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, engine=engine, **writer_params)
         if _is_dask_delayed(writer_result):
             writer_future = _compute_dask_collection(writer_result)
             job: Job = DaskWriteJob(futures=writer_future)

@@ -256,7 +256,7 @@ xml formatters
 )
 def test_xml_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, result: Any):
     name, formatter, subpath = EOFormatterFactory().get_formatter(string)
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "common", "MTD_TL.xml"))
     print(name)
     print(formatter)
     print(subpath)
@@ -264,7 +264,7 @@ def test_xml_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, result: Any)
         xpath_results = xml_utils.get_xpath_results(
             root,
             subpath,
-            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")),
+            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "common", "MTD_TL.xml")),
         )
         print(formatter.format(xpath_results))
         assert formatter.format(xpath_results) == result
@@ -367,7 +367,7 @@ def test_xml_datetime_formatter(xml_string: bytes, formatter_path: str, result: 
 )
 def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, result: Any):
     name, formatter, subpath = EOFormatterFactory().get_formatter(string)
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_OL_1_xfdumanifest.xml"))
+    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_OL_1_xfdumanifest.xml"))
     print(name)
     print(formatter)
     print(subpath)
@@ -376,7 +376,7 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, r
             root,
             subpath,
             namespaces=xml_utils.get_namespaces(
-                os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_OL_1_xfdumanifest.xml"),
+                os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_OL_1_xfdumanifest.xml"),
             ),
         )
         print(xpath_results)
@@ -384,7 +384,7 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, r
             formatter.format(
                 (
                     xpath_results,
-                    xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_OL_1_xfdumanifest.xml")),
+                    xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_OL_1_xfdumanifest.xml")),
                     "S3A_OL_0_EFR____20200101T100749_20200101T"
                     "100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
                     "S3A_OL_0_EFR____20200101T100749_202"
@@ -398,7 +398,7 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, r
                     (
                         xpath_results,
                         xml_utils.get_namespaces(
-                            os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_OL_1_xfdumanifest.xml"),
+                            os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_OL_1_xfdumanifest.xml"),
                         ),
                         "S3A_OL_0_EFR____20200101T100749_20200"
                         "101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
@@ -413,7 +413,7 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER_UNIT, string: str, r
 
 @pytest.mark.unit
 def test_to_pos_list(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_OL_1_xfdumanifest.xml"))
+    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_OL_1_xfdumanifest.xml"))
     formatter = ToPosList()
     array = formatter.format(
         xml_utils.get_xpath_results(
@@ -421,7 +421,7 @@ def test_to_pos_list(EMBEDED_TEST_DATA_FOLDER_UNIT):
             "metadataSection/metadataObject[@ID='measurementFrameSet']"
             "/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList",
             namespaces=xml_utils.get_namespaces(
-                os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "S3_OL_1_xfdumanifest.xml"),
+                os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "formatting", "S3_OL_1_xfdumanifest.xml"),
             ),
         ),
     )

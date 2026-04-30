@@ -124,6 +124,7 @@ class EOLogging:
 
     _instance: Optional["EOLogging"] = None
     _initialized: bool = False
+    _password_filter = PasswordFilter()
 
     def __init__(self) -> None:
         """Initializes by registering logger configurations in the ``cfg_dir``
@@ -181,7 +182,7 @@ class EOLogging:
     @staticmethod
     def setup_basic_config(
         level: Optional[int] = None,
-        format: Optional[str] = None,
+        log_format: Optional[str] = None,
         file: Optional[str] = None,
     ) -> None:
         """
@@ -191,7 +192,7 @@ class EOLogging:
         Parameters
         ----------
         level
-        format
+        log_format
         file
 
         Returns
@@ -199,10 +200,10 @@ class EOLogging:
 
         """
 
-        if format is None:
+        if log_format is None:
             format_str = EOLogging.DEFAULT_LOG_FORMAT
         else:
-            format_str = format
+            format_str = log_format
         # override the logging level from the cfg file
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
@@ -269,6 +270,7 @@ class EOLogging:
             raise LoggingConfigurationDirDoesNotExist("The logging configuration directory must exist")
         self.enable_default_conf()
         self.register_cfg_dir(self.default_cfg_dir, True)
+        self.default_conf_loaded = True
 
     def get_default_cfg_dir(self) -> Path:
         """
@@ -435,6 +437,8 @@ class EOLogging:
         """
 
         # if not init try to init with defaults
+        conf = EOConfiguration()
+
         if not self.default_conf_loaded and self.register_default_conf:
             self.set_default_cfg_dir(url=None)
         # if the requested logger is defined in the config file it will be returned else a new one will be created with
@@ -443,11 +447,11 @@ class EOLogging:
         # override the logging level from the cfg file
         if level is not None:
             logger.setLevel(level=level)
-        elif EOConfiguration().has_value("logging__level"):
-            level_str: str = str(EOConfiguration().logging__level).upper()
+        elif conf.has_value("logging__level"):
+            level_str: str = str(conf.logging__level).upper()
             logger.setLevel(level_str)
-        if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
-            logger.addFilter(PasswordFilter())
+        if conf.logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
+            logger.addFilter(self._password_filter)
         return logger
 
     @staticmethod

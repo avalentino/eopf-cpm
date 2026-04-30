@@ -41,6 +41,7 @@ from eopf.exceptions.errors import (
     MappingRegistrationError,
     MissingArgumentError,
 )
+import eopf.store.mapping_factory as mapping_factory_module
 from eopf.store.mapping_factory import MAPPING_FILE_PATTERN, EOPFMappingFactory
 
 
@@ -107,6 +108,31 @@ def test_init_dir_mappings(versioned_mappings_dir: Path) -> None:
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
     mf_maps = {item.path for item in mf._mapping_set}
     assert expected_maps == mf_maps
+
+
+@pytest.mark.unit
+def test_init_dir_mappings_uses_cache(versioned_mappings_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test repeated factory creation reuses registered mappings and loaded contents."""
+    EOPFMappingFactory.clear_cache()
+    load_count = 0
+    original_load_json_file = mapping_factory_module.load_json_file
+
+    def count_load_json_file(path: Path) -> dict:
+        nonlocal load_count
+        load_count += 1
+        return original_load_json_file(path)
+
+    monkeypatch.setattr(mapping_factory_module, "load_json_file", count_load_json_file)
+    try:
+        EOPFMappingFactory(mapping_path=versioned_mappings_dir)
+        first_load_count = load_count
+
+        EOPFMappingFactory(mapping_path=versioned_mappings_dir)
+
+        assert first_load_count == len(list(versioned_mappings_dir.glob(MAPPING_FILE_PATTERN)))
+        assert load_count == first_load_count
+    finally:
+        EOPFMappingFactory.clear_cache()
 
 
 @pytest.mark.unit
@@ -331,7 +357,7 @@ def test_get_mapping_applies_normalization_rules_when_pattern_file_does_not_cont
     versioned_mappings_dir: Path,
     normalization_product_without_old_token: Path,
 ) -> None:
-    """Normalization rules must replace text in mapping content when the searched file does not contain the source token."""
+    """Normalization rules must replace text when the searched file does not contain the source token."""
     mf = EOPFMappingFactory(mapping_path=versioned_mappings_dir)
 
     mapping = mf.get_mapping(

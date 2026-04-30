@@ -21,8 +21,8 @@ from functools import cache
 from importlib.util import find_spec
 from pathlib import Path
 
-import pytest
 import numpy as np
+import pytest
 import xarray as xr
 import yaml
 from xarray import DataTree
@@ -745,7 +745,7 @@ def dask_context_threads(
     ClusterType, DaskContext, _ = _dask_context_api()
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
-        cluster_config={"processes": True, "n_workers": 1, "threads_per_worker": 2},
+        cluster_config={"processes": True, "n_workers": 1, "threads_per_worker": 4},
     ) as ctx:
         print(f"DASK Context : {ctx}")
         _print_dask_client_cluster_info(ctx.client)

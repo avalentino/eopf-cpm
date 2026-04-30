@@ -21,9 +21,10 @@ mapping factory pattern for EOSafeStore conversion
 
 import os
 import re
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, Optional, TypeAlias, TypeVar, Union
+from typing import Any, Callable, ClassVar, Iterable, Optional, TypeAlias, TypeVar, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import (
@@ -53,6 +54,8 @@ NORMALIZATION_RULES_KEY = "normalization_rules"
 MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
 MappingContentType: TypeAlias = dict[str, Any]
+MappingFileSignature: TypeAlias = tuple[Path, int, int]
+MappingRegistrySignature: TypeAlias = tuple[MappingFileSignature, ...]
 
 EOConfiguration().register_requested_parameter(
     name="mapping__default_folder",
@@ -95,6 +98,15 @@ class EOPFMappingFactory:
     """
     Class allowing the matching of legacy products with mappings
     """
+
+    _registry_cache: ClassVar[dict[Path, tuple[MappingRegistrySignature, frozenset[MapDescription]]]] = {}
+    _mapping_content_cache: ClassVar[dict[Path, tuple[tuple[int, int], MappingContentType]]] = {}
+
+    @classmethod
+    def clear_cache(cls) -> None:
+        """Clear cached mapping registrations and loaded mapping contents."""
+        cls._registry_cache.clear()
+        cls._mapping_content_cache.clear()
 
     def __init__(self, mapping_path: Optional[Union[Path, str]] = "default") -> None:
         """
@@ -245,8 +257,19 @@ class EOPFMappingFactory:
                     f"match the required mapping pattern: {MAPPING_FILE_PATTERN}",
                 )
 
+            cache_key = mapping_dir.resolve()
+            registry_signature = self._build_registry_signature(map_paths)
+            cached = self._registry_cache.get(cache_key)
+            if cached is not None and cached[0] == registry_signature:
+                self._mapping_set.update(cached[1])
+                return
+
+            previous_mapping_set = set(self._mapping_set)
             for map_path in map_paths:
                 self._register_file(map_path)
+
+            registered_mappings = frozenset(self._mapping_set - previous_mapping_set)
+            self._registry_cache[cache_key] = (registry_signature, registered_mappings)
         except Exception as err:
             raise MappingRegistrationError(f"{err}") from err
 
@@ -268,33 +291,58 @@ class EOPFMappingFactory:
         if not map_path.is_file():
             raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
         try:
-            json_data = load_json_file(map_path)
-            if MAPPING_RECOGNITION_SECTION not in json_data:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; does not have the mandatory recognition section",
-                )
-            file_name_pattern_present = FILENAME_RECO in json_data[MAPPING_RECOGNITION_SECTION]
-            recognition_function_present = FUNCTION_RECO in json_data[MAPPING_RECOGNITION_SECTION]
-            if not file_name_pattern_present and not recognition_function_present:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; doest not have any product recognition method specified",
-                )
-
-            if PRODUCT_TYPE_FLAG not in json_data:
-                raise MappingDefinitionError(
-                    f"Map at: {str(map_path)}; doest not have any product_type defined",
-                )
-
-            map_description = MapDescription(
-                path=map_path,
-                product_type=json_data[PRODUCT_TYPE_FLAG],
-                processing_version=json_data[PROCESSING_VERSION_FLAG],
-                mapping_version=json_data[MAPPING_VERSION_FLAG],
-            )
+            map_description = self._build_map_description(map_path)
             self._logger.debug(f"Registered mapping: {map_description}")
             self._mapping_set.add(map_description)
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
+
+    @classmethod
+    def _build_registry_signature(cls, map_paths: list[Path]) -> MappingRegistrySignature:
+        """Return a stable signature for mapping files registered from a folder."""
+        return tuple(cls._build_file_signature(map_path) for map_path in sorted(map_paths))
+
+    @staticmethod
+    def _build_file_signature(map_path: Path) -> MappingFileSignature:
+        stat_result = map_path.stat()
+        return (map_path.resolve(), stat_result.st_mtime_ns, stat_result.st_size)
+
+    @classmethod
+    def _build_map_description(cls, map_path: Path) -> MapDescription:
+        json_data = cls._load_mapping_content(map_path)
+        if MAPPING_RECOGNITION_SECTION not in json_data:
+            raise MappingDefinitionError(
+                f"Map at: {str(map_path)}; does not have the mandatory recognition section",
+            )
+        file_name_pattern_present = FILENAME_RECO in json_data[MAPPING_RECOGNITION_SECTION]
+        recognition_function_present = FUNCTION_RECO in json_data[MAPPING_RECOGNITION_SECTION]
+        if not file_name_pattern_present and not recognition_function_present:
+            raise MappingDefinitionError(
+                f"Map at: {str(map_path)}; doest not have any product recognition method specified",
+            )
+
+        if PRODUCT_TYPE_FLAG not in json_data:
+            raise MappingDefinitionError(
+                f"Map at: {str(map_path)}; doest not have any product_type defined",
+            )
+
+        return MapDescription(
+            path=map_path,
+            product_type=json_data[PRODUCT_TYPE_FLAG],
+            processing_version=json_data[PROCESSING_VERSION_FLAG],
+            mapping_version=json_data[MAPPING_VERSION_FLAG],
+        )
+
+    @classmethod
+    def _load_mapping_content(cls, map_path: Path) -> MappingContentType:
+        cache_key = map_path.resolve()
+        stat_result = map_path.stat()
+        file_signature = (stat_result.st_mtime_ns, stat_result.st_size)
+        cached = cls._mapping_content_cache.get(cache_key)
+        if cached is None or cached[0] != file_signature:
+            cls._mapping_content_cache[cache_key] = (file_signature, load_json_file(map_path))
+            cached = cls._mapping_content_cache[cache_key]
+        return deepcopy(cached[1])
 
     def _apply_normalization_rules(
         self,
@@ -383,11 +431,13 @@ class EOPFMappingFactory:
         for replace in replace_rules:
             src = replace["from"]
             dst = replace["to"]
+            text_pattern = condition["text_pattern"]
+            file_search = condition["file_search"]
             mapping_content = replace_text_in_json(mapping_content, src, dst)
             self._logger.debug(
                 f"Normalization applied: replacing '{src}' with '{dst}' "
-                f"because pattern '{condition['text_pattern']}' was not found in files "
-                f"matching '{condition['file_search']}'",
+                f"because pattern {text_pattern!r} was not found in files "
+                f"matching {file_search!r}",
             )
         return mapping_content
 
@@ -460,7 +510,8 @@ class EOPFMappingFactory:
 
         self._logger.debug(
             f"Found {selected_mapping.path} for product {normalized_product_path}"
-            f" with processing_version={selected_mapping.processing_version} and mapping_version={selected_mapping.mapping_version}",
+            f" with processing_version={selected_mapping.processing_version}"
+            f" and mapping_version={selected_mapping.mapping_version}",
         )
 
         normalized_mapping_content = self._apply_normalization_rules(mapping_content, normalized_product_path)
@@ -575,7 +626,8 @@ class EOPFMappingFactory:
 
         self._logger.debug(
             f"Found {selected_mapping.path} for product {normalized_product_path}"
-            f" with processing_version={selected_mapping.processing_version} and mapping_version={selected_mapping.mapping_version}",
+            f" with processing_version={selected_mapping.processing_version}"
+            f" and mapping_version={selected_mapping.mapping_version}",
         )
 
         if normalized_product_path is not None:
@@ -591,7 +643,7 @@ class EOPFMappingFactory:
     ) -> list[tuple[MapDescription, MappingContentType]]:
         """Load all mapping candidates matching a product type."""
         return [
-            (mapping_description, load_json_file(mapping_description.path))
+            (mapping_description, self._load_mapping_content(mapping_description.path))
             for mapping_description in self._mapping_set
             if mapping_description.product_type == product_type
         ]
@@ -599,7 +651,8 @@ class EOPFMappingFactory:
     def _load_all_candidates(self) -> list[tuple[MapDescription, MappingContentType]]:
         """Load all registered mapping candidates."""
         return [
-            (mapping_description, load_json_file(mapping_description.path)) for mapping_description in self._mapping_set
+            (mapping_description, self._load_mapping_content(mapping_description.path))
+            for mapping_description in self._mapping_set
         ]
 
     def _filter_compatible_candidates(

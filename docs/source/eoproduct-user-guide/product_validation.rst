@@ -299,7 +299,7 @@ content and the filename-based discovery remain aligned.
 
 These json models can be created by either using the cli command line:
 
-.. code-block:: bash
+.. code-block:: text
 
     eopf model create <product_path>
 

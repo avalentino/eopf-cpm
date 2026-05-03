@@ -151,7 +151,7 @@ io:
           client_kwargs:
             endpoint_url: <url>
             region_name: <region>
-    # Minimal input, engine will be deduced from the path, filename as default type
+    # Minimal input, engine will be deduced from the path, file as default type
     - id: mininal
       path: minimal.zarr
   # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
@@ -163,8 +163,8 @@ io:
   output_products:
     - id: output_l1a_internal
       path: internal_l1a.zarr
-      # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
-      type: filename
+      # Type can be file or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
+      type: file
       # The store type to use, mandatory for folder output
       engine: cpm_zarr
       # Any access parameters
@@ -194,7 +194,7 @@ io:
         # in the variables attributes
         encoding: { }
         mode: "w"
-    # minimal output that can be provided: engine is deduced from extension, assuming filename and default writer options
+    # minimal output that can be provided: engine is deduced from extension, assuming file and default writer options
     - id: output_minimal
       path: "./finals/minimal.zarr"
 # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager

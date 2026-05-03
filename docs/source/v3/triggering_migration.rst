@@ -18,6 +18,28 @@ If you look at the example provided in eopf/triggering/example you can see that:
 - no more opening mode in output definition: you can pass the "mode" parameter directly in writer_params
 - zarr is written eagerly, if you want it lazily you have to set compute=False in the writer_params
 - report_path in eoqc is renamed report_folder
+- ``type: filename`` in input and output product declarations is renamed to ``type: file``.
+  Omitted ``type`` values also default to ``file``.
+
+  Before:
+
+  .. code-block:: yaml
+
+     io:
+       output_products:
+         - id: output
+           path: output.zarr
+           type: filename
+
+  After:
+
+  .. code-block:: yaml
+
+     io:
+       output_products:
+         - id: output
+           path: output.zarr
+           type: file
 
 Internally
 -----------

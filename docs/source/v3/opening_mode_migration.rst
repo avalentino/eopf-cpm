@@ -111,10 +111,10 @@ Example configuration:
    output_products:
      - id: output
        path: output.zarr
-       # Type can be "filename" or "folder".
+       # Type can be "file" or "folder".
        # In case of "folder", the product name depends on the
        # triggering__use_default_filename EOConfiguration option.
-       type: filename
+       type: file
        # Opening mode must be a standard Python mode string.
        # Supported values depend on the underlying store.
        opening_mode: "w"

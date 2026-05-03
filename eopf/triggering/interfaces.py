@@ -30,7 +30,7 @@ from eopf.common.functions_utils import AllowedMultiplicity
 
 
 class PathType(enum.Enum):
-    Filename = "filename"
+    File = "file"
     Folder = "folder"
     Regex = "regex"
 

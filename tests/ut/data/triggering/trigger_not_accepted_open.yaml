@@ -74,7 +74,7 @@ io:
   output_products:
     - id: output
       path: output.zarr
-      type: filename
+      type: file
       engine: safe
       reader_params: { }
       opening_mode: "w"

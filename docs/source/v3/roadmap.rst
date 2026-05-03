@@ -213,8 +213,65 @@ stable final release.
 Current Milestone
 ~~~~~~~~~~~~~~~~~
 
-**3.0.0rc2** delivers a major milestone with operational read/write
-support for **Zarr V3**.
+**3.0.0rc3** includes:
+
+Features
+^^^^^^^^
+
+- Implement product versioning and mapping versioning (#981)
+- Make the Product Interface interchangeable (#1063)
+- Support multiple Dask schedulers in triggering: multithreaded,
+  multiprocessing, synchronous, and distributed (#1029)
+- Improve error reporting for missing mandatory inputs or ADFs (#1028)
+- Move Dask/Distributed out of the main target to make it optional (#1027)
+- Add option to forward worker logs from Dask (#1012)
+- Add Dask MemorySampler and resource profiler in triggering (#989)
+- Refactor CLI commands based on click (#867)
+- Add experimental support for obstore as an alternative to s3fs (#828)
+- Introduce NetCDF EOProduct format definition (#471)
+- Refactor NetCDF accessor implementation (#252)
+
+Fixes
+^^^^^
+
+- Fix CPM V3 issue where output writer engine was ignored (#1081)
+- Raise exception when environment variables in payload are not resolved (#1057)
+- Fix typing issue in payload ``dask_context`` section, where ``dict`` did
+  not match the expected union type (#1045)
+- Fix incompatibility with EOPF STAC metadata constraints (#1040)
+- Improve error clarity when configuration parameters are missing in
+  triggering (#1034)
+- Fix inability to open Sentinel-1 GRD products using
+  ``EODataTreeSafeStore`` (#1030)
+
+Improvements
+^^^^^^^^^^^^
+
+- Improve handling and validation of triggering inputs and configuration
+- Enhance modularity by decoupling product model and processing logic
+- Improve logging and observability of distributed executions
+- General refactoring of NetCDF and product handling components
+
+Documentation
+^^^^^^^^^^^^^
+
+- Update images and documentation for CPM V3 (#1048)
+- Improve documentation for NetCDF EOProduct format (#471)
+
+Dependencies & Compatibility
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Replace ``lxml-stubs`` with ``types-lxml`` (#1077)
+- Address compatibility issues with NumPy 2.4.0 and HDF kerchunk (#966)
+- Address compatibility issues with NetCDF >= 1.7.3 (#962)
+
+Breaking / Notable Changes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Dask is no longer part of the core dependency and must be installed
+  explicitly for distributed features
+- Product interface is now pluggable, impacting integration points
+- Changes in NetCDF handling and EOProduct structure may require adaptation
 
 --------------
 

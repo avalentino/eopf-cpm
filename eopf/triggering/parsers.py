@@ -25,8 +25,7 @@ from __future__ import annotations
 import importlib
 import logging
 from collections.abc import Iterator
-from contextlib import AbstractContextManager
-from contextlib import contextmanager, nullcontext
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar, Union
@@ -182,7 +181,7 @@ class EOOutputRaw:
     engine: str | None = None
     writer_params: dict[str, Any] = field(default_factory=dict)
     reopen_params: dict[str, Any] | None = None
-    type: str = "filename"
+    type: str = "file"
     apply_eoqc: bool = False
 
 
@@ -194,7 +193,7 @@ class EOInputRaw:
     path: str
     engine: str | None = None
     reader_params: dict[str, Any] = field(default_factory=dict)
-    type: str = "filename"
+    type: str = "file"
     regex: str | None = None
     multiplicity: AllowedMultiplicity | int | None = None
 
@@ -388,7 +387,7 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     path_type = PathType(raw.type)
     if raw.engine is not None:
         writer_cls = EOWriterRegistry.get_by_name(raw.engine)
-        if path_type is PathType.Filename:
+        if path_type is PathType.File:
             if not writer_cls.guess_can_write(raw.path):
                 raise TriggeringConfigurationError(f"Engine {raw.engine} is not able to write {raw.path}")
     elif path_type in (PathType.Regex, PathType.Folder):
@@ -430,7 +429,7 @@ def build_input_product(raw: EOInputRaw) -> EOInputProductParserResult:
         If the store type is invalid.
     """
     path_type = PathType(raw.type)
-    if path_type == PathType.Filename:
+    if path_type == PathType.File:
         assert_reader_available(raw.path, raw.engine)
     else:
         assert_reader_available(None, raw.engine)

@@ -44,6 +44,61 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 ### Description
 
+CPM 3.0.0rc3 continues the V3 migration by consolidating the DataTree-based
+product model, improving triggering flexibility, and preparing the product
+interface for versioned mappings and pluggable implementations.
+
+#### Features
+
+- Implement product versioning and mapping versioning (#981)
+- Make the Product Interface interchangeable (#1063)
+- Support multiple Dask schedulers in triggering: multithreaded,
+  multiprocessing, synchronous, and distributed (#1029)
+- Improve error reporting for missing mandatory inputs or ADFs (#1028)
+- Move Dask/Distributed out of the main target to make it optional (#1027)
+- Add option to forward worker logs from Dask (#1012)
+- Add Dask MemorySampler and resource profiler in triggering (#989)
+- Refactor CLI commands based on click (#867)
+- Add experimental support for obstore as an alternative to s3fs (#828)
+- Introduce NetCDF EOProduct format definition (#471)
+- Refactor NetCDF accessor implementation (#252)
+
+#### Fixes
+
+- Fix CPM V3 issue where output writer engine was ignored (#1081)
+- Raise exception when environment variables in payload are not resolved (#1057)
+- Fix typing issue in payload `dask_context` section, where `dict` did not
+  match the expected union type (#1045)
+- Fix incompatibility with EOPF STAC metadata constraints (#1040)
+- Improve error clarity when configuration parameters are missing in triggering
+  (#1034)
+- Fix inability to open Sentinel-1 GRD products using `EODataTreeSafeStore`
+  (#1030)
+
+#### Improvements
+
+- Improve handling and validation of triggering inputs and configuration
+- Enhance modularity by decoupling product model and processing logic
+- Improve logging and observability of distributed executions
+- General refactoring of NetCDF and product handling components
+
+#### Documentation
+
+- Update images and documentation for CPM V3 (#1048)
+- Improve documentation for NetCDF EOProduct format (#471)
+
+#### Dependencies and compatibility
+
+- Replace `lxml-stubs` with `types-lxml` (#1077)
+- Address compatibility issues with NumPy 2.4.0 and HDF kerchunk (#966)
+- Address compatibility issues with NetCDF >= 1.7.3 (#962)
+
+#### Breaking / notable changes
+
+- Dask is no longer part of the core dependency and must be installed
+  explicitly for distributed features
+- Product interface is now pluggable, impacting integration points
+- Changes in NetCDF handling and EOProduct structure may require adaptation
 
 
 ### Issues
@@ -51,25 +106,27 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 1053 | opened | Modify and simplify mappings for CPM V3.0 |
-| 1029 | opened | Make possible to use dask multithread/process/synchronous scheduler and not distributed in triggering |
-| 1028 | opened | Error not obvious when missing a mandatory input or adf |
-| 1027 | opened | move Distributed/Dask out of the main target |
-| 1026 | opened | update mapping for altimetry products |
-| 1018 | opened | S03ALTL1R mapping corrections |
-| 982 | opened | Separate secrets from EOConfiguration |
-| 924 | opened | Converting product with eopf convert outputs invalid NRT FRP products |
-| 828 | opened | Test obstore instead of s3fs |
-| 823 | opened | Huge amount of warnings in tests |
-| 803 | opened | possible merge of OLCI mapping models |
-| 252 | opened | Refactor netcdfaccessor |
+| 1081 | closed | Fix CPM V3 issue where output writer engine was ignored |
+| 1077 | closed | Replace lxml-stubs with types-lxml |
+| 1063 | closed | Make the Product Interface interchangeable |
+| 1057 | closed | Raise exception when environment variables in payload are not resolved |
+| 1048 | closed | Update images and documentation for CPM V3 |
 | 1045 | closed | Payload dask_context section fails: "can not match type "dict" to any type of "dask_context" union" |
 | 1040 | closed | EOPF does not allow asset STAC metadata |
 | 1034 | closed | Missing configuration parameters in triggering is not obvious |
 | 1030 | closed | Unable to open Sentinel-1 GRD using `EODataTreeSafeStore` |
+| 1029 | closed | Make possible to use dask multithread/process/synchronous scheduler and not distributed in triggering |
+| 1028 | closed | Error not obvious when missing a mandatory input or adf |
+| 1027 | closed | move Distributed/Dask out of the main target |
+| 1012 | closed | Add option to forward worker logs from Dask |
+| 989 | closed | Add Dask MemorySampler and resource profiler in triggering |
+| 981 | closed | Implement product versioning and mapping versioning |
 | 966 | closed | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
 | 962 | closed | NetCDF 1.7.3 and beyond compatiblity issue |
 | 867 | closed | Refactor click command |
+| 828 | closed | Test obstore instead of s3fs |
+| 471 | closed | Introduce NetCDF EOProduct format definition and improve documentation |
+| 252 | closed | Refactor netcdfaccessor |
 
 
 

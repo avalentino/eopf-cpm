@@ -43,7 +43,7 @@ io:
   output_products:
     - id: output
       path: output.zarr
-      type: filename
+      type: file
       engine: cpm_zarr
       writer_params:
         mode: "w"

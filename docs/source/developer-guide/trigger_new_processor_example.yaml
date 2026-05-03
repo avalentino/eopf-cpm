@@ -54,8 +54,8 @@ I/O:
   output_products:
     - id: output
       path: $EOPF_ROOT/docs/build/new_processor_output.zarr # EDIT THIS PATH
-      # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
-      type: filename
+      # Type can be file or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
+      type: file
       # Any access parameters
       writer_params: { }
     - id: outputs

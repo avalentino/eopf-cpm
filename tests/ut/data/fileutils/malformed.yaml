@@ -58,7 +58,7 @@ I/O:
   output_products:
   - id: output
     path: output.zarr
-    type: filename
+    type: file
     store_type: zarr
     store_params: {}
   - id: outputs

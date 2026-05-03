@@ -27,6 +27,7 @@ from urllib.parse import urlparse
 
 from jsonschema import ValidationError
 from jsonschema.validators import validator_for
+from referencing import Registry, Resource
 from xarray import DataTree
 
 from eopf.common import file_utils
@@ -64,6 +65,9 @@ STAC_ITEM_SCHEMA = "stac_item_schema_v1.1.0.json"
 STAC_VERSION = "1.1.0"
 MANDATORY_STAC_EXTENSIONS = ["eopf-stac-extension"]
 KEYWORD_TO_EXTENSION = {"eopf": "eopf-stac-extension", "proj": "projection", "sci": "scientific", "altm": "altimetry"}
+STAC_SCHEMA_BASE_URI = "https://schemas.stacspec.org/v1.1.0/item-spec/json-schema/"
+GEOJSON_SCHEMA_BASE_URI = "https://geojson.org/schema/"
+PROJJSON_SCHEMA_BASE_URI = "https://proj.org/schemas/"
 
 
 def check_stac_validity(
@@ -262,7 +266,7 @@ def validate_against_jsonschema_file(
     try:
         validator_cls = validator_for(ext)
         validator_cls.check_schema(ext)
-        validator = validator_cls(ext)
+        validator = validator_cls(ext, registry=_jsonschema_registry(extension_file_to_validate))
         validator.validate(attrs_dict)
     except ValidationError as e:
         append_to_anomalies(
@@ -271,3 +275,29 @@ def validate_against_jsonschema_file(
             f"Error validating STAC metadata with extension {extension_file_to_validate}: {e}",
             logger,
         )
+
+
+def _jsonschema_registry(schema_file: Path) -> Registry:
+    """
+    Resolve bundled STAC schemas without relying on remote schema retrieval.
+    """
+    schema_folder = schema_file.parent
+    stac_folder = schema_folder if schema_folder.name != "extensions" else schema_folder.parent
+    schema_paths = {STAC_SCHEMA_BASE_URI + path.name: path for path in stac_folder.glob("*.json") if path.is_file()}
+    schema_paths.update(
+        {
+            GEOJSON_SCHEMA_BASE_URI + path.name: path
+            for path in (stac_folder / "geojson").glob("*.json")
+            if path.is_file()
+        },
+    )
+    schema_paths.update(
+        {
+            PROJJSON_SCHEMA_BASE_URI + path.name.replace("-", "/"): path
+            for path in (stac_folder / "projjson").glob("*.json")
+            if path.is_file()
+        },
+    )
+    return Registry().with_resources(
+        (uri, Resource.from_contents(file_utils.load_json_file(path))) for uri, path in schema_paths.items()
+    )

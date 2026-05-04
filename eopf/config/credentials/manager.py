@@ -10,37 +10,89 @@ SUB_DICT_SEPARATOR = "__"
 
 
 class CredentialStore(metaclass=Singleton):
-    provider: Optional[CredentialsProvider]
+    """
+    Centralised credential store aggregating multiple CredentialsProvider instances.
+
+    The CredentialStore maintains an ordered list of credential providers and
+    queries them sequentially to resolve secrets or retrieve secret mappings.
+    """
+
+    providers: list[CredentialsProvider] = []
 
     def __init__(self, provider: Optional[CredentialsProvider] = None) -> None:
-        if self.__class__.is_instantiated():
-            if provider is not None:
-                self.add_provider(provider)
-            return
+        """
+        Initialise the credential store.
 
-        self.provider = None
-        if provider is not None:
-            self.add_provider(provider)
+        Optionally registers an initial credential provider.
+
+        Args:
+            provider: Optional initial CredentialsProvider to register.
+        """
+        self.providers = []
+        if provider:
+            self.providers.append(provider)
 
     def add_provider(self, provider: CredentialsProvider) -> None:
-        if self.provider is None:
-            self.provider = provider
-        else:
-            self.provider = self.provider.with_provider(provider)
+        """
+        Register a new credential provider.
+
+        Providers are queried in the order they are added.
+
+        Args:
+            provider: CredentialsProvider instance to add.
+        """
+        if provider:
+            self.providers.append(provider)
 
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
-        if self.provider is None:
+        """
+        Retrieve secrets from the first provider able to resolve them.
+
+        Iterates over registered providers and returns the first non-empty
+        secrets mapping returned.
+
+        Args:
+            secret_name: Optional name of the secret to load. If None,
+                provider-defined default behaviour is used.
+
+        Returns:
+            A dictionary containing resolved secrets.
+
+        Raises:
+            InvalidConfigurationError: If no provider is able to resolve
+            the requested secret.
+        """
+
+        if self.providers is None:
             return {}
-        secrets = self.provider.secrets(secret_name)
+        secrets = None
+        for provider in self.providers:
+            secrets = provider.secrets(secret_name)
+            if secrets:
+                break
         if secrets:
             return secrets
         else:
             raise InvalidConfigurationError(f"Error loading secret file {secret_name}")
 
     def resolve_secret(self, path: str) -> Optional[str]:
-        if self.provider is None:
+        """
+        Resolve a single secret value from a secret path.
+
+        Providers are queried sequentially, and the first non-None value
+        returned is used.
+
+        Args:
+            path: Secret path or key to resolve.
+
+        Returns:
+            The resolved secret value, or None if no provider can resolve it.
+        """
+        if self.providers is None:
             return None
-        return self.provider.resolve_secret(path)
+        for provider in self.providers:
+            return provider.resolve_secret(path)
+        return None
 
     def __getattr__(self, item: str) -> Any:
         try:

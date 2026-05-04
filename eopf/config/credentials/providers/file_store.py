@@ -29,7 +29,6 @@ class FileStore(CredentialsProvider):
         if self.path.exists():
             self._load(path)
 
-    # ancien nom load_secret_file
     def _load(self, secret_file: str | Path) -> None:
         """
         Parse a secret JSON file and add these params to the SECRETS__ group or params
@@ -68,12 +67,10 @@ class FileStore(CredentialsProvider):
 
         If not found for the name will throw an exception
 
-
         """
         if secret_name:
             if secret_name not in self._secrets:
                 return None
-
             return self._secrets[secret_name]
         return self._secrets
 

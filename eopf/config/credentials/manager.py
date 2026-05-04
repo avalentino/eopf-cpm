@@ -1,8 +1,5 @@
 from eopf.config.credentials.providers.base import CredentialsProvider
-from eopf.config.credentials.providers.chained import (
-    ChainedCredentialsProvider,
-)
-
+from eopf.common.types import Singleton
 from typing import Any, Literal, Optional, Sequence
 from eopf.exceptions.errors import (
     InvalidConfigurationError,
@@ -12,42 +9,24 @@ from eopf.exceptions.errors import (
 SUB_DICT_SEPARATOR = "__"
 
 
-class CredentialStore:
-    _instance: Optional["CredentialStore"] = None
-    _initialized: bool = False
+class CredentialStore(metaclass=Singleton):
     provider: Optional[CredentialsProvider]
 
-    def __new__(cls, provider: Optional[CredentialsProvider] = None) -> "CredentialStore":
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-        return cls._instance
-
     def __init__(self, provider: Optional[CredentialsProvider] = None) -> None:
-        if self.__class__._initialized:
+        if self.__class__.is_instantiated():
             if provider is not None:
-                self.set_provider(provider)
+                self.add_provider(provider)
             return
 
         self.provider = None
         if provider is not None:
-            self.set_provider(provider)
-
-        self.__class__._initialized = True
+            self.add_provider(provider)
 
     def add_provider(self, provider: CredentialsProvider) -> None:
         if self.provider is None:
-            self.provider = ChainedCredentialsProvider([provider])
-            return
-
-        if isinstance(self.provider, ChainedCredentialsProvider):
-            self.provider.add_provider(provider)
-            return
-
-        # provider is transformed multiple provider
-        self.provider = ChainedCredentialsProvider([self.provider, provider])
-
-    def set_provider(self, provider: CredentialsProvider) -> None:
-        self.provider = provider
+            self.provider = provider
+        else:
+            self.provider = self.provider.with_provider(provider)
 
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
         if self.provider is None:
@@ -86,20 +65,6 @@ class CredentialStore:
             ) from e
         return result
 
-    def __delitem__(self, key: str) -> None:
-        keys = CredentialStore.to_internal_naming_convention(key).split(".")
-        result = self._config_internal
-        for i, k in enumerate(keys):
-            if i == len(keys) - 1:
-                result.pop(k)
-            else:
-                result = result[k]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        key = CredentialStore.to_internal_naming_convention(key)
-        keys = key.split(".")
-        CredentialStore.__assign(keys, value, self._config_internal)
-
     @staticmethod
     def __assign(
         keys: Sequence[str],
@@ -128,8 +93,3 @@ class CredentialStore:
 
         """
         return name.replace("-", "_").replace(SUB_DICT_SEPARATOR, ".")
-
-    @classmethod
-    def reset(cls) -> None:
-        cls._instance = None
-        cls._initialized = False

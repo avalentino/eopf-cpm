@@ -323,7 +323,7 @@ class EORunner(ABC):
         payload = resolve_env_vars(payload)
         # Clear loaded configuration not to pollute the env
         EOConfiguration().clear_loaded_configurations()
-        CredentialStore().reset()
+        CredentialStore.clear()
         config, general_config, secret_files = self._load_eo_configuration(payload)
 
         # basic config ?

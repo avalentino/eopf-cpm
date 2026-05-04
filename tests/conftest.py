@@ -128,6 +128,13 @@ def s3_config_real() -> dict[str, Any]:
         },
     }
 
+@pytest.fixture(autouse=True)
+def reset_credential_store_s3():
+    try:
+        CredentialStore.clear()
+        yield
+    finally:
+        CredentialStore.clear()
 
 @pytest.fixture
 def obstore_s3_config_real() -> dict[str, Any]:

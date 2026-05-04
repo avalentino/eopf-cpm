@@ -32,11 +32,15 @@ class ChainedCredentialsProvider(CredentialsProvider):
     Later providers override earlier ones.
     """
 
-    def __init__(self, providers: Optional[Iterable[CredentialsProvider]] = None) -> None:
-        self._providers: list[CredentialsProvider] = list(providers or [])
+    def __init__(self, providers: Iterable[CredentialsProvider]):
+        self._providers = list(providers)
 
     def add_provider(self, provider: CredentialsProvider) -> None:
         self._providers.append(provider)
+
+    def with_provider(self, provider: CredentialsProvider) -> CredentialsProvider:
+        self.add_provider(provider)
+        return self
 
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
         """

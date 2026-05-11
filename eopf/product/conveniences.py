@@ -30,18 +30,43 @@ from eopf.common.functions_utils import compute_dict_crc
 from eopf.exceptions import InvalidProductError
 
 
+def enforce_eoproduct_rules(dtree: DataTree) -> DataTree:
+    """Ensure the mandatory EOProduct top-level nodes exist.
+
+    Parameters
+    ----------
+    dtree : DataTree
+        DataTree instance to normalize.
+
+    Returns
+    -------
+    DataTree
+        The same instance, updated in place.
+    """
+    if "measurements" not in dtree.children:
+        dtree["measurements"] = DataTree(name="measurements")
+    return dtree
+
+
 def init_datatree(
     product_name: str,
+    *,
+    enforce_eoproduct_rules: bool = True,
     **kwargs: Any,
 ) -> "DataTree":
-    """Convenience function to create a valid EOProduct base.
+    """Convenience function to create an EOProduct root.
 
     Parameters
     ----------
     product_name: str
         name of the product to create
+    enforce_eoproduct_rules: bool
+        If ``True`` (default), ensure the mandatory EOProduct structure
+        exists. At the moment this means creating the ``measurements``
+        node when missing. Set to ``False`` to get a bare declared
+        product root.
     **kwargs: any
-        Any valid named arguments for EOProduct
+        Any valid named arguments for :class:`xarray.DataTree`
 
     Returns
     -------
@@ -53,11 +78,15 @@ def init_datatree(
     eopf.product.EOProduct
     eopf.product.EOProduct.is_valid
     """
-    dt = DataTree(name=product_name)
+    attrs = kwargs.pop("attrs", None)
+    dt = DataTree(name=product_name, **kwargs)
+    if attrs is not None:
+        dt.attrs.update(attrs)
     dt.cpm.declare_as_product()
-    dt.cpm.product_type = None  # will be set later
     # ensure stac_discovery exists
     dt.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
+    if enforce_eoproduct_rules:
+        globals()["enforce_eoproduct_rules"](dtree=dt)
     return dt
 
 
@@ -73,7 +102,7 @@ FilenameProperties = namedtuple(
 )
 
 
-def get_product_id(
+def get_product_id_stac_based(
     product_type: str,
     attributes_dict: dict[Hashable, Any],
     mission_specific: Optional[str] = None,

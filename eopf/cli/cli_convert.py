@@ -23,9 +23,9 @@ cli implementation for conversion tool
 
 import click
 
-from eopf import EOConfiguration, __version__, convert
+from eopf import EOConfiguration, __version__
 from eopf.logging import EOLogging
-from eopf.store.convert import NamingStrategy
+from eopf.store.convert import NamingStrategy, convert
 
 
 @click.command(
@@ -47,7 +47,7 @@ from eopf.store.convert import NamingStrategy
 @click.option(
     "--mapping-folder",
     type=click.Path(),
-    help="Alternative mapping folder.",
+    help="Alternative mapping folder. If relative, relative to the current working directory.",
 )
 @click.option(
     "--naming-strategy",
@@ -73,7 +73,7 @@ def convert_cli(
     logger.info(f"Target engine: {target_engine}")
 
     if mapping_folder is not None:
-        EOConfiguration()["mapping__folder"] = mapping_folder
+        EOConfiguration()["mapping__default_folder"] = mapping_folder
 
     try:
         resolved_naming_strategy = NamingStrategy(naming_strategy.upper()) if naming_strategy else NamingStrategy.GIVEN

@@ -21,16 +21,18 @@ Utilities for processor implementation
 """
 
 import ast
-from typing import Any, Dict, Hashable, List, Optional, Tuple
+from collections.abc import Hashable
+from typing import Any, Dict, List, Optional, Tuple
 
 import dask.array as da
 import numpy as np
 import xarray as xr
 from xarray import DataTree
 
-from eopf.computing import DataType, MappingAuxiliary, MappingDataType, eopf_breakpoint_decorator
+from eopf.computing import DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
-from eopf.product.datatree_cpm_extension import CPMProductAccessor  # noqa: F401
+from eopf.computing.breakpoint import eopf_breakpoint_decorator
+from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
@@ -200,7 +202,8 @@ class EOConstantUnit(EOProcessingUnit):
         variable_path: str,
         shape: Tuple[int, ...],
     ) -> MappingDataType:
-        for key, tree in inputs.items():
+        """Add a constant DataArray at the given variable path in each input tree."""
+        for tree in inputs.values():
             if not isinstance(tree, DataTree):
                 raise TypeError("Only DataTree allowed on this ProcessingUnit")
 

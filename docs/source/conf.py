@@ -18,11 +18,14 @@
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 import sys
+import socket
 from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
+from eopf.common.functions_utils import semver_key
 from eopf.config import EOConfiguration
+from eopf.product.versioning import load_versioning_table
 
 test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "ut" / "data").absolute()
 
@@ -33,6 +36,64 @@ conf.register_requested_parameter(
     "qualitycontrol_folder",
     str(test_data_folder / "qualitycontrol"),
 )
+
+
+def _generate_pfsd_versioning_table() -> None:
+    generated_dir = Path(__file__).parent / "_generated"
+    generated_dir.mkdir(exist_ok=True)
+    output_path = generated_dir / "pfsd_versioning_table.rst"
+
+    rows: list[tuple[str, str, str, str, str, str]] = []
+    versioning_table = load_versioning_table()
+    for product_type in sorted(versioning_table):
+        entries = sorted(
+            versioning_table[product_type],
+            key=lambda entry: semver_key(entry.processing_version),
+        )
+        for entry in entries:
+            rows.append(
+                (
+                    product_type,
+                    entry.processing_version,
+                    entry.eopf_cpm_version,
+                    entry.common_pfsd_version,
+                    entry.specific_pfsd_version,
+                    entry.mapping_version or "-",
+                ),
+            )
+
+    def _escape_rst_cell(value: str) -> str:
+        return value.replace("\\", "\\\\").replace("_", "\\_")
+
+    lines = [
+        ".. list-table:: Versioning Table",
+        "   :widths: 12 10 10 10 10 10",
+        "   :header-rows: 1",
+        "",
+        "   * - Product type",
+        "     - Processing version",
+        "     - EOPF CPM version",
+        "     - Common PFSD version",
+        "     - Specific PFSD version",
+        "     - Mapping model version",
+    ]
+
+    for row in rows:
+        lines.extend(
+            [
+                f"   * - {_escape_rst_cell(row[0])}",
+                f"     - {_escape_rst_cell(row[1])}",
+                f"     - {_escape_rst_cell(row[2])}",
+                f"     - {_escape_rst_cell(row[3])}",
+                f"     - {_escape_rst_cell(row[4])}",
+                f"     - {_escape_rst_cell(row[5])}",
+            ],
+        )
+
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+_generate_pfsd_versioning_table()
 
 # -- Path setup --------------------------------------------------------------
 # If extensions (or modules to document with autodoc) are in another directory,
@@ -68,6 +129,7 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinx.ext.autodoc",
     "sphinxcontrib.spelling",
+    "sphinxcontrib.mermaid",
     "sphinxcontrib.plantuml",
     "jupyter_sphinx",
     "nbsphinx",
@@ -78,6 +140,34 @@ extensions += [
     "sphinx_togglebutton",
     "sphinx_inline_tabs",
 ]
+
+
+def _socket_creation_allowed() -> bool:
+    """Return whether this environment can start a local Jupyter kernel."""
+    try:
+        sock = socket.socket()
+    except OSError:
+        return False
+    sock.close()
+    return True
+
+
+def _dns_resolution_allowed(hostname: str) -> bool:
+    try:
+        socket.getaddrinfo(hostname, 443)
+    except OSError:
+        return False
+    return True
+
+
+if not _socket_creation_allowed():
+    from jupyter_sphinx.execute import ExecuteJupyterCells
+
+    def _skip_jupyter_cell_execution(self: ExecuteJupyterCells) -> None:
+        return None
+
+    ExecuteJupyterCells.apply = _skip_jupyter_cell_execution
+
 highlight_language = "bash"
 pygments_style = "friendly"
 
@@ -189,6 +279,10 @@ intersphinx_mapping = {
     "zarr": ("https://zarr.readthedocs.io/en/stable/", None),
 }
 
+if not _dns_resolution_allowed("docs.python.org"):
+    intersphinx_mapping = {}
+    html_theme_options.pop("switcher", None)
+
 autodoc_typehints = "description"
 
 apidoc_module_dir = "../../eopf"
@@ -199,6 +293,7 @@ apidoc_separate_modules = False
 
 autodoc_default_options = {
     "ignore-module-all": True,
+    "no-index": True,
     "undoc-members": False,
 }
 

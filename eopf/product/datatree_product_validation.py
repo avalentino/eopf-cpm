@@ -19,112 +19,41 @@ EOProduct validation implementation
 
 """
 
-import os
 import re
 from logging import Logger
 from pathlib import Path
-from typing import Any, Callable, Dict, Hashable, List, Optional
+from typing import Any, Dict, Hashable, List, Optional, cast
 
-import dask.array as da
 import numpy as np
 import xarray
 from pydantic import BaseModel, field_validator
 from xarray import DataArray, DataTree
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOConfiguration
 from eopf.common.constants import (
-    ADD_OFFSET,
-    COORDINATES,
-    DIMENSIONS,
-    DIMENSIONS_NAME,
-    DTYPE,
-    EOPF_CPM_PATH,
-    EOV_IS_MASKED,
-    EOV_IS_SCALED,
-    FILL_VALUE,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    FLAG_VALUES,
-    LONG_NAME,
     PROCESSING_HISTORY_ATTR,
-    SCALE_FACTOR,
-    SHORT_NAME,
-    STANDARD_NAME,
-    TARGET_DTYPE,
-    UNITS,
-    VALID_MAX,
-    VALID_MIN,
-    XARRAY_FILL_VALUE,
-    ZARR_EOV_ATTRS,
 )
 from eopf.common.file_utils import load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
+from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
+from eopf.product.product_convention_provider import get_product_convention
+from eopf.common.type_utils import dask_array_module
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
-    ValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
-    check_stac_validity,
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
-
-EOConfiguration().register_requested_parameter(
-    name="model__folder",
-    default_value=os.path.join(EOPF_CPM_PATH, "product", "models"),
-    param_is_optional=True,
-    description="path to the folder where pydantic models are stored",
-)
+from eopf.product.model_factory import EOPFModelFactory
+from eopf.product.structure_convention_protocol import ProductStructureConventionProtocol
 
 EOConfiguration().register_requested_parameter(
     name="model__alt_folder",
     param_is_optional=True,
     description="Alternative path to the folder where pydantic models are stored",
 )
-
-# Definition of mandatory and optional elements
-MANDATORY_GROUPS = ("measurements",)
-OPTIONAL_GROUPS = ("quality", "conditions")
-
-MANDATORY_VARIABLE_ATTRS = ("long_name", "short_name", "dtype")
-OPTIONAL_VARIABLE_ATTRS = (
-    "units",
-    "standard_name",
-    "flag_masks",
-    "flag_values",
-    "flag_meanings",
-    "scale_factor",
-    "add_offset",
-    "valid_min",
-    "valid_max",
-    "fill_value",
-    "coordinates",
-    "dimensions",
-    VALID_MIN,
-    VALID_MAX,
-    FILL_VALUE,
-    ADD_OFFSET,
-    SCALE_FACTOR,
-    DTYPE,
-    LONG_NAME,
-    STANDARD_NAME,
-    SHORT_NAME,
-    COORDINATES,
-    UNITS,
-    FLAG_VALUES,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    DIMENSIONS,
-    DIMENSIONS_NAME,
-    XARRAY_FILL_VALUE,
-    TARGET_DTYPE,
-    EOV_IS_SCALED,
-    EOV_IS_MASKED,
-    ZARR_EOV_ATTRS,
-)
-
 
 # ------------------------------------ EOPRODUCT validation rules ------------------------------------
 
@@ -166,45 +95,6 @@ OPTIONAL_VARIABLE_ATTRS = (
 # * Other metadata:
 # 	- Generic validation: No particular restrictions
 #   - Template validation: other metadata should respect the template
-
-
-def is_valid_product(
-    product: DataTree,
-    validation_mode: Optional[ValidationMode] = None,
-) -> tuple[bool, List[AnomalyDescriptor]]:
-    """
-    Returns a boolean indicating the validity of the product
-    And the list of anomalies
-
-    Parameters
-    ----------
-        product (DataTree): input DataTree
-        validation_mode (str): selected validation mode: possible values:
-            - STRUCTURE : only verify structure
-            - STAC : STAC attr validation
-            - MODEL : validate against pydantic model
-    Returns
-    -------
-        Boolean indicating whether a product is valid
-        List of anomalies, empty if none found
-    """
-    logger = EOLogging().get_logger("eopf.product.validation")
-    validation_mode = validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
-
-    anomalies: List[AnomalyDescriptor] = []
-    checks_to_do: dict[ValidationMode, List[Callable[[Any, List[AnomalyDescriptor], Logger], None]]] = {
-        ValidationMode.STRUCTURE: [check_eoproduct_validity],
-        ValidationMode.STAC: [check_stac_validity],
-        ValidationMode.MODEL: [check_product_model_validity],
-        ValidationMode.NONE: [],
-    }
-
-    # try:
-    for m in ValidationMode:
-        if m in validation_mode:
-            for check in checks_to_do[m]:
-                check(product, anomalies, logger)
-    return len(anomalies) == 0, anomalies
 
 
 ############################################
@@ -267,9 +157,11 @@ def check_eoproduct_groups(
 
     """
     # Top-level group names in the DataTree
+    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
     present_groups = set(product.children.keys())
     # -- 1. Check mandatory groups are present --
-    missing = [g for g in MANDATORY_GROUPS if g not in present_groups]
+    mandatory_groups = product_convention.get_mandatory_groups()
+    missing = [g for g in mandatory_groups if g not in present_groups]
     if missing:
         append_to_anomalies(
             out_anomalies,
@@ -279,14 +171,15 @@ def check_eoproduct_groups(
         )
     # -- 2. Check OPTIONAL groups correctness --
     # optional groups appearing in the product
-    optionals_present = present_groups - set(MANDATORY_GROUPS)
+    optionals_present = present_groups - set(mandatory_groups)
     # groups that are NOT in the allowed optional list
-    invalid_optionals = [g for g in optionals_present if g not in OPTIONAL_GROUPS]
+    optional_groups = product_convention.get_optional_groups()
+    invalid_optionals = [g for g in optionals_present if g not in optional_groups]
     if invalid_optionals:
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {OPTIONAL_GROUPS}",
+            f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {optional_groups}",
             logger,
         )
 
@@ -398,9 +291,11 @@ def check_variable_attributes(
 
     """
     # Check variable attributes
+    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
     attr_list = list(variable.attrs.keys())
     # Check the mandatory and optional variable attributes
-    for mandat_attr in MANDATORY_VARIABLE_ATTRS:
+    mandatory_variable_attrs = product_convention.get_mandatory_variable_atts()
+    for mandat_attr in mandatory_variable_attrs:
         if mandat_attr not in attr_list:
             append_to_anomalies(
                 out_anomalies,
@@ -409,13 +304,14 @@ def check_variable_attributes(
                 logger,
             )
     # This needs to be simplified
-    for attr in [opt_attr for opt_attr in attr_list if opt_attr not in MANDATORY_VARIABLE_ATTRS]:
-        if attr not in OPTIONAL_VARIABLE_ATTRS:
+    optional_variable_attrs = product_convention.get_optional_variable_attrs()
+    for attr in [opt_attr for opt_attr in attr_list if opt_attr not in mandatory_variable_attrs]:
+        if attr not in optional_variable_attrs:
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
                 f"""{variable.name}/{attr} not in optional variable attributes list:"""
-                f"""{list(OPTIONAL_VARIABLE_ATTRS)}""",
+                f"""{list(optional_variable_attrs)}""",
                 logger,
             )
     # Check if standard_name has unknown value
@@ -436,16 +332,17 @@ def check_coherent_dimension_product(
     """
     Perform a full traversal of a DataTree and validate global dimension coherence.
 
-    Rules enforced:
-    ---------------
+    Rules enforced
+    --------------
     1. No variable may reuse the same dimension name twice.
        Example: dims=("x", "x") → anomaly.
 
     2. If two variables share the same dimension *name*, then that dimension
        must have consistent:
-         - length
-         - presence of coordinates (either all have coords or none)
-         - coordinate values (must be identical)
+
+       - length
+       - presence of coordinates (either all have coords or none)
+       - coordinate values (must be identical)
 
     3. If the product intentionally mixes resolutions, different dimension *names*
        must be used (e.g. x_10m, x_20m). Length mismatches are treated as anomalies.
@@ -619,21 +516,131 @@ class EOVariableModel(BaseModel):
     required: bool = True
 
     @field_validator("dtype", mode="before")
+    @classmethod
     def normalize_dtype(cls, v: Any) -> Optional[str]:
         return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v) if v is not None else None
 
 
 class EOProductModel(BaseModel):
     """
-    DataTree pydantic model for validation the EOProduct constraints
+    Pydantic model describing constraints for an EOProduct ``DataTree``.
+
+    Notes
+    -----
+    This model is used in different validation contexts:
+
+    - final published product validation
+    - intermediate/internal product validation
+    - nested product validation inside containers
+
+    The model therefore remains flexible:
+
+    - ``product_type=None`` means no type constraint
+    - ``product_version=None`` means no version constraint
+    - ``model_version`` is metadata about the validation model itself and is
+      not compared against the validated product
+
+    Matching semantics depend on the validation context:
+
+
     """
 
-    product_type_regex: str = ".*"
+    product_type: str | None = None
+    processing_version: str | None = None
+    model_version: str | None = None
+
     variables: Optional[Dict[str, "EOVariableModel"]] = None
     attrs: Optional[Dict[str, "AttributeModel"]] = None
-    # Will retain a jsonschema
     attrs_schema: Optional[Dict[str, Any]] = None
     required: bool = True
+
+    @field_validator("product_type")
+    @classmethod
+    def _validate_product_type(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+
+        value = value.strip()
+        if not value:
+            raise ValueError("product_type cannot be empty")
+
+        return value
+
+    @field_validator("processing_version", "model_version")
+    @classmethod
+    def _validate_semver(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        validate_semver(value)
+        return value
+
+
+def validate_product_against_installed_model(
+    product: DataTree,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+    Validate a product against its resolved installed model.
+
+    The model is resolved from the configured model repository using the
+    product ``product_type`` and ``product_version`` metadata, then loaded
+    and applied to the input container.
+
+
+    Parameters
+    ----------
+    product
+        Input EOProduct Datatree to validate.
+    out_anomalies
+        Output anomaly list.
+    logger
+        Logger used to emit diagnostics.
+
+    Returns
+    -------
+    None
+        Detected issues are appended to ``out_anomalies``.
+    """
+
+    if product.cpm.product_type is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No product type found in product {product.name}",
+            logger,
+        )
+        return
+
+    if product.cpm.processing_version is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"No processing_version found in product '{product.name}' for product_type={product.cpm.product_type}",
+            logger,
+        )
+        return
+
+    try:
+        model_factory = EOPFModelFactory()
+        model_local = model_factory.get_model_path(
+            product_type=product.cpm.product_type,
+            processing_version=product.cpm.processing_version,
+        )
+    except Exception as exc:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            str(exc),
+            logger,
+        )
+        return
+
+    if logger is not None:
+        logger.debug(f"Found model file: {model_local}")
+    data = load_json_file(model_local)
+    loaded = EOProductModel(**data)
+    validate_product_against_model(product, loaded, "EXACT", out_anomalies, logger)
 
 
 def validate_product_against_model(
@@ -644,40 +651,103 @@ def validate_product_against_model(
     logger: Optional[Logger],
 ) -> None:
     """
-    Validate a product against its pydantic model
+    Validate a product against an :class:`EOProductModel`.
+
+    This function verifies that the input product matches the metadata,
+    variables and attribute constraints defined by the supplied model.
+
+
+
+    Additional checks
+    -----------------
+    After metadata checks, the function validates:
+
+    - declared variables
+    - required variables
+    - attributes against JSON schema rules
+    - attributes against explicit attribute model definitions
 
     Parameters
     ----------
-    product
-    model
-    mode
-    out_anomalies
-    logger
+    product : DataTree
+        Product to validate.
+
+    model : EOProductModel
+        Validation model describing expected structure and metadata.
+
+    mode : ModelValidationMode
+        Validation strictness / anomaly handling mode.
+
+    out_anomalies : list[AnomalyDescriptor]
+        Output list populated with detected anomalies.
+
+    logger : Logger | None
+        Optional logger used to emit validation diagnostics.
+
 
     Returns
     -------
-
+    None
+        Detected issues are appended to ``out_anomalies``.
     """
-    if model.product_type_regex != ".*":
-        if product.cpm.product_type is None:
-            append_to_anomalies(
-                out_anomalies,
-                "MODEL",
-                "Input product type is None",
-                logger,
-            )
-        elif not re.fullmatch(model.product_type_regex, product.cpm.product_type):
-            append_to_anomalies(
-                out_anomalies,
-                "MODEL",
-                f"Wrong product type detected on product {product.cpm.product_type} "
-                f"doesn't match {model.product_type_regex} on product {product.name}",
-                logger,
-            )
+    _validate_product_type(product, model, out_anomalies, logger)
+    _validate_product_version(product, model, out_anomalies, logger)
     var_list: list[str] = validate_product_variables_against_model(product, model, mode, out_anomalies, logger)
     validate_required_variables_against_model(product, var_list, model, mode, out_anomalies, logger)
     validate_attrs_against_jsonschema(product, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_against_model(product, model.attrs, mode, out_anomalies, logger)
+
+
+def _validate_product_type(
+    product: DataTree,
+    model: EOProductModel,
+    out_anomalies: list["AnomalyDescriptor"],
+    logger: Optional[Logger],
+) -> None:
+    if model.product_type is None:
+        return
+
+    if product.cpm.product_type is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            "Input product type is None",
+            logger,
+        )
+        return
+
+    if re.fullmatch(model.product_type, product.cpm.product_type) is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"Wrong product type detected on product {product.cpm.product_type} "
+            f"doesn't match {model.product_type} on product {product.name}",
+            logger,
+        )
+
+
+def _validate_product_version(
+    product: DataTree,
+    model: EOProductModel,
+    out_anomalies: list["AnomalyDescriptor"],
+    logger: Optional[Logger],
+) -> None:
+    if model.processing_version is not None:
+        if product.cpm.processing_version is None:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                "Input product version is None",
+                logger,
+            )
+        elif product.cpm.processing_version != model.processing_version:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong product version detected on product {product.cpm.processing_version} "
+                f"doesn't match model {model.processing_version} on product {product.name}",
+                logger,
+            )
 
 
 def validate_product_variables_against_model(
@@ -836,59 +906,6 @@ def validate_variable(
     validate_attrs_against_model(variable, model.attrs, mode, out_anomalies, logger)
 
 
-def check_product_model_validity(
-    product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
-) -> None:
-    """
-    Check if the input product/container is valid against it's model.
-    .
-
-    Parameters
-    ----------
-        product (DataTree): input product as DataTree
-        validation_mode (str): selected validation mode: possible values
-    """
-
-    models_folder = str(EOConfiguration().get("model__folder"))
-    if product.cpm.product_type is None:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"No product type found in product {product.name}",
-            logger,
-        )
-        return
-    product_type: str = product.cpm.product_type
-    model_local = Path(models_folder) / f"{product_type}.json"
-    if not model_local.exists():
-        # try alternative model folder:
-        if EOConfiguration().has_value("model__alt_folder"):
-            models_alt_folder = str(EOConfiguration().get("model__alt_folder"))
-            model_local = Path(models_alt_folder) / f"{product_type}.json"
-            if not model_local.exists():
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"No product type model {model_local} found in folder {models_alt_folder} of in {models_folder}",
-                    logger,
-                )
-        else:
-            append_to_anomalies(
-                out_anomalies,
-                "MODEL",
-                f"No product type model {model_local} found in folder {models_folder}",
-                logger,
-            )
-        return
-    if logger is not None:
-        logger.debug(f"Found model file : {model_local}")
-    data = load_json_file(model_local)
-    loaded = EOProductModel(**data)
-    validate_product_against_model(product, loaded, "EXACT", out_anomalies, logger)
-
-
 ################################################
 # EOProduct Model utility functions
 ################################################
@@ -896,28 +913,43 @@ def check_product_model_validity(
 
 def product_to_model(product: DataTree) -> EOProductModel:
     """
-    Generate a model from a DataTree-based product.
-    Might need some manual cleaning afterwards.
+    Generate an :class:`EOProductModel` from a DataTree-based product.
+
+    This helper is intended to bootstrap a validation model from an existing
+    product. The generated model reflects the current product metadata and
+    structure, but may still require manual cleanup or broadening afterwards
+    depending on the intended usage.
+
+    In particular:
+    - ``product_type`` is copied as-is from the product when available
+    - ``product_version`` is copied as-is from the product when available
+    - missing metadata is left unconstrained with ``None``
+
+    The returned model is therefore suitable as a starting point for:
+    - final product models
+    - intermediate processing product models
+    - shared container child product models
+
+    Parameters
+    ----------
+    product
+        Input product.
+
+    Returns
+    -------
+    EOProductModel
+        Generated product model.
     """
+    product_type: str | None = product.cpm.product_type
+    product_version: str | None = product.cpm.processing_version
 
-    # ---- product_type_regex from STAC metadata ----
-    product_type: str | None = None
-    stac = product.attrs.get("stac_discovery", {})
-    if isinstance(stac, dict):
-        props = stac.get("properties", {})
-        if isinstance(props, dict):
-            # support old eopf:type as fallback
-            product_type = props.get("product:type") or props.get("eopf:type")
-
-    product_type_regex = product_type if product_type is not None else ".*"
-
-    # ---- product-level attrs model ----
     product_attrs_model = {path: AttributeModel() for path in get_all_paths_in_dict(dict(product.attrs))}
 
     variables_model = _fill_variables_model(product)
 
     model = EOProductModel(
-        product_type_regex=product_type_regex,
+        product_type=product_type,
+        processing_version=product_version,
         attrs=product_attrs_model,
         variables=variables_model,
     )
@@ -978,6 +1010,8 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
     new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
     model.attrs = new_attrs
 
+    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
+    optional_variable_attrs = product_convention.get_optional_variable_attrs()
     if model.variables is not None:
         for _, vv in model.variables.items():
             new_attrs = {}
@@ -985,7 +1019,7 @@ def _post_process_model(model: EOProductModel) -> EOProductModel:
                 return model
             for pp, a in vv.attrs.items():
                 # Make optional the attr declared as optional in PDFS
-                if pp in OPTIONAL_VARIABLE_ATTRS:
+                if pp in optional_variable_attrs:
                     new_attrs[pp] = AttributeModel(required=False, dont_look_under=a.dont_look_under)
                     continue
                 new_attrs[pp] = a
@@ -1013,15 +1047,29 @@ def product_to_model_json_file(product: DataTree, filepath: Path) -> None:
 
 def model_to_product(model: EOProductModel) -> DataTree:
     """
-    Generate a fake product from model
+    Generate a dummy product from an :class:`EOProductModel`.
+
+    This helper is primarily intended for testing, bootstrapping and
+    model-oriented workflows. The generated product reflects the model
+    metadata and structure, but it is not meant to represent a fully
+    meaningful scientific product.
+
+    The function:
+
+    - creates a DataTree skeleton
+    - populates product metadata when available
+    - creates placeholder attributes from the model
+    - creates dummy variables and coordinates from variable constraints
 
     Parameters
     ----------
     model
+        Input product model.
 
     Returns
     -------
-
+    DataTree
+        Generated dummy product.
     """
     attrs_to_use = {} if model.attrs is None else model.attrs
     attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
@@ -1029,7 +1077,13 @@ def model_to_product(model: EOProductModel) -> DataTree:
 
     result = DataTree(name="TOBEDEFINED")
     result.attrs = attrs
-    result.cpm.product_type = model.product_type_regex
+
+    if model.product_type is not None:
+        result.cpm.product_type = model.product_type
+
+    if model.processing_version is not None:
+        result.cpm.processing_version = model.processing_version
+
     if model.variables is not None:
         for var_path, constraint in model.variables.items():
             _model_to_variable(constraint, var_path, result)
@@ -1038,15 +1092,22 @@ def model_to_product(model: EOProductModel) -> DataTree:
 
 def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
     """
-    Post process attrs after generation from a model to correct some automatic mechanism not working in all cases
+    Normalize attribute structures generated from a model.
+
+    This helper adjusts a few known cases where automatic attribute tree
+    generation is not sufficient, in particular for metadata that must
+    remain mappings such as ``processing_history`` and
+    ``stac_discovery.properties.processing:software``.
 
     Parameters
     ----------
-    attrs : attrs as per the model
+    attrs
+        Attribute dictionary generated from model paths.
 
     Returns
     -------
-
+    dict[str, Any]
+        Normalized attribute dictionary.
     """
     if PROCESSING_HISTORY_ATTR in attrs and not isinstance(attrs[PROCESSING_HISTORY_ATTR], dict):
         attrs[PROCESSING_HISTORY_ATTR] = {}
@@ -1061,7 +1122,18 @@ def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
 def _ensure_node(root: DataTree, path: str) -> DataTree:
     """
     Ensure that a DataTree node exists at the given path.
-    Returns the node.
+
+    Parameters
+    ----------
+    root
+        Root tree.
+    path
+        Absolute or relative tree path.
+
+    Returns
+    -------
+    DataTree
+        Existing or newly created node at the requested path.
     """
     if path in ("", "/"):
         return root
@@ -1080,10 +1152,24 @@ def _ensure_node(root: DataTree, path: str) -> DataTree:
 
 def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataTree) -> None:
     """
-    Insert a dummy variable (and, if dims are defined, its coordinates)
-    into a DataTree at var_path, based on the EOVariableModel.
-    """
+    Insert a dummy variable into a DataTree according to an
+    :class:`EOVariableModel`.
 
+    If dimensions are defined, matching dummy coordinates are also created.
+
+    Parameters
+    ----------
+    constraint
+        Variable model.
+    var_path
+        Full path of the variable inside the DataTree.
+    result
+        Output DataTree to populate.
+
+    Returns
+    -------
+    None
+    """
     # -------------------------------
     # 1. Build dims / shape / chunks
     # -------------------------------
@@ -1111,6 +1197,8 @@ def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataT
     # -------------------------------
     # 3. Create dummy DataArray
     # -------------------------------
+    da = dask_array_module("Model To Variable")
+
     data = da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use)
 
     # Use model dims explicitly

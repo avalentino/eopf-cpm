@@ -23,13 +23,87 @@ Numpy etc
 """
 
 import datetime
+import importlib
+from functools import cache
 from typing import Any, Callable, Literal, Optional, Sequence, SupportsFloat, SupportsInt, cast
 
 import numpy as np
-from xarray.namedarray.utils import module_available
+from packaging.version import Version
 
 from eopf.common import date_utils
 from eopf.common.types import ZarrFormat
+
+
+@cache
+def module_available(module: str, minversion: str | None = None) -> bool:
+    """Checks whether a module is installed without importing it.
+
+    Use this for a lightweight check and lazy imports.
+
+    Parameters
+    ----------
+    module : str
+        Name of the module.
+    minversion : str, optional
+        Minimum version of the module
+
+    Returns
+    -------
+    available : bool
+        Whether the module is installed.
+    """
+    if importlib.util.find_spec(module) is None:
+        return False
+
+    if minversion is not None:
+        version = importlib.metadata.version(module)
+
+        return Version(version) >= Version(minversion)
+
+    return True
+
+
+# dask install utilities
+
+
+def is_dask_collection(value: object) -> bool:
+    if not module_available("dask"):
+        return False
+
+    return _is_dask_collection_fn()(value)
+
+
+@cache
+def _is_dask_collection_fn() -> Callable[[object], bool]:
+    from dask.base import is_dask_collection
+
+    return is_dask_collection
+
+
+def require_dask(feature: str) -> None:
+    if not module_available("dask"):
+        raise ImportError(f"{feature} requires the dask package")
+
+
+def dask_array_module(feature: str) -> Any:
+    require_dask(feature)
+
+    return _dask_array_module()
+
+
+@cache
+def _dask_array_module() -> Any:
+    import dask.array as da
+
+    return da
+
+
+def require_distributed(feature: str) -> None:
+    if not module_available("distributed"):
+        raise ImportError(f"{feature} requires the distributed package")
+
+
+# Zarr install utilities
 
 
 def zarr_v3() -> bool:
@@ -94,7 +168,7 @@ def get_blosc_codec(
 
         return Blosc(cname=cname, clevel=clevel, shuffle=shuffle, blocksize=0 if blocksize is None else blocksize)
 
-    elif zarr_format == 3:
+    if zarr_format == 3:
         if not zarr_v3():
             raise RuntimeError("Lib zarr v3 is not installed while requesting zarr format 3")
         # Ensure blosc2 backend is installed for Zarr v3
@@ -139,8 +213,7 @@ def get_blosc_codec(
             blocksize=0 if blocksize is None else blocksize,
         )
 
-    else:
-        raise ValueError(f"Unsupported zarr_format={zarr_format}")
+    raise ValueError(f"Unsupported zarr_format={zarr_format}")
 
 
 def convert_to_native_python_type(obj: Any) -> Any:

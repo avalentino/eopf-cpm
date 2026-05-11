@@ -1,120 +1,15 @@
+"""Helpers for SAFE reader initialization, finalization, and extension loading."""
+
 import importlib
 from abc import ABC, abstractmethod
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any, Dict, Optional
 
-from xarray import DataArray, Dataset, DataTree
+from xarray import DataTree
 
-from eopf.accessor import EOAccessor, EOAccessorRegistry
-from eopf.accessor.abstract import AccessorStatus
+from eopf.accessor import EOAccessor
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import AccessorInitError, StoreOpenFailure
-from eopf.store.mapping_manager import EOPFAbstractMappingManager
-
-
-class EOSafeReaderAccessorHandler:
-    """ """
-
-    def __init__(self) -> None:
-        self._accessor_factory = EOAccessorRegistry()
-        self._accessors_cache: dict[int, EOAccessor] = {}
-        self._accessors_data_cache: dict[int, Union[DataArray | Dataset]] = {}
-
-    def close_accessors(self) -> None:
-        """
-        Closes all open accessors in the accessors cache.
-
-        This method iterates through all accessors in the accessors cache
-        and closes any accessor that is currently in an open status.
-
-        Returns:
-            None
-        """
-        for _, accessor in self._accessors_cache.items():
-            if accessor.status is AccessorStatus.OPEN:
-                accessor.close()
-        self._accessors_cache = {}
-        self._accessors_data_cache = {}
-
-    def get_accessor(
-        self,
-        accessor_config: Dict[str, Any],
-        accessor_id: str,
-        product_file_path: AnyPath,
-    ) -> Tuple[EOAccessor, Dict[str, Any], bool]:
-        """
-        Get the accessor and the corresponding dynamic config
-        Parameters
-        ----------
-        accessor_config
-        accessor_id
-        product_file_path
-
-        Returns
-        -------
-
-        """
-        # determine the accessor to be used
-        accessor_class = self._accessor_factory.get_accessor_class(
-            file_path=product_file_path.path,
-            accessor_id=accessor_id,
-        )
-        # init the accessor
-        accessor_config, dynamic_params = accessor_class.trim_params(accessor_config)
-        accessor_key = hash(str(product_file_path) + str(accessor_class) + str(sorted(accessor_config.items())))
-        if accessor_key not in self._accessors_cache:
-            try:
-                accessor = accessor_class(product_file_path, **accessor_config)
-            except Exception as err:
-                raise AccessorInitError(f"{err}") from err
-            accessor.open(**{**accessor_config, **dynamic_params})
-            self._accessors_cache[accessor_key] = accessor
-            return accessor, dynamic_params, False
-        accessor = self._accessors_cache[accessor_key]
-        return accessor, dynamic_params, True
-
-    def get_accessor_data(
-        self,
-        accessor: EOAccessor,
-        dynamic_params: dict[str, Any],
-        eo_obj_description: dict[str, Any],
-        file_path: str,
-        var_path: Any,
-    ) -> Union[DataArray, Dataset]:
-        """
-        Extract the data from the accessor and apply post modification
-        Parameters
-        ----------
-        accessor
-        dynamic_params : parameters for accessor that need to be given for each data extraction.
-                        See EOAccessor.trim_params
-        eo_obj_description
-        file_path
-        var_path
-
-        Returns
-        -------
-
-        """
-        data_key = hash(
-            str(accessor.__class__)
-            + str(dynamic_params.items())
-            + str(eo_obj_description.items())
-            + str(file_path)
-            + str(var_path),
-        )
-        if data_key in self._accessors_data_cache:
-            return self._accessors_data_cache[data_key]
-
-        eo_obj: Union[DataArray | Dataset] = accessor.get_data(var_path, **dynamic_params)
-
-        # remove legacy coords from data
-        if isinstance(eo_obj, DataArray):
-            if len(eo_obj.coords) > 0:
-                # we should drop all coordinates, however as reported
-                # in issue 555 drop does not really drop legacy coords
-                eo_obj = DataArray(data=eo_obj.data)
-        self._accessors_data_cache[data_key] = eo_obj
-        return eo_obj
+from eopf.exceptions.errors import StoreOpenFailure
+from eopf.store.mapping_manager import EOPFMappingManager
 
 
 class EODataTreeSafeInit(ABC):
@@ -152,7 +47,7 @@ class EODataTreeSafeInit(ABC):
         product_type: str,
         processing_version: str,
         mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
+        mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         """
@@ -206,7 +101,7 @@ class EODataTreeSafeFinalize(ABC):
         eop: DataTree,
         url: AnyPath,
         mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFAbstractMappingManager,
+        mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         """
@@ -226,6 +121,7 @@ class EODataTreeSafeFinalize(ABC):
 
 
 def get_init_function(mapping: dict[str, Any] | None) -> None | EODataTreeSafeInit:
+    """Instantiate the SAFE init function configured in a mapping."""
     # detect eo init function
     if mapping is not None and "init_function" in mapping:
         module_name: str = mapping["init_function"]["module"]
@@ -261,6 +157,7 @@ def get_init_function(mapping: dict[str, Any] | None) -> None | EODataTreeSafeIn
 def get_finalize_function(
     mapping: dict[str, Any] | None,
 ) -> None | EODataTreeSafeFinalize:
+    """Instantiate the SAFE finalize function configured in a mapping."""
     # detect eo finalize function
     if mapping is not None and "finalize_function" in mapping:
         module_name = mapping["finalize_function"]["module"]
@@ -293,6 +190,7 @@ def get_finalize_function(
 
 
 def load_external_accessors(mapping: dict[str, Any]) -> None:
+    """Import external accessor modules declared in a mapping."""
     # load external eoaccessor
     if mapping is not None and "external_accessors" in mapping:
         external_accessors: list[dict[str, str]] = mapping["external_accessors"]

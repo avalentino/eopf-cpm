@@ -21,8 +21,9 @@ Breakpoint data exporter implementation
 
 import logging
 import os
+from collections.abc import Iterable
 from functools import wraps
-from typing import Any, Callable, Optional, Type
+from typing import Any, Callable, Optional
 
 import xarray
 from xarray.core.datatree import DataTree
@@ -119,13 +120,13 @@ class TypeFunctionWritersDispatcher:
 
     """
 
-    _type_function_map: dict[Type[Any], Callable[..., Any]] = {
+    _type_function_map: dict[type[Any], Callable[..., Any]] = {
         xarray.DataArray: write_xarray_dataarray,
         DataTree: write_xarray_datatree,
     }
 
     @staticmethod
-    def register_handler(type_: Type[Any], func: Callable[..., Any]) -> None:
+    def register_handler(type_: type[Any], func: Callable[..., Any]) -> None:
         """
         Register a new handler for data writing
         Already existing handler can be overloaded
@@ -158,6 +159,13 @@ class TypeFunctionWritersDispatcher:
         TypeFunctionWritersDispatcher._type_function_map[type_] = func
 
     @staticmethod
+    def _get_handler(value: Any) -> Callable[..., Any] | None:
+        for type_, handler in TypeFunctionWritersDispatcher._type_function_map.items():
+            if isinstance(value, type_):
+                return handler
+        return None
+
+    @staticmethod
     def handle_value(value: Any, path: AnyPath, filename_prefix: Optional[str] = None) -> None:
         """
 
@@ -174,12 +182,11 @@ class TypeFunctionWritersDispatcher:
         if isinstance(value, dict):
             for k, v in value.items():
                 TypeFunctionWritersDispatcher.handle_value(v, path, filename_prefix=f"{real_prefix}{k}_")
-        elif isinstance(value, list):
+        elif handler := TypeFunctionWritersDispatcher._get_handler(value):
+            handler(value, path, filename_prefix)
+        elif isinstance(value, Iterable) and not isinstance(value, (str, bytes)):
             for k, v in enumerate(value):
                 TypeFunctionWritersDispatcher.handle_value(v, path, filename_prefix=f"{real_prefix}n{k}_")
-        elif isinstance(value, tuple(TypeFunctionWritersDispatcher._type_function_map)):
-            handler = TypeFunctionWritersDispatcher._type_function_map[type(value)]
-            handler(value, path, filename_prefix)
         else:
             raise TypeError("No handler for this type")
 

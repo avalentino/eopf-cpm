@@ -22,7 +22,7 @@ First we setup an EOProduct with some example processing history. Note the proce
 
     from xarray import DataTree
     from eopf.common.constants import EOPRODUCT_CATEGORY
-    import eopf.product.datatree_cpm_extension
+    import eopf.product.datatree_cpm_accessor
     from eopf.product.history_utils import get_history, extend_history, check_history_entry
     attrs = {
         "stac_discovery" : {},
@@ -80,7 +80,7 @@ Retrieve the entire history
     get_history(eop)
 
 .. note::
-    To sort the processing history uses the cpm xarray extension in  :py:meth:`~eopf.product.datatree_cpm_extension.CPMProductAccessor`
+    To sort the processing history uses the cpm xarray extension in  :py:meth:`~eopf.product.datatree_cpm_accessor.CPMProductAccessor`
 
     .. jupyter-execute::
 

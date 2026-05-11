@@ -19,7 +19,5 @@ Handles all interactions with dask
 """
 
 from eopf.dask_utils.dask_cluster_type import ClusterType
-from eopf.dask_utils.dask_context_manager import DaskContext
-from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 
-__all__ = ["DaskContext", "init_from_eo_configuration", "ClusterType"]
+__all__ = ["ClusterType"]

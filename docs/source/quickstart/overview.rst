@@ -16,13 +16,13 @@ processors for these products.
 
 To better understand how eopf-cpm works, the following diagram shows the overall eopf-cpm architecture:
 
-.. figure:: ../_static/cpm_global_architecture.png
+.. figure:: ../_static/v3_cpm_global_architecture.png
     :width: 600
     :height: 850
     :align: center
     :alt: eopf.product module
 
-    eopf-cpm global architecture
+    eopf-cpm global architecture in CPM V3
 
 Let's look at the main parts of eopf-cpm described in this diagram:
 
@@ -57,8 +57,84 @@ CPM also provides:
 EOPF container concept
 """"""""""""""""""""""""
 
-A container is simple a DataTree containing multiple sub-container or/and sub-product.
-It has it's own constraints and product kind in dtree.cpm.product_kind
+A container is simply a DataTree containing multiple sub-containers
+and/or sub-products. Its category is exposed through
+``dtree.cpm.product_kind``.
+
+
+Versioning
+""""""""""
+
+Each product or container has its own:
+
+- ``product_type``
+- ``processing_version`` represented in CPM runtime metadata as
+  ``processing:version`` / ``dtree.cpm.processing_version``
+
+This enables:
+
+- traceability of generated products
+- explicit compatibility with schemas, mappings and checklists
+- reproducibility of historical processing chains
+- controlled evolution of specifications over time
+
+Example:
+
+.. code-block:: python
+
+    dtree.cpm.product_type = "S02MSIL1C"
+    dtree.cpm.processing_version = "1.0.0"
+
+Which maps to STAC metadata such as:
+
+.. code-block:: json
+
+    {
+      "properties": {
+        "product:type": "S02MSIL1C",
+        "processing:version": "1.0.0"
+      }
+    }
+
+``processing_version`` follows Semantic Versioning (SemVer) and represents
+the version of the EOPF product specification implemented by the resource,
+not the version of the source legacy product.
+
+
+Processing software provenance
+""""""""""""""""""""""""""""""
+
+Products and containers should populate the ``processing:software`` STAC
+property to describe the software components involved in generating the
+resource.
+
+This field provides processing provenance by listing the main software
+building blocks and their versions, allowing users to understand how the
+product was produced and to reproduce historical processing chains.
+
+Typical entries may include:
+
+- mission ground segment processors
+- CPM version used to generate the EOProduct
+- mapping model versions used during legacy conversion
+- external scientific processors
+- custom organizational processing modules
+
+Example:
+
+.. code-block:: json
+
+    {
+      "processing:software": {
+        "sentinel-1 level-1": "2.0.1",
+        "EOPF CPM": "3.0.0",
+        "EOPF SLC mapping model": "1.0.0",
+        "Atmospheric correction processor": "2.4.1"
+      }
+    }
+
+Each value should use an explicit version identifier whenever available,
+preferably Semantic Versioning for internally maintained software.
 
 
 Reading and writing Datatree
@@ -75,27 +151,28 @@ function that will be handled by a EOWriter :py:class:`~eopf.store.abstract.EOWr
 
 
 Readers/Writers (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 These are internal classes for reading and writing xarray pieces of data from external format. For example, an
 `eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOReader that
 collects all necessary attributes/variables to write a DataTree.
-One can see below a diagram showing the links between products and stores:
+One can see below a diagram showing the CPM V3 relationship between
+external representations, readers, canonical DataTrees and writers:
 
-.. figure:: ../_static/eoproduct_module.png
+.. figure:: ../_static/v3_store_architecture.png
   :width: 700
   :align: center
   :alt: eopf.product module
 
-  eopf.product module
+  CPM V3 reader and writer architecture
 
 Currently these readers are implemented within the CPM:
 
-* EODataTreeSafeReader : generic reader to open external/legacy product by using a json mapping file
-* EOXarrayDataTreeZarrReader :  to read from zarr file format.Mostly xarray wrapping with default parameters
+* EODataTreeSafeReader: generic reader used for external legacy products through mappings
+* EODataTreeZarrReader: CPM wrapper around xarray Zarr reading
 
 Writer:
-* EOXarrayDataTreeZarrWriter : to write to zarr. Mostly xarray wrapping with default parameters
+* EODataTreeZarrWriter: CPM wrapper around xarray Zarr writing
 
 CPM include also these accessors:
 
@@ -150,10 +227,21 @@ Various features used for the implementation of the processors. This includes:
 - **Quality Control** (:py:mod:`eopf.qualitycontrol`): provides a generic :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor` that allows applying a
   series of quality control checks on the re-engineered processor’s output products.
 
-  .. figure:: ../_static/eopf_qc_module.png
-    :width: 700
-    :align: center
-    :alt: eopf.qualitycontrol module
+  .. mermaid::
+
+     flowchart LR
+         product["Input DataTree"]
+         proc["EOQCProcessor"]
+         repo["EOQCConfigRepository"]
+         cfg["Checklist JSON<br/>inspection config"]
+         checks["Generic and product-specific<br/>QC checks"]
+         quality["quality node attrs"]
+         report["JSON QC report"]
+
+         cfg --> repo --> proc
+         product --> proc --> checks
+         checks --> quality
+         checks --> report
 
 - **Distributed and parallel computing based on Dask** (:py:mod:`eopf.dask_utils`) :  features allowing to use Dask in order to parallelize computations at different levels
   of a processor (for example parallelization can be made on one specific algorithm in a processing step or it can also be done at a higher level by

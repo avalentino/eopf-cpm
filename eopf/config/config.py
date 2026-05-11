@@ -58,7 +58,7 @@ ENVIRON_PREFIX = "EOPF_"
 class EOConfiguration(metaclass=Singleton):
     """Store and manage current configurations parameters
 
-    Dict parameters coming from config files or dict are flattened and sublevel is separated with a __:
+    Dict parameters coming from config files or dict are flattened and sublevel is separated with ``__``:
      { logging : {level : "DEBUG" } will become logging__level = "DEBUG"
 
     To register a parameter :
@@ -90,7 +90,7 @@ class EOConfiguration(metaclass=Singleton):
     _reserved_parameters: list[str] = ["CONFIGURATION_FOLDER"]
 
     def __init__(self) -> None:
-        self._loader: dict[ConfigFileType, Callable[[str | Path, str], None]] = {
+        self._loader: dict[ConfigFileType, Callable[[str | Path, str, Literal["new", "old"]], None]] = {
             ConfigFileType.TOML: self._load_toml,
             ConfigFileType.INI: self._load_ini,
             ConfigFileType.JSON: self._load_json,
@@ -102,6 +102,7 @@ class EOConfiguration(metaclass=Singleton):
         self._registered_params: Dict[str, Tuple[str, Any, bool, Optional[str]]] = {}
         self._param_list_requested_mandatory: Set[str] = set()
         self._param_list_requested_optional: Set[str] = set()
+        self._loaded_environ_items: dict[str, str] | None = None
 
         # Load the default installed
         if "EOPF_CONFIGURATION_FOLDER" in os.environ:
@@ -116,7 +117,7 @@ class EOConfiguration(metaclass=Singleton):
 
     def __getattr__(self, item: str) -> Any:
         try:
-            # Refresh from environ if updated
+            # Load environment once; explicit refresh_environ() is used after dotenv loading.
             self._load_environ()
             return self.__getitem__(item)
         except AttributeError as e:
@@ -160,17 +161,18 @@ class EOConfiguration(metaclass=Singleton):
     ) -> None:
         key = EOConfiguration.to_internal_naming_convention(keys[0])
 
-        if len(keys) == 1 and (policy == "new" or key not in d):
-            d[key] = value
+        if len(keys) == 1:
+            if policy == "new" or key not in d:
+                d[key] = value
         else:
             d.setdefault(key, {})
-            EOConfiguration.__assign(keys[1:], value, d[key])
+            EOConfiguration.__assign(keys[1:], value, d[key], policy)
 
     @property
     def param_list_available(self) -> Set[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
-        Convention is with __ for sub dicts
+        Convention is with ``__`` for sub dicts
 
         Returns
         -------
@@ -231,6 +233,7 @@ class EOConfiguration(metaclass=Singleton):
         config_file: str | Path,
         file_config_type: Optional[ConfigFileType] = None,
         prefix: str = "",
+        policy: Literal["new", "old"] = "new",
     ) -> None:
         """Parse and load_file the given configuration file
 
@@ -240,7 +243,8 @@ class EOConfiguration(metaclass=Singleton):
             path to config file that store settings
         file_config_type: ConfigFileType, optional
             type of the config file given if not provided will use extension to define format
-        prefix: prefix to register the file with, for example for logging params "logging__"
+        prefix: prefix to register the file with, for example for logging params ``"logging__"``
+        policy: If ``new`` then loaded file values override existing values. If ``old`` then existing values are kept.
 
         Return
         ------
@@ -250,13 +254,13 @@ class EOConfiguration(metaclass=Singleton):
         try:
             logging.info(f"Registering EOConfig file : {config_file}")
             if file_config_type is not None:
-                self._loader[file_config_type](config_file, prefix)
+                self._loader[file_config_type](config_file, prefix, policy)
             else:
                 extension = os.path.splitext(config_file)[1]
                 found: bool = False
                 for config_type in ConfigFileType:
                     if config_type.value == extension:
-                        self._loader[config_type](config_file, prefix)
+                        self._loader[config_type](config_file, prefix, policy)
                         found = True
                 if not found:
                     raise InvalidConfigurationError(f"No loader found for {config_file}")
@@ -317,7 +321,7 @@ class EOConfiguration(metaclass=Singleton):
         ----------
         policy
         entry_dict : A dict to load
-        prefix: prefix to register the dict with, for example for logging params "logging__"
+        prefix: prefix to register the dict with, for example for logging params ``"logging__"``
 
         Return
         ------
@@ -381,17 +385,20 @@ class EOConfiguration(metaclass=Singleton):
         Test if the param_name has a value in the config
         Parameters
         ----------
-        param_name: The name of the param in canonical form i.e with subgroup separated by __or .
+        param_name: The name of the param in canonical form i.e with subgroup separated by ``__`` or ``.``.
 
         Returns
         -------
         True if either a file or a user has fill a value for this param
 
         """
-        res = EOConfiguration.to_internal_naming_convention(param_name) in [
-            EOConfiguration.to_internal_naming_convention(x) for x in self.param_list_available
-        ]
-        return res
+        keys = EOConfiguration.to_internal_naming_convention(param_name).split(".")
+        result: Any = self._config_internal
+        for key in keys:
+            if not isinstance(result, MutableMapping) or key not in result:
+                return False
+            result = result[key]
+        return True
 
     def get(self, param_name: str, default: Any = None, throws: bool = False) -> Optional[Any]:
         """
@@ -402,7 +409,7 @@ class EOConfiguration(metaclass=Singleton):
         Parameters
         ----------
         default : default value to return if not found, will also set the value
-        param_name: The name of the param in canonical form i.e with subgroup separated by __
+        param_name: The name of the param in canonical form i.e with subgroup separated by ``__``.
         throws: flag to throw or not in case of unavailable value
 
         Returns
@@ -463,8 +470,9 @@ class EOConfiguration(metaclass=Singleton):
 
         if missing:
             if throws:
+                missing_parameters = ", ".join(missing)
                 raise MissingConfigurationParameterError(
-                    f"Missing parameters: {', '.join(missing)} in configuration files {self._param_file_list}",
+                    f"Missing parameters: {missing_parameters} in configuration files {self._param_file_list}",
                 )
             return False
 
@@ -493,6 +501,7 @@ class EOConfiguration(metaclass=Singleton):
         self._param_file_list = set()
         self._param_list_requested_mandatory = set()
         self._param_list_requested_optional = set()
+        self._loaded_environ_items = None
         for (
             param_name,
             param_default_value,
@@ -531,33 +540,42 @@ class EOConfiguration(metaclass=Singleton):
 
         return out_dict
 
-    def _load_environ(self) -> None:
-        for env_var, value in os.environ.items():
-            if env_var.startswith(ENVIRON_PREFIX):
-                self[env_var[len(ENVIRON_PREFIX) :].lower()] = value
+    def refresh_environ(self) -> None:
+        """Rescan EOPF_* environment variables and apply them to the configuration."""
+        self._load_environ(force_scan=True)
 
-    def _load_ini(self, filename: str | Path, prefix: str = "") -> None:
+    def _load_environ(self, *, force_scan: bool = False) -> None:
+        if self._loaded_environ_items is None or force_scan:
+            self._loaded_environ_items = {
+                env_var: value for env_var, value in os.environ.items() if env_var.startswith(ENVIRON_PREFIX)
+            }
+
+        for env_var, value in self._loaded_environ_items.items():
+            self[env_var[len(ENVIRON_PREFIX) :].lower()] = value
+
+    def _load_ini(self, filename: str | Path, prefix: str = "", policy: Literal["new", "old"] = "new") -> None:
         base_config_data = configparser.ConfigParser()
         base_config_data.read(filenames=[filename])
         self.load_dict(
             {s: dict(base_config_data.items(s)) for s in base_config_data.sections()},
             prefix,
+            policy=policy,
         )
 
-    def _load_toml(self, filename: str | Path, prefix: str = "") -> None:
+    def _load_toml(self, filename: str | Path, prefix: str = "", policy: Literal["new", "old"] = "new") -> None:
         with open(filename, encoding="utf-8") as f:
             base_config_data = toml.load(f)
-        self.load_dict(base_config_data, prefix)
+        self.load_dict(base_config_data, prefix, policy=policy)
 
-    def _load_json(self, filename: str | Path, prefix: str = "") -> None:
+    def _load_json(self, filename: str | Path, prefix: str = "", policy: Literal["new", "old"] = "new") -> None:
         with open(filename, encoding="utf-8") as f:
             base_config_data = json.load(f)
-        self.load_dict(base_config_data, prefix)
+        self.load_dict(base_config_data, prefix, policy=policy)
 
-    def _load_yaml(self, filename: str | Path, prefix: str = "") -> None:
+    def _load_yaml(self, filename: str | Path, prefix: str = "", policy: Literal["new", "old"] = "new") -> None:
         with open(filename, encoding="utf-8") as f:
             base_config_data = yaml.safe_load(f)
-        self.load_dict(base_config_data, prefix)
+        self.load_dict(base_config_data, prefix, policy=policy)
 
     @staticmethod
     def to_internal_naming_convention(name: str) -> str:

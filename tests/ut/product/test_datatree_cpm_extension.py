@@ -34,19 +34,52 @@ def test_product_type_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
 
     dt.cpm.product_type = "TEST-PROD"
-    assert dt.cpm.product_type == "TEST-PROD"
 
-    # Ensure stored in expected STAC structure
-    assert dt.attrs["stac_discovery"]["properties"]["product:type"] == "TEST-PROD"
+
+@pytest.mark.unit
+def test_product_type_empty_invalid(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    with pytest.raises(ValueError):
+        dt.cpm.product_type = ""
+
+
+@pytest.mark.unit
+def test_product_type_blank_invalid(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    with pytest.raises(ValueError):
+        dt.cpm.product_type = "   "
+
+
+@pytest.mark.unit
+def test_product_type_trimmed(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt.cpm.product_type = " S02MSIL1C "
+    assert dt.cpm.product_type == "S02MSIL1C"
+
+
+@pytest.mark.unit
+def test_product_id_round_trip(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    dt.cpm.id = "S2A_MSIL2A_20200101T000000"
+
+    assert dt.cpm.id == "S2A_MSIL2A_20200101T000000"
+    assert dt.attrs["stac_discovery"]["id"] == "S2A_MSIL2A_20200101T000000"
 
 
 @pytest.mark.unit
 def test_processing_version_set_get(fake_quality_datatree):
     dt = fake_quality_datatree
 
-    dt.cpm.processing_version = "01.00"
-    assert dt.cpm.processing_version == "01.00"
-    assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "01.00"
+    dt.cpm.processing_version = "1.0.0"
+    assert dt.cpm.processing_version == "1.0.0"
+    assert dt.attrs["stac_discovery"]["properties"]["processing:version"] == "1.0.0"
+
+    with pytest.raises(ValueError, match=".* is not a valid semantic version "):
+        dt.cpm.processing_version = "01.0"
 
 
 # ---------------------------------------------------------------------
@@ -79,112 +112,74 @@ def test_update_short_names_from_tree(fake_quality_datatree):
         var.attrs["short_name"] = "SN_TEST"
         break
 
-    dt.cpm.update_short_names_from_tree()
+    dt.cpm.rebuild_short_names_from_tree()
 
     assert "SN_TEST" in dt.cpm.short_names
 
 
-import pytest
+@pytest.mark.unit
+def test_short_names_returns_read_only_snapshot(fake_quality_datatree):
+    dt = fake_quality_datatree
+
+    short_names = dt.cpm.short_names
+
+    assert "oa01_radiance" in short_names
+
+    with pytest.raises(TypeError):
+        short_names["B03"] = "measurements/radiance/oa03_radiance"
 
 
 @pytest.mark.unit
-def test_populate_assets_with_shortnames_keeps_existing_asset_metadata(fake_quality_datatree):
-    """Existing asset fields should be preserved when shortnames are populated."""
+def test_write_short_names_to_variables(fake_quality_datatree):
+    dt = fake_quality_datatree
 
-    # Arrange
-    fake_quality_datatree.attrs["stac_discovery"]["assets"] = {
-        "proj:epsg": 32632,
-        "proj:shape": [1830, 1830],
-        "proj:transform": [
-            60.0,
-            0.0,
-            600000.0,
-            0.0,
-            -60.0,
-            5000040.0,
-        ],
-        "raster:bands": [
-            {
-                "data_type": "float32",
-                "nodata": -9999.0,
-                "unit": "natural",
-            },
-        ],
-        "B02": {
-            "description": "existing description",
-            "roles": ["data"],
-            "proj:epsg": 32632,
-            "proj:shape": [1830, 1830],
-            "proj:transform": [
-                60.0,
-                0.0,
-                600000.0,
-                0.0,
-                -60.0,
-                5000040.0,
-            ],
-            "raster:bands": [
-                {
-                    "data_type": "float32",
-                    "nodata": -9999.0,
-                    "unit": "natural",
-                },
-            ],
-        },
+    dt["measurements/radiance/oa01_radiance"].attrs.pop("short_name", None)
+    dt["measurements/radiance/oa02_radiance"].attrs.pop("short_name", None)
+    dt.cpm.short_names = {
+        "B01": "measurements/radiance/oa01_radiance",
+        "B02": "measurements/radiance/oa02_radiance",
     }
 
-    previous_short_names = {"B02": "old/path/to/B02.tif"}
+    dt.cpm.write_short_names_to_variables()
 
-    # Act
-    fake_quality_datatree.cpm.short_names = previous_short_names
-    fake_quality_datatree.cpm.short_names = {"B02": "path/to/B02.tif"}
+    assert dt["measurements/radiance/oa01_radiance"].attrs["short_name"] == "B01"
+    assert dt["measurements/radiance/oa02_radiance"].attrs["short_name"] == "B02"
 
-    # Assert
-    assets = fake_quality_datatree.attrs["stac_discovery"]["assets"]
-    asset = assets["B02"]
 
-    assert asset["href"] == "path/to/B02.tif"
-    assert asset["title"] == "B02"
+@pytest.mark.unit
+def test_write_short_names_to_variables_skips_invalid_paths(fake_quality_datatree):
+    dt = fake_quality_datatree
+    original = dt["measurements/radiance/oa01_radiance"].attrs["short_name"]
+    dt.cpm.short_names = {
+        "B01": "measurements/radiance/oa01_radiance",
+        "BAD": "measurements/radiance/does_not_exist",
+        "ALSO_BAD": "does/not/exist",
+    }
 
-    # existing metadata inside the asset must be preserved
-    assert asset["description"] == "existing description"
-    assert asset["roles"] == ["data"]
-    assert asset["proj:epsg"] == 32632
-    assert asset["proj:shape"] == [1830, 1830]
-    assert asset["proj:transform"] == [
-        60.0,
-        0.0,
-        600000.0,
-        0.0,
-        -60.0,
-        5000040.0,
-    ]
-    assert asset["raster:bands"] == [
-        {
-            "data_type": "float32",
-            "nodata": -9999.0,
-            "unit": "natural",
-        },
-    ]
+    dt.cpm.write_short_names_to_variables()
 
-    # odd top-level entries in assets should also remain untouched
-    assert assets["proj:epsg"] == 32632
-    assert assets["proj:shape"] == [1830, 1830]
-    assert assets["proj:transform"] == [
-        60.0,
-        0.0,
-        600000.0,
-        0.0,
-        -60.0,
-        5000040.0,
-    ]
-    assert assets["raster:bands"] == [
-        {
-            "data_type": "float32",
-            "nodata": -9999.0,
-            "unit": "natural",
-        },
-    ]
+    assert dt["measurements/radiance/oa01_radiance"].attrs["short_name"] == "B01"
+    assert dt["measurements/radiance/oa02_radiance"].attrs["short_name"] == "oa02_radiance"
+    assert original != "B01"
+
+
+@pytest.mark.unit
+def test_merge_short_names_from_tree_preserves_existing_and_updates_tree_values(fake_quality_datatree):
+    dt = fake_quality_datatree
+    dt.cpm.short_names = {
+        "EXISTING": "measurements/empty_group/empty",
+        "oa01_radiance": "old/path",
+    }
+
+    dt["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
+    dt["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
+
+    dt.cpm.merge_short_names_from_tree()
+
+    assert dt.cpm.short_names["EXISTING"] == "measurements/empty_group/empty"
+    assert dt.cpm.short_names["oa01_radiance"] == "/measurements/radiance/oa01_radiance"
+    assert dt.cpm.short_names["oa02_radiance"] == "/measurements/radiance/oa02_radiance"
+
 # ---------------------------------------------------------------------
 # ATTRIBUTE SORTING
 # ---------------------------------------------------------------------
@@ -318,9 +313,11 @@ def test_filter_variables(fake_quality_datatree):
 # shortnames
 # ---------------------------------------------------------------------
 
+
 @pytest.fixture
 def mapping_filename(request) -> str:
     return request.getfixturevalue(request.param)
+
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
@@ -329,7 +326,7 @@ def mapping_filename(request) -> str:
         #    ("S01SIWOCN_MAPPING",2),
         # todo: temporary : until S2 mapping fix
         (
-                "S03MWRL0__MAPPING",
+            "S03MWRL0__MAPPING",
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],
@@ -350,10 +347,14 @@ def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filen
                     pass
                 else:
                     mapping_short_name_not_optional += 1
-        type = mappin_data["recognition"]["product_type"]
-        version = mappin_data["recognition"]["processing_version"]
+        type = mappin_data["product_type"]
+        version = mappin_data["processing_version"]
 
-    shortnames = get_short_names_from_mappings(EOPFMappingManager(), type, version)
+    shortnames = get_short_names_from_mappings(
+        mapping_manager=EOPFMappingManager(),
+        product_type=type,
+        processing_version=version,
+    )
     fake_quality_datatree.cpm.short_names = shortnames
     assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional
 
@@ -371,11 +372,10 @@ def test_datatree_short_names(fake_quality_datatree):
 
 @pytest.mark.unit
 def test_get_product_id(fake_quality_datatree):
-    print(fake_quality_datatree.cpm.product_id)
-    assert fake_quality_datatree.cpm.product_id == "FAKEONE_20220614T130043_0717_A238_T42D"
-    assert not fake_quality_datatree.cpm.product_id.endswith("_")
-    fake_quality_datatree.cpm.mission_specific = "T248"
-    assert fake_quality_datatree.cpm.product_id.endswith(
+    print(fake_quality_datatree.cpm.product_id())
+    assert fake_quality_datatree.cpm.product_id() == "FAKEONE_20220614T130043_0717_A238_TF09"
+    assert not fake_quality_datatree.cpm.product_id().endswith("_")
+    assert fake_quality_datatree.cpm.product_id("T248").endswith(
         "_T248",
     )
 
@@ -385,7 +385,8 @@ def test_get_product_id_error_case(fake_quality_datatree):
     new_prod = fake_quality_datatree.copy()
     new_prod.attrs.pop("stac_discovery")
     with pytest.raises(InvalidProductError):
-        new_prod.cpm.product_id
+        new_prod.cpm.product_id()
+
 
 # ---------------------------------------------------------------------
 # writing

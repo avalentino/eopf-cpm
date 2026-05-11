@@ -19,7 +19,6 @@ file handling utilities
 
 """
 
-import glob as gl
 import json
 import os
 import posixpath
@@ -68,6 +67,7 @@ def resolve_storage_options_from_eoconfiguration(
     Resolve S3 credentials using CredentialStore if not explicitly provided.
 
     Behaviour:
+
     - Only applies to s3:// URLs
     - If "key" already present in storage_options, nothing is modified
     - If CredentialStore.resolve_secret(url) returns a secret name,
@@ -235,7 +235,7 @@ class AnyPath:
         elif protocol == "zip":
             path = self._init_zip_fs(path)
 
-        elif protocol == "local" or protocol == "file":
+        elif protocol in ("local", "file"):
             # remove redundant // or /./
             path = os.path.normpath(path)
             self._fs = fsspec.filesystem("file", **self._fs_kwargs)
@@ -649,6 +649,21 @@ class AnyPath:
             return out
         return NotImplemented
 
+    def __add__(self, other: Any) -> Self:
+        """
+        Append a string to the current path (e.g., add a suffix or extension)
+        """
+        if isinstance(other, str):
+            out = self.copy()
+
+            # Append to the last part of the path
+            out._path = self._path + other
+            out._original_url = self._original_url + other
+
+            return out
+
+        return NotImplemented
+
     def mkdir(self, exist_ok: bool = False) -> Self:
         """
         Create the directory where I am pointing
@@ -926,10 +941,10 @@ class AnyPath:
     def get_size(self) -> float:
         if self.isfile():
             return self.info()["size"]
-        else:
-            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
+        return sum([Path(f.__str__()).stat().st_size for f in self.find()])
 
     def get_number_of_files(self) -> int:
+        """Return the number of files contained in this directory-like path."""
         if self.isfile():
             raise NotADirectoryError(
                 f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
@@ -938,6 +953,7 @@ class AnyPath:
 
 
 def is_local_path(url: str | Path) -> bool:
+    """Return whether a URL or path points to a local filesystem resource."""
     if isinstance(url, Path):
         # Path is always local by construction
         return True
@@ -945,21 +961,9 @@ def is_local_path(url: str | Path) -> bool:
     protocol = get_protocol(url)
     return protocol in ("file", None)
 
-    def get_size(self) -> float:
-        if self.isfile():
-            return self.info()["size"]
-        else:
-            return sum([Path(f.__str__()).stat().st_size for f in self.find()])
-
-    def get_number_of_files(self) -> int:
-        if self.isfile():
-            raise NotADirectoryError(
-                f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
-            )
-        return len(self.find())
-
 
 def local_url_to_path(url: str) -> Path:
+    """Convert a local URL or plain local path string to a pathlib path."""
     if not url.startswith("file://"):
         return Path(url)
 
@@ -968,6 +972,7 @@ def local_url_to_path(url: str) -> Path:
 
 
 def join_uri(base: str, child: str) -> str:
+    """Join a child path segment to a local path or URI base."""
     protocol = get_protocol(base)
 
     if protocol is None:
@@ -982,6 +987,7 @@ def join_uri(base: str, child: str) -> str:
 
 
 def make_absolute_path(path: Path | str, reference: Path | None = None) -> Path:
+    """Resolve a path against an optional reference path."""
     path = Path(path)
     if path.is_absolute():
         return path
@@ -1006,11 +1012,76 @@ def load_json_file(json_path: Union[str, AnyPath, Path]) -> Any:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}") from e
 
 
-def check_for_substring(product_path: Union[str, AnyPath], pattern: str, text: str) -> bool:
-    """Check if text is present in file at product/pattern location"""
-    path = gl.glob(f"{product_path}/{pattern}")[0]
-    with open(path, "r", encoding="utf8") as f:
-        return text in f.read()
+def any_matching_file_contains_pattern(
+    product_path: str | AnyPath,
+    file_pattern: str,
+    content_pattern: str,
+) -> bool:
+    """
+    Return whether any matching product file contains the requested pattern.
+
+    Files located under ``product_path`` are searched using ``file_pattern``.
+    The contents of each matching file are then scanned using the regular
+    expression provided in ``content_pattern``.
+
+    Parameters
+    ----------
+    product_path : str | AnyPath
+        Root path of the product to inspect.
+    file_pattern : str
+        Glob pattern used to select files relative to ``product_path``.
+    content_pattern : str
+        Regular expression searched within the contents of matching files.
+
+    Returns
+    -------
+    bool
+        ``True`` if at least one matching file contains the pattern,
+        otherwise ``False``.
+    """
+    base = AnyPath.cast(product_path)
+    regex = re.compile(content_pattern)
+
+    for path in base.glob(file_pattern):
+        with path.open("r", encoding="utf8") as f:
+            for line in f:
+                if regex.search(line):
+                    return True
+
+    return False
+
+
+def pattern_missing_in_matching_files(
+    product_path: str | AnyPath,
+    file_pattern: str,
+    content_pattern: str,
+) -> bool:
+    """
+    Return whether a pattern is absent from all matching product files.
+
+    This is the logical inverse of
+    ``any_matching_file_contains_pattern``.
+
+    Parameters
+    ----------
+    product_path : str | AnyPath
+        Root path of the product to inspect.
+    file_pattern : str
+        Glob pattern used to select files relative to ``product_path``.
+    content_pattern : str
+        Regular expression searched within the contents of matching files.
+
+    Returns
+    -------
+    bool
+        ``True`` if no matching file contains the pattern,
+        otherwise ``False``.
+    """
+    return not any_matching_file_contains_pattern(
+        product_path,
+        file_pattern,
+        content_pattern,
+    )
 
 
 def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:
@@ -1075,20 +1146,29 @@ def file_md5(file_path: AnyPath | str) -> str:
 def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
     """
     Validate and format the S3 cloud configuration
+
     Parameters
     ----------
     s3_cloud :
-           key: <key>
-           secret: <secret>
-           client_kwargs:
-            endpoint_url: <url>
-            region_name: <region>
-    or deprecated:
-    s3_cloud :
-           key: <key>
-           secret: <secret>
-           endpoint_url: <url>
-           region_name: <region>
+        Cloud configuration mapping. Expected format::
+
+            {
+                "key": "<key>",
+                "secret": "<secret>",
+                "client_kwargs": {
+                    "endpoint_url": "<url>",
+                    "region_name": "<region>",
+                },
+            }
+
+        Deprecated format::
+
+            {
+                "key": "<key>",
+                "secret": "<secret>",
+                "endpoint_url": "<url>",
+                "region_name": "<region>",
+            }
 
     Returns
     -------

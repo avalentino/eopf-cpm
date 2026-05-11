@@ -35,7 +35,6 @@ from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 )
 def qualitycontrol_cli() -> None:
     """Quality control commands."""
-    pass
 
 
 @qualitycontrol_cli.command(

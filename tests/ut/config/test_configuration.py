@@ -118,6 +118,23 @@ def test_load_environ(clean_conf, FOLDER_WITH_CONFIGS):
 
 @pytest.mark.unit
 @pytest.mark.no_autouse_fixture
+def test_load_environ_scans_once_until_refresh(clean_conf):
+    with mock.patch.dict(os.environ, {"EOPF_SCAN_ONCE": "first"}):
+        config = EOConfiguration()
+        config._load_environ()
+        assert config.scan_once == "first"
+
+        os.environ["EOPF_SCAN_ONCE"] = "second"
+        config._load_environ()
+        assert config.scan_once == "first"
+
+        config.refresh_environ()
+        assert config.scan_once == "second"
+        EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_load_secrets(clean_conf, SECRET_CONF_FILE, SECRET_CONF_FILE2):
     os.environ["SECRET_PASS"] = "<SECRET>"
     os.environ["SECRET_PASS2"] = "<SECRET2>"

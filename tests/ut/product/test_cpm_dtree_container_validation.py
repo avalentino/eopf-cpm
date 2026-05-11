@@ -15,38 +15,38 @@
 from copy import deepcopy
 from pathlib import Path
 
-import dask
+import numpy as np
 import pytest
 import xarray as xr
 from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import load_json_file
 from eopf.product.datatree_container_validation import (
     EOContainerModel,
     container_to_model,
-    is_valid_container,
     model_to_container,
     validate_container_against_model,
 )
 from eopf.product.datatree_product_validation import (
-    MANDATORY_GROUPS,
     EOProductModel,
     EOVariableModel,
 )
 from eopf.product.datatree_validation import AttributeModel, ValidationMode
+from eopf.product.product_stac_convention import StacProductConvention
+from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
 
 
 @pytest.fixture
 def container() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in MANDATORY_GROUPS:
+    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
-            dask.array.random.randint(0, 100, size=(50, 50)),
+            np.random.randint(0, 100, size=(50, 50)),
             name="b01",
         )
         product[f"{group}/image/b01"].attrs["long_name"] = "truc"
@@ -100,7 +100,7 @@ def container() -> DataTree:
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.01",
+            "processing:version": "1.0.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -128,7 +128,7 @@ def container() -> DataTree:
 @pytest.fixture
 def container_model() -> EOContainerModel:
     return EOContainerModel(
-        container_type_regex="S3SLSLSTC",
+        product_type="S3SLSLSTC",
         attrs={
             "stac_discovery/type": AttributeModel(),
             "stac_discovery/stac_version": AttributeModel(),
@@ -171,7 +171,7 @@ def container_model() -> EOContainerModel:
         },
         sub_products={
             "product.*": EOProductModel(
-                product_type_regex="S3SLSLST",
+                product_type="S3SLSLST",
                 attrs={
                     "stac_discovery/type": AttributeModel(),
                     "stac_discovery/stac_version": AttributeModel(),
@@ -240,15 +240,15 @@ def container_model() -> EOContainerModel:
     "validation_mode",
     [
         (ValidationMode.STRUCTURE),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE),
         (ValidationMode.STRUCTURE | ValidationMode.MODEL),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL),
         ValidationMode.NONE,
     ],
 )
 def test_container_is_valid(container, validation_mode):
     print(container.attrs)
-    flag, anom = is_valid_container(container, validation_mode=validation_mode)
+    flag, anom = StacProductConvention.is_valid_container(container, validation_mode=validation_mode)
     print(anom)
     assert flag
 
@@ -313,6 +313,7 @@ def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_model_to_container(container_model):
     container = model_to_container(container_model)
     assert container is not None

@@ -5,18 +5,18 @@ How to develop and orchestrate a new processor based on eopf-cpm ?
 
 Here's a reminder of the structure of a processor:
 
-.. figure:: ../_static/processor_architecture.png
+.. figure:: ../_static/v3_processor_architecture.png
     :width: 500
     :height: 400
     :align: center
     :alt: eopf.product module
 
-    Architecture of an eopf-cpm processor
+    Architecture of an eopf-cpm processor in CPM V3
 
 The main steps to build a processor are:
 
 #. Define the main components of the processor
-#. Create a new DataTree Product
+#. Create a new DataTree Product with its product type,version and processing_software list
 #. (Optional) Create the validation schema of the product :ref:`product_validation`
 #. Create the structure of the processor
 #. Create the processing units
@@ -25,6 +25,7 @@ The main steps to build a processor are:
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
 #. (Optional) Provide the tasktable description for external users to integrate it
+#. (Optional) Register the product spec and versions to CPM to list it in the versioning tools
 
 .. note::
 
@@ -44,8 +45,9 @@ EOPF-CPM provide the concept of :py:class:`~eopf.computing.abstract.EOProcessing
   generates an updated version of this product in output. To do so, a processing unit can be composed with one or many
   sub processing unit or function implementing specific algorithms.
   The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not
-  mandatory: using Dask is up to the developer choices and aims.
-  Please note that the input DataTree contains Dask Arrays as variables and a call of the Dask
+  mandatory: using Dask is up to the developer choices and aims. If your processor requires Dask, declare the
+  ``eopf[parallel]`` extra or equivalent Dask dependencies in your own project.
+  When DataTree variables are Dask arrays, a call to the Dask
   `compute <https://docs.dask.org/en/latest/generated/dask.array.Array.compute.html>`_ method is needed
   to launch Dask computations and to get variables as numpy arrays.
 
@@ -95,8 +97,8 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       from eopf.logging import EOLogging
 
       # import cpm xarray extensions
-      import eopf.product.datatree_cpm_extension
-      import eopf.product.dataarray_cpm_extension
+      import eopf.product.datatree_cpm_accessor
+      import eopf.product.dataarray_cpm_accessor
 
       from copy import copy
 
@@ -128,7 +130,7 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
   .. note::
 
      - One can check if the DataTree is valid against EOPF CPM DataTree constraints using method
-       :py:meth:`~eopf.product.datatree_cpm_extension.CPMProductAccessor.is_valid` through the xarray `cpm` extension
+       :py:meth:`~eopf.product.datatree_cpm_accessor.CPMProductAccessor.is_valid` through the xarray `cpm` extension
 
 - Once the product is created, write it on disk:
 
@@ -146,13 +148,27 @@ Create the structure of the processor
 
 One can implement a very simple processor with the following structure:
 
-.. figure:: ../_static/simple_processor_example.png
-    :width: 500
-    :height: 150
-    :align: center
-    :alt: eopf.product module
+.. mermaid::
 
-    Example of a basic processor
+   flowchart LR
+       in["Input DataTree"]
+
+       subgraph proc["MyNewProcessor"]
+           direction LR
+           run["run(...)"]
+           rechunk["RechunkingUnit<br/>rechunk DataArrays"]
+           compute["SumUnit<br/>compute new variable"]
+           run --> rechunk --> compute
+       end
+
+       cfg["EOConfiguration"]
+       log["EOLogging"]
+       out["Output DataTree"]
+
+       in --> run
+       cfg -. parameters .-> run
+       log -. logger .-> run
+       compute --> out
 
 This processor is composed of two simple processing units:
 
@@ -453,14 +469,14 @@ Here is the model we can establish on our processor:
                     "type": "container",
                     "min_occurs": 1,
                     "spec": {
-                      "container_type_regex": "S01.*",
+                      "product_type": "S01.*",
                       "sub_products": {},
                       "sub_containers": {}
                     }
                 }
             },
             "adfs": {
-                "machin.*": {
+                "adfADT.*": {
                     "spec": {}
                 }
             },

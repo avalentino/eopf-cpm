@@ -1,8 +1,9 @@
 {
+    "product_type": "S03OLCERR",
+    "processing_version": "1.0.0",
+    "mapping_version": "1.0.0",
     "recognition": {
-        "function_uid": "regexp_recognition",
-        "product_type": "S03OLCERR",
-        "processing_version": "0.0"
+        "function_uid": "regexp_recognition"
     },
     "chunk_sizes": {
         "rows": 1024,

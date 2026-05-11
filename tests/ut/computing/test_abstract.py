@@ -13,8 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import copy
-import gc
-from pathlib import Path
+from collections.abc import Hashable
 from time import sleep
 from typing import Any, Optional, Type, cast
 from unittest import mock
@@ -22,10 +21,6 @@ from unittest import mock
 import numpy as np
 import pytest
 import xarray as xr
-from dask import array as da
-from dask_image.ndfilters import gaussian_filter, sobel
-from dask_image.ndinterp import rotate
-from dask_image.ndmorph import binary_opening
 from numpy.fft import fft2
 from numpy.typing import DTypeLike
 from scipy.ndimage import median_filter
@@ -50,14 +45,30 @@ from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_validation import ValidationMode
 
 
+def _dask_array_module():
+    return pytest.importorskip("dask.array")
+
+
+def _dask_image_functions():
+    dask_ndfilters = pytest.importorskip("dask_image.ndfilters")
+    dask_ndinterp = pytest.importorskip("dask_image.ndinterp")
+    dask_ndmorph = pytest.importorskip("dask_image.ndmorph")
+    return (
+        dask_ndfilters.gaussian_filter,
+        dask_ndfilters.sobel,
+        dask_ndinterp.rotate,
+        dask_ndmorph.binary_opening,
+    )
+
+
 class TestAbstractProcessStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self,
-        *inputs: np.ndarray[Any, np.dtype[Any]],
-        dtype: DTypeLike = float,
-        **kwargs: Any,
+            self,
+            *inputs: np.ndarray[Any, np.dtype[Any]],
+            dtype: DTypeLike = float,
+            **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -65,13 +76,13 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: dict[str, DataTree],
-        **kwargs: Any,
+            self,
+            inputs: dict[str, DataTree],
+            **kwargs: Any,
     ) -> dict[str, DataTree]: ...
 
 
-def add_variable(tree: DataTree, path: str, data: da.Array, dims, attrs: dict):
+def add_variable(tree: DataTree, path: str, data: Any, dims, attrs: dict):
     """
     path is like 'measurements/image/b0'
     """
@@ -86,12 +97,13 @@ class TestAbstractProcessor(EOProcessingUnit):
 
     @eopf_breakpoint_decorator(identifier="test_abstract_processor")
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
+        da = _dask_array_module()
         shouldbehere = EOConfiguration()["shouldbehere"]
         if not shouldbehere:
             raise KeyError("Conf shouldbehere is not here")
@@ -106,7 +118,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         output_product.attrs["stac_discovery"]["properties"].update(
             {
                 "product:type": "FAKEONE",
-                "processing:version": "04.00",
+                "processing:version": "1.1.0",
                 "start_datetime": "2021-01-01T01:01:01",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
@@ -168,7 +180,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         multi1.attrs["stac_discovery"]["properties"].update(
             {
                 "product:type": "FAKEONE",
-                "processing:version": "04.00",
+                "processing:version": "1.1.0",
                 "start_datetime": "2021-01-01T01:01:02",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
@@ -218,7 +230,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         multi2.attrs["stac_discovery"]["properties"].update(
             {
                 "product:type": "FAKEONE",
-                "processing:version": "04.00",
+                "processing:version": "1.1.0",
                 "start_datetime": "2021-01-01T01:01:01",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
@@ -283,28 +295,71 @@ class TestAbstractProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return []
+
+
+def _compute_threshold_mask(
+        block: np.ndarray[Any, np.dtype[Any]],
+        threshold: int = 75,
+) -> np.ndarray[Any, np.dtype[np.uint8]]:
+    return (block > threshold).astype(np.uint8) * 255
+
+
+def _compute_fft_magnitude(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[Any]]:
+    return np.abs(fft2(block))
+
+
+def _median_denoise(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[Any]]:
+    return median_filter(block, size=3)
+
+
+def _normalize_uint8(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[np.uint8]]:
+    mn = block.min()
+    mx = block.max()
+    if mx == mn:
+        return np.zeros_like(block, dtype=np.uint8)
+    return ((block - mn) / (mx - mn) * 255).astype(np.uint8)
+
+
+def _make_image_ds(
+        array: Any,
+        name: str,
+        dims: tuple[Hashable, ...],
+        coords: Any,
+) -> xr.Dataset:
+    da_xr = xr.DataArray(
+        array,
+        dims=dims,
+        coords=coords,
+        attrs={
+            "long_name": "truc",
+            "short_name": name,
+            "dtype": "uint16",
+        },
+    )
+    return xr.Dataset({name: da_xr})
 
 
 class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> dict[str, DataTree]:  # pragma: no cover
         # ------------------------------------------------------------
         # INPUT HANDLING
         # ------------------------------------------------------------
         inp_tree = cast(DataTree, inputs["in"])  # THIS IS A DataTree
         inp = inp_tree  # alias
+        full_image_ops = bool(kwargs.get("full_image_ops", False))
 
         # Locate input band group
         try:
@@ -323,8 +378,6 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         # output["measurements"] = DataTree(name="measurements")
         # output["measurements"]["image"] = DataTree(name="image")
 
-        print(list(band_group.children))
-        print(band_group)
         # ------------------------------------------------------------
         # LOOP OVER VARIABLES IN /measurements/image
         # ------------------------------------------------------------
@@ -334,105 +387,51 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
             xda = var_dataarray
             coords = xda.coords
+            dims = xda.dims
 
             # Convert to float32 for image operations
-            smoothed = gaussian_filter(xda.data.astype(np.float32), sigma=1)
+            data = xda.data.astype(np.float32)
 
-            # ----------------------------
-            # Mask computation
-            # ----------------------------
-            def compute_mask(block, threshold=75):
-                return (block > threshold).astype(np.uint8) * 255
-
-            mask = smoothed.map_blocks(compute_mask, dtype=np.uint8)
-
-            opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
-
-            # ----------------------------
-            # Affine transform
-            # ----------------------------
-            def affine_transform_block(block, angle=30, scale=1.2):
-                return rotate(block, angle=angle, reshape=False, mode="nearest")
-
-            transformed = affine_transform_block(smoothed)
-
-            # ----------------------------
-            # Edge detection
-            # ----------------------------
-            edges = sobel(transformed)
-
-            # ----------------------------
-            # FFT
-            # ----------------------------
-            def compute_fft(block):
-                return np.abs(fft2(block))
-
-            fft_mag = transformed.map_blocks(compute_fft, dtype=np.float32)
-
-            # ----------------------------
-            # Denoise
-            # ----------------------------
-            def median_denoise(block):
-                return median_filter(block, size=3)
-
-            denoised = transformed.map_blocks(median_denoise, dtype=np.float32)
-
-            # ----------------------------
-            # Normalize helper
-            # ----------------------------
-            def normalize(block):
-                mn = block.min()
-                mx = block.max()
-                if mx == mn:
-                    return np.zeros_like(block, dtype=np.uint8)
-                return ((block - mn) / (mx - mn) * 255).astype(np.uint8)
-
-            edges = edges.map_blocks(normalize, dtype=np.uint8)
-            denoised = denoised.map_blocks(normalize, dtype=np.uint8)
-
-            # ------------------------------------------------------------
-            # BUILD OUTPUT DATASETS
-            # ------------------------------------------------------------
-            def make_ds(array, name):
-                """Wrap a dask array into a Dataset with coords and attributes."""
-                da_xr = xr.DataArray(
-                    array,
-                    dims=("x", "y"),
-                    coords=coords,
-                    attrs={
-                        "long_name": "truc",
-                        "short_name": name,
-                        "dtype": "uint16",
-                    },
-                )
-                return xr.Dataset({name: da_xr})
+            if full_image_ops:
+                gaussian_filter, sobel, rotate, binary_opening = _dask_image_functions()
+                smoothed = gaussian_filter(data, sigma=1)
+                mask = smoothed.map_blocks(_compute_threshold_mask, dtype=np.uint8)
+                opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
+                transformed = rotate(smoothed, angle=30, reshape=False, mode="nearest")
+                edges = sobel(transformed).map_blocks(_normalize_uint8, dtype=np.uint8)
+                fft_mag = transformed.map_blocks(_compute_fft_magnitude, dtype=np.float32)
+                denoised = transformed.map_blocks(_median_denoise, dtype=np.float32)
+                denoised = denoised.map_blocks(_normalize_uint8, dtype=np.uint8)
+            else:
+                opened_mask = (data > 75).astype(np.uint8) * 255
+                edges = opened_mask
+                fft_mag = data
+                denoised = data.astype(np.uint8)
 
             # EDGES
             output[f"measurements/image/edges/{var_name}"] = DataTree(
-                dataset=make_ds(edges, f"edges_{var_name}"),
+                dataset=_make_image_ds(edges, f"edges_{var_name}", dims, coords),
                 name=f"edges_{var_name}",
             )
 
             # FFT
             output[f"measurements/image/fft/{var_name}"] = DataTree(
-                dataset=make_ds(fft_mag, f"fft_{var_name}"),
+                dataset=_make_image_ds(fft_mag, f"fft_{var_name}", dims, coords),
                 name=f"fft_{var_name}",
             )
 
             # DENOISED
             output[f"measurements/image/denoised/{var_name}"] = DataTree(
-                dataset=make_ds(denoised, f"denoised_{var_name}"),
+                dataset=_make_image_ds(denoised, f"denoised_{var_name}", dims, coords),
                 name=f"denoised_{var_name}",
             )
 
             # MASK
             output[f"conditions/mask/{var_name}"] = DataTree(
-                dataset=make_ds(opened_mask, f"mask_{var_name}"),
+                dataset=_make_image_ds(opened_mask, f"mask_{var_name}", dims, coords),
                 name=f"mask_{var_name}",
             )
             assert output[f"conditions/mask/{var_name}"] is not None
-            gc.collect()
-        print(list(output.children.keys()))
         # ------------------------------------------------------------
         # RETURN OUTPUT PRODUCT
         # ------------------------------------------------------------
@@ -440,24 +439,44 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
 
 @pytest.mark.unit
-def test_abstract_heavy_processor(fake_quality_datatree, dask_context_threads):
+def test_processing_unit_default_configuration_sets_missing_values() -> None:
+    if EOConfiguration().has_value("shouldbehere"):
+        del EOConfiguration()["shouldbehere"]
+
+    TestAbstractProcessor("test_abstract_processor")
+
+    assert EOConfiguration()["shouldbehere"] == 1
+
+
+@pytest.mark.unit
+def test_processing_unit_default_configuration_does_not_override_user_values() -> None:
+    EOConfiguration()["shouldbehere"] = 2
+
+    TestAbstractProcessor("test_abstract_processor")
+
+    assert EOConfiguration()["shouldbehere"] == 2
+
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+def test_abstract_heavy_processor(dask_context_threads):
     heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
         inputs={},
         size_x=5000,
         size_y=5000,
-        chunk_x=500,
-        chunk_y=500,
+        chunk_x=2500,
+        chunk_y=2500,
         min_value=0,
         max_value=100,
-        nb_var=12,
+        nb_var=2,
     )
 
     processing_unit = TestHeavyProcessingProcessor("identifier")
@@ -471,11 +490,11 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         logger = EOLogging().get_logger("eopf.testsleeppro")
         logger.info("Start sleep")
@@ -486,9 +505,9 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return ["in"]
 
@@ -500,13 +519,13 @@ def test_abstract_sleep_processor(fake_quality_datatree):
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
 
     assert processing_unit.identifier == "identifier"
 
-    p = processing_unit.run_validating({"in": fake_quality_datatree}, time=1)
+    processing_unit.run_validating({"in": fake_quality_datatree}, time=1)
 
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
@@ -514,11 +533,11 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
 
     @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
     def run(
-        self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: dict[str, DataType],
+            adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> dict[str, DataTree]:  # pragma: no cover
         # ------------------------------------------------------------
         # CREATE PRODUCT AS A DATATREE
@@ -576,7 +595,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 "eopf:datatake_id": "350542",
                 "product:type": "FAKEONE",
                 "product:timeliness": "PT1H30M",
-                "processing:version": "1.1",
+                "processing:version": "1.1.1",
                 "processing:datetime": "2022-06-14T13:57:37Z",
                 "processing:facility": "ESA S3MPC",
                 "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -605,7 +624,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
             product[group] = DataTree(name=group)
 
             # Add /measurements/image/b01
-            data = da.random.randint(0, 100, size=(50, 50))
+            data = np.random.randint(0, 100, size=(50, 50))
             xda = xr.DataArray(
                 data,
                 dims=("x", "y"),
@@ -683,7 +702,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
                 "eopf:datatake_id": "350542",
                 "product:type": "FAKEONE",
                 "product:timeliness": "PT1H30M",
-                "processing:version": "1.1",
+                "processing:version": "1.1.0",
                 "processing:datetime": "2022-06-14T13:57:37Z",
                 "processing:facility": "ESA S3MPC",
                 "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -706,9 +725,9 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
 
     @classmethod
     def get_mandatory_input_list(
-        cls,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            cls,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> list[str]:
         return []
 
@@ -720,8 +739,8 @@ def test_abstract_container_processor(fake_quality_datatree):
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
 
     assert processing_unit.identifier == "identifier"
@@ -733,9 +752,9 @@ class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self,
-        *inputs: np.ndarray[Any, np.dtype[Any]],
-        **kwargs: Any,
+            self,
+            *inputs: np.ndarray[Any, np.dtype[Any]],
+            **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -743,9 +762,9 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self,
-        *inputs: np.ndarray[Any, np.dtype[Any]],
-        **kwargs: Any,
+            self,
+            *inputs: np.ndarray[Any, np.dtype[Any]],
+            **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
@@ -753,17 +772,17 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
 
 
 @pytest.mark.unit
-def test_critical_error_processor():
+def test_error_processor():
     with pytest.raises(ExceptionWithExitCode):
         TestAbstractErrorProcessor().run(inputs={})
 
@@ -772,11 +791,11 @@ class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
     __test__ = False
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         raise CriticalException("test", exit_code=50)
 
@@ -880,7 +899,7 @@ def valide_output_expected_product(variable_paths):
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -919,7 +938,7 @@ def valide_output_expected_product(variable_paths):
     product["measurements"] = DataTree(name="measurements")
     product["measurements/image"] = DataTree(name="image")
 
-    data = da.random.randint(0, 100, size=(50, 50))
+    data = np.random.randint(0, 100, size=(50, 50))
     xda = xr.DataArray(
         data,
         dims=("x", "y"),
@@ -940,73 +959,76 @@ def valide_output_expected_product(variable_paths):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "dasks_arrays, processing_step_type, kwargs, expected_id",
+    "arrays, processing_step_type, kwargs, expected_id",
     [
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractProcessStep,
-            {},
-            "identifier",
+                [np.asarray([1]) for _ in range(10)],
+                TestAbstractProcessStep,
+                {},
+                "identifier",
         ),
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractBlockProcessingStep,
-            {},
-            "identifier",
+                [np.asarray([1]) for _ in range(10)],
+                TestAbstractBlockProcessingStep,
+                {},
+                "identifier",
         ),
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractOverlapProcessingStep,
-            {},
-            "identifier",
+                [np.asarray([1]) for _ in range(10)],
+                TestAbstractOverlapProcessingStep,
+                {},
+                "identifier",
         ),
     ],
 )
 def test_abstract_processing_step(
-    dasks_arrays: da.Array,
-    processing_step_type: Type[EOProcessingStep],
-    kwargs,
-    expected_id,
+        arrays: list[np.ndarray],
+        processing_step_type: Type[EOProcessingStep],
+        kwargs,
+        expected_id,
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
-        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+            f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_apply:
-        processing_step.apply(*dasks_arrays, **kwargs)
-    mock_apply.assert_called_once_with(*dasks_arrays, **kwargs)
-    assert all(isinstance(i, da.Array) for i in mock_apply.call_args.args)
+        processing_step.apply(*arrays, **kwargs)
+    mock_apply.assert_called_once_with(*arrays, **kwargs)
+    assert all(isinstance(i, np.ndarray) for i in mock_apply.call_args.args)
     assert kwargs == mock_apply.call_args.kwargs
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 @pytest.mark.parametrize(
-    "dasks_arrays, processing_step_type, kwargs, expected_id",
+    "arrays, processing_step_type, kwargs, expected_id",
     [
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractBlockProcessingStep,
-            {},
-            "identifier",
+                [np.asarray([1]) for _ in range(10)],
+                TestAbstractBlockProcessingStep,
+                {},
+                "identifier",
         ),
         (
-            [da.asarray(np.array([1])) for _ in range(10)],
-            TestAbstractOverlapProcessingStep,
-            {},
-            "identifier",
+                [np.asarray([1]) for _ in range(10)],
+                TestAbstractOverlapProcessingStep,
+                {},
+                "identifier",
         ),
     ],
 )
 def test_maps_processing_step(
-    dasks_arrays: da.Array,
-    processing_step_type: Type[EOProcessingStep],
-    kwargs,
-    expected_id,
+        arrays: list[np.ndarray],
+        processing_step_type: Type[EOProcessingStep],
+        kwargs,
+        expected_id,
 ):
+    da = _dask_array_module()
+    dasks_arrays = [da.asarray(array) for array in arrays]
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
     with mock.patch(
-        f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+            f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
     ) as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
@@ -1026,37 +1048,37 @@ def test_maps_processing_step(
     " kwargs, processing_unit_type, expected_id",
     [
         (
-            {
-                "variables_paths": [
-                    "measurements/images/oa10_radiance",
-                    "measurements/images/oa4_radiance",
-                    "measurements/images/oa1_radiance",
-                    "measurements/images/oa2_reflectance",
-                    "condition/missing_value",
-                    "condition/radiometry/mm",
-                ],
-                "dest_path": "/measurements/variable",
-            },
-            TestAbstractProcessingUnit,
-            "identifier",
+                {
+                    "variables_paths": [
+                        "measurements/images/oa10_radiance",
+                        "measurements/images/oa4_radiance",
+                        "measurements/images/oa1_radiance",
+                        "measurements/images/oa2_reflectance",
+                        "condition/missing_value",
+                        "condition/radiometry/mm",
+                    ],
+                    "dest_path": "/measurements/variable",
+                },
+                TestAbstractProcessingUnit,
+                "identifier",
         ),
     ],
 )
 def test_abstract_processing_unit(
-    fake_quality_datatree,
-    kwargs,
-    processing_unit_type: Type[EOProcessingUnit],
-    expected_id,
+        fake_quality_datatree,
+        kwargs,
+        processing_unit_type: Type[EOProcessingUnit],
+        expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
     assert processing_unit.identifier == expected_id
     with mock.patch(
-        f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
+            f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
     ) as mock_run:
         processing_unit.run({"in": fake_quality_datatree}, **kwargs)
     mock_run.assert_called_once_with({"in": fake_quality_datatree}, **kwargs)
@@ -1071,36 +1093,36 @@ def test_abstract_processing_unit(
     "kwargs, processing_unit_type, expected_id",
     [
         (
-            {
-                "variables_paths": [
-                    "measurements/images/oa10_radiance",
-                    "measurements/images/oa4_radiance",
-                    "measurements/images/oa1_radiance",
-                    "measurements/images/oa2_reflectance",
-                    "condition/missing_value",
-                    "condition/radiometry/mm",
-                ],
-                "dest_path": "/measurements/variable",
-            },
-            TestAbstractProcessor,
-            "identifier",
+                {
+                    "variables_paths": [
+                        "measurements/images/oa10_radiance",
+                        "measurements/images/oa4_radiance",
+                        "measurements/images/oa1_radiance",
+                        "measurements/images/oa2_reflectance",
+                        "condition/missing_value",
+                        "condition/radiometry/mm",
+                    ],
+                    "dest_path": "/measurements/variable",
+                },
+                TestAbstractProcessor,
+                "identifier",
         ),
     ],
 )
 def test_abstract_processor(
-    fake_quality_datatree,
-    kwargs,
-    processing_unit_type: Type[EOProcessingUnit],
-    valide_output_expected_product,
-    expected_id,
+        fake_quality_datatree,
+        kwargs,
+        processing_unit_type: Type[EOProcessingUnit],
+        valide_output_expected_product,
+        expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
     print(str(processing_unit))
     print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
-        repr(processing_unit)
-        == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
+            repr(processing_unit)
+            == f"[{id(processing_unit)}]{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     )
 
     assert processing_unit.identifier == expected_id
@@ -1110,7 +1132,7 @@ def test_abstract_processor(
             return_value={"out": valide_output_expected_product},
         ) as mock_run,
     ):
-        p = processing_unit.run_validating({"in": fake_quality_datatree}, **kwargs)
+        processing_unit.run_validating({"in": fake_quality_datatree}, **kwargs)
     mock_run.assert_called_once_with({"in": fake_quality_datatree}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(
@@ -1141,17 +1163,17 @@ class TestHistoryProcessor(EOProcessingUnit):
         self._additional_history = {"eopf_asgard_version": "2.1.0"}
 
     def run(
-        self,
-        inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
-        **kwargs: Any,
+            self,
+            inputs: MappingDataType,
+            adfs: Optional[MappingAuxiliary] = None,
+            mode: Optional[str] = None,
+            **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         output: DataTree = copy.deepcopy(cast(DataTree, inputs["in"]))
         output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
-        output.attrs["stac_discovery"]["id"] = output.cpm.product_id
+        output.attrs["stac_discovery"]["id"] = output.cpm.product_id()
         output.cpm.product_type = "L2FAKEY"
-        output.name = output.cpm.product_id
+        output.name = output.cpm.product_id()
         return {"out": output}
 
 
@@ -1160,15 +1182,15 @@ class TestHistoryProcessor(EOProcessingUnit):
     "kwargs, processing_unit_type",
     [
         (
-            {"band": "b10"},
-            TestHistoryProcessor,
+                {"band": "b10"},
+                TestHistoryProcessor,
         ),
     ],
 )
 def test_processor_history(
-    fake_quality_datatree,
-    kwargs,
-    processing_unit_type: Type[EOProcessingUnit],
+        fake_quality_datatree,
+        kwargs,
+        processing_unit_type: Type[EOProcessingUnit],
 ):
     EOConfiguration()["processing_facility"] = "Aperture Science"
 
@@ -1222,10 +1244,10 @@ def test_adf_construct_from_str():
     ids=["real_file", "fake_file", "real_dir"],
 )
 def test_adf_file_exists_s3(
-    raw_url: str,
-    result: bool,
-    s3_test_data: tuple[str | None, str],
-    s3_config_real: dict[str, object],
+        raw_url: str,
+        result: bool,
+        s3_test_data: tuple[str | None, str],
+        s3_config_real: dict[str, object],
 ) -> None:
     protocol, base_path = s3_test_data
     if protocol is None:

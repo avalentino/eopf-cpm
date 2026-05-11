@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+  <title id="title">CPM V3 DataTree product model</title>
+  <desc id="desc">Diagram showing a root DataTree with measurements, quality and conditions nodes, plus STAC and processing metadata.</desc>
+  <style>
+    .title { font: 700 26px sans-serif; fill: #16324f; }
+    .label { font: 600 18px sans-serif; fill: #16324f; }
+    .text { font: 16px sans-serif; fill: #1f2933; }
+    .small { font: 14px sans-serif; fill: #334e68; }
+    .root { fill: #d9f0ff; stroke: #1d6fa5; stroke-width: 2.5; }
+    .measure { fill: #e7f7e7; stroke: #2f855a; stroke-width: 2.5; }
+    .quality { fill: #fff8cc; stroke: #b7791f; stroke-width: 2.5; }
+    .cond { fill: #ffe8d9; stroke: #c05621; stroke-width: 2.5; }
+    .meta { fill: #f5f7fa; stroke: #7b8794; stroke-width: 2; }
+    .line { stroke: #486581; stroke-width: 3; fill: none; }
+    .dash { stroke: #7b8794; stroke-width: 2; stroke-dasharray: 7 6; fill: none; }
+  </style>
+
+  <rect x="30" y="24" width="920" height="472" rx="22" fill="#ffffff" stroke="#cbd2d9" stroke-width="2"/>
+  <text x="55" y="60" class="title">CPM V3 DataTree model</text>
+
+  <rect x="290" y="94" width="400" height="88" rx="16" class="root"/>
+  <text x="490" y="128" text-anchor="middle" class="label">Root DataTree</text>
+  <text x="490" y="154" text-anchor="middle" class="text">STAC, versioning, history</text>
+
+  <path d="M490 182 L490 230" class="line"/>
+  <path d="M250 230 L730 230" class="line"/>
+  <path d="M250 230 L250 256" class="line"/>
+  <path d="M490 230 L490 256" class="line"/>
+  <path d="M730 230 L730 256" class="line"/>
+
+  <rect x="110" y="256" width="280" height="118" rx="16" class="measure"/>
+  <text x="250" y="292" text-anchor="middle" class="label">measurements</text>
+  <text x="250" y="319" text-anchor="middle" class="text">science data</text>
+  <text x="250" y="345" text-anchor="middle" class="small">grids, bands, orphans</text>
+
+  <rect x="350" y="256" width="280" height="118" rx="16" class="quality"/>
+  <text x="490" y="292" text-anchor="middle" class="label">quality</text>
+  <text x="490" y="319" text-anchor="middle" class="text">flags and QC</text>
+  <text x="490" y="345" text-anchor="middle" class="small">native xarray nodes</text>
+
+  <rect x="590" y="256" width="280" height="118" rx="16" class="cond"/>
+  <text x="730" y="292" text-anchor="middle" class="label">conditions</text>
+  <text x="730" y="319" text-anchor="middle" class="text">geometry, meteo, instrument</text>
+  <text x="730" y="345" text-anchor="middle" class="small">coords and context</text>
+
+  <rect x="70" y="410" width="390" height="60" rx="12" class="meta"/>
+  <text x="265" y="436" text-anchor="middle" class="label">CPM accessor</text>
+  <text x="265" y="458" text-anchor="middle" class="small"><tspan font-weight="700">tree.cpm</tspan></text>
+
+  <rect x="520" y="410" width="360" height="60" rx="12" class="meta"/>
+  <text x="700" y="436" text-anchor="middle" class="label">Native xarray</text>
+  <text x="700" y="458" text-anchor="middle" class="small">Dataset nodes, DataArray variables</text>
+
+  <path d="M210 374 L210 410" class="dash"/>
+  <path d="M770 374 L770 410" class="dash"/>
+</svg>

@@ -21,6 +21,8 @@ from click.testing import CliRunner
 from eopf.cli.cli_model import create_model, validate_model
 from eopf.common.file_utils import AnyPath
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
 
 @pytest.mark.unit
 def test_cli_model(OUTPUT_DIR, S2_MSIL2A_unit):

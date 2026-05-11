@@ -27,13 +27,12 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Optional, Tuple, Union
 
-from distributed import get_client
 from xarray import DataTree
 
+from eopf.common.type_utils import require_distributed
 from eopf.config import EOConfiguration
-from eopf.dask_utils import init_from_eo_configuration
 from eopf.logging import EOLogging
-from eopf.product.datatree_validation import ValidationMode, is_valid
+from eopf.product.datatree_validation import ValidationMode
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import open_datatree, write_datatree
 from eopf.store.writer_registry import EOWriterRegistry
@@ -115,7 +114,7 @@ def convert(
                 )
             writer = EOWriterRegistry.get_by_name(target_store_kwargs["engine"])
             if naming_strategy == NamingStrategy.PRODUCT_ID:
-                target_fpath = Path(target_path) / f"{eop.cpm.product_id}{writer.DEFAULT_EXTENSION}"
+                target_fpath = Path(target_path) / f"{eop.cpm.product_id()}{writer.DEFAULT_EXTENSION}"
             else:
                 target_fpath = Path(target_path) / f"{eop.name}{writer.DEFAULT_EXTENSION}"
         LOGGER.info(
@@ -143,7 +142,7 @@ def _init_args(
 
 def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
     validation_mode = ValidationMode.NONE
-    _, anomalies = is_valid(eop, validation_mode=validation_mode)
+    _, anomalies = eop.cpm.is_valid(validation_mode=validation_mode)
 
     if len(anomalies) != 0:
         logger.warning(f"Product {eop.name} is not valid !!!")
@@ -160,12 +159,13 @@ def _setup_dask() -> Union[Any]:
     dask_context_manager: Union[Any] = contextlib.nullcontext()
     if eopf_config.store__convert__use_multithreading:
         LOGGER.debug("MultiThread Convert enabled")
-        try:
-            client = get_client()
-            if client is None:
-                # default to multithread local cluster
-                dask_context_manager = init_from_eo_configuration()
-        except Exception:
-            # no client ? # default to EOConfigured one
+        require_distributed("Multithreaded convert")
+        from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
+        from eopf.dask_utils.dask_helpers import get_distributed_client
+
+        client = get_distributed_client()
+        if client is None:
+            # default to cluster setup in eo configuration
             dask_context_manager = init_from_eo_configuration()
+
     return dask_context_manager

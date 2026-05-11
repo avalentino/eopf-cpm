@@ -15,8 +15,12 @@
 import hypothesis.extra.numpy as xps
 import hypothesis.strategies as st
 import pytest
+
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("distributed")
+
 from distributed.utils_test import loop_in_thread  # noqa
-from hypothesis import HealthCheck, given, settings
+
 
 
 @st.composite

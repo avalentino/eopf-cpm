@@ -134,8 +134,111 @@ When going distributed a lot of external elements are adding complexity in the e
 The dask documentation on this topic is enough to have an idea of the tasks to perform to optimize the computation:
 https://distributed.dask.org/en/stable/diagnosing-performance.html
 
-This relies mostly on the dashboard and performance report file (activated in the eopf dask context) but you can also
-use distributed.client.profile function to profile a specific computation.
+This relies mostly on the dashboard, the performance report file, and the
+task stream export available in ``DaskContext``. You can also use
+``distributed.client.profile`` to profile a specific computation.
+
+
+Distributed diagnostics helpers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In addition to the dashboard and the HTML performance report, the
+``distributed`` package also provides small diagnostics helpers that are
+useful when you already have a running distributed client and want to
+inspect one aspect of the execution more closely.
+
+These helpers are not specific to CPM. They are part of
+``distributed.diagnostics`` and can be used directly inside a
+``DaskContext``.
+
+
+Export the task stream from ``DaskContext``
++++++++++++++++++++++++++++++++++++++++++++
+
+If you want a standalone HTML view focused on task scheduling and task
+durations, configure ``task_stream_file`` on ``DaskContext``.
+
+.. code-block:: python
+
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
+
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"n_workers": 2, "threads_per_worker": 1},
+        task_stream_file="task-stream.html",
+    ):
+        result = x.mean().compute()
+
+This wraps Dask's ``distributed.get_task_stream(..., plot="save")``
+context manager and writes a dedicated HTML file for the computations
+executed inside the ``DaskContext`` lifetime.
+
+
+Track cluster memory with ``MemorySampler``
++++++++++++++++++++++++++++++++++++++++++++
+
+``distributed.diagnostics.memory_sampler.MemorySampler`` records the
+memory usage observed on the cluster while a computation is running. It
+is a good fit when users report memory spikes, spilling, or worker
+restarts and you want to correlate them with one specific computation.
+
+Example:
+
+.. code-block:: python
+
+    import dask.array as da
+    from distributed.diagnostics.memory_sampler import MemorySampler
+
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
+
+    x = da.random.random((20_000, 20_000), chunks=(2_000, 2_000))
+
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        ms = MemorySampler()
+
+        with ms.sample("mean", client=ctx.client, interval=0.2):
+            result = x.mean().compute()
+
+        print(result)
+        print(ms.samples)
+
+``MemorySampler`` does not replace the dashboard. It is more targeted:
+
+- use the dashboard or performance report for a full execution view
+- use ``MemorySampler`` when memory behaviour is the main question
+- use it to compare two chunking strategies or two implementations of the
+  same algorithm
+
+If you do not need direct programmatic access to ``MemorySampler``,
+``DaskContext`` can also manage it for you and export the samples to CSV
+through ``memory_sampler_file`` and ``memory_sampler_config``.
+
+
+Other useful distributed diagnostics
+++++++++++++++++++++++++++++++++++++
+
+Other diagnostics utilities are also useful in day-to-day investigation:
+
+- ``distributed.progress(...)`` or the notebook progress bar helpers
+  give quick feedback on a submitted computation without opening the
+  dashboard
+- ``distributed.client.Client.profile(...)`` helps inspect CPU activity
+  on workers for a given time window
+- scheduler plugins from ``distributed.diagnostics.plugin`` let advanced
+  users attach custom hooks to task transitions, worker events, or other
+  scheduler-level events
+
+For most CPM users the practical order is:
+
+1. start with the dashboard and the performance report
+2. add ``MemorySampler`` if the issue looks memory-related
+3. use ``Client.profile(...)`` or custom plugins only for more focused
+   debugging sessions
 
 You have to look at:
  * Task size vs. overhead (too many tiny tasks → scheduling overhead dominates).

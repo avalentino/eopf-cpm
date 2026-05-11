@@ -1,4 +1,7 @@
 {
+    "product_type": "FAKEONE",
+    "processing_version": "1.0.0",
+    "model_version": "1.0.0",
     "product_type_regex": "FAKEONE",
     "variables": {
         "/measurements/radiance/oa01_radiance": {

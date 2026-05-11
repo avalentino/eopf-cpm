@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, TextIO, Union, overload
 
 import xarray as xr
 from lxml import etree
-from lxml.etree import _ElementUnicodeResult
+from lxml.etree import _ElementUnicodeResult  # pylint: disable=no-name-in-module
 
 from eopf.exceptions.errors import XmlXpathError
 
@@ -77,6 +77,19 @@ def get_namespaces(dom: Any) -> Dict[str, str]:
 
 # Redefine it here to fix AttributeError: module 'lxml.etree' has no attribute '_ElementOrTree'
 _ElementOrTree = Union[etree._Element, etree._ElementTree]
+XMLTag = str | bytes | bytearray | etree.QName
+
+
+def xml_tag_text(tag: XMLTag) -> str:
+    """Return an XML tag value as text.
+
+    ``types-lxml`` correctly models ``_Element.tag`` as a union because
+    lxml can expose tags as text, bytes, or ``QName``. Normalize the value
+    before using string operations such as ``endswith`` or ``split``.
+    """
+    if isinstance(tag, bytes | bytearray):
+        return bytes(tag).decode()
+    return str(tag)
 
 
 def get_xpath_results(dom: _ElementOrTree, xpath: str, namespaces: dict[str, str]) -> Any:
@@ -180,11 +193,10 @@ def flatten_str_list(xpath_result: list[etree._Element]) -> Optional[str]:
             if len(xpath_result) == 1:
                 if xpath_result[0].text is not None:
                     return xpath_result[0].text
-                else:
-                    ret = ""
-                    for val in xpath_result[0].values():
-                        ret = ret + " " + str(val)
-                    return ret[1:]
+                ret = ""
+                for val in xpath_result[0].values():
+                    ret = ret + " " + str(val)
+                return ret[1:]
             else:
                 return ",".join([elt.text for elt in xpath_result])
 

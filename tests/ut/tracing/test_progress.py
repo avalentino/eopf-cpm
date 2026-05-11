@@ -17,6 +17,10 @@ import time
 
 import pytest
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+pytest.importorskip("distributed")
+
 from eopf.tracing import EOProgress
 
 

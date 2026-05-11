@@ -21,6 +21,7 @@ hold the constants and enums of the project
 
 import os.path
 from enum import Enum
+from pathlib import Path
 from typing import Any, Final, Literal
 
 import numpy as np
@@ -122,16 +123,18 @@ ZARR_EOV_ATTRS = "_eopf_attrs"
 
 # EOProduct/EOContainer
 EOPF_CATEGORY_ATTR: Final = "eopf_category"
+
+# Static type
+ProductKind = Literal["eoproduct", "eocontainer", "unknown"]
+
 # Runtime constants
 EOPRODUCT_CATEGORY: Literal["eoproduct"] = "eoproduct"
 EOCONTAINER_CATEGORY: Literal["eocontainer"] = "eocontainer"
-UNKNOWN_CATEGORY = "unknown"
-
-# Static type
-ProductKind = Literal["eoproduct", "eocontainer"]
+UNKNOWN_CATEGORY: Literal["unknown"] = "unknown"
 
 
-def get_product_kind(attrs: dict[str, Any]) -> str:
+def get_product_kind(attrs: dict[str, Any]) -> ProductKind:
+    """Infer the CPM product kind from root attributes."""
     if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
         if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (
             EOCONTAINER_CATEGORY,
@@ -144,7 +147,7 @@ def get_product_kind(attrs: dict[str, Any]) -> str:
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 # Path constants
-EOPF_CPM_PATH = eopf.__path__[0]
+EOPF_CPM_PATH = Path(eopf.__file__).parent
 EOPF_CPM_DEFAULT_CONFIG_FILE = os.path.join(EOPF_CPM_PATH, "config", "default", "eopf.toml")
 
 ROOT_PATH_DATATREE = "/"

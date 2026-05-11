@@ -2,7 +2,6 @@ import sys
 from cmath import inf
 from typing import Any, Mapping
 
-import dask.array as da
 import hypothesis.extra.numpy as xps
 import hypothesis.extra.pytz as xptz
 import hypothesis.strategies as st
@@ -10,6 +9,9 @@ import numpy as np
 import pytest
 from hypothesis import assume, given
 from xarray import DataArray
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.common.constants import (
     ADD_OFFSET,
@@ -32,6 +34,7 @@ from eopf.common.type_utils import convert_to_native_python_type, reverse_conv
 from eopf.product.utils.dtree_transformers_utils import (
     transformation_apply_spacing,
     transformation_astype,
+    transformation_astype_datetime64,
     transformation_attributes,
     transformation_dimensions,
     transformation_dopplerTime,
@@ -74,11 +77,63 @@ def test_transformation_astype_datetime64():
 
     out = transformation_astype(da_in, "datetime64[ns]")
 
-    # dtype is NOT changed by your function (decode_cf preserves US)
+    # Missing CF-style units means datetime conversion is skipped.
+    assert out is da_in
     assert out.dtype == np.dtype("datetime64[us]")
 
-    # attribute *is* updated to ns
-    assert out.attrs[DTYPE] == "<M8[ns]"
+
+@pytest.mark.unit
+def test_transformation_astype_datetime64_converts_offsets_from_units():
+    da_in = DataArray(
+        np.array([0, 1, 2], dtype=np.int64),
+        dims=["time"],
+        attrs={"units": "seconds since 2024-01-01T00:00:00Z", "keep": "me"},
+        name="time_var",
+    )
+
+    out = transformation_astype_datetime64(da_in, "datetime64[ns]")
+
+    assert out.name == "time_var"
+    assert out.dims == ("time",)
+    assert out.attrs == {"keep": "me"}
+    np.testing.assert_array_equal(
+        out.values,
+        np.array(
+            [
+                "2024-01-01T00:00:00.000000000",
+                "2024-01-01T00:00:01.000000000",
+                "2024-01-01T00:00:02.000000000",
+            ],
+            dtype="datetime64[ns]",
+        ),
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "attrs",
+    [
+        {},
+        {"units": "not a cf time unit"},
+        {"units": "days since 2024-01-01T00:00:00"},
+        {"units": "seconds since not-a-date"},
+    ],
+)
+def test_transformation_astype_datetime64_returns_input_for_invalid_units(attrs):
+    da_in = DataArray(np.array([0, 1], dtype=np.int64), dims=["time"], attrs=attrs)
+
+    out = transformation_astype_datetime64(da_in, "datetime64[ns]")
+
+    assert out is da_in
+
+
+@pytest.mark.unit
+def test_transformation_astype_datetime64_returns_non_dataarray_unchanged():
+    dataset = DataArray([1]).to_dataset(name="value")
+
+    out = transformation_astype_datetime64(dataset, "datetime64[ns]")
+
+    assert out is dataset
 
 
 # -----------------------------------------------------------------------------

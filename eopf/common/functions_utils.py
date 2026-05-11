@@ -50,8 +50,31 @@ from typing import (
 )
 
 import cloudpickle
+from packaging.version import Version
 
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
+
+_SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\."
+    r"(0|[1-9]\d*)\."
+    r"(0|[1-9]\d*)"
+    r"(?:-("
+    r"(?:0|[1-9]\d*|[0-9A-Za-z-]+)"
+    r"(?:\.(?:0|[1-9]\d*|[0-9A-Za-z-]+))*"
+    r"))?"
+    r"(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$",
+)
+
+
+def validate_semver(value: str, field_name: str = "version") -> None:
+    if not _SEMVER_RE.match(value):
+        raise ValueError(
+            f"{field_name}='{value}' is not a valid semantic version (expected MAJOR.MINOR.PATCH(pre-release-tag)  )",
+        )
+
+
+def semver_key(version: str) -> Version:
+    return Version(version)
 
 
 def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
@@ -78,30 +101,6 @@ def not_none(obj: Optional[T]) -> T:
     if obj is None:
         raise TypeError("object is unexpectedly None")
     return obj
-
-
-def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
-    """
-    Recursively go through the dict to expand the env vars in it
-    Parameters
-    ----------
-    indict
-
-    Returns
-    -------
-    resolved env var dict
-
-    """
-    out_dict = {}
-    for key in indict.keys():
-        if isinstance(indict[key], dict):
-            out_dict[key] = expand_env_var_in_dict(indict[key])
-        else:
-            if isinstance(indict[key], (str, bytes, os.PathLike)):
-                out_dict[key] = os.path.expandvars(indict[key])
-            else:
-                out_dict[key] = indict[key]
-    return out_dict
 
 
 def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:

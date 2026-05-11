@@ -1,9 +1,10 @@
 {
     "identifier": "FAKEY",
-    "version": "01.00.00",
+    "version": "1.0.0",
     "product_type": "FAKEONE",
-    "inspection_list": [
-        "fake_inspection",
-        "fake_inspection_group"
-    ]
+    "processing_version": "1.1.0",
+    "inspection_list": {
+        "fake_inspection": "0.0.1",
+        "fake_inspection_group": "0.0.1"
+    }
 }

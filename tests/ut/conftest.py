@@ -16,10 +16,12 @@
 import os
 import shutil
 import uuid
+from contextlib import nullcontext
+from functools import cache
+from importlib.util import find_spec
 from pathlib import Path
 
-import dask.array as da
-import dask.config
+import numpy as np
 import pytest
 import xarray as xr
 import yaml
@@ -38,6 +40,7 @@ from eopf.dask_utils import (
     init_from_eo_configuration,
 )
 from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
+from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.logging.log import EOLogging
 from eopf.product.conveniences import init_datatree
 from tests.conftest import PARENT_DATA_PATH
@@ -57,6 +60,74 @@ TRIGGER_TEMPLATE_PATH = os.path.join(
 MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "ut/store", "mapping")
 
 
+@cache
+def _has_dask() -> bool:
+    return find_spec("dask") is not None
+
+
+def _require_dask() -> None:
+    if not _has_dask():
+        pytest.skip("requires dask")
+
+
+@cache
+def _dask_array_module():
+    _require_dask()
+    import dask.array as da
+
+    return da
+
+
+def _ones_array(shape: tuple[int, int], chunks: tuple[int, int]):
+    if _has_dask():
+        return _dask_array_module().ones(shape, chunks=chunks)
+
+    return np.ones(shape)
+
+
+@cache
+def _dask_config_module():
+    _require_dask()
+    import dask.config
+
+    return dask.config
+
+
+def _reset_dask_scheduler() -> None:
+    if not _has_dask():
+        return
+
+    _dask_config_module().set(scheduler=None)
+
+
+@cache
+def _dask_context_api():
+    _require_dask()
+    from eopf.dask_utils.dask_cluster_type import ClusterType
+    from eopf.dask_utils.dask_context_manager import DaskContext
+    from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
+
+    return ClusterType, DaskContext, init_from_eo_configuration
+
+
+@cache
+def _print_dask_client_cluster_info_fn():
+    _require_dask()
+    from eopf.dask_utils.dask_logging import print_dask_client_cluster_info
+
+    return print_dask_client_cluster_info
+
+
+def _print_dask_client_cluster_info(client):
+    _print_dask_client_cluster_info_fn()(client)
+
+
+def _drop_dask_payload(data: dict) -> None:
+    data.pop("dask_context", None)
+    data.pop("dask_config", None)
+    data.get("general_configuration", {}).pop("dask__export_graphs", None)
+
+
 @pytest.fixture(scope="session")
 def EMBEDED_TEST_DATA_FOLDER_UNIT():
     """Path to test data folder"""
@@ -66,6 +137,7 @@ def EMBEDED_TEST_DATA_FOLDER_UNIT():
 
 
 # Product searcch fixtures
+
 
 @glob_fixture("S2*_MSIL2A*.SAFE", with_protocol=False)
 def S2_MSIL2A_unit(path: str):
@@ -115,12 +187,13 @@ def setup_triggering(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 @pytest.fixture
 def TRIGGER_YAML_HEAVY_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    setup_triggering,
 ):
+    _require_dask()
     trigger_filename = "trigger-heavy.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "triggering", trigger_filename)
     with open(filepath) as f:
@@ -138,10 +211,10 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         "cluster_type": "local",
         "cluster_config": {"processes": True, "threads_per_worker": 1},
         "client_config": {},
-        "dask_config": {
-            "temporary-directory": OUTPUT_DIR,
-            "distributed.worker.local_directory": OUTPUT_DIR,
-        },
+    }
+    data["dask_config"] = {
+        "temporary-directory": OUTPUT_DIR,
+        "distributed.worker.local_directory": OUTPUT_DIR,
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
@@ -157,12 +230,12 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -181,12 +254,12 @@ def TRIGGER_YAML_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_ERROR_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger_error.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -205,12 +278,12 @@ def TRIGGER_YAML_ERROR_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_BAD_OPEN_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger_bad_open.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -229,12 +302,12 @@ def TRIGGER_YAML_BAD_OPEN_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger_not_accepted_open.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -253,12 +326,12 @@ def TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_RELATIVE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -277,13 +350,13 @@ def TRIGGER_YAML_RELATIVE_FILLED(
 
 
 def fill_triggering_yaml(
-        EMBEDED_TEST_DATA_FOLDER,
-        FOLDER_WITH_CONFIGS,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        trigger_filename,
-        relative=False,
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    trigger_filename,
+    relative=False,
 ):
     # ToDO construc blosc from bloscdesc
     used_output_dir = os.path.join(
@@ -294,13 +367,10 @@ def fill_triggering_yaml(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    _drop_dask_payload(data)
 
     data["io"]["input_products"][0]["path"] = S2_MSIL2A_unit
     if not relative:
-        data["general_configuration"]["dask__export_graphs"] = os.path.join(
-            used_output_dir,
-            "graphs",
-        )
         data["io"]["output_products"][0]["path"] = os.path.join(
             used_output_dir,
             data["io"]["output_products"][0]["path"],
@@ -314,10 +384,6 @@ def fill_triggering_yaml(
             data["breakpoints"]["folder"],
         )
     else:
-        data["general_configuration"]["dask__export_graphs"] = os.path.join(
-            "../it",
-            "graphs",
-        )
         data["io"]["output_products"][0]["path"] = os.path.join(
             "../it",
             data["io"]["output_products"][0]["path"],
@@ -331,11 +397,6 @@ def fill_triggering_yaml(
             data["breakpoints"]["folder"],
         )
 
-    # data["dask_context"] = {
-    #    "cluster_type": "local",
-    #    "cluster_config": {"processes": True},
-    #    "client_config": {},
-    # }
     if relative:
         data["config"][0] = "./eopf.toml"
         data["logging"][0] = "./eopf.json"
@@ -355,12 +416,12 @@ def fill_triggering_yaml(
 
 @pytest.fixture
 def TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger_error.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -380,12 +441,12 @@ def TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger_error.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -406,14 +467,13 @@ def TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_REGEX_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
-        INPUT_DIR,
-
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
+    INPUT_DIR,
 ):
     trigger_filename = "trigger.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -442,12 +502,12 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_DATATREE_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -460,10 +520,6 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     )
     data["general_configuration"]["triggering__use_datatree"] = True
     data["general_configuration"]["triggering__validate_run"] = True
-    data["general_configuration"]["dask__export_graphs"] = os.path.join(
-        used_output_dir,
-        "graphs",
-    )
     data["general_configuration"]["triggering__use_default_filename"] = True
     data["io"]["input_products"][0]["path"] = S2_MSIL2A_unit
     data["io"]["output_products"][0]["path"] = os.path.join(
@@ -488,12 +544,12 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_CONTAINER_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
 ):
     trigger_filename = "trigger_container.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -517,16 +573,16 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_S3_FILE_FILLED(
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        FOLDER_WITH_CONFIGS,
-        OUTPUT_DIR,
-        S2_MSIL2A_unit,
-        setup_triggering,
-        s3_test_data,
-        s3_output_test_data,
-        s3_config_real,
-        s3_output_config_real,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A_unit,
+    setup_triggering,
+    s3_test_data,
+    s3_output_test_data,
+    s3_config_real,
+    s3_output_config_real,
 ):
     trigger_filename = "trigger.yaml"
     data, used_output_dir = fill_triggering_yaml(
@@ -565,8 +621,8 @@ def TRIGGER_YAML_S3_FILE_FILLED(
 
 @pytest.fixture
 def TRIGGER_YAML_TEMPLATE(
-        TEST_DATA_FAKE_SECRET,
-        setup_triggering,
+    TEST_DATA_FAKE_SECRET,
+    setup_triggering,
 ):
     return TRIGGER_TEMPLATE_PATH
 
@@ -583,10 +639,10 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 @pytest.fixture(autouse=True, scope="module")
 def setup_log_and_conf_unit(
-        request,
-        FOLDER_WITH_CONFIGS,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    request,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
     if "no_autouse_fixture" in request.keywords:
         # Skip applying the fixture for this test
@@ -596,7 +652,7 @@ def setup_log_and_conf_unit(
     from eopf.config.config import EOConfiguration
 
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-    dask.config.set(scheduler=None)
+    _reset_dask_scheduler()
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     # TODO : These have been added by the conf test, unregister requirement param might be needed at some point
@@ -604,8 +660,8 @@ def setup_log_and_conf_unit(
     conf["foonodefaults"] = "machin"
     conf["foo1"] = "truc"
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
-    conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.register_requested_parameter("logging__level", "DEBUG")
+    conf["logging__folder"] = FOLDER_WITH_LOGGING_CONFIGS
+    conf["logging__level"] = "DEBUG"
     # conf.register_requested_parameter(
     #    "qualitycontrol__folder",
     #    os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol"),
@@ -638,69 +694,93 @@ def setup_log_and_conf_unit(
 
 @pytest.fixture(scope="function")
 def dask_context(
-        setup_log_and_conf_unit,
-        FOLDER_WITH_CONFIGS,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    setup_log_and_conf_unit,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
+    if not _has_dask():
+        with nullcontext() as ctx:
+            yield ctx
+        return
+
+    _, _, init_from_eo_configuration = _dask_context_api()
     with init_from_eo_configuration() as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-    dask.config.set(scheduler=None)
+    _reset_dask_scheduler()
 
 
 @pytest.fixture(scope="function")
 def dask_context_processes(
-        setup_log_and_conf_unit,
-        FOLDER_WITH_CONFIGS,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    setup_log_and_conf_unit,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
+    if not _has_dask():
+        with nullcontext() as ctx:
+            yield ctx
+        return
+
+    ClusterType, DaskContext, _ = _dask_context_api()
     with DaskContext(
-            cluster_type=ClusterType.LOCAL,
-            cluster_config={
-                "processes": True,
-                "n_workers": 2,
-                "threads_per_worker": 1,
-                "scheduler_port": 0,
-                "dashboard_address": 0,  # random dashboard port
-            },
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "processes": True,
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
+        },
     ) as ctx:
         print(f"DASK Context : {ctx}")
-        print_dask_client_cluster_info(ctx.client)
+        _print_dask_client_cluster_info(ctx.client)
         yield ctx
 
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-    dask.config.set(scheduler=None)
+    _reset_dask_scheduler()
 
 
 @pytest.fixture(scope="function")
 def dask_context_threads(
-        setup_log_and_conf_unit,
-        FOLDER_WITH_CONFIGS,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    setup_log_and_conf_unit,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
+    if not _has_dask():
+        with nullcontext() as ctx:
+            yield ctx
+        return
+
+    ClusterType, DaskContext, _ = _dask_context_api()
     with DaskContext(
-            cluster_type=ClusterType.LOCAL,
-            cluster_config={"processes": True, "n_workers": 1, "threads_per_worker": 2},
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 1, "threads_per_worker": 4},
     ) as ctx:
         print(f"DASK Context : {ctx}")
-        print_dask_client_cluster_info(ctx.client)
+        _print_dask_client_cluster_info(ctx.client)
         yield ctx
 
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-    dask.config.set(scheduler=None)
+    _reset_dask_scheduler()
 
 
 @pytest.fixture(scope="function")
 def dask_gateway_context(
-        setup_log_and_conf_unit,
-        FOLDER_WITH_CONFIGS,
-        FOLDER_WITH_LOGGING_CONFIGS,
-        EMBEDED_TEST_DATA_FOLDER_UNIT,
+    setup_log_and_conf_unit,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER_UNIT,
 ):
+    if not _has_dask():
+        with nullcontext() as ctx:
+            yield ctx
+        return
+
+    ClusterType, DaskContext, _ = _dask_context_api()
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
 
@@ -708,29 +788,29 @@ def dask_gateway_context(
         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
 
     with DaskContext(
-            cluster_type=ClusterType.GATEWAY,
-            cluster_config={
-                "address": dask_gateway_address,
-                "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-                "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-                "worker_memory": 4,
-                "n_workers": 8,
-                "scheduler_port": 0,
-                "dashboard_address": 0,  # random dashboard port
-            },
-            client_config={"timeout": "320s"},
+        cluster_type=ClusterType.GATEWAY,
+        cluster_config={
+            "address": dask_gateway_address,
+            "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+            "worker_memory": 4,
+            "n_workers": 8,
+            "scheduler_port": 0,
+            "dashboard_address": 0,  # random dashboard port
+        },
+        client_config={"timeout": "320s"},
     ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-    dask.config.set(scheduler=None)
+    _reset_dask_scheduler()
 
 
 @pytest.fixture
 def fake_quality_product():
     product = init_datatree("test")
     product.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = "FAKEONE"
-    product["measurements/radiance/oa01_radiance"] = dask.array.ones((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa01_radiance"] = _ones_array((1000, 1000), (250, 250)) * 2048
     product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
     product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "oa01_radiance"
     product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
@@ -738,14 +818,14 @@ def fake_quality_product():
     product["measurements/radiance/oa01_radiance"].data.attrs["long_name"] = "truc"
     product["measurements/radiance/oa01_radiance"].data.attrs["short_name"] = "oa01_radiance"
     product["measurements/radiance/oa01_radiance"].data.attrs["dtype"] = "truc"
-    product["measurements/radiance/oa02_radiance"] = dask.array.ones((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa02_radiance"] = _ones_array((1000, 1000), (250, 250)) * 2048
     product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
     product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "oa02_radiance"
     product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
     product["measurements/radiance/oa02_radiance"].data.attrs["long_name"] = "truc"
     product["measurements/radiance/oa02_radiance"].data.attrs["short_name"] = "oa02_radiance"
     product["measurements/radiance/oa02_radiance"].data.attrs["dtype"] = "truc"
-    product["measurements/empty_group/empty"] = dask.array.ones((10, 10), (10, 10)) * 2048
+    product["measurements/empty_group/empty"] = _ones_array((10, 10), (10, 10)) * 2048
     product["measurements/empty_group/empty"].attrs["long_name"] = "truc"
     product["measurements/empty_group/empty"].attrs["short_name"] = "truc"
     product["measurements/empty_group/empty"].attrs["dtype"] = "truc"
@@ -808,7 +888,7 @@ def fake_quality_product():
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -826,19 +906,19 @@ def fake_quality_product():
 
     product.attrs["other_metadata"]["integration_time"] = {}
     for b in (
-            "b01",
-            "b02",
-            "b03",
-            "b04",
-            "b05",
-            "b06",
-            "b07",
-            "b08",
-            "B8a",
-            "b09",
-            "b10",
-            "b11",
-            "b12",
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 
@@ -891,7 +971,7 @@ def fake_quality_datatree():
 
     # --- OA01 ---
     oa01 = xr.DataArray(
-        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        _ones_array((1000, 1000), chunks=(250, 250)) * 2048,
         name="oa01_radiance",
     )
     oa01.attrs.update(
@@ -904,7 +984,7 @@ def fake_quality_datatree():
 
     # --- OA02 ---
     oa02 = xr.DataArray(
-        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        _ones_array((1000, 1000), chunks=(250, 250)) * 2048,
         name="oa02_radiance",
     )
     oa02.attrs.update(
@@ -917,7 +997,7 @@ def fake_quality_datatree():
 
     # --- Empty group variable ---
     empty = xr.DataArray(
-        da.ones((10, 10), chunks=(10, 10)) * 2048,
+        _ones_array((10, 10), chunks=(10, 10)) * 2048,
         name="empty",
     )
     empty.attrs.update(
@@ -982,7 +1062,7 @@ def fake_quality_datatree():
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -1000,19 +1080,19 @@ def fake_quality_datatree():
 
     product.attrs["other_metadata"]["integration_time"] = {}
     for b in (
-            "b01",
-            "b02",
-            "b03",
-            "b04",
-            "b05",
-            "b06",
-            "b07",
-            "b08",
-            "B8a",
-            "b09",
-            "b10",
-            "b11",
-            "b12",
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 
@@ -1020,7 +1100,7 @@ def fake_quality_datatree():
         "Level-1 Product": [
             {
                 "processor": "L1.1 processor",
-                "version": "2.2",
+                "version": "2.2.0",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:15:43.459284Z",
                 "inputs": ["SXX_L0.SAFE"],
@@ -1029,7 +1109,7 @@ def fake_quality_datatree():
             },
             {
                 "processor": "L1.2 processor",
-                "version": "2.2",
+                "version": "2.2.0",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:10:43.459284Z",
                 "inputs": ["SXX_L1-1.SAFE"],
@@ -1040,7 +1120,7 @@ def fake_quality_datatree():
         "Level-0 Product": [
             {
                 "processor": "L0 processor",
-                "version": "2.1",
+                "version": "2.1.0",
                 "facility": "ESA-ESRIN",
                 "time": "2022-06-14T13:03:43.459284Z",
                 "inputs": ["sat_data.SAFE"],
@@ -1049,7 +1129,7 @@ def fake_quality_datatree():
             },
         ],
     }
-    product.cpm.update_short_names_from_tree()
+    product.cpm.rebuild_short_names_from_tree()
     product.cpm.sort_processing_history()
     return product
 
@@ -1109,7 +1189,7 @@ def fake_quality_container(fake_quality_datatree):
             "eopf:datatake_id": "350542",
             "product:type": "FAKECONT",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -1173,7 +1253,7 @@ def fake_quality_container(fake_quality_datatree):
             "eopf:datatake_id": "350542",
             "product:type": "FAKECONTY",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -1203,7 +1283,7 @@ def fake_template_product():
 
     # --- OA01 ---
     oa01 = xr.DataArray(
-        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        _ones_array((1000, 1000), chunks=(250, 250)) * 2048,
         name="oa01_radiance",
     )
     oa01.attrs.update(
@@ -1216,7 +1296,7 @@ def fake_template_product():
 
     # --- OA02 ---
     oa02 = xr.DataArray(
-        da.ones((1000, 1000), chunks=(250, 250)) * 2048,
+        _ones_array((1000, 1000), chunks=(250, 250)) * 2048,
         name="oa02_radiance",
     )
     oa02.attrs.update(
@@ -1229,7 +1309,7 @@ def fake_template_product():
 
     # --- Empty group variable ---
     empty = xr.DataArray(
-        da.ones((10, 10), chunks=(10, 10)) * 2048,
+        _ones_array((10, 10), chunks=(10, 10)) * 2048,
         name="empty",
     )
     empty.attrs.update(
@@ -1294,7 +1374,7 @@ def fake_template_product():
             "eopf:instrument_mode": "INS-NOBS",
             "eopf:datatake_id": "350542",
             "product:type": "TEMPLATE_PRODUCT_TYPE",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "product:timeliness": "PT1H30M",
             "product:timeliness_category": "NRT",
@@ -1313,19 +1393,19 @@ def fake_template_product():
     }
     product.attrs["other_metadata"]["integration_time"] = {}
     for b in (
-            "b01",
-            "b02",
-            "b03",
-            "b04",
-            "b05",
-            "b06",
-            "b07",
-            "b08",
-            "B8a",
-            "b09",
-            "b10",
-            "b11",
-            "b12",
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 

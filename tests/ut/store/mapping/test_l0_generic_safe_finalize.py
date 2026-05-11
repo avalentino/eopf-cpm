@@ -4,12 +4,12 @@ from xarray import DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath
-from eopf.store.mapping.L0 import (
+from eopf.store.mapping_manager import EOPFMappingManager
+from eopf.store.product_specific.L0 import (
     L0GenericSafeFinalize,
     propagate_attrs_to_descendants,
     recursive_copy_attrs_to_products,
 )
-from eopf.store.mapping_manager import EOPFMappingManager
 
 
 @pytest.mark.unit
@@ -73,7 +73,7 @@ def test_recursive_update_nested_dicts():
     new_attrs = propagate_attrs_to_descendants(d1, d2)
     assert new_attrs["stac_discovery"]["properties"]["key"] == "old_value"
     assert (
-        new_attrs["stac_discovery"]["properties"]["new_key"] == "new_value"
+            new_attrs["stac_discovery"]["properties"]["new_key"] == "new_value"
     )  # added because correspond to path to update
 
 

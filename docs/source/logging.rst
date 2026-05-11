@@ -71,7 +71,7 @@ By default, the EOLogging (singleton that you will instantiate in your code to s
   or use EOConfiguration().logging__load_default = true
 
   EOLogging will then call :py:meth:`~eopf.logging.log.EOLogging.get_default_cfg_dir` in order to search for available configurations files with ``.json`` or ``.yaml`` extensions.
-The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
+  The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
 
 - To deactivate it use:
 

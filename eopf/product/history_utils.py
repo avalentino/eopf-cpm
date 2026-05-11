@@ -1,3 +1,5 @@
+"""Utilities for building and updating product processing history."""
+
 from copy import deepcopy
 from datetime import datetime, timezone
 from re import match
@@ -528,20 +530,32 @@ def get_history(
     When providing an entry id it is mandatory to provide an level id
 
     Examples
-    ----------
+    --------
     - Retrieve the entire history
+
     >>> get_history(eop)
+
     The EOProduct will automatically sort the processor history in asceding manner,
     from oldest to newest level and entry
+
     - Retrieve the latest processing level in a generic way, via level index
+
     >>> get_history(eop, level_id=-1)
+
     - Retrieve the latest processing level, via level name
+
     >>> get_history(eop, level_id="Level-1 Product")
+
     - Retrieve the latest entry in a generic way, via level and entry index
+
     >>> get_history(eop, level_id=-1, entry_id=-1)
+
     - Retrieve the latest entry, via level index and processor name
+
     >>> get_history(eop, level_id=-1, entry_id="L1.2 processor")
+
     - One can filter the results on EOContainer based on the EOP path by passing an eop_id
+
     >>> get_history(eoc, level_id=-1, entry_id=-1, eop_id="rvl")
 
     Parameters

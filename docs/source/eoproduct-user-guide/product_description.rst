@@ -23,17 +23,18 @@ storage systems (S3, POSIX …) and using different storage formats (``Zarr``, `
 Structure of a Datatree EOProduct
 ---------------------------------
 
-There is no longer provided EOProduct class as we now rely on DataTree. However we enforce a hierarchy of
-groups and sub-groups to homogeneize products.
+There is no longer a provided ``EOProduct`` class as CPM V3 now relies on
+native ``xarray.DataTree`` objects. However, CPM still enforces a
+standard hierarchy of groups and sub-groups to harmonise products.
 
 The following UML diagram shows the relationships between the three main components forming this new structure.
 
-.. figure:: ../_static/eopf_product_model.png
+.. figure:: ../_static/v3_datatree_product_model.png
   :width: 600
   :align: center
-  :alt: EProduct data model
+  :alt: DataTree product model
 
-  EOProduct data model
+  CPM V3 DataTree product model
 
 Thanks to this new structure, the EOPF Sentinel level-0/1/2 products now share the same following top-level structure:
 
@@ -42,30 +43,30 @@ Thanks to this new structure, the EOPF Sentinel level-0/1/2 products now share t
   :align: center
   :alt: Top level common structure
 
-  Top-level EOGroups common to all Sentinel Level-0/1/2 EOProduct types
+  Top-level DataTree groups common to Sentinel Level-0/1/2 EOProduct types
 
 Each group either contains product type-specific sub-groups or product type-specific data variables.
 What's more, coordinates associated to a given variable are located near this variable.
 
 Let's see what is the role of each of these three top-level groups:
 
-**EOGroup measurements:** |br|
-this EOGroup contains variables for the sensed data. This group can contain subgroups,
+**measurements node:** |br|
+this DataTree node contains variables for the sensed data. This group can contain subgroups,
 in particular if there are primary measurements and orphans (e.g. data in the overlapping area of optical detectors
 where one is primary and the other is orphan), or if there are different grids.
 
-**EOGroup quality:** |br|
-this EOGroup contains variables with quality flags and information that help to filter measurements.
+**quality node:** |br|
+this DataTree node contains variables with quality flags and information that help to filter measurements.
 Again, this group can contain subgroups, e.g. in case of different grids.
 
-**EOGroup conditions:**  |br|
-this EOGroup contains variables that describe the measurement conditions. These conditions may be
+**conditions node:**  |br|
+this DataTree node contains variables that describe the measurement conditions. These conditions may be
 geometric (angles), meteorological (pressure, wind, etc.), and instrumental (detectors, clock, …). This group can contain
 subgroups (geometry, meteo, instrument) for the different conditions.
 
-In addition to the three groups, an EOProduct also has attributes:
+In addition to these three top-level nodes, a DataTree EOProduct also has attributes:
 
-**Product attributes:** an EOProduct comes also with global **attributes**.
+**Product attributes:** the root DataTree comes with global **attributes**.
 There are three kinds of attributes:
 
 - stac_discovery metadata: metadata following the STAC standard

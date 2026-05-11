@@ -6,11 +6,14 @@ Validate a DataTree EOProduct/EOContainer
 Multiple levels of product/container datatree validation are provided:
 
 - STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
-- STAC : Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
-  and that a listed extension is used in the properties.
+- METADATA : Validation against the ProductConvention. This includes
+  validation of STAC metadata, mandatory core extensions, additional
+  extensions used, and CPM-specific metadata rules. It also checks that an
+  extension used in properties is listed in the extensions element and that
+  a listed extension is used in the properties.
 - MODEL : Validation against a pydantic model.
 - NONE : Placeholder to deactivate validation. Only when developing
-- FULL : Activate STRUCTURE + STAC + MODEL
+- FULL : Activate STRUCTURE + METADATA + MODEL
 
 
 These are Python Flags meaning that that can be aggregated :
@@ -22,14 +25,14 @@ These are Python Flags meaning that that can be aggregated :
     mode = parse_flag_expr("STRUCTURE | MODEL", ValidationMode)
     print("STRUCTURE | MODEL")
     print(mode)
-    mode =  ValidationMode.STAC|ValidationMode.STRUCTURE
-    print("STRUCTURE | STAC")
+    mode =  ValidationMode.METADATA | ValidationMode.STRUCTURE
+    print("STRUCTURE | METADATA")
     print(mode)
     mode = ValidationMode.FULL
     print("FULL")
     print(mode)
     print(mode)                  # ValidationMode.FULL
-    print(mode & ValidationMode.STAC)    # ValidationMode.STAC
+    print(mode & ValidationMode.METADATA)    # ValidationMode.METADATA
     print(mode & ValidationMode.MODEL)   # ValidationMode.MODEL
     print(mode & ValidationMode.STRUCTURE) # ValidationMode.STRUCTURE
 
@@ -39,12 +42,11 @@ Here is an example of a valid EOProduct :
 
     import numpy
     from eopf.product.datatree_validation import ValidationMode
-    from eopf.product import datatree_product_validation
     from xarray import DataTree
     import xarray as xr
     import dask.array as da
     # Import the cpm xarray datatree extension
-    import eopf.product.datatree_cpm_extension
+    import eopf.product.datatree_cpm_accessor
     product = DataTree(name="product_name")
     product.cpm.product_type = "FAKEONE"
     # Create groups
@@ -145,7 +147,7 @@ Here is an example of a valid EOProduct :
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.1",
+            "processing:version": "1.1.0",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -212,11 +214,11 @@ Here is an example of a valid EOProduct :
             },
         ],
     }
-    product.cpm.update_short_names_from_tree()
+    product.cpm.rebuild_short_names_from_tree()
     product.cpm.sort_processing_history()
 
 
-    result = product.cpm.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
+    result, anoms = product.cpm.is_valid(validation_mode=ValidationMode.METADATA | ValidationMode.STRUCTURE)
     assert result
     print(result)
 
@@ -232,7 +234,7 @@ Anomalies are printed to log if any. In order to retrieve them, one can instead 
     product.attrs["stac_discovery"]["stac_extensions"] = [
             "https://cs-si.github.io/eopf-stac-extension/v1.0.0/schema.json"]
     product["falseone/radiance/oa01_radiance"] = oa01
-    flag, anomalies = datatree_product_validation.is_valid_product(product, validation_mode=ValidationMode.STRUCTURE)
+    flag, anomalies = product.cpm.is_valid(validation_mode=ValidationMode.STRUCTURE)
     print(flag)
     for anom in anomalies:
         print(f"category : {anom.category}, descr: {anom.description}")
@@ -254,15 +256,50 @@ Three modes are available for model validation:
  - AT_LEAST: must contains and validate at least the model, extra elements authorized
  - ANY: Will validate the model constraints on existing elements. Can have more or less elements than the model
 
-Official product type models used in `product.is_valid()` are located by default in ``<eopf_cpm_install_folder>/product/models``.
-The default search method is ``<eopf_cpm_install_folder>/product/models/<product_type>.json``
-In case you want to add an additional model folder you can set the EOConfiguration parameter ``model__alt_folder``.
-In case you want to overload an existing model in the CPM installation you can overload the EOConfiguration parameter ``model__folder``
-so that the CPM wont look at installed models but only yours.
+Official product type models used in ``product.cpm.is_valid(ValidationMode.MODEL)`` are now versioned.
+
+By default, CPM looks for models in the configured model folder, which points
+to the installed model repository under ``eopf/product/models`` unless
+overridden by configuration.
+
+Model lookup is now based on:
+
+- ``product_type``
+- ``processing_version``
+
+inside the JSON file and selects the latest compatible model version for that pair.
+
+The recommended filename format is (even if it is not used in any cases):
+
+.. code-block:: text
+
+    <product_type>_pv<processing_version>_mv<model_version>.json
+
+For example:
+
+.. code-block:: text
+
+    S02MSIL1C_pv1.0.0_mv1.0.0.json
+
+Automatic validation does not allow choosing a specific model version.
+It will select the latest available model version compatible with the
+requested ``product_type`` and ``processing_version``.
+
+If you want to provide an additional model repository, you can set the
+EOConfiguration parameter ``model__alt_folder``. This folder is searched as
+an additional location.
+
+If you want to fully override the installed CPM models, you can set the
+EOConfiguration parameter ``model__folder`` to your own folder. In that
+case CPM will search your model repository instead of the installed one.
+
+Model files themselves now also contain explicit metadata such as
+``product_type``, ``processing_version`` and ``model_version``, so the file
+content and the filename-based discovery remain aligned.
 
 These json models can be created by either using the cli command line:
 
-.. code-block::bash
+.. code-block:: text
 
     eopf model create <product_path>
 
@@ -279,7 +316,7 @@ Here is an example of product model :
 .. code-block:: json
 
     {
-    "product_type_regex": "S3SLSLST.*",
+    "product_type": "S3SLSLST.*",
     "variables": {
         "/measurements/image/b01": {
             "dtype": "int64",
@@ -332,10 +369,10 @@ And container model:
 .. code-block:: json
 
     {
-    "container_type_regex": "S3SLSLSTC",
+    "product_type": "S3SLSLSTC",
     "sub_products": {
         "product": {
-            "product_type_regex": "S3SLSLST",
+            "product_type": "S3SLSLST",
             "variables": {
                 "/measurements/image/b01": {
                     "dtype": "int64",
@@ -427,7 +464,7 @@ For processor input/output validation lighter models can be provided, the json c
 .. code-block:: json
 
     {
-    "product_type_regex": ".*",
+    "product_type": ".*",
     "variables": {
         "/measurements/image/b01": {
             "dtype": "int64",
@@ -446,10 +483,10 @@ And light container model:
 .. code-block:: json
 
     {
-    "container_type_regex": ".*",
+    "product_type": ".*",
     "sub_products": {
         ".*": {
-            "product_type_regex": ".*",
+            "product_type": ".*",
             "variables": {
                 "/measurements/image/b01": {
                     "dtype": "int64",

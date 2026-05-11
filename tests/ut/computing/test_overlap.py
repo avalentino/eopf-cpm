@@ -19,9 +19,13 @@ import pytest
 import xarray as xr
 from xarray import DataArray, Dataset
 
-from eopf.computing import map_overlap, overlap
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
 
-from . import raise_if_dask_computes
+from eopf.computing import overlap  # noqa: E402
+from eopf.computing.overlap import map_overlap  # noqa: E402
+
+from . import raise_if_dask_computes  # noqa: E402
 
 
 @pytest.mark.unit

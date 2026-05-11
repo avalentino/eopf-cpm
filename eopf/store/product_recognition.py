@@ -21,17 +21,18 @@ Recognition functions to establish matching mapping
 
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Type, Callable, Optional
+from typing import Any, Callable, Optional, Type
 
 from lxml import etree
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.xml_utils import xml_tag_text
 from eopf.exceptions.errors import RecognitionFunctionNotDefinedError
 
 
 class EOProductRecognition(ABC):
     @abstractmethod
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         """
         Function that should contain the code for a mapping to recognize a given input product.
         """
@@ -42,6 +43,7 @@ class EOPFAbstractProductRecognitionFactory(ABC):
     Product version recognition abstract factory
     """
 
+    @classmethod
     @abstractmethod
     def get_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         """
@@ -56,6 +58,7 @@ class EOPFAbstractProductRecognitionFactory(ABC):
 
         """
 
+    @classmethod
     @abstractmethod
     def register_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         """ """
@@ -104,7 +107,7 @@ class EORegexpProductRecognition(EOProductRecognition):
     def __init__(self) -> None:
         pass
 
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         """
         Example function that checks if the product name matches a filename pattern
         """
@@ -122,7 +125,7 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
     def __init__(self) -> None:
         pass
 
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         """
         Recognize L2A as defined by PSD 15
         """
@@ -133,8 +136,8 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-15" in tree.tag
-        raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-15" in xml_tag_text(tree.tag)
+        return False
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL1C_PSD14")
@@ -143,7 +146,7 @@ class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
     Product recognition function for S02MSIL1C PSD14
     """
 
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         """
         Recognize L2A as defined by PSD 14
         """
@@ -154,8 +157,8 @@ class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-14" in tree.tag
-        raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-14" in xml_tag_text(tree.tag)
+        return False
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD14")
@@ -164,7 +167,7 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
     Example of a class with a product recognition function
     """
 
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         """
         Recognize L2A as defined by PSD 14
         """
@@ -175,8 +178,8 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-14" in tree.tag
-        raise KeyError(f"Can not recognise product {product_path}")
+            return "psd-14" in xml_tag_text(tree.tag)
+        return False
 
 
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD15")
@@ -185,7 +188,7 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
     Example of a class with a product recognition function
     """
 
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         """
         Recognize L2A as defined by PSD 15
         """
@@ -196,6 +199,6 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
                 xml_str = xml_fobj.read()
 
             tree = etree.fromstring(xml_str)
-            return "psd-15" in tree.tag
+            return "psd-15" in xml_tag_text(tree.tag)
 
-        raise KeyError(f"Can not recognise product {product_path}")
+        return False

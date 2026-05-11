@@ -1,3 +1,5 @@
+"""Pydantic models for EO processing validation configuration."""
+
 import re
 from dataclasses import dataclass
 from typing import Any, Literal, Self, Union, cast
@@ -11,11 +13,14 @@ from eopf.product.datatree_product_validation import EOProductModel
 
 
 class DataTypeModel(BaseRegexSpec):
+    """Model describing an input or output data type specification."""
+
     type: Literal["product", "container"]
     spec: Union[EOProductModel, EOContainerModel]
     is_iterable: bool = False
 
     @model_validator(mode="before")
+    @classmethod
     def discriminate_spec(cls, values: dict[str, Any]) -> dict[str, Any]:
         """Pick the right model for 'spec' depending on 'type'."""
         data_type = values.get("type")
@@ -32,13 +37,18 @@ class DataTypeModel(BaseRegexSpec):
 
 
 class AdfSpec(BaseModel):
+    """Model describing auxiliary data file validation constraints."""
+
     required: bool = Field(
         default=True,
         description="Whether this auxiliary data file is mandatory for the selected processing mode.",
     )
     path_pattern: str | None = Field(
         default=None,
-        description="Regular expression that the AuxiliaryDataFile.path value must match. If None, no path pattern validation is applied.",
+        description=(
+            "Regular expression that the AuxiliaryDataFile.path value must match. "
+            "If None, no path pattern validation is applied."
+        ),
     )
     required_adf_params: list[str] = Field(
         default_factory=list,
@@ -50,7 +60,7 @@ ParameterValueType = Literal["int", "float", "str", "bool"]
 
 
 class ParameterSpec(BaseModel):
-    """Defines an optional runtime parameter (a **kwarg)."""
+    """Define an optional runtime keyword parameter."""
 
     required: bool = Field(
         default=True,
@@ -80,6 +90,7 @@ class ParameterSpec(BaseModel):
 
     @model_validator(mode="after")
     def validate_constraints(self) -> Self:
+        """Validate consistency of parameter value constraints."""
         if self.allowed_values is not None and self.pattern is not None:
             raise EOComputingModelError("ParameterSpec 'allowed_values' and 'pattern' cannot be used together.")
 
@@ -101,10 +112,14 @@ class ParameterSpec(BaseModel):
 
 
 class AdfRegexSpec(BaseRegexSpec):
+    """Regex-selectable auxiliary data file specification."""
+
     spec: AdfSpec = Field(..., description="ADF specification")
 
 
 class ModeConfig(BaseModel):
+    """Validation configuration for one processing mode."""
+
     inputs: dict[str, DataTypeModel] = Field(
         default_factory=dict,
         description="Inputs required for this mode (keys may be regex)",
@@ -130,18 +145,21 @@ class ModeConfig(BaseModel):
             for key in cast(dict[str, Any], mapping).keys():
                 try:
                     re.compile(key)
-                except re.error:
-                    raise EOComputingModelError(f"Invalid regex in {group_name}: {key}")
+                except re.error as exc:
+                    raise EOComputingModelError(f"Invalid regex in {group_name}: {key}") from exc
         return self
 
 
 class EOProcessingModel(BaseModel):
+    """Top-level validation model for processing modes."""
+
     available_modes: list[str] = Field(..., description="All supported processing modes")
     default_mode: str = Field(..., description="Default processing mode")
     modes_config: dict[str, ModeConfig] = Field(..., description="Per-mode configuration")
 
     @model_validator(mode="after")
     def validate_modes(self) -> Self:
+        """Validate default mode and per-mode configuration consistency."""
         if self.default_mode not in self.available_modes:
             raise EOComputingModelError("default_mode must be one of available_modes")
         if self.default_mode not in self.modes_config:

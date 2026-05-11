@@ -13,10 +13,11 @@ the filename pattern, the paths (source and target) for the variable 'otci' and 
 .. code-block:: json
 
     {
+        "product_type": "SAMPLE01_S03OLCLFR",
+        "processing_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {
-            "filename_pattern": "SAMPLE01_S3._OL_2_LFR.*SEN3|SAMPLE01_S03OLCLFR.*",
-            "product_type": "SAMPLE01_S03OLCLFR",
-            "processing_version": "0.0"
+            "filename_pattern": "SAMPLE01_S3._OL_2_LFR.*SEN3|SAMPLE01_S03OLCLFR.*"
         },
         "data_mapping": [
             {
@@ -93,7 +94,7 @@ We load it with the following code:
     #add tutorial mapping files to mapping manager
     mapping_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE01_S03OLCLFR.json")
     mf = EOPFMappingFactory(mapping_path=mapping_path)
-    mm = EOPFMappingManager(mf)
+    mm = EOPFMappingManager(mapping_factory=mf)
 
     product_path = Path("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR_VARIANT01.SEN3")
     eop = open_datatree(product_path, engine="safe", mapping_manager=mm)

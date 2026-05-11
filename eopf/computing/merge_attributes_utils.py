@@ -30,7 +30,7 @@ from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.date_utils import get_datetime_from_utc
-from eopf.product.conveniences import get_product_id
+from eopf.product.conveniences import get_product_id_stac_based
 
 
 def general_treatment(key: str, values_key: list[Any]) -> Any | None:
@@ -228,7 +228,6 @@ def merge_ignore(key: str, values_key: list[Any], logger: Logger) -> Any:
     -------
     """
     logger.debug(f"   {key} computation is not taken into account")
-    return None
 
 
 def compute_get_image_size_info(dt: DataTree) -> list[Any]:
@@ -291,7 +290,7 @@ def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -
     -------
     cloud cover (opaque + cirrus) (%), snow cover (%)
     """
-    dt.attrs["stac_discovery"]["id"] = get_product_id(
+    dt.attrs["stac_discovery"]["id"] = get_product_id_stac_based(
         dt.attrs["stac_discovery"]["properties"]["product:type"],
         attributes_dict={str(k): v for k, v in dt.attrs.items()},
     )

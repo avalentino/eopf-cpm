@@ -28,6 +28,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class EOWriter(ABC):
+    """Abstract base class for product writers."""
+
     EXTENSIONS: ClassVar[tuple[str, ...]] = ()
     DEFAULT_EXTENSION: ClassVar[str | None] = None
     ALLOWED_MODE: ClassVar[tuple[str, ...]] = ()
@@ -75,10 +77,12 @@ class EOWriter(ABC):
 
     @classmethod
     def allowed_mode(cls) -> tuple[str, ...]:
+        """Return the modes supported by this writer."""
         return cls.ALLOWED_MODE
 
     @classmethod
     def get_default_extension(cls) -> str:
+        """Return the default file extension for this writer."""
         if cls.DEFAULT_EXTENSION is not None:
             return cls.DEFAULT_EXTENSION
         if cls.EXTENSIONS:
@@ -87,6 +91,8 @@ class EOWriter(ABC):
 
 
 class EOReader(ABC):
+    """Abstract base class for product readers."""
+
     EXTENSIONS: ClassVar[tuple[str, ...]] = ()
 
     @abstractmethod

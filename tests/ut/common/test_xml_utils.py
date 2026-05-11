@@ -21,26 +21,31 @@ from eopf.common import xml_utils
 from eopf.common.xml_utils import get_xpath_results, parse_xml
 
 
-@pytest.mark.unit
-def test_parse_xml(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+@pytest.fixture
+def xml_utils_data(EMBEDED_TEST_DATA_FOLDER_UNIT: Path) -> Path:
+    return EMBEDED_TEST_DATA_FOLDER_UNIT / "common"
 
 
 @pytest.mark.unit
-def test_get_namespaces(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    print(xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")))
-    assert len(xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))) != 0
+def test_parse_xml(xml_utils_data):
+    xml_utils.parse_xml(os.path.join(xml_utils_data, "MTD_TL.xml"))
 
 
 @pytest.mark.unit
-def test_get_xpath_results(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+def test_get_namespaces(xml_utils_data):
+    print(xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml")))
+    assert len(xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml"))) != 0
+
+
+@pytest.mark.unit
+def test_get_xpath_results(xml_utils_data):
+    root = xml_utils.parse_xml(os.path.join(xml_utils_data, "MTD_TL.xml"))
     assert (
         len(
             xml_utils.get_xpath_results(
                 root,
                 "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
-                namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")),
+                namespaces=xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml")),
             ),
         )
         != 0
@@ -48,27 +53,27 @@ def test_get_xpath_results(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_get_first_xpath_result(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+def test_get_first_xpath_result(xml_utils_data):
+    root = xml_utils.parse_xml(os.path.join(xml_utils_data, "MTD_TL.xml"))
     assert (
         xml_utils.get_first_xpath_result(
             root,
             "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
-            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")),
+            namespaces=xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml")),
         )
         is not None
     )
 
 
 @pytest.mark.unit
-def test_get_text(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+def test_get_text(xml_utils_data):
+    root = xml_utils.parse_xml(os.path.join(xml_utils_data, "MTD_TL.xml"))
     assert (
         xml_utils.get_text(
             xml_utils.get_first_xpath_result(
                 root,
                 "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
-                namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")),
+                namespaces=xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml")),
             ),
         )
         == "WGS84 / UTM zone 34N"
@@ -76,30 +81,30 @@ def test_get_text(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
-def test_get_values_as_xr_dataarray(EMBEDED_TEST_DATA_FOLDER_UNIT):
-    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml"))
+def test_get_values_as_xr_dataarray(xml_utils_data):
+    root = xml_utils.parse_xml(os.path.join(xml_utils_data, "MTD_TL.xml"))
     array = xml_utils.get_values_as_xr_dataarray(
         xml_utils.get_first_xpath_result(
             root,
             "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")),
+            namespaces=xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml")),
         ),
         "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-        namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "MTD_TL.xml")),
+        namespaces=xml_utils.get_namespaces(os.path.join(xml_utils_data, "MTD_TL.xml")),
     )
     assert len(array["y_tiepoints"]) == 23
     assert len(array["x_tiepoints"]) == 23
 
 
 @pytest.fixture
-def tree(EMBEDED_TEST_DATA_FOLDER_UNIT: Path):
-    snippet_path = EMBEDED_TEST_DATA_FOLDER_UNIT / "snippet_xfdumanifest.xml"
+def tree(xml_utils_data: Path):
+    snippet_path = xml_utils_data / "snippet_xfdumanifest.xml"
     with open(snippet_path) as f:
         return parse_xml(f)
 
 
 @pytest.mark.unit
-def test_parse_xml_bis(tree):
+def test_parse_xml_bis(tree, xml_utils_data):
     """Given an input xml,
     the output of the function must match the expected output"""
     result = ""
@@ -117,7 +122,7 @@ def test_parse_xml_bis(tree):
         textual_content = element.text
         if textual_content and textual_content.strip():
             result += textual_content + "\n"
-    file_path = os.path.join(os.path.abspath("tests/ut/data"), "solutions.txt")
+    file_path = xml_utils_data / "solutions.txt"
     with open(file_path, "r") as f:
         expected = f.read()
     assert result == expected

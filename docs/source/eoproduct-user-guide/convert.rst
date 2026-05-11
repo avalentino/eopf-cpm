@@ -4,12 +4,13 @@
 How to convert products using eopf-cpm ?
 ========================================
 
-eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
+eopf-cpm provides a high-level conversion mechanism to transform legacy
+products into supported DataTree-backed storage formats.
 
-* :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
+* :py:func:`~eopf.store.convert.convert` function that performs product conversion
 * :py:class:`~eopf.store.safe_reader.EODataTreeSafeReader` Class that can read legacy SAFE products.
-* :py:class:`~eopf.store.xarray_zarr_reader.EOXarrayDataTreeZarrReader` Class that can read Zarr products.
-* :py:class:`~eopf.store.xarray_zarr_reader.EOXarrayDataTreeZarrWriter` Class that can write Zarr products.
+* :py:class:`~eopf.store.zarr_reader.EODataTreeZarrReader` Class that can read Zarr products.
+* :py:class:`~eopf.store.zarr_writer.EODataTreeZarrWriter` Class that can write Zarr products.
 
 
 
@@ -21,7 +22,8 @@ as the overhead of small conversion task can be pretty big.
 
 If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
 within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
-See :ref:`dask_setup_eo_conf` to get the possibility to configure dask.
+See :ref:`dask_python_usage` for examples of configuring Dask from
+Python and EOConfiguration.
 If no dask configuration is provided it will use the default : local cluster using all CPUs.
 
 
@@ -52,6 +54,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     convert function provides an additional `naming_strategy` to define the naming strategy of the output product parameter
     with the following possibilities:
+
         - GIVEN : keep origin target_path.
         - PRODUCT_NAME : target_path / product.name + engine extension ( engine parameter is then mandatory in target_store_kwargs)
         - PRODUCT_ID: target_path / product.id + engine extension ( engine parameter is then mandatory in target_store_kwargs)
@@ -110,12 +113,12 @@ unzip if necessary and then carry the conversion starting from the local copies.
 ============== ====================== ========================= ====================== =========================
  Product type   local convert (safe)   s3 indirect read (safe)   s3 direct read (safe)  s3 indirect read zipped
 ============== ====================== ========================= ====================== =========================
- S03OLCL0\_.    *24s                   58s                       136s                   na
- S03SLSRBT      *340s                  351s                      559s                   413s
- S03OLCLFR      9s                     *7s                       14s                    11s
- S01SEWRAW      137s                   *134s                     614s                   251s
- S01SSMGRD      *13s                   26s                       80s                    55s
- S01SSMOCN      *6s                    10s                       24s                    8s
+ S03OLCL0\_.    ``*24s``                58s                       136s                   na
+ S03SLSRBT      ``*340s``               351s                      559s                   413s
+ S03OLCLFR      9s                     ``*7s``                    14s                    11s
+ S01SEWRAW      137s                   ``*134s``                  614s                   251s
+ S01SSMGRD      ``*13s``                26s                       80s                    55s
+ S01SSMOCN      ``*6s``                 10s                       24s                    8s
 ============== ====================== ========================= ====================== =========================
 
 As one can see in the above table, directly reading from s3 storage takes up to 5 times longer; even slower than indirect reading a zipped product.
@@ -131,7 +134,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
 .. note::
 
    If your source file is a zip file, you can add the ``zip::`` prefix before your path. However, the detection of zip format
-   is now done automatically, based on the ``.zip` extension.
+   is now done automatically, based on the ``.zip`` extension.
 
    - For a local path, use: ``zip::/path/to/your/local/file.zip``
    - For a path on an s3 bucket, here is an example: ``s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr``
@@ -205,10 +208,10 @@ By default, eopf-cpm use the following configurations for writing stores:
       or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
       output_path of the conversion.
 
-EOXarrayDataTreeZarrWriter
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+EODataTreeZarrWriter
+~~~~~~~~~~~~~~~~~~~~
 
-EOXarrayDataTreeZarrWriter has a default_codec parameter to set the default codec to use. In order for the writer to
+EODataTreeZarrWriter has a ``default_codec`` parameter to set the default codec to use. In order for the writer to
 take it into account you also have to set encoding to something else than None (for ex {})
 
 The default codec have the params :
@@ -236,8 +239,8 @@ for each parameter.
     Zarr V3 have completely changed their codec stac thus product read with old codecs have to drop their internal encoding attributes.
 
 .. The parameters in the below tables need some special attention
-to not be considered misspellings. They are therefore excluded
-from the checks.
+   to not be considered misspellings. They are therefore excluded
+   from the checks.
 
 .. spelling:word-list::
 

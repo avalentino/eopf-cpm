@@ -3,6 +3,10 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.dask_only
+dask = pytest.importorskip("dask")
+pytest.importorskip("distributed")
+
 from eopf.accessor.memmap_accessors import MemMapAccessor
 from eopf.store.safe_reader import EODataTreeSafeReader
 

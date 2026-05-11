@@ -20,6 +20,7 @@ Processing Unit input/output validation
 """
 
 import re
+from pathlib import Path
 from typing import (
     Any,
     Iterable,
@@ -1061,15 +1062,15 @@ def _get_inputs_model_from_params(
             except StopIteration as exc:
                 raise EOComputingModelError(f"Cannot infer model from empty iterable input '{key}'") from exc
 
-            input_models[key] = _infer_data_type_model(item, is_iterable=True)
+            input_models[key] = _infer_data_type_model(item, value_is_iterable=True)
         else:
             single_value = cast(DataTree, value)
-            input_models[key] = _infer_data_type_model(single_value, is_iterable=False)
+            input_models[key] = _infer_data_type_model(single_value, value_is_iterable=False)
 
     return input_models
 
 
-def _infer_data_type_model(value: "DataType", *, is_iterable: bool = False) -> DataTypeModel:
+def _infer_data_type_model(value: "DataType", *, value_is_iterable: bool = False) -> DataTypeModel:
     """
     Infer a DataTypeModel from a single data instance.
 
@@ -1077,7 +1078,7 @@ def _infer_data_type_model(value: "DataType", *, is_iterable: bool = False) -> D
     ----------
     value : DataType
         DataTree-like object with CPM metadata.
-    is_iterable : bool
+    value_is_iterable : bool
         Whether the input is expected to be iterable.
 
     Returns
@@ -1094,13 +1095,13 @@ def _infer_data_type_model(value: "DataType", *, is_iterable: bool = False) -> D
         return DataTypeModel(
             type="product",
             spec=product_to_model(value),
-            is_iterable=is_iterable,
+            is_iterable=value_is_iterable,
         )
     if value.cpm.product_kind == EOCONTAINER_CATEGORY:
         return DataTypeModel(
             type="container",
             spec=container_to_model(value),
-            is_iterable=is_iterable,
+            is_iterable=value_is_iterable,
         )
     raise EOComputingModelError(f"Only {EOPRODUCT_CATEGORY} and {EOCONTAINER_CATEGORY} allowed")
 
@@ -1163,8 +1164,6 @@ def _infer_adf_spec(adf: "AuxiliaryDataFile") -> AdfRegexSpec:
     AdfRegexSpec
         Inferred ADF specification.
     """
-    from pathlib import Path
-
     required_adf_params = sorted((adf.adf_params or {}).keys())
 
     suffix = Path(adf.path).suffix if adf.path else ""

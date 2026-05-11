@@ -18,6 +18,10 @@ import traceback
 import pytest
 from click.testing import CliRunner
 
+pytestmark = pytest.mark.dask_only
+pytest.importorskip("dask")
+pytest.importorskip("distributed")
+
 from eopf.cli.cli_convert import convert_cli
 from eopf.common.file_utils import AnyPath
 

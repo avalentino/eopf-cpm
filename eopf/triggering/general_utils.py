@@ -21,8 +21,8 @@ Utilities for triggering parsing
 
 from typing import Any, Optional
 
+from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import format_s3_cloud_config
-from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.config.credentials.manager import CredentialStore
 
 
@@ -33,6 +33,6 @@ def resolve_storage_options(store_params: dict[str, Any]) -> dict[str, Any]:
     if s3_alias is not None:
         store_params["storage_options"] = format_s3_cloud_config(CredentialStore().secrets(s3_alias))
     elif storage_options is not None:
-        store_params["storage_options"] = format_s3_cloud_config(expand_env_var_in_dict(storage_options))
+        store_params["storage_options"] = format_s3_cloud_config(resolve_env_vars(storage_options))
 
     return store_params

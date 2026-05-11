@@ -1,3 +1,5 @@
+"""Merge product attributes across DataTree inputs."""
+
 from logging import Logger
 from typing import Any
 

@@ -19,18 +19,18 @@ transformers utility functions
 
 """
 
-from copy import copy
+from copy import copy, deepcopy
+from re import match
 from typing import Any, Callable, Dict, Hashable, List, Mapping, Tuple, Union, cast
 from warnings import warn
 
-import dask.array as da
-import dask.dataframe as dd
 import lxml
 import numpy as np
 from lxml import etree
-from xarray import DataArray, Dataset, decode_cf
+from xarray import DataArray, Dataset
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf import EOLogging
 from eopf.common.constants import (
     ADD_OFFSET,
     DTYPE,
@@ -41,10 +41,89 @@ from eopf.common.constants import (
     VALID_MIN,
     XARRAY_FILL_VALUE,
 )
+from eopf.common.type_utils import dask_array_module, require_dask
+
+
+def _dask_dataframe_module(feature: str) -> Any:
+    require_dask(feature)
+
+    import dask.dataframe as dd
+
+    return dd
+
 
 # ---------------------------------------------------------------------------
 # Type change
 # ---------------------------------------------------------------------------
+long_time_units_to_iso_units = {
+    "hours": "h",
+    "minutes": "m",
+    "seconds": "s",
+    "miliseconds": "ms",
+    "microseconds": "us",
+    "nanoseconds": "ns",
+}
+
+
+def transformation_astype_datetime64(da_in: Union[DataArray | Dataset], parameter: str) -> Union[DataArray, Dataset]:
+    LOGGER = EOLogging().get_logger("eopf.product.utils")
+
+    if not isinstance(da_in, DataArray):
+        return da_in
+
+    if "units" not in da_in.attrs:
+        msg = f"Can not convert to datetime {parameter} type, as units attrs is missing"
+        LOGGER.warning(msg)
+        return da_in
+
+    eo_obj_units = da_in.attrs["units"]
+    unit_time_reference_match = match("([a-z]+) since (.+)", eo_obj_units)
+
+    if unit_time_reference_match is None:
+        msg = f"Time units attr value: {eo_obj_units} is wrongly formatted"
+        LOGGER.warning(msg)
+        return da_in
+
+    long_units = unit_time_reference_match[1]
+    if long_units in long_time_units_to_iso_units:
+        units = long_time_units_to_iso_units[long_units]
+    else:
+        msg = f"Non-standard time unit {long_units}, h/m/s/ms/us/ns supported"
+        LOGGER.warning(msg)
+        return da_in
+
+    try:
+        # interpret the time reference as nanoseconds
+        # xarray by default converts to times to nanosecods, see issue below
+        # https://github.com/pydata/xarray/issues/4427, 15.02.25
+
+        if unit_time_reference_match[2].endswith("Z"):
+            # datetime64 does not support timezones, hence we remove the UTC marker
+            # in any case all times should be UTC
+            reference_time = np.datetime64(unit_time_reference_match[2][:-1], "ns")
+        else:
+            reference_time = np.datetime64(unit_time_reference_match[2], "ns")
+    except Exception as err:
+        msg = f"Time reference: {unit_time_reference_match[2]} can not be interpreted as datetime64 due to {err}"
+        LOGGER.warning(msg)
+        return da_in
+
+    # intepret eo_obj data as timedelta with respective units
+    time_deltas = da_in.data.astype(f"<m8[{units}]")
+
+    compiled_datetimes = time_deltas + reference_time
+    # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
+    # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
+    new_attrs = deepcopy(da_in.attrs)
+    new_attrs.pop("units", None)
+
+    # create
+    return DataArray(
+        data=compiled_datetimes,
+        dims=da_in.dims,
+        attrs=new_attrs,
+        name=da_in.name,
+    )
 
 
 def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> Union[DataArray, Dataset]:
@@ -69,20 +148,7 @@ def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> U
     if np.issubdtype(target_dtype, np.datetime64):
         # xarray by default converts times to nanoseconds, see:
         # https://github.com/pydata/xarray/issues/4427
-        xds = decode_cf(Dataset({"time": (da_in.dims, da_in.data, da_in.attrs)}))
-
-        # xarray does not like datetime units passed as plain attrs, so keep
-        # the decoded variable and only update attrs.
-        out = xds["time"]
-        new_attrs = dict(out.attrs)
-        new_attrs[DTYPE] = "<M8[ns]"
-
-        return DataArray(
-            data=out.data,
-            dims=out.dims,
-            attrs=new_attrs,
-            name=out.name,
-        )
+        return transformation_astype_datetime64(da_in, parameter)
 
     new_attrs = {**da_in.attrs, DTYPE: parameter}
 
@@ -100,27 +166,33 @@ def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> U
 
 
 def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+    """Expand DataArray dimensions according to mapping parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
 
     if "axis" not in parameter or "dimensions" not in parameter:
         raise KeyError("Missing parameters")
+    da = dask_array_module("expand dims transformation")
     data = da.expand_dims(da_in.data, axis=tuple(parameter["axis"]))
     return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
 
 
 def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+    """Squeeze DataArray dimensions according to mapping parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
     if "axis" not in parameter or "dimensions" not in parameter:
         raise KeyError("Missing parameters")
+    da = dask_array_module("squeeze transformation")
     data = da.squeeze(da_in.data, axis=tuple(parameter["axis"]))
     return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
 
 
 def transformation_transpose(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
+    """Transpose a DataArray using the provided axis order."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
+    da = dask_array_module("transpose transformation")
     data = da.transpose(da_in.data, axes=parameter)
     return DataArray(name=da_in.name, data=data, dims=da_in.dims, attrs=da_in.attrs)
 
@@ -137,6 +209,7 @@ def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Uni
     """
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
+    dd = _dask_dataframe_module("doppler time transformation")
     input_data = da_in.data
     if len(input_data.shape) == 4:
         input_data = input_data.transpose(0, 1, 3, 2)
@@ -214,6 +287,7 @@ def transformation_attributes(
     da_in: Union[DataArray | Dataset],
     parameter: Dict[str, Any],
 ) -> Union[DataArray | Dataset]:
+    """Update DataArray attributes and optionally cast its dtype."""
     if not isinstance(da_in, DataArray):
         return da_in
     attrs = dict(da_in.attrs)
@@ -237,6 +311,7 @@ def transformation_attributes(
 
 
 def transformation_sub_array(da_in: Union[DataArray | Dataset], parameter: dict[str, Any]) -> DataArray:
+    """Select a sub-array using xarray indexer parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
     indexers: Mapping[Any, Any] = parameter.pop("indexers", {})
@@ -283,7 +358,8 @@ def _xarray_to_data_map_block(
     data_array: DataArray,
     *args: Any,
     **kwargs: Any,
-) -> da.Array:
+) -> Any:
+    da = dask_array_module("pack bits transformation")
     array = data_array.data
     if isinstance(array, da.Array):
         return da.map_blocks(func, array, *args, **kwargs)

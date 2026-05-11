@@ -23,6 +23,7 @@ import os
 import pathlib
 import warnings
 from collections.abc import MutableMapping
+from operator import methodcaller
 from typing import Any, List, Optional, Union
 
 import dask
@@ -121,7 +122,7 @@ class EORasterIOAccessor(EOAccessor):
             close = getattr(raster, "close", None)
             if callable(close):
                 try:
-                    close()
+                    methodcaller("close")(raster)
                 except Exception as err:
                     EOLogging().get_logger("eopf.accessor.rasterio").warning(
                         f"Failed to close raster for {self.url}: {err}",
@@ -172,6 +173,7 @@ class EORasterIOAccessor(EOAccessor):
 
     @staticmethod
     def coords_to_data_vars(ds: xarray.DataArray) -> xarray.Dataset:
+        """Convert coordinates from a DataArray into dataset variables."""
         # Create data_vars from coord values using dummy dimension names
         data_vars = {}
         for name, coord in ds.coords.items():
@@ -226,26 +228,27 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
         - jp2metadata:epgs
         - jp2metadata:crs_wkt
 
-    Example of use in mapping
+    Example of use in mapping:
 
-    ```json
-    {
-    "stac_discovery": {
-        "properties": {
-            "proj:bbox": "jp2metadata:bounds"
-        }
-    },
-    "data_mapping": [
+    .. code-block:: json
+
         {
-            "target_path": "attrs:/:stac_discovery",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
-            "accessor_id": "jp2metadata",
-            "accessor_config": {
-                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+          "stac_discovery": {
+            "properties": {
+              "proj:bbox": "jp2metadata:bounds"
             }
-       }
-    ]
-    }
+          },
+          "data_mapping": [
+            {
+              "target_path": "attrs:/:stac_discovery",
+              "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
+              "accessor_id": "jp2metadata",
+              "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+              }
+            }
+          ]
+        }
 
     Parameters
     ----------
@@ -265,6 +268,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
         }
 
         self._raster: Optional[Any] = None
+        self._attrs_mapping: dict[str, Any] | None = None
         self._translated_attrs: dict[str, Any] = {}
 
     # docstr-coverage: inherited
@@ -301,7 +305,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
     def _extract_jp2_bounds(self) -> List[float]:
         if self._raster is None:
             raise AccessorNotOpenError("Accessor must be open before access ")
-        return [k for k in self._raster.rio.bounds()]
+        return list(self._raster.rio.bounds())
 
     def _extract_jp2_epsg(self) -> int | None:
         if self._raster is None:
@@ -330,10 +334,9 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
             elif isinstance(v, str) and v.startswith("jp2metadata:") and self._raster is not None:
                 try:
                     extractor = self.extractors[v]
-                except KeyError:
-                    raise NotImplementedError(f"jp2metadata accessor doesn't support key {v!r}")
-                else:
-                    translated_dic[k] = extractor()
+                except KeyError as exc:
+                    raise NotImplementedError(f"jp2metadata accessor doesn't support key {v!r}") from exc
+                translated_dic[k] = extractor()
 
     def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if not self.status == AccessorStatus.OPEN:

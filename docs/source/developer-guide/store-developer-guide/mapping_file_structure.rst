@@ -24,6 +24,9 @@ Let's now take a look at the content of a mapping file: all mapping files respec
 .. code-block:: json
 
    {
+        "product_type": "SAMPLE01_S03OLCLFR",
+        "processing_version": "1.0.0",
+        "mapping_version": "1.0.0",
         "recognition": {},
         "data_mapping": []
    }
@@ -38,9 +41,7 @@ Let's try to understand the purpose of each of these attributes:
 
     {
         "recognition": {
-            "filename_pattern": "S3._OL_1_EFR.*SEN3|S03OLCEFR.*",
-            "product_type": "S03OLCEFR",
-            "processing_version": "01.00"
+            "filename_pattern": "S3._OL_1_EFR.*SEN3|S03OLCEFR.*"
         }
     }
 
@@ -58,14 +59,16 @@ Let's try to understand the purpose of each of these attributes:
     {
         "recognition": {
             "function_uid": "rec_S02MSIL2A_PSD14",
-            "product_type": "S02MSIL2A",
-            "processing_version": "04.00"
+            "function_params":{
+                "processing_version": "04.00"
+            }
         },
 
         "recognition": {
             "function_uid": "rec_S02MSIL2A_PSD15",
-            "product_type": "S02MSIL2A",
-            "processing_version": "05.00"
+            "function_params":{
+                "processing_version": "05.00"
+            }
         }
     }
 
@@ -73,6 +76,30 @@ Let's try to understand the purpose of each of these attributes:
   To use function recognition, one must extend the EOProductRecognition class and implement the *guess_can_read* function in the new class. The new class must be registered within the EOPFProductRecognitionFactory with the "function_uid" that will be used in the JSON mapping.
   Please consult the API documentation for eopf.store.mapping_factory module and the implemented examples: EOS02MSIL2APSD14Recognition and EOS02MSIL2APSD15Recognition.
   There the *guess_can_read* function is implemented to perform the recognition based on the namespaces in MTD_MSIL2A.xml file included in S02MSIL2A products.
+
+- **normalization_rules:** This contains the normalization rules to apply to the mapping content before using it.
+  This is a compatibility trick to be able to cope with small changes in products ( such as variable name renaming) without
+  the need to entirely duplicate the mapping. In some case we still need to duplicate such as for S2 PSD14 and PSD15 but then
+  we have a special recognition.
+
+  .. code-block:: json
+
+    {
+    "normalization_rules": [
+        {
+            "if_pattern_missing": {
+                "file_search": "annotation/calibration/noise*.xml",
+                "text_pattern": "noiseRange"
+            },
+            "replace_in_mapping": [
+                {
+                    "from": "noiseRange",
+                    "to": "noise"
+                }
+            ]
+        }
+    ]
+    }
 
 
 - **data mapping:** this attribute contains the main content of the mapping file: it provides information about how to get each data of the input product,
@@ -298,68 +325,18 @@ This section is mandatory in a mapping file, and if is missing will raise an exc
 More on adding metadata to an EOProduct (via *attrs:/:other_metadata* or *attrs:/:stac_discovery*) in :ref:`Adding metadata to an EOProduct <mapping_file_samples_g>`.
 
 
-Masking and scalling of EOVariables
+Masking and scaling of DataArray
 ===================================
 
-For masking and scalling of EOVariables please use the ``mask_and_scale`` transformation. This is separated from the attributes since its actions have a direct impact on the data.
+Masking and scaling are no longer applied by CPM. The mapping only provides the attributes and you are free to
+use the Xarray tools to apply scaling and masking.
 
-The following attributes can be for masking, none are mandatory:
-- fill_value, value to be used as mask for data which is invalid or outside the valid interval. If not provided it will automatically be inferred based on the data type.
-- valid_min, the minimum value which is valid, lower values will be masked
-- valid_max. the maximym value which is valid, higher values will be masked
-
-.. note::
-
-   The data types of the fill_value, valid_min and valid_max must be compatible with the data type of the data.
-
-The following attributes can be for scalling, none are mandatory:
-- add_offset, offset to be added when scalling, or substracted when unscalling
-- scale_factor, multiplication factor when scalling, or division factor when unscalling
-- eopf_target_dtype, when scalling the data type after conversion can be forced with this attribute. Normally the data type is inferred from the scale scale_factor and/or add_offset
-
-
-Data type conversion of EOVariables
+Data type conversion of DataArray
 ===================================
 
-Data type conversion can be carried via two attribuytes, ``dtype`` and ``eopf_target_dtype``, as follows:
+Data type conversion can be carried via :
 - ``dtype`` under transform attributes, will convert the the data type to the one specified (using numpy data type conventions). This will be the data type of the data on disk.
-- ``eopf_target_dtype`` under transform mask_and_scale, converts the data type only when scalling is applied.
 
-.. note::
-
-   When both ``dtype`` and ``eopf_target_dtype`` are present, ``dtype`` specifies the data type of the packed data (data on disk), while ``eopf_target_dtype`` specifies the
-   data type of unpacked data (data in memory) when mask_and_scale is applied.
-
-
-  .. code-block:: json
-
-    {
-        "short_name": "oa01_radiance",
-        "target_path": "/measurements/image/oa01_radiance",
-        "source_path": "Oa01_radiance.nc:Oa01_radiance",
-        "accessor_id": "custom_accessor",
-        "transform": {
-            "dimensions": [
-                "rows",
-                "columns"
-            ],
-            "mask_and_scale": {
-                "fill_value": 65535,
-                "add_offset": 0.0,
-                "scale_factor": 0.01394646,
-                "valid_max": 65534,
-                "valid_min": 0
-                "eopf_target_dtype": "<f2"
-            }
-            "attributes": {
-                "long_name": "TOA radiance for OLCI acquisition band 01",
-                "units": "mW.m-2.sr-1.nm-1",
-                "dtype": "<u4"
-            }
-        }
-    }
-
-In the example above, the data type will be ``<u4`` (uint32), when scalling not applied. However, when scalling is applied the data type will ``<f2`` (float32).
 
 .. note::
 

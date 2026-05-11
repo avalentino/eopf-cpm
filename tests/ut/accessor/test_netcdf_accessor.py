@@ -38,18 +38,23 @@ NETCDF_OCN = "s1a-wv2-ocn-vv-20240926t080654-20240926t080657-055833-06d2b0-040.n
 
 
 @pytest.fixture
-def cartesian_an_path(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, NETCDF_CARTESIAN_AN)
+def netcdf_data_folder(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "accessor", "netcdf")
 
 
 @pytest.fixture
-def cartesian_in_path(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, NETCDF_CARTESIAN_IN)
+def cartesian_an_path(netcdf_data_folder: str) -> str:
+    return os.path.join(netcdf_data_folder, NETCDF_CARTESIAN_AN)
 
 
 @pytest.fixture
-def ocn_path(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> str:
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, NETCDF_OCN)
+def cartesian_in_path(netcdf_data_folder: str) -> str:
+    return os.path.join(netcdf_data_folder, NETCDF_CARTESIAN_IN)
+
+
+@pytest.fixture
+def ocn_path(netcdf_data_folder: str) -> str:
+    return os.path.join(netcdf_data_folder, NETCDF_OCN)
 
 
 @pytest.fixture
@@ -354,11 +359,11 @@ EONetCDFDAttrAccessor
     ],
 )
 def test_netcdf_to_attr_accessor(
-        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+        netcdf_data_folder: str,
         mapping: dict[str, Any],
         values: dict[str, Any],
 ) -> None:
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
     netcdf_accessor.open(mapping=mapping)
 
     try:
@@ -370,20 +375,20 @@ def test_netcdf_to_attr_accessor(
             assert val.attrs[key] == expected
 
         assert "not_found" not in val.attrs
-        assert not EONetCDFDAttrAccessor.guess_can_read(EMBEDED_TEST_DATA_FOLDER_UNIT)
+        assert not EONetCDFDAttrAccessor.guess_can_read(netcdf_data_folder)
     finally:
         netcdf_accessor.close()
 
 
 @pytest.mark.unit
-def test_netcdf_to_attr_accessor_nested_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
+def test_netcdf_to_attr_accessor_nested_mapping(netcdf_data_folder: str) -> None:
     mapping = {
         "level1": {
             "gain": "to_float(S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an)",
         },
     }
 
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
     netcdf_accessor.open(mapping=mapping)
 
     try:
@@ -395,24 +400,24 @@ def test_netcdf_to_attr_accessor_nested_mapping(EMBEDED_TEST_DATA_FOLDER_UNIT: s
 
 
 @pytest.mark.unit
-def test_netcdf_to_attr_accessor_missing_mapping_raises(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+def test_netcdf_to_attr_accessor_missing_mapping_raises(netcdf_data_folder: str) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
 
     with pytest.raises(MissingArgumentError):
         netcdf_accessor.open()
 
 
 @pytest.mark.unit
-def test_netcdf_to_attr_accessor_write_mode_not_supported(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+def test_netcdf_to_attr_accessor_write_mode_not_supported(netcdf_data_folder: str) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
 
     with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor.open(mode="w", mapping={})
 
 
 @pytest.mark.unit
-def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: str) -> None:
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+def test_netcdf_to_attr_accessor_not_open_errors(netcdf_data_folder: str) -> None:
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
 
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.get_data("")
@@ -423,12 +428,12 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER_UNIT: 
 
 @pytest.mark.unit
 def test_netcdf_to_attr_accessor_bad_reference_raises_accessor_error(
-        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+        netcdf_data_folder: str,
 ) -> None:
     mapping = {
         "broken": "missing_file.nc:missing_var",
     }
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
     netcdf_accessor.open(mapping=mapping)
 
     try:
@@ -440,12 +445,12 @@ def test_netcdf_to_attr_accessor_bad_reference_raises_accessor_error(
 
 @pytest.mark.unit
 def test_netcdf_to_attr_accessor_non_netcdf_expression_is_ignored(
-        EMBEDED_TEST_DATA_FOLDER_UNIT: str,
+        netcdf_data_folder: str,
 ) -> None:
     mapping = {
         "broken": "not_a_valid_expression",
     }
-    netcdf_accessor = EONetCDFDAttrAccessor(EMBEDED_TEST_DATA_FOLDER_UNIT)
+    netcdf_accessor = EONetCDFDAttrAccessor(netcdf_data_folder)
     netcdf_accessor.open(mapping=mapping)
 
     try:

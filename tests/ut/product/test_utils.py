@@ -16,7 +16,6 @@ import sys
 from cmath import inf
 from typing import Any, Mapping
 
-import dask.array as da
 import hypothesis.extra.numpy as xps
 import hypothesis.extra.pytz as xptz
 import hypothesis.strategies as st
@@ -25,6 +24,9 @@ import pytest
 from hypothesis import assume, given
 from numpy import uint16
 from xarray import DataArray
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
 
 from eopf.common.geometry_utils import bbox_block
 from eopf.common.json_utils import (

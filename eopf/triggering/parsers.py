@@ -20,18 +20,21 @@ parsers for all
 
 """
 
+from __future__ import annotations
+
 import importlib
-from contextlib import nullcontext
+import logging
+from collections.abc import Iterator
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Optional, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar, Union
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
 from eopf import EOLogging
 from eopf.common.functions_utils import AllowedMultiplicity
-from eopf.dask_utils import DaskContext
-from eopf.dask_utils.dask_cluster_type import get_enum_from_value
+from eopf.common.type_utils import require_dask, require_distributed
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.store.reader_dispatcher import assert_reader_available
@@ -49,6 +52,9 @@ from eopf.triggering.interfaces import (
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 
+if TYPE_CHECKING:
+    from eopf.dask_utils.dask_context_manager import DaskContext
+
 T = TypeVar("T")
 
 
@@ -63,7 +69,12 @@ def _load_path(raw: str) -> Path:
 
 def build_dacite_config() -> Config:
     """Build the shared dacite configuration for raw dataclass deserialization."""
-    return Config(strict=False, type_hooks={Path: _load_path})
+    return Config(
+        strict=False,
+        type_hooks={
+            Path: _load_path,
+        },
+    )
 
 
 def load_section(data: dict[str, Any], section: type[T]) -> T:
@@ -123,16 +134,27 @@ class ConfigFilesSection:
 
 @dataclass
 class DaskRaw:
+    """Raw Dask context configuration parsed from workflow files."""
+
     cluster_type: str = "address"
     cluster_config: Optional[dict[str, Any]] = None
     client_config: Optional[dict[str, Any]] = None
-    dask_config: Optional[dict[str, Any]] = None
     performance_report_file: Optional[Union[str, Path]] = None
+    task_stream_file: Optional[Union[str, Path]] = None
+    memory_sampler_file: Optional[Union[str, Path]] = None
+    memory_sampler_config: Optional[dict[str, Any]] = None
+    forward_worker_logger: Optional[str] = None
+    forward_worker_logger_level: int = logging.NOTSET
 
 
 @dataclass
 class DaskContextSectionRaw:
     dask_context: Optional[DaskRaw] = None
+
+
+@dataclass
+class DaskConfigSectionRaw:
+    dask_config: Optional[dict[str, Any]] = None
 
 
 @dataclass
@@ -152,22 +174,26 @@ class GeneralConfigurationSection:
 
 @dataclass
 class EOOutputRaw:
+    """Raw output product declaration parsed from workflow files."""
+
     id: str
     path: str
     engine: str | None = None
     writer_params: dict[str, Any] = field(default_factory=dict)
     reopen_params: dict[str, Any] | None = None
-    type: str = "filename"
+    type: str = "file"
     apply_eoqc: bool = False
 
 
 @dataclass
 class EOInputRaw:
+    """Raw input product declaration parsed from workflow files."""
+
     id: str
     path: str
     engine: str | None = None
     reader_params: dict[str, Any] = field(default_factory=dict)
-    type: str = "filename"
+    type: str = "file"
     regex: str | None = None
     multiplicity: AllowedMultiplicity | int | None = None
 
@@ -208,6 +234,8 @@ class SecretSection:
 
 @dataclass
 class WorkflowRaw:
+    """Raw workflow unit declaration parsed from workflow files."""
+
     name: str
     module: str
     processing_unit: str
@@ -281,16 +309,58 @@ def build_dask_context(raw: Optional[DaskRaw]) -> DaskContext | nullcontext[None
 
     logger = EOLogging().get_logger("eopf.triggering.parser")
     try:
+        if raw.cluster_type == "disabled":
+            raise TriggeringConfigurationError(
+                "dask_context.cluster_type='disabled' was removed. "
+                "Remove dask_context and use top-level dask_config, dask.yaml, or DASK_* environment variables "
+                "for config-only Dask runs.",
+            )
+        require_dask("Dask context")
+        require_distributed("Dask context")
+        from eopf.dask_utils.dask_cluster_type import ClusterType
+        from eopf.dask_utils.dask_context_manager import DaskContext
+
         return DaskContext(
-            cluster_type=get_enum_from_value(raw.cluster_type),
+            cluster_type=ClusterType(raw.cluster_type),
             cluster_config=raw.cluster_config,
             client_config=raw.client_config,
-            dask_config=raw.dask_config,
             performance_report_file=raw.performance_report_file,
+            task_stream_file=raw.task_stream_file,
+            memory_sampler_file=raw.memory_sampler_file,
+            memory_sampler_config=raw.memory_sampler_config,
+            forward_worker_logger=raw.forward_worker_logger,
+            forward_worker_logger_level=raw.forward_worker_logger_level,
         )
     except Exception as e:
         logger.exception(f"Encountered an exception in Dask Context parsing : {e}")
         raise TriggeringConfigurationError(f"Error on dask context parsing : {e}") from e
+
+
+def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextManager[None]:
+    """
+    Build a plain Dask config context from the top-level triggering payload.
+
+    This is intentionally separate from DaskContext, which manages a
+    distributed client/cluster lifecycle.
+    """
+    if raw is None:
+        return nullcontext()
+
+    return _dask_config_context(raw)
+
+
+@contextmanager
+def _dask_config_context(raw: dict[str, Any]) -> Iterator[None]:
+    logger = EOLogging().get_logger("eopf.triggering.parser")
+    try:
+        require_dask("Dask config")
+        import dask.config
+
+        with dask.config.set(raw):
+            yield
+    except Exception as e:
+        logger.exception(f"Encountered an exception in Dask config parsing : {e}")
+        raise TriggeringConfigurationError(f"Error on dask config parsing : {e}") from e
 
 
 def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
@@ -317,7 +387,7 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     path_type = PathType(raw.type)
     if raw.engine is not None:
         writer_cls = EOWriterRegistry.get_by_name(raw.engine)
-        if path_type is PathType.Filename:
+        if path_type is PathType.File:
             if not writer_cls.guess_can_write(raw.path):
                 raise TriggeringConfigurationError(f"Engine {raw.engine} is not able to write {raw.path}")
     elif path_type in (PathType.Regex, PathType.Folder):
@@ -359,7 +429,7 @@ def build_input_product(raw: EOInputRaw) -> EOInputProductParserResult:
         If the store type is invalid.
     """
     path_type = PathType(raw.type)
-    if path_type == PathType.Filename:
+    if path_type == PathType.File:
         assert_reader_available(raw.path, raw.engine)
     else:
         assert_reader_available(None, raw.engine)

@@ -250,8 +250,16 @@ Installation by cloning the eopf-cpm GitLab repository
 
        $ pip install -e ".[notebook]" --no-cache-dir
 
+  - If you want Dask arrays, Dask dataframe transformations, or
+    distributed execution:
+
+    .. code-block:: bash
+
+       $ pip install -e ".[parallel]" --no-cache-dir
+
   Others tags are used for development environment:
 
+  * **parallel**: install optional Dask and distributed dependencies
   * **tests**: install test dependencies to run pytest test
   * **linter**: install linter to check code style
   * **typing**: install typing tool and library to check code typing
@@ -260,7 +268,7 @@ Installation by cloning the eopf-cpm GitLab repository
   * **doc**: install library to build the documentation
   * **complexity**: install tool to analyse cyclomatic complexity
   * **doc-cov**: install tool to analyse documentation coverage
-  * **cluster-plugin**: install packages for managed dask cluster to run test
+  * **cluster-plugin**: install packages for managed Dask Gateway clusters
   * **dev**: install all optional tags listed above
 
 

@@ -93,6 +93,7 @@ SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key
 def obfuscate_passwords(text: str, mask: str = "****") -> str:
     """
     Obfuscates sensitive data in a given string.
+
     Supports common formats like key-value pairs and JSON-like structures.
 
     Parameters
@@ -100,7 +101,7 @@ def obfuscate_passwords(text: str, mask: str = "****") -> str:
     text: str
         the input string containing sensitive data.
     mask: str
-        the mask to replace sensitive data with (default: "****").
+        the mask to replace sensitive data with (default: ``"****"``).
 
     Returns
     --------
@@ -123,6 +124,7 @@ class EOLogging:
 
     _instance: Optional["EOLogging"] = None
     _initialized: bool = False
+    _password_filter = PasswordFilter()
 
     def __init__(self) -> None:
         """Initializes by registering logger configurations in the ``cfg_dir``
@@ -180,7 +182,7 @@ class EOLogging:
     @staticmethod
     def setup_basic_config(
         level: Optional[int] = None,
-        format: Optional[str] = None,
+        format: Optional[str] = None,  # pylint: disable=redefined-builtin
         file: Optional[str] = None,
     ) -> None:
         """
@@ -268,6 +270,7 @@ class EOLogging:
             raise LoggingConfigurationDirDoesNotExist("The logging configuration directory must exist")
         self.enable_default_conf()
         self.register_cfg_dir(self.default_cfg_dir, True)
+        self.default_conf_loaded = True
 
     def get_default_cfg_dir(self) -> Path:
         """
@@ -302,7 +305,6 @@ class EOLogging:
         LoggingConfigurationFileTypeNotSupported
             When the logging file name does not have a .json extension
         """
-
         # if the configuration does not exists register it
         if cfg_name not in self._cfgs:
             if not isinstance(cfg_path, Path):
@@ -435,6 +437,8 @@ class EOLogging:
         """
 
         # if not init try to init with defaults
+        conf = EOConfiguration()
+
         if not self.default_conf_loaded and self.register_default_conf:
             self.set_default_cfg_dir(url=None)
         # if the requested logger is defined in the config file it will be returned else a new one will be created with
@@ -443,11 +447,11 @@ class EOLogging:
         # override the logging level from the cfg file
         if level is not None:
             logger.setLevel(level=level)
-        elif EOConfiguration().has_value("logging__level"):
-            level_str: str = str(EOConfiguration().logging__level).upper()
+        elif conf.has_value("logging__level"):
+            level_str: str = str(conf.logging__level).upper()
             logger.setLevel(level_str)
-        if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
-            logger.addFilter(PasswordFilter())
+        if conf.logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
+            logger.addFilter(self._password_filter)
         return logger
 
     @staticmethod
@@ -455,7 +459,7 @@ class EOLogging:
         if EOConfiguration().has_value("logging__dask_level"):
             dask_logging_level = EOConfiguration().logging__dask_level
             dask_logger_prefixes = ["distributed", "dask"]
-            logger_dict = logging.root.manager.loggerDict
+            logger_dict = logging.Logger.manager.loggerDict
             for name, logger in logger_dict.items():
                 if isinstance(logger, logging.Logger) and any(name.startswith(p) for p in dask_logger_prefixes):
                     logger.setLevel(dask_logging_level)

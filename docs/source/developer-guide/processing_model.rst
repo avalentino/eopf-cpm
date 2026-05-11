@@ -22,7 +22,7 @@ Quick Start
 --------------
 
 Once you have defined a processing model for your EOProcessingUnit and activated it by setting a "version" and "name"
-to it the run_validating method will validate the run parameters by passing all the "run" parameters to this validation
+to it, the ``run_validating`` method will validate the run parameters by passing all the "run" parameters to this validation
 function:
 
 .. code:: python
@@ -35,18 +35,18 @@ function:
        validate_product_model=True,
    )
 
-It will then applies the checks defined in the processing model and log all the anomalies.
+It will then apply the checks defined in the processing model and log all the anomalies.
 If any anomaly is detected the processing will not be started.
 
-If validate_product_model is true it will applies the product models available in the model on the
-corresponding inputs
+If ``validate_product_model`` is true, it will apply the product models available in the model on the
+corresponding inputs.
 
 
 Iterable Handling
 --------------------
 
-If an input is tagged as 'Iterable' in the model than the input provided should be an Iterable.
-However, given the nature of Iterable in python that can be Generators ( consumable only once) the validation will
+If an input is tagged as 'Iterable' in the model, then the input provided should be an Iterable.
+However, given the nature of Iterable in Python that can be Generators (consumable only once) the validation will
 not try to validate the iterable products and it is up to the processor to apply validation on received products.
 
 
@@ -55,6 +55,7 @@ Core Idea
 
 You define a **contract** (``EOProcessingModel``) in a Json file or in the ProcessingUnit, and validation
 ensures everything matches it before execution.
+
 
 
 Defining a Model Manually
@@ -72,6 +73,16 @@ Defining a Model Manually
            )
        },
    )
+
+
+``DataTypeModel.spec`` contains the model used to validate the corresponding
+data object. For product-like data, this specification is either an
+:class:`eopf.product.datatree_product_validation.EOProductModel` or an
+:class:`eopf.product.datatree_container_validation.EOContainerModel`, depending on whether the
+declared input/output is a product or a container.
+
+See also the product and container model definitions in the
+:ref:`product_validation` guide.
 
 
 Generating Models Automatically

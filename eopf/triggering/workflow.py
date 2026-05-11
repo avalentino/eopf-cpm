@@ -20,6 +20,8 @@ Workflow executor for the triggering
 
 """
 
+from __future__ import annotations
+
 import gc
 import re
 import time
@@ -27,10 +29,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
-from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Iterable, List, Mapping, Optional, Sequence, Tuple
 
-from dask.delayed import Delayed
-from distributed import Future
 from xarray import DataTree
 from zarr.errors import GroupNotFoundError
 
@@ -38,14 +38,12 @@ from eopf import EOConfiguration, open_datatree, write_datatree
 from eopf.common.file_utils import AnyPath, join_uri
 from eopf.common.functions_utils import AllowedMultiplicity, parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.common.type_utils import module_available, require_dask
 from eopf.common.types import ImmediateJob, Job
 from eopf.computing import EOProcessingUnit
 from eopf.computing.types import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.computing.validation_model import EOProcessingModel
-from eopf.dask_utils import DaskContext, dask_helpers
-from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
-from eopf.dask_utils.dask_helpers import ImmediateFuture
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskMonitorCriticalError,
@@ -69,10 +67,42 @@ from eopf.triggering.interfaces import (
     PathType,
 )
 
+if TYPE_CHECKING:
+    from eopf.dask_utils.dask_context_manager import DaskContext
+
+
+def _is_dask_delayed(value: object) -> bool:
+    if not module_available("dask"):
+        return False
+
+    from dask.delayed import Delayed
+
+    return isinstance(value, Delayed)
+
+
+def _compute_dask_collection(collection: Any) -> list[Any]:
+    require_dask("Dask write result computation")
+
+    if module_available("distributed"):
+        from distributed import get_client
+
+        try:
+            client = get_client()
+        except ValueError:
+            client = None
+        if client is not None:
+            return client.compute([collection])
+
+    import dask
+
+    return [ImmediateJob(result=value) for value in dask.compute(collection)]
+
 
 @dataclass
 class DaskWriteJob(Job):
-    futures: list[ImmediateFuture | Future[Any]]
+    """Job wrapper for one or more Dask futures produced by write operations."""
+
+    futures: list[Any]
 
     def done(self) -> bool:
         return all(f.done() for f in self.futures)
@@ -101,7 +131,7 @@ class DaskWriteJob(Job):
             If the operation does not complete before the timeout expires.
         """
         if self.futures:
-            res = dask_helpers.wait_and_get_results(self.futures, timeout=timeout)
+            res = [future.result(timeout=timeout) for future in self.futures]
             self.futures.clear()
             return res
         return None
@@ -143,7 +173,8 @@ class DaskWriteJob(Job):
             True if there were pending futures to cancel, False otherwise.
         """
         if self.futures:
-            dask_helpers.cancel_futures(self.futures)
+            for future in self.futures:
+                future.cancel()
             self.futures.clear()
             return True
         return False
@@ -338,10 +369,20 @@ class EOProcessorWorkFlow:
         # Error policy
         self._init_error_policy()
         # Dask monitor
+        self._cluster_state_type: Any | None
         if EOConfiguration().triggering__dask_monitor__enabled:
-            self._dask_monitor: Optional[DaskClusterMonitor] = DaskClusterMonitor()
+            if module_available("distributed"):
+                from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+
+                self._dask_monitor: Optional[DaskClusterMonitor] = DaskClusterMonitor()
+                self._cluster_state_type = ClusterState
+            else:
+                self._logger.warning("Dask cluster monitoring disabled: distributed is not installed")
+                self._dask_monitor = None
+                self._cluster_state_type = None
         else:
             self._dask_monitor = None
+            self._cluster_state_type = None
 
     def _init_error_policy(self) -> None:
         try:
@@ -496,6 +537,7 @@ class EOProcessorWorkFlow:
         dask_context: DaskContext | None,
         eoqc_cfg: Optional[EOQCTriggeringConf],
     ) -> None:
+        """Run the configured workflow and write its declared outputs."""
         # Reset error policy
         self._init_error_policy()
         # If datatree option then deactivate validation
@@ -647,11 +689,13 @@ class EOProcessorWorkFlow:
         """
         if self._dask_monitor is not None:
             cluster_state = self._dask_monitor.check()
+            if self._cluster_state_type is None:
+                return
             if (
                 EOConfiguration().triggering__dask_monitor__cancel
                 and parse_flag_expr(
                     EOConfiguration().triggering__dask_monitor__cancel_state,
-                    ClusterState,
+                    self._cluster_state_type,
                 )
                 == cluster_state
             ):
@@ -1268,9 +1312,9 @@ class EOProcessorWorkFlow:
             eoqc_processor.check(eo_data)
         # Effectively write it down
         self._logger.info(f"Writing : {eo_data} to {product_path}")
-        writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, **writer_params)
-        if isinstance(writer_result, Delayed):
-            writer_future = dask_helpers.compute(writer_result)
+        writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, engine=engine, **writer_params)
+        if _is_dask_delayed(writer_result):
+            writer_future = _compute_dask_collection(writer_result)
             job: Job = DaskWriteJob(futures=writer_future)
         else:
             job = ImmediateJob(result=writer_result)
@@ -1302,7 +1346,7 @@ class EOProcessorWorkFlow:
         writer_extension = EOWriterRegistry.get_by_name(engine).get_default_extension()
 
         if EOConfiguration().triggering__use_default_filename:
-            product_name = eo_product.cpm.product_id
+            product_name = eo_product.cpm.product_id()
         else:
             product_name = eo_product.name if eo_product.name is not None else ""
 

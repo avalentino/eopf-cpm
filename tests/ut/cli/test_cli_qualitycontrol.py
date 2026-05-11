@@ -28,7 +28,7 @@ def test_cli_qualitycontrol(fake_template_product, OUTPUT_DIR):
     output_dir = os.path.join(OUTPUT_DIR, "cli_eoqc")
     AnyPath.cast(output_dir).mkdir(exist_ok=True)
 
-    input_file = os.path.join(output_dir, fake_template_product.cpm.product_id + ".zarr")
+    input_file = os.path.join(output_dir, fake_template_product.cpm.product_id() + ".zarr")
     write_datatree(fake_template_product, input_file, engine="cpm_zarr")
 
     runner = CliRunner()
@@ -55,7 +55,7 @@ def test_cli_qualitycontrol_requires_output(fake_template_product, OUTPUT_DIR):
     output_dir = os.path.join(OUTPUT_DIR, "cli_eoqc")
     AnyPath.cast(output_dir).mkdir(exist_ok=True)
 
-    input_file = os.path.join(output_dir, fake_template_product.cpm.product_id + ".zarr")
+    input_file = os.path.join(output_dir, fake_template_product.cpm.product_id() + ".zarr")
     write_datatree(fake_template_product, input_file, engine="cpm_zarr")
 
     runner = CliRunner()

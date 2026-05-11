@@ -14,8 +14,7 @@
 # limitations under the License.
 from pathlib import Path
 
-import dask
-import dask.array as da
+import numpy as np
 import pytest
 import xarray as xr
 from xarray import DataTree
@@ -24,28 +23,27 @@ from eopf import EOLogging
 from eopf.common.constants import EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_product_validation import (
-    MANDATORY_GROUPS,
     EOProductModel,
     EOVariableModel,
-    ValidationMode,
     check_coherent_dimension_product,
-    is_valid_product,
     model_to_product,
     product_to_model,
     validate_product_against_model,
 )
-from eopf.product.datatree_validation import AttributeModel
+from eopf.product.datatree_validation import AttributeModel, ValidationMode
+from eopf.product.product_stac_convention import StacProductConvention
+from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
 
 
 @pytest.fixture
 def product() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in MANDATORY_GROUPS:
+    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
-            dask.array.random.randint(0, 100, size=(50, 50)),
+            np.random.randint(0, 100, size=(50, 50)),
             name="b01",
         )
         product[f"{group}/image/b01"].attrs["long_name"] = "truc"
@@ -98,7 +96,7 @@ def product() -> DataTree:
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
             "product:timeliness": "PT1H30M",
-            "processing:version": "1.01",
+            "processing:version": "1.0.1",
             "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
@@ -120,17 +118,17 @@ def product() -> DataTree:
 def invalid_product() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in MANDATORY_GROUPS:
+    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
-            dask.array.random.randint(0, 100, size=(50, 50)),
+            np.random.randint(0, 100, size=(50, 50)),
             name="b01",
         )
         product[f"{group}/image/b01"].attrs["short_name"] = "truc"
         product[f"{group}/image/b01"].attrs["dtype"] = "truc"
         product[f"{group}/image/b02"] = xr.DataArray(
-            dask.array.random.randint(0, 100, size=(50, 50)),
+            np.random.randint(0, 100, size=(50, 50)),
             name="b02",
         )
         product[group]["image/b02"].attrs["short_name"] = "truc"
@@ -140,7 +138,7 @@ def invalid_product() -> DataTree:
 
         # --- Empty group variable ---
         empty = xr.DataArray(
-            da.ones((10, 10), chunks=(10, 10)) * 2048,
+            np.ones((10, 10)) * 2048,
             name="empty",
         )
         empty.attrs.update(
@@ -213,7 +211,7 @@ def invalid_product() -> DataTree:
 @pytest.fixture
 def product_model() -> EOProductModel:
     return EOProductModel(
-        product_type_regex="S3SLSLST",
+        product_type="S3SLSLST",
         attrs={
             "stac_discovery/type": AttributeModel(),
             "stac_discovery/stac_version": AttributeModel(),
@@ -253,7 +251,8 @@ def product_model() -> EOProductModel:
             ),
             "processing_history": AttributeModel(required=False, dont_look_under=True),
             "stac_discovery/properties/processing:software": AttributeModel(
-                required=False, dont_look_under=True,
+                required=False,
+                dont_look_under=True,
             ),
         },
         variables={
@@ -275,13 +274,13 @@ def product_model() -> EOProductModel:
 @pytest.mark.parametrize(
     "validation_mode",
     [
-        (ValidationMode.STAC | ValidationMode.STRUCTURE),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL),
         ValidationMode.NONE,
     ],
 )
 def test_product_is_valid(product, validation_mode):
-    flag, anoms = is_valid_product(product, validation_mode=validation_mode)
+    flag, anoms = StacProductConvention.is_valid_product(product, validation_mode=validation_mode)
     assert flag
 
 
@@ -289,20 +288,17 @@ def test_product_is_valid(product, validation_mode):
 @pytest.mark.parametrize(
     "validation_mode",
     [
-        (ValidationMode.STAC | ValidationMode.STRUCTURE),
-        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE),
+        (ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL),
     ],
 )
 def test_product_is_invalid(invalid_product, validation_mode):
-    flag, anoms = is_valid_product(invalid_product, validation_mode=validation_mode)
+    flag, anoms = StacProductConvention.is_valid_product(invalid_product, validation_mode=validation_mode)
     print(anoms)
     assert not flag
     found_standard_error = False
     for anom in anoms:
-        if (
-                anom.description.find("standard_name") != -1
-                and anom.description.find("invalid") != -1
-        ):
+        if anom.description.find("standard_name") != -1 and anom.description.find("invalid") != -1:
             found_standard_error = True
             print(anom)
     assert found_standard_error
@@ -313,7 +309,9 @@ def test_product_dimensions(product):
     anomalies = []
 
     check_coherent_dimension_product(
-        out_anomalies=anomalies, product=product, logger=None,
+        out_anomalies=anomalies,
+        product=product,
+        logger=None,
     )
 
     assert len(anomalies) == 0
@@ -323,7 +321,9 @@ def test_product_dimensions(product):
 def test_product_invalid_dimensions(invalid_product):
     anomalies = []
     check_coherent_dimension_product(
-        out_anomalies=anomalies, product=invalid_product, logger=None,
+        out_anomalies=anomalies,
+        product=invalid_product,
+        logger=None,
     )
     assert len(anomalies) != 0
 
@@ -404,6 +404,7 @@ def test_json_to_model(product, EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.mark.unit
+@pytest.mark.dask_only
 def test_model_to_product(product_model):
     product = model_to_product(product_model)
     assert product is not None

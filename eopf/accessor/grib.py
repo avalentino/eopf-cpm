@@ -46,10 +46,10 @@ class EOGribAccessor(EOReadOnlyAccessor):
      File is opened using xarray open dataset using cfgrib
 
     Examples
-     --------
-     >>> grib_store = EOGribAccessor("AUX_ECMWFT.grib")
-     >>> with open_accessor(grib_store, indexpath=""):
-     >>>   grib_store["msl"]
+    --------
+    >>> grib_store = EOGribAccessor("AUX_ECMWFT.grib")
+    >>> with open_accessor(grib_store, indexpath=""):
+    ...     grib_store["msl"]
 
     """
 

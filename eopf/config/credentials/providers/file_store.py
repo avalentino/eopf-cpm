@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
+from typing import Any, Optional, Set
 
+from eopf.common.env_utils import resolve_env_vars
 from eopf.config.credentials.providers.base import CredentialsProvider
 from eopf.exceptions.errors import InvalidConfigurationError
-from eopf.common.functions_utils import expand_env_var_in_dict
-from typing import Any, Optional, Set
 
 
 class FileStore(CredentialsProvider):
@@ -37,7 +37,7 @@ class FileStore(CredentialsProvider):
         """
         try:
             with open(secret_file, "r", encoding="utf-8") as fid:
-                secrets = expand_env_var_in_dict(json.load(fid))
+                secrets = resolve_env_vars(json.load(fid))
             self._secrets.update(secrets)
         except Exception as e:
             raise InvalidConfigurationError(f"Error loading secret file {secret_file} : {e}") from e

@@ -8,8 +8,8 @@ from pydantic import BaseModel, Field, model_validator
 
 from eopf.common.pydantic_helpers import BaseRegexSpec
 from eopf.exceptions.errors import EOComputingModelError
-from eopf.product.datatree_container_validation import EOContainerModel
-from eopf.product.datatree_product_validation import EOProductModel
+from eopf.product.datatree_container_model import EOContainerModel
+from eopf.product.datatree_product_model import EOProductModel
 
 
 class DataTypeModel(BaseRegexSpec):

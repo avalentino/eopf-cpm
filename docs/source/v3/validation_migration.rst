@@ -96,6 +96,12 @@ Where:
 - ``processing_version`` identifies the compatible product specification version
 - ``model_version`` identifies the schema definition version itself
 
+``processing_version`` validation and ordering are now provided by the
+active ``ProductConvention``. The default ``StacProductConvention`` uses
+semantic versioning, but custom conventions may accept mission-specific
+version strings. ``model_version`` remains semantic-versioned because it
+versions the CPM model definition.
+
 Automatic model selection
 -------------------------
 
@@ -318,7 +324,7 @@ When upgrading legacy model files:
 1. Replace ``product_type_regex`` with ``product_type`` for top-level models.
 2. Replace ``container_type_regex`` with ``product_type``.
 3. Keep regex matching only for nested sub-products or sub-containers if needed.
-4. Add ``processing_version`` using SemVer.
+4. Add ``processing_version`` using the active product convention's versioning rule.
 5. Add ``model_version`` using SemVer.
 6. Restrict each model to a single top-level product/container type.
 7. Restrict each model to a single processing version.

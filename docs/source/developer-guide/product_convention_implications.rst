@@ -69,6 +69,23 @@ retrieve mandatory and optional groups and variable attributes.
 ``DefaultProductStructureConventionMixin`` provides the default CPM
 structure contract.
 
+Structural protocol methods can return ``None`` to disable a specific
+check. Returning an empty tuple keeps the check enabled with no allowed
+or required values. This distinction is useful for conventions that want
+to reuse only part of CPM's structural validation.
+
+``ProductConvention`` also owns product ``processing_version``
+validation and ordering. The default STAC convention uses semantic
+versions for product processing versions, while custom conventions can
+accept other product-version formats.
+
+Processing software metadata is not part of the base
+``ProductConvention`` contract. Helpers such as
+``processing_software(...)`` and ``add_processing_software_entry(...)``
+are STAC-specific helpers on ``StacProductConvention``. Other product
+formats may expose equivalent helpers, but they are not required to do
+so by the generic convention protocol.
+
 Some storage paths are intentionally STAC-specific. For example,
 ``EOSafeStore`` requires ``StacProductConvention`` because SAFE products
 are mapped to STAC discovery metadata. A custom convention must be paired

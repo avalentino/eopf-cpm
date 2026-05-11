@@ -22,24 +22,78 @@ from xarray import DataTree
 from eopf import EOLogging
 from eopf.common.constants import EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.product.datatree_product_model import EOProductModel, EOVariableModel, model_to_product, product_to_model
 from eopf.product.datatree_product_validation import (
-    EOProductModel,
-    EOVariableModel,
     check_coherent_dimension_product,
-    model_to_product,
-    product_to_model,
+    check_eoproduct_groups,
+    check_variable_attributes,
     validate_product_against_model,
 )
 from eopf.product.datatree_validation import AttributeModel, ValidationMode
 from eopf.product.product_stac_convention import StacProductConvention
-from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
+from eopf.product.structure_convention_protocol import StacProductStructureConventionMixin
+
+
+class NoGroupValidationConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_groups(cls):
+        return None
+
+    @classmethod
+    def get_optional_groups(cls):
+        return None
+
+
+class EmptyGroupValidationConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_groups(cls):
+        return ()
+
+    @classmethod
+    def get_optional_groups(cls):
+        return ()
+
+
+class NoVariableAttributeValidationConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_variable_atts(cls):
+        return None
+
+    @classmethod
+    def get_optional_variable_attrs(cls):
+        return None
+
+
+class GenericModelConvention(NoVariableAttributeValidationConvention):
+    pass
+
+
+class EmptyVariableAttributeValidationConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_variable_atts(cls):
+        return ()
+
+    @classmethod
+    def get_optional_variable_attrs(cls):
+        return ()
+
+
+class MissingStructureProtocolConvention:
+    pass
+
+
+class CustomProcessingVersionConvention:
+    @staticmethod
+    def validate_processing_version(value: str, field_name: str = "processing_version") -> None:
+        if not value.startswith("PV-"):
+            raise ValueError(f"{field_name} must start with PV-")
 
 
 @pytest.fixture
 def product() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
+    for group in StacProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
@@ -118,7 +172,7 @@ def product() -> DataTree:
 def invalid_product() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
+    for group in StacProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(
@@ -305,6 +359,80 @@ def test_product_is_invalid(invalid_product, validation_mode):
 
 
 @pytest.mark.unit
+def test_product_structure_none_groups_skip_group_name_validation(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_validation.get_product_convention",
+        lambda: NoGroupValidationConvention,
+    )
+    product = DataTree(name="product_name")
+    product["custom"] = DataTree(name="custom")
+    anomalies = []
+
+    check_eoproduct_groups(product, anomalies, None)
+
+    assert anomalies == []
+
+
+@pytest.mark.unit
+def test_product_structure_validation_rejects_convention_without_structure_protocol(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_validation.get_product_convention",
+        lambda: MissingStructureProtocolConvention,
+    )
+    product = DataTree(name="product_name")
+
+    with pytest.raises(TypeError, match="ProductStructureConventionProtocol"):
+        check_eoproduct_groups(product, [], None)
+
+
+@pytest.mark.unit
+def test_product_structure_empty_groups_allow_no_top_level_groups(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_validation.get_product_convention",
+        lambda: EmptyGroupValidationConvention,
+    )
+    product = DataTree(name="product_name")
+    product["custom"] = DataTree(name="custom")
+    anomalies = []
+
+    check_eoproduct_groups(product, anomalies, None)
+
+    assert len(anomalies) == 1
+    assert "Found invalid optional groups" in anomalies[0].description
+
+
+@pytest.mark.unit
+def test_product_structure_none_variable_attrs_skip_attribute_validation(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_validation.get_product_convention",
+        lambda: NoVariableAttributeValidationConvention,
+    )
+    variable = xr.DataArray(np.ones((2, 2)), name="b01")
+    variable.attrs["unexpected"] = "allowed"
+    anomalies = []
+
+    check_variable_attributes(variable, anomalies, None)
+
+    assert anomalies == []
+
+
+@pytest.mark.unit
+def test_product_structure_empty_variable_attrs_allow_no_variable_attrs(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_validation.get_product_convention",
+        lambda: EmptyVariableAttributeValidationConvention,
+    )
+    variable = xr.DataArray(np.ones((2, 2)), name="b01")
+    variable.attrs["unexpected"] = "not allowed"
+    anomalies = []
+
+    check_variable_attributes(variable, anomalies, None)
+
+    assert len(anomalies) == 1
+    assert "not in optional variable attributes list" in anomalies[0].description
+
+
+@pytest.mark.unit
 def test_product_dimensions(product):
     anomalies = []
 
@@ -326,6 +454,18 @@ def test_product_invalid_dimensions(invalid_product):
         logger=None,
     )
     assert len(anomalies) != 0
+
+
+@pytest.mark.unit
+def test_product_model_processing_version_uses_product_convention(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_model.get_product_convention",
+        lambda: CustomProcessingVersionConvention,
+    )
+
+    model = EOProductModel(product_type="S01SEWRAW", processing_version="PV-42", model_version="1.0.0")
+
+    assert model.processing_version == "PV-42"
 
 
 @pytest.mark.unit
@@ -357,6 +497,20 @@ def test_product_to_model(product, product_model):
     )
     assert len(out_anoms) == 0
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
+
+
+@pytest.mark.unit
+def test_product_to_model_without_stac_hook_does_not_add_stac_attrs(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_model.get_product_convention",
+        lambda: GenericModelConvention,
+    )
+    product = DataTree(name="generic")
+    product.attrs["geozarr"] = {"product_type": "GENERIC", "processing_version": "PV-1"}
+
+    model = product_to_model(product)
+
+    assert model.attrs == {"geozarr/product_type": AttributeModel(), "geozarr/processing_version": AttributeModel()}
 
 
 @pytest.mark.unit
@@ -408,3 +562,17 @@ def test_json_to_model(product, EMBEDED_TEST_DATA_FOLDER_UNIT):
 def test_model_to_product(product_model):
     product = model_to_product(product_model)
     assert product is not None
+
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+def test_model_to_product_without_stac_hook_does_not_add_stac_attrs(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.datatree_product_model.get_product_convention",
+        lambda: GenericModelConvention,
+    )
+    model = EOProductModel(attrs={"geozarr/product_type": AttributeModel()})
+
+    product = model_to_product(model)
+
+    assert product.attrs == {"geozarr": {"product_type": "TOBEDEFINED"}}

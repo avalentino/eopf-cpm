@@ -77,8 +77,8 @@ Defining a Model Manually
 
 ``DataTypeModel.spec`` contains the model used to validate the corresponding
 data object. For product-like data, this specification is either an
-:class:`eopf.product.datatree_product_validation.EOProductModel` or an
-:class:`eopf.product.datatree_container_validation.EOContainerModel`, depending on whether the
+:class:`eopf.product.datatree_product_model.EOProductModel` or an
+:class:`eopf.product.datatree_container_model.EOContainerModel`, depending on whether the
 declared input/output is a product or a container.
 
 See also the product and container model definitions in the

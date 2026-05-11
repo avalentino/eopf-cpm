@@ -21,33 +21,30 @@ EOProduct validation implementation
 
 import re
 from logging import Logger
-from pathlib import Path
-from typing import Any, Dict, Hashable, List, Optional, cast
+from typing import Any, Hashable, List, Optional
 
-import numpy as np
-import xarray
-from pydantic import BaseModel, field_validator
 from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration
-from eopf.common.constants import (
-    PROCESSING_HISTORY_ATTR,
-)
 from eopf.common.file_utils import load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
-from eopf.product.product_convention_provider import get_product_convention
-from eopf.common.type_utils import dask_array_module
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
-    AttributeModel,
     ModelValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
+from eopf.product.datatree_product_model import (
+    EOProductModel as EOProductModel,
+    EOVariableModel as EOVariableModel,
+    model_to_product as model_to_product,
+    product_to_model as product_to_model,
+    product_to_model_json_file as product_to_model_json_file,
+)
 from eopf.product.model_factory import EOPFModelFactory
-from eopf.product.structure_convention_protocol import ProductStructureConventionProtocol
+from eopf.product.product_convention_provider import get_product_convention
+from eopf.product.structure_convention_protocol import ensure_product_structure_convention
 
 EOConfiguration().register_requested_parameter(
     name="model__alt_folder",
@@ -157,31 +154,33 @@ def check_eoproduct_groups(
 
     """
     # Top-level group names in the DataTree
-    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
+    product_convention = ensure_product_structure_convention(get_product_convention())
     present_groups = set(product.children.keys())
     # -- 1. Check mandatory groups are present --
     mandatory_groups = product_convention.get_mandatory_groups()
-    missing = [g for g in mandatory_groups if g not in present_groups]
-    if missing:
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            f"Missing mandatory groups: {missing} in {product.name}:{product.path}",
-            logger,
-        )
+    if mandatory_groups is not None:
+        missing = [g for g in mandatory_groups if g not in present_groups]
+        if missing:
+            append_to_anomalies(
+                out_anomalies,
+                "STRUCTURE",
+                f"Missing mandatory groups: {missing} in {product.name}:{product.path}",
+                logger,
+            )
     # -- 2. Check OPTIONAL groups correctness --
-    # optional groups appearing in the product
-    optionals_present = present_groups - set(mandatory_groups)
-    # groups that are NOT in the allowed optional list
     optional_groups = product_convention.get_optional_groups()
-    invalid_optionals = [g for g in optionals_present if g not in optional_groups]
-    if invalid_optionals:
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {optional_groups}",
-            logger,
-        )
+    if optional_groups is not None:
+        # optional groups appearing in the product
+        optionals_present = present_groups - set(mandatory_groups or ())
+        # groups that are NOT in the allowed optional list
+        invalid_optionals = [g for g in optionals_present if g not in optional_groups]
+        if invalid_optionals:
+            append_to_anomalies(
+                out_anomalies,
+                "STRUCTURE",
+                f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {optional_groups}",
+                logger,
+            )
 
 
 def check_group_validity(
@@ -291,37 +290,94 @@ def check_variable_attributes(
 
     """
     # Check variable attributes
-    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
+    product_convention = ensure_product_structure_convention(get_product_convention())
     attr_list = list(variable.attrs.keys())
     # Check the mandatory and optional variable attributes
     mandatory_variable_attrs = product_convention.get_mandatory_variable_atts()
-    for mandat_attr in mandatory_variable_attrs:
-        if mandat_attr not in attr_list:
-            append_to_anomalies(
-                out_anomalies,
-                "STRUCTURE",
-                f"Mandatory attribute {mandat_attr} not present in {variable.name} variable attributes",
-                logger,
-            )
-    # This needs to be simplified
+    _check_mandatory_variable_attributes(
+        variable,
+        attr_list,
+        mandatory_variable_attrs,
+        out_anomalies,
+        logger,
+    )
+
     optional_variable_attrs = product_convention.get_optional_variable_attrs()
-    for attr in [opt_attr for opt_attr in attr_list if opt_attr not in mandatory_variable_attrs]:
-        if attr not in optional_variable_attrs:
-            append_to_anomalies(
-                out_anomalies,
-                "STRUCTURE",
-                f"""{variable.name}/{attr} not in optional variable attributes list:"""
-                f"""{list(optional_variable_attrs)}""",
-                logger,
-            )
+    _check_optional_variable_attributes(
+        variable,
+        attr_list,
+        mandatory_variable_attrs,
+        optional_variable_attrs,
+        out_anomalies,
+        logger,
+    )
+
     # Check if standard_name has unknown value
-    if "standard_name" in attr_list and str(variable.attrs["standard_name"]).lower() == "unknown":
+    _check_standard_name_attribute(variable, attr_list, out_anomalies, logger)
+
+
+def _check_mandatory_variable_attributes(
+    variable: DataArray,
+    attr_list: list[str],
+    mandatory_variable_attrs: tuple[str, ...] | None,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    if mandatory_variable_attrs is None:
+        return
+
+    for mandat_attr in mandatory_variable_attrs:
+        if mandat_attr in attr_list:
+            continue
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"{variable.name}/standard_name has invalid 'unknown' value",
+            f"Mandatory attribute {mandat_attr} not present in {variable.name} variable attributes",
             logger,
         )
+
+
+def _check_optional_variable_attributes(
+    variable: DataArray,
+    attr_list: list[str],
+    mandatory_variable_attrs: tuple[str, ...] | None,
+    optional_variable_attrs: tuple[str, ...] | None,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    if optional_variable_attrs is None:
+        return
+
+    mandatory_variable_attrs_set = set(mandatory_variable_attrs or ())
+    checked_attrs = (attr for attr in attr_list if attr not in mandatory_variable_attrs_set)
+    for attr in checked_attrs:
+        if attr in optional_variable_attrs:
+            continue
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"""{variable.name}/{attr} not in optional variable attributes list:"""
+            f"""{list(optional_variable_attrs)}""",
+            logger,
+        )
+
+
+def _check_standard_name_attribute(
+    variable: DataArray,
+    attr_list: list[str],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    if "standard_name" not in attr_list:
+        return
+    if str(variable.attrs["standard_name"]).lower() != "unknown":
+        return
+    append_to_anomalies(
+        out_anomalies,
+        "STRUCTURE",
+        f"{variable.name}/standard_name has invalid 'unknown' value",
+        logger,
+    )
 
 
 def check_coherent_dimension_product(
@@ -501,78 +557,6 @@ def _process_variable_dims(
 ############################################
 #   Product Contract validation part
 ############################################
-
-
-class EOVariableModel(BaseModel):
-    """
-    Pydantic model for variable validation
-    """
-
-    dtype: Optional[str] = None
-    dims: Optional[List[str]] = None
-    attrs: Optional[Dict[str, "AttributeModel"]] = None
-    # Will retain a jsonschema
-    attrs_schema: Optional[Dict[str, Any]] = None
-    required: bool = True
-
-    @field_validator("dtype", mode="before")
-    @classmethod
-    def normalize_dtype(cls, v: Any) -> Optional[str]:
-        return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v) if v is not None else None
-
-
-class EOProductModel(BaseModel):
-    """
-    Pydantic model describing constraints for an EOProduct ``DataTree``.
-
-    Notes
-    -----
-    This model is used in different validation contexts:
-
-    - final published product validation
-    - intermediate/internal product validation
-    - nested product validation inside containers
-
-    The model therefore remains flexible:
-
-    - ``product_type=None`` means no type constraint
-    - ``product_version=None`` means no version constraint
-    - ``model_version`` is metadata about the validation model itself and is
-      not compared against the validated product
-
-    Matching semantics depend on the validation context:
-
-
-    """
-
-    product_type: str | None = None
-    processing_version: str | None = None
-    model_version: str | None = None
-
-    variables: Optional[Dict[str, "EOVariableModel"]] = None
-    attrs: Optional[Dict[str, "AttributeModel"]] = None
-    attrs_schema: Optional[Dict[str, Any]] = None
-    required: bool = True
-
-    @field_validator("product_type")
-    @classmethod
-    def _validate_product_type(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-
-        value = value.strip()
-        if not value:
-            raise ValueError("product_type cannot be empty")
-
-        return value
-
-    @field_validator("processing_version", "model_version")
-    @classmethod
-    def _validate_semver(cls, value: str | None) -> str | None:
-        if value is None:
-            return value
-        validate_semver(value)
-        return value
 
 
 def validate_product_against_installed_model(
@@ -904,324 +888,3 @@ def validate_variable(
 
     validate_attrs_against_jsonschema(variable, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_against_model(variable, model.attrs, mode, out_anomalies, logger)
-
-
-################################################
-# EOProduct Model utility functions
-################################################
-
-
-def product_to_model(product: DataTree) -> EOProductModel:
-    """
-    Generate an :class:`EOProductModel` from a DataTree-based product.
-
-    This helper is intended to bootstrap a validation model from an existing
-    product. The generated model reflects the current product metadata and
-    structure, but may still require manual cleanup or broadening afterwards
-    depending on the intended usage.
-
-    In particular:
-    - ``product_type`` is copied as-is from the product when available
-    - ``product_version`` is copied as-is from the product when available
-    - missing metadata is left unconstrained with ``None``
-
-    The returned model is therefore suitable as a starting point for:
-    - final product models
-    - intermediate processing product models
-    - shared container child product models
-
-    Parameters
-    ----------
-    product
-        Input product.
-
-    Returns
-    -------
-    EOProductModel
-        Generated product model.
-    """
-    product_type: str | None = product.cpm.product_type
-    product_version: str | None = product.cpm.processing_version
-
-    product_attrs_model = {path: AttributeModel() for path in get_all_paths_in_dict(dict(product.attrs))}
-
-    variables_model = _fill_variables_model(product)
-
-    model = EOProductModel(
-        product_type=product_type,
-        processing_version=product_version,
-        attrs=product_attrs_model,
-        variables=variables_model,
-    )
-
-    return _post_process_model(model)
-
-
-def _fill_variables_model(product: DataTree) -> dict[str, EOVariableModel]:
-    # ---- variable-level models ----
-    variables_model: dict[str, EOVariableModel] = {}
-
-    # Walk whole tree and collect DataArrays
-    for rel_path, node in product.subtree_with_keys:
-        ds = node.ds
-        if ds is None:
-            continue
-
-        base_path = "" if rel_path == "" else f"/{rel_path}"
-
-        for var_name, dar in ds.data_vars.items():  # dar = DataArray
-            # Build EO-style full path: "/measurements/image/b01"
-            full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
-
-            variables_model[full_path] = EOVariableModel(
-                dims=[str(d) for d in dar.dims],
-                dtype=str(dar.dtype) if dar.dtype is not None else "float64",
-                attrs={p: AttributeModel() for p in get_all_paths_in_dict(dict(dar.attrs))},
-            )
-    return variables_model
-
-
-def _post_process_model(model: EOProductModel) -> EOProductModel:
-    """
-    Post process function after automatic constrained model generation to modify some points that we know are not
-    fixed from one product to another but the product is still valid (exemple: Processing_History might differ
-    between two products, but they still valid)
-
-    Parameters
-    ----------
-    model
-
-    Returns
-    -------
-    model updated
-
-    """
-    new_attrs = {}
-    if model.attrs is None:
-        return model
-    for p, v in model.attrs.items():
-        if "processing_history" in p:
-            continue
-        if "stac_discovery/properties/processing:software" in p:
-            continue
-        new_attrs[p] = v
-    new_attrs["processing_history"] = AttributeModel(required=False, dont_look_under=True)
-    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
-    new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
-    model.attrs = new_attrs
-
-    product_convention = cast(type[ProductStructureConventionProtocol], get_product_convention())
-    optional_variable_attrs = product_convention.get_optional_variable_attrs()
-    if model.variables is not None:
-        for _, vv in model.variables.items():
-            new_attrs = {}
-            if vv.attrs is None:
-                return model
-            for pp, a in vv.attrs.items():
-                # Make optional the attr declared as optional in PDFS
-                if pp in optional_variable_attrs:
-                    new_attrs[pp] = AttributeModel(required=False, dont_look_under=a.dont_look_under)
-                    continue
-                new_attrs[pp] = a
-            vv.attrs = new_attrs
-
-    return model
-
-
-def product_to_model_json_file(product: DataTree, filepath: Path) -> None:
-    """
-    Convert a product to a json model
-
-    Parameters
-    ----------
-    product
-    filepath
-
-    Returns
-    -------
-
-    """
-    with filepath.open("w") as f:
-        f.write(product_to_model(product).model_dump_json(indent=4, exclude_unset=True))
-
-
-def model_to_product(model: EOProductModel) -> DataTree:
-    """
-    Generate a dummy product from an :class:`EOProductModel`.
-
-    This helper is primarily intended for testing, bootstrapping and
-    model-oriented workflows. The generated product reflects the model
-    metadata and structure, but it is not meant to represent a fully
-    meaningful scientific product.
-
-    The function:
-
-    - creates a DataTree skeleton
-    - populates product metadata when available
-    - creates placeholder attributes from the model
-    - creates dummy variables and coordinates from variable constraints
-
-    Parameters
-    ----------
-    model
-        Input product model.
-
-    Returns
-    -------
-    DataTree
-        Generated dummy product.
-    """
-    attrs_to_use = {} if model.attrs is None else model.attrs
-    attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
-    _post_process_product_attrs(attrs)
-
-    result = DataTree(name="TOBEDEFINED")
-    result.attrs = attrs
-
-    if model.product_type is not None:
-        result.cpm.product_type = model.product_type
-
-    if model.processing_version is not None:
-        result.cpm.processing_version = model.processing_version
-
-    if model.variables is not None:
-        for var_path, constraint in model.variables.items():
-            _model_to_variable(constraint, var_path, result)
-    return result
-
-
-def _post_process_product_attrs(attrs: dict[str, Any]) -> dict[str, Any]:
-    """
-    Normalize attribute structures generated from a model.
-
-    This helper adjusts a few known cases where automatic attribute tree
-    generation is not sufficient, in particular for metadata that must
-    remain mappings such as ``processing_history`` and
-    ``stac_discovery.properties.processing:software``.
-
-    Parameters
-    ----------
-    attrs
-        Attribute dictionary generated from model paths.
-
-    Returns
-    -------
-    dict[str, Any]
-        Normalized attribute dictionary.
-    """
-    if PROCESSING_HISTORY_ATTR in attrs and not isinstance(attrs[PROCESSING_HISTORY_ATTR], dict):
-        attrs[PROCESSING_HISTORY_ATTR] = {}
-    props = attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
-    software = props.setdefault("processing:software", {})
-
-    if not isinstance(software, dict):
-        props["processing:software"] = {}
-    return attrs
-
-
-def _ensure_node(root: DataTree, path: str) -> DataTree:
-    """
-    Ensure that a DataTree node exists at the given path.
-
-    Parameters
-    ----------
-    root
-        Root tree.
-    path
-        Absolute or relative tree path.
-
-    Returns
-    -------
-    DataTree
-        Existing or newly created node at the requested path.
-    """
-    if path in ("", "/"):
-        return root
-
-    node = root
-    parts = [p for p in path.strip("/").split("/") if p]
-    for part in parts:
-        if part in node.children:
-            node = node.children[part]
-        else:
-            child = DataTree(name=part)
-            node[part] = child
-            node = child
-    return node
-
-
-def _model_to_variable(constraint: EOVariableModel, var_path: str, result: DataTree) -> None:
-    """
-    Insert a dummy variable into a DataTree according to an
-    :class:`EOVariableModel`.
-
-    If dimensions are defined, matching dummy coordinates are also created.
-
-    Parameters
-    ----------
-    constraint
-        Variable model.
-    var_path
-        Full path of the variable inside the DataTree.
-    result
-        Output DataTree to populate.
-
-    Returns
-    -------
-    None
-    """
-    # -------------------------------
-    # 1. Build dims / shape / chunks
-    # -------------------------------
-    if constraint.dims is not None and len(constraint.dims) > 0:
-        dims_to_use: tuple[str, ...] | None = tuple(constraint.dims)
-        ndim = len(dims_to_use) if dims_to_use is not None else 1
-    else:
-        # No dims in model → single dimension of length 50, no named dims
-        dims_to_use = None
-        ndim = 1
-
-    size_to_use = [50] * ndim
-    chunks_to_use = [10] * ndim
-
-    dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
-    attrs_to_use = {} if constraint.attrs is None else constraint.attrs
-    nested_attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
-
-    # -------------------------------
-    # 2. Resolve parent node & var name
-    # -------------------------------
-    parent_path, _, var_name = var_path.strip("/").rpartition("/")
-    node = _ensure_node(result, parent_path)
-
-    # -------------------------------
-    # 3. Create dummy DataArray
-    # -------------------------------
-    da = dask_array_module("Model To Variable")
-
-    data = da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use)
-
-    # Use model dims explicitly
-    dar = xarray.DataArray(
-        data,
-        dims=dims_to_use,
-        name=var_name,
-        attrs=nested_attrs,
-    )
-
-    # -------------------------------
-    # 4. Ensure dataset & (optionally) coords
-    # -------------------------------
-    ds = node.ds if node.ds is not None else xarray.Dataset()
-
-    # Only create coordinates if the model has explicit dims
-    if dims_to_use is not None:
-        for dim, length in zip(dims_to_use, size_to_use):
-            if dim not in ds.coords:
-                coord_data = da.arange(length, dtype="int16", chunks=(chunks_to_use[0],))
-                coord_da = xarray.DataArray(coord_data, dims=(dim,), name=dim)
-                ds = ds.assign_coords({dim: coord_da})
-
-    # Assign variable into dataset
-    ds = ds.assign({var_name: dar})
-    node.ds = ds

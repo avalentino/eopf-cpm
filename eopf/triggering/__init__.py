@@ -18,5 +18,6 @@ with the most widespread processing orchestration systems
 """
 
 from eopf.triggering.runner import EORunner
+from eopf.triggering.parsers import TriggeringPayloadStructure, validate_triggering_payload_structure
 
-__all__ = ["EORunner"]
+__all__ = ["EORunner", "TriggeringPayloadStructure", "validate_triggering_payload_structure"]

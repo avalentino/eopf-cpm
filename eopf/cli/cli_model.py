@@ -29,16 +29,20 @@ from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
-from eopf.product.datatree_container_validation import (
+from eopf.product.datatree_container_model import (
     EOContainerModel,
-    validate_container_against_installed_model,
     container_to_model_json_file,
+)
+from eopf.product.datatree_container_validation import (
+    validate_container_against_installed_model,
     validate_container_against_model,
 )
-from eopf.product.datatree_product_validation import (
+from eopf.product.datatree_product_model import (
     EOProductModel,
-    validate_product_against_installed_model,
     product_to_model_json_file,
+)
+from eopf.product.datatree_product_validation import (
+    validate_product_against_installed_model,
     validate_product_against_model,
 )
 from eopf.product.datatree_validation import AnomalyDescriptor

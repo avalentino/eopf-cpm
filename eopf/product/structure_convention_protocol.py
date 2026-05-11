@@ -14,7 +14,7 @@
 # limitations under the License.
 """Protocols and defaults for product structure conventions."""
 
-from typing import ClassVar, Protocol, runtime_checkable
+from typing import ClassVar, Protocol, cast, runtime_checkable
 
 from eopf.common.constants import (
     ADD_OFFSET,
@@ -43,31 +43,59 @@ from eopf.common.constants import (
 
 @runtime_checkable
 class ProductStructureConventionProtocol(Protocol):
-    """Protocol for conventions that reuse CPM structural validation."""
+    """Protocol for conventions that reuse CPM structural validation.
+
+    Methods returning ``None`` disable validation for that structural
+    element. Returning an empty tuple keeps validation enabled with an
+    empty required or allowed set.
+    """
 
     @classmethod
-    def get_mandatory_groups(cls) -> tuple[str, ...]:
+    def get_mandatory_attr_category(cls) -> tuple[str, ...] | None:
+        """Return top-level category that must be present in a product metadata."""
+
+    @classmethod
+    def get_optional_attr_category(cls) -> tuple[str, ...] | None:
+        """Return top-level category allowed in addition to mandatory categories in product metadata."""
+
+    @classmethod
+    def get_mandatory_groups(cls) -> tuple[str, ...] | None:
         """Return top-level groups that must be present in a product."""
 
     @classmethod
-    def get_optional_groups(cls) -> tuple[str, ...]:
+    def get_optional_groups(cls) -> tuple[str, ...] | None:
         """Return top-level groups allowed in addition to mandatory groups."""
 
     @classmethod
-    def get_mandatory_variable_atts(cls) -> tuple[str, ...]:
+    def get_mandatory_variable_atts(cls) -> tuple[str, ...] | None:
         """Return variable attributes that must be present."""
 
     @classmethod
-    def get_optional_variable_attrs(cls) -> tuple[str, ...]:
+    def get_optional_variable_attrs(cls) -> tuple[str, ...] | None:
         """Return variable attributes allowed in addition to mandatory ones."""
 
 
-class DefaultProductStructureConventionMixin:
+def ensure_product_structure_convention(convention: object) -> type[ProductStructureConventionProtocol]:
+    """Return ``convention`` narrowed to the structure protocol, or raise."""
+    if not isinstance(convention, ProductStructureConventionProtocol):
+        convention_name = getattr(convention, "__name__", type(convention).__name__)
+        raise TypeError(
+            f"Product convention {convention_name} must implement ProductStructureConventionProtocol "
+            "to use CPM structural validation",
+        )
+    return cast(type[ProductStructureConventionProtocol], convention)
+
+
+class StacProductStructureConventionMixin:
     """Default CPM product structure contract.
 
     Convention classes can inherit this mixin when they want to reuse the
     standard CPM groups and variable-attribute rules.
     """
+
+    MANDATORY_TOP_ATTR_CATEGORY = ("stac_discovery", "other_metadata")
+
+    OPTIONAL_TOP_ATTR_CATEGORY = ("processing_history",)
 
     MANDATORY_GROUPS: ClassVar[tuple[str, ...]] = ("measurements",)
     OPTIONAL_GROUPS: ClassVar[tuple[str, ...]] = ("quality", "conditions")
@@ -108,6 +136,16 @@ class DefaultProductStructureConventionMixin:
         EOV_IS_SCALED,
         ZARR_EOV_ATTRS,
     )
+
+    @classmethod
+    def get_mandatory_attr_category(cls) -> tuple[str, ...]:
+        """Return top-level category that must be present in a product metadata."""
+        return cls.MANDATORY_TOP_ATTR_CATEGORY
+
+    @classmethod
+    def get_optional_attr_category(cls) -> tuple[str, ...]:
+        """Return top-level category allowed in addition to mandatory categories in product metadata."""
+        return cls.OPTIONAL_TOP_ATTR_CATEGORY
 
     @classmethod
     def get_mandatory_groups(cls) -> tuple[str, ...]:

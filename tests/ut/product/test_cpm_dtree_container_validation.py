@@ -23,26 +23,25 @@ from xarray import DataTree
 from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
-from eopf.product.datatree_container_validation import (
+from eopf.product.datatree_container_model import (
     EOContainerModel,
     container_to_model,
     model_to_container,
+)
+from eopf.product.datatree_container_validation import (
     validate_container_against_model,
 )
-from eopf.product.datatree_product_validation import (
-    EOProductModel,
-    EOVariableModel,
-)
+from eopf.product.datatree_product_model import EOProductModel, EOVariableModel
 from eopf.product.datatree_validation import AttributeModel, ValidationMode
 from eopf.product.product_stac_convention import StacProductConvention
-from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
+from eopf.product.structure_convention_protocol import StacProductStructureConventionMixin
 
 
 @pytest.fixture
 def container() -> DataTree:
     product = DataTree(name="product_name")
 
-    for group in DefaultProductStructureConventionMixin.MANDATORY_GROUPS:
+    for group in StacProductStructureConventionMixin.MANDATORY_GROUPS:
         product[group] = DataTree(name=group)
         product[f"{group}/image"] = DataTree(name="image")
         product[f"{group}/image/b01"] = xr.DataArray(

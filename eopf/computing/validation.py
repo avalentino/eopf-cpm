@@ -52,10 +52,10 @@ from eopf.computing.validation_model import (
     ParameterValueType,
 )
 from eopf.exceptions.errors import EOComputingModelError
-from eopf.product.datatree_container_validation import (
+from eopf.product.datatree_container_model import (
     container_to_model,
 )
-from eopf.product.datatree_product_validation import product_to_model
+from eopf.product.datatree_product_model import product_to_model
 
 
 ##################################################

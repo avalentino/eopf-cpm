@@ -14,7 +14,6 @@
 # limitations under the License.
 import pytest
 
-from eopf import __version__
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.product.product_stac_convention import StacProductConvention
 
@@ -74,6 +73,24 @@ def test_stac_processing_software_round_trip(fake_quality_datatree):
 
     StacProductConvention.clear_processing_software(dt)
     assert StacProductConvention.processing_software(dt) == {}
+
+
+@pytest.mark.unit
+def test_stac_processing_software_version_accepts_non_semver(fake_quality_datatree):
+    dt = fake_quality_datatree.copy()
+    StacProductConvention.clear_processing_software(dt)
+
+    StacProductConvention.add_processing_software_entry(dt, "processor", "IPF_002.71")
+
+    assert StacProductConvention.processing_software(dt) == {"processor": "IPF_002.71"}
+
+
+@pytest.mark.unit
+def test_stac_processing_software_version_rejects_empty(fake_quality_datatree):
+    dt = fake_quality_datatree.copy()
+
+    with pytest.raises(ValueError, match="cannot be empty"):
+        StacProductConvention.add_processing_software_entry(dt, "processor", " ")
 
 
 @pytest.mark.unit

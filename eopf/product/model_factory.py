@@ -27,6 +27,7 @@ from eopf.common.functions_utils import semver_key, validate_semver
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import ModelDefinitionError, ModelMissingError
 from eopf.logging import EOLogging
+from eopf.product.product_convention_provider import get_product_convention
 
 # Pattern used to discover model files in directories
 MODEL_FILE_PATTERN = "*.json"
@@ -70,14 +71,15 @@ class ModelDescription:
     model_version: str
 
     def __post_init__(self) -> None:
-        """Validate semantic versions after initialization."""
-        validate_semver(self.processing_version, "processing_version")
+        """Validate model metadata versions after initialization."""
+        get_product_convention().validate_processing_version(self.processing_version, "processing_version")
         validate_semver(self.model_version, "model_version")
 
 
 def _select_latest_model(
     candidates: list[ModelDescription],
     version_getter: Callable[[ModelDescription], str],
+    version_key: Callable[[str], Any],
 ) -> ModelDescription:
     """
     Select the candidate with the highest semantic version.
@@ -100,7 +102,7 @@ def _select_latest_model(
         If no candidates are provided.
     """
     try:
-        return max(candidates, key=lambda candidate: semver_key(version_getter(candidate)))
+        return max(candidates, key=lambda candidate: version_key(version_getter(candidate)))
     except ValueError as exc:
         raise ModelMissingError("No model candidate available for version selection.") from exc
 
@@ -381,7 +383,11 @@ class EOPFModelFactory:
         """Return the requested product version or the latest available one."""
         if processing_version is not None:
             return processing_version
-        return _select_latest_model(candidates, lambda item: item.processing_version).processing_version
+        return _select_latest_model(
+            candidates,
+            lambda item: item.processing_version,
+            get_product_convention().processing_version_key,
+        ).processing_version
 
     @staticmethod
     def _filter_models_by_processing_version(
@@ -404,7 +410,7 @@ class EOPFModelFactory:
     ) -> ModelDescription:
         """Select a model by explicit version or fall back to the latest one."""
         if model_version is None:
-            return _select_latest_model(candidates, lambda item: item.model_version)
+            return _select_latest_model(candidates, lambda item: item.model_version, semver_key)
 
         candidates = [
             model_description for model_description in candidates if model_description.model_version == model_version

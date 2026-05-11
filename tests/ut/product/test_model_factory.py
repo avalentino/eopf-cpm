@@ -22,6 +22,17 @@ from eopf.exceptions.errors import ModelDefinitionError, ModelMissingError
 from eopf.product.model_factory import EOPFModelFactory
 
 
+class CustomProcessingVersionConvention:
+    @staticmethod
+    def validate_processing_version(value: str, field_name: str = "processing_version") -> None:
+        if not value.startswith("PV-"):
+            raise ValueError(f"{field_name} must start with PV-")
+
+    @staticmethod
+    def processing_version_key(value: str) -> int:
+        return int(value.removeprefix("PV-"))
+
+
 # ---------------------------------------------------------------------
 # HELPERS
 # ---------------------------------------------------------------------
@@ -221,6 +232,36 @@ def test_register_invalid_processing_version_raises(model_dir: Path):
 
     with pytest.raises(Exception, match="processing_version"):
         EOPFModelFactory(model_dir)
+
+
+@pytest.mark.unit
+def test_register_processing_version_uses_product_convention(monkeypatch, model_dir: Path):
+    monkeypatch.setattr(
+        "eopf.product.model_factory.get_product_convention",
+        lambda: CustomProcessingVersionConvention,
+    )
+    model_v1 = model_dir / "m1.json"
+    model_v2 = model_dir / "m2.json"
+    _write_json(
+        model_v1,
+        {
+            "product_type": "S01SEWRAW",
+            "processing_version": "PV-1",
+            "model_version": "1.0.0",
+        },
+    )
+    _write_json(
+        model_v2,
+        {
+            "product_type": "S01SEWRAW",
+            "processing_version": "PV-2",
+            "model_version": "1.0.0",
+        },
+    )
+
+    factory = EOPFModelFactory(model_dir)
+
+    assert factory.get_model_path("S01SEWRAW") == model_v2
 
 
 @pytest.mark.unit

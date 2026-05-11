@@ -19,8 +19,9 @@ traceable.
 Processing versioning
 ---------------------
 
-Products must now populate ``processing:version`` using **Semantic
-Versioning (SemVer)** format.
+Products must now populate ``processing:version`` using the active
+product convention's versioning rule. With the default STAC convention,
+this is **Semantic Versioning (SemVer)**.
 
 In CPM V3, this field is the runtime representation of the product
 specification version on the ``tree.cpm`` accessor. In practice:
@@ -97,11 +98,14 @@ Example usage:
         root.cpm.processing_version,
     )
 
-    root.cpm.add_version_entry(version_entry)
+    from eopf.product.product_stac_convention import StacProductConvention
 
-    print(root.cpm.processing_software)
+    StacProductConvention.add_version_entry(root, version_entry)
 
-This will automatically populate the software provenance metadata.
+    print(StacProductConvention.processing_software(root))
+
+This populates STAC software provenance metadata. Non-STAC product
+formats may not implement the same software-provenance helpers.
 
 When converting legacy products to DataTree EOPF products, this is done
 automatically whenever the product exists in the versioning tables.
@@ -136,6 +140,11 @@ Model files now include additional metadata headers such as:
 - ``product_type``
 - ``processing_version``
 - ``model_version``
+
+``processing_version`` is validated and ordered by the active
+``ProductConvention``. With the default ``StacProductConvention`` it is a
+semantic version, but custom conventions can define another pattern.
+``model_version`` remains semantic-versioned.
 
 Example:
 
@@ -269,8 +278,10 @@ Migration summary
 
 When upgrading to CPM V3:
 
-1. Populate ``processing:version`` using SemVer.
-2. Populate ``processing:software`` using version registry entries.
+1. Populate ``processing:version`` using the active product convention's
+   versioning rule. With the default STAC convention this is SemVer.
+2. For STAC products, populate ``processing:software`` using version
+   registry entries.
 3. Add ``processing_version`` to mappings, models, EOQC checklists.
 4. Add ``mapping_version`` to mappings.
 5. Add ``model_version`` to models.

@@ -155,7 +155,7 @@ Example:
 This replaces older inline ``replace_for_legacy`` mechanisms previously
 embedded inside ``recognition``.
 
-Use this section for:
+Normalization rules are intended for:
 
 - XML tag renaming
 - legacy keyword normalization

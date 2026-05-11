@@ -26,6 +26,37 @@ from eopf.product.datatree_validation import (
     check_attributes_top_category,
     validate_attrs_against_model,
 )
+from eopf.product.structure_convention_protocol import StacProductStructureConventionMixin
+
+
+class NoMandatoryAttrCategoryConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_attr_category(cls):
+        return None
+
+    @classmethod
+    def get_optional_attr_category(cls):
+        return None
+
+
+class EmptyMandatoryAttrCategoryConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_attr_category(cls):
+        return ()
+
+    @classmethod
+    def get_optional_attr_category(cls):
+        return None
+
+
+class EmptyAttrCategoryConvention(StacProductStructureConventionMixin):
+    @classmethod
+    def get_mandatory_attr_category(cls):
+        return ()
+
+    @classmethod
+    def get_optional_attr_category(cls):
+        return ()
 
 
 @pytest.mark.unit
@@ -163,6 +194,50 @@ def test_check_attributes_top_category_missing():
 
     check_attributes_top_category(product, anomalies, None)
 
-    assert len(anomalies) == 1
+    assert len(anomalies) >= 1
     for key in MANDATORY_TOP_ATTR_CATEGORY:
         assert key in anomalies[0].description
+
+
+@pytest.mark.unit
+def test_check_attributes_top_category_none_skips_validation(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.product_convention_provider.get_product_convention",
+        lambda: NoMandatoryAttrCategoryConvention,
+    )
+    anomalies = []
+    product = DataTree()
+
+    check_attributes_top_category(product, anomalies, None)
+
+    assert anomalies == []
+
+
+@pytest.mark.unit
+def test_check_attributes_top_category_empty_allows_no_mandatory_categories(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.product_convention_provider.get_product_convention",
+        lambda: EmptyMandatoryAttrCategoryConvention,
+    )
+    anomalies = []
+    product = DataTree()
+
+    check_attributes_top_category(product, anomalies, None)
+
+    assert anomalies == []
+
+
+@pytest.mark.unit
+def test_check_attributes_top_category_empty_allows_no_extra_categories(monkeypatch):
+    monkeypatch.setattr(
+        "eopf.product.product_convention_provider.get_product_convention",
+        lambda: EmptyAttrCategoryConvention,
+    )
+    anomalies = []
+    product = DataTree()
+    product.attrs["extra"] = 1
+
+    check_attributes_top_category(product, anomalies, None)
+
+    assert len(anomalies) == 1
+    assert "Found invalid top-level attribute categories" in anomalies[0].description

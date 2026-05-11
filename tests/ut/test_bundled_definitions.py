@@ -23,8 +23,8 @@ import pytest
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import validate_semver
-from eopf.product.datatree_container_validation import EOContainerModel
-from eopf.product.datatree_product_validation import EOProductModel
+from eopf.product.datatree_container_model import EOContainerModel
+from eopf.product.datatree_product_model import EOProductModel
 from eopf.product.model_factory import (
     EOPFModelFactory,
     MODEL_FILE_PATTERN,

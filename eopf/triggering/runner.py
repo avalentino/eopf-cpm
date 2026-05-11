@@ -28,7 +28,6 @@ from abc import ABC
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, List, Optional, Union
-from warnings import warn
 
 from dotenv import load_dotenv
 
@@ -290,7 +289,7 @@ class EORunner(ABC):
 
             * 'workflow': describe the processing workflow to run
             * 'breakpoints': configure workflow element as breakpoint
-            * 'I/O': configure Input/Output element
+            * 'io': configure Input/Output element
             * 'dask_context': configure dask scheduler and execution
             * 'logging': configure logging ( optional)
             * 'config' : configure all (optional)
@@ -306,10 +305,6 @@ class EORunner(ABC):
         tuple:
             All component corresponding to the metadata
         """
-        # Path the I/O
-        if "I/O" in payload:
-            warn("Use io instead of I/O", DeprecationWarning)
-            payload["io"] = payload.pop("I/O")
 
         # First search for dotenv in payload
         dotenvs = [resolve_env_vars(dotenv).resolve() for dotenv in load_section(payload, DotEnvSection).dotenv]

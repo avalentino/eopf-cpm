@@ -4,8 +4,8 @@
 Dask Overview
 #############
 
-What this section is about
-==========================
+Scope
+=====
 
 This section documents the standalone Dask integration layer of
 ``eopf-cpm``. It explains what CPM adds on top of Dask and how to use

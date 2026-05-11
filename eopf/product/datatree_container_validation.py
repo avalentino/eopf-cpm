@@ -21,27 +21,26 @@ EOContainer validation implementation
 
 import re
 from logging import Logger
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
-from pydantic import BaseModel, field_validator
 from xarray import DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
-from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
+from eopf.product.datatree_container_model import (
+    EOContainerModel as EOContainerModel,
+    container_to_model as container_to_model,
+    container_to_model_json_file as container_to_model_json_file,
+    model_to_container as model_to_container,
+)
 from eopf.product.datatree_product_validation import (
-    EOProductModel,
     check_coherent_dimension_product,
     check_eoproduct_validity,
-    model_to_product,
-    product_to_model,
     validate_product_against_installed_model,
     validate_product_against_model,
 )
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
-    AttributeModel,
     ModelValidationMode,
     append_to_anomalies,
     check_attributes_top_category,
@@ -125,73 +124,6 @@ def check_coherent_dimension_container(
 ############################################
 #   EOContainer contract validation part
 ############################################
-
-
-class EOContainerModel(BaseModel):
-    """
-    Pydantic model describing constraints for an EOPF container ``DataTree``.
-
-    Notes
-    -----
-    Containers follow the same metadata versioning principles as products.
-
-    This model is used for:
-
-    - final published container validation
-    - intermediate/internal container validation
-    - nested sub-container validation
-
-    The model therefore remains flexible:
-
-    - ``product_type=None`` means no type constraint
-    - ``product_version=None`` means no version constraint
-    - ``model_version`` is metadata about the validation model itself and is
-      not compared against the validated container
-
-    Matching semantics depend on the validation context:
-
-    - for final containers, ``product_type`` and ``product_version`` are
-      matched using exact equality
-    - for intermediate or nested containers, they may be interpreted as regex
-      patterns
-    """
-
-    product_type: str | None = None
-    processing_version: str | None = None
-    model_version: str | None = None
-
-    sub_products: Optional[Dict[str, EOProductModel]] = None
-    sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
-
-    attrs: Optional[Dict[str, "AttributeModel"]] = None
-    attrs_schema: Optional[Dict[str, Any]] = None
-
-    required: bool = True
-
-    @field_validator("product_type")
-    @classmethod
-    def _validate_product_type(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-
-        value = value.strip()
-        if not value:
-            raise ValueError("product_type cannot be empty")
-
-        return value
-
-    @field_validator("processing_version", "model_version")
-    @classmethod
-    def _validate_versions(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-
-        value = value.strip()
-        if not value:
-            raise ValueError("version fields cannot be empty")
-
-        validate_semver(value)
-        return value
 
 
 def validate_container_against_installed_model(
@@ -617,113 +549,3 @@ def _validate_sub_product(
                 product_regex_matched.append(name_regex)
                 validate_product_against_model(product, product_model, mode, out_anomalies, logger)
     return found
-
-
-################################################
-# EOContainer Model utility functions
-################################################
-
-
-def container_to_model(container: DataTree) -> EOContainerModel:
-    """
-    Get the pydantic model out of the container
-    might need some manual modifications
-
-    Parameters
-    ----------
-    container
-
-    Returns
-    -------
-
-    """
-    model = EOContainerModel(
-        product_type=(container.cpm.product_type if container.cpm.product_type is not None else ".*"),
-        attrs={p: AttributeModel() for p in get_all_paths_in_dict(container.attrs)},
-        sub_products={
-            n: product_to_model(product=p)
-            for n, p in container.children.items()
-            if p.cpm.product_kind == EOPRODUCT_CATEGORY
-        },
-        sub_containers={
-            n: container_to_model(container=c)
-            for n, c in container.children.items()
-            if c.cpm.product_kind == EOCONTAINER_CATEGORY
-        },
-    )
-
-    return _post_process_model(model)
-
-
-def _post_process_model(model: EOContainerModel) -> EOContainerModel:
-    """
-    Post process function after automatic constrained model generation to modify some points that we know are not
-    fixed from one product to another but the product is still valid (exemple: Processing_History might differ
-    between two products, but they still valid)
-
-    Parameters
-    ----------
-    model
-
-    Returns
-    -------
-    model updated
-
-    """
-    new_attrs = {}
-    if model.attrs is None:
-        return model
-    for p, v in model.attrs.items():
-        if "processing_history" in p:
-            continue
-        if "stac_discovery/properties/processing:software" in p:
-            continue
-        new_attrs[p] = v
-    new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(required=False, dont_look_under=True)
-    new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
-    model.attrs = new_attrs
-
-    return model
-
-
-def container_to_model_json_file(container: DataTree, filepath: Path) -> None:
-    """
-    Create pydantic json model file from the container
-
-    Parameters
-    ----------
-    container
-    filepath
-
-    Returns
-    -------
-
-    """
-    with filepath.open("w") as f:
-        f.write(container_to_model(container).model_dump_json(indent=4, exclude_unset=True))
-
-
-def model_to_container(model: EOContainerModel) -> DataTree:
-    """
-    Create a dummy container from a model
-
-    Parameters
-    ----------
-    model
-
-    Returns
-    -------
-
-    """
-    attrs_to_use = {} if model.attrs is None else model.attrs
-    result = DataTree(name="TOBEDEFINED")
-    result.attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
-    result.cpm.product_type = model.product_type
-    if model.sub_products is not None:
-        for product_name, constraint in model.sub_products.items():
-            result[product_name] = model_to_product(constraint)
-    if model.sub_containers is not None:
-        for container_name, container_constraint in model.sub_containers.items():
-            result[container_name] = model_to_container(container_constraint)
-
-    return result

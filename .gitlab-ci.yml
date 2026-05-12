@@ -181,15 +181,16 @@ unit-tests-gateway:
 
 integration-tests-s1:
   stage: test
-  only:
-    - schedules
+#   only:  # todo: un-comment before merging
+#     - schedules
   before_script:
     - pip install uv
+    - uv sync
     - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
-  needs:
-    - unit-tests
-  dependencies:
-    - unit-tests
+#  needs:
+#    - unit-tests
+#  dependencies:
+#    - unit-tests
   script:
     #- >-
     #  uv run --extra tests --extra notebook --frozen --link-mode=copy
@@ -201,8 +202,7 @@ integration-tests-s1:
       --cov-report=term-missing
       --cov-append
       --s3
-      --ci
-      -v tests/integration/test_load_eop.py
+      -v tests/it/test_load_eop.py
       -m "integration and S01"
       --integration
       --error-for-skips
@@ -210,15 +210,16 @@ integration-tests-s1:
 
 integration-tests-s2:
   stage: test
-  only:
-    - schedules
+#   only:  # todo: un-comment before merging
+#     - schedules
   before_script:
     - pip install uv
+    - uv sync
     - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
-  needs:
-    - unit-tests
-  dependencies:
-    - unit-tests
+#  needs:
+#    - unit-tests
+#  dependencies:
+#    - unit-tests
   script:
     #- >-
     #  uv run --extra tests --extra notebook --frozen --link-mode=copy
@@ -230,22 +231,21 @@ integration-tests-s2:
       --cov-report=term-missing
       --cov-append
       --s3
-      --ci
-      -v tests/integration/test_load_eop.py
+      -v tests/it/test_load_eop.py
       -m "integration and S02"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
 integration-tests-s3:
   stage: test
-  only:
-    - schedules
+#  only:  # todo: un-comment before merging
+#   - schedules
   before_script:
     - pip install uv
-  needs:
-    - unit-tests
-  dependencies:
-    - unit-tests
+#  needs:
+#    - unit-tests
+#  dependencies:
+#    - unit-tests
   script:
     #- >-
     #  uv run --extra tests --extra notebook --frozen --link-mode=copy
@@ -257,8 +257,7 @@ integration-tests-s3:
       --cov-report=term-missing
       --cov-append
       --s3
-      --ci
-      -v tests/integration/test_load_eop.py
+      -v tests/it/test_load_eop.py
       -m "integration and S03"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'

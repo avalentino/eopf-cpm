@@ -12,7 +12,6 @@ from eopf import open_datatree, write_datatree
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 # from eopf.exceptions import InvalidProductError
-from eopf.product import EOProduct
 # from eopf.product.eo_validation import ValidationMode
 from eopf.store.mapping_factory import EOPFMappingFactory
 from tests.it.utils import (
@@ -30,7 +29,14 @@ ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
 TEST_LOGGER = get_test_logger()
 
 # Get the default test products
-DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list()
+DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(
+    [
+        AnyPath("/data/cache-ci/ci_test_data/s01"),
+        AnyPath("/data/cache-ci/ci_test_data/s02"),
+        AnyPath("/data/cache-ci/ci_test_data/s03"),
+    ],
+)
+print(DEFAULT_TEST_PRODUCTS_LIST)
 
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
@@ -232,8 +238,8 @@ def test_SAFE_load_to_eop_to_zarr(
 
     if not test_product:
         msg = (
-            f"For product type: {mapping_content['recognition']['product_type']}, "
-            f"processing version: {mapping_content['recognition']['processing_version']} "
+            f"For product type: {mapping_content['product_type']}, "
+            f"processing version: {mapping_content['processing_version']} "
             f"there is no product in test_products_list "
         )
         raise RuntimeError(msg)

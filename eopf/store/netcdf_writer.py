@@ -19,13 +19,13 @@ EODataTreeStore implementation
 
 """
 
+import logging
 from pathlib import Path
 from typing import Any
 
 from xarray import DataTree
 
 from eopf.common.xarray_utils import sanitize_datatree_attrs_for_netcdf
-from eopf.logging.log import EOLogging
 from eopf.store.abstract import EOWriter
 from eopf.store.writer_registry import EOWriterRegistry
 
@@ -65,7 +65,7 @@ class EODataTreeNetCdfWriter(EOWriter):
 
         """
 
-        logger = EOLogging().get_logger("eopf.store.netcdf_writer")
+        logger = logging.getLogger("eopf.store.netcdf_writer")
 
         logger.info(f"Writing {filename_or_obj} with params : {kwargs}")
 

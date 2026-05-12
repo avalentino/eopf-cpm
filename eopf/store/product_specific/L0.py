@@ -1,17 +1,17 @@
 """Level-0 product-specific metadata finalization helpers."""
 
 import copy
+import logging
 from typing import Any, Hashable, Optional
 
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize
 
-logger = EOLogging().get_logger(__name__)
+logger = logging.getLogger(__name__)
 
 
 def propagate_attrs_to_descendants(

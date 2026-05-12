@@ -145,7 +145,7 @@ class L0Writers:
         # file name reconstruction based on the name of the output file
         match = re.search(
             r"(S1[ABCD])_(..)_RAW__0S.._(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_(\w{6})",
-            out_dir.path,
+            out_dir.fs_path,
         )
         if match:
             file_name_pattern = (

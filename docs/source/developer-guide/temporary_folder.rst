@@ -10,6 +10,11 @@ the execution. It can also be checked if this folder is reachable from the dask 
 The class :py:class:`~eopf.common.temp_utils.EOLocalTemporaryFolder` provides a local temporary folder that will subsist along all
 the execution but with a verification that the folder is local to the user.
 
+Temporary folders return :py:class:`~eopf.common.file_utils.AnyPath` objects.
+Use ``.fs_path`` for the path in the current filesystem namespace and ``.url``
+for the user-facing URL. The former ``.path`` and ``.original_url`` attributes
+are no longer available.
+
 It will uses the following EOConfiguration parameters:
 
   - **temporary__folder** : base path to use, can be s3, local or any accepted in AnyPath. Default to tempfile.gettempdir()

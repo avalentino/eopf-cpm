@@ -107,16 +107,24 @@ class EOConfiguration(metaclass=Singleton):
         self._param_list_requested_optional: Set[str] = set()
         self._loaded_environ_items: dict[str, str] | None = None
 
-        # Load the default installed
+    def load_default_file(self, policy: Literal["new", "old"] = "old") -> None:
+        """
+        Explicitly load the default EOConfiguration file.
+
+        If ``EOPF_CONFIGURATION_FOLDER`` is defined, the default file is
+        resolved as ``$EOPF_CONFIGURATION_FOLDER/eopf.toml``. Otherwise the
+        installed CPM default configuration file is used.
+        """
         if "EOPF_CONFIGURATION_FOLDER" in os.environ:
+            default_config_file = os.path.join(os.environ["EOPF_CONFIGURATION_FOLDER"], "eopf.toml")
             try:
-                self.load_file(os.path.join(os.environ["EOPF_CONFIGURATION_FOLDER"], "eopf.toml"))
+                self.load_file(default_config_file, policy=policy)
             except InvalidConfigurationError as e:
                 raise InvalidConfigurationError(
                     f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
                 ) from e
         else:
-            self.load_file(EOPF_CPM_DEFAULT_CONFIG_FILE)
+            self.load_file(EOPF_CPM_DEFAULT_CONFIG_FILE, policy=policy)
 
     def __getattr__(self, item: str) -> Any:
         try:

@@ -16,6 +16,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,7 +28,9 @@ from eopf.common.file_utils import load_json_file
 from eopf.common.functions_utils import semver_key, validate_semver
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import ModelDefinitionError, ModelMissingError
-from eopf.logging import EOLogging
+
+
+logger = logging.getLogger(__name__)
 
 # Pattern used to discover model files in directories
 MODEL_FILE_PATTERN = "*.json"
@@ -139,7 +143,6 @@ class EOPFModelFactory:
         FileNotFoundError
             If no valid model path is found.
         """
-        self._logger = EOLogging().get_logger("eopf.model_factory")
         self.model_set: set[ModelDescription] = set()
 
         # Resolve model search paths
@@ -293,7 +296,7 @@ class EOPFModelFactory:
             processing_version=processing_version,
             model_version=model_version,
         )
-        self._logger.debug(
+        logger.debug(
             f"Found model file: {selected_model.path} "
             f"with processing_version={selected_model.processing_version} "
             f"and model_version={selected_model.model_version}",
@@ -320,7 +323,7 @@ class EOPFModelFactory:
             model_version=model_version,
         )
         content = load_json_file(selected_model.path)
-        self._logger.debug(
+        logger.debug(
             f"Found model file: {selected_model.path} "
             f"with processing_version={selected_model.processing_version} "
             f"and model_version={selected_model.model_version}",

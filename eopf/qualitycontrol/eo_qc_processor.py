@@ -24,6 +24,7 @@ inspections, builds a QC report, optionally stores it in product attributes,
 and optionally writes it to disk as JSON.
 """
 
+import logging
 import json
 import time
 from dataclasses import asdict
@@ -32,13 +33,15 @@ from typing import Any, Mapping, Optional, Sequence, Union
 
 from xarray import Dataset, DataTree
 
-from eopf import EOLogging
 from eopf.common import date_utils
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.exceptions import InvalidProductError
 from eopf.product.product_convention_provider import get_product_convention
 from eopf.qualitycontrol.eo_qc import EOQCCheckResult
 from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
+
+
+logger = logging.getLogger(__name__)
 
 
 class EOQCProcessor:
@@ -105,7 +108,6 @@ class EOQCProcessor:
         ValueError
             If both `update_attrs` is False and `report_folder` is None.
         """
-        self._logger = EOLogging().get_logger("eopf.quality_control")
         self._qc_config_repository: EOQCConfigRepository = EOQCConfigRepository(config_folders)
         self._qc_parameters: Optional[dict[str, Any]] = parameters
         self._update_attrs: bool = update_attrs
@@ -152,8 +154,8 @@ class EOQCProcessor:
         DataTree
             The input object, optionally updated with QC report attributes.
         """
-        self._logger.debug(f"Checking {eo_object.name}")
-        self._logger.debug(f"In prod quality : {eo_object}")
+        logger.debug(f"Checking {eo_object.name}")
+        logger.debug(f"In prod quality : {eo_object}")
         eo_name = eo_object.name if eo_object.name is not None else "unnamed"
         self._run_checks_on_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
@@ -163,7 +165,7 @@ class EOQCProcessor:
                     self._run_checks_on_object(v, sub_path + eo_name + "_")
                 elif v.cpm.product_kind == EOCONTAINER_CATEGORY:
                     self.check(v, sub_path + eo_name + "_")
-        self._logger.debug(f"Out prod quality : {eo_object}")
+        logger.debug(f"Out prod quality : {eo_object}")
         return eo_object
 
     def _run_checks_on_object(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
@@ -205,17 +207,17 @@ class EOQCProcessor:
         # Run check(s) of the configuration
         for qc_id, qc in qc_config.inspection_map.items():
             start_time = time.time()
-            self._logger.debug(f"Running inspection : {qc_id}")
+            logger.debug(f"Running inspection : {qc_id}")
             try:
                 qc_result: EOQCCheckResult = qc.check(eo_object)
                 qc_results_dict[qc_id] = qc_result
                 qc_global_status = qc_global_status and qc_result.status
             except Exception as e:
-                self._logger.exception(f"An error occurred in {qc_id} : {e}")
+                logger.exception(f"An error occurred in {qc_id} : {e}")
                 raise
             elapsed_time = time.time() - start_time
-            self._logger.debug(f"Duration for {qc_id}: {elapsed_time:.2f} seconds")
-        self._logger.debug(f"{eo_object.name} has EOQC status : {qc_global_status}")
+            logger.debug(f"Duration for {qc_id}: {elapsed_time:.2f} seconds")
+        logger.debug(f"{eo_object.name} has EOQC status : {qc_global_status}")
         # Gen report content
         report: Mapping[str, Any] = self._build_report(eo_object, qc_results_dict, qc_global_status, qc_config)
         # If true it update the quality attribute of the product.
@@ -270,11 +272,11 @@ class EOQCProcessor:
         report_path = self._report_folder / f"QC_report_{sub_path}{product_name}.json"
 
         try:
-            self._logger.debug(f"Writing report to {report_path}")
+            logger.debug(f"Writing report to {report_path}")
             with report_path.open("w") as outfile:
                 json.dump(report, outfile, indent=4)
         except IOError as e:
-            self._logger.error(f"An error is occurred while trying to write the QC Report : {e}")
+            logger.error(f"An error is occurred while trying to write the QC Report : {e}")
             raise e
 
     def _build_report(
@@ -314,7 +316,7 @@ class EOQCProcessor:
                 get_product_convention().eoqc_report_additional_info(eo_object),
             )
         except KeyError as e:
-            self._logger.error(f"Missing attributes in product : {e}")
+            logger.error(f"Missing attributes in product : {e}")
             raise InvalidProductError(f"Missing attributes in product {e}") from e
 
         for qc_id, qc_result in qc_results_dict.items():

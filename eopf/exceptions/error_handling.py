@@ -21,11 +21,14 @@ Mostly used in triggering
 
 """
 
+import logging
 from abc import ABC, abstractmethod
 from typing import Optional, Type
 
-from eopf import EOLogging
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
+
+
+logger = logging.getLogger(__name__)
 
 
 class ErrorPolicy(ABC):
@@ -36,7 +39,6 @@ class ErrorPolicy(ABC):
     def __init__(self) -> None:
         self._errors: list[Exception] = []
         self._raised_error: Optional[Exception] = None
-        self._logger = EOLogging().get_logger("eopf.error_policy")
 
     @abstractmethod
     def handle(self, exc: Exception) -> None:
@@ -80,7 +82,7 @@ class FailFastPolicy(ErrorPolicy):
         self.errors.append(exc)
         # In case it has already raised an exception we always raise the initial one
         if self.raised:
-            self._logger.error(f"Error occurs while handling a previous error {exc}")
+            logger.error(f"Error occurs while handling a previous error {exc}")
             raise self._raised_error
         self._raised_error = exc
         # All exceptions
@@ -97,7 +99,7 @@ class BestEffortPolicy(ErrorPolicy):
         self.errors.append(exc)
         # In case it has already raised an exception we always raise the initial one
         if self.raised:
-            self._logger.error(f"Error occurs while handling a previous error {exc}")
+            logger.error(f"Error occurs while handling a previous error {exc}")
             raise self._raised_error
         # Only our exception get a bypass, all the other ones are re raised
         if not isinstance(exc, ExceptionWithExitCode):
@@ -115,7 +117,7 @@ class FailOnCriticalPolicy(ErrorPolicy):
         self.errors.append(exc)
         # In case it has already raised an exception we always raise the initial one
         if self.raised:
-            self._logger.error(f"Error occurs while handling a previous error {exc}")
+            logger.error(f"Error occurs while handling a previous error {exc}")
             raise self._raised_error
         if isinstance(exc, CriticalException) or not isinstance(exc, ExceptionWithExitCode):
             self._raised_error = exc

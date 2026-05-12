@@ -127,6 +127,18 @@ following the philosophy of Xarray / Zarr ecosystems.
 
    from eopf.common.file_utils import AnyPath
 
+The V3 ``AnyPath`` API makes the path split explicit:
+
+- ``any_path.fs_path`` is the path inside the active fsspec filesystem.
+- ``any_path.url`` is the user-facing URL, including protocol when applicable.
+
+For S3, ``fs_path`` is the normalized ``bucket/key`` form and ``url`` is the
+normalized ``s3://bucket/key`` form.
+
+The former ``any_path.path`` and ``any_path.original_url`` attributes are
+removed. This is an intentional breaking change to avoid ambiguity for remote
+filesystems such as S3.
+
 Versioned Product Ecosystem
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

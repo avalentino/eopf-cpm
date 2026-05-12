@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import logging
 import copy
 from collections.abc import Hashable
 from time import sleep
@@ -27,7 +28,7 @@ from scipy.ndimage import median_filter
 from xarray import DataArray
 from xarray.core.datatree import DataTree
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOConfiguration
 from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.computing import (
@@ -496,7 +497,7 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
             mode: Optional[str] = None,
             **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
-        logger = EOLogging().get_logger("eopf.testsleeppro")
+        logger = logging.getLogger("eopf.testsleeppro")
         logger.info("Start sleep")
         sleep(kwargs.get("time", 120))
         logger.info("End sleep")

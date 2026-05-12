@@ -18,13 +18,13 @@ dask_logging.py
 dask logging utilities
 """
 
+import logging
 import logging.config
 from typing import TYPE_CHECKING, Any
 
 import dask.config
 from distributed.config import initialize_logging
 
-from eopf import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from distributed.client import Client
@@ -74,7 +74,7 @@ def print_dask_client_cluster_info(client: "Client") -> None:
     -------
 
     """
-    logger = EOLogging().get_logger("eopf.dask_utils")
+    logger = logging.getLogger("eopf.dask_utils")
     if client is not None:
         # If a client exists, print information about the scheduler and workers
         scheduler_info = client.scheduler_info()

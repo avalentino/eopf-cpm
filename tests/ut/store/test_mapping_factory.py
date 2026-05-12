@@ -34,6 +34,7 @@ from tempfile import TemporaryDirectory
 import pytest
 
 from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.file_utils import AnyPath
 from eopf.common.file_utils import load_json_file
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
@@ -140,6 +141,13 @@ def test_init_none_mappings() -> None:
     """Test init with None mapping path."""
     with pytest.raises(FileNotFoundError):
         EOPFMappingFactory(mapping_path=None)
+
+
+@pytest.mark.unit
+def test_init_mapping_path_rejects_anypath(valid_mapping_path: Path) -> None:
+    """Mapping files are local-only and must use pathlib.Path or local path strings."""
+    with pytest.raises(TypeError, match="not AnyPath"):
+        EOPFMappingFactory(mapping_path=AnyPath(str(valid_mapping_path)))  # type: ignore[arg-type]
 
 
 @pytest.mark.unit

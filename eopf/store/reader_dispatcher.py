@@ -20,6 +20,8 @@ Dispatch the reading to the correct reader, fallback to xarray if non suitable
 
 from __future__ import annotations
 
+import logging
+
 import warnings
 from pathlib import Path
 from typing import Any, Optional
@@ -27,7 +29,6 @@ from typing import Any, Optional
 import xarray as xr
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.exceptions.errors import EONoRegisteredReaderError
 from eopf.store.netcdf_reader import EODataTreeNetCdfReader  # noqa
 from eopf.store.reader_registry import EOReaderRegistry
@@ -116,7 +117,7 @@ def open_datatree(
     EONoRegisteredReaderError
         If no EO reader can handle the input and fallback opening fails.
     """
-    logger = EOLogging().get_logger("eopf.store.open_datatree")
+    logger = logging.getLogger("eopf.store.open_datatree")
     # Explicit engine: either one of ours, or delegate to xarray
     if engine is not None:
         if EOReaderRegistry.contains(engine):

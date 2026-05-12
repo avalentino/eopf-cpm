@@ -9,10 +9,10 @@ dotenv:
 # The priority policy of parameters is this one :
 # config_files > general_configuration > env variables starting with EOPF_
 general_configuration: # Optional
-  logging:
-    level: DEBUG
-  # setup a basic logging configuration
-  triggering__use_basic_logging: true
+  # Choose one logging setup mode. logging.level is only used when triggering__use_basic_logging is true.
+  # Do not combine triggering__use_basic_logging, triggering__load_default_logging, and top-level logging files.
+  triggering__load_default_logging: false
+  triggering__use_basic_logging: false
   # Wait before stopping the dask cluster, useful for localCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
   # Create a temp folder at startup, optional, default to true
@@ -224,9 +224,10 @@ dask_context: # Optional
 # > dask_config : Optional Dask configuration applied before the processing run.
 # Use this for scheduler options and distributed config keys, dict same as in dask.config.set.
 dask_config: { }
-# > logging : Any logging file(s) to load to the EOLogging facility
-logging: # Optional
-  - "$EOPF_ROOT/logging/conf/default.json"
+# > logging : Optional custom Python logging configuration file(s) to load.
+# Do not set this when triggering__use_basic_logging or triggering__load_default_logging is true.
+# logging:
+#   - "$EOPF_ROOT/logging/conf/default.json"
 # > config : Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them
 config: # Optional
   - "$EOPF_ROOT/config/default/eopf.toml"

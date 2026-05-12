@@ -14,13 +14,14 @@
 # limitations under the License.
 """STAC-backed product metadata convention implementation."""
 
+import logging
 from logging import Logger
 from types import MappingProxyType
 from typing import Any, Callable, Literal, Mapping, Optional, cast, overload
 
 from xarray import DataTree
 
-from eopf import EOLogging, __version__
+from eopf import __version__
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPF_CATEGORY_ATTR,
@@ -331,7 +332,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
             Boolean indicating whether a product is valid
             List of anomalies, empty if none found
         """
-        logger = EOLogging().get_logger("eopf.product.validation")
+        logger = logging.getLogger("eopf.product.validation")
         validation_mode = validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
 
         anomalies: list[AnomalyDescriptor] = []
@@ -371,7 +372,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
             Boolean indicating whether a product is valid
             List of anomalies, empty if none found
         """
-        logger = EOLogging().get_logger("eopf.container.validation")
+        logger = logging.getLogger("eopf.container.validation")
         validation_mode = validation_mode if validation_mode is not None else ValidationMode.STRUCTURE
         anomalies: list[AnomalyDescriptor] = []
         checks_to_do: dict[ValidationMode, list[Callable[[Any, list[AnomalyDescriptor], Logger], None]]] = {

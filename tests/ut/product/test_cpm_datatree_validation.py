@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import logging
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,6 @@ import pytest
 import xarray as xr
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.common.constants import EOPRODUCT_CATEGORY
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product.datatree_product_validation import (
@@ -336,7 +336,7 @@ def test_product_against_model(product, product_model):
         model=product_model,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     assert len(out_anoms) == 0
     print(product_model.model_dump_json(indent=4, exclude_unset=True))
@@ -353,7 +353,7 @@ def test_product_to_model(product, product_model):
         model=new_model,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     assert len(out_anoms) == 0
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
@@ -370,7 +370,7 @@ def test_fakeproduct_to_model(fake_quality_datatree):
         model=new_model,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     assert len(out_anoms) == 0
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
@@ -379,7 +379,7 @@ def test_fakeproduct_to_model(fake_quality_datatree):
 @pytest.mark.unit
 def test_model_to_json(product_model, OUTPUT_DIR):
     json_path = AnyPath(OUTPUT_DIR) / "model.json"
-    with open(json_path.path, "w") as f:
+    with open(json_path.fs_path, "w") as f:
         f.write(product_model.model_dump_json(indent=4, exclude_unset=True))
     assert json_path.exists()
     data = load_json_file(json_path)
@@ -398,7 +398,7 @@ def test_json_to_model(product, EMBEDED_TEST_DATA_FOLDER_UNIT):
         model=loaded,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     assert len(out_anoms) == 0
 

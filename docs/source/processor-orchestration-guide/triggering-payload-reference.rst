@@ -26,10 +26,9 @@ following template can be found in the installation folder
     # The priority policy of parameters is this one :
     # config_files > general_configuration > env variables starting with EOPF_
     general_configuration: # Optional
-      logging:
-        level: DEBUG
-      # Setup a basic logging configuration
-      triggering__use_basic_logging: true
+      # Load the default EOPF logging configuration files.
+      # Do not combine this with triggering__use_basic_logging or the top-level logging section.
+      triggering__load_default_logging: true
       # Wait before stopping the dask cluster, useful for LocalCluster to access the dashboard before exit
       triggering__wait_before_exit: 90
       # Export the dask graph for variables at writing time
@@ -214,9 +213,10 @@ following template can be found in the installation folder
     dask_config:
       scheduler: threads
       distributed.worker.local_directory: "~/eopf/output"
-    # > logging : Any logging file(s) to load to the EOLogging facility
-    logging: # Optional
-      - "$EOPF_ROOT/logging/conf/default.json"
+    # > logging : Optional custom Python logging configuration file(s) to load.
+    # Do not set this when triggering__use_basic_logging or triggering__load_default_logging is true.
+    # logging:
+    #   - "$EOPF_ROOT/logging/conf/default.json"
     # > config : Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables overload them
     config: # Optional
       - "$EOPF_ROOT/config/default/eopf.toml"
@@ -265,6 +265,19 @@ Rules by section
             endpoint_url : <url>
             region_name : <region>
 
+    Payload YAML supports an ``!BasicAuth`` tag for ``aiohttp.BasicAuth``
+    values in ``client_kwargs``. ``login`` or ``username`` can be used for the
+    user field, and ``password`` or ``token`` can be used for the password
+    field. Environment variables are expanded while constructing the object::
+
+      *_params:
+        storage_options:
+          client_kwargs:
+            trust_env: true
+            auth: !BasicAuth
+              login: ignored
+              token: $ACCESS_TOKEN
+
 
 dotenv:
     (``optional``) List of dotenv files to load in env vars
@@ -274,11 +287,13 @@ general_configuration:
     To have the full list you can check :ref:`conf_params`
     Some triggering parameters are also available:
 
-    * **"triggering__use_basic_logging"** : setup a basic logging configuration, useful if the user does not have any logging configuration file
+    * **"triggering__use_basic_logging"** : setup a basic logging configuration with ``logging.basicConfig``. Use this only when the payload does not provide logging configuration files and does not set ``triggering__load_default_logging``.
     * **"triggering__validate_run"** : activate the validation around the run method, default to False
     * **"triggering__validate_mode"** : mode of validation in case the validate run is activated. Default STRUCTURE. see :ref:`product_validation`
     * **"triggering__use_default_filename"** : use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
-    * **"triggering__load_default_logging"** : load the default EOPF logging configuration files installed along the software
+    * **"triggering__load_default_configuration"** : load the default EOConfiguration file before payload configuration files, default to true. Set it to false to only use configuration files and values provided by the triggering payload.
+    * **"triggering__load_default_logging"** : load the default EOPF logging configuration files installed along the software. This is incompatible with ``triggering__use_basic_logging`` and the top-level ``logging`` section.
+    * **"logging__level"** or nested **"logging.level"** : logging level used only by ``triggering__use_basic_logging``. It is not enforced globally and does not override levels declared in default or custom logging configuration files.
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
@@ -400,7 +415,35 @@ dask_config
     present.
 
 logging:
-    (``optional``) list of configuration files for EOLogging. See :ref:`logging`
+    (``optional``) list of custom Python logging configuration files. See :ref:`logging`.
+    This section is incompatible with ``general_configuration.triggering__use_basic_logging: true``.
+    It is also incompatible with ``general_configuration.triggering__load_default_logging: true``.
+    Choose exactly one logging setup mode:
+
+    * Set ``triggering__use_basic_logging: true`` for simple console logging from ``logging.basicConfig``.
+    * Set ``triggering__load_default_logging: true`` to load the logging files shipped with eopf-cpm.
+    * Provide a top-level ``logging`` list to load custom JSON/YAML logging configuration files.
+
+    ``general_configuration.logging.level`` is only used by the basic logging
+    mode. Default and custom logging configuration files must define their own
+    logger and handler levels.
+
+    Basic logging example::
+
+      general_configuration:
+        logging:
+          level: INFO
+        triggering__use_basic_logging: true
+
+    Default file logging example::
+
+      general_configuration:
+        triggering__load_default_logging: true
+
+    Custom file logging example::
+
+      logging:
+        - ./logging.json
 
 config:
     (``optional``) list of configuration files for EOConfiguration. See :ref:`configuration`

@@ -28,7 +28,7 @@ from time import perf_counter
 
 import fsspec
 
-from eopf import EODataTreeSafeStore, EOLogging, EODataTreeStore
+from eopf import EODataTreeSafeStore, EODataTreeStore
 from eopf.dask_utils import ClusterType, DaskContext
 from eopf.store.convert import convert
 
@@ -357,7 +357,7 @@ def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):
 
 
 def main():
-    EOLogging().setup_basic_config(level=logging.DEBUG)
+    logging.basicConfig(level=logging.DEBUG)
     if len(sys.argv) > 1:
         product_types = list(sys.argv)
     else:

@@ -85,7 +85,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     convert(path_to_safe, folder_to_write, naming_strategy="PRODUCT_ID", target_store_kwargs=target_store_config)
 
     # List product, should have the PRODUCT_ID filenaming convention : S03OLCLFR_20230724T155518_0019_B097_SXXX.zarr
-    AnyPath.cast(folder_to_write).glob("S03OLCLFR*")[0].path
+    AnyPath.cast(folder_to_write).glob("S03OLCLFR*")[0].fs_path
 
 .. note::
 

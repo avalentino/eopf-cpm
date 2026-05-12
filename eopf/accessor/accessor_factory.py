@@ -20,11 +20,11 @@ accessor factory pattern implementation
 
 """
 
+import logging
 from typing import Callable, Optional, Type
 
 from eopf.accessor import EOAccessor
 from eopf.exceptions import AccessorNotDefinedError
-from eopf.logging.log import EOLogging
 
 
 class EOAccessorRegistry:
@@ -129,7 +129,7 @@ class EOAccessorRegistry:
         the dict[accessor_id, accessor_class] available in the factory
         """
         out_dict = {}
-        logger = EOLogging().get_logger(name="eopf.accessor.factory")
+        logger = logging.getLogger("eopf.accessor.factory")
         for mapping, element in cls.accessor_ids.items():
             logger.info(f"{mapping}:{cls.accessor_ids[mapping]}")
             out_dict[f"{mapping}"] = f"{element}"

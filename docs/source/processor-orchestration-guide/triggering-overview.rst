@@ -31,6 +31,12 @@ The base class :py:class:`~eopf.triggering.runner.EORunner` provides a
 method that parses a payload and executes the processing unit from the
 payload.
 
+``EORunner`` runs in clean mode by default. Clean mode clears loaded
+``EOConfiguration`` values and resets Python logging before the payload is
+loaded, which prevents state from previous runs leaking into the next run.
+Embedded callers can use ``EORunner(clean=False)`` only when the current
+process configuration and logging state must be preserved deliberately.
+
 .. warning::
 
     All relative paths in the payload file will be resolved using the

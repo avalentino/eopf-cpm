@@ -29,10 +29,12 @@ Usage:
 
 """
 
+import logging
 import xarray as xr
 from xarray import DataArray
 
-from eopf import EOLogging
+
+logger = logging.getLogger(__name__)
 
 
 @xr.register_dataarray_accessor("cpm")
@@ -46,7 +48,6 @@ class CPMVariableAccessor:
 
     def __init__(self, xda: DataArray) -> None:
         self._da = xda
-        self._logger = EOLogging().get_logger(__file__)
 
     # ------------------------------------------------------------------
     # Datasize

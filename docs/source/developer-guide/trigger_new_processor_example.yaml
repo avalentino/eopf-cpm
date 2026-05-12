@@ -6,10 +6,9 @@
 # The priority policy of parameters is this one :
 # config_files > general_configuration > env variables starting with EOPF_
 general_configuration: # Optional
-  logging:
-    level: DEBUG
-  # setup a basic logging configuration
-  triggering__use_basic_logging: true
+  # Use custom logging configuration files from the top-level logging section.
+  # Levels are defined in those files; logging.level is only used with triggering__use_basic_logging.
+  # Do not set triggering__use_basic_logging or triggering__load_default_logging at the same time.
   # Wait before stopping the dask cluster, useful for LocalCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
   # Export the dask graph for variables at writing time
@@ -86,7 +85,7 @@ dask_context: # Optional
   forward_worker_logger: distributed.worker
   # Logging level used when forwarding distributed worker logs
   forward_worker_logger_level: 20
-# > logging : Any logging file(s) to load to the EOLogging facility
+# > logging : Custom Python logging configuration file(s) to load
 logging: # Optional
   - "$EOPF_ROOT/docs/source/quickstart/demo/logging_conf/logging_proto_s2_msi.json" # EXPORT THE ENVIRONMENT VARIABLE
 # > config : Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them

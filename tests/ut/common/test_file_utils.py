@@ -21,6 +21,7 @@ from pathlib import Path
 
 import pytest
 import zarr
+from aiohttp import BasicAuth
 from kerchunk import hdf
 
 from eopf.common.file_utils import (
@@ -34,6 +35,7 @@ from eopf.common.file_utils import (
 )
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from eopf.common.temp_utils import EOLocalTemporaryFolder
+from eopf.common.yaml_codecs import register_yaml_codecs
 from eopf.exceptions import MissingConfigurationParameterError
 
 SAMPLE_OL_1_EFR = (
@@ -75,6 +77,33 @@ def test_load_yaml_file(embedbed_test_data_folder_str):
         load_yaml_file(os.path.join(embedbed_test_data_folder_str, "trigger_not.yaml"))
     with pytest.raises(Exception):
         load_yaml_file(os.path.join(embedbed_test_data_folder_str, "fileutils", "malformed.yaml"))
+
+
+@pytest.mark.unit
+def test_load_yaml_file_supports_aiohttp_basic_auth_codec(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    register_yaml_codecs()
+    monkeypatch.setenv("BASIC_AUTH_TOKEN", "test-token")
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text(
+        "\n".join(
+            [
+                "storage_options:",
+                "  client_kwargs:",
+                "    trust_env: true",
+                "    auth: !BasicAuth",
+                "      login: ignored",
+                "      token: $BASIC_AUTH_TOKEN",
+            ],
+        ),
+        encoding="utf-8",
+    )
+
+    payload = load_yaml_file(payload_file)
+
+    auth = payload["storage_options"]["client_kwargs"]["auth"]
+    assert isinstance(auth, BasicAuth)
+    assert auth.login == "ignored"
+    assert auth.password == "test-token"
 
 
 @pytest.mark.unit
@@ -623,6 +652,76 @@ def test_any_path_glob_remote(s3_test_data, s3_config_real):
 
 
 @pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_glob_remote_url_has_no_duplicate_prefix(s3_test_data, s3_config_real):
+    """
+    Regression test for fsspec/s3fs glob results already being bucket-qualified.
+    """
+
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", SAMPLE_OL_1_EFR)
+    path_obj = AnyPath(full_path, **s3_config_real)
+
+    results = path_obj.glob("Oa12_*.nc")
+
+    assert len(results) == 2
+    for result in results:
+        print(repr(result))
+        assert result.url.startswith(f"{s3_test_data[0]}://{s3_test_data[1]}/{SAMPLE_OL_1_EFR}/")
+        assert result.url.endswith(result.basename)
+        assert f"{SAMPLE_OL_1_EFR}/{s3_test_data[1]}/" not in result.url
+
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "returned_fs_path",
+    [
+        "dpr-cpm-input/cpm/unit_test_data/"
+        "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3/"
+        "Oa12_radiance.nc",
+        "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3/"
+        "Oa12_radiance.nc",
+    ],
+)
+def test_any_path_s3_fs_path_to_url_handles_bucket_qualified_and_relative_paths(returned_fs_path):
+    product = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
+    path_obj = AnyPath(f"s3://dpr-cpm-input/cpm/unit_test_data/{product}", anon=True)
+
+    assert (
+        path_obj._fs_path_to_url(returned_fs_path)
+        == f"s3://dpr-cpm-input/cpm/unit_test_data/{product}/Oa12_radiance.nc"
+    )
+    assert (
+        path_obj._url_to_fs_path(path_obj._fs_path_to_url(returned_fs_path))
+        == f"dpr-cpm-input/cpm/unit_test_data/{product}/Oa12_radiance.nc"
+    )
+
+
+@pytest.mark.unit
+def test_any_path_s3_fs_path_to_url_handles_relative_paths_from_wildcard_base():
+    path_obj = AnyPath("s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/*.jp2", anon=True)
+
+    assert (
+        path_obj._normalize_s3_fs_path("small_raster.jp2")
+        == "dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/small_raster.jp2"
+    )
+    assert (
+        path_obj._fs_path_to_url("small_raster.jp2")
+        == "s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/small_raster.jp2"
+    )
+
+
+@pytest.mark.unit
+def test_any_path_s3_dirname_keeps_url_and_fs_path_aligned():
+    path_obj = AnyPath("s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/*.jp2", anon=True)
+
+    dirname = path_obj.dirname()
+
+    assert dirname.fs_path == "dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio"
+    assert dirname.url == "s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio"
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "path, basename",
     [
@@ -730,7 +829,7 @@ def test_any_path_make_absolute(ref, path, abspath):
     ref_any = AnyPath(ref) if ref is not None else None
     current = AnyPath(path)
 
-    assert current.make_absolute(ref_any).path == abspath
+    assert current.make_absolute(ref_any).fs_path == abspath
 
 
 @pytest.mark.unit
@@ -744,7 +843,7 @@ def test_any_path_get(embedbed_test_data_folder_str):
     path_obj = AnyPath(full_path)
 
     local_path = path_obj.get()
-    assert local_path == path_obj.path
+    assert local_path == path_obj.fs_path
 
     with open(full_path, "rb") as file_obj:
         ref_data = file_obj.read()
@@ -785,7 +884,7 @@ def test_any_path_reference(embedbed_test_data_folder_str):
     full_path = osp.join(embedbed_test_data_folder_str, "accessor", "netcdf", "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
     first_obj = AnyPath(full_path)
     with first_obj.open() as nc_file:
-        zarr_compatible_data = hdf.SingleHdf5ToZarr(nc_file, first_obj.path).translate()
+        zarr_compatible_data = hdf.SingleHdf5ToZarr(nc_file, first_obj.fs_path).translate()
 
     path_obj = AnyPath("reference://", parent=first_obj, fo=zarr_compatible_data)
     assert path_obj.protocol == "reference"
@@ -825,17 +924,17 @@ def test_any_path_dirname(embedbed_test_data_folder_str):
 
     dir_b = path_b.dirname()
     assert isinstance(dir_b, AnyPath)
-    assert dir_b.path == path_a.path
+    assert dir_b.fs_path == path_a.fs_path
 
     dir_c = path_c.dirname()
-    if platform.system() == "Windows" and dir_c.path == "/" and path_c.path == "C:":
-        path_c._path = "/"
-    assert dir_c.path == path_c.path
+    if platform.system() == "Windows" and dir_c.fs_path == "/" and path_c.fs_path == "C:":
+        path_c._fs_path = "/"
+    assert dir_c.fs_path == path_c.fs_path
 
     dir_d = path_d.dirname().absolute
     dir_dir_d = dir_d.dirname()
-    assert dir_d.absolute.path == os.path.normpath(cwd)
-    assert dir_dir_d.absolute.path == os.path.normpath(osp.dirname(cwd))
+    assert dir_d.absolute.fs_path == os.path.normpath(cwd)
+    assert dir_dir_d.absolute.fs_path == os.path.normpath(osp.dirname(cwd))
 
     # Zip filesystem
     full_path = osp.join(embedbed_test_data_folder_str, "fileutils", "OLCI_COG_light.zip")
@@ -844,9 +943,9 @@ def test_any_path_dirname(embedbed_test_data_folder_str):
     dir_obj = path_obj.dirname()
     dir_dir_obj = dir_obj.dirname()
 
-    assert path_obj.path == "OLCI_COG_light/attrs.json"
-    assert dir_obj.path == "OLCI_COG_light"
-    assert dir_dir_obj.path == ""
+    assert path_obj.fs_path == "OLCI_COG_light/attrs.json"
+    assert dir_obj.fs_path == "OLCI_COG_light"
+    assert dir_dir_obj.fs_path == ""
 
 
 @pytest.mark.unit
@@ -959,7 +1058,7 @@ def test_any_path_add():
     result = path_obj + ".txt"
 
     assert isinstance(result, AnyPath)
-    assert result.path.endswith("file.txt")
+    assert result.fs_path.endswith("file.txt")
 
 
 @pytest.mark.unit

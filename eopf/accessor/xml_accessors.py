@@ -20,6 +20,7 @@ XML accessors implementations
 
 """
 
+import logging
 import re
 from abc import ABC
 from datetime import datetime
@@ -67,7 +68,8 @@ from eopf.formatting.xml_formatters import (
     ToProcessingHistoryS03,
     ToS02Adfs,
 )
-from eopf.logging.log import EOLogging
+
+logger = logging.getLogger(__name__)
 
 
 class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):
@@ -210,7 +212,7 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.fs_path])
         self.urls = sorted_urls
 
     def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
@@ -871,7 +873,6 @@ class XMLManifestAccessor(EOAccessor):
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
         self._product_name = str()
         self._pattern_writer: Optional[PatternWriter] = None
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
     def open(
         self,
@@ -891,7 +892,7 @@ class XMLManifestAccessor(EOAccessor):
             'path_template' dict containing 'template_folder' and 'template_name' to be provided in writing mode
             'mapping' : dict of data mapping with attrs_name:[formatter]xpath format
         """
-        self.LOGGER.debug(f"Opening file {self.url}")
+        logger.debug(f"Opening file {self.url}")
         if mode in ["w", "r+", "a"]:
             try:
                 pattern_infos = kwargs["path_template"]
@@ -1015,7 +1016,7 @@ class XMLManifestAccessor(EOAccessor):
             # however, to allow reading fields from various xmls, as in the case of S2
             # we do not raise any warning or error
             pass
-            # self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
+            # logger.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
     def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
         internal_dict = {}
@@ -1092,7 +1093,7 @@ class XMLManifestAccessor(EOAccessor):
         local_list_of_dicts = []
         # Iterate through input list
         for idx in attributes_list:
-            self.LOGGER.debug(f"Treating {idx}")
+            logger.debug(f"Treating {idx}")
             local_dict = {}
             if isinstance(idx, str):
                 converted_value = self.stac_mapper(idx)
@@ -1248,7 +1249,7 @@ class XMLManifestAccessor(EOAccessor):
             if self._parsed_xml is not None:
                 return formatter.format_stac_mapper(self._parsed_xml, xpath, self._namespaces)
         except Exception:
-            # self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+            # logger.debug(f"Invalid xpath {xpath} : {e}")
             return None
 
     def _parse_xml(self) -> None:

@@ -22,6 +22,7 @@ Temporary files utilities
 """
 
 import asyncio
+import logging
 import tempfile
 import uuid
 import warnings
@@ -29,9 +30,11 @@ import weakref
 from tempfile import TemporaryDirectory
 from typing import Any, Optional
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath, format_s3_cloud_config
 from eopf.common.types import Singleton
+
+logger = logging.getLogger(__name__)
 
 EOConfiguration().register_requested_parameter(
     "temporary__folder",
@@ -134,7 +137,7 @@ class S3TemporaryDirectory:
                 try:
                     loop = asyncio.new_event_loop()
                     asyncio.set_event_loop(loop)
-                    loop.run_until_complete(temp_dir.fs.rm(temp_dir.path, recursive=True))
+                    loop.run_until_complete(temp_dir.fs.rm(temp_dir.fs_path, recursive=True))
                     loop.close()
                 except Exception:
                     warnings.warn(f"Secondary cleanup try failed for {temp_dir}")
@@ -184,7 +187,6 @@ class EOTemporaryFolder(metaclass=Singleton):
     """
 
     def __init__(self, prefix: str = "eoptmp-", dont_clean: bool = False) -> None:
-        self._logger = EOLogging().get_logger("eopf.temporary_folder")
         self._s3_secret = (
             EOConfiguration().temporary__folder_s3_secret
             if EOConfiguration().has_value("temporary__folder_s3_secret")
@@ -203,10 +205,10 @@ class EOTemporaryFolder(metaclass=Singleton):
                 )
             self._base_anypath.mkdir()
         if self._base_anypath.islocal():
-            self._logger.debug(f"Creating local temporary folder in {self._base_anypath}")
+            logger.debug(f"Creating local temporary folder in {self._base_anypath}")
             if not dont_clean:
                 self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory | AnyPath = TemporaryDirectory(
-                    dir=self._base_anypath.path,
+                    dir=self._base_anypath.fs_path,
                     prefix=prefix,
                 )
                 self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
@@ -215,10 +217,10 @@ class EOTemporaryFolder(metaclass=Singleton):
                 self._user_anypath = self._tmp_dir
                 self._user_anypath.mkdir()
         else:
-            self._logger.debug(f"Creating S3 temporary folder in {self._base_anypath}")
+            logger.debug(f"Creating S3 temporary folder in {self._base_anypath}")
             self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix=prefix)
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
-        self._logger.debug(f"Temporary folder is {self._user_anypath}")
+        logger.debug(f"Temporary folder is {self._user_anypath}")
         self._dont_clean = dont_clean
         if not self._dont_clean and not isinstance(self._tmp_dir, AnyPath):
             self._finalizer: Optional[Any] = weakref.finalize(
@@ -264,7 +266,6 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
     """
 
     def __init__(self, prefix: str = "eoptmp-") -> None:
-        self._logger = EOLogging().get_logger("eopf.temporary__folder_local")
         self._base_anypath = AnyPath.cast(EOConfiguration().temporary__folder_local)
         if not self._base_anypath.isdir():
             if not bool(EOConfiguration().temporary__folder_create_folder):
@@ -275,15 +276,15 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
                 )
             self._base_anypath.mkdir()
         if self._base_anypath.islocal():
-            self._logger.debug(f"Creating local temporary folder in {self._base_anypath}")
+            logger.debug(f"Creating local temporary folder in {self._base_anypath}")
             self._tmp_dir: TemporaryDirectory[str] = TemporaryDirectory(
-                dir=self._base_anypath.path,
+                dir=self._base_anypath.fs_path,
                 prefix=prefix,
             )
             self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
         else:
             raise ValueError("Only local folder accepted")
-        self._logger.debug(f"Temporary local folder is {self._user_anypath}")
+        logger.debug(f"Temporary local folder is {self._user_anypath}")
         self._finalizer = weakref.finalize(
             self,
             self._cleanup,

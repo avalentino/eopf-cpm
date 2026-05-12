@@ -19,6 +19,7 @@ Processing Unit input/output validation
 
 """
 
+import logging
 import re
 from pathlib import Path
 from typing import (
@@ -29,7 +30,6 @@ from typing import (
 
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.computing.types import AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType, is_iterable
 from eopf.computing.validation_core import (
@@ -170,7 +170,7 @@ def validate_run_parameters(
 
     """
 
-    logger = EOLogging().get_logger("eopf.computing.validation")
+    logger = logging.getLogger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
     adfs = adfs or {}
 
@@ -288,7 +288,7 @@ def validate_output_models(
     ...     raises=True,
     ... )
     """
-    logger = EOLogging().get_logger("eopf.computing.validation")
+    logger = logging.getLogger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
 
     mode_config = processing_model.modes_config[mode]
@@ -396,7 +396,7 @@ def validate_input_models(
     ...     raises=True,
     ... )
     """
-    logger = EOLogging().get_logger("eopf.computing.validation")
+    logger = logging.getLogger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
     mode_config = processing_model.modes_config[mode]
     computing_anomalies: list[ComputingAnomalyDescriptor] = []
@@ -483,7 +483,7 @@ def validate_input_keys(
     >>> for a in anomalies:
     >>>     print(a.description)
     """
-    logger = EOLogging().get_logger("eopf.computing.validation")
+    logger = logging.getLogger("eopf.computing.validation")
 
     mode = regularize_mode(processing_model, mode)
 
@@ -606,7 +606,7 @@ def validate_adf_models(
     >>> for a in anomalies:
     >>>     print(a.description)
     """
-    logger = EOLogging().get_logger("eopf.computing.validation")
+    logger = logging.getLogger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
 
     computing_anomalies: list[ComputingAnomalyDescriptor] = []
@@ -695,7 +695,7 @@ def validate_adf_keys(
     >>> for a in anomalies:
     >>>     print(a.description)
     """
-    logger = EOLogging().get_logger("eopf.computing.validation")
+    logger = logging.getLogger("eopf.computing.validation")
     mode = regularize_mode(processing_model, mode)
     computing_anomalies: list[ComputingAnomalyDescriptor] = []
     adfs_model = processing_model.modes_config[mode].adfs

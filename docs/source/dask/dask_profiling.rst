@@ -80,7 +80,7 @@ Exporting the profiling file, to be used then with snakeviz:
         # Trigger computation
         return y.compute()
 
-    FILE_TO_WRITE_YOUR_REPORT = (EOTemporaryFolder().get() / "profiling.prof").path
+    FILE_TO_WRITE_YOUR_REPORT = (EOTemporaryFolder().get() / "profiling.prof").fs_path
     with single_thread_profiler(FILE_TO_WRITE_YOUR_REPORT):
         just_an_other_simple_dask_func(5)
 

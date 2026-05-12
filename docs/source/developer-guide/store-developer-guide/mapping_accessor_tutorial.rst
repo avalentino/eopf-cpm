@@ -23,7 +23,6 @@ Before starting , let's define all necessary imports and input paths:
     import eopf
     from eopf import open_datatree
     from eopf.config.config import EOConfiguration
-    from eopf.logging.log import EOLogging
 
     from eopf.accessor import EOAccessor, EOAccessorRegistry
     from eopf.common.constants import OpeningMode
@@ -251,8 +250,6 @@ Let's first create the structure of your new accessor:
             """
             super().__init__(url)
 
-            # Define your eopf-cpm logger
-            self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
             self._root: Optional[Dataset] = None
 
         # docstr-coverage: inherited

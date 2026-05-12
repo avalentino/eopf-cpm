@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import json
+import logging
 import os
 import traceback
 from pathlib import Path
@@ -27,9 +28,13 @@ from click.testing import CliRunner
 from eopf import open_datatree
 from eopf.cli.cli_triggering_triggers import trigger_cli
 from eopf.common import file_utils
+from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.config.config import EOConfiguration
+from eopf.exceptions.errors import TriggeringConfigurationError
+from eopf.logging import reset_logging
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
@@ -46,6 +51,115 @@ from eopf.triggering.parsers import (
     load_section,
 )
 from eopf.triggering.runner import ParsersResults
+
+
+@pytest.mark.unit
+def test_triggering_loads_default_configuration_by_default():
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration({})
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) in EOConfiguration()._param_file_list
+    assert EOConfiguration().general__description == "An example configuration file with complex structures."
+
+
+@pytest.mark.unit
+def test_triggering_can_skip_default_configuration():
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration({"general_configuration": {"triggering__load_default_configuration": False}})
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) not in EOConfiguration()._param_file_list
+    assert not EOConfiguration().has_value("general__description")
+
+
+@pytest.mark.unit
+def test_triggering_default_configuration_does_not_override_payload_values():
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration(
+        {
+            "general_configuration": {
+                "triggering__load_default_configuration": True,
+                "general__description": "from payload",
+            },
+        },
+    )
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) in EOConfiguration()._param_file_list
+    assert EOConfiguration().general__description == "from payload"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {
+            "general_configuration": {
+                "triggering__use_basic_logging": True,
+                "triggering__load_default_logging": True,
+            },
+        },
+        {
+            "general_configuration": {
+                "triggering__use_basic_logging": True,
+            },
+            "logging": ["logging.json"],
+        },
+    ],
+)
+def test_basic_logging_is_exclusive_with_logging_configuration(payload):
+    with pytest.raises(TriggeringConfigurationError):
+        EORunner().extract_from_payload_and_init_conf_logging(payload)
+
+
+@pytest.mark.unit
+def test_clean_runner_clears_configuration_and_logging():
+    EOConfiguration().load_dict({"test__clean_runner_marker": "kept"})
+    test_logger = logging.getLogger("eopf.test.clean_runner")
+    handler = logging.NullHandler()
+    test_logger.addHandler(handler)
+
+    with pytest.raises(TriggeringConfigurationError):
+        EORunner(clean=True).extract_from_payload_and_init_conf_logging(
+            {
+                "general_configuration": {
+                    "triggering__use_basic_logging": True,
+                    "triggering__load_default_logging": True,
+                },
+            },
+        )
+
+    assert not EOConfiguration().has_value("test__clean_runner_marker")
+    assert handler not in test_logger.handlers
+    EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
+def test_non_clean_runner_keeps_configuration_and_logging():
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+    EOConfiguration().load_dict({"test__non_clean_runner_marker": "kept"})
+    test_logger = logging.getLogger("eopf.test.non_clean_runner")
+    handler = logging.NullHandler()
+    test_logger.addHandler(handler)
+
+    with pytest.raises(TriggeringConfigurationError):
+        EORunner(clean=False).extract_from_payload_and_init_conf_logging(
+            {
+                "general_configuration": {
+                    "triggering__use_basic_logging": True,
+                    "triggering__load_default_logging": True,
+                },
+            },
+        )
+
+    assert EOConfiguration().get("test__non_clean_runner_marker") == "kept"
+    assert handler in test_logger.handlers
+
+    test_logger.removeHandler(handler)
+    EOConfiguration().clear_loaded_configurations()
+    reset_logging()
 
 
 @pytest.mark.unit

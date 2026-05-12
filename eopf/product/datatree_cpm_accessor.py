@@ -19,6 +19,7 @@ Extension for supporting CPM operation on xarray datatree
 
 """
 
+import logging
 from pathlib import Path
 from types import MappingProxyType
 from typing import (
@@ -52,7 +53,6 @@ from eopf.common.yaml_codecs import BloscSpec
 # For HTML repr
 from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
-from eopf.logging import EOLogging
 from eopf.product.product_convention_provider import get_product_convention
 from eopf.store.zarr_writer import EODataTreeZarrWriter
 
@@ -60,6 +60,9 @@ from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 if TYPE_CHECKING:
     from eopf.product.datatree_validation import AnomalyDescriptor, ValidationMode
+
+
+logger = logging.getLogger(__name__)
 
 
 @xr.register_datatree_accessor("cpm")
@@ -115,7 +118,6 @@ class CPMProductAccessor:
     def __init__(self, tree: DataTree):
         self.tree = tree
         self._short_names: Mapping[str, str] = MappingProxyType({})
-        self._logger = EOLogging().get_logger("eopf.datatree.extension")
 
     # ======================================================================
     # standard python overrides
@@ -590,7 +592,7 @@ class CPMProductAccessor:
                 try:
                     xda.data.visualize(str(outfile))
                 except Exception:
-                    self._logger.warning(f"Can't export dask graph for {xda.name}")
+                    logger.warning(f"Can't export dask graph for {xda.name}")
 
     # ======================================================================
     # PATH RESOLUTION

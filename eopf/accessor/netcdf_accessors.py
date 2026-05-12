@@ -19,6 +19,7 @@ NetCDF EOAccessor implementation
 
 """
 
+import logging
 from typing import Any, Dict, Optional, Union
 
 import numpy as np
@@ -38,7 +39,8 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
 )
 from eopf.formatting import EOFormatterFactory
-from eopf.logging.log import EOLogging
+
+logger = logging.getLogger(__name__)
 
 
 def _open_netcdf_dataset(
@@ -72,7 +74,6 @@ class EONetCDFAccessor(EOReadOnlyAccessor):
 
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
         self._chunk_sizes: Optional[ChunkType] = None
         self._engine: str | None = kwargs.get("engine")
         self._decode_cf: bool = kwargs.get("decode_cf", False)
@@ -104,7 +105,7 @@ class EONetCDFAccessor(EOReadOnlyAccessor):
 
         try:
             ds = _open_netcdf_dataset(
-                local_path.path,
+                local_path.fs_path,
                 engine=self._engine,
                 group=group_path,
                 chunks=self._chunk_sizes,
@@ -127,7 +128,7 @@ class EONetCDFAccessor(EOReadOnlyAccessor):
             return ds.coords[var_name]
 
         ds.close()
-        raise KeyError(f"{key} not found in {self.url.path}")
+        raise KeyError(f"{key} not found in {self.url.fs_path}")
 
     def close(self) -> None:
         if self.status != AccessorStatus.OPEN:
@@ -166,7 +167,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
 
         local_path = self.url.get()
         self._ds = _open_netcdf_dataset(
-            local_path.path,
+            local_path.fs_path,
             engine=self._engine,
             chunks=self._chunk_sizes,
             decode_cf=self._decode_cf,
@@ -180,7 +181,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
             raise AccessorNotOpenError("Accessor must be open before calls")
 
         if key not in self._ds.sizes:
-            raise KeyError(f"{key} not found in {self.url.path}")
+            raise KeyError(f"{key} not found in {self.url.fs_path}")
 
         return DataArray(
             name=key,
@@ -246,7 +247,6 @@ class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
         # by the current accessor
         self._attrs_mapping: Optional[Dict[str, Any]] = None
         self.nc_attrs: Dict[str, Any] = {}
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if not self.status == AccessorStatus.OPEN:
@@ -347,7 +347,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
         ds = None
         try:
             with _open_netcdf_dataset(
-                local_path.path,
+                local_path.fs_path,
                 engine=self._engine,
                 decode_cf=self._decode_cf,
                 mask_and_scale=self._mask_and_scale,
@@ -356,7 +356,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
                 ds = decode_dataset_attrs(ds)
 
                 if var_name not in ds.variables:
-                    self.LOGGER.debug(f"Cannot find {var_name} in {file_path}")
+                    logger.debug(f"Cannot find {var_name} in {file_path}")
                     return None
 
                 value = scalarize_dataarray_value(ds[var_name])
@@ -404,8 +404,6 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         # by the current accessor
         self._attrs_mapping: Optional[Dict[str, Any]] = None
         self.nc_attrs: Dict[str, Any] = {}
-
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def get_data(self, key: str, **kwargs: Any) -> Union[DataArray, Dataset]:
         if self.status != AccessorStatus.OPEN:
@@ -459,7 +457,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         local_path = self.url.get()
 
         with _open_netcdf_dataset(
-            local_path.path,
+            local_path.fs_path,
             engine=self._engine,
             decode_cf=self._decode_cf,
             mask_and_scale=self._mask_and_scale,
@@ -500,7 +498,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
             if do_format:
                 return formatter.format(var)  # type: ignore[union-attr]
 
-            self.LOGGER.debug(f"Cannot find {var} in {local_path}")
+            logger.debug(f"Cannot find {var} in {local_path}")
             return None
         except Exception as err:
             raise AccessorError(f"Cannot retrieve {attr_expr} due to: {err}") from err

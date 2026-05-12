@@ -19,8 +19,10 @@ yaml codec setup for special constructor handling
 from dataclasses import dataclass
 from typing import Any, Mapping
 
+from aiohttp import BasicAuth
 import yaml
 
+from eopf.common.env_utils import resolve_env_vars
 from eopf.common.type_utils import BloscCnameLiteral, get_blosc_codec
 from eopf.common.types import ZarrFormat
 from eopf.common.xarray_utils import (
@@ -70,8 +72,19 @@ def compressor_repr(dumper: Any, obj: BloscSpec) -> Any:
     return dumper.represent_mapping("!ZarrCompressor", mapping)
 
 
+def basic_auth_cstr(loader: Any, node: Any) -> BasicAuth:
+    data = loader.construct_mapping(node, deep=True)
+    login = resolve_env_vars(data.get("login", data.get("username", "")))
+    password = resolve_env_vars(data.get("password", data.get("token", "")))
+    encoding = resolve_env_vars(data.get("encoding", "latin1"))
+    return BasicAuth(login=login, password=password, encoding=encoding)
+
+
 def register_yaml_codecs() -> None:
     yaml.SafeLoader.add_constructor("!ZarrCompressor", compressor_cstr)
+    yaml.SafeLoader.add_constructor("!BasicAuth", basic_auth_cstr)
+    yaml.SafeLoader.add_constructor("!AioHttpBasicAuth", basic_auth_cstr)
+    yaml.SafeLoader.add_constructor("!aiohttp.BasicAuth", basic_auth_cstr)
     yaml.SafeDumper.add_representer(BloscSpec, compressor_repr)
 
 

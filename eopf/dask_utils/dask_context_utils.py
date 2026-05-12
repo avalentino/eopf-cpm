@@ -26,7 +26,6 @@ from typing import Any, Callable
 from eopf.config.config import EOConfiguration
 from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_context_manager import DaskContext
-from eopf.logging.log import EOLogging
 
 EOConfiguration().register_requested_parameter(
     "dask_context__cluster_type",
@@ -172,7 +171,7 @@ def remote_dask_cluster_decorator(config: dict[Any, Any]) -> Any:
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
     """
-    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
 
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)

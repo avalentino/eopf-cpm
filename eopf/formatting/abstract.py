@@ -19,13 +19,16 @@ Abstract definition for the formatting module
 
 """
 
+import logging
 from abc import ABC, abstractmethod
 from typing import Any, List, Optional, Self, Union
 
 import lxml.etree
 
 from eopf.common import xml_utils
-from eopf.logging import EOLogging
+
+
+logger = logging.getLogger(__name__)
 
 
 class EOAbstractFormatter(ABC):
@@ -33,7 +36,6 @@ class EOAbstractFormatter(ABC):
 
     def __init__(self, inner_formatter: Optional[Self] = None) -> None:
         self._inner_formatter = inner_formatter
-        self._logger = EOLogging().get_logger("eopf.formatting")
 
     @property
     @abstractmethod
@@ -109,7 +111,7 @@ class EOAbstractListValuesFormatter(EOAbstractTextFormatter):
         """format xpath results list, not only the first element"""
         if text:
             return self.format(text)
-        self._logger.debug("unexpected empty xpath result in EOAbstractListValuesFormatter")
+        logger.debug("unexpected empty xpath result in EOAbstractListValuesFormatter")
         return None
 
 
@@ -125,7 +127,7 @@ class EOAbstractXMLFormatter(EOAbstractFormatter):
         """format xpath results list, not only the first element"""
         if xpath_results:
             return self.format(xpath_results)
-        self._logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
+        logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
         return None
 
 
@@ -141,5 +143,5 @@ class EOAbstractGenericXMLFormatter(EOAbstractFormatter):
         """format xpath results list, not only the first element"""
         if xpath_results:
             return self.format(xpath_results)
-        self._logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
+        logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
         return None

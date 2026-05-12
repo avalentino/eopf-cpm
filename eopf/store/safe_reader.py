@@ -20,6 +20,7 @@ EOSafeStore implementation
 """
 
 import copy
+import logging
 import os
 from collections.abc import MutableMapping
 from pathlib import Path
@@ -62,7 +63,6 @@ from eopf.exceptions.errors import (
     StoreReadFailure,
 )
 from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
-from eopf.logging.log import EOLogging
 from eopf.product.product_convention_provider import get_product_convention
 from eopf.product.product_stac_convention import StacProductConvention
 from eopf.product.utils.dtree_transformers_utils import (
@@ -90,6 +90,8 @@ from eopf.store.safe_reader_helpers import (
     get_init_function,
     load_external_accessors,
 )
+
+logger = logging.getLogger(__name__)
 
 TARGET_PATH_SEPARATOR = ":"
 EO_PATH_SEPARATOR = "/"
@@ -160,7 +162,6 @@ class EODataTreeSafeReader(EOReader):
 
         self._original_url: Optional[AnyPath] = None
         self._accessor_registry = EOAccessorRegistry()
-        self._logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping: Optional[dict[str, Any]] = None
         self._attrs_map: dict[str, dict[str, Any]] = {}
         self._data_map: dict[str, Any] = {}
@@ -301,7 +302,7 @@ class EODataTreeSafeReader(EOReader):
             try:
                 self.__reset()
             except Exception as cleanup_err:
-                self._logger.warning(f"Cleanup failed during open_datatree: {cleanup_err}")
+                logger.warning(f"Cleanup failed during open_datatree: {cleanup_err}")
 
     def _assert_stac_product_convention(self) -> type[StacProductConvention]:
 
@@ -345,7 +346,7 @@ class EODataTreeSafeReader(EOReader):
         """Create the root object and populate it from the mapping."""
         init_eop_kwargs = init_eop_kwargs or {}
         processing_version, product_type, _ = self._resolve_type_version()
-        self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
+        logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
 
         root = self._initialize_root(
             init_eop_kwargs,
@@ -385,7 +386,7 @@ class EODataTreeSafeReader(EOReader):
         stac_product_convention = self._assert_stac_product_convention()
         stac_product_convention.populate_assets_with_shortnames(root, root.cpm.short_names)
         self._attach_version_info(root, product_type, processing_version, mapping_version)
-        self._logger.info(root.attrs)
+        logger.info(root.attrs)
         return root
 
     def _attach_version_info(
@@ -398,7 +399,7 @@ class EODataTreeSafeReader(EOReader):
         """Attach product and CPM versioning metadata to the root object."""
         version_entry = get_version_info(product_type, processing_version)
         if version_entry is None:
-            self._logger.warning(
+            logger.warning(
                 f"No version info found for product type {product_type} and version {processing_version}",
             )
             return
@@ -409,7 +410,7 @@ class EODataTreeSafeReader(EOReader):
                 f"processing_version={processing_version} while a mapping ({mapping_version}) was used",
             )
         if version_entry.mapping_version != mapping_version:
-            self._logger.warning(
+            logger.warning(
                 f"Selected {mapping_version} does not match documented {version_entry.mapping_version} "
                 f"or product type {product_type} and version {processing_version}",
             )
@@ -491,7 +492,7 @@ class EODataTreeSafeReader(EOReader):
 
         # S02 products are known not to be able to run from S3 filesystem
         s02_pattern = r".*S2[A-D]_MSI.*"
-        if match(s02_pattern, self.url.path):
+        if match(s02_pattern, self.url.fs_path):
             # not all accessors are able to read from s3 storage, i.e., s02 rasterio
             # thus we download the product in a local tmp
             if not self.url.islocal():
@@ -567,7 +568,7 @@ class EODataTreeSafeReader(EOReader):
             # pytest patches logging for better test output and stricter argument handling
             # -> doesn't accept second parameter as message
             if len(coords_dict) == 0:
-                self._logger.debug(
+                logger.debug(
                     f"DataArray with attrs:{eov.attrs}; has no coordinate assigned."
                     f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                 )
@@ -669,7 +670,7 @@ class EODataTreeSafeReader(EOReader):
 
         # coordinates are assigned to eov based on dimensions
         # hence, if no dimension is assigned the coord is not used
-        self._logger.warning(
+        logger.warning(
             f"{eo_obj_description['source_path']} is missing dimensions."
             f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
         )
@@ -733,7 +734,7 @@ class EODataTreeSafeReader(EOReader):
                 if accessor.status is AccessorStatus.OPEN:
                     accessor.close()
             except Exception as err:
-                self._logger.warning(f"Failed to close accessor {accessor}: {err}")
+                logger.warning(f"Failed to close accessor {accessor}: {err}")
                 raise
         self._accessors_cache = {}
         self._accessors_data_cache = {}
@@ -875,7 +876,7 @@ class EODataTreeSafeReader(EOReader):
         """
         # determine the accessor to be used
         accessor_class = self._accessor_registry.get_accessor_class(
-            file_path=product_file_path.path,
+            file_path=product_file_path.fs_path,
             accessor_id=accessor_id,
         )
         # init the accessor
@@ -975,13 +976,13 @@ class EODataTreeSafeReader(EOReader):
             return DataArray(attrs=self._get_attrs_tag_item(key))
 
         if key.endswith("/"):
-            self._logger.warning(
+            logger.warning(
                 f"EOSafeStore does not support EOGroup get.{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
             )
             return NONE_Array
 
         if key not in self._data_map:
-            self._logger.warning(
+            logger.warning(
                 f"{key} does not exist. {EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
             )
             return NONE_Array
@@ -1008,7 +1009,7 @@ class EODataTreeSafeReader(EOReader):
 
         if isinstance(eo_obj, DataArray):
             if len(eo_obj.dims) == 0:
-                self._logger.debug(
+                logger.debug(
                     f"DataArray with description:{eo_obj_description}; is missing dimensions",
                 )
                 return eo_obj
@@ -1220,7 +1221,7 @@ class EODataTreeSafeReader(EOReader):
         root_obj = self._get_data("attrs:/:/")
 
         if self._eo_init_function is not None:
-            self._logger.info(f"Applying init function from {self._eo_init_function}")
+            logger.info(f"Applying init function from {self._eo_init_function}")
             dtree = self._eo_init_function.init(
                 url=self.url,
                 name=name,
@@ -1249,7 +1250,7 @@ class EODataTreeSafeReader(EOReader):
             raise StoreLoadFailure("root object is None !!!!")
         if self._eo_finalize_function is None:
             return root
-        self._logger.info(
+        logger.info(
             f"Applying finalizing  function from {self._eo_finalize_function}",
         )
         return self._eo_finalize_function.finalize(
@@ -1280,5 +1281,5 @@ class EODataTreeSafeReader(EOReader):
                 stac_id = eo_object.cpm.product_id()
                 eo_object.attrs["stac_discovery"]["id"] = stac_id
             except InvalidProductError as e:
-                self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
+                logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
         return eo_object

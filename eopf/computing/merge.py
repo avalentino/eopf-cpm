@@ -21,6 +21,7 @@ For example S2 L1C tiles
 
 """
 
+import logging
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypedDict
@@ -29,7 +30,6 @@ import numpy as np
 import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
-from eopf import EOLogging
 from eopf.computing.merge_attributes import fun_combine_attrs, recompute_attributes
 from eopf.exceptions.errors import MergingError
 
@@ -227,7 +227,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
     DataTree
         Combined data structure of all tiles.
     """
-    logger = EOLogging().get_logger("eopf.computing.merge")
+    logger = logging.getLogger("eopf.computing.merge")
     logger.info(f"Searching for products in {input_dir}")
     logger.info(f"Allow missing tiles: {allow_missing_tiles}")
     paths = list(map(str, Path(input_dir).absolute().iterdir()))

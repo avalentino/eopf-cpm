@@ -17,6 +17,7 @@ from unittest import mock
 
 import pytest
 
+from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import ConfigFileType, EOConfiguration
 from eopf.exceptions import MissingConfigurationParameterError
@@ -69,6 +70,26 @@ def test_load(clean_conf, FOLDER_WITH_CONFIGS, INI_CONF_FILE):
         print(config.param_list_available)
         assert config.eopf__configuration_folder == "ini_parsed_value"
         EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_default_configuration_is_not_loaded_implicitly(clean_conf):
+    config = EOConfiguration()
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) not in config._param_file_list
+    assert not config.has_value("general__description")
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_load_default_file_is_explicit(clean_conf):
+    config = EOConfiguration()
+
+    config.load_default_file()
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) in config._param_file_list
+    assert config.general__description == "An example configuration file with complex structures."
 
 
 @pytest.mark.unit

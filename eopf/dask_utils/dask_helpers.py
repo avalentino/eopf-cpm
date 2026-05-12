@@ -21,6 +21,8 @@ Dask computation tools
 
 from __future__ import annotations
 
+import logging
+
 import gc
 import time
 from asyncio import CancelledError
@@ -30,7 +32,6 @@ from eopf.common.type_utils import module_available
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
-from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
     from distributed import Client, Future
@@ -94,7 +95,7 @@ def compute(
     If a client is available, it uses client.compute.
     Otherwise, it falls back to dask.compute and provides Future-like objects.
     """
-    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
     items = collection if isinstance(collection, (list, tuple)) else [collection]
     client = get_distributed_client()
 
@@ -173,7 +174,7 @@ def _wait_and_get_results_dask(
     -------
     None as results is filled
     """
-    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils.wait_and_get")
+    logger = logging.getLogger("eopf.daskconfig.dask_utils.wait_and_get")
     has_failure = False
 
     # Process real Dask Futures as they complete
@@ -243,7 +244,7 @@ def scatter(data: Any, **kwargs: Any) -> Any:
     -------
 
     """
-    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
     client = get_distributed_client()
 
     if client is not None:
@@ -286,7 +287,7 @@ def is_distributed() -> bool:
     Returns True only if a distributed client is available and un running status
 
     """
-    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
     client = get_distributed_client()
 
     if client is not None and client.status == "running":
@@ -316,7 +317,7 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
 
 
     """
-    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
     if is_distributed():
         client = get_distributed_client()
         if client is not None:

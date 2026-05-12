@@ -77,6 +77,7 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
 
   .. jupyter-execute::
 
+      import logging
       import os
       import os.path as osp
 
@@ -94,7 +95,6 @@ These DataArrays are 2-dimensional Dask arrays that will be used inside your fut
       from eopf.computing import ADF, EOProcessingUnit,MappingDataType,MappingAuxiliary
       from eopf.product.datatree_validation import ValidationMode
       from eopf import EOConfiguration
-      from eopf.logging import EOLogging
 
       # import cpm xarray extensions
       import eopf.product.datatree_cpm_accessor
@@ -162,7 +162,7 @@ One can implement a very simple processor with the following structure:
        end
 
        cfg["EOConfiguration"]
-       log["EOLogging"]
+       log["logging"]
        out["Output DataTree"]
 
        in --> run
@@ -189,6 +189,8 @@ corresponding to the sum of two input DataArrays.
        name="shouldbehere", description="Mandatory parameter for MyNewProcessor "
      )
 
+     logger = logging.getLogger("proto_s3_olci")
+
      # Structure of the processor
      class MyNewProcessor(EOProcessingUnit):
 
@@ -198,9 +200,7 @@ corresponding to the sum of two input DataArrays.
         PROCESSOR_MODEL = False
 
         def __init__(self,identifier: Any = ""):
-            # Get a logger from your logging configuration
             super().__init__(identifier)
-            self._log = EOLogging().get_logger(name="proto_s3_olci")
 
         def run(
             self,
@@ -210,7 +210,7 @@ corresponding to the sum of two input DataArrays.
             **kwargs: Any,
         ) -> MappingDataType:
             # Implement the content of your processor
-            self._log.info("Starting your new processor")
+            logger.info("Starting your new processor")
             # Get the configuration value
             should_be_here = EOConfiguration()["shouldbehere"]
             pass
@@ -390,12 +390,12 @@ Create the processing units
 
   .. jupyter-execute::
 
+      logger = logging.getLogger("proto_s3_olci")
+
       # Implementation of the processor
       class MyNewProcessor(EOProcessingUnit):
           def __init__(self,identifier: Any = ""):
-            # Get a logger from your logging configuration
             super().__init__(identifier)
-            self._log = EOLogging().get_logger(name="proto_s3_olci")
 
 
           def run(

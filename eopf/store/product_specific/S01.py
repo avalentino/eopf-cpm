@@ -3,6 +3,7 @@
 import copy
 import datetime
 import glob
+import logging
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple
 
@@ -14,11 +15,10 @@ from defusedxml.ElementTree import fromstring, tostring
 from pydantic import alias_generators
 from xarray import DataArray, Dataset, DataTree
 
-from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOLocalTemporaryFolder
-from eopf.store.mapping_manager import EOPreprocess, EOPFMappingManager
+from eopf.store.mapping_manager import EOPFMappingManager, EOPreprocess
 from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize
 
 # mypy: disable-error-code="union-attr"
@@ -428,7 +428,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     ) -> DataTree:
         if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
             raise ValueError("Only container kind allowed")
-        annotations_metadata = parse_annotations(url.path)
+        annotations_metadata = parse_annotations(url.fs_path)
 
         # procesing history should only be available at the product level
         processing_history = eop.attrs.pop("processing_history", dict())
@@ -554,7 +554,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
     ) -> DataTree:
         if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
             raise ValueError("Only container kind allowed")
-        annotations_metadata = parse_annotations(url.path)
+        annotations_metadata = parse_annotations(url.fs_path)
 
         # procesing history should only be available at the product level
         processing_history = eop.attrs.pop("processing_history", dict())
@@ -700,7 +700,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         -------
 
         """
-        logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
+        logger = logging.getLogger("eopf.s01.safe_finalizer")
         container_data = {}
         for product_name, product in container.children.items():
             # split into bursts
@@ -896,14 +896,14 @@ class S01SL0_SafePreprocess(EOPreprocess):
         -------
         None
         """
-        logger = EOLogging().get_logger("eopf.s01.l0.preprocessing")
-        logger.info(f"Pre-processing START of S01 L0 product {url.path}")
+        logger = logging.getLogger("eopf.s01.l0.preprocessing")
+        logger.info(f"Pre-processing START of S01 L0 product {url.fs_path}")
 
         # make sure we have the product locally
         if not url.islocal():
             # download the product locally if stored remote
             self._tmp_download_dir = url.get(recursive=True)
-            logger.info(f"Downloaded {url.path} to {self._tmp_download_dir.path}")
+            logger.info(f"Downloaded {url.fs_path} to {self._tmp_download_dir.fs_path}")
         else:
             self._tmp_download_dir = url
 
@@ -912,20 +912,20 @@ class S01SL0_SafePreprocess(EOPreprocess):
         manifest_paths: List[AnyPath] = []
         self._tmp_dir = EOLocalTemporaryFolder().get()
         subpath = self._tmp_dir / url.basename
-        logger.info(f"Creating local copy of {url.path} to {self._tmp_dir.path}")
+        logger.info(f"Creating local copy of {url.fs_path} to {self._tmp_dir.fs_path}")
         if subpath.exists():
             return subpath
 
         subpath.mkdir()
         for elem_path in self._tmp_download_dir.glob("**/*"):
             # iterate over all downloaded products
-            if elem_path.path.endswith("manifest.safe"):
+            if elem_path.fs_path.endswith("manifest.safe"):
                 # manifest will not be moved directly
                 # they will be merged
                 manifest_paths.append(elem_path)
             else:
                 # not manifest elements will be moved
-                elem_path._fs.copy(elem_path.path, subpath.path, recursive=True)
+                elem_path._fs.copy(elem_path.fs_path, subpath.fs_path, recursive=True)
 
         logger.info("Manifest merging")
         # run the manifest merge
@@ -946,5 +946,5 @@ class S01SL0_SafePreprocess(EOPreprocess):
             merged_manifest.write(manifest_fobj)
 
         # return the new working directory
-        logger.info(f"Pre-processing END of S01 L0 product {url.path}")
+        logger.info(f"Pre-processing END of S01 L0 product {url.fs_path}")
         return subpath

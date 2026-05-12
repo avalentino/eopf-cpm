@@ -44,7 +44,8 @@ Here are some examples of parameters found in a configuration file:
 - Technical parameters (specific to the product or processor)
 
 eopf-cpm provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml`` that is
-automatically loaded. This is what the file looks like::
+available to load explicitly. Use :py:meth:`~eopf.config.config.EOConfiguration.load_default_file`
+to load it. This is what the file looks like::
 
     # Example TOML Configuration File
 
@@ -79,8 +80,9 @@ One can find here a few rules on how to write input parameters in a new configur
 Set an additional configuration parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-On top of the default configuration file ``eopf.toml`` which is always loaded in eopf-cpm, one can choose to add
-chosen configuration parameters. There are several ways to do it:
+On top of any default configuration file loaded with
+``EOConfiguration().load_default_file()``, one can choose to add chosen
+configuration parameters. There are several ways to do it:
 
 #. **Use an additional configuration file**
 
@@ -242,11 +244,16 @@ Once the :py:class:`~eopf.config.config.EOConfiguration` singleton is imported a
 Indexing configuration parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Once the configuration is registered, one can load a parameter (for example ``logging_level``) from the configuration singleton with :
+Once the configuration is registered, one can load a parameter (for example ``logging__level``) from the configuration singleton with :
 
 .. jupyter-execute::
 
    EOConfiguration().logging__level
+
+Configuration values are not necessarily applied by the component that owns the
+same domain. For example, ``logging__level`` is no longer enforced globally by
+the logging module; it is only used by triggering when
+``triggering__use_basic_logging`` is enabled.
 
 
 Requesting a non-existing parameter triggers a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError`.

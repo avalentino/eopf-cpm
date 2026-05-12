@@ -16,6 +16,7 @@
 import os
 import shutil
 import uuid
+import logging
 from contextlib import nullcontext
 from functools import cache
 from importlib.util import find_spec
@@ -28,7 +29,7 @@ import yaml
 from xarray import DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
-from eopf.logging.log import EOLogging
+from eopf.logging import configure_logging_from_directory, reset_logging
 from eopf.product.conveniences import init_datatree
 from tests.conftest import PARENT_DATA_PATH
 from tests.test_utils import glob_fixture
@@ -580,7 +581,14 @@ def TRIGGER_YAML_S3_FILE_FILLED(
         S2_MSIL2A_unit,
         trigger_filename,
     )
-    data["io"]["input_products"][0]["path"] = f"{s3_test_data[0]}://{s3_test_data[1]}/olci_zarr_test.zarr"
+    data["io"]["input_products"][0]["path"] = f"{s3_test_data[0]}://{s3_test_data[1]}"
+    data["io"]["input_products"][0].update(
+        {
+            "type": "regex",
+            "regex": "olci_zarr_test.zarr",
+            "multiplicity": "exactly_one",
+        },
+    )
     data["io"]["input_products"][0]["reader_params"] = {
         "storage_options": s3_config_real,
     }
@@ -646,6 +654,8 @@ def setup_log_and_conf_unit(
     conf["foo2"] = "truc"
     conf["foonodefaults"] = "machin"
     conf["foo1"] = "truc"
+    # EOConfiguration does not load the installed default file implicitly.
+    # Unit tests use the embedded test configuration explicitly.
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
     conf["logging__folder"] = FOLDER_WITH_LOGGING_CONFIGS
     conf["logging__level"] = "DEBUG"
@@ -664,10 +674,9 @@ def setup_log_and_conf_unit(
         True,
         description="Number of dask future computed simultaneously in dask_utils",
     )
-    eo_logging = EOLogging()
-    eo_logging.reset()
-    eo_logging.enable_default_conf()
-    eo_logging.get_logger("eopf")
+    reset_logging()
+    configure_logging_from_directory(FOLDER_WITH_LOGGING_CONFIGS, mandatory=True)
+    logging.getLogger("eopf")
 
     print(f"Available conf : {conf.param_list_available}")
 
@@ -675,7 +684,7 @@ def setup_log_and_conf_unit(
 
     conf.clear_loaded_configurations()
 
-    eo_logging.reset()
+    reset_logging()
     print("Finished log and conf setup")
 
 

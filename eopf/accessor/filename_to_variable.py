@@ -113,13 +113,13 @@ class PathToAttrAccessor(EOReadOnlyAccessor):
 
         path_obj = paths_found[0]
 
-        if "GRANULE" in path_obj.path:
+        if "GRANULE" in path_obj.fs_path:
             # sentinel 2 granule folder
             group_name = "granule"
-        elif "DATASTRIP" in path_obj.path:
+        elif "DATASTRIP" in path_obj.fs_path:
             # sentinel 2 datastrip folder
             group_name = "datastrip"
-        elif "measurement" in path_obj.path:
+        elif "measurement" in path_obj.fs_path:
             # sentinel 1 level 2 measurement dataset
             group_name = "dataset"
         else:

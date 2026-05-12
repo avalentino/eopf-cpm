@@ -18,6 +18,7 @@ xarray_zarr_reader.py
 
 """
 
+import logging
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -28,7 +29,6 @@ from xarray import DataTree
 from eopf.common.file_utils import storage_options_to_obstore_config
 from eopf.common.type_utils import zarr_v3
 from eopf.common.xarray_utils import get_xarray_zarr_read_kwargs
-from eopf.logging.log import EOLogging
 from eopf.store.abstract import EOReader
 from eopf.store.reader_registry import EOReaderRegistry
 
@@ -49,7 +49,7 @@ class EODataTreeZarrReader(EOReader):
         use_obstore: bool = True,
         **kwargs: Any,
     ) -> DataTree:
-        logger = EOLogging().get_logger("eopf.store.zarr_reader")
+        logger = logging.getLogger("eopf.store.zarr_reader")
 
         used_read_kwargs: dict[str, Any] = get_xarray_zarr_read_kwargs(
             filename_or_obj=filename_or_obj,

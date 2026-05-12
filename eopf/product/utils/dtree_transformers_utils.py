@@ -19,6 +19,7 @@ transformers utility functions
 
 """
 
+import logging
 from copy import copy, deepcopy
 from re import match
 from typing import Any, Callable, Dict, Hashable, List, Mapping, Tuple, Union, cast
@@ -30,7 +31,6 @@ from lxml import etree
 from xarray import DataArray, Dataset
 from xarray.core.types import ErrorOptionsWithWarn
 
-from eopf import EOLogging
 from eopf.common.constants import (
     ADD_OFFSET,
     DTYPE,
@@ -66,7 +66,7 @@ long_time_units_to_iso_units = {
 
 
 def transformation_astype_datetime64(da_in: Union[DataArray | Dataset], parameter: str) -> Union[DataArray, Dataset]:
-    LOGGER = EOLogging().get_logger("eopf.product.utils")
+    LOGGER = logging.getLogger("eopf.product.utils")
 
     if not isinstance(da_in, DataArray):
         return da_in

@@ -66,7 +66,7 @@ One can find here a few rules on how to write input parameters in a new configur
 - ``-`` will be replaced by ``_`` (example: new parameter ``band-name`` will become ``band_name``)
 - ``.`` will be replaced by ``__`` (example: new parameter ``band.name`` will become ``band__name``)
 - Dictionaries (for configuration format allowing them) are flattened out and each key becomes a prefix
-  with a double ``_`` between levels, for example ``logging__level`` for {"logging" : {"level" = "DEBUG"} }
+  with a double ``_`` between levels, for example ``general__title`` for {"general" : {"title" = "My Application"} }
 
 .. note::
 
@@ -244,11 +244,11 @@ Once the :py:class:`~eopf.config.config.EOConfiguration` singleton is imported a
 Indexing configuration parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Once the configuration is registered, one can load a parameter (for example ``logging__level``) from the configuration singleton with :
+Once the configuration is registered, one can load a parameter (for example ``general__title``) from the configuration singleton with :
 
 .. jupyter-execute::
 
-   EOConfiguration().logging__level
+   EOConfiguration().general__title
 
 Configuration values are not necessarily applied by the component that owns the
 same domain. For example, ``logging__level`` is no longer enforced globally by
@@ -265,13 +265,13 @@ One can also call :
 
    # If throws=False -> returns the value or None
    # If throws=True -> returns the value or raise an exception
-   EOConfiguration().get("logging__level", throws=False) # returns the value or None
+   EOConfiguration().get("general__title", throws=False) # returns the value or None
 
 Additionally one can check if a parameter is available in the configuration with the following line :
 
 .. jupyter-execute::
 
-   EOConfiguration().has_value("logging__level")
+   EOConfiguration().has_value("general__title")
 
 
 Validating that all mandatory parameters have a value
@@ -308,7 +308,7 @@ and :
 
 .. jupyter-execute::
 
-   EOConfiguration().optional_list("logging__")
+   EOConfiguration().optional_list("general__")
 
 
 Exporting the list of requested parameters

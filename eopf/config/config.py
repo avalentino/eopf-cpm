@@ -60,10 +60,10 @@ class EOConfiguration(metaclass=Singleton):
     """Store and manage current configurations parameters
 
     Dict parameters coming from config files or dict are flattened and sublevel is separated with ``__``:
-     { logging : {level : "DEBUG" } will become logging__level = "DEBUG"
+     { general : {title : "My Application" } will become general__title = "My Application"
 
     To register a parameter :
-    EOConfiguration().register_requested_parameter("logging__level", default_value="DEBUG")
+    EOConfiguration().register_requested_parameter("general__title", default_value="My Application")
 
     To load a file:
     EOConfiguration().load_file("toto.toml")
@@ -72,10 +72,10 @@ class EOConfiguration(metaclass=Singleton):
     EOConfiguration().load_file("toto.toml")
 
     To check if a parameter has a value:
-    EOConfiguration().has_value("logging__level")
+    EOConfiguration().has_value("general__title")
 
     To get the value of a parameter and throw is not register_requested_parameter:
-    EOConfiguration().get("logging__level",throws=True)
+    EOConfiguration().get("general__title",throws=True)
 
     To reset all the configurations:
      conf.clear_loaded_configurations()

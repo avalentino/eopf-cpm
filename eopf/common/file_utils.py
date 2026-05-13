@@ -858,6 +858,61 @@ class AnyPath:
             # Keep as-is for zip, s3, etc.
             return path.replace("\\", "/")  # normalize slashes for cross-platform
 
+    def _find_regex_base(self) -> PurePath:
+        """
+        Return the filesystem path used as the base for ``find`` regex matching.
+        """
+        if self.islocal() and not self.is_archive_candidate():
+            return Path(self.fs_path).resolve()
+        return Path(self.fs_path)
+
+    def _find_regex_patterns(self, regex: str | None) -> list[re.Pattern[str]]:
+        """
+        Compile the optional user regex into patterns matched against normalized filesystem paths.
+        """
+        if not isinstance(regex, str):
+            return []
+
+        regexes = [regex]
+        if regex.startswith(".*/"):
+            regexes.append(f"(?:.*/)?{regex[3:]}")
+        return [self._compile_find_regex(path_regex) for path_regex in regexes]
+
+    def _compile_find_regex(self, path_regex: str) -> re.Pattern[str]:
+        """
+        Compile a regex relative to the current path, with a Windows path fallback.
+        """
+        p = (PurePosixPath(self._find_regex_base()) / path_regex).as_posix()
+        try:
+            return re.compile(p)
+        except re.error:
+            # Windows regex path might fail to make the distinction between the OS separator and
+            # regex escape sequences.
+            p = (Path(self.fs_path) / path_regex).as_posix()
+            return re.compile(p)
+
+    @staticmethod
+    def _matches_any_regex(path: str, path_regexes: list[re.Pattern[str]]) -> bool:
+        """
+        Return whether ``path`` matches the compiled regex filter, or no filter was provided.
+        """
+        return not path_regexes or any(path_regex.fullmatch(path) for path_regex in path_regexes)
+
+    def _normalize_found_path(self, path: str) -> str:
+        """
+        Normalize a path returned by ``find`` into the active filesystem path model.
+        """
+        return self._path_model.normalize_s3_fs_path(self._normalize_path(path))
+
+    def _child_from_fs_path(self, fs_path: str) -> Self:
+        """
+        Build a child ``AnyPath`` from a normalized filesystem path.
+        """
+        item = self.copy()
+        item._set_path_model(fs_path=fs_path, url=self._fs_path_to_url(fs_path))
+        item._detect_sub_filesystems()
+        return item
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
         Find files under this path.
@@ -867,39 +922,13 @@ class AnyPath:
             under the current path.
         :return: List of matching paths.
         """
-        output = []
-        all_files = self.fs.find(self.fs_path)
-        path_regexes = []
-        if isinstance(regex, str):
-            if self.islocal() and not self.is_archive_candidate():
-                abs_path = Path(self.fs_path).resolve()
-            else:
-                abs_path = Path(self.fs_path)
-            regexes = [regex]
-            if regex.startswith(".*/"):
-                regexes.append(f"(?:.*/)?{regex[3:]}")
-            for path_regex in regexes:
-                p = (PurePosixPath(abs_path) / path_regex).as_posix()
-                try:
-                    path_regexes.append(re.compile(p))
-                except re.error:
-                    # Windows regex path might fail to make the distinction
-                    # between the OS separator and regex escape sequences
-                    p = (Path(self.fs_path) / path_regex).as_posix()
-                    path_regexes.append(re.compile(p))
-
-        for path in all_files:
-            normalized_path = self._path_model.normalize_s3_fs_path(self._normalize_path(path))
-            if path_regexes and not any(path_regex.fullmatch(normalized_path) for path_regex in path_regexes):
-                continue
-            item = self.copy()
-            item._set_path_model(fs_path=normalized_path, url=self._fs_path_to_url(normalized_path))
-            item._detect_sub_filesystems()
-            output.append(item)
-            # ~ return [AnyPath(item, parent=self) for item in all_files if path_regex.fullmatch(item)]
-
-        # ~ return [AnyPath(item, parent=self) for item in all_files]
-        return output
+        path_regexes = self._find_regex_patterns(regex)
+        found_paths = (self._normalize_found_path(path) for path in self.fs.find(self.fs_path))
+        return [
+            self._child_from_fs_path(path)
+            for path in found_paths
+            if self._matches_any_regex(path, path_regexes)
+        ]
 
     def glob(self, pattern: str) -> list[Self]:
         """

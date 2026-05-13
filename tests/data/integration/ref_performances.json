@@ -1,8 +1,8 @@
 {
     "S03SLSRBT": {
-        "zarr_size": 441512802,
-        "nb_files": 4119,
-        "conversion_time": 303.3034996986389
+        "zarr_size": 526910597,
+        "nb_files": 2922,
+        "conversion_time": 49.829625606536865
     },
     "S03DORDOP": {
         "zarr_size": 389038,
@@ -30,9 +30,9 @@
         "conversion_time": 6
     },
     "S03OLCRAC": {
-        "zarr_size": 932740,
-        "nb_files": 70,
-        "conversion_time": 1.3605155944824219
+        "zarr_size": 1195866,
+        "nb_files": 36,
+        "conversion_time": 0.244492769241333
     },
     "S03OLCSPC": {
         "zarr_size": 4082226,
@@ -65,9 +65,9 @@
         "conversion_time": 32.700019121170044
     },
     "S03SLSFRP": {
-        "zarr_size": 76867096,
-        "nb_files": 611,
-        "conversion_time": 11.715589761734009
+        "zarr_size": 98936181,
+        "nb_files": 431,
+        "conversion_time": 3.2909226417541504
     },
     "S03SRAL0C": {
         "zarr_size": 2600000,
@@ -100,9 +100,9 @@
         "conversion_time": 1.2243378162384033
     },
     "S03SYNVGT": {
-        "zarr_size": 2150942,
-        "nb_files": 166,
-        "conversion_time": 2.100116491317749
+        "zarr_size": 2669218,
+        "nb_files": 78,
+        "conversion_time": 0.8017640113830566
     },
     "S03SYNVGK": {
         "zarr_size": 3789679,
@@ -125,9 +125,9 @@
         "conversion_time": 56
     },
     "S03SYNAOD": {
-        "zarr_size": 1946368,
-        "nb_files": 173,
-        "conversion_time": 3.4394030570983887
+        "zarr_size": 2489928,
+        "nb_files": 113,
+        "conversion_time": 0.5670700073242188
     },
     "S03ALTL0_": {
         "zarr_size": 489000000,
@@ -165,9 +165,9 @@
         "conversion_time": 0.6940207481384277
     },
     "S03OLCLFR": {
-        "zarr_size": 25738895,
-        "nb_files": 247,
-        "conversion_time": 3.85011887550354
+        "zarr_size": 37918579,
+        "nb_files": 191,
+        "conversion_time": 0.8793120384216309
     },
     "S03SLSLST": {
         "zarr_size": 78201819,

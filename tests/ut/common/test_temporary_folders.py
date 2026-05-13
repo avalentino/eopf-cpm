@@ -71,13 +71,14 @@ def test_local_temp_dir_error_cases(OUTPUT_DIR):
 @pytest.mark.unit
 @pytest.mark.real_s3
 def test_s3_temp_dir(OUTPUT_DIR, TEST_DATA_SECRET, s3_output_test_data):
+
     EOConfiguration()["temporary__folder"] = f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/test_s3_temp_dir"
 
     EOConfiguration()["temporary__folder_s3_secret"] = "test_data"
     # test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
     # with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
     #    json.dump(test_data_secret, f)
-    # EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    # CredentialStore(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
     temp_dir = EOTemporaryFolder().get().copy()
     assert temp_dir.exists()
     new_file = temp_dir / "testfile.txt"
@@ -102,7 +103,7 @@ def test_s3_temp_dir_cleanup_bis(OUTPUT_DIR, TEST_DATA_SECRET, s3_output_test_da
     # test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
     # with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
     #    json.dump(test_data_secret, f)
-    # EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    # CredentialStore(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
     temp_dir = EOTemporaryFolder().get()
     assert temp_dir.exists()
     new_file = temp_dir / "testfile.txt"

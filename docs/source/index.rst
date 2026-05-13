@@ -44,6 +44,7 @@ Table of contents
    Dask in eopf-cpm <dask/index>
    Quality Control Processor <qualitycontrol/index>
    How to configure eopf-cpm <configuration>
+   How to configure eopf-cpm secrets <secrets>
    Available Configuration Parameters <conf-params>
    How to configure logging with eopf-cpm <logging>
    Product Structure and Format Definition <PSFD/index>

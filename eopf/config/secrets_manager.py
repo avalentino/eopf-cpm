@@ -1,0 +1,174 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+secret_manager.py
+
+Secret manager
+
+
+"""
+
+from eopf import EOLogging
+from eopf.common.types import Singleton
+from typing import Any, Optional, Protocol, runtime_checkable
+from eopf.exceptions.errors import InvalidConfigurationError
+
+
+@runtime_checkable
+class SecretsProvider(Protocol):
+    """Protocol implemented by objects that expose named secrets."""
+
+    def secrets(
+        self,
+        secret_name: Optional[str] = None,
+    ) -> Optional[dict[str, Any]]:
+        """
+        Return the requested secret mapping.
+
+        Parameters
+        ----------
+        secret_name : Optional name of the secret to retrieve. If omitted,
+            providers may return all available secrets.
+
+        Returns
+        -------
+        Secret mapping, all available provider secrets, or None when the named
+        secret is not provided by this provider.
+        """
+        ...
+
+    def resolve_secret_name(self, path: str) -> Optional[str]:
+        """
+        Return the secret name bound to a path.
+
+        Parameters
+        ----------
+        path : Path or URI to match against provider bindings.
+
+        Returns
+        -------
+        Secret name to use for the path, or None when no binding matches.
+        """
+        ...
+
+
+class SecretsManager(metaclass=Singleton):
+    """
+    Centralised secret store aggregating multiple SecretsProvider instances.
+
+    The SecretsManager maintains an ordered list of secret providers and
+    queries them sequentially to resolve secrets or retrieve secret mappings.
+    """
+
+    providers: list[SecretsProvider] = []
+
+    def __init__(self) -> None:
+        """
+        Initialise the credential store singleton.
+
+
+        """
+        self._logger = EOLogging().get_logger("eopf.credential_store")
+        self.providers = []
+
+    def add_provider(self, provider: SecretsProvider) -> None:
+        """
+        Register a new credential provider.
+
+        Providers are queried in the order they are added.
+
+        Args:
+            provider: SecretsProvider instance to add.
+        """
+        if provider is not None and isinstance(provider, SecretsProvider):
+            self.providers.append(provider)
+
+    def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
+        """
+        Retrieve secrets from the first provider able to resolve them.
+
+        Iterates over registered providers and returns the first non-empty
+        secrets mapping returned.
+
+        Args:
+            secret_name: Optional name of the secret to load. If None,
+                provider-defined default behaviour is used.
+
+        Returns:
+            A dictionary containing resolved secrets.
+
+        Raises:
+            InvalidConfigurationError: If no provider is able to resolve
+            the requested secret.
+        """
+
+        if self.providers is None:
+            return {}
+        secrets: dict[str, Any] | None = None
+        first_provider = None
+        for provider in self.providers:
+            provider_secrets = provider.secrets(secret_name)
+            if secrets is None and provider_secrets is not None:
+                secrets = provider_secrets
+                first_provider = provider
+            if secrets is not None and provider_secrets is not None:
+                self._logger.warning(
+                    f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
+                )
+
+        if secrets is not None:
+            return secrets
+        raise InvalidConfigurationError(f"Error loading secret file {secret_name}")
+
+    def resolve_secret_name(self, path: str) -> Optional[str]:
+        """
+        Resolve a secret name from a path.
+
+        Providers are queried sequentially, and the first non-None value
+        returned is used.
+
+        Args:
+            path: Secret path or key to resolve.
+
+        Returns:
+            The resolved secret name, or None if no provider can resolve it.
+        """
+        # No provider registered
+        if not self.providers:
+            return None
+        first_provider = None
+        secret_name = None
+        for provider in self.providers:
+            resolved_secret_name = provider.resolve_secret_name(path)
+            if secret_name is None and resolved_secret_name is not None:
+                secret_name = resolved_secret_name
+                first_provider = provider
+            if secret_name is not None and resolved_secret_name is not None:
+                self._logger.warning(
+                    f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
+                )
+        if secret_name is not None:
+            return secret_name
+        return None
+
+    @classmethod
+    def reset(cls) -> None:
+        """
+        Will completely reset the manager provider singleton instance, all declared providers will be deleted and all
+        Returns
+        -------
+
+        """
+        cls.clear()

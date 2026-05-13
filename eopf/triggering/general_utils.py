@@ -23,7 +23,7 @@ from typing import Any, Optional
 
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import format_s3_cloud_config
-from eopf.config.config import EOConfiguration
+from eopf.config.secrets_manager import SecretsManager
 
 
 def resolve_storage_options(store_params: dict[str, Any]) -> dict[str, Any]:
@@ -31,7 +31,7 @@ def resolve_storage_options(store_params: dict[str, Any]) -> dict[str, Any]:
     s3_alias = store_params.pop("s3_secret_alias", None)
     storage_options: Optional[dict[str, Any]] = store_params.pop("storage_options", None)
     if s3_alias is not None:
-        store_params["storage_options"] = format_s3_cloud_config(EOConfiguration().secrets(s3_alias))
+        store_params["storage_options"] = format_s3_cloud_config(SecretsManager().secrets(s3_alias))
     elif storage_options is not None:
         store_params["storage_options"] = format_s3_cloud_config(resolve_env_vars(storage_options))
 

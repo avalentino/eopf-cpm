@@ -38,11 +38,6 @@ def TOML_CONF_FILE(FOLDER_WITH_CONFIGS):
 
 
 @pytest.fixture
-def SECRET_CONF_FILE(FOLDER_WITH_CONFIGS):
-    return os.path.join(FOLDER_WITH_CONFIGS, "secrets.json")
-
-
-@pytest.fixture
 def CONFIGURATION_FOLDER(OUTPUT_DIR):
     os.makedirs(os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER"), exist_ok=True)
     any = AnyPath(os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER", "eopf.toml"))
@@ -124,26 +119,6 @@ def test_load_environ_scans_once_until_refresh(clean_conf):
         config.refresh_environ()
         assert config.scan_once == "second"
         EOConfiguration().clear_loaded_configurations()
-
-
-@pytest.mark.unit
-@pytest.mark.no_autouse_fixture
-def test_load_secrets(clean_conf, SECRET_CONF_FILE):
-    config = EOConfiguration()
-    os.environ["SECRET_PASS"] = "<SECRET>"
-    config.load_secret_file(SECRET_CONF_FILE)
-    print(config.secrets())
-    assert config.secrets("common") == {
-        "key": "key",
-        "secret": "<SECRET>",
-        "client_kwargs": {
-            "endpoint_url": "<URL>",
-            "region_name": "<REGION>",
-        },
-        "s3_additional_kwargs": {"StorageClass": "EXPRESS_ONEZONE"},
-    }
-    assert config.resolve_secret("s3://common/somestuff") == "common"
-    assert config.resolve_secret("s3://somestuff") is None
 
 
 @pytest.mark.unit

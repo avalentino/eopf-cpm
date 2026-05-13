@@ -23,7 +23,7 @@ from typing import Any
 
 from eopf.common import xml_utils
 
-from .abstract import EOAbstractFormatter
+from eopf.formatting.abstract import EOAbstractFormatter
 
 
 class Text(EOAbstractFormatter):

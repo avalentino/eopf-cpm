@@ -28,7 +28,7 @@ from pytz import UTC
 
 from eopf.exceptions import FormattingError
 
-from .abstract import EOAbstractSingleValueFormatter
+from eopf.formatting.abstract import EOAbstractSingleValueFormatter
 
 
 class ToUNIXTimeSLSTRL1(EOAbstractSingleValueFormatter):

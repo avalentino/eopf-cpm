@@ -20,6 +20,7 @@ WML data formatters
 """
 
 import datetime
+import logging
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -49,6 +50,9 @@ from eopf.formatting.abstract import (
     EOAbstractXMLFormatter,
 )
 from eopf.product import history_utils
+
+
+logger = logging.getLogger(__name__)
 
 
 class ToDatetime(EOAbstractXMLFormatter):
@@ -81,8 +85,8 @@ class ToDatetime(EOAbstractXMLFormatter):
                     return date_utils.stac_iso8601(
                         date_utils.middle_date(date_utils.force_utc_iso8601(start), date_utils.force_utc_iso8601(stop)),
                     )
-                self._logger.warning("datetime: empty text, can not compute middle time")
-        self._logger.warning("datetime: tag not found, can not compute middle time")
+                logger.warning("datetime: empty text, can not compute middle time")
+        logger.warning("datetime: tag not found, can not compute middle time")
         return None
 
 
@@ -271,7 +275,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 return str(children[0])
             return None
         except Exception as err:
-            self._logger.error(f"Can not extract xml element from path: {path} due to: {err}")
+            logger.error(f"Can not extract xml element from path: {path} due to: {err}")
 
     def _get_product_output_level(self, node: lxml.etree._Element) -> str:
         product_output_level = PROCESSING_HISTORY_UNKNOWN_MARKER
@@ -384,7 +388,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                     _ = datetime.datetime.strptime(time, PROCESSING_HISTORY_TIME_FORMAT)
                 except Exception as err:
                     # replace the time with a default time
-                    self._logger.warning(f"{err}: {time} is not in standard format {PROCESSING_HISTORY_TIME_FORMAT}")
+                    logger.warning(f"{err}: {time} is not in standard format {PROCESSING_HISTORY_TIME_FORMAT}")
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
                 else:
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = time
@@ -400,7 +404,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             output_level = self._determine_output_level(node, node_data)
 
         except Exception as err:
-            self._logger.error(f"Can not extract processing history node data due to: {err}")
+            logger.error(f"Can not extract processing history node data due to: {err}")
 
         return node_data, output_level
 
@@ -527,7 +531,7 @@ class ToProcessingSoftware(EOAbstractXMLFormatter):
             dict_attrib = xpath_input[0].attrib
             return {str(dict_attrib["name"]): str(dict_attrib["version"])}
         except Exception as e:
-            self._logger.debug(f"{self.name}: {e}")
+            logger.debug(f"{self.name}: {e}")
             return {"": ""}
 
 
@@ -543,7 +547,7 @@ class ToSciDOI(EOAbstractListValuesFormatter):
             if xpath_input and len(xpath_input) == 1:
                 return xpath_input[0].replace("https://doi.org/", "")
         except Exception:
-            self._logger.warning("Can not retrieve sci:doi", exc_info=True)
+            logger.warning("Can not retrieve sci:doi", exc_info=True)
         return ""
 
 

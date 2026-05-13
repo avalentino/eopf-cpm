@@ -924,11 +924,7 @@ class AnyPath:
         """
         path_regexes = self._find_regex_patterns(regex)
         found_paths = (self._normalize_found_path(path) for path in self.fs.find(self.fs_path))
-        return [
-            self._child_from_fs_path(path)
-            for path in found_paths
-            if self._matches_any_regex(path, path_regexes)
-        ]
+        return [self._child_from_fs_path(path) for path in found_paths if self._matches_any_regex(path, path_regexes)]
 
     def glob(self, pattern: str) -> list[Self]:
         """

@@ -49,6 +49,8 @@ from eopf.logging import (
     set_dask_log_level,
     setup_basic_logging,
 )
+from eopf.config.secrets_manager import SecretsManager
+from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.triggering.interfaces import (
     EOBreakPointParserResult,
     EOExternalModuleImportParserResult,
@@ -340,7 +342,7 @@ class EORunner(ABC):
             # Clear process state so successive runs do not leak configuration or logging into each other.
             EOConfiguration().clear_loaded_configurations()
             reset_logging()
-
+            SecretsManager.clear()
         config, general_config, secret_files = self._load_eo_configuration(payload)
 
         logging_config: list[Path] = [
@@ -452,8 +454,10 @@ class EORunner(ABC):
         # secrets
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
+        secret_store = SecretsManager()
         for sec in secret_files:
-            EOConfiguration().load_secret_file(sec)
+            secret_provider = FileSecretStore(sec)
+            secret_store.add_provider(secret_provider)
         # load the general config
         EOConfiguration().load_dict(general_config)
         if EOConfiguration().get("triggering__load_default_configuration", True):

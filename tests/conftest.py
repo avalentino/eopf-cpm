@@ -17,13 +17,14 @@ import os
 from pathlib import Path
 from typing import Any
 
+from eopf.config.secrets_manager import SecretsManager
+from eopf.config.secret_providers.file_secret_store import FileSecretStore
 import fsspec
 import pytest
 
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.common.yaml_codecs import register_yaml_codecs
-from eopf.config.config import EOConfiguration
 
 # ----------------------------------#
 # --- pytest command line options --#
@@ -145,6 +146,22 @@ def s3_config_real() -> dict[str, Any]:
         },
     }
 
+@pytest.fixture(autouse=True)
+def reset_credential_store_s3():
+    try:
+        SecretsManager.clear()
+        yield
+    finally:
+        SecretsManager.clear()
+
+@pytest.fixture
+def obstore_s3_config_real() -> dict[str, Any]:
+    return {
+        "access_key_id": _get_env_or_fail("S3_KEY"),
+        "secret_access_key": _get_env_or_fail("S3_SECRET"),
+        "endpoint_url": _get_env_or_fail("S3_URL"),
+        "region": _get_env_or_fail("S3_REGION"),
+    }
 
 @pytest.fixture
 def obstore_s3_config_real() -> dict[str, Any]:
@@ -383,9 +400,8 @@ def TEST_DATA_SECRET(OUTPUT_DIR, s3_output_config_real):
     test_data_secret = {"test_data": s3_output_config_real}
     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
         json.dump(test_data_secret, f)
-    EOConfiguration().load_secret_file(
-        os.path.join(OUTPUT_DIR, "test_data_secret.json"),
-    )
+    secret_provider = FileSecretStore(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    SecretsManager().add_provider(secret_provider)
     return AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json"
 
 
@@ -394,9 +410,8 @@ def TEST_DATA_FAKE_SECRET(OUTPUT_DIR, s3_config_fake):
     test_data_secret = {"test_data": s3_config_fake}
     with (AnyPath.cast(OUTPUT_DIR) / "test_data_fake_secret.json").open("w") as f:
         json.dump(test_data_secret, f)
-    EOConfiguration().load_secret_file(
-        os.path.join(OUTPUT_DIR, "test_data_fake_secret.json"),
-    )
+    secret_provider = FileSecretStore(os.path.join(OUTPUT_DIR, "test_data_fake_secret.json"))
+    SecretsManager().add_provider(secret_provider)
     return AnyPath.cast(OUTPUT_DIR) / "test_data_fake_secret.json"
 
 

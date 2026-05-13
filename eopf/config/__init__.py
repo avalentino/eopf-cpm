@@ -17,6 +17,6 @@ config module
 
 """
 
-from .config import EOConfiguration
+from eopf.config.config import EOConfiguration
 
 __all__ = ["EOConfiguration"]

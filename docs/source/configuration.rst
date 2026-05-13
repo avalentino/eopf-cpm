@@ -187,55 +187,6 @@ For example, with the following lines in Python code, the requested parameter ``
    )
 
 
-Set the secret file
-~~~~~~~~~~~~~~~~~~~~
-
-When using a S3 bucket to store data (for instance data products), one can store and load the s3 bucket credentials in a
-specific file called a secret file. This file can then be loaded in EOConfiguration to be available throughout the execution.
-
-To do this, apply the following steps:
-
-- Create a secrets.json file and fill it with the credentials. Here is an example of an S3 bucket configuration for the ``common`` s3 alias:
-  paste the following in the .json file and edit it with the credentials to the S3 bucket, it supports environment variable substitution:
-
-  .. code-block:: json
-
-     {
-      "secret_bindings" :
-      {
-      "dpr-common" : "common"
-      },
-      "common": {
-          "key": "YOUR_S3_BUCKET_ACCESS_KEY",
-          "secret": "${YOUR_S3_BUCKET_SECRET_KEY}",
-          "endpoint_url": "URL",
-          "region_name": "REGION"
-      }
-     }
-
-  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (this alias name can be changed): this alias is then used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows
-  to chain the different components of a processor.
-
-The 'secret_bindings' section allows to automatically bind a bucket name/regex to a specific secret in the file in order not to always repeat it in triggering.
-It will be used by AnyPath when creating an S3 connection.
-
-
-- Load the secret file in the configuration :
-
-  .. jupyter-execute::
-
-     # Edit with the path of the secret file
-     EOConfiguration().load_secret_file(osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json"))
-
-  Secrets are now loaded in eopf-cpm configuration.
-
-- One can then retrieve the configuration parameters by calling it in Python code:
-
-  .. jupyter-execute::
-
-     EOConfiguration().secrets("common")
-
-
 Use the EOConfiguration
 ---------------------------------------
 

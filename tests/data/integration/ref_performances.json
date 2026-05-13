@@ -55,9 +55,9 @@
         "conversion_time": 32
     },
     "S03OLCEFR": {
-        "zarr_size": 1114332733,
-        "nb_files": 1687,
-        "conversion_time": 29.223883867263794
+        "zarr_size": 1347664985,
+        "nb_files": 1530,
+        "conversion_time": 6.125583171844482
     },
     "S03SLSL0_": {
         "zarr_size": 118000000,
@@ -106,18 +106,18 @@
     },
     "S03SYNVGK": {
         "zarr_size": 3789679,
-        "nb_files": 227,
-        "conversion_time": 3.864084243774414
+        "nb_files": 94,
+        "conversion_time": 1.0277454853057861
     },
     "S03SYNV01": {
-        "zarr_size": 81460200,
-        "nb_files": 346,
-        "conversion_time": 5.288911581039429
+        "zarr_size": 181726021,
+        "nb_files": 77,
+        "conversion_time": 1.4467875957489014
     },
     "S03SYNV10": {
-        "zarr_size": 199614923,
-        "nb_files": 328,
-        "conversion_time": 9.756932258605957
+        "zarr_size": 271733087,
+        "nb_files": 75,
+        "conversion_time": 1.9657762050628662
     },
     "S03SYNSDR": {
         "zarr_size": 647000000,
@@ -160,9 +160,9 @@
         "conversion_time": 5.359136343002319
     },
     "S03OLCLRR": {
-        "zarr_size": 29354836,
-        "nb_files": 178,
-        "conversion_time": 6.752787828445435
+        "zarr_size": 43353687,
+        "nb_files": 123,
+        "conversion_time": 0.6940207481384277
     },
     "S03OLCLFR": {
         "zarr_size": 25738895,
@@ -170,9 +170,9 @@
         "conversion_time": 3.85011887550354
     },
     "S03SLSLST": {
-        "zarr_size": 63974375,
-        "nb_files": 479,
-        "conversion_time": 7.408108949661255
+        "zarr_size": 78201819,
+        "nb_files": 334,
+        "conversion_time": 1.8614368438720703
     },
     "S02MSIL1C": {
         "zarr_size": 847049981,

@@ -40,8 +40,8 @@ from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.type_utils import module_available
 from eopf.common.yaml_codecs import register_yaml_codecs
-from eopf.config.credentials.manager import CredentialStore
-from eopf.config.credentials.providers.file_store import FileStore
+from eopf.config.secrets_manager import SecretsManager
+from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.triggering.interfaces import (
@@ -322,7 +322,7 @@ class EORunner(ABC):
         payload = resolve_env_vars(payload)
         # Clear loaded configuration not to pollute the env
         EOConfiguration().clear_loaded_configurations()
-        CredentialStore.clear()
+        SecretsManager.clear()
         config, general_config, secret_files = self._load_eo_configuration(payload)
 
         # basic config ?
@@ -393,9 +393,9 @@ class EORunner(ABC):
         # secrets
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
-        secret_store = CredentialStore()
+        secret_store = SecretsManager()
         for sec in secret_files:
-            secret_provider = FileStore(sec)
+            secret_provider = FileSecretStore(sec)
             secret_store.add_provider(secret_provider)
         # load the general config
         general_config = load_section(payload, GeneralConfigurationSection).general_configuration

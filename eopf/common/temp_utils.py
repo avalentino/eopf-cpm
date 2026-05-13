@@ -32,7 +32,7 @@ from typing import Any, Optional
 from eopf import EOConfiguration, EOLogging
 from eopf.common.file_utils import AnyPath, format_s3_cloud_config
 from eopf.common.types import Singleton
-from eopf.config.credentials.manager import CredentialStore
+from eopf.config.secrets_manager import SecretsManager
 
 EOConfiguration().register_requested_parameter(
     "temporary__folder",
@@ -192,7 +192,7 @@ class EOTemporaryFolder(metaclass=Singleton):
             else None
         )
         self._s3_storage = (
-            format_s3_cloud_config(CredentialStore().secrets(self._s3_secret)) if self._s3_secret is not None else {}
+            format_s3_cloud_config(SecretsManager().secrets(self._s3_secret)) if self._s3_secret is not None else {}
         )
         self._base_anypath = AnyPath.cast(EOConfiguration().temporary__folder, **self._s3_storage)
         if not self._base_anypath.isdir():

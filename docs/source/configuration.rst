@@ -22,8 +22,6 @@ Before starting, define the necessary imports and variables:
    import os
    import os.path as osp
    from eopf.config.config import EOConfiguration
-   from eopf.config.credentials.providers.file_store import FileStore
-   from eopf.config.credentials.providers.base import CredentialsProvider
 
    # Edit the following path
    PATH_TO_YOUR_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
@@ -185,67 +183,6 @@ For example, with the following lines in Python code, the requested parameter ``
        param_is_optional = False,
         description = "Band used for the radiometric correction"
    )
-
-
-Set the secret file
-~~~~~~~~~~~~~~~~~~~~
-
-When using a S3 bucket to store data (for instance data products), one can store and load the s3 bucket credentials in a
-specific file called a secret file. This file can then be loaded in EOConfiguration to be available throughout the execution.
-
-To do this, apply the following steps:
-
-- Create a secrets.json file and fill it with the credentials. Here is an example of an S3 bucket configuration for the ``common`` s3 alias:
-  paste the following in the .json file and edit it with the credentials to the S3 bucket, it supports environment variable substitution:
-
-  .. code-block:: json
-
-     {
-      "secret_bindings" :
-      {
-      "dpr-common" : "common"
-      },
-      "common": {
-          "key": "YOUR_S3_BUCKET_ACCESS_KEY",
-          "secret": "${YOUR_S3_BUCKET_SECRET_KEY}",
-          "endpoint_url": "URL",
-          "region_name": "REGION"
-      }
-     }
-
-  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (this alias name can be changed): this alias is then used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows
-  to chain the different components of a processor.
-
-The 'secret_bindings' section allows to automatically bind a bucket name/regex to a specific secret in the file in order not to always repeat it in triggering.
-It will be used by AnyPath when creating an S3 connection.
-
-
-- Load the secret file in the configuration :
-
-   .. jupyter-execute::
-
-     from pathlib import Path
-     import os.path as osp
-
-     from eopf.config.credentials.providers.file_store import FileStore
-     from eopf.config.credentials.manager import CredentialStore
-
-     secret_conf_path = Path(
-        osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json")
-     )
-
-     secret_provider = FileStore(secret_conf_path)
-
-     CredentialStore(secret_provider)
-
-  Secrets are now loaded in eopf-cpm configuration.
-
-- One can then retrieve the configuration parameters by calling it in Python code:
-
-  .. jupyter-execute::
-
-     CredentialStore().secrets("common")
-     CredentialStore().resolve_secret("s3://data")
 
 
 Use the EOConfiguration

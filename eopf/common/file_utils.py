@@ -64,13 +64,13 @@ def resolve_storage_options_from_eoconfiguration(
     storage_options: Mapping[str, Any] | None,
 ) -> dict[str, Any] | None:
     """
-    Resolve S3 credentials using CredentialStore if not explicitly provided.
+    Resolve S3 credentials using SecretsManager if not explicitly provided.
 
     Behaviour:
 
     - Only applies to s3:// URLs
     - If "key" already present in storage_options, nothing is modified
-    - If CredentialStore.resolve_secret(url) returns a secret name,
+    - If SecretsManager.resolve_secret_name(url) returns a secret name,
       its credentials are merged (without overriding user-provided keys)
 
     Returns
@@ -94,11 +94,11 @@ def resolve_storage_options_from_eoconfiguration(
     if opts is not None and "key" in opts:
         return opts
 
-    from eopf.config.credentials.manager import CredentialStore
+    from eopf.config.secrets_manager import SecretsManager
 
-    cfg = CredentialStore()
+    cfg = SecretsManager()
 
-    secret_name = cfg.resolve_secret(filename[len("s3://") :])
+    secret_name = cfg.resolve_secret_name(filename[len("s3://") :])
     if secret_name is None:
         return opts
 
@@ -217,10 +217,10 @@ class AnyPath:
         if protocol == "s3":
             if "key" not in self._fs_kwargs:
                 # Try to get credentials from bindings
-                from eopf.config.credentials.manager import CredentialStore
+                from eopf.config.secrets_manager import SecretsManager
 
-                if (new_secret := CredentialStore().resolve_secret(path)) is not None:
-                    credentials: dict[str, Any] = format_s3_cloud_config(CredentialStore().secrets(new_secret))
+                if (new_secret := SecretsManager().resolve_secret_name(path)) is not None:
+                    credentials: dict[str, Any] = format_s3_cloud_config(SecretsManager().secrets(new_secret))
                 else:
                     credentials = {}
                 # Merge credentials into kwargs

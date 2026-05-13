@@ -11,6 +11,7 @@ Table of contents
    Conversion migration guide <convert_migration>
    Product reading/writing migration guide <store_migration>
    Triggering migration guide <triggering_migration>
+   Secrets migration guide <secrets_migration>
    Zarr V3 migration guide <zarrv3_migration>
    QualityControl migration guide <qualitycontrol_migration>
    Validation migration guide <validation_migration>

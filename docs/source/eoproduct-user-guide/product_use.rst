@@ -303,12 +303,16 @@ registry, populate them explicitly:
 
 **Setting processing version and software list**
 
-The processing version and software list can be updated using semantic versioning:
+The processing version can be updated through the
+active product convention. With the default STAC convention, product
+processing versions use semantic versioning. Processing software
+provenance is STAC-specific and should be updated through
+``StacProductConvention`` when the product uses STAC discovery metadata:
 
 .. jupyter-execute::
 
     eop.cpm.processing_version = "1.0.0"
-    StacProductConvention.add_processing_software_entry(eop,"myprocessor","1.0.0")
+    StacProductConvention.add_processing_software_entry(eop,"myprocessor","IPF_002.71")
 
 
 You can also retrieve the official versions of PFSD/CPM to put in the software list:
@@ -321,7 +325,6 @@ You can also retrieve the official versions of PFSD/CPM to put in the software l
     version_entry
 
 Then add it to the product:
-
 
 .. jupyter-execute::
 

@@ -28,6 +28,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -413,6 +414,73 @@ def test_get_mapping_from_product_path_applies_normalization_rules(
     assert mapping["product_type"] == "TYPE_A_NORMALIZED"
     assert mapping["payload"]["token_value"] == "NEW_TOKEN"
     assert mapping["payload"]["nested"]["token_value"] == "NEW_TOKEN"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "noise_file_content, expected_source_path",
+    [
+        (
+            "<noiseVectorList><noiseVector><noiseLut>1 2</noiseLut></noiseVector></noiseVectorList>",
+            "annotation/calibration/noise-test.xml:noiseVectorList/noiseVector#noiseLut",
+        ),
+        (
+            "<noiseRangeVectorList><noiseRangeVector><noiseRangeLut>1 2</noiseRangeLut></noiseRangeVector></noiseRangeVectorList>",
+            "annotation/calibration/noise-test.xml:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
+        ),
+    ],
+)
+def test_get_mapping_s01_noise_range_normalization_rule(
+    tmp_path: Path,
+    noise_file_content: str,
+    expected_source_path: str,
+) -> None:
+    """S01 noise normalization must adapt mappings only when noiseRange tags are absent."""
+    mapping_file = tmp_path / "s01_noise_normalized.json"
+    product_dir = tmp_path / "S1A_EW_SLC__1SDV_TEST.SAFE"
+    noise_file = product_dir / "annotation" / "calibration" / "noise-test.xml"
+    noise_file.parent.mkdir(parents=True)
+    noise_file.write_text(noise_file_content, encoding="utf-8")
+    mapping_file.write_text(
+        json.dumps(
+            {
+                "recognition": {
+                    "filename_pattern": r"^S1._EW_SLC__1.*\.SAFE$",
+                },
+                "product_type": "S01SEWSLC_TEST",
+                "processing_version": "1.0.0",
+                "mapping_version": "1.0.0",
+                "normalization_rules": [
+                    {
+                        "if_pattern_missing": {
+                            "file_search": "annotation/calibration/noise*.xml",
+                            "text_pattern": "</?noiseRange",
+                        },
+                        "replace_in_mapping": [
+                            {
+                                "from": "noiseRange",
+                                "to": "noise",
+                            },
+                        ],
+                    },
+                ],
+                "payload": {
+                    "source_path": "annotation/calibration/noise-test.xml:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
+                },
+            },
+        ),
+        encoding="utf-8",
+    )
+    mf = EOPFMappingFactory(mapping_path=mapping_file)
+
+    mapping = mf.get_mapping(
+        product_path=product_dir,
+        product_type="S01SEWSLC_TEST",
+        processing_version="1.0.0",
+        mapping_version="1.0.0",
+    )
+
+    assert mapping["payload"]["source_path"] == expected_source_path
 
 
 @pytest.mark.unit

@@ -247,8 +247,8 @@ Pydantic models
 
 Pydantic model validation provides a way to validate constraints on products and containers.
 These models can then be exported/imported to/from json.
-The definition of models are in :py:class:`~eopf.product.datatree_product_validation.EOProductModel`
-and :py:class:`~eopf.product.datatree_container_validation.EOContainerModel`
+The definition of models are in :py:class:`~eopf.product.datatree_product_model.EOProductModel`
+and :py:class:`~eopf.product.datatree_container_model.EOContainerModel`
 
 Three modes are available for model validation:
 
@@ -268,6 +268,11 @@ Model lookup is now based on:
 - ``processing_version``
 
 inside the JSON file and selects the latest compatible model version for that pair.
+The accepted ``processing_version`` format and latest-version ordering are
+provided by the active ``ProductConvention``. With the default
+``StacProductConvention`` this is semantic versioning. ``model_version``
+continues to use semantic versioning because it versions the validation
+model itself.
 
 The recommended filename format is (even if it is not used in any cases):
 
@@ -307,7 +312,7 @@ or using the python function:
 
 .. jupyter-execute::
 
-    from eopf.product.datatree_product_validation import product_to_model
+    from eopf.product.datatree_product_model import product_to_model
 
     product_to_model(product)
 

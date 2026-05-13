@@ -49,6 +49,7 @@ from eopf.triggering.parsers import (
     WorkflowSectionRaw,
     build_dask_context,
     load_section,
+    validate_triggering_payload_structure,
 )
 from eopf.triggering.runner import ParsersResults
 
@@ -335,6 +336,56 @@ def run_runner_data(yaml_data):
     outputs_product.rm(recursive=True)
 
     return yaml_data
+
+
+@pytest.mark.unit
+def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
+    payload = {
+        "io": {
+            "input_products": [
+                {
+                    "id": "input",
+                    "path": "missing-input.zarr",
+                    "engine": "missing-reader",
+                },
+            ],
+            "output_products": [
+                {
+                    "id": "output",
+                    "path": "missing-output.zarr",
+                    "engine": "missing-writer",
+                },
+            ],
+        },
+        "config": ["/missing/config.yaml"],
+        "secret": ["/missing/secret.yaml"],
+        "dotenv": ["/missing/.env"],
+        "logging": ["/missing/logging.yaml"],
+        "dask_context": {"cluster_type": "local"},
+        "external_modules": [{"name": "missing_module"}],
+        "workflow": [
+            {
+                "name": "unit",
+                "module": "missing_module",
+                "processing_unit": "MissingProcessor",
+                "inputs": {"input": "input"},
+                "outputs": {"output": "output"},
+            },
+        ],
+    }
+    original_payload = dict(payload)
+
+    structure = validate_triggering_payload_structure(payload)
+
+    assert payload == original_payload
+    assert structure.io.io.input_products[0].engine == "missing-reader"
+    assert structure.workflow.workflow[0].module == "missing_module"
+
+
+@pytest.mark.unit
+def test_validate_triggering_payload_structure_rejects_missing_io():
+    with pytest.raises(Exception, match="io"):
+        validate_triggering_payload_structure({"workflow": []})
 
 
 @pytest.mark.unit

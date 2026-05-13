@@ -33,14 +33,17 @@ from xarray import DataArray, Dataset, DataTree
 
 from eopf.common.functions_utils import get_all_paths_in_dict, resolve_path_in_dict
 from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
-
-MANDATORY_TOP_ATTR_CATEGORY = ("stac_discovery", "other_metadata")
+from eopf.product.structure_convention_protocol import (
+    StacProductStructureConventionMixin,
+    ensure_product_structure_convention,
+)
 
 ################################
 #  Generic functions
 ################################
 
 ValidationAnomalyCategories = Literal["STRUCTURE", "METADATA", "MODEL"]
+MANDATORY_TOP_ATTR_CATEGORY = StacProductStructureConventionMixin.MANDATORY_TOP_ATTR_CATEGORY
 
 
 class ValidationMode(Flag):
@@ -285,11 +288,34 @@ def check_attributes_top_category(
     logger: Optional[Logger],
 ) -> None:
     """Validate mandatory top-level attribute categories."""
+    from eopf.product.product_convention_provider import get_product_convention
+
     # Check mandatory attribute categories exist in the EOProduct
-    if any(key not in product.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
+    product_convention = ensure_product_structure_convention(get_product_convention())
+    mandatory_attr_category = product_convention.get_mandatory_attr_category()
+    if mandatory_attr_category is None:
+        mandatory_attr_category_set = set()
+    else:
+        mandatory_attr_category_set = set(mandatory_attr_category)
+    if mandatory_attr_category is not None and any(key not in product.attrs for key in mandatory_attr_category):
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Missing top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY} found {list(product.attrs.keys())} in {product.name}:{product.path}",
+            f"Missing top-level attribute category from the mandatory list: {mandatory_attr_category} found {list(product.attrs.keys())} in {product.name}:{product.path}",
+            logger,
+        )
+    optional_attr_category = product_convention.get_optional_attr_category()
+    if optional_attr_category is None:
+        return
+    invalid_attr_category = [
+        attr_category
+        for attr_category in product.attrs
+        if attr_category not in mandatory_attr_category_set and attr_category not in optional_attr_category
+    ]
+    if invalid_attr_category:
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"Found invalid top-level attribute categories in {product.name}:{product.path}: {invalid_attr_category}. Allowed optionals are: {optional_attr_category}",
             logger,
         )

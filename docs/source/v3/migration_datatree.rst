@@ -178,6 +178,9 @@ Custom conventions that want to reuse CPM structural validation must
 also satisfy ``ProductStructureConventionProtocol``. This protocol
 provides the mandatory and optional group and variable-attribute lists
 consumed by ``check_eoproduct_validity`` and related structural checks.
+For each returned structural element, ``None`` disables that validation
+check, while an empty tuple keeps validation enabled with no required or
+allowed values.
 The default ``StacProductConvention`` gets these methods from
 ``DefaultProductStructureConventionMixin``.
 
@@ -339,6 +342,10 @@ Implementation detail:
    ``tree.attrs["stac_discovery"]["properties"]["processing:version"]``
 -  Optional, but strongly recommended for traceability
 -  The accessor forwards to the configured product convention
+-  Validation and latest-version ordering are defined by the configured
+   product convention. The default STAC convention expects semantic
+   versions, while custom conventions may accept mission-specific
+   formats.
 
 --------------
 
@@ -696,13 +703,6 @@ Recommended migration practice
 
 -  Call ``sort_processing_history()`` **before writing** or before
    producing an externally-visible output to ensure stable ordering.
-
---------------
-
-If you want, I can also add a small snippet showing **direct attrs
-mutation (discouraged)** vs **accessor mutation ( preferred)**, plus
-where in an ``EOProcessingUnit.run()`` it’s best to call
-``sort_processing_history()``.
 
 --------------
 

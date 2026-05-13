@@ -255,6 +255,48 @@ class WorkflowSectionRaw:
     workflow: list[WorkflowRaw] = field(default_factory=list)
 
 
+@dataclass
+class TriggeringPayloadStructure:
+    """Side-effect-free parsed structure of a triggering payload."""
+
+    breakpoints: BreakPointSectionRaw
+    config: ConfigFilesSection
+    dask_config: DaskConfigSectionRaw
+    dask_context: DaskContextSectionRaw
+    dotenv: DotEnvSection
+    external_modules: ExternalModulesSection
+    general_configuration: GeneralConfigurationSection
+    io: EOIOSectionRaw
+    logging: LoggingFilesSection
+    quality_control: QualityControlSection
+    secret: SecretSection
+    workflow: WorkflowSectionRaw
+
+
+def validate_triggering_payload_structure(payload: dict[str, Any]) -> TriggeringPayloadStructure:
+    """Validate triggering payload structure without applying runtime side effects.
+
+    This helper only deserializes payload sections into their raw dataclasses.
+    It does not resolve environment variables, load dotenv/config/secret files,
+    configure logging, activate breakpoints, import external modules, create
+    Dask contexts, inspect stores, or instantiate processing units.
+    """
+    return TriggeringPayloadStructure(
+        breakpoints=load_section(payload, BreakPointSectionRaw),
+        config=load_section(payload, ConfigFilesSection),
+        dask_config=load_section(payload, DaskConfigSectionRaw),
+        dask_context=load_section(payload, DaskContextSectionRaw),
+        dotenv=load_section(payload, DotEnvSection),
+        external_modules=load_section(payload, ExternalModulesSection),
+        general_configuration=load_section(payload, GeneralConfigurationSection),
+        io=load_section(payload, EOIOSectionRaw),
+        logging=load_section(payload, LoggingFilesSection),
+        quality_control=load_section(payload, QualityControlSection),
+        secret=load_section(payload, SecretSection),
+        workflow=load_section(payload, WorkflowSectionRaw),
+    )
+
+
 # -----------------------------------------------------------------------------
 # Builders
 # -----------------------------------------------------------------------------

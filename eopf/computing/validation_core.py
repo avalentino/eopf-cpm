@@ -35,8 +35,10 @@ from eopf.computing.validation_model import (
     ParameterSpec,
 )
 from eopf.exceptions.errors import EOComputingModelError
-from eopf.product.datatree_container_validation import EOContainerModel, validate_container_against_model
-from eopf.product.datatree_product_validation import EOProductModel, validate_product_against_model
+from eopf.product.datatree_container_model import EOContainerModel
+from eopf.product.datatree_container_validation import validate_container_against_model
+from eopf.product.datatree_product_model import EOProductModel
+from eopf.product.datatree_product_validation import validate_product_against_model
 from eopf.product.datatree_validation import AnomalyDescriptor
 
 

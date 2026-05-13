@@ -26,10 +26,11 @@ from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPF_CATEGORY_ATTR,
     EOPRODUCT_CATEGORY,
+    PROCESSING_HISTORY_ATTR,
     UNKNOWN_CATEGORY,
     ProductKind,
 )
-from eopf.common.functions_utils import validate_semver
+from eopf.common.functions_utils import semver_key, validate_semver
 from eopf.exceptions import InvalidProductError
 from eopf.product.conveniences import get_product_id_stac_based
 from eopf.product.datatree_container_validation import (
@@ -38,12 +39,12 @@ from eopf.product.datatree_container_validation import (
 )
 from eopf.product.datatree_product_validation import check_eoproduct_validity, validate_product_against_installed_model
 from eopf.product.datatree_stac_validation import check_stac_validity
-from eopf.product.datatree_validation import AnomalyDescriptor, ValidationMode
-from eopf.product.structure_convention_protocol import DefaultProductStructureConventionMixin
+from eopf.product.datatree_validation import AnomalyDescriptor, AttributeModel, ValidationMode
+from eopf.product.structure_convention_protocol import StacProductStructureConventionMixin
 from eopf.product.versioning import VersionEntry
 
 
-class StacProductConvention(DefaultProductStructureConventionMixin):
+class StacProductConvention(StacProductStructureConventionMixin):
     """STAC-backed implementation of the CPM product convention.
 
     Product metadata is stored under ``dtree.attrs["stac_discovery"]`` and
@@ -169,8 +170,31 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
     @staticmethod
     def set_processing_version(dtree: DataTree, v: str) -> None:
         """Validate and set the STAC ``processing:version`` property."""
-        validate_semver(v, "processing:version")
+        StacProductConvention.validate_processing_version(v, "processing:version")
         dtree.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = v
+
+    @staticmethod
+    def validate_processing_version(value: str, field_name: str = "processing_version") -> None:
+        """Validate product processing versions as semantic versions."""
+        validate_semver(value, field_name)
+
+    @staticmethod
+    def processing_version_key(value: str) -> Any:
+        """Return the ordering key used for product processing versions."""
+        return semver_key(value)
+
+    @staticmethod
+    def validate_software_version(value: str, field_name: str = "software_version") -> None:
+        """Validate processing software versions.
+
+        Processor software version strings are intentionally more permissive
+        than product processing versions because external processors do not
+        always publish semantic versions.
+        """
+        if not isinstance(value, str):
+            raise TypeError(f"{field_name} must be a string")
+        if not value.strip():
+            raise ValueError(f"{field_name} cannot be empty")
 
     @staticmethod
     def processing_software(dtree: DataTree) -> Optional[dict[str, str]]:
@@ -188,6 +212,7 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
         software_version: str,
     ) -> None:
         """Add or replace one STAC processing software entry."""
+        StacProductConvention.validate_software_version(software_version, f"processing:software/{software_name}")
         software = StacProductConvention._get_processing_software_dict(
             dtree,
             create=True,
@@ -275,6 +300,35 @@ class StacProductConvention(DefaultProductStructureConventionMixin):
             asset = assets.setdefault(short, {})
             asset["href"] = path
             asset["title"] = short
+
+    @staticmethod
+    def post_process_generated_model_attrs(attrs: dict[str, AttributeModel]) -> dict[str, AttributeModel]:
+        """Relax STAC metadata paths that vary between valid products."""
+        new_attrs = {
+            path: attribute
+            for path, attribute in attrs.items()
+            if "processing_history" not in path
+            if "stac_discovery/properties/processing:software" not in path
+        }
+        new_attrs["processing_history"] = AttributeModel(required=False, dont_look_under=True)
+        new_attrs["stac_discovery/properties/processing:software"] = AttributeModel(
+            required=False,
+            dont_look_under=True,
+        )
+        new_attrs["other_metadata/eopf_category"] = AttributeModel(value_regex="eocontainer|eoproduct")
+        return new_attrs
+
+    @staticmethod
+    def post_process_attrs_from_model(attrs: dict[str, Any]) -> dict[str, Any]:
+        """Normalize STAC metadata structures generated from model paths."""
+        if PROCESSING_HISTORY_ATTR in attrs and not isinstance(attrs[PROCESSING_HISTORY_ATTR], dict):
+            attrs[PROCESSING_HISTORY_ATTR] = {}
+        props = attrs.setdefault("stac_discovery", {}).setdefault("properties", {})
+        software = props.setdefault("processing:software", {})
+
+        if not isinstance(software, dict):
+            props["processing:software"] = {}
+        return attrs
 
     @overload
     @staticmethod

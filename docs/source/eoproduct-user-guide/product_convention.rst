@@ -61,6 +61,43 @@ The product identifier remains computed metadata:
    product_id = product.cpm.product_id()
    cal_product_id = product.cpm.product_id(mission_specific="CAL")
 
+Processing version validation
+-----------------------------
+
+The active ``ProductConvention`` also defines how product
+``processing_version`` values are validated and ordered. This matters in
+three places:
+
+- assigning ``tree.cpm.processing_version``
+- loading product/container validation models
+- selecting the latest compatible model for a product type
+
+With the default ``StacProductConvention``, product processing versions
+remain semantic versions such as ``"1.0.0"``. A custom convention may
+use another version pattern by implementing:
+
+- ``validate_processing_version(value, field_name="processing_version")``
+- ``processing_version_key(value)``
+
+``model_version`` remains a semantic version because it versions CPM
+model definitions themselves.
+
+Model generation hooks
+----------------------
+
+``product_to_model(...)``, ``container_to_model(...)``, and
+``model_to_product(...)`` are convention-aware. They use the active
+convention for product type and processing version, and they call
+optional convention hooks when a convention needs to adapt generated
+model attributes:
+
+- ``post_process_generated_model_attrs(attrs)``
+- ``post_process_attrs_from_model(attrs)``
+
+The default ``StacProductConvention`` uses these hooks for STAC-specific
+metadata such as ``processing:software``. Custom conventions may omit
+them; in that case model conversion does not inject STAC attributes.
+
 Add processing software metadata
 --------------------------------
 
@@ -83,6 +120,10 @@ The default storage location is:
 .. code-block:: python
 
    product.attrs["stac_discovery"]["properties"]["processing:software"]
+
+These software provenance helpers are not part of the base
+``ProductConvention`` protocol. Custom product formats may omit them or
+provide their own equivalent API.
 
 The same class also exposes helpers for STAC assets, for example
 ``set_asset(...)``, ``get_asset(...)``, and
@@ -121,6 +162,12 @@ If validation also reuses CPM structural checks such as
 mandatory and optional groups and variable attributes used by the
 structural validator. The default ``StacProductConvention`` inherits
 ``DefaultProductStructureConventionMixin`` for this purpose.
+
+For each structural element returned by the protocol, ``None`` disables
+that validation check. An empty tuple keeps the check enabled with an
+empty set, meaning no element is required or allowed for that category.
+This applies to mandatory/optional top-level attribute categories,
+top-level groups, and variable attributes.
 
 Example: GeoZarr-style convention
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -183,7 +230,21 @@ structural checks.
 
        @staticmethod
        def set_processing_version(dtree: DataTree, value: str) -> None:
+           GeoZarrProductConvention.validate_processing_version(value)
            dtree.attrs.setdefault("geozarr", {})["processing_version"] = value
+
+       @staticmethod
+       def validate_processing_version(
+           value: str,
+           field_name: str = "processing_version",
+       ) -> None:
+           if not isinstance(value, str) or not value.strip():
+               raise ValueError(f"{field_name} cannot be empty")
+
+       @staticmethod
+       def processing_version_key(value: str) -> object:
+           return value
+
 
        @staticmethod
        def is_valid_product(

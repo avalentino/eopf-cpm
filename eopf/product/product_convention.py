@@ -14,7 +14,7 @@
 # limitations under the License.
 """Protocol for product metadata conventions."""
 
-from typing import TYPE_CHECKING, Optional, Protocol
+from typing import TYPE_CHECKING, Any, Optional, Protocol
 
 from xarray import DataTree
 
@@ -96,6 +96,16 @@ class ProductConvention(Protocol):
     @staticmethod
     def set_processing_version(dtree: DataTree, v: str) -> None:
         """Set the processing version in the convention-specific metadata."""
+        ...
+
+    @staticmethod
+    def validate_processing_version(value: str, field_name: str = "processing_version") -> None:
+        """Validate a product processing version according to the convention."""
+        ...
+
+    @staticmethod
+    def processing_version_key(value: str) -> Any:
+        """Return a comparable key used to order processing versions."""
         ...
 
     # ======================================================================

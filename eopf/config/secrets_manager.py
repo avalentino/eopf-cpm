@@ -20,10 +20,13 @@ Secret manager
 
 """
 
-from eopf import EOLogging
-from eopf.common.types import Singleton
+import logging
 from typing import Any, Optional, Protocol, runtime_checkable
+
+from eopf.common.types import Singleton
 from eopf.exceptions.errors import InvalidConfigurationError
+
+logger = logging.getLogger(__name__)
 
 
 @runtime_checkable
@@ -80,7 +83,6 @@ class SecretsManager(metaclass=Singleton):
 
 
         """
-        self._logger = EOLogging().get_logger("eopf.credential_store")
         self.providers = []
 
     def add_provider(self, provider: SecretsProvider) -> None:
@@ -124,7 +126,7 @@ class SecretsManager(metaclass=Singleton):
                 secrets = provider_secrets
                 first_provider = provider
             if secrets is not None and provider_secrets is not None:
-                self._logger.warning(
+                logger.warning(
                     f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
                 )
 
@@ -156,7 +158,7 @@ class SecretsManager(metaclass=Singleton):
                 secret_name = resolved_secret_name
                 first_provider = provider
             if secret_name is not None and resolved_secret_name is not None:
-                self._logger.warning(
+                logger.warning(
                     f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
                 )
         if secret_name is not None:

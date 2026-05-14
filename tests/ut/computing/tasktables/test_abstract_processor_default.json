@@ -1,144 +1,64 @@
 {
-    "version": "06.17",
-    "processor_name": "S03OLCEFR",
-    "input_products": [
-        {
-            "mode": "always",
-            "mandatory": true,
-            "name": "l0",
-            "alternatives": [
-                {
-                    "order": "1",
-                    "stac_query": {
-                        "filter-lang": "cql2-json",
-                        "filter": {
-                            "op": "and",
-                            "args": [
-                                {
-                                    "op": "=",
-                                    "args": [
-                                        {
-                                            "property": "product_type"
-                                        },
-                                        "{local_variables.product_type}"
-                                    ]
-                                },
-                                {
-                                    "op": "t_intersects_offset",
-                                    "args": [
-                                        {
-                                            "property": "start_datetime"
-                                        },
-                                        {
-                                            "interval": [
-                                                "{global_variables.start_datetime}",
-                                                "{global_variables.end_datetime}"
-                                            ]
-                                        },
-                                        {
-                                            "start_offset": "{local_variables.dTa}"
-                                        },
-                                        {
-                                            "end_offset": "{local_variables.dTb}"
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        "sortby": [
-                            {
-                                "field": "start_datetime",
-                                "direction": "desc"
-                            }
-                        ],
-                        "limit": 3
-                    },
-                    "local_variables": {
-                        "product_type": "S3OLCL0_",
-                        "dTa": -1000,
-                        "dTb": 10800
-                    },
-                    "validation_rules": {
-                        "minimum_products": 1,
-                        "duplication": false
-                    }
-                }
-            ]
-        }
-    ],
-    "input_adfs": [
-        {
-            "mode": "always",
-            "mandatory": true,
-            "name": "ecmwf",
-            "alternatives": [
-                {
-                    "order": "1",
-                    "stac_query": {
-                        "filter-lang": "cql2-json",
-                        "filter": {
-                            "op": "and",
-                            "args": [
-                                {
-                                    "op": "=",
-                                    "args": [
-                                        {
-                                            "property": "product_type"
-                                        },
-                                        "{local_variables.product_type}"
-                                    ]
-                                },
-                                {
-                                    "op": "t_intersects_offset",
-                                    "args": [
-                                        {
-                                            "property": "start_datetime"
-                                        },
-                                        {
-                                            "interval": [
-                                                "{global_variables.start_datetime}",
-                                                "{global_variables.end_datetime}"
-                                            ]
-                                        },
-                                        {
-                                            "start_offset": "{local_variables.dTa}"
-                                        },
-                                        {
-                                            "end_offset": "{local_variables.dTb}"
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        "sortby": [
-                            {
-                                "field": "start_datetime",
-                                "direction": "desc"
-                            }
-                        ],
-                        "limit": 3
-                    },
-                    "local_variables": {
-                        "product_type": "ADF_ECMWA_",
-                        "dTa": 0,
-                        "dTb": 0
-                    },
-                    "validation_rules": {
-                        "minimum_products": 1,
-                        "duplication": false
-                    }
-                }
-            ]
-        }
-    ],
-    "global_variables": {
-        "start_datetime": "2024-09-27T00:00:00.000Z",
-        "end_datetime": "2024-09-27T12:00:00.000Z"
+    "$schema": "https://eopf.copernicus.eu/schemas/TaskTable.schema.json",
+    "tasktable": {
+        "name": "TestAbstractProcessor",
+        "version": "1.0",
+        "specification_version": "1",
+        "update_datetime": "2026-05-14T00:00:00Z"
     },
-    "output_products": [
+    "external_variables": [
+        "start_datetime",
+        "end_datetime"
+    ],
+    "units": [
         {
-            "name": "olcefr",
-            "product_type": "S03OLCEFR"
+            "name": "test_abstract_processor",
+            "module": "tests.computing.test_abstract",
+            "resources_min": {
+                "dask": {
+                    "worker_cpu": 1,
+                    "worker_ram": "1 GB",
+                    "worker_thread_count": 1,
+                    "worker_count": 1
+                },
+                "disk": {
+                    "size_per_worker": "1 GB"
+                }
+            },
+            "input_products": [
+                {
+                    "name": "in",
+                    "mode": "always",
+                    "mandatory": true
+                }
+            ],
+            "input_adfs": [],
+            "output_products": [
+                {
+                    "name": "out",
+                    "mode": "always",
+                    "mandatory": true,
+                    "final_product": true
+                }
+            ]
+        }
+    ],
+    "io": [],
+    "queries": [],
+    "pipelines": [
+        {
+            "name": "default",
+            "description": "CPM tasktable schema smoke fixture.",
+            "steps": [
+                {
+                    "unit_name": "test_abstract_processor",
+                    "step_id": 1,
+                    "input_products": {},
+                    "output_products": {
+                        "out": "pipeline_output"
+                    }
+                }
+            ]
         }
     ]
 }

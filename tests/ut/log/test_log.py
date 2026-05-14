@@ -18,77 +18,48 @@ from pathlib import Path
 
 import pytest
 
-from eopf.config.config import EOConfiguration
-from eopf.exceptions import LoggingConfigurationDirDoesNotExist
-from eopf.exceptions.warnings import NoLoggingConfigurationFile
-from eopf.logging import EOLogging
+from eopf.exceptions import LoggingConfigurationDirDoesNotExist, LoggingConfigurationFileTypeNotSupported
+from eopf.exceptions.warnings import LoggingLevelIsNoneStandard, NoLoggingConfigurationFile
+from eopf.logging import configure_logging_from_directory, configure_logging_from_file, reset_logging, setup_basic_logging
 from eopf.logging.log import obfuscate_passwords
 
 
 @pytest.mark.unit
-def test_correct_init():
-    """Test that the EOLogFactory is correctly instiated"""
-    test_factory = EOLogging()
-    assert isinstance(test_factory, EOLogging)
-
-
-@pytest.mark.unit
-def test_correct_return_conf():
-    """Test that the EOLogFactory returns a Logger object configured through a json file"""
-    test_factory = EOLogging()
-    test_log = test_factory.get_logger()
+def test_standard_logging_returns_logger():
+    """Test that the standard logging module returns a Logger object."""
+    test_log = logging.getLogger(__name__)
     assert isinstance(test_log, Logger)
 
 
 @pytest.mark.unit
 def test_non_existent_cfg_dir():
-    """Test that when setting the cfg dir with a non-existent dir it raises LoggingConfigurationDirDoesNotExist"""
-    initial_conf_path = EOLogging().get_default_cfg_dir()
-    test_factory = EOLogging()
+    """Test that configuring logging from a non-existent dir raises LoggingConfigurationDirDoesNotExist."""
     with pytest.raises(LoggingConfigurationDirDoesNotExist):
-        test_factory.set_default_cfg_dir("/tmp/does_not_exist")
-    # reset the path to avoid impacting other tests
-    test_factory.set_default_cfg_dir(initial_conf_path)
+        configure_logging_from_directory("/tmp/does_not_exist")
 
 
 @pytest.mark.unit
-def test_singletone():
-    """Test that the EOLogFactory is a singletone"""
-    test_factory_1 = EOLogging()
-    test_factory_2 = EOLogging()
-    assert test_factory_1 == test_factory_2
-
-
-@pytest.mark.unit
-def test_register_cfg_with_incorrect_file_path():
-    """Test that when setting the cfg dir with a non-existent file it raises LoggingConfigurationDirDoesNotExist"""
-    test_factory = EOLogging()
+def test_configure_logging_from_file_with_incorrect_file_path():
+    """Test that configuring logging from a non-existent file raises FileNotFoundError."""
     with pytest.raises(FileNotFoundError):
-        test_factory.register_cfg("default2", "")
+        configure_logging_from_file("")
 
 
 @pytest.mark.unit
-def test_register_cfg_with_incorrect_file_extension():
-    """Test that when setting the cfg dir with a non-existent dir it raises LoggingConfigurationDirDoesNotExist"""
-
-    test_factory = EOLogging()
-    test_file_path = Path(__file__).parent / "data" / "logging" / "log_conf.jso"
-    with pytest.raises(FileNotFoundError):
-        test_factory.register_cfg("invalid", cfg_path=test_file_path)
+def test_configure_logging_from_file_with_incorrect_file_extension(tmp_path: Path):
+    """Test that configuring logging from an unsupported file extension raises."""
+    test_file_path = tmp_path / "log_conf.jso"
+    test_file_path.write_text("{}", encoding="utf-8")
+    with pytest.raises(LoggingConfigurationFileTypeNotSupported):
+        configure_logging_from_file(test_file_path)
 
 
 @pytest.mark.unit
-def test_register_cfg_dir_with_no_log_configurations():
-    """Test that when setting the cfg dir with a non-existent dir it raises NoLoggingConfigurationFile"""
-
-    initial_conf_path = EOLogging().get_default_cfg_dir()
-    test_factory = EOLogging()
+def test_configure_logging_from_directory_with_no_log_configurations():
+    """Test that mandatory configuration from an empty dir raises NoLoggingConfigurationFile."""
     test_dir_path = Path(__file__).parent
     with pytest.raises(NoLoggingConfigurationFile):
-        test_factory.set_default_cfg_dir(test_dir_path)
-
-    # reset the path to avoid impacting other tests
-    test_factory.set_default_cfg_dir(initial_conf_path)
+        configure_logging_from_directory(test_dir_path, mandatory=True)
 
 
 @pytest.mark.parametrize(
@@ -103,10 +74,10 @@ def test_register_cfg_dir_with_no_log_configurations():
 )
 @pytest.mark.unit
 def test_override_log_cfg_level_with_standard_level_value(expected_log_level: int):
-    """Test the override log level functionaly of the get_logger"""
-
-    logger = EOLogging().get_logger(level=expected_log_level)
-    assert logger.getEffectiveLevel() == expected_log_level
+    """Test setup_basic_logging accepts standard level values."""
+    reset_logging()
+    setup_basic_logging(level=expected_log_level)
+    assert logging.getLogger().level == expected_log_level
 
 
 @pytest.mark.parametrize(
@@ -118,31 +89,41 @@ def test_override_log_cfg_level_with_standard_level_value(expected_log_level: in
 )
 @pytest.mark.unit
 def test_override_log_cfg_level_with_non_standard_level_value(log_level: str):
-    """Test the override log level functionaly of the get_logger"""
-    with pytest.raises(ValueError):
-        logger = EOLogging().get_logger(level=log_level)
-        assert logger.level == log_level
+    """Test setup_basic_logging rejects non-standard level values."""
+    with pytest.raises(LoggingLevelIsNoneStandard):
+        setup_basic_logging(level=log_level)
 
 
-@pytest.mark.parametrize(
-    "given_log_level",
-    [
-        None,
-    ],
-)
 @pytest.mark.unit
-def test_override_log_cfg_level_with_none(given_log_level: int):
+def test_get_logger_does_not_override_level_with_none():
     """Test the override log level functionaly of the get_logger"""
+    logger = logging.getLogger("eopf.test.log.none")
+    assert logger.level == logging.NOTSET
 
-    # test_override_log_cfg_level_with_standard_level_value modies the log level to CRITICAL
-    # hence, we expect that the log value will remain CRITICAL
-    if EOConfiguration().has_value("logging__level"):
-        expected_log_level: int = logging.getLevelName(EOConfiguration().logging__level.upper())
-    else:
-        expected_log_level = CRITICAL
 
-    logger = EOLogging().get_logger(level=given_log_level)
-    assert logger.level == expected_log_level
+@pytest.mark.unit
+def test_setup_basic_logging_accepts_standard_string_level():
+    reset_logging()
+    setup_basic_logging(level="INFO")
+    assert logging.getLogger().level == INFO
+
+
+@pytest.mark.unit
+def test_unit_logging_configures_eopf_dask_and_distributed_loggers(FOLDER_WITH_LOGGING_CONFIGS):
+    """Test the unit logging directory configures project and dask loggers with timestamps."""
+    reset_logging()
+    configure_logging_from_directory(FOLDER_WITH_LOGGING_CONFIGS, mandatory=True)
+
+    for logger_name in ("eopf", "dask", "distributed"):
+        logger = logging.getLogger(logger_name)
+        assert logger.level == DEBUG
+        assert not logger.disabled
+        assert logger.handlers
+        assert any("%(asctime)s" in handler.formatter._fmt for handler in logger.handlers)
+
+    assert logging.getLogger("dask").propagate
+    assert logging.getLogger("distributed").propagate
+    assert not logging.getLogger("distributed.worker").disabled
 
 
 @pytest.mark.unit

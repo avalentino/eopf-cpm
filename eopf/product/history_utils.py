@@ -1,5 +1,6 @@
 """Utilities for building and updating product processing history."""
 
+import logging
 from copy import deepcopy
 from datetime import datetime, timezone
 from re import match
@@ -38,7 +39,6 @@ from eopf.exceptions.errors import (
     ProcessingHistoryInvalidLevel,
 )
 from eopf.exceptions.warnings import ProcessingHistoryWarning
-from eopf.logging import EOLogging
 
 EOConfiguration().register_requested_parameter(
     "general__facility",
@@ -53,7 +53,7 @@ EOConfiguration().register_requested_parameter(
     description="Name of the Application",
 )
 
-_logger = EOLogging().get_logger("eopf.common.history_utils")
+_logger = logging.getLogger("eopf.common.history_utils")
 
 
 def init_history_entry(

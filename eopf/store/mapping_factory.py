@@ -19,6 +19,7 @@ mapping factory pattern for EOSafeStore conversion
 
 """
 
+import logging
 import os
 import re
 from copy import deepcopy
@@ -41,8 +42,10 @@ from eopf.exceptions.errors import (
     MappingRegistrationError,
     MissingArgumentError,
 )
-from eopf.logging import EOLogging
 from eopf.store.product_recognition import EOPFProductRecognitionFactory
+
+
+logger = logging.getLogger(__name__)
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
@@ -119,8 +122,6 @@ class EOPFMappingFactory:
 
 
         """
-
-        self._logger = EOLogging().get_logger("eopf.mapping_factory")
         self._mapping_set: set[MapDescription] = set()
         # Initialize the product recognition factory
         self._product_recognition_factory = EOPFProductRecognitionFactory()
@@ -132,6 +133,8 @@ class EOPFMappingFactory:
             path = Path(str(mapping_folder))
         elif mapping_path is None:
             raise FileNotFoundError("The mapping folder can not be None")
+        elif isinstance(mapping_path, AnyPath):
+            raise TypeError("mapping_path must be a local pathlib.Path or local path string, not AnyPath")
         else:
             # use mappings under a dir provided by user
             path = Path(mapping_path)
@@ -151,6 +154,8 @@ class EOPFMappingFactory:
         kwargs: Any
             kwargs relative to Path
         """
+        if isinstance(path, AnyPath):
+            raise TypeError("mapping registration path must be a local pathlib.Path or local path string, not AnyPath")
         path_used: Path = Path(path)
         if path_used.is_dir():
             self._register_dir(path_used)
@@ -292,7 +297,7 @@ class EOPFMappingFactory:
             raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
         try:
             map_description = self._build_map_description(map_path)
-            self._logger.debug(f"Registered mapping: {map_description}")
+            logger.debug(f"Registered mapping: {map_description}")
             self._mapping_set.add(map_description)
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
@@ -434,7 +439,7 @@ class EOPFMappingFactory:
             text_pattern = condition["text_pattern"]
             file_search = condition["file_search"]
             mapping_content = replace_text_in_json(mapping_content, src, dst)
-            self._logger.debug(
+            logger.debug(
                 f"Normalization applied: replacing '{src}' with '{dst}' "
                 f"because pattern {text_pattern!r} was not found in files "
                 f"matching {file_search!r}",
@@ -508,7 +513,7 @@ class EOPFMappingFactory:
                 ),
             )
 
-        self._logger.debug(
+        logger.debug(
             f"Found {selected_mapping.path} for product {normalized_product_path}"
             f" with processing_version={selected_mapping.processing_version}"
             f" and mapping_version={selected_mapping.mapping_version}",
@@ -624,7 +629,7 @@ class EOPFMappingFactory:
                 ),
             )
 
-        self._logger.debug(
+        logger.debug(
             f"Found {selected_mapping.path} for product {normalized_product_path}"
             f" with processing_version={selected_mapping.processing_version}"
             f" and mapping_version={selected_mapping.mapping_version}",

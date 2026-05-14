@@ -25,7 +25,6 @@ pytest.importorskip("distributed")
 def test_safe_read(S2_MSIL2A_unit):
     store = EODataTreeSafeReader().open_datatree(filename_or_obj=S2_MSIL2A_unit)
     product = store.load()
-    print(product)
     assert product is not None
     assert product.cpm.processing_version == "1.0.0"
     assert StacProductConvention.processing_software(product) is not None

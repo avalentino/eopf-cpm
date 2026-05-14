@@ -1,9 +1,26 @@
 {
     "version": 1,
+    "disable_existing_loggers": false,
+    "formatters": {
+        "console": {
+            "format": "%(asctime)s - %(name)s : [%(levelname)s] %(module)s : %(funcName)s :: %(message)s",
+            "datefmt": "%Y-%m-%d %H:%M:%S"
+        }
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "level": "DEBUG",
+            "formatter": "console"
+        }
+    },
     "loggers": {
         "eopf": {
             "level": "DEBUG",
-            "propagate": 1
+            "handlers": [
+                "console"
+            ],
+            "propagate": 0
         }
     }
 }

@@ -23,6 +23,7 @@ Accessors for all the binary data stuff with packet like format
 from __future__ import annotations
 
 import errno
+import logging
 import os
 from ast import literal_eval
 from pathlib import PurePath
@@ -46,10 +47,12 @@ from eopf.exceptions.errors import (
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractFormatter
 from eopf.formatting.basic_formatters import IsOptional
-from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
     from eopf.accessor.memmap_accessors_impl import MultipleFileMemMap
+
+
+logger = logging.getLogger(__name__)
 
 
 @EOAccessorRegistry.register_accessor("MemMap")
@@ -684,7 +687,6 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self.kwargs: Any = None
-        self._log = EOLogging().get_logger()
 
     def open(
         self,

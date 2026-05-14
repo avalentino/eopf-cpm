@@ -25,6 +25,7 @@ import posixpath
 import re
 import warnings
 from collections.abc import Hashable
+from dataclasses import dataclass
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
 from typing import (
@@ -43,6 +44,7 @@ from urllib.parse import unquote, urlparse, urlunparse
 import fsspec
 import s3fs
 import yaml
+from fsspec.core import split_protocol
 from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 from fsspec.utils import get_protocol
@@ -58,8 +60,159 @@ PROTOCOL_MARK = "://"
 
 PROTOCOL_SEP = "::"
 
+URL_PROTOCOLS = ("s3://", "file://", "http://", "https://")
 
-def resolve_storage_options_from_eoconfiguration(
+
+@dataclass(frozen=True)
+class PathModel:
+    """
+    Protocol-aware identity of an ``AnyPath``.
+
+    ``url`` is the user-facing location. ``fs_path`` is the location used by the active filesystem.
+    The conversion methods keep those two representations aligned without owning filesystem I/O.
+    """
+
+    url: str
+    fs_path: str
+    protocol: str
+
+    def replace(
+        self,
+        *,
+        url: str | None = None,
+        fs_path: str | None = None,
+        protocol: str | None = None,
+    ) -> "PathModel":
+        return type(self)(
+            url=self.url if url is None else url,
+            fs_path=self.fs_path if fs_path is None else fs_path,
+            protocol=self.protocol if protocol is None else protocol,
+        )
+
+    @staticmethod
+    def has_url_protocol(path: str) -> bool:
+        return path.startswith((PROTOCOL_MARK, *URL_PROTOCOLS))
+
+    @property
+    def url_protocol(self) -> str | None:
+        protocol, _ = split_protocol(self.url)
+        return protocol
+
+    @property
+    def is_local(self) -> bool:
+        """
+        Return whether the active protocol targets a local filesystem.
+        """
+        return self.protocol in {"file", "local"}
+
+    @staticmethod
+    def normalize_protocol(protocol: Any) -> str:
+        """
+        Return the canonical protocol name used by ``AnyPath``.
+        """
+        if isinstance(protocol, (list, tuple)):
+            if "local" in protocol:
+                return "local"
+            if "file" in protocol:
+                return "file"
+            return str(protocol[0])
+        return str(protocol)
+
+    @classmethod
+    def protocol_from_filesystem(cls, fs: Any) -> str:
+        """
+        Return the canonical protocol for an fsspec filesystem.
+        """
+        return cls.normalize_protocol(getattr(fs, "protocol", "file"))
+
+    def fs_path_to_url(self, path: str) -> str:
+        """
+        Convert a path returned by the active filesystem to a user-facing URL.
+        """
+        if self.has_url_protocol(path):
+            return path
+        if self.protocol == "s3":
+            return f"s3://{self.normalize_s3_fs_path(path)}"
+        if self.url_protocol in {"http", "https"}:
+            return self._http_fs_path_to_url(path)
+        if self.is_local:
+            return self._local_fs_path_to_url(path)
+        return self._join(self.url, path)
+
+    def url_to_fs_path(self, url: str) -> str:
+        """
+        Convert a user-facing URL to a path accepted by the active filesystem.
+        """
+        if self.protocol == "s3":
+            return self._strip_s3_protocol(url).strip("/")
+        if self.url_protocol in {"http", "https"}:
+            return url
+        return url
+
+    def normalize_s3_fs_path(self, path: str) -> str:
+        """
+        Normalize S3 paths returned by fsspec to canonical ``bucket/key`` form.
+        """
+        if self.protocol != "s3":
+            return path
+
+        child = self._strip_s3_protocol(path).strip("/")
+        if not child:
+            return child
+
+        base = self.s3_base_without_glob()
+        bucket = PurePosixPath(base).parts[0] if base else ""
+        if not bucket or child == bucket or child.startswith(f"{bucket}/"):
+            return child
+
+        if "/" in child:
+            return f"{bucket}/{child}"
+
+        return self._join(base, child)
+
+    def s3_base_without_glob(self) -> str:
+        base = self._strip_s3_protocol(self.fs_path).strip("/")
+        base_parts = PurePosixPath(base).parts
+        for index, part in enumerate(base_parts):
+            if self._has_glob_magic(part):
+                return PurePosixPath(*base_parts[:index]).as_posix()
+        return base
+
+    @staticmethod
+    def _strip_s3_protocol(path: str) -> str:
+        protocol, stripped = split_protocol(path)
+        if protocol == "s3":
+            return stripped
+        if path.startswith("s3:"):
+            return path[3:]
+        return path
+
+    @staticmethod
+    def _has_glob_magic(path_part: str) -> bool:
+        return any(char in path_part for char in "*?[")
+
+    @staticmethod
+    def _join(*parts: str) -> str:
+        parts = tuple(p for p in parts if p)
+        if not parts:
+            raise RuntimeError("No arguments to join")
+        return str(posixpath.join(*parts))
+
+    def _http_fs_path_to_url(self, path: str) -> str:
+        protocol = self.url_protocol
+        if protocol is None:
+            return path
+        if path.startswith(f"{protocol}://"):
+            return path
+        return f"{protocol}://{path.lstrip('/')}"
+
+    def _local_fs_path_to_url(self, path: str) -> str:
+        if os.path.isabs(path):
+            return path
+        return self._join(self.url, path)
+
+
+def resolve_storage_options_from_secrets(
     filename_or_obj: str | Path | Any,
     storage_options: Mapping[str, Any] | None,
 ) -> dict[str, Any] | None:
@@ -106,7 +259,7 @@ def resolve_storage_options_from_eoconfiguration(
     #     return None
 
     # Format and validate credentials
-    opts = {}
+    opts = {} if opts is None else dict(opts)
     creds = format_s3_cloud_config(cfg.secrets(secret_name))
 
     # Merge without overriding explicit user values
@@ -118,9 +271,19 @@ def resolve_storage_options_from_eoconfiguration(
 
 class AnyPath:
     """
-    Wrapper of different types of path (local, remote, archives, ...)
+    Wrapper for local paths, remote paths, archives, and reference filesystems.
 
     This class relies on fsspec to do most of the job.
+
+    Path model
+    ----------
+    ``url`` is the user-facing location originally requested, including a protocol when one was
+    provided. ``fs_path`` is the path passed to the active fsspec filesystem, and may omit or
+    normalize protocol-specific prefixes such as an S3 bucket marker or a local ``file://`` scheme.
+    For nested filesystems, such as ``zip::s3://bucket/archive.zip``, the archive filesystem is the
+    active filesystem and the source object is represented by a parent ``AnyPath``. Archive protocols
+    therefore form a protocol stack: operations inside the archive use archive-relative ``fs_path``
+    values while ``url`` remains suitable for reporting the logical user-facing location.
     """
 
     def __init__(
@@ -133,20 +296,18 @@ class AnyPath:
         **kwargs: Any,
     ):
         """
-        Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
-        to fsspec.
+        Build an ``AnyPath`` backed by the appropriate fsspec filesystem.
 
-        :param url: Input URL
-        :param parent: Parent object, we may depend on its filesystem (None by default)
-        :param trim_archive_component: Flag to skip the first component when opening archives. A lot
-            of archives are just a "folder" compressed to an archive "folder.zip". When listing, the
-            content of the archive, this flag allows to directly skip the first component in a path
-            like "folder/some_file.txt".
+        Keyword arguments are passed to the fsspec filesystem constructor.
+
+        :param url: Input path or URL.
+        :param parent: Parent ``AnyPath`` whose filesystem should be used as the backing store.
+        :param trim_archive_component: When opening archives, skip a single top-level component such
+            as ``folder`` in ``folder/some_file.txt`` if the archive contains exactly one root entry.
+        :param auto_open_archives: Automatically expose existing ``.zip`` files as archive filesystems.
         """
 
         path: str = url
-        self._path: str = ""
-        self._original_url = url
         self._parent: Self | None = None
 
         self._fs_kwargs = dict(kwargs)
@@ -157,6 +318,7 @@ class AnyPath:
 
         # start by detecting protocol (default is 'local')
         prefix_size, protocol, protocol_length, protocol_list = AnyPath._resolve_protocols(path)
+        self._path_model = PathModel(url=url, fs_path="", protocol=protocol)
 
         # resolve parent protocols first
         if len(protocol_list) > 1:
@@ -247,7 +409,7 @@ class AnyPath:
             self._fs = fsspec.filesystem("http", **self._fs_kwargs)
 
         # remove trailing / etc
-        self._path = self._clean_path(path)
+        self._set_path_model(fs_path=self._clean_path(path))
 
     def _init_zip_fs(self, path: str) -> str:
         if self._parent is None:
@@ -255,7 +417,7 @@ class AnyPath:
             source_url = make_path_posix(path)
         else:
             source_fs = self._parent.fs
-            source_url = self._parent.path
+            source_url = self._parent.fs_path
         if source_fs.isfile(source_url):
             # Open archive
             self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url), **self._fs_kwargs)
@@ -274,14 +436,7 @@ class AnyPath:
 
     def _init_reference_fs(self, path: str) -> str:
         """
-        Create a fresh reference filesystem
-        Parameters
-        ----------
-        path
-
-        Returns
-        -------
-
+        Initialize a fresh ``ReferenceFileSystem`` and return the path inside it.
         """
         fs_kwargs = dict(self._fs_kwargs)
 
@@ -291,15 +446,11 @@ class AnyPath:
             remote_protocol = "file"
             remote_options = {}
         else:
-            source_url = self._parent.path
+            source_url = self._parent.fs_path
 
-            protocol = getattr(self._parent.fs, "protocol", "file")
-            if isinstance(protocol, (tuple, list)):
-                remote_protocol = protocol[0]
-            else:
-                remote_protocol = protocol
+            remote_protocol = self._parent.protocol
             remote_options = self._parent.fs_kwargs
-            # Have to set to the same as the curent FS build
+            # Keep asynchronous mode aligned with the current filesystem.
             remote_options["asynchronous"] = fs_kwargs.get("asynchronous", False)
 
         fo = fs_kwargs.pop("fo", source_url)
@@ -319,14 +470,20 @@ class AnyPath:
 
     def _clean_path(self, path: str) -> str:
         """
-        Clean the path from any unwanted stuff
+        Normalize path suffixes that are not meaningful to the backing filesystem.
+
+        Removes a trailing ``/.`` and strips trailing filesystem separators while preserving the
+        filesystem root marker.
+
         Parameters
         ----------
-        path
+        path : str
+            Path relative to the current filesystem.
 
         Returns
         -------
-
+        str
+            Normalized filesystem path.
         """
 
         # remove trailing dot
@@ -339,17 +496,9 @@ class AnyPath:
 
     def _detect_sub_filesystems(self) -> None:
         """
-        Will detect sub filesystems and add a new parent to the current AnyPath
+        Detect archive-backed child filesystems and attach their source filesystem as parent.
 
-        typical example is a zip file found inside an other filesystem
-
-        Parameters
-        ----------
-        path
-
-        Returns
-        -------
-
+        The typical case is an existing ``.zip`` file on a local or remote filesystem.
         """
         if self._fs is None:
             raise ValueError("Filesystem is not Initialized")
@@ -358,15 +507,15 @@ class AnyPath:
         if (
             self.protocol != "zip"
             and self._auto_open_archives
-            and self._path.endswith(".zip")
-            and self._fs.isfile(self._path)
+            and self._path_model.fs_path.endswith(".zip")
+            and self._fs.isfile(self.fs_path)
         ):
             source_fs = self._fs
-            source_url = self._path
+            source_url = self.fs_path
 
             next_parent = cast(Self, type(self)(""))
-            next_parent._path = self._path
             next_parent._fs = self._fs
+            next_parent._set_path_model(url=self.url, fs_path=self.fs_path)
             next_parent._fs_kwargs = self._fs_kwargs
             next_parent._parent = self._parent
             self._parent = next_parent
@@ -376,7 +525,7 @@ class AnyPath:
             path = ""
             if self._trim_archive_component:
                 path = self._get_archive_component()
-            self._path = self._clean_path(path)
+            self._set_path_model(fs_path=self._clean_path(path))
 
     def _get_archive_component(self) -> str:
         """
@@ -387,18 +536,33 @@ class AnyPath:
             return ""
         return archive_content[0]
 
+    def _set_path_model(
+        self,
+        *,
+        url: str | None = None,
+        fs_path: str | None = None,
+        protocol: str | None = None,
+    ) -> None:
+        if self._fs is not None:
+            protocol = PathModel.protocol_from_filesystem(self._fs) if protocol is None else protocol
+        self._path_model = self._path_model.replace(
+            url=url,
+            fs_path=fs_path,
+            protocol=protocol,
+        )
+
     def __str__(self) -> str:
         """
-        Extract full path
+        Return the path relative to the current filesystem.
         """
-        return self._path
+        return self.fs_path
 
     def __repr__(self) -> str:
         if self._fs is not None:
             fs_repr = f"{type(self._fs)}: {str(self._fs)}"
         else:
             fs_repr = "None: NotInitialized"
-        return f"AnyPath({self.original_url}):(fs={fs_repr}, protocols={self.protocol_list()},path={self.path})"
+        return f"AnyPath({self.url}):(fs={fs_repr}, protocols={self.protocol_list()},fs_path={self.fs_path})"
 
     @property
     def fs(self) -> Any:
@@ -411,95 +575,84 @@ class AnyPath:
         return self._fs_kwargs
 
     @property
-    def original_url(self) -> str:
+    def url(self) -> str:
         """
-        Get the original url this anyPath was created with
+        Return the user-facing URL, including protocol when available.
         """
-        return self._original_url
+        return self._path_model.url
 
     @property
-    def path(self) -> str:
+    def fs_path(self) -> str:
         """
-        Get path
+        Return the path relative to the current filesystem.
         """
-        return self._path
+        return self._path_model.fs_path
 
     @property
     def parent(self) -> Self | None:
         """
-        Get parent filesystem
+        Return the parent ``AnyPath`` that provides the backing filesystem, if any.
         """
         return self._parent
 
     @property
     def basename(self) -> str:
         """
-        Return the path basename
+        Return the final path component.
         """
         if self.islocal():
-            return Path(self.path).name
-        return posixpath.basename(self.path)
+            return Path(self.fs_path).name
+        return posixpath.basename(self.fs_path)
 
     @property
     def absolute(self) -> Self:
         """
-        Return the path resolved using current working dir
+        Return a copy resolved against the current working directory for local paths.
         """
         out = self.copy()
         return out.make_absolute()
 
     def dirname(self) -> Self:
         """
-        Returns the parent directory as a AnyPath instance
+        Return the parent directory as an ``AnyPath`` instance.
         """
 
         out = self.copy()
         if self.islocal():
-            out._path = os.path.dirname(self._path)
+            out._set_path_model(fs_path=os.path.dirname(self.fs_path), url=os.path.dirname(self.url))
         else:
-            out._path = posixpath.dirname(self._path)
+            out._set_path_model(fs_path=posixpath.dirname(self.fs_path), url=posixpath.dirname(self.url))
         return out
 
     @property
     def suffix(self) -> str:
         """
-        Return the path suffix (shortest  extension)
+        Return the final file extension.
         """
-        path_obj = Path(self._path) if self.islocal() else PurePosixPath(self._path)
+        path_obj = Path(self.fs_path) if self.islocal() else PurePosixPath(self.fs_path)
         return path_obj.suffix
 
     @property
     def suffixes(self) -> list[str]:
         """
-        Return the path suffixes (shortest  extension)
+        Return all file extensions.
         """
-        path_obj = Path(self._path) if self.islocal() else PurePosixPath(self._path)
+        path_obj = Path(self.fs_path) if self.islocal() else PurePosixPath(self.fs_path)
         return list(path_obj.suffixes)
-
-    def _normalized_protocol(self) -> str:
-        protocol = getattr(self.fs, "protocol", "file")
-        if isinstance(protocol, (list, tuple)):
-            if "local" in protocol:
-                return "local"
-            if "file" in protocol:
-                return "file"
-            return str(protocol[0])
-        return str(protocol)
 
     @property
     def protocol(self) -> str:
         """
-        Return the protocol used by this path
+        Return the protocol used by this path.
         """
-        return self._normalized_protocol()
+        return self._path_model.protocol
 
     def copy(self) -> Self:
         """
-        Return a copy of this object
+        Return a shallow copy of this path wrapper.
         """
         out = type(self)("")
-        out._original_url = self._original_url
-        out._path = self._path
+        out._path_model = self._path_model
         out._fs = self._fs
         out._fs_kwargs = dict(self._fs_kwargs)
         out._parent = self._parent
@@ -510,62 +663,64 @@ class AnyPath:
 
     def make_absolute(self, reference: Optional["AnyPath"] = None) -> Self:
         """
-        Make the path absolute to the given reference
-        If reference is file takes the dirname of it
+        Resolve a local relative path against a reference path.
+
+        If ``reference`` points to a file, its parent directory should be passed by the caller.
 
         Warnings
         ---------
-        For other filesystems than local file the behaviour can be hazardous
-
+        Non-local filesystems are returned unchanged.
 
         Parameters
         ----------
-        reference : reference folder/file to resolve relative files
+        reference : AnyPath, optional
+            Reference directory used to resolve relative local paths.
 
         Returns
         -------
-        Absolute anypath using reference if input is relative
+        AnyPath
+            This path object, with ``fs_path`` made absolute for local paths.
         """
         if not self.islocal():
             return self
-        path_abs = Path(self._path)
+        path_abs = Path(self.fs_path)
         if not path_abs.is_absolute():
             if reference is None:
                 path_abs = make_path_posix(path_abs)
             else:
-                path_abs = Path(reference.path) / path_abs
+                path_abs = Path(reference.fs_path) / path_abs
 
-        self._path = os.path.normpath(str(path_abs))
+        self._set_path_model(fs_path=os.path.normpath(str(path_abs)))
         return self
 
     def rm(self, recursive: bool = False) -> None:
         """
-        Delete the file/folders underneath
-
+        Delete the referenced file or directory.
         """
-        self.fs.rm(self._path, recursive=recursive)
+        self.fs.rm(self.fs_path, recursive=recursive)
 
     def _join(self, *parts: str) -> str:
         """
-        Join the given arguments using the filesystem separator depending on whether the filesystem is local or remote.
+        Join non-empty path components using POSIX separators.
 
         Behaviour
         ---------
-        As Fsspec is uniform in path handling and always using posix like we are using posixpath module
-
+        fsspec paths are represented with POSIX separators, including remote filesystems.
 
         Parameters
         -----------
         *parts : str
-            Components to join. Empty are ignored
+            Components to join. Empty values are ignored.
 
         Returns
         ---------
-        str : Joined path posix style
+        str
+            Joined path.
 
         Raises
         ------
-        RuntimeError if no parts are provided
+        RuntimeError
+            If no non-empty components are provided.
         """
 
         parts = tuple(p for p in parts if p)
@@ -574,65 +729,77 @@ class AnyPath:
 
         return str(posixpath.join(*parts))
 
+    def _fs_path_to_url(self, path: str) -> str:
+        """
+        Convert a path returned by the current filesystem to a user-facing URL.
+        """
+        return self._path_model.fs_path_to_url(path)
+
+    def _url_to_fs_path(self, url: str) -> str:
+        """
+        Convert a user-facing URL to a path accepted by the current filesystem.
+        """
+        return self._path_model.url_to_fs_path(url)
+
     @property
     def sep(self) -> str:
         """
-        Get separator for this filesystem
+        Return the separator used by the current filesystem.
         """
         return self.fs.sep
 
     def exists(self) -> bool:
         """
-        Check if path exists
+        Check whether the path exists.
 
-        :return: True if path exists
+        :return: True if the path exists.
         """
-        return self.fs.exists(self._path)
+        return self.fs.exists(self.fs_path)
 
     def isfile(self) -> bool:
         """
-        Check if path is an existing file
+        Check whether the path is an existing file.
 
-        :return: True if path is an existing file
+        :return: True if the path is an existing file.
         """
-        return self.fs.isfile(self._path)
+        return self.fs.isfile(self.fs_path)
 
     def isdir(self) -> bool:
         """
-        Check if path is an existing directory
+        Check whether the path is an existing directory.
 
-        :return: True if path is an existing directory
+        :return: True if the path is an existing directory.
         """
-        return self.fs.isdir(self._path)
+        return self.fs.isdir(self.fs_path)
 
     def is_archive_candidate(self) -> bool:
         return self.protocol == "zip"
 
     def islocal(self) -> bool:
         """
-        Check if the filesystem is local
+        Check whether the current filesystem is local.
         """
-        return self.protocol in {"file", "local"}
+        return self._path_model.is_local
 
     def __len__(self) -> int:
         """
-        Get number of paths under me (directory entries or archive content)
+        Return the number of direct children for directory-like paths.
         """
         if self.isdir():
-            return len(self.fs.ls(self._path, detail=False))
+            return len(self.fs.ls(self.fs_path, detail=False))
         return 0
 
     def ls(self) -> list[Self]:
         """
-        List any file under this path
+        List direct children under this path.
         """
 
         output: list[Self] = []
         if self.isdir():
-            for path in self.fs.ls(self._path, detail=False):
+            for path in self.fs.ls(self.fs_path, detail=False):
                 item = self.copy()
-                item._path = path
-                item._original_url = self._join(self._original_url, path)
+                fs_path = self._path_model.normalize_s3_fs_path(path)
+                item._set_path_model(fs_path=fs_path, url=self._fs_path_to_url(fs_path))
                 item._detect_sub_filesystems()
                 output.append(item)
 
@@ -640,12 +807,14 @@ class AnyPath:
 
     def __truediv__(self, other: Any) -> Self:
         """
-        Join the current path with an other path
+        Join the current path with a child path.
         """
         if isinstance(other, str):
             out = self.copy()
-            out._path = self._join(self._path, other)
-            out._original_url = self._join(self._original_url, other)
+            out._set_path_model(
+                fs_path=self._join(self.fs_path, other),
+                url=self._join(self.url, other),
+            )
             return out
         return NotImplemented
 
@@ -657,8 +826,7 @@ class AnyPath:
             out = self.copy()
 
             # Append to the last part of the path
-            out._path = self._path + other
-            out._original_url = self._original_url + other
+            out._set_path_model(fs_path=self.fs_path + other, url=self.url + other)
 
             return out
 
@@ -666,10 +834,10 @@ class AnyPath:
 
     def mkdir(self, exist_ok: bool = False) -> Self:
         """
-        Create the directory where I am pointing
+        Create the directory referenced by this path.
         """
         if self.islocal():
-            self.fs.makedirs(self._path, exist_ok=exist_ok)
+            self.fs.makedirs(self.fs_path, exist_ok=exist_ok)
         else:
             # Create a marker file to ensure the "folder" exists
             keep_file = self / ".keep"
@@ -678,10 +846,10 @@ class AnyPath:
 
     def touch(self) -> Self:
         """
-        Create the directory where I am pointing
+        Create the file referenced by this path if it does not exist.
         """
         if not self.exists():
-            with self.fs.open(self._path, mode="wb"):
+            with self.fs.open(self.fs_path, mode="wb"):
                 pass
         return self
 
@@ -693,56 +861,86 @@ class AnyPath:
             # Keep as-is for zip, s3, etc.
             return path.replace("\\", "/")  # normalize slashes for cross-platform
 
+    def _find_regex_base(self) -> PurePath:
+        """
+        Return the filesystem path used as the base for ``find`` regex matching.
+        """
+        if self.islocal() and not self.is_archive_candidate():
+            return Path(self.fs_path).resolve()
+        return Path(self.fs_path)
+
+    def _find_regex_patterns(self, regex: str | None) -> list[re.Pattern[str]]:
+        """
+        Compile the optional user regex into patterns matched against normalized filesystem paths.
+        """
+        if not isinstance(regex, str):
+            return []
+
+        regexes = [regex]
+        if regex.startswith(".*/"):
+            regexes.append(f"(?:.*/)?{regex[3:]}")
+        return [self._compile_find_regex(path_regex) for path_regex in regexes]
+
+    def _compile_find_regex(self, path_regex: str) -> re.Pattern[str]:
+        """
+        Compile a regex relative to the current path, with a Windows path fallback.
+        """
+        p = (PurePosixPath(self._find_regex_base()) / path_regex).as_posix()
+        try:
+            return re.compile(p)
+        except re.error:
+            # Windows regex path might fail to make the distinction between the OS separator and
+            # regex escape sequences.
+            p = (Path(self.fs_path) / path_regex).as_posix()
+            return re.compile(p)
+
+    @staticmethod
+    def _matches_any_regex(path: str, path_regexes: list[re.Pattern[str]]) -> bool:
+        """
+        Return whether ``path`` matches the compiled regex filter, or no filter was provided.
+        """
+        return not path_regexes or any(path_regex.fullmatch(path) for path_regex in path_regexes)
+
+    def _normalize_found_path(self, path: str) -> str:
+        """
+        Normalize a path returned by ``find`` into the active filesystem path model.
+        """
+        return self._path_model.normalize_s3_fs_path(self._normalize_path(path))
+
+    def _child_from_fs_path(self, fs_path: str) -> Self:
+        """
+        Build a child ``AnyPath`` from a normalized filesystem path.
+        """
+        item = self.copy()
+        item._set_path_model(fs_path=fs_path, url=self._fs_path_to_url(fs_path))
+        item._detect_sub_filesystems()
+        return item
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
-        Find all files under me
+        Find files under this path.
 
-        :param regex: Regular expression to filter results. This expression is joined after the current path
-        :return: List of paths under me
+        :param regex: Regular expression to filter results. This expression is joined after the current path.
+            A leading ``.*/`` is treated as zero or more child directories, so it also matches files directly
+            under the current path.
+        :return: List of matching paths.
         """
-        output = []
-        all_files = self.fs.find(self._path)
-        all_files = [self._normalize_path(f) for f in all_files]
-        path_regex = None
-        if isinstance(regex, str):
-            if self.islocal() and not self.is_archive_candidate():
-                abs_path = Path(self._path).resolve()
-            else:
-                abs_path = Path(self._path)
-            p = (PurePosixPath(abs_path) / regex).as_posix()
-            try:
-                path_regex = re.compile(p)
-            except re.error:
-                # Windows regex path might fail to make the distinction
-                # between the OS separator and regex escape sequences
-                p = (Path(self._path) / regex).as_posix()
-                path_regex = re.compile(p)
-
-        for path in all_files:
-            if path_regex and not path_regex.fullmatch(path):
-                continue
-            item = self.copy()
-            item._path = path
-            item._original_url = self._join(self._original_url, path)
-            item._detect_sub_filesystems()
-            output.append(item)
-            # ~ return [AnyPath(item, parent=self) for item in all_files if path_regex.fullmatch(item)]
-
-        # ~ return [AnyPath(item, parent=self) for item in all_files]
-        return output
+        path_regexes = self._find_regex_patterns(regex)
+        found_paths = (self._normalize_found_path(path) for path in self.fs.find(self.fs_path))
+        return [self._child_from_fs_path(path) for path in found_paths if self._matches_any_regex(path, path_regexes)]
 
     def glob(self, pattern: str) -> list[Self]:
         """
-        Find all files under me with a given pattern
+        Find files under this path with a glob pattern.
 
-        :param pattern: Globbing pattern to find files
-        :return: List of matching paths
+        :param pattern: Glob pattern relative to the current path.
+        :return: List of matching paths.
         """
         output = []
-        for path in self.fs.glob(self._join(self._path, pattern)):
+        for path in self.fs.glob(self._join(self.fs_path, pattern)):
             item = self.copy()
-            item._path = path
-            item._original_url = self._join(self._original_url, path)
+            fs_path = self._path_model.normalize_s3_fs_path(path)
+            item._set_path_model(fs_path=fs_path, url=self._fs_path_to_url(fs_path))
             item._detect_sub_filesystems()
             output.append(item)
         return output
@@ -750,47 +948,49 @@ class AnyPath:
 
     def open(self, mode: str = "rb", **kwargs: Any) -> Any:
         """
-        Open the given path
+        Open the referenced path.
 
-        :param mode: Opening mode, like 'rb', 'w', ...
-        :return: file-like object, suitable for 'with' block
+        :param mode: Opening mode, such as ``"rb"`` or ``"w"``.
+        :return: File-like object suitable for a context manager.
         """
-        return self.fs.open(self._path, mode=mode, **kwargs)
+        return self.fs.open(self.fs_path, mode=mode, **kwargs)
 
     def cat(self) -> bytes:
         """
-        Read the file content to bytes
+        Read the file content as bytes.
         """
-        return self.fs.cat(self._path)
+        return self.fs.cat(self.fs_path)
 
     def relpath(self, reference: Self) -> str:
         """
-        Return the URL of the current object relative path to a reference
+        Return this filesystem path relative to a reference path.
 
-        :param reference: Reference path
-        :return: relative path as string
+        :param reference: Reference path.
+        :return: Relative path as string.
         """
-        return os.path.relpath(self._path, start=reference.path)
+        return os.path.relpath(self.fs_path, start=reference.fs_path)
 
     def get(self, recursive: bool = False) -> Self:
         """
-        Copy files to local storage (if needed) and return a Local AnyPath Posix path
-        Will unzip files also
-        :param recursive: Recursively copy directory content
-        :return: Path to local files
+        Copy remote content to local temporary storage when needed.
+
+        Archive-backed paths are returned as the extracted temporary directory.
+
+        :param recursive: Recursively copy directory content.
+        :return: Local path to the copied content.
         """
 
         if self.islocal():
             return self
 
         if not self.exists():
-            raise FileNotFoundError(f"Can't get the file  {self._path} as it doesn't exists")
+            raise FileNotFoundError(f"Can't get the file  {self.fs_path} as it doesn't exists")
 
         if self._tmp_dir is None:
             from eopf.common.temp_utils import EOLocalTemporaryFolder
 
             self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get_uuid_subfolder())
-            self.fs.get(self._path, self._tmp_dir.path, recursive=recursive)
+            self.fs.get(self.fs_path, self._tmp_dir.fs_path, recursive=recursive)
         if not self._tmp_dir.exists():
             raise RuntimeError(f"Temporary dir : {self._tmp_dir} no longer exists. Something has messed with it")
 
@@ -810,11 +1010,8 @@ class AnyPath:
         """
         from eopf.common.type_utils import zarr_v3
 
-        protocol = getattr(self.fs, "protocol", "file")
-        if isinstance(protocol, (tuple, list)):
-            protocol = protocol[0]
-
-        is_local = protocol in ("file", "local") or isinstance(
+        protocol = self.protocol
+        is_local = self.islocal() or isinstance(
             self.fs,
             fsspec.implementations.local.LocalFileSystem,
         )
@@ -823,47 +1020,56 @@ class AnyPath:
             if not zarr_v3():
                 from zarr.storage import FSStore  # type: ignore[attr-defined,unused-ignore]
 
-                return FSStore(self._path)
+                return FSStore(self.fs_path)
             else:
                 from zarr.storage import LocalStore  # type: ignore[attr-defined,unused-ignore]
 
-                return LocalStore(self._path)
+                return LocalStore(self.fs_path)
 
         fs_kwargs = dict(self._fs_kwargs)
+
+        if protocol in {"s3", "http", "https"}:
+            if not zarr_v3():
+                from zarr.storage import FSStore  # type: ignore[attr-defined,unused-ignore]
+
+                return FSStore(self.url, **fs_kwargs)
+
+            from zarr.storage import FsspecStore  # type: ignore[attr-defined,unused-ignore]
+
+            return FsspecStore.from_url(self.url, storage_options=fs_kwargs)
 
         new_fs = fsspec.filesystem(protocol, **fs_kwargs)
 
         if not zarr_v3():
             from zarr.storage import FSStore  # type: ignore[attr-defined,unused-ignore]
 
-            return FSStore(self._path, fs=new_fs)
+            return FSStore(self.fs_path, fs=new_fs)
 
         from zarr.storage import FsspecStore  # type: ignore[attr-defined,unused-ignore]
 
-        return FsspecStore(path=self._path, fs=new_fs)
+        return FsspecStore(path=self.fs_path, fs=new_fs)
 
     def get_url_and_params(self) -> tuple[str, dict[str, Any]]:
         """
-        get the xarray compatible open kwargs, put fs options in storage options
-        Returns
-        -------
+        Return an xarray-compatible URL and keyword arguments.
 
+        Filesystem options are returned under ``storage_options``.
         """
         kwargs: dict[str, Any] = {}
 
         if len(self._fs_kwargs) > 0:
             kwargs["storage_options"] = dict(self._fs_kwargs)
 
-        return self._original_url, kwargs
+        return self.url, kwargs
 
     @classmethod
     def cast(cls, url: Any, **kwargs: Any) -> Self:
         """
-        Cast method to convert any form of path to AnyPath
+        Convert a supported path-like object to ``AnyPath``.
 
         :param url: Input path as a string, pathlib.PurePath, or AnyPath
         :param kwargs: Keyword arguments are passed to AnyPath constructor when url is a string,
-            pathlib.PurePath is supposed to be local.
+            pathlib.PurePath is treated as local.
         """
 
         if isinstance(url, cls):
@@ -888,14 +1094,14 @@ class AnyPath:
 
     def _identity_tuple(self) -> tuple[Any, ...]:
         return (
-            self._original_url,
-            self._path,
+            self.url,
+            self.fs_path,
             tuple(self.protocol_list()),
         )
 
     def __eq__(self, other: Any) -> bool:
         """
-        Equality operator, represent the same path
+        Return whether another object represents the same logical path.
         """
 
         try:
@@ -906,27 +1112,27 @@ class AnyPath:
 
     def __hash__(self) -> int:
         """
-        equality by “same logical location”
+        Return a hash based on the logical path identity.
         """
         return hash(self._identity_tuple())
 
     def __lt__(self, other: Any) -> bool:
         """
-        Comparison operator
+        Compare paths for deterministic sorting.
         """
         obj = self.cast(other)
         if not self._fs == obj._fs:
             # Comparing filesystems using fsid would be better, but some implementations don't
             # implemented this property (ex. ZipFileSystem). Alternative could be to compare the hash.
             return self.protocol < obj.protocol
-        return self._path < obj._path
+        return self.fs_path < obj.fs_path
 
     def info(self) -> dict[str, Any]:
         """
-        Returns information on this file/folder (has to exist)
+        Return filesystem metadata for an existing path.
         """
 
-        return self.fs.info(self._path)
+        return self.fs.info(self.fs_path)
 
     def protocol_list(self) -> list[str]:
         """
@@ -947,7 +1153,7 @@ class AnyPath:
         """Return the number of files contained in this directory-like path."""
         if self.isfile():
             raise NotADirectoryError(
-                f"Can only count number of files in a directory-like structure. {self.absolute} isa file.",
+                f"Can only count number of files in a directory-like structure. {self.absolute} is a file.",
             )
         return len(self.find())
 
@@ -1085,22 +1291,24 @@ def pattern_missing_in_matching_files(
 
 
 def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:
-    """Replace string in json object"""
+    """Replace text in a JSON-compatible object and return the decoded result."""
     obj_str = json.dumps(json_obj).replace(text, replacement)
     return json.loads(obj_str)
 
 
 def compute_json_size(adict: MutableMapping[Hashable, Any]) -> int:
     """
-    Compute the octet size of an exported dict to json
+    Compute the byte size of a mapping serialized as JSON.
 
     Parameters
     ----------
-    adict : dict to compute size of
+    adict : MutableMapping
+        Mapping to serialize.
 
     Returns
     -------
-    Number of Bytes of the dict in json format
+    int
+        Number of bytes in the UTF-8 encoded JSON representation.
     """
 
     json_bytes = json.dumps(adict).encode("utf-8")
@@ -1113,7 +1321,7 @@ def compute_json_size(adict: MutableMapping[Hashable, Any]) -> int:
 
 def load_yaml_file(yaml_path: Union[str, AnyPath, Path]) -> Any:
     """
-    Load a json file and raise exception if not correctly read
+    Load a YAML file.
     """
     yaml_path = Path(yaml_path) if isinstance(yaml_path, str) else yaml_path
     with yaml_path.open() as yaml_file:
@@ -1123,15 +1331,17 @@ def load_yaml_file(yaml_path: Union[str, AnyPath, Path]) -> Any:
 
 def file_md5(file_path: AnyPath | str) -> str:
     """
-    Compute MD5 hash of a file
+    Compute the MD5 hash of a file.
 
     Parameters
     ----------
-    file_path : AnyPath
+    file_path : AnyPath | str
+        File to hash.
 
     Returns
     -------
     str
+        Hexadecimal MD5 digest.
     """
     path = AnyPath.cast(file_path)
     md5_hash = md5(usedforsecurity=False)
@@ -1145,7 +1355,7 @@ def file_md5(file_path: AnyPath | str) -> str:
 
 def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
     """
-    Validate and format the S3 cloud configuration
+    Validate and normalize S3 filesystem configuration.
 
     Parameters
     ----------
@@ -1172,11 +1382,13 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
 
     Returns
     -------
-    Formatted S3 cloud configuration
+    dict[str, Any]
+        Formatted S3 cloud configuration.
 
     Raises
     ------
-    MissingConfigurationParameterError if missing a requested param for S3 filesystem creation
+    MissingConfigurationParameterError
+        If a required S3 filesystem configuration parameter is missing.
     """
     retval = s3_cloud.copy()
 
@@ -1218,15 +1430,17 @@ def storage_options_to_obstore_config(
     storage_options: dict[str, Any],
 ) -> "S3Config":
     """
-    Convert an fsspec storage option to an obstore S3 config
+    Convert fsspec S3 storage options to an obstore S3 configuration.
 
     Parameters
     ----------
-    storage_options
+    storage_options : dict[str, Any]
+        fsspec-style S3 options.
 
     Returns
     -------
-
+    S3Config
+        obstore-compatible S3 configuration.
     """
     client_kwargs = storage_options.get("client_kwargs", {})
 

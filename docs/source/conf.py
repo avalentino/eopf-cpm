@@ -31,7 +31,6 @@ test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "ut" / "data
 
 conf = EOConfiguration()
 conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
-conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
 conf.register_requested_parameter(
     "qualitycontrol_folder",
     str(test_data_folder / "qualitycontrol"),

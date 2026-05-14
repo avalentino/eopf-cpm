@@ -22,7 +22,7 @@ Utilities for processor implementation
 
 import ast
 from collections.abc import Hashable
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 import dask.array as da
 import numpy as np
@@ -32,7 +32,76 @@ from xarray import DataTree
 from eopf.computing import DataType, MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
+from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_cpm_accessor import CPMProductAccessor  # noqa: F401
+
+
+def image_generator(
+    name: str = "",
+    *,
+    product_type: str = "FAKEONE",
+    nb_var: int = 1,
+    size_x: int = 500,
+    size_y: int = 500,
+    chunk_x: int = 125,
+    chunk_y: int = 125,
+    min_value: int = 0,
+    max_value: int = 100,
+    stac_properties: Mapping[str, Any] | None = None,
+) -> DataTree:
+    """
+    Generate a DataTree product containing random dask-backed image variables.
+    """
+    product = init_datatree(name)
+    product.cpm.product_type = product_type
+    product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+    product.attrs["stac_discovery"]["properties"].update(
+        {
+            "product:type": product_type,
+            "processing:version": "1.1.0",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
+            "sat:absolute_orbit": 32936,
+        },
+    )
+    if stac_properties is not None:
+        product.attrs["stac_discovery"]["properties"].update(stac_properties)
+
+    product["measurements/image"] = xr.Dataset()
+    image_node = product["measurements/image"]
+    dataset = image_node.ds or xr.Dataset()
+    x_coord = da.arange(0, size_x, chunks=chunk_x)
+    y_coord = da.arange(0, size_y, chunks=chunk_y)
+
+    for index in range(nb_var):
+        variable_name = f"b{index}"
+        data = da.random.randint(
+            min_value,
+            max_value,
+            size=(size_x, size_y),
+            chunks=(chunk_x, chunk_y),
+        )
+        dataset = dataset.assign(
+            {
+                variable_name: xr.DataArray(
+                    data,
+                    dims=("x", "y"),
+                    coords={"x": x_coord, "y": y_coord},
+                    attrs={
+                        "long_name": "truc",
+                        "short_name": variable_name,
+                        "dtype": "uint16",
+                    },
+                ),
+            },
+        )
+
+    image_node.ds = dataset
+    return product
 
 
 class EOExtractRoiUnit(EOProcessingUnit):

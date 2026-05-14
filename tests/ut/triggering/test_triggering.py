@@ -13,10 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import json
+import logging
 import os
 import traceback
+import uuid
 from pathlib import Path
 from pprint import pprint
+from typing import Any
 from unittest import mock
 from warnings import warn
 
@@ -27,9 +30,13 @@ from click.testing import CliRunner
 from eopf import open_datatree
 from eopf.cli.cli_triggering_triggers import trigger_cli
 from eopf.common import file_utils
+from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.config.config import EOConfiguration
+from eopf.exceptions.errors import TriggeringConfigurationError
+from eopf.logging import reset_logging
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
@@ -47,6 +54,115 @@ from eopf.triggering.parsers import (
     validate_triggering_payload_structure,
 )
 from eopf.triggering.runner import ParsersResults
+
+
+@pytest.mark.unit
+def test_triggering_loads_default_configuration_by_default():
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration({})
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) in EOConfiguration()._param_file_list
+    assert EOConfiguration().general__description == "An example configuration file with complex structures."
+
+
+@pytest.mark.unit
+def test_triggering_can_skip_default_configuration():
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration({"general_configuration": {"triggering__load_default_configuration": False}})
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) not in EOConfiguration()._param_file_list
+    assert not EOConfiguration().has_value("general__description")
+
+
+@pytest.mark.unit
+def test_triggering_default_configuration_does_not_override_payload_values():
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration(
+        {
+            "general_configuration": {
+                "triggering__load_default_configuration": True,
+                "general__description": "from payload",
+            },
+        },
+    )
+
+    assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) in EOConfiguration()._param_file_list
+    assert EOConfiguration().general__description == "from payload"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {
+            "general_configuration": {
+                "triggering__use_basic_logging": True,
+                "triggering__load_default_logging": True,
+            },
+        },
+        {
+            "general_configuration": {
+                "triggering__use_basic_logging": True,
+            },
+            "logging": ["logging.json"],
+        },
+    ],
+)
+def test_basic_logging_is_exclusive_with_logging_configuration(payload):
+    with pytest.raises(TriggeringConfigurationError):
+        EORunner().extract_from_payload_and_init_conf_logging(payload)
+
+
+@pytest.mark.unit
+def test_clean_runner_clears_configuration_and_logging():
+    EOConfiguration().load_dict({"test__clean_runner_marker": "kept"})
+    test_logger = logging.getLogger("eopf.test.clean_runner")
+    handler = logging.NullHandler()
+    test_logger.addHandler(handler)
+
+    with pytest.raises(TriggeringConfigurationError):
+        EORunner(clean=True).extract_from_payload_and_init_conf_logging(
+            {
+                "general_configuration": {
+                    "triggering__use_basic_logging": True,
+                    "triggering__load_default_logging": True,
+                },
+            },
+        )
+
+    assert not EOConfiguration().has_value("test__clean_runner_marker")
+    assert handler not in test_logger.handlers
+    EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
+def test_non_clean_runner_keeps_configuration_and_logging():
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+    EOConfiguration().load_dict({"test__non_clean_runner_marker": "kept"})
+    test_logger = logging.getLogger("eopf.test.non_clean_runner")
+    handler = logging.NullHandler()
+    test_logger.addHandler(handler)
+
+    with pytest.raises(TriggeringConfigurationError):
+        EORunner(clean=False).extract_from_payload_and_init_conf_logging(
+            {
+                "general_configuration": {
+                    "triggering__use_basic_logging": True,
+                    "triggering__load_default_logging": True,
+                },
+            },
+        )
+
+    assert EOConfiguration().get("test__non_clean_runner_marker") == "kept"
+    assert handler in test_logger.handlers
+
+    test_logger.removeHandler(handler)
+    EOConfiguration().clear_loaded_configurations()
+    reset_logging()
 
 
 @pytest.mark.unit
@@ -184,17 +300,118 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED, s3_ou
 
 @pytest.mark.unit
 @pytest.mark.dask_only
-def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
+@pytest.mark.parametrize(
+    "TRIGGER_YAML_HEAVY_FILE_FILLED",
+    [{"size_x": 1000, "size_y": 500, "chunk_x": 500, "chunk_y": 500, "nb_var": 1}],
+    indirect=True,
+)
+def test_trigger_heavy_configures_dask_logging(TRIGGER_YAML_HEAVY_FILE_FILLED):
+    """
+    Ensure heavy trigger tests forward worker logs and set the Dask logger level.
+    """
     with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
         yaml_data = yaml.safe_load(f)
+
+    assert yaml_data["dask_context"]["forward_worker_logger"] == "distributed.worker"
+    assert yaml_data["dask_context"]["forward_worker_logger_level"] == logging.INFO
+    assert yaml_data["general_configuration"]["logging__dask_level"] == "DEBUG"
+    assert {os.path.basename(path) for path in yaml_data["logging"]} == {"eopf.json", "dask.yaml"}
+
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+@pytest.mark.parametrize(
+    "TRIGGER_YAML_HEAVY_FILE_FILLED",
+    [{"size_x": 500, "size_y": 500, "chunk_x": 500, "chunk_y": 500, "nb_var": 2}],
+    indirect=True,
+)
+@pytest.mark.parametrize("full_image_ops", [False, True], ids=["threshold_ops", "full_image_ops"])
+def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED, full_image_ops):
+    """
+    Run the heavy trigger with both lightweight and full image-operation processor modes.
+    """
+    with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
+        yaml_data = yaml.safe_load(f)
+    _set_heavy_full_image_ops(yaml_data, full_image_ops=full_image_ops)
+
     runner = EORunner()
     runner.run(yaml_data)
-
     output_product = AnyPath.cast(yaml_data["io"]["output_products"][0]["path"])
-    assert output_product.exists()
-    loaded_prod = open_datatree(filename_or_obj=output_product.get_url_and_params()[0])
-    assert "measurements" in loaded_prod
+    _assert_heavy_output_product(output_product)
     EOTemporaryFolder.clear(gc_collect=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.dask_only
+@pytest.mark.parametrize(
+    "TRIGGER_YAML_HEAVY_FILE_FILLED",
+    [{"size_x": 500, "size_y": 500, "chunk_x": 500, "chunk_y": 500, "nb_var": 2}],
+    indirect=True,
+)
+def test_trigger_heavy_real_s3_temporary_folder(
+    TRIGGER_YAML_HEAVY_FILE_FILLED,
+    TEST_DATA_SECRET,
+    s3_output_config_real,
+    s3_output_test_data,
+):
+    """
+    Run the heavy trigger while outputs and the EO temporary folder are backed by real S3.
+    """
+    with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
+        yaml_data = yaml.safe_load(f)
+
+    s3_protocol, s3_base_path = s3_output_test_data
+    s3_run_folder = f"{s3_protocol}://{s3_base_path}/{uuid.uuid4()}/trigger-heavy"
+    s3_temp_folder = f"{s3_run_folder}/tmp"
+    _set_heavy_full_image_ops(yaml_data, full_image_ops=False)
+    _set_heavy_s3_paths(yaml_data, s3_run_folder=s3_run_folder, storage_options=s3_output_config_real)
+    yaml_data["secret"] = [str(TEST_DATA_SECRET)]
+    yaml_data["general_configuration"]["triggering__create_temporary"] = True
+    yaml_data["general_configuration"]["temporary__folder"] = s3_temp_folder
+    yaml_data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
+
+    runner = EORunner()
+    try:
+        runner.run(yaml_data)
+        output_product = AnyPath.cast(
+            yaml_data["io"]["output_products"][0]["path"],
+            **s3_output_config_real,
+        )
+        _assert_heavy_output_product(output_product)
+    finally:
+        s3_run_path = AnyPath.cast(s3_run_folder, **s3_output_config_real)
+        if s3_run_path.exists():
+            s3_run_path.rm(recursive=True)
+
+
+def _set_heavy_full_image_ops(yaml_data: dict[str, Any], *, full_image_ops: bool) -> None:
+    """Configure the heavy processor image-operation mode in a trigger payload."""
+    yaml_data["workflow"][1].setdefault("parameters", {})["full_image_ops"] = full_image_ops
+
+
+def _set_heavy_s3_paths(
+    yaml_data: dict[str, Any],
+    *,
+    s3_run_folder: str,
+    storage_options: dict[str, Any],
+) -> None:
+    """Rewrite heavy trigger output paths to write under one S3 run folder."""
+    output_products = yaml_data["io"]["output_products"]
+    output_products[0]["path"] = f"{s3_run_folder}/output.zarr"
+    output_products[1]["path"] = f"{s3_run_folder}/finals/"
+    for output_product in output_products:
+        output_product.setdefault("writer_params", {})["storage_options"] = storage_options
+
+
+def _assert_heavy_output_product(output_product: AnyPath) -> None:
+    """Validate the primary heavy trigger output product."""
+    assert output_product.exists()
+    loaded_prod = open_datatree(
+        filename_or_obj=output_product.get_url_and_params()[0],
+        **output_product.get_url_and_params()[1],
+    )
+    assert "measurements" in loaded_prod
 
 
 def run_runner(yaml_file):

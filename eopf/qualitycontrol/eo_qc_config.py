@@ -25,6 +25,7 @@ runtime `EOQCConfig` instances containing typed inspection objects.
 
 """
 
+import logging
 import os
 import re
 from dataclasses import dataclass
@@ -34,7 +35,6 @@ from typing import Any, List, Mapping, Optional, Sequence, Union
 import dacite
 
 import eopf.qualitycontrol.impl  # noqa
-from eopf import EOLogging
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import nested_apply, semver_key, validate_semver
@@ -47,6 +47,9 @@ from eopf.exceptions.errors import (
 )
 from eopf.qualitycontrol.eo_qc import EOQC
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
+
+
+logger = logging.getLogger(__name__)
 
 # Warning do not remove it initialise the factory
 
@@ -116,7 +119,6 @@ class EOQCConfigRepository:
             If omitted, the folder configured in
             `qualitycontrol__folder` EOConfiguration is used.
         """
-        self._logger = EOLogging().get_logger("eopf.quality_control.config")
         # Cache
         self._configs: dict[tuple[str, str], EOQCConfig] = {}
         self._inspections: dict[tuple[str, str], EOQC] = {}
@@ -147,7 +149,7 @@ class EOQCConfigRepository:
         ValueError
             If the provided path does not exist or is not a directory.
         """
-        self._logger.debug(f"Added EOQC config folder : {str(config_folder)}")
+        logger.debug(f"Added EOQC config folder : {str(config_folder)}")
         config_path = Path(config_folder)
         if not config_path.exists() or not config_path.is_dir():
             raise ValueError(f"No folder found under {config_path}")
@@ -155,8 +157,8 @@ class EOQCConfigRepository:
             [j for j in config_path.glob("*json") if not j.name.endswith("_inspections.json")],
         )
         self._qc_inspection_files.extend(config_path.glob("*_inspections.json"))
-        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
-        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
+        logger.debug(f"Loaded config files : {self._qc_config_files}")
+        logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
 
     def get_config(
         self,
@@ -296,7 +298,7 @@ class EOQCConfigRepository:
             ):
                 if "inspection_list" not in config_content:
                     raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
-                self._logger.debug(f"Found config file {config_file} : {product_type}:{processing_version}")
+                logger.debug(f"Found config file {config_file} : {product_type}:{processing_version}")
                 matching_configs.append((config_content["version"], config_content))
 
         if matching_configs:
@@ -304,7 +306,7 @@ class EOQCConfigRepository:
                 matching_configs,
                 key=lambda version_and_cfg: semver_key(version_and_cfg[0]),
             )
-            self._logger.debug(f"Selected version: {selected_config_version}")
+            logger.debug(f"Selected version: {selected_config_version}")
             return selected_config_checklist
 
         raise EOQCConfigMissing(

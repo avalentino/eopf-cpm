@@ -137,7 +137,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
         print(output_product)
         print(AnyPath.cast(used_output_dir))
     assert output_product.exists()
-    loaded_prod = open_datatree(filename_or_obj=output_product.path)
+    loaded_prod = open_datatree(filename_or_obj=output_product.fs_path)
     assert "measurements" in loaded_prod
     output_product.rm(recursive=True)
     if used_output_dir is not None:
@@ -323,7 +323,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(data["io"]["output_products"][0]["path"])
     assert output_product.exists()
-    loaded_prod = open_datatree(filename_or_obj=output_product.path)
+    loaded_prod = open_datatree(filename_or_obj=output_product.fs_path)
     assert len(loaded_prod) > 0
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()

@@ -19,6 +19,7 @@ EODataTreeStore implementation
 
 """
 
+import logging
 from pathlib import Path
 from typing import Any, Hashable, Mapping
 
@@ -34,7 +35,6 @@ from eopf.common.xarray_utils import (
 from eopf.common.yaml_codecs import BloscSpec, replace_blosc_codec
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
-from eopf.logging.log import EOLogging
 from eopf.store.abstract import EOWriter
 from eopf.store.writer_registry import EOWriterRegistry
 
@@ -74,7 +74,7 @@ class EODataTreeZarrWriter(EOWriter):
 
         """
 
-        logger = EOLogging().get_logger("eopf.store.xarray_zarr_writer")
+        logger = logging.getLogger("eopf.store.xarray_zarr_writer")
         zarr_format_raw = (
             (
                 int(EOConfiguration().zarr__format)

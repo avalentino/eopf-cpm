@@ -41,7 +41,8 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
-from eopf.logging import EOLogging
+
+logger = logging.getLogger(__name__)
 
 # since the cog store is non product specific, many variable do not have a geo-reference
 # hence we filter out NotGeoreferencedWarning warnings
@@ -111,7 +112,7 @@ class EORasterIOAccessor(EOAccessor):
         if isinstance(value, DataArray) and len(value.dims) == 2:
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
+            da.rio.to_raster(self.url.fs_path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
             da.close()
 
     # do    cstr-coverage: inherited
@@ -124,7 +125,7 @@ class EORasterIOAccessor(EOAccessor):
                 try:
                     methodcaller("close")(raster)
                 except Exception as err:
-                    EOLogging().get_logger("eopf.accessor.rasterio").warning(
+                    logging.getLogger("eopf.accessor.rasterio").warning(
                         f"Failed to close raster for {self.url}: {err}",
                         exc_info=True,
                     )
@@ -146,7 +147,7 @@ class EORasterIOAccessor(EOAccessor):
         if self._mode == "r":
             if self.url.islocal():
                 self._raster = rioxarray.open_rasterio(
-                    self.url.path,
+                    self.url.fs_path,
                     chunks=self._chunk_sizes,  # type: ignore
                     **kwargs_args,
                 )
@@ -286,7 +287,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
         if self._mode == "r":
             if self.url.islocal():
                 self._raster = rioxarray.open_rasterio(
-                    self.url.path,
+                    self.url.fs_path,
                     chunks=self._chunk_sizes,  # type: ignore
                 )
             else:
@@ -366,9 +367,11 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
     """
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url, *args, **kwargs)
-        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.exists()]
+        if any(char in self.url.basename for char in "*?["):
+            self.urls = [p for p in self.url.dirname().glob(self.url.basename) if p.exists()]
+        else:
+            self.urls = [p for p in self.url.glob("") if p.exists()]
         if not self.urls:
             raise FileNotFoundError(f"No file found in : {self.url} {self.urls}")
         self._source_order: List[str] = []
@@ -414,7 +417,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
-            self.LOGGER.debug(f"Opening : {store.url}")
+            logger.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
         super().open(chunk_sizes=chunk_sizes, mode=mode)
@@ -482,7 +485,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.fs_path])
         self.urls = sorted_urls
 
 

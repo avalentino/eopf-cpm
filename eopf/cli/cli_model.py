@@ -18,6 +18,7 @@ cli_model.py
 CLI command to request/validate pydantic models
 """
 
+import logging
 from logging import Logger
 from pathlib import Path
 
@@ -28,7 +29,6 @@ from eopf import EOConfiguration, __version__, open_datatree
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.exceptions.errors import ExceptionWithExitCode
-from eopf.logging import EOLogging
 from eopf.product.datatree_container_model import (
     EOContainerModel,
     container_to_model_json_file,
@@ -64,7 +64,7 @@ def model_cli() -> None:
 @click.option("--target-path", type=click.Path())
 def create_model(source_path: str, target_path: str | None) -> None:
     """Create a JSON model from a product."""
-    logger = EOLogging().get_logger("eopf.cli.model_create")
+    logger = logging.getLogger("eopf.cli.model_create")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Creating model for product {source_path}")
 
@@ -101,7 +101,7 @@ def create_model(source_path: str, target_path: str | None) -> None:
 @click.option("--model-path", type=click.Path())
 def validate_model(source_path: str, model_path: str | None) -> None:
     """Validate a product against its model."""
-    logger = EOLogging().get_logger("eopf.cli.model_validate")
+    logger = logging.getLogger("eopf.cli.model_validate")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Validation product {source_path}")
 

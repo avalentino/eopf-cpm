@@ -21,12 +21,12 @@ Convenience utility function
 
 """
 
+import logging
 import contextlib
 from typing import Any, Iterator
 
 from eopf.accessor import EOAccessor
 from eopf.common.constants import OpeningMode
-from eopf.logging import EOLogging
 
 
 @contextlib.contextmanager
@@ -58,7 +58,7 @@ def open_accessor(
     --------
     EOProductStore.open
     """
-    logger = EOLogging().get_logger("eopf.accessor.conveniences")
+    logger = logging.getLogger("eopf.accessor.conveniences")
     try:
         logger.debug(f"Opening : {accessor}")
         accessor.open(mode=mode, **kwargs)

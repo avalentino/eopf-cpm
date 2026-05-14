@@ -19,6 +19,7 @@ progress bar implementation including dask one
 
 """
 
+import logging
 from datetime import datetime
 from typing import Any, Callable, Optional
 
@@ -27,7 +28,9 @@ from dask.distributed import progress
 
 from eopf.exceptions import ProgressConfigurationError
 from eopf.exceptions.errors import TriggeringInternalError
-from eopf.logging import EOLogging
+
+
+logger = logging.getLogger(__name__)
 
 CARRIAGE_RETURN = "\r"
 
@@ -84,7 +87,6 @@ class EOProgress:
         self._progress: int = 0
         self._start_time = datetime.now()
         self._end_time = datetime.now()
-        self.logger = EOLogging().get_logger("eopf.tracing")
 
     def __enter__(self) -> "EOProgress":
         """Function that ensure the setup of the EOProgress upon entering the with clause"""
@@ -106,7 +108,7 @@ class EOProgress:
         self._end_time = datetime.now()
         elapsed_time = self._end_time - self._start_time
         progress_percent = 100.0 * self._progress / self._max_progress
-        self.logger.info(f" Finished {progress_percent:.2f} in {elapsed_time}")
+        logger.info(f" Finished {progress_percent:.2f} in {elapsed_time}")
         self._progress = 0
         self._max_progress = 1
         self._cfg_set = False
@@ -182,7 +184,7 @@ class EOProgress:
             finished_bars = int((self._progress / self._max_progress) * self._bar_width)
         white_spaces = self._bar_width - finished_bars
         barr_str = CARRIAGE_RETURN + "[" + "#" * finished_bars + " " * white_spaces + "] " + str(self._progress) + "%"
-        self.logger.info(barr_str)
+        logger.info(barr_str)
 
 
 def local_progress(fn: Callable[[Any, Any], Any]) -> Any:

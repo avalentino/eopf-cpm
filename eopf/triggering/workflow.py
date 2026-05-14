@@ -23,6 +23,7 @@ Workflow executor for the triggering
 from __future__ import annotations
 
 import gc
+import logging
 import re
 import time
 from collections import defaultdict
@@ -54,7 +55,6 @@ from eopf.exceptions.errors import (
     TriggeringConfigurationError,
     TriggerInvalidWorkflow,
 )
-from eopf.logging import EOLogging
 from eopf.product.datatree_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.writer_registry import EOWriterRegistry
@@ -69,6 +69,9 @@ from eopf.triggering.interfaces import (
 
 if TYPE_CHECKING:
     from eopf.dask_utils.dask_context_manager import DaskContext
+
+
+logger = logging.getLogger(__name__)
 
 
 def _is_dask_delayed(value: object) -> bool:
@@ -352,7 +355,6 @@ class EOProcessorWorkFlow:
         *,
         workflow_units: Sequence[WorkFlowUnitDescription],
     ) -> None:
-        self._logger = EOLogging().get_logger("eopf.triggering.workflow")
         self._requested_io_outputs: dict[str, list[str]] = {}
         self._requested_io_inputs: dict[str, list[str]] = {}
         self._requested_io_adfs: dict[str, list[str]] = {}
@@ -377,7 +379,7 @@ class EOProcessorWorkFlow:
                 self._dask_monitor: Optional[DaskClusterMonitor] = DaskClusterMonitor()
                 self._cluster_state_type = ClusterState
             else:
-                self._logger.warning("Dask cluster monitoring disabled: distributed is not installed")
+                logger.warning("Dask cluster monitoring disabled: distributed is not installed")
                 self._dask_monitor = None
                 self._cluster_state_type = None
         else:
@@ -438,7 +440,7 @@ class EOProcessorWorkFlow:
         if self._processing_units_graph.has_cyclic_dependency():
             raise TriggerInvalidWorkflow("Workflow has cyclic dependencies, only acyclic allowed")
         order = self._processing_units_graph.topological_sort()
-        self._logger.debug(f"Dependency graph : {self._processing_units_graph.graph}")
+        logger.debug(f"Dependency graph : {self._processing_units_graph.graph}")
         self._workflow = [indexed_unit_workflow[o] for o in order]
 
     def _add_unit_input_to_graph(
@@ -542,7 +544,7 @@ class EOProcessorWorkFlow:
         self._init_error_policy()
         # If datatree option then deactivate validation
         if bool(EOConfiguration().triggering__use_datatree):
-            self._logger.debug("Datatree mode activated, deactivating validation")
+            logger.debug("Datatree mode activated, deactivating validation")
             EOConfiguration()["triggering.validate_run"] = False
 
         # i/o config
@@ -559,7 +561,7 @@ class EOProcessorWorkFlow:
 
         # Instance EOQCProcessor
         if eoqc_cfg is not None:
-            self._logger.debug("Instantiating EOQCProcessor")
+            logger.debug("Instantiating EOQCProcessor")
             _eoqc_processor: EOQCProcessor = EOQCProcessor(
                 config_folders=eoqc_cfg.config_folders,
                 parameters=eoqc_cfg.parameters,
@@ -570,7 +572,7 @@ class EOProcessorWorkFlow:
             _eoqc_processor = EOQCProcessor()
 
         # Start timing
-        self._logger.info("Opening input products")
+        logger.info("Opening input products")
         start_time = time.time()
         # Open input products
         io_opened_products: Mapping[str, DataType | Iterable[DataType]] = self.open_input_products(
@@ -578,12 +580,12 @@ class EOProcessorWorkFlow:
         )
         elapsed = time.time() - start_time
         minutes, seconds = divmod(elapsed, 60)
-        self._logger.info(f"Opened input products in {int(minutes)}m {seconds:.2f}s")
+        logger.info(f"Opened input products in {int(minutes)}m {seconds:.2f}s")
 
         # List ADFs
         io_interpreted_adf = self.list_input_adfs(inputs_io_adfs)
 
-        self._logger.info("Starting workflow run")
+        logger.info("Starting workflow run")
 
         self._run(
             inputs=io_opened_products,
@@ -598,7 +600,7 @@ class EOProcessorWorkFlow:
         minutes, seconds = divmod(elapsed, 60)
 
         # End of computation part
-        self._logger.info(f"Computation finished and output products written in {int(minutes)}m {seconds:.2f}s")
+        logger.info(f"Computation finished and output products written in {int(minutes)}m {seconds:.2f}s")
 
     def _run(
         self,
@@ -637,13 +639,13 @@ class EOProcessorWorkFlow:
         try:
             for unit_description in self._workflow:
                 if not unit_description.active:
-                    self._logger.debug(f"{unit_description.processing_unit.identifier} is not activated")
+                    logger.debug(f"{unit_description.processing_unit.identifier} is not activated")
                     continue
                 try:
                     # check cluster health
                     self._check_cluster_health()
 
-                    self._logger.debug(f"Available product {available_products.keys()}")
+                    logger.debug(f"Available product {available_products.keys()}")
                     unit_outputs: MappingDataType = self._run_processing_unit(
                         available_adfs,
                         available_products,
@@ -664,7 +666,7 @@ class EOProcessorWorkFlow:
                     del unit_outputs
                     gc.collect()
                 except Exception as e:
-                    self._logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
+                    logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
                     self._error_policy_handler.handle(e)
         finally:
             # No longer needed at this point
@@ -699,7 +701,7 @@ class EOProcessorWorkFlow:
                 )
                 == cluster_state
             ):
-                self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
+                logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
                 raise DaskMonitorCriticalError(
                     f"Cluster is in error state ! {[s.name for s in cluster_state]}",
                 )
@@ -736,7 +738,7 @@ class EOProcessorWorkFlow:
             for output_name in unit_outputs.keys():
                 if re.match(output_payload_regex, output_name):
                     matched = True
-                    self._logger.debug(
+                    logger.debug(
                         f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
                     )
                     # Handle Cache case
@@ -763,7 +765,7 @@ class EOProcessorWorkFlow:
                         store_instances,
                     )
             if not matched:
-                self._logger.warning(
+                logger.warning(
                     f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
                     f"available outputs : {unit_outputs.keys()}",
                 )
@@ -786,7 +788,7 @@ class EOProcessorWorkFlow:
             current_output,
             Iterable,
         ):
-            self._logger.debug(f"Iterable found in {output_name}")
+            logger.debug(f"Iterable found in {output_name}")
 
             store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
             for eo_data in current_output:
@@ -888,8 +890,8 @@ class EOProcessorWorkFlow:
 
         """
         for output_unit_id, store_results in store_instances.items():
-            self._logger.debug(f"Closing id : {output_unit_id}")
-            self._logger.debug(f"Closing Stores: {store_results}")
+            logger.debug(f"Closing id : {output_unit_id}")
+            logger.debug(f"Closing Stores: {store_results}")
             for store_result in store_results:
                 if store_result.job is not None:
                     if cancel_flush:
@@ -933,7 +935,7 @@ class EOProcessorWorkFlow:
             available_store_instances,
             unit_description,
         )
-        self._logger.debug(
+        logger.debug(
             f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
         )
@@ -965,7 +967,7 @@ class EOProcessorWorkFlow:
     ) -> Tuple[MappingAuxiliary, MappingDataType]:
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():
-            self._logger.debug(f"Requesting : {prod_id}")
+            logger.debug(f"Requesting : {prod_id}")
             try:
                 if f"outputs.{prod_id}" in available_store_instances:
                     unit_inputs[prod_name] = self._get_input_from_stores(prod_id, available_store_instances)
@@ -1006,12 +1008,12 @@ class EOProcessorWorkFlow:
 
         """
         output_product_statuses = available_store_instances[f"outputs.{prod_id}"]
-        self._logger.info(f"Reusing previous outputs : {output_product_statuses}")
+        logger.info(f"Reusing previous outputs : {output_product_statuses}")
         if len(output_product_statuses) > 1:
             input_products = []
             for prod_tuple in available_store_instances[f"outputs.{prod_id}"]:
                 if prod_tuple.job is not None:
-                    self._logger.info(
+                    logger.info(
                         f"Previous job {prod_tuple.job} is not finished, closing it",
                     )
                     prod_tuple.job.result()
@@ -1072,7 +1074,7 @@ class EOProcessorWorkFlow:
                     f"{adf_id} adf is requested for {self._requested_io_adfs[adf_id]} but is not able to open it",
                 )
             io_interpreted_adf[adf_id] = new_adf
-            self._logger.debug(f"Adding ADF : {new_adf} to the available list")
+            logger.debug(f"Adding ADF : {new_adf} to the available list")
         return io_interpreted_adf
 
     def open_input_products(
@@ -1092,7 +1094,7 @@ class EOProcessorWorkFlow:
         """
         io_opened_products: dict[str, DataType | Iterable[DataType]] = {}
         for input_product in inputs_io_products.values():
-            self._logger.debug(f"Opening product : {input_product}")
+            logger.debug(f"Opening product : {input_product}")
             input_product_path: str = input_product.path
             product_id = input_product.id
             input_type = input_product.path_type
@@ -1208,7 +1210,7 @@ class EOProcessorWorkFlow:
 
         """
         # DataTree prevails in case of zarr store and datatree activated
-        self._logger.debug(f"Reading : {path} with params {reader_params}")
+        logger.debug(f"Reading : {path} with params {reader_params}")
         product = open_datatree(engine=engine, filename_or_obj=path, **reader_params)
         product.name = product_id
         return product
@@ -1282,7 +1284,7 @@ class EOProcessorWorkFlow:
         Write an output product
         """
 
-        self._logger.debug(
+        logger.debug(
             f"In single product write {output_id} of type {output_type} in {output_path} "
             f"with param {writer_params}: {eo_data.name}",
         )
@@ -1296,29 +1298,28 @@ class EOProcessorWorkFlow:
         )
         writer_params = writer_params if writer_params is not None else {}
         # This will write the product
-        self._logger.info(
+        logger.info(
             f"Writing Datatree {eo_data.name} to {product_path} with params {writer_params}",
         )
         if EOConfiguration().has_value("dask__export_graphs"):
             folder = Path(EOConfiguration().dask__export_graphs)
-            self._logger.debug(f"EOVariables Dask graphs export requested in {folder}")
+            logger.debug(f"EOVariables Dask graphs export requested in {folder}")
             folder.mkdir(exist_ok=True)
             eo_data.cpm.export_dask_graph(folder)
         # Apply qualitycontrol if requested
         if apply_eoqc:
-            self._logger.info(
+            logger.info(
                 f"Applying EOQC to EOProduct '{eo_data.name}'",
             )
             eoqc_processor.check(eo_data)
         # Effectively write it down
-        self._logger.info(f"Writing : {eo_data} to {product_path}")
         writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, engine=engine, **writer_params)
         if _is_dask_delayed(writer_result):
             writer_future = _compute_dask_collection(writer_result)
             job: Job = DaskWriteJob(futures=writer_future)
         else:
             job = ImmediateJob(result=writer_result)
-        self._logger.info(f"Job  ? {job}")
+        logger.info(f"Job  ? {job}")
         return OutputWriteStatus(
             writer_params=writer_params,
             reopen_params=reopen_params,

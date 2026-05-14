@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import os
 import os.path as osp
 from collections.abc import Mapping
@@ -27,8 +29,10 @@ from xarray import DataTree
 
 from eopf.computing import AuxiliaryDataFile, MappingAuxiliary, MappingDataType
 from eopf.computing.abstract import EOProcessingUnit
-from eopf.logging import EOLogging
 
+
+
+logger = logging.getLogger(__name__)
 
 def copy_attrs(source: Any) -> Any:
     """Deep-copy mapping/list containers, keep leaves by reference."""
@@ -176,7 +180,6 @@ class ProcessVariablesUnit(EOProcessingUnit):
 class MyNewProcessor(EOProcessingUnit):
     def __init__(self) -> None:
         super().__init__()
-        self._log = EOLogging().get_logger(name="proto_s3_olci")
 
     def run(
         self,

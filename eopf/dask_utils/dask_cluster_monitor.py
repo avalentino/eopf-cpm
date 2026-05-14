@@ -19,6 +19,7 @@ cluster state monitor
 
 """
 
+import logging
 import time
 import weakref
 from enum import Flag, auto
@@ -26,10 +27,12 @@ from typing import Any, Dict, Mapping
 
 from distributed import Client
 
-from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.failure_monitor_plugin import FailureMonitorPlugin
+
+
+logger = logging.getLogger(__name__)
 
 
 class ClusterState(Flag):
@@ -68,10 +71,9 @@ class DaskClusterMonitor:
         max_cpu_threshold : max cpu to consider over cpu usage
         idle_threshold : threshold to declare worker idle stuck
         """
-        self._logger = EOLogging().get_logger("eopf.dask_utils.dask_cluster_monitor")
         dask_client = dask_helpers.get_distributed_client()
         if dask_client is None:
-            self._logger.info("No distributed client found, nothing to monitor")
+            logger.info("No distributed client found, nothing to monitor")
         self._dask_client = dask_client
         if self._dask_client is not None:
             self._dask_client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
@@ -108,12 +110,12 @@ class DaskClusterMonitor:
 
         # if client is not in a running state
         if self._dask_client.status != "running":
-            self._logger.warning("Dask client is not in a running state !!!!")
+            logger.warning("Dask client is not in a running state !!!!")
 
         # Check failures on scheduler
         failures = self._get_failures()
         if len(failures) != 0:
-            self._logger.warning(f"Found error in tasks : {failures}")
+            logger.warning(f"Found error in tasks : {failures}")
             return self._update_cluster_state(ClusterState.FAILURES, 0)
 
         # Starting per worker analysis
@@ -121,7 +123,7 @@ class DaskClusterMonitor:
         snapshot = self._get_worker_snapshot()
 
         if len(snapshot) == 0:
-            self._logger.warning("No workers found !!!!")
+            logger.warning("No workers found !!!!")
             return self._update_cluster_state(ClusterState.NO_WORKERS, 0)
 
         # Check paused workers
@@ -238,10 +240,10 @@ class DaskClusterMonitor:
                 and stats["task_counts"].get("executing", 0) == 0
                 and (stats["cpu"] < self._idle_threshold or stats["status"] == "paused")
             ):
-                self._logger.warning(f"Possible stuck spill: {addr} (spilled {format_bytes(spilled)})")
+                logger.warning(f"Possible stuck spill: {addr} (spilled {format_bytes(spilled)})")
                 stucks.append(addr)
         if len(stucks) == len(snapshot):
-            self._logger.warning("All workers are stucks !!!!")
+            logger.warning("All workers are stucks !!!!")
             return prev_status | ClusterState.STUCK_SPILL
         return prev_status
 
@@ -263,10 +265,10 @@ class DaskClusterMonitor:
         for addr, stats in snapshot.items():
             cpu = stats["cpu"]
             if cpu > self._max_cpu_threshold and stats["task_counts"].get("executing", 0) != 0:
-                self._logger.warning(f"Possible high cpu usage: {addr} (cpu {cpu})")
+                logger.warning(f"Possible high cpu usage: {addr} (cpu {cpu})")
                 highs.append(addr)
         if len(highs) == len(snapshot):
-            self._logger.warning("All workers are in high processing !!!!")
+            logger.warning("All workers are in high processing !!!!")
             return prev_status | ClusterState.STUCK_PROCESSING
         return prev_status
 
@@ -288,7 +290,7 @@ class DaskClusterMonitor:
             if stats["status"] == "paused":
                 paused.append(addr)
         if len(paused) == len(snapshot):
-            self._logger.warning("All workers are paused !!!!")
+            logger.warning("All workers are paused !!!!")
             return prev_status | ClusterState.PAUSED
         return prev_status
 
@@ -309,9 +311,9 @@ class DaskClusterMonitor:
         for addr, stats in snapshot.items():
             mem_pct = stats.get("memory_ratio", 0)
             if mem_pct > self._memory_threshold:
-                self._logger.warning(f"High memory usage: {addr} ({mem_pct:.1f}%)")
+                logger.warning(f"High memory usage: {addr} ({mem_pct:.1f}%)")
                 high_mem_workers.append(addr)
         if len(high_mem_workers) == len(snapshot):
-            self._logger.warning("All workers are in high memory usage !!!!")
+            logger.warning("All workers are in high memory usage !!!!")
             return prev_status | ClusterState.STUCK_MEMORY
         return prev_status

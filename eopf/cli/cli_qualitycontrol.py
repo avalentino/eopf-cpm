@@ -18,13 +18,13 @@ cli_qualitycontrol_triggers.py
 QualityControl CLI command implementation
 """
 
+import logging
 from pathlib import Path
 
 import click
 from xarray import DataTree
 
 from eopf import __version__, open_datatree, write_datatree
-from eopf.logging import EOLogging
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
 
@@ -70,7 +70,7 @@ def qualitycontrol_check(
     add_config_folder: str | None,
 ) -> None:
     """Apply quality control checks on a product."""
-    logger = EOLogging().get_logger()
+    logger = logging.getLogger()
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Checking product {product_path}")
 

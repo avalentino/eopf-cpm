@@ -30,9 +30,16 @@ Before anything let's setup the various cpm :
 .. jupyter-execute::
 
    from eopf import EOConfiguration
+   from eopf.logging import set_dask_log_level
 
-   EOConfiguration().logging__level = "DEBUG"
    EOConfiguration().logging__dask_level = "DEBUG"
+   set_dask_log_level(EOConfiguration().logging__dask_level)
+
+``logging__level`` is not set here because it is no longer enforced globally.
+``logging__dask_level`` is also not applied automatically outside triggering,
+so the example calls :func:`~eopf.logging.log.set_dask_log_level` explicitly.
+Configure Python logging explicitly with :mod:`logging` or the helpers in
+:mod:`eopf.logging`.
 
 Create your first product
 -------------------------

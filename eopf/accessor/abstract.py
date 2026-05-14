@@ -21,6 +21,7 @@ abstract classes definition for EOAccessors
 
 """
 
+import logging
 import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
@@ -31,10 +32,12 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
-from eopf.logging import EOLogging
 
 if TYPE_CHECKING:
     from xarray import DataArray, Dataset
+
+
+logger = logging.getLogger(__name__)
 
 
 class AccessorStatus(enum.Enum):
@@ -68,7 +71,6 @@ class EOAccessor(ABC):
         self._mode: OpeningMode = "r"
         self._config: dict[str, Any] = {}
         self._kwargs = kwargs
-        self._logger = EOLogging().get_logger("eopf.accessor.abstract")
         self._chunk_sizes: Optional[ChunkType] = None
 
     def open(
@@ -89,7 +91,7 @@ class EOAccessor(ABC):
             extra kwargs of open on library used
         """
         if self._status == AccessorStatus.OPEN:
-            self._logger.warning(f"Accessor {self} is already open !!!")
+            logger.warning(f"Accessor {self} is already open !!!")
         self._status = AccessorStatus.OPEN
         self._mode = mode
         self._chunk_sizes = chunk_sizes

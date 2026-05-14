@@ -21,22 +21,36 @@ from pathlib import Path
 
 import pytest
 import zarr
+from aiohttp import BasicAuth
 from kerchunk import hdf
 
 from eopf.common.file_utils import (
     AnyPath,
     any_matching_file_contains_pattern,
+    compute_json_size,
     file_md5,
     format_s3_cloud_config,
+    is_local_path,
+    join_uri,
     load_json_file,
     load_yaml_file,
+    local_url_to_path,
+    make_absolute_path,
+    pattern_missing_in_matching_files,
     replace_text_in_json,
+    resolve_storage_options_from_secrets,
+    storage_options_to_obstore_config,
 )
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from eopf.common.temp_utils import EOLocalTemporaryFolder
+from eopf.common.yaml_codecs import register_yaml_codecs
+from eopf.config import EOConfiguration
+from eopf.config.secret_providers.file_secret_store import FileSecretStore
+from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions import MissingConfigurationParameterError
 
-SAMPLE_OL_1_EFR = (
+SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
+SAMPLE_OL_1_EFR_zip = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3.zip"
 )
 SAMPLE_LEGACY_NOISE = """
@@ -66,6 +80,21 @@ def embedbed_test_data_folder_str(EMBEDED_TEST_DATA_FOLDER_UNIT):
     return str(EMBEDED_TEST_DATA_FOLDER_UNIT)
 
 
+@pytest.fixture
+def sample_ol_1_efr() -> str:
+    return SAMPLE_OL_1_EFR
+
+
+@pytest.fixture
+def sample_ol_1_efr_zip() -> str:
+    return SAMPLE_OL_1_EFR_zip
+
+
+@pytest.fixture
+def stac_extension_schema_url() -> str:
+    return "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json"
+
+
 @pytest.mark.unit
 def test_load_yaml_file(embedbed_test_data_folder_str):
     trigger_filename = "trigger.yaml"
@@ -78,6 +107,33 @@ def test_load_yaml_file(embedbed_test_data_folder_str):
 
 
 @pytest.mark.unit
+def test_load_yaml_file_supports_aiohttp_basic_auth_codec(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    register_yaml_codecs()
+    monkeypatch.setenv("BASIC_AUTH_TOKEN", "test-token")
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text(
+        "\n".join(
+            [
+                "storage_options:",
+                "  client_kwargs:",
+                "    trust_env: true",
+                "    auth: !BasicAuth",
+                "      login: ignored",
+                "      token: $BASIC_AUTH_TOKEN",
+            ],
+        ),
+        encoding="utf-8",
+    )
+
+    payload = load_yaml_file(payload_file)
+
+    auth = payload["storage_options"]["client_kwargs"]["auth"]
+    assert isinstance(auth, BasicAuth)
+    assert auth.login == "ignored"
+    assert auth.password == "test-token"
+
+
+@pytest.mark.unit
 def test_load_json_file(embedbed_test_data_folder_str):
     trigger_filename = "trigger.json"
     filepath = os.path.join(embedbed_test_data_folder_str, "triggering", trigger_filename)
@@ -86,6 +142,105 @@ def test_load_json_file(embedbed_test_data_folder_str):
         load_json_file(os.path.join(embedbed_test_data_folder_str, "trigger_not.json"))
     with pytest.raises(Exception):
         load_json_file(os.path.join(embedbed_test_data_folder_str, "fileutils", "malformed.json"))
+
+
+@pytest.mark.unit
+def test_resolve_storage_options_from_eoconfiguration_non_s3_inputs(tmp_path: Path):
+    storage_options = {"anon": True}
+
+    assert resolve_storage_options_from_secrets(tmp_path / "local.json", storage_options) == storage_options
+    assert resolve_storage_options_from_secrets(object(), storage_options) == storage_options
+
+
+@pytest.mark.unit
+def test_resolve_storage_options_from_eoconfiguration_keeps_explicit_credentials():
+    storage_options = {"key": "explicit-key", "secret": "explicit-secret"}
+
+    assert (
+        resolve_storage_options_from_secrets("s3://dpr-cpm-input/cpm/unit_test_data/product", storage_options)
+        == storage_options
+    )
+
+
+@pytest.mark.unit
+def test_resolve_storage_options_from_secrets_uses_secret_binding(tmp_path: Path):
+    SecretsManager.clear()
+    secrets_manager = SecretsManager()
+
+    secret_file = tmp_path / "secrets.json"
+    secret_file.write_text(
+        json.dumps(
+            {
+                "secret_bindings": {"dpr-cpm-input/cpm/unit_test_data": "test_data"},
+                "test_data": {
+                    "key": "resolved-key",
+                    "secret": "resolved-secret",
+                    "client_kwargs": {
+                        "endpoint_url": "https://s3.example.test",
+                        "region_name": "eu-west-1",
+                    },
+                },
+            },
+        ),
+        encoding="utf-8",
+    )
+
+    try:
+        secrets_manager.add_provider(FileSecretStore(secret_file))
+
+        assert resolve_storage_options_from_secrets("s3://dpr-cpm-input/other", None) is None
+        assert resolve_storage_options_from_secrets(
+            "s3://dpr-cpm-input/cpm/unit_test_data/product",
+            {"anon": False},
+        ) == {
+            "anon": False,
+            "key": "resolved-key",
+            "secret": "resolved-secret",
+            "client_kwargs": {
+                "endpoint_url": "https://s3.example.test",
+                "region_name": "eu-west-1",
+            },
+        }
+    finally:
+        SecretsManager.clear()
+
+
+@pytest.mark.unit
+def test_local_path_helpers(tmp_path: Path):
+    plain_path = tmp_path / "data.txt"
+    file_url = plain_path.as_uri()
+
+    assert is_local_path(plain_path)
+    assert is_local_path(str(plain_path))
+    assert is_local_path(file_url)
+    assert not is_local_path("s3://bucket/key")
+
+    assert local_url_to_path(file_url) == plain_path
+    assert local_url_to_path(str(plain_path)) == plain_path
+
+
+@pytest.mark.unit
+def test_join_uri_for_local_file_and_remote_paths(tmp_path: Path):
+    assert join_uri(str(tmp_path), "child.txt") == str(tmp_path / "child.txt")
+    assert join_uri(tmp_path.as_uri(), "child.txt") == (tmp_path / "child.txt").as_uri()
+    assert join_uri("s3://bucket/prefix/", "child.txt") == "s3://bucket/prefix/child.txt"
+
+
+@pytest.mark.unit
+def test_make_absolute_path_with_current_directory_and_reference(tmp_path: Path):
+    cwd_relative = make_absolute_path("relative.txt")
+    assert cwd_relative == (Path.cwd() / "relative.txt").absolute()
+
+    ref_dir = tmp_path / "ref_dir"
+    ref_dir.mkdir()
+    assert make_absolute_path("child.txt", ref_dir) == (ref_dir / "child.txt").absolute()
+
+    ref_file = ref_dir / "config.yaml"
+    ref_file.touch()
+    assert make_absolute_path("sibling.txt", ref_file) == (ref_dir / "sibling.txt").absolute()
+
+    absolute = tmp_path / "already_absolute.txt"
+    assert make_absolute_path(absolute, ref_file) == absolute
 
 
 @pytest.mark.unit
@@ -275,6 +430,20 @@ def test_any_path_mkdir(OUTPUT_DIR):
 
 
 @pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_mkdir_s3(s3_output_test_data, s3_output_config_real):
+    protocol, bucket = s3_output_test_data
+    path_obj = AnyPath(f"{protocol}://{bucket}/test_any_path_mkdir_s3", **s3_output_config_real)
+
+    try:
+        path_obj.mkdir(exist_ok=True)
+        assert path_obj.exists()
+        assert (path_obj / ".keep").exists()
+    finally:
+        path_obj.rm(recursive=True)
+
+
+@pytest.mark.unit
 def test_any_path_find(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.find()
@@ -345,6 +514,19 @@ def test_any_path_find_relative(embedbed_test_data_folder_str):
         full_path = "./" + "OLCI_COG_light"
         path_obj = AnyPath(full_path)
         assert len(path_obj.find(".*.nc")) != 0
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_find_remote(s3_test_data, s3_config_real, sample_ol_1_efr):
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", sample_ol_1_efr)
+    path_obj = AnyPath(full_path, **s3_config_real)
+
+    results = path_obj.find(r".*/Oa12_.*\.nc")
+
+    assert len(results) == 2
+    assert all(isinstance(result, AnyPath) for result in results)
+    assert sorted(result.basename for result in results) == ["Oa12_radiance.nc", "Oa12_radiance_unc.nc"]
 
 
 @pytest.mark.unit
@@ -571,7 +753,7 @@ def test_any_path_cat(embedbed_test_data_folder_str):
         ("dead_product.zip", True, False, False, False, 0, False, "s3"),
         ("test_product.SAFE", True, True, False, True, 6, False, "s3"),
         ("dead_product.SAFE", True, False, False, False, 0, False, "s3"),
-        (SAMPLE_OL_1_EFR, True, True, False, True, 52, True, "zip"),
+        (SAMPLE_OL_1_EFR_zip, True, True, False, True, 52, True, "zip"),
     ],
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_zip"],
 )
@@ -614,12 +796,260 @@ def test_any_path_glob_remote(s3_test_data, s3_config_real):
     Unit test for AnyPath.glob() on remote filesystem
     """
 
-    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", SAMPLE_OL_1_EFR)
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", SAMPLE_OL_1_EFR_zip)
     path_obj = AnyPath(full_path, **s3_config_real)
 
     results = path_obj.glob("Oa12_*.nc")
     assert len(results) == 2
     assert isinstance(results[0], AnyPath)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_glob_remote_url_has_no_duplicate_prefix(s3_test_data, s3_config_real, sample_ol_1_efr_zip):
+    """
+    Regression test for fsspec/s3fs glob results already being bucket-qualified.
+    """
+
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", sample_ol_1_efr_zip)
+    path_obj = AnyPath(full_path, **s3_config_real)
+
+    results = path_obj.glob("Oa12_*.nc")
+
+    assert len(results) == 2
+    for result in results:
+        print(repr(result))
+        assert result.url.startswith(f"{s3_test_data[0]}://{s3_test_data[1]}/{sample_ol_1_efr_zip}/")
+        assert result.url.endswith(result.basename)
+        assert f"{sample_ol_1_efr_zip}/{s3_test_data[1]}/" not in result.url
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_find_remote_url_has_no_duplicate_prefix(s3_test_data, s3_config_real, sample_ol_1_efr_zip):
+    """
+    Regression test for fsspec/s3fs find results already being bucket-qualified.
+    """
+
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", sample_ol_1_efr_zip)
+    path_obj = AnyPath(full_path, **s3_config_real)
+
+    results = path_obj.find(r".*/Oa12_.*\.nc")
+
+    assert len(results) == 2
+    for result in results:
+        assert result.url.startswith(f"{s3_test_data[0]}://{s3_test_data[1]}/{sample_ol_1_efr_zip}/")
+        assert result.url.endswith(result.basename)
+        assert f"{sample_ol_1_efr_zip}/{s3_test_data[1]}/" not in result.url
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "returned_fs_path",
+    [
+        "dpr-cpm-input/cpm/unit_test_data/"
+        "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3/"
+        "Oa12_radiance.nc",
+        "cpm/unit_test_data/"
+        "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3/"
+        "Oa12_radiance.nc",
+    ],
+)
+def test_any_path_s3_fs_path_to_url_handles_bucket_qualified_and_relative_paths(returned_fs_path):
+    """
+    S3 paths returned by fsspec are exposed as canonical user-facing s3:// URLs.
+    """
+    product = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
+    path_obj = AnyPath(f"s3://dpr-cpm-input/cpm/unit_test_data/{product}", anon=True)
+
+    assert (
+        path_obj._fs_path_to_url(returned_fs_path)
+        == f"s3://dpr-cpm-input/cpm/unit_test_data/{product}/Oa12_radiance.nc"
+    )
+    assert (
+        path_obj._url_to_fs_path(path_obj._fs_path_to_url(returned_fs_path))
+        == f"dpr-cpm-input/cpm/unit_test_data/{product}/Oa12_radiance.nc"
+    )
+
+
+@pytest.mark.unit
+def test_any_path_s3_fs_path_normalization_keeps_empty_path_empty():
+    """
+    Empty S3 child paths stay empty instead of expanding to the current base path.
+    """
+    path_obj = AnyPath("s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio", anon=True)
+
+    assert path_obj._path_model.normalize_s3_fs_path("") == ""
+    assert path_obj._path_model.normalize_s3_fs_path("/") == ""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "returned_fs_path",
+    [
+        "dpr-cpm-input/cpm/unit_test_data/"
+        "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3/"
+        "Oa12_radiance.nc",
+        "cpm/unit_test_data/"
+        "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3/"
+        "Oa12_radiance.nc",
+    ],
+)
+def test_any_path_find_s3_matches_immediate_children_from_bucket_qualified_and_relative_paths(
+    monkeypatch,
+    returned_fs_path,
+):
+    """
+    S3 find results match immediate child files whether fsspec returns bucket-qualified or relative paths.
+    """
+    product = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
+    path_obj = AnyPath(f"s3://dpr-cpm-input/cpm/unit_test_data/{product}", anon=True)
+    monkeypatch.setattr(path_obj.fs, "find", lambda _: [returned_fs_path])
+
+    results = path_obj.find(r".*/Oa12_.*\.nc")
+
+    assert len(results) == 1
+    assert results[0].url == f"s3://dpr-cpm-input/cpm/unit_test_data/{product}/Oa12_radiance.nc"
+
+
+@pytest.mark.unit
+def test_any_path_s3_fs_path_to_url_handles_relative_paths_from_wildcard_base():
+    """
+    Relative S3 children from wildcard bases are resolved under the non-wildcard prefix.
+    """
+    path_obj = AnyPath("s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/*.jp2", anon=True)
+
+    assert (
+        path_obj._path_model.normalize_s3_fs_path("small_raster.jp2")
+        == "dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/small_raster.jp2"
+    )
+    assert (
+        path_obj._fs_path_to_url("small_raster.jp2")
+        == "s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/small_raster.jp2"
+    )
+
+
+@pytest.mark.unit
+def test_any_path_s3_dirname_keeps_url_and_fs_path_aligned():
+    """
+    dirname() keeps S3 filesystem paths and user-facing URLs pointed at the same prefix.
+    """
+    path_obj = AnyPath("s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio/*.jp2", anon=True)
+
+    dirname = path_obj.dirname()
+
+    assert dirname.fs_path == "dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio"
+    assert dirname.url == "s3://dpr-cpm-input/cpm/unit_test_data/embedbed/rasterio"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "path",
+    [
+        "s3://bucket/key",
+        "file:///tmp/data.json",
+        "http://example.test/data.json",
+        "https://example.test/data.json",
+    ],
+)
+def test_any_path_fs_path_to_url_keeps_already_protocol_qualified_paths(path):
+    """
+    Already qualified URLs are returned unchanged regardless of the current filesystem.
+    """
+    path_obj = AnyPath("base/path")
+
+    assert path_obj._fs_path_to_url(path) == path
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("protocol", ["http", "https"])
+def test_any_path_http_fs_path_url_roundtrip(protocol):
+    """
+    HTTP(S) URL conversion preserves the original scheme and keeps URLs filesystem-ready.
+    """
+    path_obj = AnyPath(f"{protocol}://example.test/base/data.json")
+
+    assert path_obj._fs_path_to_url("example.test/base/child.json") == f"{protocol}://example.test/base/child.json"
+    assert path_obj._fs_path_to_url(f"{protocol}://example.test/base/child.json") == (
+        f"{protocol}://example.test/base/child.json"
+    )
+    assert path_obj._url_to_fs_path(f"{protocol}://example.test/base/child.json") == (
+        f"{protocol}://example.test/base/child.json"
+    )
+
+
+@pytest.mark.unit
+def test_any_path_http_fs_path_url_roundtrip_preserves_query_and_fragment():
+    """
+    HTTP(S) URL conversion preserves query strings and fragments on already qualified URLs.
+    """
+    path_obj = AnyPath("https://example.test/base/data.json?token=abc#section")
+
+    assert path_obj._fs_path_to_url("example.test/base/child.json?token=abc") == (
+        "https://example.test/base/child.json?token=abc"
+    )
+    assert path_obj._fs_path_to_url("https://example.test/base/child.json?token=abc#section") == (
+        "https://example.test/base/child.json?token=abc#section"
+    )
+    assert path_obj._url_to_fs_path("https://example.test/base/child.json?token=abc#section") == (
+        "https://example.test/base/child.json?token=abc#section"
+    )
+
+
+@pytest.mark.unit
+def test_any_path_file_url_uses_local_filesystem(tmp_path: Path):
+    """
+    file:// inputs are handled as local filesystem resources while preserving accepted file URLs.
+    """
+    source = tmp_path / "schema.json"
+    source.write_text('{"title": "local"}', encoding="utf-8")
+    path_obj = AnyPath(source.as_uri())
+
+    assert path_obj.protocol == "local"
+    assert path_obj.exists()
+    assert path_obj.fs.exists(path_obj._url_to_fs_path(path_obj.url))
+    assert path_obj._fs_path_to_url(path_obj.fs_path) == path_obj.fs_path
+    with path_obj.open("r") as file_obj:
+        assert json.load(file_obj) == {"title": "local"}
+
+
+@pytest.mark.unit
+def test_any_path_fs_path_to_url_keeps_local_absolute_path(tmp_path: Path):
+    """
+    Local absolute filesystem paths are not joined again to the AnyPath base URL.
+    """
+    path_obj = AnyPath(str(tmp_path))
+    absolute_child = str(tmp_path / "child.json")
+
+    assert path_obj._fs_path_to_url(absolute_child) == absolute_child
+
+
+@pytest.mark.unit
+def test_any_path_fs_path_to_url_joins_relative_non_s3_path():
+    """
+    Relative non-S3 child paths are exposed below the current user-facing base URL.
+    """
+    path_obj = AnyPath("base/path")
+
+    assert path_obj._fs_path_to_url("child.json") == "base/path/child.json"
+    assert path_obj._url_to_fs_path("base/path/child.json") == "base/path/child.json"
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_zip_s3_child_url_preserves_archive_protocol_stack(s3_test_data, s3_config_real):
+    """
+    zip::s3 archive children keep the archive protocol stack in their user-facing URL.
+    """
+    protocol, base_path = s3_test_data
+    archive_url = f"zip::{protocol}://{base_path}/{SAMPLE_OL_1_EFR_zip}"
+    path_obj = AnyPath(archive_url, **s3_config_real)
+
+    child = path_obj / "Oa12_radiance.nc"
+
+    assert path_obj.protocol_list() == ["zip", "s3"]
+    assert child.fs_path.endswith("Oa12_radiance.nc")
+    assert child.url == f"{archive_url}/Oa12_radiance.nc"
 
 
 @pytest.mark.unit
@@ -730,7 +1160,7 @@ def test_any_path_make_absolute(ref, path, abspath):
     ref_any = AnyPath(ref) if ref is not None else None
     current = AnyPath(path)
 
-    assert current.make_absolute(ref_any).path == abspath
+    assert current.make_absolute(ref_any).fs_path == abspath
 
 
 @pytest.mark.unit
@@ -744,7 +1174,7 @@ def test_any_path_get(embedbed_test_data_folder_str):
     path_obj = AnyPath(full_path)
 
     local_path = path_obj.get()
-    assert local_path == path_obj.path
+    assert local_path == path_obj.fs_path
 
     with open(full_path, "rb") as file_obj:
         ref_data = file_obj.read()
@@ -785,12 +1215,93 @@ def test_any_path_reference(embedbed_test_data_folder_str):
     full_path = osp.join(embedbed_test_data_folder_str, "accessor", "netcdf", "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
     first_obj = AnyPath(full_path)
     with first_obj.open() as nc_file:
-        zarr_compatible_data = hdf.SingleHdf5ToZarr(nc_file, first_obj.path).translate()
+        zarr_compatible_data = hdf.SingleHdf5ToZarr(nc_file, first_obj.fs_path).translate()
 
     path_obj = AnyPath("reference://", parent=first_obj, fo=zarr_compatible_data)
     assert path_obj.protocol == "reference"
     ds = zarr.open(path_obj.to_zarr_store())
     assert isinstance(ds["x_an"], zarr.Array)
+
+
+@pytest.mark.unit
+def test_any_path_to_zarr_store_local(tmp_path: Path):
+    """
+    Local paths produce a zarr local store rooted at the requested filesystem path.
+    """
+    path_obj = AnyPath(str(tmp_path / "local.zarr"))
+
+    store = path_obj.to_zarr_store()
+
+    assert type(store).__name__ == "LocalStore"
+    assert str(store).endswith("/local.zarr")
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_any_path_to_zarr_store_s3(s3_test_data, s3_config_real):
+    """
+    S3 zarr paths produce a remote zarr store that can be opened by zarr.
+    """
+    from zarr.storage import FsspecStore, ObjectStore
+
+    protocol, base_path = s3_test_data
+    path_obj = AnyPath(f"{protocol}://{base_path}/olci_zarr_test.zarr", **s3_config_real)
+
+    store = path_obj.to_zarr_store()
+
+    assert isinstance(store, (FsspecStore, ObjectStore))
+    assert zarr.open(store, mode="r")
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("protocol", ["http", "https"])
+def test_any_path_open_and_get_http(protocol, stac_extension_schema_url):
+    """
+    HTTP(S) paths can be read directly and downloaded to the local temporary cache.
+    """
+    url = stac_extension_schema_url.replace("https://", f"{protocol}://", 1)
+    path_obj = AnyPath(url)
+
+    with path_obj.open("r") as file_obj:
+        opened_schema = json.load(file_obj)
+
+    local_path = path_obj.get()
+    with local_path.open("r") as file_obj:
+        downloaded_schema = json.load(file_obj)
+
+    assert opened_schema["title"] == "eopf extension for STAC"
+    assert downloaded_schema == opened_schema
+
+
+@pytest.mark.unit
+def test_any_path_get_url_and_params():
+    local_path = AnyPath("local/path")
+    assert local_path.get_url_and_params() == ("local/path", {})
+
+    s3_path = AnyPath("s3://bucket/key", anon=True, client_kwargs={"endpoint_url": "https://s3.example.test"})
+    assert s3_path.get_url_and_params() == (
+        "s3://bucket/key",
+        {"storage_options": {"anon": True, "client_kwargs": {"endpoint_url": "https://s3.example.test"}}},
+    )
+
+
+@pytest.mark.unit
+def test_any_path_get_size_and_number_of_files(tmp_path: Path):
+    first = tmp_path / "first.txt"
+    second_dir = tmp_path / "nested"
+    second_dir.mkdir()
+    second = second_dir / "second.txt"
+    first.write_text("abc", encoding="utf-8")
+    second.write_text("12345", encoding="utf-8")
+
+    file_path = AnyPath(str(first))
+    dir_path = AnyPath(str(tmp_path))
+
+    assert file_path.get_size() == 3
+    assert dir_path.get_size() == 8
+    assert dir_path.get_number_of_files() == 2
+    with pytest.raises(NotADirectoryError):
+        file_path.get_number_of_files()
 
 
 @pytest.mark.unit
@@ -825,17 +1336,17 @@ def test_any_path_dirname(embedbed_test_data_folder_str):
 
     dir_b = path_b.dirname()
     assert isinstance(dir_b, AnyPath)
-    assert dir_b.path == path_a.path
+    assert dir_b.fs_path == path_a.fs_path
 
     dir_c = path_c.dirname()
-    if platform.system() == "Windows" and dir_c.path == "/" and path_c.path == "C:":
-        path_c._path = "/"
-    assert dir_c.path == path_c.path
+    if platform.system() == "Windows" and dir_c.fs_path == "/" and path_c.fs_path == "C:":
+        path_c._set_path_model(fs_path="/")
+    assert dir_c.fs_path == path_c.fs_path
 
     dir_d = path_d.dirname().absolute
     dir_dir_d = dir_d.dirname()
-    assert dir_d.absolute.path == os.path.normpath(cwd)
-    assert dir_dir_d.absolute.path == os.path.normpath(osp.dirname(cwd))
+    assert dir_d.absolute.fs_path == os.path.normpath(cwd)
+    assert dir_dir_d.absolute.fs_path == os.path.normpath(osp.dirname(cwd))
 
     # Zip filesystem
     full_path = osp.join(embedbed_test_data_folder_str, "fileutils", "OLCI_COG_light.zip")
@@ -844,9 +1355,9 @@ def test_any_path_dirname(embedbed_test_data_folder_str):
     dir_obj = path_obj.dirname()
     dir_dir_obj = dir_obj.dirname()
 
-    assert path_obj.path == "OLCI_COG_light/attrs.json"
-    assert dir_obj.path == "OLCI_COG_light"
-    assert dir_dir_obj.path == ""
+    assert path_obj.fs_path == "OLCI_COG_light/attrs.json"
+    assert dir_obj.fs_path == "OLCI_COG_light"
+    assert dir_dir_obj.fs_path == ""
 
 
 @pytest.mark.unit
@@ -916,8 +1427,8 @@ def test_any_path_info(embedbed_test_data_folder_str):
         ("s3://bucket/data", False, ["s3"]),
         ("s3:bucket/data", False, ["s3"]),
         ("embedbed_test_data_folder_str/fileutils/OLCI_COG_light.zip", False, ["zip", "local"]),
-        ("S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR, True, ["zip", "s3"]),
-        ("zip::S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR, True, ["zip", "s3"]),
+        ("S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR_zip, True, ["zip", "s3"]),
+        ("zip::S3_TEST_DATA_FOLDER/" + SAMPLE_OL_1_EFR_zip, True, ["zip", "s3"]),
     ],
     ids=["file", "s3", "s3_short", "zip", "zip_s3", "zip::s3"],
 )
@@ -959,7 +1470,7 @@ def test_any_path_add():
     result = path_obj + ".txt"
 
     assert isinstance(result, AnyPath)
-    assert result.path.endswith("file.txt")
+    assert result.fs_path.endswith("file.txt")
 
 
 @pytest.mark.unit
@@ -999,6 +1510,24 @@ def test_check_for_substring(tmp_path):
 
 
 @pytest.mark.unit
+def test_pattern_missing_in_matching_files(tmp_path: Path):
+    annotation = tmp_path / "annotation"
+    annotation.mkdir()
+    (annotation / "metadata.xml").write_text("<root>expected</root>", encoding="utf-8")
+
+    assert not pattern_missing_in_matching_files(str(tmp_path), "annotation/*.xml", "expected")
+    assert pattern_missing_in_matching_files(str(tmp_path), "annotation/*.xml", "missing")
+    assert pattern_missing_in_matching_files(str(tmp_path), "annotation/*.txt", "expected")
+
+
+@pytest.mark.unit
+def test_compute_json_size():
+    payload = {"value": "é", "items": [1, 2]}
+
+    assert compute_json_size(payload) == len(json.dumps(payload).encode("utf-8"))
+
+
+@pytest.mark.unit
 def test_replace_text_in_json():
     text = "Old"
     replacement = "NEW"
@@ -1029,6 +1558,29 @@ def test_valid_config_with_client_kwargs():
 
     assert result == cfg
     assert result is not cfg  # defensive copy
+
+
+@pytest.mark.unit
+def test_storage_options_to_obstore_config():
+    storage_options = {
+        "key": "my-key",
+        "secret": "my-secret",
+        "token": "session-token",
+        "anon": True,
+        "client_kwargs": {
+            "endpoint_url": "https://s3.example.com",
+            "region_name": "eu-west-1",
+        },
+    }
+
+    assert storage_options_to_obstore_config(storage_options) == {
+        "access_key_id": "my-key",
+        "secret_access_key": "my-secret",
+        "session_token": "session-token",
+        "endpoint": "https://s3.example.com",
+        "region": "eu-west-1",
+        "skip_signature": True,
+    }
 
 
 @pytest.mark.unit

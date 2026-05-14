@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import logging
 import json
 import re
 from pathlib import Path
@@ -20,7 +21,6 @@ from xml.etree.ElementTree import ElementTree
 
 from eopf.common import xml_utils
 from eopf.formatting import EOFormatterFactory
-from eopf.logging import EOLogging
 
 # main config
 from eopf.store.mapping_factory import EOPFAbstractMappingFactory
@@ -47,7 +47,7 @@ def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: st
     xpath
     data
     """
-    logger = EOLogging().get_logger("eopf.store")
+    logger = logging.getLogger("eopf.store")
     path_list = xpath.split("/@")
     for node in xml_utils.get_xpath_results(tree, path_list[0], namespaces=namespaces):
         # a/@b means attrib b of a. If there is no /@ it's not an attrib but the content (text) of the node.
@@ -76,7 +76,7 @@ def to_jinja_pattern(attr_path_list: list[str], pattern_type: Optional[str] = ""
     -------
 
     """
-    logger = EOLogging().get_logger("eopf.store")
+    logger = logging.getLogger("eopf.store")
     jinja_attr_path = _to_str_path(attr_path_list)
     if pattern_type in [None, "", "to_int", "to_float"]:
         return "{{ " + jinja_attr_path + " }}"
@@ -107,7 +107,7 @@ def _convert_tree_to_template_impl(
     namespaces: dict[str, str],
     format_factory: EOFormatterFactory,
 ) -> None:
-    logger = EOLogging().get_logger("eopf.store")
+    logger = logging.getLogger("eopf.store")
     if isinstance(attributes_mapping, dict):
         for key, attr_mapping in attributes_mapping.items():
             _convert_tree_to_template_impl(

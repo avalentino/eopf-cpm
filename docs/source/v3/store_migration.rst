@@ -16,12 +16,31 @@ For the `zarr` format we mostly provide default parameters values such as encodi
 
 For `Safe` of course you will need our EODataTreeSafeReader but it is automatically chosen by eopf.open_datatree when the path represent a SAFE product. The engine name for open_datatree is `safe`. No writer is yet available.
 
-
-What changed in MappingFactory
+What changed in AnyPath
 -----------------------------------
 
-MappingFactory no longer accepts ``AnyPath`` as mapping file or folder.
-Since mappings should always be local files, it now requires ``pathlib.Path``.
+``AnyPath`` now exposes two explicit path concepts:
+
+- ``fs_path``: path inside the active fsspec filesystem namespace.
+- ``url``: user-facing URL, including the protocol when applicable.
+
+The previous ``path`` and ``original_url`` attributes have been removed. This
+is a breaking API change. For local paths, ``fs_path`` is usually the right
+replacement. For remote stores, especially S3/Zarr stores, use ``url`` or
+``get_url_and_params()`` so the protocol and storage options are preserved.
+For S3, ``fs_path`` is normalized as ``bucket/key`` and ``url`` is normalized as
+``s3://bucket/key``. This remains true for children returned by ``ls``,
+``find`` and ``glob``.
+
+
+What changed in MappingFactory and MappingManager
+-----------------------------------
+
+``EOPFMappingFactory`` and ``EOPFMappingManager`` no longer accept ``AnyPath``
+as mapping file or folder input. Since mapping definitions are local JSON
+files, pass a ``pathlib.Path`` or a local path string through ``mapping_path``.
+``AnyPath`` is still used for product paths when mapping recognition,
+formatters, or preprocessing need to inspect the product content.
 
 
 Migration of existing mapping files

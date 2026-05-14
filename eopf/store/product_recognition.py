@@ -112,7 +112,7 @@ class EORegexpProductRecognition(EOProductRecognition):
         Example function that checks if the product name matches a filename pattern
         """
         filename_pattern = "S3._OL_1_ERR.*SEN3|S03OLCERR.*"
-        product_name = product_path.path.split("/")[-1]
+        product_name = product_path.fs_path.split("/")[-1]
         return re.match(filename_pattern, product_name) is not None
 
 

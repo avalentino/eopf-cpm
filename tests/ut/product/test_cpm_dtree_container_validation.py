@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import logging
 from copy import deepcopy
 from pathlib import Path
 
@@ -20,7 +21,6 @@ import pytest
 import xarray as xr
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.product.datatree_container_model import (
@@ -260,7 +260,7 @@ def test_container_against_model(container, container_model):
         model=container_model,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     print(container_model.model_dump_json(indent=4, exclude_unset=True))
     assert len(out_anoms) == 0
@@ -277,7 +277,7 @@ def test_container_to_model(container):
         model=new_model,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
 
@@ -306,7 +306,7 @@ def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER_UNIT):
         model=loaded,
         mode="EXACT",
         out_anomalies=out_anoms,
-        logger=EOLogging().get_logger("eopf.test.validate_model"),
+        logger=logging.getLogger("eopf.test.validate_model"),
     )
     assert len(out_anoms) == 0
 

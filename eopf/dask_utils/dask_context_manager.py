@@ -21,6 +21,7 @@ Dask context manager implementation
 
 import logging
 import math
+from importlib.metadata import PackageNotFoundError
 from importlib.util import find_spec
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
@@ -33,7 +34,6 @@ from dask.system import CPU_COUNT
 from dask.utils import parse_bytes
 from distributed import LocalCluster, get_client, get_task_stream, performance_report
 from distributed.diagnostics import MemorySampler
-from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
 from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
@@ -41,10 +41,12 @@ from eopf.dask_utils.dask_cluster_type import ClusterType
 from eopf.dask_utils.dask_helpers import wait_for_workers
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
-from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
     pass
+
+
+logger = logging.getLogger(__name__)
 
 
 class DaskContext:
@@ -115,7 +117,6 @@ class DaskContext:
 
         # internal state
         self._cluster: Optional[Any] = None
-        self._logger = EOLogging().get_logger("eopf.dask_utils.dask_context_manager")
         self._client: Optional[Client] = None
         self._performance_report: Optional[performance_report] = None
         self._task_stream: Optional[get_task_stream] = None
@@ -130,7 +131,7 @@ class DaskContext:
         # Init memory sampler
         self._init_memory_sampler(self._cluster_type)
 
-        self._logger.info(
+        logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {self._client_config} "
             f"and cluster config {self._cluster_config}",
         )
@@ -144,7 +145,7 @@ class DaskContext:
 
     def _setup_cluster(self, cluster_type: ClusterType | None) -> None:
         setup_dict: dict[ClusterType | None, Callable[[], None]] = {
-            None: lambda: self._logger.info("No cluster requested"),
+            None: lambda: logger.info("No cluster requested"),
             ClusterType.LOCAL: self._setup_local_cluster,
             ClusterType.GATEWAY: self._setup_gateway_cluster,
             ClusterType.ADDRESS: self._setup_address_cluster,
@@ -154,7 +155,7 @@ class DaskContext:
         # Setup the cluster
         setup_dict[self._cluster_type]()
         if cluster_type is not None:
-            self._logger.info(f"DASK Cluster : {str(self._cluster)}")
+            logger.info(f"DASK Cluster : {str(self._cluster)}")
 
     def __str__(self) -> str:
         cluster_type = self._cluster_type.value if self._cluster_type is not None else None
@@ -188,28 +189,28 @@ class DaskContext:
 
         """
 
-        self._logger.debug("Starting dask client and cluster")
+        logger.debug("Starting dask client and cluster")
 
         if self._cluster is not None:
             self._cluster.__enter__()
-            self._logger.debug(f"Starting dask cluster : {id(self._cluster)}")
+            logger.debug(f"Starting dask cluster : {id(self._cluster)}")
             self._client = Client(address=self._cluster, **self._client_config)
         else:
-            self._logger.debug(f"No cluster created at init(), using Client({self._client_config})")
+            logger.debug(f"No cluster created at init(), using Client({self._client_config})")
             self._client = Client(**self._client_config)
         # Initiate client
-        self._logger.info(f"Dask Client : {str(self._client)}")
-        self._logger.debug(f"Starting dask client : {id(self._client)}")
+        logger.info(f"Dask Client : {str(self._client)}")
+        logger.debug(f"Starting dask client : {id(self._client)}")
         self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
-        self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
+        logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         # Wait for the minimum workers to be available:
         if self._wait_workers:
-            self._logger.info(f"Waiting for {self._minimum_workers} workers to be ready")
+            logger.info(f"Waiting for {self._minimum_workers} workers to be ready")
             try:
                 wait_for_workers(self._minimum_workers, timeout=self._wait_timeout)
             except DaskClusterTimeout:
-                self._logger.warning("Minimum number of worker not reached !")
+                logger.warning("Minimum number of worker not reached !")
                 if self._wait_raises:
                     raise
 
@@ -243,12 +244,12 @@ class DaskContext:
 
         """
 
-        self._logger.debug(f"Stopping dask client and cluster {self}")
+        logger.debug(f"Stopping dask client and cluster {self}")
         if self._performance_report:
             try:
                 self._performance_report.__exit__(*args, **kwargs)
             except RecursionError:
-                self._logger.error(
+                logger.error(
                     "Well known dask recursion error in performance report writing, skipping the generation",
                 )
         if self._task_stream:
@@ -259,13 +260,13 @@ class DaskContext:
             self._export_memory_sampler_csv()
 
         if self._client is not None:
-            self._logger.debug(f"Stopping dask client : {id(self._client)}")
-            self._logger.debug(f"processing : {self._client.processing()}")
+            logger.debug(f"Stopping dask client : {id(self._client)}")
+            logger.debug(f"processing : {self._client.processing()}")
             self._client.unregister_worker_plugin(name="auto-gc")
             self._client.__exit__(*args, **kwargs)
 
         if self._cluster is not None:
-            self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
+            logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
             self._cluster.__exit__(*args, **kwargs)
 
         self._client = None
@@ -322,11 +323,11 @@ class DaskContext:
                 ClusterType.ADDRESS,
             ):
                 self._memory_sampler = MemorySampler()
-                self._logger.info(
+                logger.info(
                     f"Memory sampler CSV requested : {self._memory_sampler_file}, config={self._memory_sampler_config}",
                 )
             else:
-                self._logger.warning("Memory sampling can't be produced in a no dask distributed environment")
+                logger.warning("Memory sampling can't be produced in a no dask distributed environment")
 
     def _init_performance_report(self) -> None:
         if not self._performance_report_file:
@@ -339,16 +340,16 @@ class DaskContext:
         ):
             # if bokeh is missing disable reports
             if find_spec("bokeh") is None:
-                self._logger.warning(
+                logger.warning(
                     "Performance report requested but 'bokeh' is not installed. "
                     "Install it with pip or use the eopf[visualize] target",
                 )
                 self._performance_report = None
                 return
             self._performance_report = performance_report(filename=self._performance_report_file)
-            self._logger.info(f"Performance report file requested : {self._performance_report_file}")
+            logger.info(f"Performance report file requested : {self._performance_report_file}")
         else:
-            self._logger.warning("Performance report can't be produced in a no dask distributed environment")
+            logger.warning("Performance report can't be produced in a no dask distributed environment")
 
     def _init_task_stream(self) -> None:
         if not self._task_stream_file:
@@ -360,16 +361,16 @@ class DaskContext:
             ClusterType.ADDRESS,
         ):
             if find_spec("bokeh") is None:
-                self._logger.warning(
+                logger.warning(
                     "Task stream requested but 'bokeh' is not installed. "
                     "Install it with pip or use the eopf[visualize] target",
                 )
                 self._task_stream = None
                 return
             self._task_stream = get_task_stream(plot="save", filename=str(self._task_stream_file))
-            self._logger.info(f"Task stream file requested : {self._task_stream_file}")
+            logger.info(f"Task stream file requested : {self._task_stream_file}")
         else:
-            self._logger.warning("Task stream can't be produced in a no dask distributed environment")
+            logger.warning("Task stream can't be produced in a no dask distributed environment")
 
     def _detect_existing_client(self) -> None:
         """
@@ -385,13 +386,13 @@ class DaskContext:
             client = get_client()
             # if a client exist log its infos
             if client is not None:
-                self._logger.warning(
+                logger.warning(
                     f"A Dask client is already active: {id(client)} : {client}"
                     f", creating a new one can result in"
                     f"strange behaviour",
                 )
         except ValueError:
-            self._logger.debug("No Dask client active, proceeding")
+            logger.debug("No Dask client active, proceeding")
 
     def _setup_address_cluster(self) -> None:
         if "address" not in self._client_config:
@@ -461,7 +462,7 @@ class DaskContext:
             # setup gateway
             gateway_url = self._cluster_config.pop("address", None)  # can be omitted if in a dask gateway environment
             gateway = Gateway(address=gateway_url, auth=auth)
-            self._logger.info(f"Available options on gateway: {gateway.cluster_options(use_local_defaults=False)}")
+            logger.info(f"Available options on gateway: {gateway.cluster_options(use_local_defaults=False)}")
             # reuse existing cluster ?
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
             wait_timeout: int = self._cluster_config.pop("connect_timeout", 60)
@@ -470,8 +471,8 @@ class DaskContext:
                     cluster.name for cluster in gateway.list_clusters() if cluster.status == ClusterStatus.RUNNING
                 ]
                 if previous_cluster_name in available_clusters:
-                    self._logger.info(f"Reusing previous cluster {previous_cluster_name}")
-                    self._logger.debug(
+                    logger.info(f"Reusing previous cluster {previous_cluster_name}")
+                    logger.debug(
                         f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
                     )
                     try:
@@ -492,7 +493,7 @@ class DaskContext:
                         f"available : {available_clusters}",
                     )
             else:
-                self._logger.info(f"Creating new cluster with config {self._cluster_config}")
+                logger.info(f"Creating new cluster with config {self._cluster_config}")
                 try:
                     cluster = functions_utils.run_with_timeout(
                         gateway.new_cluster,

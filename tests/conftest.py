@@ -116,9 +116,22 @@ def s3_test_data() -> tuple[str | None, str]:
     return fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))
 
 
+def _add_unit_test_output_prefix(path: str) -> str:
+    normalized = path.strip("/")
+    if normalized.split("/")[-1:] == ["unit_test_output"]:
+        return normalized
+    return f"{normalized}/unit_test_output"
+
+
 @pytest.fixture
-def s3_output_test_data() -> tuple[str | None, str]:
-    return fsspec.core.split_protocol(os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", ""))
+def s3_output_test_data(s3_output_config_real) -> tuple[str | None, str]:
+    protocol, path = fsspec.core.split_protocol(os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", ""))
+    if protocol is None:
+        return protocol, path
+
+    prefixed_path = _add_unit_test_output_prefix(path)
+    AnyPath(f"{protocol}://{prefixed_path}", **s3_output_config_real).mkdir(exist_ok=True)
+    return protocol, prefixed_path
 
 
 @pytest.fixture
@@ -153,15 +166,6 @@ def reset_credential_store_s3():
         yield
     finally:
         SecretsManager.clear()
-
-@pytest.fixture
-def obstore_s3_config_real() -> dict[str, Any]:
-    return {
-        "access_key_id": _get_env_or_fail("S3_KEY"),
-        "secret_access_key": _get_env_or_fail("S3_SECRET"),
-        "endpoint_url": _get_env_or_fail("S3_URL"),
-        "region": _get_env_or_fail("S3_REGION"),
-    }
 
 @pytest.fixture
 def obstore_s3_config_real() -> dict[str, Any]:

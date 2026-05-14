@@ -20,6 +20,7 @@ Triggering CLI command implementation
 
 import importlib
 import json
+import logging
 import urllib.parse as urlparser
 import warnings
 from pprint import pformat
@@ -32,7 +33,6 @@ import yaml
 from eopf import EOConfiguration, __version__
 from eopf.cli.cli import async_cmd, click_callback
 from eopf.exceptions.errors import ExceptionWithExitCode
-from eopf.logging import EOLogging
 from eopf.triggering.runner import EORunner
 
 
@@ -96,7 +96,7 @@ def tasktable_command(
     list_params: bool,
 ) -> None:
     """Get tasktable information for a processing unit."""
-    logger = EOLogging().get_logger()
+    logger = logging.getLogger()
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Retrieving TaskTable for {module_name}.{pu_name}")
 
@@ -163,7 +163,7 @@ def local_command(
     working_dir: str | None,
 ) -> None:
     """Run the payload on the current machine from a YAML file."""
-    logger = EOLogging().get_logger("eopf.trigger.local")
+    logger = logging.getLogger("eopf.trigger.local")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"RUN with {yaml_data_file}")
 

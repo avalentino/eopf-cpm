@@ -14,6 +14,7 @@
 # limitations under the License.
 import pytest
 
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
 from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormater
 
@@ -47,6 +48,12 @@ def test_mapping_manager_error():
     assert mf_product_url is None
     assert mf_mapping is None
     assert mf_shorts is None
+
+
+@pytest.mark.unit
+def test_mapping_manager_rejects_anypath_mapping_path():
+    with pytest.raises(TypeError, match="not AnyPath"):
+        EOPFMappingManager(mapping_path=AnyPath("eopf/store/mapping"))  # type: ignore[arg-type]
 
 
 @pytest.fixture

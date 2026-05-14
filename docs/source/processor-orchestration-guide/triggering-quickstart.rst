@@ -15,10 +15,6 @@ The smallest useful payload looks like this:
 .. code-block:: yaml
 
     ---
-    general_configuration:
-      logging:
-        level: INFO
-
     workflow:
       - name: my_step
         module: my_package.my_processor
@@ -52,12 +48,47 @@ current machine. It does not force a Dask ``local`` cluster. If the
 payload contains a ``dask_context``, that section still decides the
 underlying Dask resources.
 
+``eopf trigger local`` runs in clean mode: it clears loaded
+``EOConfiguration`` values and resets Python logging before loading the
+payload.
+
 The identifiers are what connect the payload together:
 
 - ``INPUT_L1`` is declared in ``io.input_products``.
 - ``workflow[0].inputs.l1`` tells the processing unit to use that input.
 - ``OUTPUT_L2`` is declared in ``io.output_products``.
 - ``workflow[0].outputs.l2`` tells triggering where to write the result.
+
+Logging Setup
+=============
+
+Triggering supports three logging setup modes. Choose one mode per payload:
+
+.. code-block:: yaml
+
+    # Simple console logging through logging.basicConfig
+    general_configuration:
+      logging:
+        level: INFO
+      triggering__use_basic_logging: true
+
+.. code-block:: yaml
+
+    # Default logging configuration files shipped with eopf-cpm
+    general_configuration:
+      triggering__load_default_logging: true
+
+.. code-block:: yaml
+
+    # Custom Python logging configuration files
+    logging:
+      - ./logging.json
+
+Do not combine ``triggering__use_basic_logging`` with
+``triggering__load_default_logging`` or a top-level ``logging`` list.
+``general_configuration.logging.level`` is only used by
+``triggering__use_basic_logging``. It does not override levels from default or
+custom logging configuration files.
 
 Two-step payload
 ================

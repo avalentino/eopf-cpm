@@ -21,6 +21,7 @@ merging tool utilities to merge attributes
 """
 
 from datetime import datetime
+import logging
 from logging import Logger
 from typing import Any, Tuple
 
@@ -28,7 +29,6 @@ import numpy as np
 from shapely import Polygon, unary_union
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.common.date_utils import get_datetime_from_utc
 from eopf.product.conveniences import get_product_id_stac_based
 
@@ -50,7 +50,7 @@ def general_treatment(key: str, values_key: list[Any]) -> Any | None:
     -------
     merged value
     """
-    logger = EOLogging().get_logger("eopf.computing.merge_attribute")
+    logger = logging.getLogger("eopf.computing.merge_attribute")
     output_value = None
 
     # if only one value

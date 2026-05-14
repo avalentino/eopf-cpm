@@ -417,7 +417,7 @@ class FindUnrollFormatter(AbstractMappingFormatter):
             raise MissingArgumentsMappingFormatterError(f"{','.join(missing_kwargs)} missing")
 
         # extract info from SAFE
-        safe_fn = kwargs["product_url"].path.split("/")[-1]
+        safe_fn = kwargs["product_url"].fs_path.split("/")[-1]
         (
             satellite,
             platform,
@@ -557,6 +557,8 @@ class EOPFMappingManager:
         mapping_path: Optional[Union[Path, str]] = "default",
         mapping_factory: Optional[EOPFMappingFactory] = None,
     ) -> None:
+        if isinstance(mapping_path, AnyPath):
+            raise TypeError("mapping_path must be a local pathlib.Path or local path string, not AnyPath")
         self._map: dict[str, Any] = {}
         self._url: Optional[AnyPath] = None
         self._type: Optional[str] = None

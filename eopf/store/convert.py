@@ -31,7 +31,6 @@ from xarray import DataTree
 
 from eopf.common.type_utils import require_distributed
 from eopf.config import EOConfiguration
-from eopf.logging import EOLogging
 from eopf.product.datatree_validation import ValidationMode
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import open_datatree, write_datatree
@@ -83,7 +82,7 @@ def convert(
     -------
     EOProduct | EOContainer
     """
-    LOGGER = EOLogging().get_logger("eopf.store.convert")
+    LOGGER = logging.getLogger("eopf.store.convert")
 
     source_store_kwargs, target_store_kwargs = _init_args(
         source_store_kwargs,
@@ -153,7 +152,7 @@ def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
 
 
 def _setup_dask() -> Union[Any]:
-    LOGGER = EOLogging().get_logger("eopf.store.convert")
+    LOGGER = logging.getLogger("eopf.store.convert")
     eopf_config = EOConfiguration()
     # Check if a dask client is already available, if not create default
     dask_context_manager: Union[Any] = contextlib.nullcontext()

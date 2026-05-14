@@ -25,7 +25,6 @@ Firstly, import the necessary libraries:
     print(test_data_folder)
     conf = EOConfiguration()
     conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
-    conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
 
 .. hint::
 

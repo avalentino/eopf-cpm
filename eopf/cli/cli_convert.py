@@ -21,10 +21,10 @@ cli implementation for conversion tool
 
 """
 
+import logging
 import click
 
 from eopf import EOConfiguration, __version__
-from eopf.logging import EOLogging
 from eopf.store.convert import NamingStrategy, convert
 
 
@@ -67,7 +67,7 @@ def convert_cli(
     naming_strategy: str | None,
 ) -> int:
     """Convert a product to another format."""
-    logger = EOLogging().get_logger("eopf.cli.convert")
+    logger = logging.getLogger("eopf.cli.convert")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Converting product {source_path} to {target_path}")
     logger.info(f"Target engine: {target_engine}")

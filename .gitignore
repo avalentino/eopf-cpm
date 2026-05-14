@@ -145,3 +145,6 @@ dmypy.json
 
 #MacOS support
 **/.DS_Store
+
+# Agent file
+AGENTS.md

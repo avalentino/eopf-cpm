@@ -19,6 +19,7 @@ template factory pattern
 
 """
 
+import logging
 import ast
 import collections.abc
 import importlib
@@ -38,7 +39,9 @@ from eopf.common import file_utils
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import MissingArgumentError, TemplateMissingError
-from eopf.logging import EOLogging
+
+
+logger = logging.getLogger(__name__)
 
 EOConfiguration().register_requested_parameter(
     "template_folder",
@@ -72,7 +75,6 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
     RECO = "recognition"
 
     def __init__(self, default_templates: bool = True) -> None:
-        self.LOGGER = EOLogging().get_logger("eopf.template_factory")
         self.template_set: set[str] = set()
         if default_templates:
             self._load_default_template()
@@ -139,7 +141,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
             if self.guess_can_read(json_template_data, recognised, reco):
                 if context_overcharge is not None and len(context_overcharge) > 0:
                     json_template_data = EOPFTemplateFactory.load_jinja_template(json_template_path, context_overcharge)
-                self.LOGGER.debug(f"Found {json_template_path} for file {file_path} and product type {product_type}")
+                logger.debug(f"Found {json_template_path} for file {file_path} and product type {product_type}")
                 return json_template_data
 
         raise TemplateMissingError(f"No template was found for product: {file_path} and product_type {product_type}")
@@ -343,7 +345,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
             json_template_data = file_utils.load_json_file(json_template_path)
             product_type = json_template_data.get("recognition", {}).get(self.TYPE_RECO)
             if product_type in product_types_availables:
-                self.LOGGER.warning(
+                logger.warning(
                     f"Found multiple templates for product type {product_type} for example in {json_template_path}",
                 )
             else:

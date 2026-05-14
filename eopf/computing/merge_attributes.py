@@ -1,11 +1,11 @@
 """Merge product attributes across DataTree inputs."""
 
+import logging
 from logging import Logger
 from typing import Any
 
 from xarray import DataTree
 
-from eopf import EOLogging
 from eopf.computing.merge_attributes_utils import (
     general_treatment,
     merge_bbox,
@@ -42,7 +42,7 @@ def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) ->
     -------
     merged dict
     """
-    logger = EOLogging().get_logger("eopf.computing.merge_attribute")
+    logger = logging.getLogger("eopf.computing.merge_attribute")
     output = {}
 
     # if there is only one value to merge
@@ -93,7 +93,7 @@ def _handle_single_attr(
 
 
 def _fun_combine_sub_attrs(key: str, values_key: list[Any], context: dict[Any, Any] | None) -> Any:
-    logger = EOLogging().get_logger("eopf.computing.merge_attribute")
+    logger = logging.getLogger("eopf.computing.merge_attribute")
     # if values are another list
     # if values are list of numerical/string, they should all be identical
     # as we don't know the way to handle differences

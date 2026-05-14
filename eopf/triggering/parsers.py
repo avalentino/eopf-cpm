@@ -32,7 +32,6 @@ from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar, Union
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
-from eopf import EOLogging
 from eopf.common.functions_utils import AllowedMultiplicity
 from eopf.common.type_utils import require_dask, require_distributed
 from eopf.exceptions import TriggeringConfigurationError
@@ -349,7 +348,7 @@ def build_dask_context(raw: Optional[DaskRaw]) -> DaskContext | nullcontext[None
     if raw is None:
         return nullcontext()
 
-    logger = EOLogging().get_logger("eopf.triggering.parser")
+    logger = logging.getLogger("eopf.triggering.parser")
     try:
         if raw.cluster_type == "disabled":
             raise TriggeringConfigurationError(
@@ -393,7 +392,7 @@ def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextM
 
 @contextmanager
 def _dask_config_context(raw: dict[str, Any]) -> Iterator[None]:
-    logger = EOLogging().get_logger("eopf.triggering.parser")
+    logger = logging.getLogger("eopf.triggering.parser")
     try:
         require_dask("Dask config")
         import dask.config

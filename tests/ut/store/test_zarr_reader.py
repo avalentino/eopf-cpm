@@ -49,11 +49,9 @@ def test_zarr_read_s3(s3_test_data, s3_config_real):
     input_file = f"{s3_test_data[0]}://{s3_test_data[1]}/olci_zarr_test.zarr"
     dtree = EODataTreeZarrReader().open_datatree(filename_or_obj=input_file, storage_options=s3_config_real)
     assert dtree
-    print(dtree)
     dtree.load()
     dtree_c = dtree.compute()
     assert dtree_c
-    print(dtree)
     dtree.close()
     del dtree
     S3FileSystem.clear_instance_cache()
@@ -70,11 +68,9 @@ def test_zarr_read_obstore(s3_test_data, obstore_s3_config_real):
     store = S3Store.from_url(input_file, config=obstore_s3_config_real)
     dtree = EODataTreeZarrReader().open_datatree(filename_or_obj=ObjectStore(store))
     assert dtree
-    print(dtree)
     dtree.load()
     dtree_c = dtree.compute()
     assert dtree_c
-    print(dtree)
     dtree.close()
     del dtree
     gc.collect()
@@ -272,7 +268,6 @@ def test_load_product_from_relative(dask_context, OUTPUT_DIR, zarr_product_writt
     with change_working_dir(OUTPUT_DIR):
         print(os.getcwd())
         product = EODataTreeZarrReader().open_datatree(filename_or_obj="./" + _FILES["zarr"])
-        print(repr(product))
         validate_zarr_product_load(product)
 
 

@@ -25,8 +25,8 @@ from typing import Any, Dict, List, Union
 
 from eopf.exceptions import FormattingError
 
-from .abstract import EOAbstractSingleValueFormatter
-from .utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
+from eopf.formatting.abstract import EOAbstractSingleValueFormatter
+from eopf.formatting.utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
 
 
 class ToBbox(EOAbstractSingleValueFormatter):

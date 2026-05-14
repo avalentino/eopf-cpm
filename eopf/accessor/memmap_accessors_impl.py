@@ -23,6 +23,7 @@ Actual data access implementation for the memmap_accessors
 from __future__ import annotations
 
 import ctypes
+import logging
 from typing import TYPE_CHECKING, Any, List, Optional, Sequence
 
 import numpy as np
@@ -34,7 +35,6 @@ from eopf.common.numpy_utils import froms3file
 from eopf.common.type_utils import dask_array_module, module_available, require_dask
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import AccessorInvalidRequestError
-from eopf.logging import EOLogging
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors__memmap__packet_cache_size"
 PACKET_CACHE_SIZE_DEFAULT: int = 1024
@@ -48,6 +48,9 @@ EOConfiguration().register_requested_parameter(
 
 if TYPE_CHECKING:
     from dask.array import Array
+
+
+logger = logging.getLogger(__name__)
 
 
 def _dask_modules() -> tuple[Any, Any]:
@@ -153,7 +156,6 @@ class MultipleFileMemMap:
         self._packet_length_bytes: Any = 0
         self._builtin_open = open
         # Init logger
-        self._log = EOLogging().get_logger(name="eopf.accessor.memmap_accessor")
         self._loaded: bool = False
         self._to_be_saved: bool = False
         self._n_packets: int = 0
@@ -799,7 +801,7 @@ class FixedMemMap(MultipleFileMemMap):
             raise IOError(f"Error While Opening {self.url}, {e}!") from e
 
         if self._size % self.fixed_packet_length_bytes != 0:
-            self._log.warning(
+            logger.warning(
                 f"Packet length doesn't match with the file size : {self._size} % "
                 f"{self.fixed_packet_length_bytes} != 0 on {self.url}",
             )

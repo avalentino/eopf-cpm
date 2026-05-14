@@ -27,7 +27,7 @@ import numpy
 from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
 
-from .abstract import EOAbstractFormatter, EOAbstractListValuesFormatter, EOAbstractSingleValueFormatter
+from eopf.formatting.abstract import EOAbstractFormatter, EOAbstractListValuesFormatter, EOAbstractSingleValueFormatter
 
 
 class ToStr(EOAbstractSingleValueFormatter):

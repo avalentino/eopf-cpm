@@ -22,6 +22,7 @@ Workflow runner
 from __future__ import annotations
 
 import importlib
+import logging
 import sys
 import time
 from abc import ABC
@@ -39,10 +40,17 @@ from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.type_utils import module_available
 from eopf.common.yaml_codecs import register_yaml_codecs
+from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
+from eopf.logging import (
+    configure_logging_from_default,
+    configure_logging_from_file,
+    install_password_filter,
+    reset_logging,
+    set_dask_log_level,
+    setup_basic_logging,
+)
 from eopf.config.secrets_manager import SecretsManager
 from eopf.config.secret_providers.file_secret_store import FileSecretStore
-from eopf.exceptions.errors import TriggerInvalidWorkflow
-from eopf.logging import EOLogging
 from eopf.triggering.interfaces import (
     EOBreakPointParserResult,
     EOExternalModuleImportParserResult,
@@ -70,6 +78,8 @@ from eopf.triggering.parsers import (
     load_section,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow
+
+logger = logging.getLogger(__name__)
 
 EOConfiguration().register_requested_parameter(
     "triggering__validate_run",
@@ -99,6 +109,11 @@ EOConfiguration().register_requested_parameter(
     "triggering__load_default_logging",
     False,
     description="Load the default logging configuration from cpm",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__load_default_configuration",
+    True,
+    description="Load the default EOConfiguration file before payload configuration files",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__wait_before_exit",
@@ -180,8 +195,16 @@ class ParsersResults:
 class EORunner(ABC):
     """EORunner class implement workflow execution from a given payload"""
 
-    def __init__(self) -> None:
-        self.logger = EOLogging().get_logger("eopf.triggering.runner")
+    def __init__(self, *, clean: bool = True) -> None:
+        """
+        Parameters
+        ----------
+        clean:
+            If true, clear loaded ``EOConfiguration`` values and reset Python
+            logging before loading the payload configuration. If false, keep
+            the current process configuration and logging state.
+        """
+        self.clean = clean
         self.eotemp_trigger_created: bool = False
         self._payload_dir: Path | None = None
         self._working_dir: Path | None = None
@@ -212,7 +235,7 @@ class EORunner(ABC):
         working_dir = Path(working_dir) if working_dir is not None else payload_dir
         payload = file_utils.load_yaml_file(payload_file)
         if working_dir is not None:
-            self.logger.info(f"Changing working directory to : {working_dir}")
+            logger.info(f"Changing working directory to : {working_dir}")
         with change_working_dir(working_dir):
             self.run(payload)
 
@@ -231,8 +254,8 @@ class EORunner(ABC):
             and write it.
         """
 
-        self.logger.debug(f" >> {EORunner.run.__qualname__}")
-        self.logger.info(f"CPM Version {__version__}")
+        logger.debug(f" >> {EORunner.run.__qualname__}")
+        logger.info(f"CPM Version {__version__}")
 
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
         # Create the temporary folder if needed
@@ -249,7 +272,7 @@ class EORunner(ABC):
                     )
 
                     # Wait to let the user check the local dask dashboard
-                    self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+                    logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
                     time.sleep(EOConfiguration().triggering__wait_before_exit)
         finally:
             # clean-up temp dir if any and has been created by triggering
@@ -261,7 +284,7 @@ class EORunner(ABC):
             and self.eotemp_trigger_created
             and EOConfiguration().get("triggering__clean_temporary", True)
         ):
-            self.logger.info(f"Cleaning up temporary folder in : {EOTemporaryFolder().get()}")
+            logger.info(f"Cleaning up temporary folder in : {EOTemporaryFolder().get()}")
             EOTemporaryFolder().cleanup()
             EOTemporaryFolder.clear()
 
@@ -315,26 +338,17 @@ class EORunner(ABC):
 
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
-        # Clear loaded configuration not to pollute the env
-        EOConfiguration().clear_loaded_configurations()
-        SecretsManager.clear()
+        if self.clean:
+            # Clear process state so successive runs do not leak configuration or logging into each other.
+            EOConfiguration().clear_loaded_configurations()
+            reset_logging()
+            SecretsManager.clear()
         config, general_config, secret_files = self._load_eo_configuration(payload)
 
-        # basic config ?
-        if EOConfiguration().get("triggering__use_basic_logging", False):
-            EOLogging.setup_basic_config()
-        # then load the logging
         logging_config: list[Path] = [
             log_conf.resolve() for log_conf in load_section(payload, LoggingFilesSection).logging
         ]
-        if EOConfiguration().get("triggering__load_default_logging", default=False):
-            EOLogging().enable_default_conf()
-        # register the provided logging_config
-        for log_conf in logging_config:
-            EOLogging().register_cfg(
-                log_conf.stem,
-                log_conf.resolve(),
-            )
+        self._setup_logging(logging_config)
         # Additional imports
         additional_imported_modules: List[EOExternalModuleImportParserResult] = load_section(
             payload,
@@ -367,6 +381,57 @@ class EORunner(ABC):
             eoqc_config=eoqc_config.make_absolute() if eoqc_config is not None else None,
         )
 
+    def _setup_logging(self, logging_config: list[Path]) -> None:
+        logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
+        self._validate_logging_configuration_options(
+            use_basic_logging=bool(EOConfiguration().get("triggering__use_basic_logging", False)),
+            load_default_logging=bool(EOConfiguration().get("triggering__load_default_logging", default=False)),
+            logging_config=logging_config,
+        )
+        self._setup_basic_logging(logging_obfuscate)
+        self._setup_file_logging(logging_config)
+        if logging_obfuscate:
+            install_password_filter()
+        if EOConfiguration().has_value("logging__dask_level"):
+            set_dask_log_level(EOConfiguration().logging__dask_level)
+
+    @staticmethod
+    def _setup_basic_logging(logging_obfuscate: bool) -> None:
+        if EOConfiguration().get("triggering__use_basic_logging", False):
+            setup_basic_logging(
+                level=EOConfiguration().get("logging__level", None),
+                obfuscate=logging_obfuscate,
+            )
+
+    @staticmethod
+    def _setup_file_logging(logging_config: list[Path]) -> None:
+        disable_existing = EOConfiguration().get("logging__disable_existing_loggers", None)
+        if EOConfiguration().get("triggering__load_default_logging", default=False):
+            configure_logging_from_default(disable_existing_loggers=disable_existing)
+        for log_conf in logging_config:
+            configure_logging_from_file(
+                log_conf.resolve(),
+                disable_existing_loggers=disable_existing,
+            )
+
+    @staticmethod
+    def _validate_logging_configuration_options(
+        *,
+        use_basic_logging: bool,
+        load_default_logging: bool,
+        logging_config: list[Path],
+    ) -> None:
+        if not use_basic_logging:
+            return
+        if load_default_logging:
+            raise TriggeringConfigurationError(
+                "triggering__use_basic_logging is incompatible with triggering__load_default_logging",
+            )
+        if logging_config:
+            raise TriggeringConfigurationError(
+                "triggering__use_basic_logging is incompatible with logging configuration files",
+            )
+
     @staticmethod
     def _load_eo_configuration(payload: dict[str, Any]) -> tuple[list[Path], dict[str, Any], list[Path]]:
         """
@@ -382,6 +447,7 @@ class EORunner(ABC):
         """
         # load the config
         config = [conf.resolve() for conf in load_section(payload, ConfigFilesSection).config]
+        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
         # register the provided configuration files
         for conf in config:
             EOConfiguration().load_file(conf)
@@ -393,8 +459,9 @@ class EORunner(ABC):
             secret_provider = FileSecretStore(sec)
             secret_store.add_provider(secret_provider)
         # load the general config
-        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
         EOConfiguration().load_dict(general_config)
+        if EOConfiguration().get("triggering__load_default_configuration", True):
+            EOConfiguration().load_default_file(policy="old")
         return config, general_config, secret_files
 
     def _load_dotenvs(self, dotenvs: list[Path]) -> None:
@@ -402,7 +469,7 @@ class EORunner(ABC):
         for envfile in dotenvs:
             if not Path(envfile).is_file():
                 raise TriggerInvalidWorkflow(f"{envfile} dotenv file from dotenv  section doesn't exists")
-            self.logger.info(f"Loading {envfile} into env vars")
+            logger.info(f"Loading {envfile} into env vars")
             load_dotenv(
                 str(envfile),
             )
@@ -474,13 +541,13 @@ class EORunner(ABC):
 
                 # Add to sys.path if not already present
                 if str(import_path) not in sys.path:
-                    self.logger.info(f"Adding {import_path} to sys.path for imports")
+                    logger.info(f"Adding {import_path} to sys.path for imports")
                     sys.path.insert(0, str(import_path))
 
             # Determine the name to use in the global namespace
             imported_module = importlib.import_module(module_name)
             global_dict[module_alias] = imported_module
-            self.logger.info(f"Module {module_name} loaded successfully as {module_alias}")
+            logger.info(f"Module {module_name} loaded successfully as {module_alias}")
             if module_star_import:
                 # Optionally, you can also inject specific attributes of the module
                 for attribute_name in dir(imported_module):

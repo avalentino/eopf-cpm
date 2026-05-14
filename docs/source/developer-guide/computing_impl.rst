@@ -639,17 +639,17 @@ TaskTables
 -----------
 
 
-Tasktable description are JSON files ( see :ref:`start-with-code` ) provided by the processor to easily integrate
-into an Orchestration system.The tasktable JSON file is the new version of the legacy xml tasktables.
-It provides mechanism to request auxiliary files and products from a STAC Catalog to build the processing payload.
-See :ref:`tasktables` for more details on how to build your tasktable.
+Task Table descriptions are JSON files provided by processors so they can be integrated
+into an orchestration system. The Task Table JSON format is the new version of the legacy XML tasktables.
+It provides a mechanism to request auxiliary files and products from a STAC catalog to build the processing payload.
+See :ref:`tasktables` for the Airbus/COPRS specification resources used by CPM and for the CPM accessors.
 
 The main request language is the CQL2-json. See this module for an implementation used in reference system : https://github.com/RS-PYTHON/pygeofilter
 
-For each mode implemented in Class.MODES for a processor a dedicated tasktable should be provided. The default implementation of `MyNewProcessor.get_tasktable_description(mode)` is getting the file
-`<MyNewProcessorPyFileFolder>/taskables/<camel_to_snake(PROCESSOR_NAME)>_<mode>.json` but you are free to implement your own version of this accessor if needed.
+For each mode implemented in ``Class.MODES`` for a processor, a dedicated Task Table should be provided. The default implementation of ``MyNewProcessor.get_tasktable_description(mode)`` gets the file
+``<MyNewProcessorPyFileFolder>/tasktables/<camel_to_snake(PROCESSOR_NAME)>_<mode>.json``, but you are free to implement your own version of this accessor if needed.
 
-For example for the NOMINAL mode of the L0 processor you should provide this file : `L0_module/taskables/L0_NOMINAL.json`
+For example, for the ``NOMINAL`` mode of the L0 processor, you should provide this file: ``L0_module/tasktables/L0_NOMINAL.json``.
 
 
 

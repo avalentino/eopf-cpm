@@ -417,10 +417,10 @@ A command line is also available:
         >>   pu_name = python ProcessingUnit
         >>   --output-file = File to write tasktable to
         >>   --mode = Processing mode to request the tasktable
-        >>   --list-mode = List the available mode for the ProcessingUnit and exit ( no
-        >>                 Tasktable in this case)
-        >>   --list-params = List the parameters for the ProcessingUnit and exit ( no
-        >>                 Tasktable in this case)
+        >>   --list-mode = List the available modes for the ProcessingUnit and exit (no
+        >>                 tasktable in this case)
+        >>   --list-params = List the parameters for the ProcessingUnit and exit (no
+        >>                 tasktable in this case)
         >> Options:
         >> --output-file PATH
         >> --mode TEXT
@@ -428,4 +428,4 @@ A command line is also available:
         >> --list-params
         >> --help              Show this message and exit.
 
-See :ref:`tasktables` for a tasktable example
+See :ref:`tasktables` for the Airbus/COPRS specification resources and the CPM Task Table accessors.

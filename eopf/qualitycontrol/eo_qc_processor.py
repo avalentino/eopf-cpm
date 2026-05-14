@@ -35,6 +35,7 @@ from xarray import Dataset, DataTree
 
 from eopf.common import date_utils
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
+from eopf.common.xarray_utils import datatree_log_summary
 from eopf.exceptions import InvalidProductError
 from eopf.product.product_convention_provider import get_product_convention
 from eopf.qualitycontrol.eo_qc import EOQCCheckResult
@@ -155,7 +156,7 @@ class EOQCProcessor:
             The input object, optionally updated with QC report attributes.
         """
         logger.debug(f"Checking {eo_object.name}")
-        logger.debug(f"In prod quality : {eo_object}")
+        logger.debug(f"Input product summary: {datatree_log_summary(eo_object)}")
         eo_name = eo_object.name if eo_object.name is not None else "unnamed"
         self._run_checks_on_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
@@ -165,7 +166,7 @@ class EOQCProcessor:
                     self._run_checks_on_object(v, sub_path + eo_name + "_")
                 elif v.cpm.product_kind == EOCONTAINER_CATEGORY:
                     self.check(v, sub_path + eo_name + "_")
-        logger.debug(f"Out prod quality : {eo_object}")
+        logger.debug(f"Output product summary: {datatree_log_summary(eo_object)}")
         return eo_object
 
     def _run_checks_on_object(self, eo_object: DataTree, sub_path: str = "") -> DataTree:

@@ -307,11 +307,13 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED, s3_ou
 )
 def test_trigger_heavy_configures_dask_logging(TRIGGER_YAML_HEAVY_FILE_FILLED):
     """
-    Ensure heavy trigger tests set the Dask logger level and load Dask logging.
+    Ensure heavy trigger tests forward worker logs and set the Dask logger level.
     """
     with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
         yaml_data = yaml.safe_load(f)
 
+    assert yaml_data["dask_context"]["forward_worker_logger"] == "distributed.worker"
+    assert yaml_data["dask_context"]["forward_worker_logger_level"] == logging.INFO
     assert yaml_data["general_configuration"]["logging__dask_level"] == "DEBUG"
     assert {os.path.basename(path) for path in yaml_data["logging"]} == {"eopf.json", "dask.yaml"}
 
@@ -381,7 +383,6 @@ def test_trigger_heavy_real_s3_temporary_folder(
         s3_run_path = AnyPath.cast(s3_run_folder, **s3_output_config_real)
         if s3_run_path.exists():
             s3_run_path.rm(recursive=True)
-        EOTemporaryFolder.clear(gc_collect=True)
 
 
 def _set_heavy_full_image_ops(yaml_data: dict[str, Any], *, full_image_ops: bool) -> None:

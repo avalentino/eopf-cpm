@@ -204,6 +204,8 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         "cluster_type": "local",
         "cluster_config": {"processes": True, "threads_per_worker": 1},
         "client_config": {},
+        "forward_worker_logger": "distributed.worker",
+        "forward_worker_logger_level": logging.INFO,
     }
     data["dask_config"] = {
         "temporary-directory": OUTPUT_DIR,
@@ -959,8 +961,6 @@ def fake_quality_product():
             },
         ],
     }
-    print("in fixture !!!")
-    print(repr(product))
     return product
 
 

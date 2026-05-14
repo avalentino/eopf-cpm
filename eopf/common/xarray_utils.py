@@ -60,6 +60,16 @@ def is_attrs_only(da: DataArray) -> bool:
     return da.equals(DataArray(attrs=da.attrs))
 
 
+def datatree_log_summary(dtree: DataTree) -> str:
+    """
+    Return a compact DataTree summary suitable for log messages.
+    """
+    dataset = dtree.ds
+    data_var_count = len(dataset.data_vars) if dataset is not None else 0
+    child_count = len(dtree.children)
+    return f"name={dtree.name!r}, children={child_count}, data_vars={data_var_count}"
+
+
 def split_key_to_group_var(key: str) -> tuple[Optional[str], str]:
     """
     Split accessor path into xarray group path and variable name.

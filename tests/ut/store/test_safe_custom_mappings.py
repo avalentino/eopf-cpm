@@ -66,7 +66,6 @@ def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
         mapping_manager=my_mapping_manager,
     )
     assert product is not None
-    print(product)
     # test variable for which legacy attr were retrieved is in the EOProduct
     assert product["/conditions/meteo/total_ozone"] is not None
 
@@ -201,7 +200,6 @@ def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
         mapping_manager=my_mapping_manager,
     )
     assert product is not None
-    print(product.attrs)
     # Added by init function in tests.store.fake_init_function
     assert product["/measurements/image/b01"] is not None
     # added by finalize function in tests.store.fake_init_function

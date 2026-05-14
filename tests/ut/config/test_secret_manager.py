@@ -262,7 +262,33 @@ def test_secret_store_uses_dict_secret_store_provider(clean_credential_store):
 
 @pytest.mark.unit
 @pytest.mark.no_autouse_fixture
-def test_secret_store_returns_first_provider_secret_when_multiple_providers_match(clean_credential_store):
+def test_secret_store_single_provider_does_not_warn_as_duplicate(clean_credential_store, caplog):
+    secret_store = SecretsManager()
+    secret_store.add_provider(
+        DictSecretStore(
+            {
+                "secret_bindings": {
+                    "s3://bucket": "test_data",
+                },
+                "test_data": {
+                    "key": "key",
+                    "secret": "secret",
+                },
+            },
+        ),
+    )
+
+    assert secret_store.resolve_secret_name("s3://bucket/object") == "test_data"
+    assert secret_store.secrets("test_data") == {
+        "key": "key",
+        "secret": "secret",
+    }
+    assert "Duplicate secret provider" not in caplog.text
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_secret_store_returns_first_provider_secret_when_multiple_providers_match(clean_credential_store, caplog):
     secret_store = SecretsManager()
     secret_store.add_provider(
         DictSecretStore(
@@ -289,13 +315,15 @@ def test_secret_store_returns_first_provider_secret_when_multiple_providers_matc
         "key": "first-key",
         "secret": "first-secret",
     }
+    assert "Duplicate secret provider : common" in caplog.text
 
 
 @pytest.mark.unit
 @pytest.mark.no_autouse_fixture
-def test_secret_store_returns_first_provider_binding_when_multiple_providers_match(clean_credential_store):
+def test_secret_store_returns_first_provider_binding_when_multiple_providers_match(clean_credential_store, caplog):
     secret_store = SecretsManager()
     secret_store.add_provider(DictSecretStore({"secret_bindings": {"s3://bucket": "first-secret"}}))
     secret_store.add_provider(DictSecretStore({"secret_bindings": {"s3://bucket": "second-secret"}}))
 
     assert secret_store.resolve_secret_name("s3://bucket/object") == "first-secret"
+    assert "Duplicate secret provider : first-secret" in caplog.text

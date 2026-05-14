@@ -31,7 +31,7 @@ from xarray import DataArray, Dataset, DataTree
 from xarray.backends.zarr import ZarrFormat
 
 from eopf import EOConfiguration
-from eopf.common.file_utils import resolve_storage_options_from_eoconfiguration
+from eopf.common.file_utils import resolve_storage_options_from_secrets
 from eopf.common.json_utils import decode_all_attrs
 from eopf.common.type_utils import (
     BloscCnameLiteral,
@@ -349,9 +349,7 @@ def _get_resolved_storage_options(
     if existing_sto_opts is not None and len(existing_sto_opts) == 0:
         existing_sto_opts = None
     resolved_opts = (
-        resolve_storage_options_from_eoconfiguration(filename, existing_sto_opts)
-        if filename is not None
-        else existing_sto_opts
+        resolve_storage_options_from_secrets(filename, existing_sto_opts) if filename is not None else existing_sto_opts
     )
     if resolved_opts is not None and zarr_v3() and filename is not None and filename.startswith("s3://"):
         resolved_opts.setdefault("skip_instance_cache", True)
@@ -414,7 +412,7 @@ def get_xarray_zarr_read_kwargs(*, filename_or_obj: str | Path | Any, **kwargs: 
     )
 
     # Resolve EOConfiguration secrets (does not override explicit keys)
-    resolved_sto_opts = resolve_storage_options_from_eoconfiguration(
+    resolved_sto_opts = resolve_storage_options_from_secrets(
         filename_or_obj,
         existing_sto_opts,
     )

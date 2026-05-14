@@ -21,6 +21,7 @@ Dask context manager implementation
 
 import logging
 import math
+from importlib.metadata import PackageNotFoundError
 from importlib.util import find_spec
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
@@ -33,7 +34,6 @@ from dask.system import CPU_COUNT
 from dask.utils import parse_bytes
 from distributed import LocalCluster, get_client, get_task_stream, performance_report
 from distributed.diagnostics import MemorySampler
-from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
 from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin

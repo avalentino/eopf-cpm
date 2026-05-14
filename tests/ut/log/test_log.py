@@ -109,6 +109,24 @@ def test_setup_basic_logging_accepts_standard_string_level():
 
 
 @pytest.mark.unit
+def test_unit_logging_configures_eopf_dask_and_distributed_loggers(FOLDER_WITH_LOGGING_CONFIGS):
+    """Test the unit logging directory configures project and dask loggers with timestamps."""
+    reset_logging()
+    configure_logging_from_directory(FOLDER_WITH_LOGGING_CONFIGS, mandatory=True)
+
+    for logger_name in ("eopf", "dask", "distributed"):
+        logger = logging.getLogger(logger_name)
+        assert logger.level == DEBUG
+        assert not logger.disabled
+        assert logger.handlers
+        assert any("%(asctime)s" in handler.formatter._fmt for handler in logger.handlers)
+
+    assert logging.getLogger("dask").propagate
+    assert logging.getLogger("distributed").propagate
+    assert not logging.getLogger("distributed.worker").disabled
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "instr,outstr",
     [

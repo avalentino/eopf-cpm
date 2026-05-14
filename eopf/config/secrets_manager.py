@@ -122,10 +122,13 @@ class SecretsManager(metaclass=Singleton):
         first_provider = None
         for provider in self.providers:
             provider_secrets = provider.secrets(secret_name)
-            if secrets is None and provider_secrets is not None:
+            if provider_secrets is None:
+                continue
+            if secrets is None:
                 secrets = provider_secrets
                 first_provider = provider
-            if secrets is not None and provider_secrets is not None:
+                continue
+            if secrets is not None:
                 logger.warning(
                     f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
                 )
@@ -154,10 +157,13 @@ class SecretsManager(metaclass=Singleton):
         secret_name = None
         for provider in self.providers:
             resolved_secret_name = provider.resolve_secret_name(path)
-            if secret_name is None and resolved_secret_name is not None:
+            if resolved_secret_name is None:
+                continue
+            if secret_name is None:
                 secret_name = resolved_secret_name
                 first_provider = provider
-            if secret_name is not None and resolved_secret_name is not None:
+                continue
+            if secret_name is not None:
                 logger.warning(
                     f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
                 )

@@ -175,6 +175,7 @@ def setup_triggering(EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 @pytest.fixture
 def TRIGGER_YAML_HEAVY_FILE_FILLED(
+    request,
     EMBEDED_TEST_DATA_FOLDER_UNIT,
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
@@ -186,6 +187,10 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+
+    image_config = getattr(request, "param", None)
+    if image_config is not None:
+        data["workflow"][0].setdefault("parameters", {}).update(image_config)
 
     data["io"]["output_products"][0]["path"] = os.path.join(
         OUTPUT_DIR,
@@ -204,8 +209,12 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         "temporary-directory": OUTPUT_DIR,
         "distributed.worker.local_directory": OUTPUT_DIR,
     }
+    data["general_configuration"]["logging__dask_level"] = "DEBUG"
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
-    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["logging"] = [
+        os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json"),
+        os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "dask.yaml"),
+    ]
     data["eoqc"] = {
         "config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "qualitycontrol")],
     }
@@ -657,7 +666,6 @@ def setup_log_and_conf_unit(
     # EOConfiguration does not load the installed default file implicitly.
     # Unit tests use the embedded test configuration explicitly.
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
-    conf["logging__folder"] = FOLDER_WITH_LOGGING_CONFIGS
     conf["logging__level"] = "DEBUG"
     # conf.register_requested_parameter(
     #    "qualitycontrol__folder",

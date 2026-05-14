@@ -212,7 +212,7 @@ class PathModel:
         return self._join(self.url, path)
 
 
-def resolve_storage_options_from_eoconfiguration(
+def resolve_storage_options_from_secrets(
     filename_or_obj: str | Path | Any,
     storage_options: Mapping[str, Any] | None,
 ) -> dict[str, Any] | None:

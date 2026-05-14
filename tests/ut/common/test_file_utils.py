@@ -38,13 +38,15 @@ from eopf.common.file_utils import (
     make_absolute_path,
     pattern_missing_in_matching_files,
     replace_text_in_json,
-    resolve_storage_options_from_eoconfiguration,
+    resolve_storage_options_from_secrets,
     storage_options_to_obstore_config,
 )
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from eopf.common.temp_utils import EOLocalTemporaryFolder
 from eopf.common.yaml_codecs import register_yaml_codecs
 from eopf.config import EOConfiguration
+from eopf.config.secret_providers.file_secret_store import FileSecretStore
+from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions import MissingConfigurationParameterError
 
 SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
@@ -146,8 +148,8 @@ def test_load_json_file(embedbed_test_data_folder_str):
 def test_resolve_storage_options_from_eoconfiguration_non_s3_inputs(tmp_path: Path):
     storage_options = {"anon": True}
 
-    assert resolve_storage_options_from_eoconfiguration(tmp_path / "local.json", storage_options) == storage_options
-    assert resolve_storage_options_from_eoconfiguration(object(), storage_options) == storage_options
+    assert resolve_storage_options_from_secrets(tmp_path / "local.json", storage_options) == storage_options
+    assert resolve_storage_options_from_secrets(object(), storage_options) == storage_options
 
 
 @pytest.mark.unit
@@ -155,15 +157,15 @@ def test_resolve_storage_options_from_eoconfiguration_keeps_explicit_credentials
     storage_options = {"key": "explicit-key", "secret": "explicit-secret"}
 
     assert (
-        resolve_storage_options_from_eoconfiguration("s3://dpr-cpm-input/cpm/unit_test_data/product", storage_options)
+        resolve_storage_options_from_secrets("s3://dpr-cpm-input/cpm/unit_test_data/product", storage_options)
         == storage_options
     )
 
 
 @pytest.mark.unit
-def test_resolve_storage_options_from_eoconfiguration_uses_secret_binding(tmp_path: Path):
-    config = EOConfiguration()
-    previous_secrets = dict(config.secrets())
+def test_resolve_storage_options_from_secrets_uses_secret_binding(tmp_path: Path):
+    SecretsManager.clear()
+    secrets_manager = SecretsManager()
 
     secret_file = tmp_path / "secrets.json"
     secret_file.write_text(
@@ -184,10 +186,10 @@ def test_resolve_storage_options_from_eoconfiguration_uses_secret_binding(tmp_pa
     )
 
     try:
-        config.load_secret_file(secret_file)
+        secrets_manager.add_provider(FileSecretStore(secret_file))
 
-        assert resolve_storage_options_from_eoconfiguration("s3://dpr-cpm-input/other", None) is None
-        assert resolve_storage_options_from_eoconfiguration(
+        assert resolve_storage_options_from_secrets("s3://dpr-cpm-input/other", None) is None
+        assert resolve_storage_options_from_secrets(
             "s3://dpr-cpm-input/cpm/unit_test_data/product",
             {"anon": False},
         ) == {
@@ -200,8 +202,7 @@ def test_resolve_storage_options_from_eoconfiguration_uses_secret_binding(tmp_pa
             },
         }
     finally:
-        config.secrets().clear()
-        config.secrets().update(previous_secrets)
+        SecretsManager.clear()
 
 
 @pytest.mark.unit

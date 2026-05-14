@@ -21,15 +21,14 @@ Dask computation tools
 
 from __future__ import annotations
 
-import logging
-
 import gc
+import logging
 import time
 from asyncio import CancelledError
 from typing import TYPE_CHECKING, Any, Callable, Optional
 
-from eopf.common.type_utils import module_available
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import module_available
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
 
@@ -38,7 +37,7 @@ if TYPE_CHECKING:
 
 EOConfiguration().register_requested_parameter(
     "dask_utils__timeout",
-    300,
+    1800,
     True,
     description="Default timeout on a submitted task",
 )

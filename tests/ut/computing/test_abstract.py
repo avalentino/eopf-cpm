@@ -40,9 +40,9 @@ from eopf.computing import (
     MappingDataType,
 )
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
+from eopf.computing.utils import image_generator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import history_utils
-from eopf.product.conveniences import init_datatree
 from eopf.product.datatree_validation import ValidationMode
 
 
@@ -104,195 +104,37 @@ class TestAbstractProcessor(EOProcessingUnit):
             mode: Optional[str] = None,
             **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
-        da = _dask_array_module()
         shouldbehere = EOConfiguration()["shouldbehere"]
         if not shouldbehere:
             raise KeyError("Conf shouldbehere is not here")
 
-        # ==========================================================
-        # CREATE MAIN OUTPUT PRODUCT
-        # ==========================================================
-        output_product = init_datatree("")
-        output_product.cpm.product_type = "FAKEONE"
+        for input_id, input_product in inputs.items():
+            if not isinstance(input_product, DataTree):
+                raise TypeError(f"Input '{input_id}' must be a DataTree")
 
-        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
-        output_product.attrs["stac_discovery"]["properties"].update(
-            {
-                "product:type": "FAKEONE",
-                "processing:version": "1.1.0",
-                "start_datetime": "2021-01-01T01:01:01",
-                "end_datetime": "2021-01-01T01:01:01",
-                "platform": "S2B",
-                "sat:relative_orbit": 128,
-                "product:timeliness_category": "NR",
-                "product:timeliness": "PT3H",
-                "sat:absolute_orbit": 32936,
-            },
-        )
+        image_kwargs = {
+            "nb_var": kwargs.get("nb_var", 12),
+            "size_x": kwargs.get("size_x", 500),
+            "size_y": kwargs.get("size_y", 500),
+            "chunk_x": kwargs.get("chunk_x", 125),
+            "chunk_y": kwargs.get("chunk_y", 125),
+            "min_value": kwargs.get("min_value", 0),
+            "max_value": kwargs.get("max_value", 100),
+        }
+        multi_image_kwargs = {
+            **image_kwargs,
+            "nb_var": kwargs.get("multi_nb_var", kwargs.get("nb_var", 1)),
+        }
 
-        # ==========================================================
-        # ADD VARIABLES TO MAIN PRODUCT
-        # ==========================================================
-        nb = kwargs.get("nb_var", 12)
-        size_x = kwargs.get("size_x", 500)
-        size_y = kwargs.get("size_y", 500)
-        chunk_x = kwargs.get("chunk_x", 125)
-        chunk_y = kwargs.get("chunk_y", 125)
-        min_v = kwargs.get("min_value", 0)
-        max_v = kwargs.get("max_value", 100)
-
-        # Navigate to the node where bands must be stored
-        output_product["measurements/image"] = xr.Dataset()
-        img_node = output_product["measurements/image"]
-
-        for n in range(nb):
-            arr = da.random.randint(
-                min_v,
-                max_v,
-                size=(size_x, size_y),
-                chunks=(chunk_x, chunk_y),
-            )
-
-            data = xr.DataArray(
-                arr,
-                dims=("x", "y"),
-                coords={
-                    "x": da.arange(0, size_x, chunks=chunk_x),
-                    "y": da.arange(0, size_y, chunks=chunk_y),
-                },
-                attrs={
-                    "long_name": "truc",
-                    "short_name": f"b{n}",
-                    "dtype": "uint16",
-                },
-            )
-
-            ds = img_node.ds or xr.Dataset()
-            ds = ds.assign({f"b{n}": data})
-            img_node.ds = ds  # ← this line is the key
-        print(output_product)
-
-        # ==========================================================
-        # BUILD MULTI1
-        # ==========================================================
-        multi1 = init_datatree("multi1")
-        multi1.cpm.product_type = "FAKEONE"
-        multi1.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
-        multi1.attrs["stac_discovery"]["properties"].update(
-            {
-                "product:type": "FAKEONE",
-                "processing:version": "1.1.0",
-                "start_datetime": "2021-01-01T01:01:02",
-                "end_datetime": "2021-01-01T01:01:01",
-                "platform": "S2B",
-                "sat:relative_orbit": 128,
-                "product:timeliness_category": "NR",
-                "product:timeliness": "PT3H",
-                "sat:absolute_orbit": 32936,
-            },
-        )
-
-        nb = kwargs.get("nb_var", 1)
-        multi1["measurements/image"] = xr.Dataset()
-        img_node = multi1["measurements/image"]
-
-        for n in range(nb):
-            arr = da.random.randint(
-                min_v,
-                max_v,
-                size=(size_x, size_y),
-                chunks=(chunk_x, chunk_y),
-            )
-
-            data = xr.DataArray(
-                arr,
-                dims=("x", "y"),
-                coords={
-                    "x": da.arange(0, size_x, chunks=chunk_x),
-                    "y": da.arange(0, size_y, chunks=chunk_y),
-                },
-                attrs={
-                    "long_name": "truc",
-                    "short_name": f"b{n}",
-                    "dtype": "uint16",
-                },
-            )
-
-            ds = img_node.ds or xr.Dataset()
-            ds = ds.assign({f"b{n}": data})
-            img_node.ds = ds  # ← this line is the key
-
-        # ==========================================================
-        # BUILD MULTI2 (same as MULTI1)
-        # ==========================================================
-        multi2 = init_datatree("multi2")
-        multi2.cpm.product_type = "FAKEONE"
-        multi2.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
-        multi2.attrs["stac_discovery"]["properties"].update(
-            {
-                "product:type": "FAKEONE",
-                "processing:version": "1.1.0",
-                "start_datetime": "2021-01-01T01:01:01",
-                "end_datetime": "2021-01-01T01:01:01",
-                "platform": "S2B",
-                "sat:relative_orbit": 128,
-                "product:timeliness_category": "NR",
-                "product:timeliness": "PT3H",
-                "sat:absolute_orbit": 32936,
-            },
-        )
-        multi2["measurements/image"] = xr.Dataset()
-        img_node = multi2["measurements/image"]
-
-        for n in range(nb):
-            arr = da.random.randint(
-                min_v,
-                max_v,
-                size=(size_x, size_y),
-                chunks=(chunk_x, chunk_y),
-            )
-
-            data = xr.DataArray(
-                arr,
-                dims=("x", "y"),
-                coords={
-                    "x": da.arange(0, size_x, chunks=chunk_x),
-                    "y": da.arange(0, size_y, chunks=chunk_y),
-                },
-                attrs={
-                    "long_name": "truc",
-                    "short_name": f"b{n}",
-                    "dtype": "uint16",
-                },
-            )
-
-            ds = img_node.ds or xr.Dataset()
-            ds = ds.assign({f"b{n}": data})
-            img_node.ds = ds  # ← this line is the key
-
-        # ==========================================================
-        # RETURN LOGIC DEPENDING ON INPUTS
-        # ==========================================================
-        if len(inputs) == 0:
-            return {"out": output_product, "multi1": multi1, "multi2": multi2}
-
-        for key, inp in inputs.items():
-            # Old check for EOProduct or EOContainer → now replaced by DataTree only
-            if isinstance(inp, DataTree):
-                return {"out": output_product, "multi1": multi1, "multi2": multi2}
-
-            # Fallback if input is something else → create dummy datatree
-            else:
-                zeros = da.zeros((100, 100), chunks=(25, 25))
-                dummy = DataTree(dataset=xr.Dataset({"dummy": (("x", "y"), zeros)}))
-                output_product["measurements/image"] = dummy
-                return {
-                    "out": output_product,
-                    "multi1": multi1,
-                    "multi2": multi2,
-                }
-
-        return {}
+        return {
+            "out": image_generator("", **image_kwargs),
+            "multi1": image_generator(
+                "multi1",
+                **multi_image_kwargs,
+                stac_properties={"start_datetime": "2021-01-01T01:01:02"},
+            ),
+            "multi2": image_generator("multi2", **multi_image_kwargs),
+        }
 
     @classmethod
     def get_mandatory_input_list(
@@ -379,9 +221,11 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         # output["measurements"] = DataTree(name="measurements")
         # output["measurements"]["image"] = DataTree(name="image")
 
-        # ------------------------------------------------------------
-        # LOOP OVER VARIABLES IN /measurements/image
-        # ------------------------------------------------------------
+        edges_vars: dict[str, xr.DataArray] = {}
+        fft_vars: dict[str, xr.DataArray] = {}
+        denoised_vars: dict[str, xr.DataArray] = {}
+        mask_vars: dict[str, xr.DataArray] = {}
+
         for var_name, var_dataarray in band_group.ds.data_vars.items():
             if not var_name.startswith("b"):
                 continue
@@ -409,30 +253,37 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
                 fft_mag = data
                 denoised = data.astype(np.uint8)
 
-            # EDGES
-            output[f"measurements/image/edges/{var_name}"] = DataTree(
-                dataset=_make_image_ds(edges, f"edges_{var_name}", dims, coords),
-                name=f"edges_{var_name}",
+            edges_vars[f"edges_{var_name}"] = xr.DataArray(
+                edges,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"edges_{var_name}", "dtype": "uint16"},
+            )
+            fft_vars[f"fft_{var_name}"] = xr.DataArray(
+                fft_mag,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"fft_{var_name}", "dtype": "uint16"},
+            )
+            denoised_vars[f"denoised_{var_name}"] = xr.DataArray(
+                denoised,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"denoised_{var_name}", "dtype": "uint16"},
+            )
+            mask_vars[f"mask_{var_name}"] = xr.DataArray(
+                opened_mask,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"mask_{var_name}", "dtype": "uint16"},
             )
 
-            # FFT
-            output[f"measurements/image/fft/{var_name}"] = DataTree(
-                dataset=_make_image_ds(fft_mag, f"fft_{var_name}", dims, coords),
-                name=f"fft_{var_name}",
-            )
+        output["measurements/image/edges"] = DataTree(dataset=xr.Dataset(edges_vars), name="edges")
+        output["measurements/image/fft"] = DataTree(dataset=xr.Dataset(fft_vars), name="fft")
+        output["measurements/image/denoised"] = DataTree(dataset=xr.Dataset(denoised_vars), name="denoised")
+        output["conditions/mask"] = DataTree(dataset=xr.Dataset(mask_vars), name="mask")
+        assert output["conditions/mask"] is not None
 
-            # DENOISED
-            output[f"measurements/image/denoised/{var_name}"] = DataTree(
-                dataset=_make_image_ds(denoised, f"denoised_{var_name}", dims, coords),
-                name=f"denoised_{var_name}",
-            )
-
-            # MASK
-            output[f"conditions/mask/{var_name}"] = DataTree(
-                dataset=_make_image_ds(opened_mask, f"mask_{var_name}", dims, coords),
-                name=f"mask_{var_name}",
-            )
-            assert output[f"conditions/mask/{var_name}"] is not None
         # ------------------------------------------------------------
         # RETURN OUTPUT PRODUCT
         # ------------------------------------------------------------
@@ -485,6 +336,26 @@ def test_abstract_heavy_processor(dask_context_threads):
     assert p is not None
     result = p["out"].compute()
     assert result is not None
+
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+def test_heavy_processor_builds_multiband_output_without_compute():
+    heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
+        inputs={},
+        size_x=50,
+        size_y=50,
+        chunk_x=25,
+        chunk_y=25,
+        nb_var=12,
+    )
+
+    result = TestHeavyProcessingProcessor("identifier").run_validating({"in": heavy_in_prod["out"]})
+
+    assert len(result["out"]["measurements/image/edges"].ds.data_vars) == 12
+    assert len(result["out"]["measurements/image/fft"].ds.data_vars) == 12
+    assert len(result["out"]["measurements/image/denoised"].ds.data_vars) == 12
+    assert len(result["out"]["conditions/mask"].ds.data_vars) == 12
 
 
 class TestSleepProcessingProcessor(EOProcessingUnit):

@@ -40,6 +40,8 @@ from eopf.common.functions_utils import change_working_dir
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.type_utils import module_available
 from eopf.common.yaml_codecs import register_yaml_codecs
+from eopf.config.secret_providers.file_secret_store import FileSecretStore
+from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import (
     configure_logging_from_default,
@@ -49,8 +51,6 @@ from eopf.logging import (
     set_dask_log_level,
     setup_basic_logging,
 )
-from eopf.config.secrets_manager import SecretsManager
-from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.triggering.interfaces import (
     EOBreakPointParserResult,
     EOExternalModuleImportParserResult,
@@ -69,12 +69,14 @@ from eopf.triggering.parsers import (
     LoggingFilesSection,
     QualityControlSection,
     SecretSection,
+    WorkflowCallbacksSectionRaw,
     WorkflowSectionRaw,
     build_breakpoints,
     build_dask_config_context,
     build_dask_context,
     build_io,
     build_workflow,
+    build_workflow_callbacks,
     load_section,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow
@@ -122,7 +124,7 @@ EOConfiguration().register_requested_parameter(
 )
 EOConfiguration().register_requested_parameter(
     "triggering__dask_monitor__enabled",
-    True,
+    False,
     description="Activate dask cluster monitoring",
 )
 EOConfiguration().register_requested_parameter(
@@ -264,10 +266,9 @@ class EORunner(ABC):
         dask_context = parsers_results.dask_context
         try:
             with build_dask_config_context(parsers_results.dask_config):
-                with dask_context as dc:
+                with dask_context:
                     parsers_results.processing_workflow.run_workflow(
                         parsers_results.io_config,
-                        dc,
                         parsers_results.eoqc_config,
                     )
 
@@ -365,7 +366,13 @@ class EORunner(ABC):
         dask_context = build_dask_context(load_section(payload, DaskContextSectionRaw).dask_context)
         io_config = build_io(load_section(payload, EOIOSectionRaw).io)
 
-        processing_workflow = build_workflow(load_section(payload, WorkflowSectionRaw).workflow)
+        workflow_callbacks = build_workflow_callbacks(
+            load_section(payload, WorkflowCallbacksSectionRaw).workflow_callbacks,
+        )
+        processing_workflow = build_workflow(
+            load_section(payload, WorkflowSectionRaw).workflow,
+            callbacks=workflow_callbacks,
+        )
         eoqc_config = load_section(payload, QualityControlSection).eoqc
 
         return ParsersResults(

@@ -129,17 +129,17 @@ class EOADFStoreParserResult:
 class EOIOParserResult:
     """Resolved workflow input, output, and ADF store configuration."""
 
-    output_products: list[EOOutputProductParserResult]
-    input_products: list[EOInputProductParserResult]
-    adfs: list[EOADFStoreParserResult]
+    output_products: dict[str, EOOutputProductParserResult]
+    input_products: dict[str, EOInputProductParserResult]
+    adfs: dict[str, EOADFStoreParserResult]
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
         """Resolve all local paths against an optional reference path."""
-        for output in self.output_products:
+        for output in self.output_products.values():
             output.make_absolute(reference)
-        for input_ in self.input_products:
+        for input_ in self.input_products.values():
             input_.make_absolute(reference)
-        for adf in self.adfs:
+        for adf in self.adfs.values():
             adf.make_absolute(reference)
         return self
 

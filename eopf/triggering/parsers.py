@@ -50,6 +50,11 @@ from eopf.triggering.interfaces import (
     PathType,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
+from eopf.triggering.workflow_callbacks import (
+    ExternalWorkflowCallback,
+    WorkflowCallback,
+    build_default_workflow_callbacks,
+)
 
 if TYPE_CHECKING:
     from eopf.dask_utils.dask_context_manager import DaskContext
@@ -256,6 +261,23 @@ class WorkflowSectionRaw:
 
 
 @dataclass
+class WorkflowCallbackRaw:
+    """Raw callback declaration parsed from the triggering payload."""
+
+    module: str
+    function: str
+    parameters: dict[str, Any] = field(default_factory=dict)
+    active: bool = True
+
+
+@dataclass
+class WorkflowCallbacksSectionRaw:
+    """Raw workflow callback section parsed from the triggering payload."""
+
+    workflow_callbacks: list[WorkflowCallbackRaw] = field(default_factory=list)
+
+
+@dataclass
 class TriggeringPayloadStructure:
     """Side-effect-free parsed structure of a triggering payload."""
 
@@ -271,6 +293,7 @@ class TriggeringPayloadStructure:
     quality_control: QualityControlSection
     secret: SecretSection
     workflow: WorkflowSectionRaw
+    workflow_callbacks: WorkflowCallbacksSectionRaw
 
 
 def validate_triggering_payload_structure(payload: dict[str, Any]) -> TriggeringPayloadStructure:
@@ -294,6 +317,7 @@ def validate_triggering_payload_structure(payload: dict[str, Any]) -> Triggering
         quality_control=load_section(payload, QualityControlSection),
         secret=load_section(payload, SecretSection),
         workflow=load_section(payload, WorkflowSectionRaw),
+        workflow_callbacks=load_section(payload, WorkflowCallbacksSectionRaw),
     )
 
 
@@ -509,6 +533,20 @@ def build_adf(raw: EOADFRaw) -> EOADFStoreParserResult:
     )
 
 
+def _build_id_mapping(items: list[Any], section_name: str) -> dict[str, Any]:
+    mapped = {}
+    duplicated_ids = set()
+    for item in items:
+        if item.id in mapped:
+            duplicated_ids.add(item.id)
+        mapped[item.id] = item
+    if duplicated_ids:
+        raise TriggeringConfigurationError(
+            f"Duplicated id(s) in io.{section_name}: {', '.join(sorted(duplicated_ids))}",
+        )
+    return mapped
+
+
 def build_io(raw: EOIORaw) -> EOIOParserResult:
     """
     Build the IO parser result from its raw configuration.
@@ -523,10 +561,13 @@ def build_io(raw: EOIORaw) -> EOIOParserResult:
     EOIOParserResult
         Parsed IO section result.
     """
+    output_products = [build_output_product(item) for item in raw.output_products]
+    input_products = [build_input_product(item) for item in raw.input_products]
+    adfs = [build_adf(item) for item in raw.adfs]
     return EOIOParserResult(
-        output_products=[build_output_product(item) for item in raw.output_products],
-        input_products=[build_input_product(item) for item in raw.input_products],
-        adfs=[build_adf(item) for item in raw.adfs],
+        output_products=_build_id_mapping(output_products, "output_products"),
+        input_products=_build_id_mapping(input_products, "input_products"),
+        adfs=_build_id_mapping(adfs, "adfs"),
     )
 
 
@@ -612,7 +653,47 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
     )
 
 
-def build_workflow(raw_units: list[WorkflowRaw]) -> EOProcessorWorkFlow:
+def build_workflow_callbacks(raw_callbacks: list[WorkflowCallbackRaw]) -> list[WorkflowCallback]:
+    """Build external workflow callbacks from payload declarations.
+
+    Parameters
+    ----------
+    raw_callbacks
+        Callback declarations from the ``workflow_callbacks`` payload section.
+
+    Returns
+    -------
+    list[WorkflowCallback]
+        Callable callback adapters ready to be registered on the workflow.
+
+    Raises
+    ------
+    TriggeringConfigurationError
+        If a callback module or callable cannot be imported.
+    """
+    callbacks: list[WorkflowCallback] = []
+    for raw in raw_callbacks:
+        if not raw.active:
+            continue
+        try:
+            module = importlib.import_module(raw.module)
+            callback = getattr(module, raw.function)
+        except (ImportError, ModuleNotFoundError, AttributeError) as e:
+            raise TriggeringConfigurationError(
+                f"Error while importing workflow callback {raw.module}.{raw.function}: {type(e)} {e}",
+            ) from e
+        if not callable(callback):
+            raise TriggeringConfigurationError(
+                f"Workflow callback {raw.module}.{raw.function} is not callable",
+            )
+        callbacks.append(ExternalWorkflowCallback(callback=callback, parameters=raw.parameters))
+    return callbacks
+
+
+def build_workflow(
+    raw_units: list[WorkflowRaw],
+    callbacks: list[WorkflowCallback] | None = None,
+) -> EOProcessorWorkFlow:
     """
     Build the workflow from its raw workflow unit definitions.
 
@@ -620,6 +701,8 @@ def build_workflow(raw_units: list[WorkflowRaw]) -> EOProcessorWorkFlow:
     ----------
     raw_units: list[WorkflowRaw]
         Raw workflow unit configurations.
+    callbacks
+        Workflow callbacks registered for execution events.
 
     Returns
     -------
@@ -629,4 +712,5 @@ def build_workflow(raw_units: list[WorkflowRaw]) -> EOProcessorWorkFlow:
     units = [build_workflow_unit(raw) for raw in raw_units]
     return EOProcessorWorkFlow(
         workflow_units=[unit for unit in units if unit is not None],
+        callbacks=[*build_default_workflow_callbacks(), *(callbacks or [])],
     )

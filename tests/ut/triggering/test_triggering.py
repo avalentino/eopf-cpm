@@ -37,6 +37,7 @@ from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import TriggeringConfigurationError
 from eopf.logging import reset_logging
+from eopf.product.datatree_validation import ValidationMode
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
@@ -48,12 +49,30 @@ from eopf.triggering.parsers import (
     DotEnvSection,
     EOIOSectionRaw,
     SecretSection,
+    WorkflowCallbacksSectionRaw,
     WorkflowSectionRaw,
     build_dask_context,
+    build_io,
+    build_workflow_callbacks,
     load_section,
     validate_triggering_payload_structure,
 )
 from eopf.triggering.runner import ParsersResults
+from eopf.triggering.workflow import EOProcessorWorkFlow
+from eopf.triggering.workflow_callbacks import (
+    WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_SETUP,
+    WORKFLOW_EVENT_TEARDOWN,
+    WorkflowCallbackContext,
+)
+
+WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
+
+
+def record_workflow_callback(context: WorkflowCallbackContext, marker: str | None = None) -> None:
+    """Record callback invocation details for parser tests."""
+    unit_identifier = context.unit.identifier if context.unit is not None else None
+    WORKFLOW_CALLBACK_INVOCATIONS.append((context.event, unit_identifier, marker))
 
 
 @pytest.mark.unit
@@ -191,10 +210,10 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
         print(parameters)
         assert all(
             (unit.processing_unit.__class__.__name__ in units_classes)
-            for unit in parser_results.processing_workflow._workflow
+            for unit in parser_results.processing_workflow.plan.workflow
         )
 
-        for unit in parser_results.processing_workflow._workflow:
+        for unit in parser_results.processing_workflow.plan.workflow:
             for unit_payload in payload["workflow"]:
                 if unit_payload["name"] == unit.identifier:
                     print(unit_payload["parameters"])
@@ -205,16 +224,20 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
                     )
 
     else:
-        assert parser_results.processing_workflow._workflow[0].processing_unit.__class__.__name__ == payload[
+        assert parser_results.processing_workflow.plan.workflow[0].processing_unit.__class__.__name__ == payload[
             "workflow"
         ].get(
             "processing_unit",
         )
-        assert parser_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parser_results.processing_workflow.plan.workflow[0].parameters == payload["workflow"].get(
+            "parameters",
+            {},
+        )
 
     inputs_products_data = payload["io"].get("input_products")
     inputs_products = parser_results.io_config.input_products
-    for product, input_product_data in zip(inputs_products, inputs_products_data):
+    for input_product_data in inputs_products_data:
+        product = inputs_products[input_product_data["id"]]
         if product.engine is not None:
             assert EOReaderRegistry.contains(product.engine)
 
@@ -226,7 +249,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
     print(parser_results.io_config.output_products)
 
     assert EOWriterRegistry.contains(output_product_data[0].get("engine"))
-    assert parser_results.io_config.output_products[0].writer_params == resolve_storage_options(
+    assert parser_results.io_config.output_products[output_product_data[0]["id"]].writer_params == resolve_storage_options(
         payload["io"]
         .get("output_products", {})[0]
         .get(
@@ -546,6 +569,74 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
     assert secrets is not None
     io = load_section(payload, EOIOSectionRaw).io
     assert io is not None
+
+
+@pytest.mark.unit
+def test_build_io_rejects_duplicate_adf_ids():
+    raw_io = load_section(
+        {
+            "io": {
+                "adfs": [
+                    {"id": "duplicate", "path": "first"},
+                    {"id": "duplicate", "path": "second"},
+                ],
+            },
+        },
+        EOIOSectionRaw,
+    ).io
+
+    with pytest.raises(TriggeringConfigurationError, match="Duplicated id.*io.adfs.*duplicate"):
+        build_io(raw_io)
+
+
+@pytest.mark.unit
+def test_workflow_callback_section_builds_external_callbacks():
+    raw_callbacks = load_section(
+        {
+            "workflow_callbacks": [
+                {
+                    "module": "tests.ut.triggering.test_triggering",
+                    "function": "record_workflow_callback",
+                    "parameters": {"marker": "from-payload"},
+                },
+            ],
+        },
+        WorkflowCallbacksSectionRaw,
+    ).workflow_callbacks
+
+    callbacks = build_workflow_callbacks(raw_callbacks)
+    WORKFLOW_CALLBACK_INVOCATIONS.clear()
+    callbacks[0](
+        WorkflowCallbackContext(
+            event=WORKFLOW_EVENT_BEFORE_UNIT,
+            plan=mock.Mock(),
+        ),
+    )
+
+    assert WORKFLOW_CALLBACK_INVOCATIONS == [("before_unit", None, "from-payload")]
+
+
+@pytest.mark.unit
+def test_workflow_run_emits_setup_and_teardown_callbacks():
+    events: list[tuple[str, dict[str, Any]]] = []
+
+    def record_event(context: WorkflowCallbackContext) -> None:
+        events.append((context.event, context.metadata))
+
+    workflow = EOProcessorWorkFlow(workflow_units=[], callbacks=[record_event])
+
+    workflow._run(
+        inputs={},
+        output_io_products={},
+        eoqc_processor=mock.Mock(),
+        validate=False,
+        validation_mode=ValidationMode.STRUCTURE,
+        available_adfs={},
+    )
+
+    assert [event for event, _ in events] == [WORKFLOW_EVENT_SETUP, WORKFLOW_EVENT_TEARDOWN]
+    assert events[0][1] == {"input_ids": [], "adf_ids": [], "output_ids": []}
+    assert events[1][1]["error_count"] == 0
 
 
 @pytest.mark.unit

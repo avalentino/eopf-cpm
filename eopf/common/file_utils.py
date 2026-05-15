@@ -630,7 +630,7 @@ class AnyPath:
         Return the final file extension.
         """
         path_obj = Path(self.fs_path) if self.islocal() else PurePosixPath(self.fs_path)
-        return path_obj.suffix
+        return "" if path_obj.suffix == "." else path_obj.suffix
 
     @property
     def suffixes(self) -> list[str]:
@@ -638,7 +638,10 @@ class AnyPath:
         Return all file extensions.
         """
         path_obj = Path(self.fs_path) if self.islocal() else PurePosixPath(self.fs_path)
-        return list(path_obj.suffixes)
+        suffixes = list(path_obj.suffixes)
+        if suffixes and suffixes[-1] == ".":
+            return suffixes[:-1]
+        return suffixes
 
     @property
     def protocol(self) -> str:

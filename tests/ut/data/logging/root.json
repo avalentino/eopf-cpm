@@ -1,13 +1,11 @@
 {
     "version": 1,
-    "loggers": {
-        "root": {
-            "level": "INFO",
-            "handlers": [
-                "file",
-                "console"
-            ]
-        }
+    "root": {
+        "level": "INFO",
+        "handlers": [
+            "file",
+            "console"
+        ]
     },
     "formatters": {
         "console": {

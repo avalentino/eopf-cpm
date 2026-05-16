@@ -25,8 +25,7 @@ password = "secretpassword"
 
 [logging]
 level = "DEBUG"
-enabled = true
-file = "/path/to/logfile.txt"
+
 
 [accessors.memmap]
 packet_cache_size = 20000

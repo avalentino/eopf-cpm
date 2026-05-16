@@ -631,7 +631,7 @@ def test_extract_payload(trigger_class, payload, monkeypatch):
         ),
     )
 
-    assert isinstance(parsers_results.dask_context, nullcontext)
+    assert parsers_results.context_managers == []
 
 
 @pytest.mark.unit

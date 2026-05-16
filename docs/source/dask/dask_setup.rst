@@ -47,9 +47,9 @@ manager by default. If you explicitly pass Dask-specific options such as
 ``chunks="auto"``, use ``DaskContext``, or call helpers that create Dask
 arrays/dataframes, Dask must be installed.
 
-This is not the triggering payload guide.
-Triggering can embed the same ``dask_context`` structure in a payload,
-but the payload syntax is documented in :ref:`triggering-usage`.
+This is not the triggering payload guide. Triggering can instantiate
+``DaskContext`` from payload ``context_managers``, but the payload syntax
+is documented in :ref:`triggering-usage`.
 
 .. toctree::
    :maxdepth: 1

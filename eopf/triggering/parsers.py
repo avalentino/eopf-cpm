@@ -28,12 +28,12 @@ from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar, Union
+from typing import Any, Dict, Optional, TypeVar
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
 from eopf.common.functions_utils import AllowedMultiplicity
-from eopf.common.type_utils import require_dask, require_distributed
+from eopf.common.type_utils import require_dask
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.store.reader_dispatcher import assert_reader_available
@@ -55,9 +55,6 @@ from eopf.triggering.workflow_callbacks import (
     WorkflowCallback,
     build_default_workflow_callbacks,
 )
-
-if TYPE_CHECKING:
-    from eopf.dask_utils.dask_context_manager import DaskContext
 
 T = TypeVar("T")
 
@@ -113,6 +110,15 @@ def load_section(data: dict[str, Any], section: type[T]) -> T:
         raise TriggeringConfigurationError(f"Error on payload {e}") from e
 
 
+def reject_removed_dask_context_section(payload: dict[str, Any]) -> None:
+    """Reject the removed top-level dask_context triggering section."""
+    if "dask_context" in payload:
+        raise TriggeringConfigurationError(
+            "The top-level dask_context payload section was removed. "
+            "Define eopf.dask_utils.dask_context_manager.DaskContext in context_managers instead.",
+        )
+
+
 # -----------------------------------------------------------------------------
 # Raw dataclasses
 # -----------------------------------------------------------------------------
@@ -137,28 +143,25 @@ class ConfigFilesSection:
 
 
 @dataclass
-class DaskRaw:
-    """Raw Dask context configuration parsed from workflow files."""
-
-    cluster_type: str = "address"
-    cluster_config: Optional[dict[str, Any]] = None
-    client_config: Optional[dict[str, Any]] = None
-    performance_report_file: Optional[Union[str, Path]] = None
-    task_stream_file: Optional[Union[str, Path]] = None
-    memory_sampler_file: Optional[Union[str, Path]] = None
-    memory_sampler_config: Optional[dict[str, Any]] = None
-    forward_worker_logger: Optional[str] = None
-    forward_worker_logger_level: int = logging.NOTSET
-
-
-@dataclass
-class DaskContextSectionRaw:
-    dask_context: Optional[DaskRaw] = None
-
-
-@dataclass
 class DaskConfigSectionRaw:
     dask_config: Optional[dict[str, Any]] = None
+
+
+@dataclass
+class ContextManagerRaw:
+    """Raw context manager declaration parsed from the triggering payload."""
+
+    module: str
+    context_manager: str
+    parameters: dict[str, Any] = field(default_factory=dict)
+    active: bool = True
+
+
+@dataclass
+class ContextManagersSectionRaw:
+    """Raw context manager section parsed from the triggering payload."""
+
+    context_managers: list[ContextManagerRaw] = field(default_factory=list)
 
 
 @dataclass
@@ -283,8 +286,8 @@ class TriggeringPayloadStructure:
 
     breakpoints: BreakPointSectionRaw
     config: ConfigFilesSection
+    context_managers: ContextManagersSectionRaw
     dask_config: DaskConfigSectionRaw
-    dask_context: DaskContextSectionRaw
     dotenv: DotEnvSection
     external_modules: ExternalModulesSection
     general_configuration: GeneralConfigurationSection
@@ -304,11 +307,12 @@ def validate_triggering_payload_structure(payload: dict[str, Any]) -> Triggering
     configure logging, activate breakpoints, import external modules, create
     Dask contexts, inspect stores, or instantiate processing units.
     """
+    reject_removed_dask_context_section(payload)
     return TriggeringPayloadStructure(
         breakpoints=load_section(payload, BreakPointSectionRaw),
         config=load_section(payload, ConfigFilesSection),
+        context_managers=load_section(payload, ContextManagersSectionRaw),
         dask_config=load_section(payload, DaskConfigSectionRaw),
-        dask_context=load_section(payload, DaskContextSectionRaw),
         dotenv=load_section(payload, DotEnvSection),
         external_modules=load_section(payload, ExternalModulesSection),
         general_configuration=load_section(payload, GeneralConfigurationSection),
@@ -350,57 +354,6 @@ def build_breakpoints(raw: BreakPointRaw | None) -> EOBreakPointParserResult | N
     )
 
 
-def build_dask_context(raw: Optional[DaskRaw]) -> DaskContext | nullcontext[None]:
-    """
-    Build the Dask context from its raw configuration.
-
-    Parameters
-    ----------
-    raw: Optional[DaskRaw]
-        Raw Dask context configuration.
-
-    Returns
-    -------
-    DaskContext | nullcontext[None]
-        Configured Dask context, or a null context if no Dask section is provided.
-
-    Raises
-    ------
-    TriggeringConfigurationError
-        If the Dask context cannot be created from the raw configuration.
-    """
-    if raw is None:
-        return nullcontext()
-
-    logger = logging.getLogger("eopf.triggering.parser")
-    try:
-        if raw.cluster_type == "disabled":
-            raise TriggeringConfigurationError(
-                "dask_context.cluster_type='disabled' was removed. "
-                "Remove dask_context and use top-level dask_config, dask.yaml, or DASK_* environment variables "
-                "for config-only Dask runs.",
-            )
-        require_dask("Dask context")
-        require_distributed("Dask context")
-        from eopf.dask_utils.dask_cluster_type import ClusterType
-        from eopf.dask_utils.dask_context_manager import DaskContext
-
-        return DaskContext(
-            cluster_type=ClusterType(raw.cluster_type),
-            cluster_config=raw.cluster_config,
-            client_config=raw.client_config,
-            performance_report_file=raw.performance_report_file,
-            task_stream_file=raw.task_stream_file,
-            memory_sampler_file=raw.memory_sampler_file,
-            memory_sampler_config=raw.memory_sampler_config,
-            forward_worker_logger=raw.forward_worker_logger,
-            forward_worker_logger_level=raw.forward_worker_logger_level,
-        )
-    except Exception as e:
-        logger.exception(f"Encountered an exception in Dask Context parsing : {e}")
-        raise TriggeringConfigurationError(f"Error on dask context parsing : {e}") from e
-
-
 def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextManager[None]:
     """
     Build a plain Dask config context from the top-level triggering payload.
@@ -426,6 +379,28 @@ def _dask_config_context(raw: dict[str, Any]) -> Iterator[None]:
     except Exception as e:
         logger.exception(f"Encountered an exception in Dask config parsing : {e}")
         raise TriggeringConfigurationError(f"Error on dask config parsing : {e}") from e
+
+
+def build_context_managers(raw_context_managers: list[ContextManagerRaw]) -> list[AbstractContextManager[Any]]:
+    """Build context managers declared by the triggering payload."""
+    context_managers: list[AbstractContextManager[Any]] = []
+    for raw in raw_context_managers:
+        if not raw.active:
+            continue
+        try:
+            module = importlib.import_module(raw.module)
+            context_manager_factory = getattr(module, raw.context_manager)
+            context_manager = context_manager_factory(**raw.parameters)
+        except (ImportError, ModuleNotFoundError, AttributeError, TypeError, ValueError) as e:
+            raise TriggeringConfigurationError(
+                f"Error while building context manager {raw.module}.{raw.context_manager}: {type(e)} {e}",
+            ) from e
+        if not hasattr(context_manager, "__enter__") or not hasattr(context_manager, "__exit__"):
+            raise TriggeringConfigurationError(
+                f"Context manager {raw.module}.{raw.context_manager} did not return a context manager",
+            )
+        context_managers.append(context_manager)
+    return context_managers
 
 
 def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:

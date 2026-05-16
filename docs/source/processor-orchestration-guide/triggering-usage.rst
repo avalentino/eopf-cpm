@@ -14,10 +14,12 @@ This landing page is split by usage level:
 - Continue with :doc:`triggering-quickstart` for a first working payload.
 - Use :doc:`triggering-payload-reference` when editing the full schema.
 - Check :doc:`triggering-troubleshooting` when a payload does not behave as expected.
+- Migrating an existing payload from older syntax is covered in
+  :doc:`../v3/triggering_migration`.
 - If your processor relies on Dask, see :ref:`dask_context_setup` for the
-  meaning of the ``dask_context`` fields. The Dask guide documents the
-  standalone Dask module; this triggering section documents how to use
-  that module from a payload.
+  Dask context fields. The Dask guide documents the standalone Dask
+  module; this triggering section documents how to use that module from
+  payload ``context_managers``.
 
 .. toctree::
    :maxdepth: 1

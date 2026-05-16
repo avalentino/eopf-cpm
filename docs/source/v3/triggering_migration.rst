@@ -18,6 +18,9 @@ If you look at the example provided in eopf/triggering/example you can see that:
 - no more opening mode in output definition: you can pass the "mode" parameter directly in writer_params
 - zarr is written eagerly, if you want it lazily you have to set compute=False in the writer_params
 - report_path in eoqc is renamed report_folder
+- ``dask_context`` is removed from triggering payloads. Use the generic
+  ``context_managers`` section and declare
+  ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.
 - ``type: filename`` in input and output product declarations is renamed to ``type: file``.
   Omitted ``type`` values also default to ``file``.
 
@@ -40,6 +43,98 @@ If you look at the example provided in eopf/triggering/example you can see that:
          - id: output
            path: output.zarr
            type: file
+
+
+Dask context migration
+----------------------
+
+Triggering no longer has a dedicated top-level ``dask_context`` section.
+Runtime contexts are now declared in the ordered top-level
+``context_managers`` list. This makes Dask just one context manager among
+others that can be entered around the workflow run.
+
+Old payloads using ``dask_context`` now fail fast with a configuration
+error. They are not silently ignored.
+
+Before:
+
+.. code-block:: yaml
+
+   dask_context:
+     cluster_type: local
+     cluster_config:
+       n_workers: 6
+       threads_per_worker: 1
+     client_config: {}
+     performance_report_file: report.html
+     task_stream_file: task-stream.html
+     memory_sampler_file: memory.csv
+     memory_sampler_config:
+       interval: 0.5
+       measures: [process, managed]
+     forward_worker_logger: distributed.worker
+     forward_worker_logger_level: 20
+
+After:
+
+.. code-block:: yaml
+
+   context_managers:
+     - module: eopf.dask_utils.dask_context_manager
+       context_manager: DaskContext
+       parameters:
+         cluster_type: local
+         cluster_config:
+           n_workers: 6
+           threads_per_worker: 1
+         client_config: {}
+         performance_report_file: report.html
+         task_stream_file: task-stream.html
+         memory_sampler_file: memory.csv
+         memory_sampler_config:
+           interval: 0.5
+           measures: [process, managed]
+         forward_worker_logger: distributed.worker
+         forward_worker_logger_level: 20
+
+The values that used to be directly under ``dask_context`` move
+unchanged under the ``parameters`` mapping. The ``module`` and
+``context_manager`` fields tell triggering what to import and instantiate.
+
+The top-level ``dask_config`` section is unchanged. It is still entered
+before ``context_managers``, so Dask configuration values are visible
+while ``DaskContext`` creates or connects to the distributed client.
+
+Config-only Dask payloads should continue to use ``dask_config`` without
+declaring a ``DaskContext`` item:
+
+.. code-block:: yaml
+
+   dask_config:
+     scheduler: threads
+     distributed.worker.local_directory: /tmp/eopf-worker
+
+
+Generic context manager declarations
+------------------------------------
+
+Each item in ``context_managers`` has this shape:
+
+.. code-block:: yaml
+
+   context_managers:
+     - module: package.module
+       context_manager: ContextManagerClassOrFactory
+       parameters:
+         option: value
+       active: true
+
+Triggering imports ``package.module``, gets
+``ContextManagerClassOrFactory``, calls it as
+``ContextManagerClassOrFactory(**parameters)``, and enters the returned
+context manager around the workflow. Items are entered in list order and
+exited in reverse order. Set ``active: false`` to keep an item in the
+payload while disabling it.
 
 Internally
 -----------

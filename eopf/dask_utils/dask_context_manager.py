@@ -88,7 +88,7 @@ class DaskContext:
 
     def __init__(
         self,
-        cluster_type: ClusterType,
+        cluster_type: ClusterType | str,
         *,
         cluster_config: Optional[dict[str, Any]] = None,
         client_config: Optional[dict[str, Any]] = None,
@@ -102,7 +102,7 @@ class DaskContext:
         # from params
         if cluster_type is None:
             raise ValueError("Cluster type cannot be None")
-        self._cluster_type: ClusterType = cluster_type
+        self._cluster_type: ClusterType = ClusterType(cluster_type)
         self._client_config: dict[str, Any] = client_config if client_config else {}
         self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
         self._wait_workers: bool = self._cluster_config.pop("wait_for_workers", False)

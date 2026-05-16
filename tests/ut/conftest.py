@@ -13,10 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import logging
 import os
 import shutil
 import uuid
-import logging
 from contextlib import nullcontext
 from functools import cache
 from importlib.util import find_spec
@@ -111,7 +111,7 @@ def _print_dask_client_cluster_info(client):
 
 
 def _drop_dask_payload(data: dict) -> None:
-    data.pop("dask_context", None)
+    data.pop("context_managers", None)
     data.pop("dask_config", None)
     data.get("general_configuration", {}).pop("dask__export_graphs", None)
 
@@ -200,18 +200,22 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         OUTPUT_DIR,
         data["io"]["output_products"][1]["path"],
     )
-    data["dask_context"] = {
-        "cluster_type": "local",
-        "cluster_config": {"processes": True, "threads_per_worker": 1},
-        "client_config": {},
-        "forward_worker_logger": "distributed.worker",
-        "forward_worker_logger_level": logging.INFO,
-    }
+    data["context_managers"] = [
+        {
+            "module": "eopf.dask_utils.dask_context_manager",
+            "context_manager": "DaskContext",
+            "parameters": {
+                "cluster_type": "local",
+                "cluster_config": {"processes": True, "threads_per_worker": 1},
+                "client_config": {},
+            },
+        },
+    ]
     data["dask_config"] = {
         "temporary-directory": OUTPUT_DIR,
         "distributed.worker.local_directory": OUTPUT_DIR,
     }
-    data["general_configuration"]["logging__dask_level"] = "DEBUG"
+    # data["general_configuration"]["logging__dask_level"] = "DEBUG"
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"] = [
         os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json"),

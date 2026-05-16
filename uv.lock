@@ -1099,6 +1099,17 @@ wheels = [
 ]
 
 [[package]]
+name = "dotenv"
+version = "0.9.9"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "python-dotenv" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b2/b7/545d2c10c1fc15e48653c91efde329a790f2eecfbbf2bd16003b5db2bab0/dotenv-0.9.9-py2.py3-none-any.whl", hash = "sha256:29cf74a087b31dafdb5a446b6d7e11cbce8ed2741540e2339c69fbef92c94ce9", size = 1892, upload-time = "2025-02-19T22:15:01.647Z" },
+]
+
+[[package]]
 name = "eccodes"
 version = "2.47.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1119,7 +1130,7 @@ name = "eccodeslib"
 version = "2.46.2.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "eckitlib" },
+    { name = "eckitlib", marker = "sys_platform != 'win32'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d3/12/e48ea960e13791b033c08b25045eeb8221df8beb3a9e58d0753bf5bd42fe/eccodeslib-2.46.2.19-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:f5fe6a0787381115929ba521d9dafae7cb9c0c9b72790e4f92db1a09a043625f", size = 8899996, upload-time = "2026-04-01T12:30:10.847Z" },
@@ -1168,6 +1179,7 @@ dependencies = [
     { name = "cloudpickle" },
     { name = "dacite" },
     { name = "deepdiff" },
+    { name = "dotenv" },
     { name = "eccodes" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "fastapi" },
@@ -1406,6 +1418,7 @@ requires-dist = [
     { name = "deepdiff", specifier = ">=8.6.1" },
     { name = "defusedxml", marker = "extra == 'tests'" },
     { name = "docstr-coverage", marker = "extra == 'doc-cov'", specifier = ">=2" },
+    { name = "dotenv" },
     { name = "eccodes", specifier = ">=2.43.0" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
     { name = "eopf", extras = ["cluster-plugin"], marker = "extra == 'dev'" },

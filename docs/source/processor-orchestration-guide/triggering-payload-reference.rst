@@ -184,31 +184,34 @@ following template can be found in the installation folder
         engine: cpm_zarr
         writer_params:
             mode: "w"
-    # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
-    dask_context: # Optional
-      # Cluster type: local, gateway or address
-      cluster_type: local
-      # All these parameters are directly given to the dask cluster constructor for example LocalCluster
-      cluster_config:
-        n_workers : 6
-        threads_per_worker : 1
-      # All these parameters are directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
-      client_config:
-        # For cluster_type: address
-        address: tcp://scheduler-host:8786
-      # Optional: Activate the dask performance report file writing in this file
-      performance_report_file: report.html
-      # Optional: Export sampled distributed memory usage to this CSV file.
-      # If measures is set, one file per measure will be written from this base name.
-      memory_sampler_file: memory.csv
-      # Optional: Config forwarded to distributed.diagnostics.MemorySampler.sample
-      memory_sampler_config:
-        interval: 0.5
-        measures: [process, managed, unmanaged]
-      # Optional: Forward distributed worker logs from this logger name
-      forward_worker_logger: distributed.worker
-      # Optional: Logging level used when forwarding distributed worker logs
-      forward_worker_logger_level: 20
+    # > context_managers : Optional context managers entered around the processing run
+    context_managers:
+      - module: eopf.dask_utils.dask_context_manager
+        context_manager: DaskContext
+        parameters:
+          # Cluster type: local, gateway or address
+          cluster_type: local
+          # All these parameters are directly given to the dask cluster constructor for example LocalCluster
+          cluster_config:
+            n_workers : 6
+            threads_per_worker : 1
+          # All these parameters are directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
+          client_config:
+            # For cluster_type: address
+            address: tcp://scheduler-host:8786
+          # Optional: Activate the dask performance report file writing in this file
+          performance_report_file: report.html
+          # Optional: Export sampled distributed memory usage to this CSV file.
+          # If measures is set, one file per measure will be written from this base name.
+          memory_sampler_file: memory.csv
+          # Optional: Config forwarded to distributed.diagnostics.MemorySampler.sample
+          memory_sampler_config:
+            interval: 0.5
+            measures: [process, managed, unmanaged]
+          # Optional: Forward distributed worker logs from this logger name
+          forward_worker_logger: distributed.worker
+          # Optional: Logging level used when forwarding distributed worker logs
+          forward_worker_logger_level: 20
     # > dask_config : Optional Dask configuration applied before the processing run
     dask_config:
       scheduler: threads
@@ -298,6 +301,7 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
+    * **"triggering__progress_logging"** : log coarse estimated workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates and do not represent Dask task progress or delayed write completion precisely.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
@@ -387,28 +391,25 @@ io:
         - **"adf_params"** : parameters of the adf, see the ".*_params" section
 
 
-dask_context
-    (``optional``) configuration for :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext`
+context_managers
+    (``optional``) ordered list of Python context managers entered around the processing run.
+    Each item imports ``module.context_manager``, calls it with ``parameters`` as keyword arguments,
+    and enters the returned context manager.
 
-    See :ref:`dask_context_setup` for the full standalone Dask context guide and
-    the meaning of the CPM-specific fields. This page only documents how
-    that configuration is embedded in a triggering payload.
-    ``dask_context`` requires the optional ``parallel`` dependencies
-    because it creates or connects to a ``dask.distributed`` client.
+    * **"module"**: Python module containing the context manager class or factory
+    * **"context_manager"**: class or callable name in the module
+    * **"parameters"**: keyword arguments passed to the class or callable, default ``{}``
+    * **"active"**: optional boolean to disable an item, default ``true``
 
-    * **"cluster_type"**: type of dask cluster that should be used.
-      Supported values are ``local``, ``gateway`` and ``address``.
-    * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
-    * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
-    * **"performance_report_file"**: Dask performance report file to write to for example 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
-    * **"memory_sampler_file"**: CSV file written by CPM with sampled distributed memory usage
-    * **"memory_sampler_config"**: parameters forwarded to ``distributed.diagnostics.memory_sampler.MemorySampler.sample(...)``. Common keys are ``interval``, ``measure`` and ``measures``.
-    * **"forward_worker_logger"**: logger name forwarded with ``Client.forward_logging(...)`` after the client starts
-    * **"forward_worker_logger_level"**: logging level passed to ``Client.forward_logging(...)``
+    To use CPM's Dask context, set ``module`` to ``eopf.dask_utils.dask_context_manager``,
+    ``context_manager`` to ``DaskContext``, and put the usual Dask context fields under
+    ``parameters``. This requires the optional ``parallel`` dependencies. See
+    :doc:`../v3/triggering_migration` for the migration from the removed
+    top-level ``dask_context`` section.
 
 dask_config
     (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.
-    This section is entered before ``dask_context``, so distributed cluster/client creation sees these values.
+    This section is entered before ``context_managers``, so distributed cluster/client creation sees these values.
     You can also use the standard Dask mechanisms, such as ``dask.yaml`` or ``DASK_*`` environment variables,
     when the configuration should be external to the triggering payload.
     This section is ignored when absent and only requires Dask when it is

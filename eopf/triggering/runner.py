@@ -26,6 +26,7 @@ import logging
 import sys
 import time
 from abc import ABC
+from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, List, Optional, Union
@@ -60,8 +61,8 @@ from eopf.triggering.interfaces import (
 from eopf.triggering.parsers import (
     BreakPointSectionRaw,
     ConfigFilesSection,
+    ContextManagersSectionRaw,
     DaskConfigSectionRaw,
-    DaskContextSectionRaw,
     DotEnvSection,
     EOIOSectionRaw,
     ExternalModulesSection,
@@ -72,16 +73,18 @@ from eopf.triggering.parsers import (
     WorkflowCallbacksSectionRaw,
     WorkflowSectionRaw,
     build_breakpoints,
+    build_context_managers,
     build_dask_config_context,
-    build_dask_context,
     build_io,
     build_workflow,
     build_workflow_callbacks,
     load_section,
+    reject_removed_dask_context_section,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow
 
 logger = logging.getLogger(__name__)
+
 
 EOConfiguration().register_requested_parameter(
     "triggering__validate_run",
@@ -172,6 +175,11 @@ EOConfiguration().register_requested_parameter(
     False,
     description="Ensure that the temporary folder is reachable from all the dask worker",
 )
+EOConfiguration().register_requested_parameter(
+    "triggering__progress_logging",
+    True,
+    description="Log coarse estimated workflow progress at triggering orchestration milestones",
+)
 
 register_yaml_codecs()
 
@@ -187,7 +195,7 @@ class ParsersResults:
     processing_workflow: EOProcessorWorkFlow
     io_config: EOIOParserResult
     dask_config: dict[str, Any] | None
-    dask_context: Any
+    context_managers: list[Any]
     logging_config: list[Path]
     config: list[Path]
     secret_files: list[Path]
@@ -262,19 +270,19 @@ class EORunner(ABC):
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
         # Create the temporary folder if needed
         self._create_temporary()
-        # Dask config context and Dask distributed/null context manager instances
-        dask_context = parsers_results.dask_context
         try:
-            with build_dask_config_context(parsers_results.dask_config):
-                with dask_context:
-                    parsers_results.processing_workflow.run_workflow(
-                        parsers_results.io_config,
-                        parsers_results.eoqc_config,
-                    )
+            with ExitStack() as context_stack:
+                context_stack.enter_context(build_dask_config_context(parsers_results.dask_config))
+                for context_manager in parsers_results.context_managers:
+                    context_stack.enter_context(context_manager)
+                parsers_results.processing_workflow.run_workflow(
+                    parsers_results.io_config,
+                    parsers_results.eoqc_config,
+                )
 
-                    # Wait to let the user check the local dask dashboard
-                    logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
-                    time.sleep(EOConfiguration().triggering__wait_before_exit)
+                # Wait to let the user check the local dask dashboard
+                logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+                time.sleep(EOConfiguration().triggering__wait_before_exit)
         finally:
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
@@ -316,7 +324,7 @@ class EORunner(ABC):
             * 'workflow': describe the processing workflow to run
             * 'breakpoints': configure workflow element as breakpoint
             * 'io': configure Input/Output element
-            * 'dask_context': configure dask scheduler and execution
+            * 'context_managers': configure runtime context managers, such as Dask
             * 'logging': configure logging ( optional)
             * 'config' : configure all (optional)
 
@@ -332,6 +340,7 @@ class EORunner(ABC):
             All component corresponding to the metadata
         """
 
+        reject_removed_dask_context_section(payload)
         # First search for dotenv in payload
         dotenvs = [resolve_env_vars(dotenv).resolve() for dotenv in load_section(payload, DotEnvSection).dotenv]
 
@@ -363,7 +372,7 @@ class EORunner(ABC):
 
         # Worflow stuff
         dask_config = load_section(payload, DaskConfigSectionRaw).dask_config
-        dask_context = build_dask_context(load_section(payload, DaskContextSectionRaw).dask_context)
+        context_managers = build_context_managers(load_section(payload, ContextManagersSectionRaw).context_managers)
         io_config = build_io(load_section(payload, EOIOSectionRaw).io)
 
         workflow_callbacks = build_workflow_callbacks(
@@ -381,7 +390,7 @@ class EORunner(ABC):
             processing_workflow=processing_workflow,
             io_config=io_config,
             dask_config=dask_config,
-            dask_context=dask_context,
+            context_managers=context_managers,
             logging_config=logging_config,
             config=config,
             secret_files=secret_files,
@@ -390,9 +399,11 @@ class EORunner(ABC):
 
     def _setup_logging(self, logging_config: list[Path]) -> None:
         logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
+        use_basic_logging = bool(EOConfiguration().get("triggering__use_basic_logging", False))
+        load_default_logging = bool(EOConfiguration().get("triggering__load_default_logging", default=False))
         self._validate_logging_configuration_options(
-            use_basic_logging=bool(EOConfiguration().get("triggering__use_basic_logging", False)),
-            load_default_logging=bool(EOConfiguration().get("triggering__load_default_logging", default=False)),
+            use_basic_logging=use_basic_logging,
+            load_default_logging=load_default_logging,
             logging_config=logging_config,
         )
         self._setup_basic_logging(logging_obfuscate)

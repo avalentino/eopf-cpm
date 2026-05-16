@@ -232,20 +232,25 @@ def set_dask_log_level(level: int | str) -> None:
 
 
 def reset_logging() -> None:
-    """Remove all handlers and clear the logger registry."""
+    """Reset existing loggers without orphaning module-level logger instances."""
+    logging.disable(logging.NOTSET)
+
     root = logging.getLogger()
     for handler in root.handlers[:]:
-        handler.close()
         root.removeHandler(handler)
+        handler.close()
     root.filters.clear()
-    root.setLevel(WARNING)
+    root.setLevel(logging.WARNING)
 
-    for logger in logging.Logger.manager.loggerDict.values():
-        if isinstance(logger, logging.Logger):
-            for handler in logger.handlers[:]:
-                handler.close()
-                logger.removeHandler(handler)
-            logger.filters.clear()
-            logger.setLevel(NOTSET)
-            logger.propagate = True
-    logging.Logger.manager.loggerDict.clear()
+    for obj in list(logging.root.manager.loggerDict.values()):
+        if not isinstance(obj, logging.Logger):
+            continue
+
+        obj.disabled = False
+        obj.setLevel(logging.NOTSET)
+        obj.propagate = True
+        obj.filters.clear()
+
+        for handler in obj.handlers[:]:
+            obj.removeHandler(handler)
+            handler.close()

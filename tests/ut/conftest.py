@@ -208,6 +208,8 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
                 "cluster_type": "local",
                 "cluster_config": {"processes": True, "threads_per_worker": 1},
                 "client_config": {},
+                "forward_worker_logger": "distributed.worker",
+                "forward_worker_logger_level": logging.INFO,
             },
         },
     ]
@@ -215,7 +217,7 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         "temporary-directory": OUTPUT_DIR,
         "distributed.worker.local_directory": OUTPUT_DIR,
     }
-    # data["general_configuration"]["logging__dask_level"] = "DEBUG"
+    data["general_configuration"]["logging__dask_level"] = "DEBUG"
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"] = [
         os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json"),
@@ -647,7 +649,7 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER_UNIT):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "logging")
 
 
-@pytest.fixture(autouse=True, scope="module")
+@pytest.fixture(autouse=True, scope="function")
 def setup_log_and_conf_unit(
     request,
     FOLDER_WITH_CONFIGS,

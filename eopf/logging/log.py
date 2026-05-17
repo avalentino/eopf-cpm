@@ -46,7 +46,7 @@ from eopf.exceptions.warnings import (
 )
 
 DEFAULT_CFG_DIR = Path(__file__).parent / "conf"
-DEFAULT_LOG_FORMAT = "%(asctime)s - %(name)s : [%(levelname)s] %(module)s : %(funcName)s :: %(message)s"
+DEFAULT_LOG_FORMAT = "%(asctime)s : [%(levelname)s] %(name)s : %(module)s : %(funcName)s :: %(message)s"
 DEFAULT_LOG_LEVEL = logging.INFO
 STANDARD_LOG_LEVELS = {DEBUG, INFO, WARNING, ERROR, CRITICAL}
 

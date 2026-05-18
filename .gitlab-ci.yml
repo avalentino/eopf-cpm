@@ -186,7 +186,7 @@ integration-tests-s1:
   before_script:
     - pip install uv
     - uv sync
-    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
+    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple --no-deps
 #  needs:
 #    - unit-tests
 #  dependencies:
@@ -215,7 +215,7 @@ integration-tests-s2:
   before_script:
     - pip install uv
     - uv sync
-    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
+    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple --no-deps
 #  needs:
 #    - unit-tests
 #  dependencies:

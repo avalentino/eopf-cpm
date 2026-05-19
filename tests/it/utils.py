@@ -16,6 +16,20 @@ EXCEPTED_MAPPINGS = [
     "S01SS5RAW.json",
     "S01SS6RAW.json",
     "S01SN5RAW.json",
+    # TMP: ignore level-0 products cf https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1093
+    # and https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1193
+    "S01AISRAW.json",
+    "S01GPSRAW.json",
+    "S01HKMRAW.json",
+    "S01SEWRAW.json",
+    "S01SIWRAW.json",
+    "S01SN3RAW.json",
+    "S01SS1RAW.json",
+    "S01SS3RAW.json",
+    "S01SS4RAW.json",
+    "S01SWVRAW.json",
+    "S02MSIRAW.json",
+    "S02SADRAW.json",
 ]
 
 # not supported

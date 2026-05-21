@@ -11,8 +11,8 @@ from xarray import DataTree
 from eopf import open_datatree, write_datatree
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
-# from eopf.exceptions import InvalidProductError
-# from eopf.product.eo_validation import ValidationMode
+from eopf.exceptions import InvalidProductError
+from eopf.product.datatree_validation import ValidationMode
 from eopf.store.mapping_factory import EOPFMappingFactory
 from tests.it.utils import (
     EXCEPTED_MAPPINGS,
@@ -232,11 +232,8 @@ def test_SAFE_load_to_eop_to_zarr(
     test_product_url, test_product_param = test_product.get_url_and_params()
     eoProduct = open_datatree(test_product_url, mask_and_scale=False, engine="safe", **test_product_param)
 
-    # # Check if model is valid against pydantic model
-    # try:
-    #     eoProduct.validate(validation_mode=ValidationMode.MODEL)
-    # except InvalidProductError:
-    #     raise Warning("Model is not valid - doesn't block tests for now as models aren't completely integrated yet.")
+    if not eoProduct.cpm.is_valid(validation_mode=ValidationMode.MODEL):
+        raise InvalidProductError("Product isn't valid compared to its model.")
 
     # Save the resulted EOProduct into ZARR storage format
     start_time = time.time()

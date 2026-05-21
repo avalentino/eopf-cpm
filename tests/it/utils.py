@@ -30,6 +30,7 @@ EXCEPTED_MAPPINGS = [
     "S01SWVRAW_pv1.0.0_mv1.0.0.json",
     "S02MSIRAW_pv1.0.0_mv1.0.0.json",
     "S02SADRAW_pv1.0.0_mv1.0.0.json",
+    "S01SRFANC_pv1.0.0_mv1.0.0.json",
 ]
 
 # not supported

@@ -212,7 +212,11 @@ def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Uni
         raise TypeError("Only DataArray accepted")
     dd = _dask_dataframe_module("doppler time transformation")
     da = dask_array_module("doppler time transformation")
-    input_data = da.from_array(da_in.data)
+
+    input_data = da_in.data
+    if not isinstance(input_data, da.Array):
+        input_data = da.from_array(input_data)
+
     if len(input_data.shape) == 4:
         input_data = input_data.transpose(0, 1, 3, 2)
 

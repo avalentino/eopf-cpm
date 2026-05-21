@@ -203,6 +203,9 @@ def sanitize_quality_slant_range_coord(
 
 def prepare_noise_azimuth(product: DataTree) -> None:
     """Split noise azimuth lookup tables into per-swath nodes."""
+    if "noise_azimuth" not in product.quality:
+        return
+
     noise_azimuth_node = product["quality/noise_azimuth"]
     noise_azimuth = noise_azimuth_node.ds.compute()
 

@@ -38,22 +38,6 @@ DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(
 )
 print(DEFAULT_TEST_PRODUCTS_LIST)
 
-S01_PRODUCT_TYPES = [
-    (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory()._mapping_set
-    if (item.product_type.startswith("S01") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
-]
-S02_PRODUCT_TYPES = [
-    (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory()._mapping_set
-    if (item.product_type.startswith("S02") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
-]
-S03_PRODUCT_TYPES = [
-    (item.product_type, item.processing_version)
-    for item in EOPFMappingFactory()._mapping_set
-    if (item.product_type.startswith("S03") and set(item.path.name).isdisjoint(set(EXCEPTED_MAPPINGS)))
-]
-
 SUPPORTED_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory()._mapping_set

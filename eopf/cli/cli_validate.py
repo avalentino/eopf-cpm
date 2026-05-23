@@ -23,6 +23,7 @@ import click
 from xarray import DataTree
 
 from eopf import __version__, open_datatree
+from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.product.datatree_validation import ValidationMode
 
@@ -44,6 +45,8 @@ from eopf.product.datatree_validation import ValidationMode
 @click.option("--mode", type=str, help="Validation mode expression.")
 def validate_cli(source_path: str, mode: str | None) -> None:
     """Validate a product."""
+    load_default_cli_configuration()
+
     logger = logging.getLogger("eopf.cli.validate")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Validate product {source_path}")

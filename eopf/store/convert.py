@@ -38,7 +38,7 @@ from eopf.store.writer_registry import EOWriterRegistry
 
 EOConfiguration().register_requested_parameter(
     "store__convert__use_multithreading",
-    default_value=False,
+    default_value=True,
     description="Activate Dask LocalCluster if no Dask client detected",
 )
 

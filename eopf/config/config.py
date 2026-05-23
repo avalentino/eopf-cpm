@@ -32,8 +32,7 @@ from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
 import toml
 import yaml
 
-from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
-from eopf.common.types import Singleton
+from eopf.common.singleton import Singleton
 from eopf.exceptions.errors import (
     InvalidConfigurationError,
     MissingConfigurationParameterError,
@@ -53,6 +52,7 @@ class ConfigFileType(enum.Enum):
 
 SUB_DICT_SEPARATOR = "__"
 ENVIRON_PREFIX = "EOPF_"
+EOPF_CPM_DEFAULT_CONFIG_FILE = Path(__file__).resolve().parent / "default" / "eopf.toml"
 
 
 class EOConfiguration(metaclass=Singleton):

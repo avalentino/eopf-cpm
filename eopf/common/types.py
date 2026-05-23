@@ -44,6 +44,7 @@ from typing import (
 
 import numpy as np
 
+
 if TYPE_CHECKING:
     try:
         from zarr import Array as ZarrArray
@@ -80,34 +81,6 @@ def ensure_zarr_format(value: int) -> ZarrFormat:
     if value not in (2, 3):
         raise ValueError(f"Invalid zarr_format={value}, expected 2 or 3")
     return cast(ZarrFormat, value)
-
-
-class Singleton(type):
-    """
-    Singleton pattern holder to use as metaclass
-
-    Can hold multiple singleton in the same
-
-    """
-
-    _instances: dict[Any, Any] = {}
-
-    def __call__(cls, *args: Any, **kwargs: Any) -> Any:
-        """Return the existing singleton instance or create it."""
-        if cls not in cls._instances:
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
-        return cls._instances[cls]
-
-    def clear(cls, *, gc_collect: bool = False) -> None:
-        """Clear the cached singleton instance for this class."""
-        cls._instances.pop(cls, None)
-        if gc_collect:
-            import gc
-
-            gc.collect()
-
-    def is_instantiated(cls) -> bool:
-        return cls in cls._instances
 
 
 # --------------------------------

@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from eopf import EOConfiguration, write_datatree
+from eopf import EOConfiguration
 from eopf.common.file_utils import join_uri
 from eopf.common.type_utils import module_available, require_dask
 from eopf.common.types import ImmediateJob, Job
@@ -173,6 +173,8 @@ class ProductWriter:
             eoqc_processor.check(eo_data)
 
         # A writer can return a delayed graph; keep a job handle so the workflow can continue scheduling units.
+        from eopf import write_datatree  # pylint: disable=import-outside-toplevel
+
         write_started_at = time.perf_counter()
         writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, engine=engine, **writer_params)
         if _is_dask_delayed(writer_result):

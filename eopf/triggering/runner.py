@@ -29,19 +29,12 @@ from abc import ABC
 from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, List, Optional, Union
+from typing import TYPE_CHECKING, Any, List, Optional, Union
 
 from dotenv import load_dotenv
 
 from eopf import EOConfiguration, __version__
-from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
-from eopf.common.file_utils import make_absolute_path
-from eopf.common.functions_utils import change_working_dir
-from eopf.common.temp_utils import EOTemporaryFolder
-from eopf.common.type_utils import module_available
-from eopf.common.yaml_codecs import register_yaml_codecs
-from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import (
@@ -81,7 +74,9 @@ from eopf.triggering.parsers import (
     load_section,
     normalize_legacy_dask_context_section,
 )
-from eopf.triggering.workflow import EOProcessorWorkFlow
+
+if TYPE_CHECKING:
+    from eopf.triggering.workflow import EOProcessorWorkFlow
 
 logger = logging.getLogger(__name__)
 
@@ -171,8 +166,6 @@ EOConfiguration().register_requested_parameter(
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
 )
 
-register_yaml_codecs()
-
 
 @dataclass
 class ParsersResults:
@@ -231,6 +224,11 @@ class EORunner(ABC):
         None
 
         """
+        from eopf.common import file_utils  # pylint: disable=import-outside-toplevel
+        from eopf.common.functions_utils import change_working_dir  # pylint: disable=import-outside-toplevel
+        from eopf.common.yaml_codecs import register_yaml_codecs  # pylint: disable=import-outside-toplevel
+
+        register_yaml_codecs()
         payload_dir = Path(payload_file).resolve().parent
         working_dir = Path(working_dir) if working_dir is not None else payload_dir
         payload = file_utils.load_yaml_file(payload_file)
@@ -279,6 +277,8 @@ class EORunner(ABC):
             self._clean_temporary()
 
     def _clean_temporary(self) -> None:
+        from eopf.common.temp_utils import EOTemporaryFolder  # pylint: disable=import-outside-toplevel
+
         if (
             EOTemporaryFolder.is_instantiated()
             and self.eotemp_trigger_created
@@ -289,6 +289,8 @@ class EORunner(ABC):
             EOTemporaryFolder.clear()
 
     def _create_temporary(self) -> None:
+        from eopf.common.temp_utils import EOTemporaryFolder  # pylint: disable=import-outside-toplevel
+
         # Temporary dictionary ?
         if EOConfiguration().get("triggering__create_temporary", True):
             self.eotemp_trigger_created = False
@@ -298,8 +300,10 @@ class EORunner(ABC):
                 dont_clean=bool(EOConfiguration().get("triggering__clean_temporary", True)),
             ).get()
             if EOConfiguration().get("triggering__temporary_shared", False):
+                from eopf.common.type_utils import module_available  # pylint: disable=import-outside-toplevel
+
                 if module_available("distributed"):
-                    from eopf.dask_utils.dask_helpers import is_worker_reachable
+                    from eopf.dask_utils.dask_helpers import is_worker_reachable  # pylint: disable=import-outside-toplevel
 
                     reachable = is_worker_reachable(temp_dir)
                 else:
@@ -455,12 +459,16 @@ class EORunner(ABC):
         (config file list, general_config dict, secret_files list)
         """
         # load the config
+        from eopf.common.file_utils import make_absolute_path  # pylint: disable=import-outside-toplevel
+
         config = [conf.resolve() for conf in load_section(payload, ConfigFilesSection).config]
         general_config = load_section(payload, GeneralConfigurationSection).general_configuration
         # register the provided configuration files
         for conf in config:
             EOConfiguration().load_file(conf)
         # secrets
+        from eopf.config.secret_providers.file_secret_store import FileSecretStore  # pylint: disable=import-outside-toplevel
+
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
         secret_store = SecretsManager()

@@ -25,7 +25,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional, Self, Sequence
 
-from eopf.common.file_utils import is_local_path, local_url_to_path, make_absolute_path
 from eopf.common.functions_utils import AllowedMultiplicity
 
 
@@ -47,6 +46,12 @@ class EOBreakPointParserResult:
     folder: Optional[str] = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        from eopf.common.file_utils import (  # pylint: disable=import-outside-toplevel
+            is_local_path,
+            local_url_to_path,
+            make_absolute_path,
+        )
+
         if self.folder is not None and is_local_path(self.folder):
             self.folder = str(make_absolute_path(local_url_to_path(self.folder), reference))
         return self
@@ -64,6 +69,8 @@ class EOExternalModuleImportParserResult:
     folder: Optional[Path] = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        from eopf.common.file_utils import make_absolute_path  # pylint: disable=import-outside-toplevel
+
         if self.folder is not None:
             self.folder = make_absolute_path(self.folder, reference)
         return self
@@ -84,6 +91,12 @@ class EOOutputProductParserResult:
     reopen_params: dict[str, Any] | None = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        from eopf.common.file_utils import (  # pylint: disable=import-outside-toplevel
+            is_local_path,
+            local_url_to_path,
+            make_absolute_path,
+        )
+
         if self.path is not None and is_local_path(self.path):
             self.path = str(make_absolute_path(local_url_to_path(self.path), reference))
         return self
@@ -104,6 +117,12 @@ class EOInputProductParserResult:
     multiplicity: AllowedMultiplicity | int | None = None
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        from eopf.common.file_utils import (  # pylint: disable=import-outside-toplevel
+            is_local_path,
+            local_url_to_path,
+            make_absolute_path,
+        )
+
         if self.path is not None and is_local_path(self.path):
             self.path = str(make_absolute_path(local_url_to_path(self.path), reference))
         return self
@@ -120,6 +139,12 @@ class EOADFStoreParserResult:
     adf_params: dict[str, Any]
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
+        from eopf.common.file_utils import (  # pylint: disable=import-outside-toplevel
+            is_local_path,
+            local_url_to_path,
+            make_absolute_path,
+        )
+
         if self.path is not None and is_local_path(self.path):
             self.path = str(make_absolute_path(local_url_to_path(self.path), reference))
         return self
@@ -155,6 +180,12 @@ class EOQCTriggeringConf:
 
     def make_absolute(self, reference: Optional[Path] = None) -> Self:
         """Resolve local quality-control paths against an optional reference path."""
+        from eopf.common.file_utils import (  # pylint: disable=import-outside-toplevel
+            is_local_path,
+            local_url_to_path,
+            make_absolute_path,
+        )
+
         if self.report_folder is not None and is_local_path(self.report_folder):
             self.report_folder = str(make_absolute_path(local_url_to_path(self.report_folder), reference))
         if self.config_folders is not None:

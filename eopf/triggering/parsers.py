@@ -29,17 +29,13 @@ from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
 from eopf.common.functions_utils import AllowedMultiplicity, safe_eval
-from eopf.common.type_utils import require_dask
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
-from eopf.store.reader_dispatcher import assert_reader_available
-from eopf.store.writer_registry import EOWriterRegistry
-from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOBreakPointParserResult,
@@ -50,12 +46,10 @@ from eopf.triggering.interfaces import (
     EOQCTriggeringConf,
     PathType,
 )
-from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
-from eopf.triggering.workflow_callbacks import (
-    ExternalWorkflowCallback,
-    WorkflowCallback,
-    build_default_workflow_callbacks,
-)
+
+if TYPE_CHECKING:
+    from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
+    from eopf.triggering.workflow_callbacks import WorkflowCallback
 
 T = TypeVar("T")
 
@@ -377,6 +371,8 @@ def build_breakpoints(raw: BreakPointRaw | None) -> EOBreakPointParserResult | N
     if raw is None:
         return None
 
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     breakpoint_params = resolve_storage_options(raw.breakpoints_params)
     return EOBreakPointParserResult(
         ids=raw.ids,
@@ -403,8 +399,10 @@ def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextM
 def _dask_config_context(raw: dict[str, Any]) -> Iterator[None]:
     logger = logging.getLogger("eopf.triggering.parser")
     try:
+        from eopf.common.type_utils import require_dask  # pylint: disable=import-outside-toplevel
+
         require_dask("Dask config")
-        import dask.config
+        import dask.config  # pylint: disable=import-outside-toplevel
 
         with dask.config.set(raw):
             yield
@@ -454,6 +452,9 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     TriggeringConfigurationError
         If the store type or opening mode is invalid.
     """
+    from eopf.store.writer_registry import EOWriterRegistry  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     writer_params = resolve_storage_options(raw.writer_params)
     reopen_params = resolve_storage_options(raw.reopen_params) if raw.reopen_params is not None else None
     path_type = PathType(raw.type)
@@ -500,6 +501,9 @@ def build_input_product(raw: EOInputRaw) -> EOInputProductParserResult:
     TriggeringConfigurationError
         If the store type is invalid.
     """
+    from eopf.store.reader_dispatcher import assert_reader_available  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     path_type = PathType(raw.type)
     if path_type == PathType.File:
         assert_reader_available(raw.path, raw.engine)
@@ -532,6 +536,8 @@ def build_adf(raw: EOADFRaw) -> EOADFStoreParserResult:
     EOADFStoreParserResult
         Parsed ADF result.
     """
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     adf_params = resolve_storage_options(raw.adf_params)
     return EOADFStoreParserResult(
         id=raw.id,
@@ -599,6 +605,8 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
     TriggerInvalidWorkflow
         If required inputs or ADFs are missing.
     """
+    from eopf.triggering.workflow import WorkFlowUnitDescription  # pylint: disable=import-outside-toplevel
+
     active = _evaluate_workflow_active(raw.active)
     if not active:
         return None
@@ -712,6 +720,10 @@ def build_workflow_callbacks(raw_callbacks: list[WorkflowCallbackRaw]) -> list[W
     TriggeringConfigurationError
         If a callback module or callable cannot be imported.
     """
+    from eopf.triggering.workflow_callbacks import (  # pylint: disable=import-outside-toplevel
+        ExternalWorkflowCallback,
+    )
+
     callbacks: list[WorkflowCallback] = []
     for raw in raw_callbacks:
         if not raw.active:
@@ -750,6 +762,9 @@ def build_workflow(
     EOProcessorWorkFlow
         Built workflow object.
     """
+    from eopf.triggering.workflow import EOProcessorWorkFlow  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.workflow_callbacks import build_default_workflow_callbacks  # pylint: disable=import-outside-toplevel
+
     units = [build_workflow_unit(raw) for raw in raw_units]
     return EOProcessorWorkFlow(
         workflow_units=[unit for unit in units if unit is not None],

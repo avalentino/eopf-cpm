@@ -22,7 +22,7 @@ import re
 import time
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Any, List, Mapping, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, List, Mapping, Optional, Sequence, Tuple
 
 from eopf import EOConfiguration
 from eopf.common.functions_utils import parse_flag_expr
@@ -34,7 +34,6 @@ from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
-from eopf.product.datatree_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.triggering.interfaces import EOIOParserResult, EOOutputProductParserResult, EOQCTriggeringConf
 from eopf.triggering.workflow_callbacks import (
@@ -52,6 +51,9 @@ from eopf.triggering.workflow_pu_runner import WorkflowProcessingUnitRunner
 from eopf.triggering.workflow_types import WORKFLOW_CACHE_OUTPUT
 from eopf.triggering.workflow_validation import WorkflowValidator
 from eopf.triggering.workflow_writer import ProductWriter
+
+if TYPE_CHECKING:
+    from eopf.product.datatree_validation import ValidationMode
 
 logger = logging.getLogger(__name__)
 
@@ -654,6 +656,8 @@ class EOProcessorWorkFlow:
         logger.info("Starting workflow run")
 
         try:
+            from eopf.product.datatree_validation import ValidationMode  # pylint: disable=import-outside-toplevel
+
             self._run(
                 inputs=io_opened_products,
                 available_adfs=io_interpreted_adf,

@@ -23,7 +23,6 @@ from typing import TYPE_CHECKING, Any, Mapping
 
 from zarr.errors import GroupNotFoundError
 
-from eopf import open_datatree
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import AllowedMultiplicity, verify_multiplicity
 from eopf.computing.types import AuxiliaryDataFile, DataType, MappingDataType
@@ -216,6 +215,8 @@ class WorkflowInputManager:
         product_id: str,
     ) -> DataType:
         """Open one product with ``open_datatree`` and set its runtime name."""
+        from eopf import open_datatree  # pylint: disable=import-outside-toplevel
+
         logger.debug(f"Reading : {path} with params {reader_params}")
         product = open_datatree(engine=engine, filename_or_obj=path, **reader_params)
         product.name = product_id

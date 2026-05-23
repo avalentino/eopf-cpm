@@ -79,7 +79,7 @@ from eopf.triggering.parsers import (
     build_workflow,
     build_workflow_callbacks,
     load_section,
-    reject_removed_dask_context_section,
+    normalize_legacy_dask_context_section,
 )
 from eopf.triggering.workflow import EOProcessorWorkFlow
 
@@ -90,6 +90,11 @@ EOConfiguration().register_requested_parameter(
     "triggering__validate_run",
     False,
     description="validate outputs of units",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__dry_run",
+    False,
+    description="Validate and log the workflow plan without opening products, running units, or writing outputs",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__validate_mode",
@@ -124,21 +129,6 @@ EOConfiguration().register_requested_parameter(
     "triggering__wait_before_exit",
     0,
     description="Wait N seconds at end of processing to analyze dask dashboard",
-)
-EOConfiguration().register_requested_parameter(
-    "triggering__dask_monitor__enabled",
-    False,
-    description="Activate dask cluster monitoring",
-)
-EOConfiguration().register_requested_parameter(
-    "triggering__dask_monitor__cancel",
-    True,
-    description="Allows to cancel all dask computation when error detected on monitor",
-)
-EOConfiguration().register_requested_parameter(
-    "triggering__dask_monitor__cancel_state",
-    "PAUSED | STUCK_SPILL",
-    description="Allows to cancel all dask computation when error detected on monitor",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__use_datatree",
@@ -281,8 +271,9 @@ class EORunner(ABC):
                 )
 
                 # Wait to let the user check the local dask dashboard
-                logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
-                time.sleep(EOConfiguration().triggering__wait_before_exit)
+                if not EOConfiguration().get("triggering__dry_run", False):
+                    logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+                    time.sleep(EOConfiguration().triggering__wait_before_exit)
         finally:
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
@@ -340,7 +331,7 @@ class EORunner(ABC):
             All component corresponding to the metadata
         """
 
-        reject_removed_dask_context_section(payload)
+        payload = normalize_legacy_dask_context_section(payload)
         # First search for dotenv in payload
         dotenvs = [resolve_env_vars(dotenv).resolve() for dotenv in load_section(payload, DotEnvSection).dotenv]
 

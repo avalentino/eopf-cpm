@@ -134,6 +134,55 @@ class WorkflowInputManager:
 
         return io_interpreted_adf
 
+    def validate_input_references(
+        self,
+        inputs_io_products: Mapping[str, EOInputProductParserResult],
+        inputs_io_adfs: Mapping[str, EOADFStoreParserResult],
+    ) -> None:
+        """Validate declared input and ADF paths without opening products."""
+        for input_product in inputs_io_products.values():
+            self._validate_input_product_reference(input_product)
+
+        for adf in inputs_io_adfs.values():
+            self._validate_adf_reference(adf)
+
+    def _validate_input_product_reference(self, input_product: EOInputProductParserResult) -> None:
+        try:
+            product_path_list = self._get_input_product_path_list(
+                input_product.path,
+                input_product.path_type,
+                input_product.id,
+                input_product.reader_params,
+                input_product.regex,
+                input_product.multiplicity,
+            )
+            if input_product.path_type == PathType.File:
+                storage_options = input_product.reader_params.get("storage_options", {})
+                if not AnyPath(input_product.path, **storage_options).exists():
+                    raise FileNotFoundError(input_product.path)
+            if len(product_path_list) == 0:
+                raise TriggerInvalidWorkflow(f"No product found for : {input_product} !!!!")
+        except Exception as err:
+            if input_product.id in self._plan.requested_io_inputs:
+                raise TriggerInvalidWorkflow(
+                    f"{input_product.id} input is requested for "
+                    f"{self._plan.requested_io_inputs[input_product.id]} but its path is not available",
+                ) from err
+            logger.warning("Optional input %s is not available during dry-run validation", input_product.id)
+
+    def _validate_adf_reference(self, adf: EOADFStoreParserResult) -> None:
+        try:
+            storage_options = adf.adf_params.get("storage_options", {})
+            if not AnyPath(adf.path, **storage_options).exists():
+                raise FileNotFoundError(adf.path)
+        except Exception as err:
+            if adf.id in self._plan.requested_io_adfs:
+                raise TriggerInvalidWorkflow(
+                    f"{adf.id} adf is requested for {self._plan.requested_io_adfs[adf.id]}"
+                    " but its path is not available",
+                ) from err
+            logger.warning("Optional ADF %s is not available during dry-run validation", adf.id)
+
     @staticmethod
     def _get_input_product_path_list(
         input_product_path: str,

@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -172,13 +173,25 @@ class ProductWriter:
             eoqc_processor.check(eo_data)
 
         # A writer can return a delayed graph; keep a job handle so the workflow can continue scheduling units.
+        write_started_at = time.perf_counter()
         writer_result = write_datatree(dtree=eo_data, filename_or_obj=product_path, engine=engine, **writer_params)
         if _is_dask_delayed(writer_result):
             writer_future = _compute_dask_collection(writer_result)
             job: Job = DaskWriteJob(futures=writer_future)
+            logger.info(
+                "Submitted lazy Dask write job for output %s (%s) in %.2fs",
+                output_id,
+                product_path,
+                time.perf_counter() - write_started_at,
+            )
         else:
             job = ImmediateJob(result=writer_result)
-        logger.info(f"Job  ? {job}")
+            logger.info(
+                "Wrote output %s (%s) synchronously in %.2fs",
+                output_id,
+                product_path,
+                time.perf_counter() - write_started_at,
+            )
         return OutputWriteStatus(
             writer_params=writer_params,
             reopen_params=reopen_params,
@@ -187,6 +200,8 @@ class ProductWriter:
             product_id=output_id,
             engine=engine,
             job=job,
+            write_started_at=write_started_at,
+            write_is_delayed=_is_dask_delayed(writer_result),
         )
 
     @staticmethod

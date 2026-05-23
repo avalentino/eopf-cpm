@@ -20,6 +20,7 @@ from __future__ import annotations
 import gc
 import logging
 import re
+import time
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping
 
 from xarray import DataTree
@@ -43,6 +44,18 @@ if TYPE_CHECKING:
     from eopf.triggering.workflow import WorkFlowUnitDescription, WorkflowPlan
 
 logger = logging.getLogger(__name__)
+
+
+def _log_write_job_finished(store_result: OutputWriteStatus, *, action: str) -> None:
+    if not store_result.write_is_delayed:
+        return
+    logger.info(
+        "%s write job for output %s (%s) in %.2fs",
+        action,
+        store_result.product_id,
+        store_result.product_path,
+        time.perf_counter() - store_result.write_started_at,
+    )
 
 
 class WorkflowOutputManager:
@@ -218,6 +231,7 @@ class WorkflowOutputManager:
                     )
                     prod_tuple.job.result()
                     prod_tuple.job = None
+                    _log_write_job_finished(prod_tuple, action="Finished pending")
                 reader_params = self._get_reopen_params(prod_tuple)
                 input_products.append(
                     self._product_opener(
@@ -233,6 +247,7 @@ class WorkflowOutputManager:
         if prod_tuple.job is not None:
             prod_tuple.job.result()
             prod_tuple.job = None
+            _log_write_job_finished(prod_tuple, action="Finished pending")
 
         return self._product_opener(
             reader_params=self._get_reopen_params(prod_tuple),
@@ -265,6 +280,7 @@ class WorkflowOutputManager:
                         store_result.job.cancel()
                     else:
                         store_result.job.result()
+                        _log_write_job_finished(store_result, action="Finished")
                     gc.collect()
                     store_result.job = None
             store_results.clear()

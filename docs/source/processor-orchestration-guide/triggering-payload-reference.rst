@@ -41,6 +41,8 @@ following template can be found in the installation folder
       triggering__temporary_shared: true
       # Validate the outputs of the processing units
       triggering__validate_run: true
+      # Validate and log the workflow plan without opening products, running units, or writing outputs
+      triggering__dry_run: false
       # Validation mode on product if validate_run is True, can be METADATA/STRUCTURE/NONE
       # METADATA enforces the ProductConvention, including STAC and CPM metadata rules
       triggering__validate_mode: METADATA
@@ -90,6 +92,8 @@ following template can be found in the installation folder
       active : true # Optional
       # Validate or not the outputs when triggering__validate_run is activated
       validate : false
+      # Allow this unit to fail without failing the workflow, only for units whose outputs are not consumed downstream
+      allowed_to_fail: false # Optional
       # python module to import from
       module: eopf.computing.utils
       # python class to import from the module
@@ -292,6 +296,7 @@ general_configuration:
 
     * **"triggering__use_basic_logging"** : setup a basic logging configuration with ``logging.basicConfig``. Use this only when the payload does not provide logging configuration files and does not set ``triggering__load_default_logging``.
     * **"triggering__validate_run"** : activate the validation around the run method, default to False
+    * **"triggering__dry_run"** : validate the workflow plan and declared I/O, then log what would run without opening input products, running processing units, applying EOQC, writing outputs, or waiting before exit. Default false.
     * **"triggering__validate_mode"** : mode of validation in case the validate run is activated. Default STRUCTURE. see :ref:`product_validation`
     * **"triggering__use_default_filename"** : use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_configuration"** : load the default EOConfiguration file before payload configuration files, default to true. Set it to false to only use configuration files and values provided by the triggering payload.
@@ -301,7 +306,7 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
-    * **"triggering__progress_logging"** : log coarse estimated workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates and do not represent Dask task progress or delayed write completion precisely.
+    * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
@@ -337,8 +342,9 @@ workflow:
         * Then check **"inputs"** and **"outputs"** to understand the data flow.
         * Read **"parameters"** last, once the wiring is already clear.
 
-        * **"active"**: (optional) Allows to deactivate this step for testing other execution path
+        * **"active"**: (optional) Allows to deactivate this step for testing other execution path. Can be a boolean or a safe boolean expression after environment variable resolution, such as ``"'${MODE}' == 'L1B'"``.
         * **"validate"**: (optional) Allows to deactivate the validation of this unit outputs
+        * **"allowed_to_fail"**: (optional) Allows this unit to fail without failing the workflow. This is intended for optional units such as non-critical QC/reporting steps. Downstream active units cannot use outputs produced by an ``allowed_to_fail`` unit as mandatory inputs. Optional downstream inputs are accepted with a warning.
         * **"step"**: (information) Step number information, not used during processing
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
@@ -403,9 +409,48 @@ context_managers
 
     To use CPM's Dask context, set ``module`` to ``eopf.dask_utils.dask_context_manager``,
     ``context_manager`` to ``DaskContext``, and put the usual Dask context fields under
-    ``parameters``. This requires the optional ``parallel`` dependencies. See
-    :doc:`../v3/triggering_migration` for the migration from the removed
-    top-level ``dask_context`` section.
+    ``parameters``. This requires the optional ``parallel`` dependencies. The
+    legacy top-level ``dask_context`` section is still accepted with a
+    deprecation warning. See :doc:`../v3/triggering_migration` for the
+    migration from the deprecated top-level ``dask_context`` section.
+
+    Gateway example relying on Dask Gateway environment discovery::
+
+      context_managers:
+        - module: eopf.dask_utils.dask_context_manager
+          context_manager: DaskContext
+          parameters:
+            cluster_type: gateway
+            cluster_config:
+              n_workers: 4
+            client_config: {}
+
+    In many managed Dask Gateway/JupyterHub deployments, the gateway URL and
+    authentication are discovered automatically by Dask Gateway from the
+    runtime environment. Environment variables commonly used by these
+    platforms include ``DASK_GATEWAY__ADDRESS``, ``JUPYTERHUB_API_TOKEN`` and
+    ``JUPYTER_TOKEN``. You do not need to repeat them in the triggering
+    payload when Dask Gateway can already discover them.
+
+    Explicit gateway address/authentication can still be provided when the
+    runtime environment does not provide them, or when you need to override
+    them::
+
+      context_managers:
+        - module: eopf.dask_utils.dask_context_manager
+          context_manager: DaskContext
+          parameters:
+            cluster_type: gateway
+            cluster_config:
+              address: $DASK_GATEWAY__ADDRESS
+              auth:
+                type: jupyterhub
+                api_token: $JUPYTERHUB_API_TOKEN
+              n_workers: 4
+            client_config: {}
+
+    ``cluster_config.auth.type`` is passed to Dask Gateway authentication. The
+    remaining ``auth`` keys are forwarded as authentication keyword arguments.
 
 dask_config
     (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.

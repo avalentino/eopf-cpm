@@ -34,7 +34,24 @@ logger = logging.getLogger(__name__)
 WORKFLOW_EVENT_SETUP = "workflow_setup"
 WORKFLOW_EVENT_BEFORE_UNIT = "before_unit"
 WORKFLOW_EVENT_AFTER_UNIT = "after_unit"
+WORKFLOW_EVENT_ON_UNIT_ERROR = "on_unit_error"
 WORKFLOW_EVENT_TEARDOWN = "workflow_teardown"
+
+EOConfiguration().register_requested_parameter(
+    "triggering__dask_monitor__enabled",
+    False,
+    description="Activate dask cluster monitoring",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__dask_monitor__cancel",
+    True,
+    description="Cancel dask computation when the monitor detects a configured error state",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__dask_monitor__cancel_state",
+    "PAUSED | STUCK_SPILL",
+    description="Dask monitor state expression that triggers cancellation",
+)
 
 
 @dataclass(frozen=True)
@@ -45,7 +62,8 @@ class WorkflowCallbackContext:
     ----------
     event
         Workflow event name. Built-in events are ``workflow_setup``,
-        ``before_unit``, ``after_unit``, and ``workflow_teardown``.
+        ``before_unit``, ``after_unit``, ``on_unit_error``, and
+        ``workflow_teardown``.
     plan
         Prepared workflow plan for read-only inspection.
     unit

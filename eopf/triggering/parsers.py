@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import importlib
 import logging
+import warnings
 from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
@@ -32,7 +33,7 @@ from typing import Any, Dict, Optional, TypeVar
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
-from eopf.common.functions_utils import AllowedMultiplicity
+from eopf.common.functions_utils import AllowedMultiplicity, safe_eval
 from eopf.common.type_utils import require_dask
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
@@ -110,13 +111,43 @@ def load_section(data: dict[str, Any], section: type[T]) -> T:
         raise TriggeringConfigurationError(f"Error on payload {e}") from e
 
 
-def reject_removed_dask_context_section(payload: dict[str, Any]) -> None:
-    """Reject the removed top-level dask_context triggering section."""
-    if "dask_context" in payload:
-        raise TriggeringConfigurationError(
-            "The top-level dask_context payload section was removed. "
-            "Define eopf.dask_utils.dask_context_manager.DaskContext in context_managers instead.",
+def normalize_legacy_dask_context_section(payload: dict[str, Any]) -> dict[str, Any]:
+    """Convert the deprecated top-level dask_context section to a context manager."""
+    if "dask_context" not in payload:
+        return payload
+
+    warnings.warn(
+        "The top-level dask_context payload section is deprecated. "
+        "Define eopf.dask_utils.dask_context_manager.DaskContext in context_managers instead.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+
+    dask_context = payload["dask_context"]
+    if not isinstance(dask_context, dict):
+        raise TriggeringConfigurationError("The top-level dask_context payload section must be a mapping.")
+
+    context_managers = list(payload.get("context_managers", []))
+    has_explicit_dask_context = any(
+        isinstance(context_manager, dict)
+        and context_manager.get("module") == "eopf.dask_utils.dask_context_manager"
+        and context_manager.get("context_manager") == "DaskContext"
+        for context_manager in context_managers
+    )
+    if not has_explicit_dask_context:
+        context_managers.insert(
+            0,
+            {
+                "module": "eopf.dask_utils.dask_context_manager",
+                "context_manager": "DaskContext",
+                "parameters": dask_context,
+            },
         )
+
+    normalized_payload = dict(payload)
+    normalized_payload["context_managers"] = context_managers
+    normalized_payload.pop("dask_context")
+    return normalized_payload
 
 
 # -----------------------------------------------------------------------------
@@ -253,8 +284,9 @@ class WorkflowRaw:
     adfs: Dict[str, Any] = field(default_factory=dict)
 
     step: int = 0
-    active: bool = True
+    active: bool | str = True
     validate: bool = True
+    allowed_to_fail: bool = False
     mode: Optional[str] = None
 
 
@@ -307,7 +339,7 @@ def validate_triggering_payload_structure(payload: dict[str, Any]) -> Triggering
     configure logging, activate breakpoints, import external modules, create
     Dask contexts, inspect stores, or instantiate processing units.
     """
-    reject_removed_dask_context_section(payload)
+    payload = normalize_legacy_dask_context_section(payload)
     return TriggeringPayloadStructure(
         breakpoints=load_section(payload, BreakPointSectionRaw),
         config=load_section(payload, ConfigFilesSection),
@@ -567,10 +599,8 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
     TriggerInvalidWorkflow
         If required inputs or ADFs are missing.
     """
-    if not raw.active:
-        return None
-    # inactive → trivial object
-    if not raw.active:
+    active = _evaluate_workflow_active(raw.active)
+    if not active:
         return None
 
     # dynamic import
@@ -616,7 +646,7 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
         )
 
     return WorkFlowUnitDescription(
-        raw.active,
+        active,
         mode,
         unit,
         raw.inputs,
@@ -625,7 +655,43 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
         raw.parameters,
         raw.step,
         raw.validate,
+        raw.allowed_to_fail,
     )
+
+
+def _evaluate_workflow_active(active: bool | str) -> bool:
+    """Evaluate the workflow active flag after environment variable resolution."""
+    if isinstance(active, bool):
+        return active
+    if not isinstance(active, str):
+        raise TriggeringConfigurationError("Workflow active must be a boolean or string expression")
+
+    expression = active.strip()
+    bool_values = {
+        "true": True,
+        "1": True,
+        "yes": True,
+        "on": True,
+        "false": False,
+        "0": False,
+        "no": False,
+        "off": False,
+    }
+    if expression.lower() in bool_values:
+        return bool_values[expression.lower()]
+
+    try:
+        result = safe_eval(expression)
+    except Exception as e:
+        raise TriggeringConfigurationError(
+            f"Invalid workflow active expression {active!r}. Use a boolean or a safe boolean expression.",
+        ) from e
+
+    if not isinstance(result, bool):
+        raise TriggeringConfigurationError(
+            f"Invalid workflow active expression {active!r}. Expression must evaluate to a boolean.",
+        )
+    return result
 
 
 def build_workflow_callbacks(raw_callbacks: list[WorkflowCallbackRaw]) -> list[WorkflowCallback]:

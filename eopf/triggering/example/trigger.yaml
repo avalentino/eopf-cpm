@@ -21,6 +21,8 @@ general_configuration: # Optional
   triggering__temporary_shared: true
   # Validate the outputs of the processing units
   triggering__validate_run: true
+  # Validate and log the workflow plan without opening products, running units, or writing outputs
+  triggering__dry_run: false
   # Validation mode on product if validate_run is True
   # METADATA enforces the ProductConvention, including STAC and CPM metadata rules
   triggering__validate_mode: METADATA

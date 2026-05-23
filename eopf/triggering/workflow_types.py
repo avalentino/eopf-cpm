@@ -34,6 +34,8 @@ class OutputWriteStatus:
     product_name: str | None
     product_id: str
     job: Job | None
+    write_started_at: float
+    write_is_delayed: bool
     engine: str | None = None
 
 

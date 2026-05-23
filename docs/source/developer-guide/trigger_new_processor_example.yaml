@@ -11,6 +11,8 @@ general_configuration: # Optional
   # Do not set triggering__use_basic_logging or triggering__load_default_logging at the same time.
   # Wait before stopping the dask cluster, useful for LocalCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
+  # Validate and log the workflow plan without opening products, running units, or writing outputs
+  triggering__dry_run: false
   # Export the dask graph for variables at writing time
   ###dask__export_graphs: ./graphs/
 

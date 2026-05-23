@@ -152,7 +152,9 @@ differently.
 
 Common gateway keys are:
 
-- ``auth``: authentication parameters used by Dask Gateway
+- ``auth``: authentication parameters used by Dask Gateway. Use ``type`` for
+  the Dask Gateway authentication type, for example ``jupyterhub``; remaining
+  keys are forwarded as authentication keyword arguments.
 - ``n_workers``: number of workers, or a scaling dictionary
 - ``address``: gateway URL
 - ``reuse_cluster``: reuse an existing cluster if possible
@@ -161,6 +163,31 @@ Common gateway keys are:
 The remaining gateway keys are forwarded to the Dask Gateway cluster
 creation logic. Their exact meaning depends on the Gateway deployment
 and its configured cluster options.
+
+JupyterHub-backed deployments commonly provide the gateway address and
+authentication information through environment variables such as
+``DASK_GATEWAY__ADDRESS``, ``JUPYTERHUB_API_TOKEN`` or ``JUPYTER_TOKEN``. Dask
+Gateway can usually discover these values itself. If the environment is already
+configured, omit ``address`` and ``auth`` from ``cluster_config``:
+
+.. code-block:: yaml
+
+   cluster_type: gateway
+   cluster_config:
+     n_workers: 4
+
+Reference the environment variables explicitly only when you need to override
+the discovered values or when discovery is not available:
+
+.. code-block:: yaml
+
+   cluster_type: gateway
+   cluster_config:
+     address: $DASK_GATEWAY__ADDRESS
+     auth:
+       type: jupyterhub
+       api_token: $JUPYTERHUB_API_TOKEN
+     n_workers: 4
 
 
 Parameter mapping cheatsheet

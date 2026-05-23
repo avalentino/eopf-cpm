@@ -48,13 +48,14 @@ If you look at the example provided in eopf/triggering/example you can see that:
 Dask context migration
 ----------------------
 
-Triggering no longer has a dedicated top-level ``dask_context`` section.
+Triggering no longer recommends a dedicated top-level ``dask_context`` section.
 Runtime contexts are now declared in the ordered top-level
 ``context_managers`` list. This makes Dask just one context manager among
 others that can be entered around the workflow run.
 
-Old payloads using ``dask_context`` now fail fast with a configuration
-error. They are not silently ignored.
+Old payloads using ``dask_context`` are still accepted in compatibility mode
+and emit a deprecation warning. They are converted to a ``DaskContext`` item in
+``context_managers``.
 
 Before:
 

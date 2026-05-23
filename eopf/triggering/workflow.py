@@ -40,6 +40,7 @@ from eopf.triggering.interfaces import EOIOParserResult, EOOutputProductParserRe
 from eopf.triggering.workflow_callbacks import (
     WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_ON_UNIT_ERROR,
     WORKFLOW_EVENT_SETUP,
     WORKFLOW_EVENT_TEARDOWN,
     WorkflowCallback,
@@ -68,11 +69,7 @@ class WorkflowProgressLogger:
         return bool(EOConfiguration().get("triggering__progress_logging", True))
 
     def start(self) -> None:
-        self._log(
-            0,
-            "starting workflow",
-            "unit-weighted estimate; delayed writes and backend schedulers may shift real completion time",
-        )
+        self._log(0, "starting workflow")
 
     def inputs_opened(self) -> None:
         self._log(10, "input products opened")
@@ -84,18 +81,30 @@ class WorkflowProgressLogger:
             f"running unit {unit_index + 1}/{self._total_units}: {unit_description.identifier}",
         )
 
-    def unit_executed(self, unit_index: int, unit_description: WorkFlowUnitDescription) -> None:
+    def unit_executed(
+        self,
+        unit_index: int,
+        unit_description: WorkFlowUnitDescription,
+        elapsed_seconds: float,
+    ) -> None:
         percent = self._unit_percent(unit_index, 0.6)
         self._log(
             percent,
-            f"unit {unit_index + 1}/{self._total_units} executed: {unit_description.identifier}",
+            f"unit {unit_index + 1}/{self._total_units} run call completed: "
+            f"{unit_description.identifier} in {elapsed_seconds:.2f}s",
         )
 
-    def unit_outputs_handled(self, unit_index: int, unit_description: WorkFlowUnitDescription) -> None:
+    def unit_outputs_handled(
+        self,
+        unit_index: int,
+        unit_description: WorkFlowUnitDescription,
+        elapsed_seconds: float,
+    ) -> None:
         percent = self._unit_percent(unit_index, 1.0)
         self._log(
             percent,
-            f"unit {unit_index + 1}/{self._total_units} outputs handled: {unit_description.identifier}",
+            f"unit {unit_index + 1}/{self._total_units} outputs handled: "
+            f"{unit_description.identifier} in {elapsed_seconds:.2f}s",
         )
 
     def flushing_outputs(self) -> None:
@@ -108,7 +117,7 @@ class WorkflowProgressLogger:
     def failed(self) -> None:
         if not self.enabled or self._terminal_logged:
             return
-        logger.info(f"Estimated workflow progress: {self._current_percent}% - workflow failed before completion")
+        logger.info(f"Workflow progress: {self._current_percent}% - workflow failed before completion")
         self._terminal_logged = True
 
     def _unit_percent(self, unit_index: int, unit_fraction: float) -> int:
@@ -124,7 +133,7 @@ class WorkflowProgressLogger:
         percent = max(self._current_percent, min(percent, 100))
         self._current_percent = percent
         note_part = f" ({note})" if note else ""
-        logger.info(f"Estimated workflow progress: {percent}% - {message}{note_part}")
+        logger.info(f"Workflow progress: {percent}% - {message}{note_part}")
 
 
 class Graph:
@@ -264,6 +273,9 @@ class WorkFlowUnitDescription:
     validate: bool
     """ bool to enable/disable validation if activated in the triggering """
 
+    allowed_to_fail: bool = False
+    """Allow this unit to fail without failing the workflow."""
+
     @property
     def identifier(self) -> Any:
         return self.processing_unit.identifier
@@ -365,6 +377,11 @@ class WorkflowPlanner:
         workflow_units: Sequence[WorkFlowUnitDescription],
     ) -> Tuple[list[WorkFlowUnitDescription], dict[Any, int], Graph, Graph]:
         punits_indices, indexed_unit_workflow, output_of_units_dict = self._preprocess_mandatory(workflow_units)
+        allowed_to_fail_units = {
+            workflow_unit.identifier
+            for workflow_unit in workflow_units
+            if workflow_unit.active and workflow_unit.allowed_to_fail
+        }
         processing_units_graph = Graph(len(punits_indices))
         processing_units_weak_graph = Graph(len(punits_indices))
         # create vertices of the processing_units_graph
@@ -382,6 +399,7 @@ class WorkflowPlanner:
                     processing_units_graph,
                     processing_units_weak_graph,
                     requested_io_inputs,
+                    allowed_to_fail_units,
                     unit_input_name,
                     workflow_unit,
                 )
@@ -401,12 +419,15 @@ class WorkflowPlanner:
         processing_units_graph: Graph,
         processing_units_weak_graph: Graph,
         requested_io_inputs: dict[str, list[str]],
+        allowed_to_fail_units: set[Any],
         unit_input_name: str,
         workflow_unit: WorkFlowUnitDescription,
     ) -> None:
         # input id is either an I/O Id or <source_process_uni>.<outputid>
         pu_id = input_product_id.split(".")[0]
         if pu_id in processing_units_names:
+            if pu_id in allowed_to_fail_units:
+                self._validate_allowed_to_fail_dependency(pu_id, workflow_unit, input_product_id, unit_input_name)
             processing_units_graph.add_edge(
                 punits_indices[workflow_unit.identifier],
                 punits_indices[pu_id],
@@ -419,6 +440,13 @@ class WorkflowPlanner:
         if input_product_id in output_of_units_dict:
             for unit_id in output_of_units_dict[input_product_id]:
                 if unit_id != workflow_unit.identifier:
+                    if unit_id in allowed_to_fail_units:
+                        self._validate_allowed_to_fail_dependency(
+                            unit_id,
+                            workflow_unit,
+                            input_product_id,
+                            unit_input_name,
+                        )
                     processing_units_graph.add_edge(
                         punits_indices[workflow_unit.identifier],
                         punits_indices[unit_id],
@@ -438,6 +466,30 @@ class WorkflowPlanner:
             requested_io_inputs.get(input_product_id, []).append(
                 f"{workflow_unit.identifier}.{unit_input_name}",
             )
+
+    @staticmethod
+    def _validate_allowed_to_fail_dependency(
+        producer_unit_id: Any,
+        consumer_unit: WorkFlowUnitDescription,
+        input_product_id: str,
+        unit_input_name: str,
+    ) -> None:
+        if producer_unit_id == consumer_unit.identifier:
+            return
+        is_mandatory = any(
+            re.fullmatch(pattern, unit_input_name)
+            for pattern in consumer_unit.processing_unit.get_mandatory_input_list(**consumer_unit.parameters)
+        )
+        if not is_mandatory:
+            logger.warning(
+                f"Workflow unit {consumer_unit.identifier} has optional input {unit_input_name} "
+                f"wired to output {input_product_id} from allowed-to-fail unit {producer_unit_id}",
+            )
+            return
+        raise TriggerInvalidWorkflow(
+            f"Workflow unit {consumer_unit.identifier} depends on output {input_product_id} "
+            f"from allowed-to-fail unit {producer_unit_id}",
+        )
 
     def _preprocess_mandatory(
         self,
@@ -558,6 +610,16 @@ class EOProcessorWorkFlow:
             progress_logger.failed()
             raise
 
+        if EOConfiguration().get("triggering__dry_run", False):
+            try:
+                self._input_manager.validate_input_references(inputs_io_products, inputs_io_adfs)
+            except Exception:
+                progress_logger.failed()
+                raise
+            self._log_dry_run_plan(inputs_io_products, inputs_io_adfs, output_io_products)
+            progress_logger.complete()
+            return
+
         # Instance EOQCProcessor
         if eoqc_cfg is not None:
             logger.debug("Instantiating EOQCProcessor")
@@ -610,6 +672,23 @@ class EOProcessorWorkFlow:
         # End of computation part
         logger.info(f"Computation finished and output products written in {int(minutes)}m {seconds:.2f}s")
 
+    def _log_dry_run_plan(
+        self,
+        inputs_io_products: Mapping[str, Any],
+        inputs_io_adfs: Mapping[str, Any],
+        output_io_products: Mapping[str, EOOutputProductParserResult],
+    ) -> None:
+        """Log the validated execution plan without running processing units."""
+        logger.info("Dry-run mode enabled: workflow validated; no products will be opened or written")
+        logger.info(f"Dry-run declared inputs: {sorted(inputs_io_products)}")
+        logger.info(f"Dry-run declared ADFs: {sorted(inputs_io_adfs)}")
+        logger.info(f"Dry-run declared outputs: {sorted(output_io_products)}")
+        for execution_index, unit_description in enumerate(self._plan.workflow, start=1):
+            logger.info(
+                f"Dry-run unit {execution_index}/{len(self._plan.workflow)}: {unit_description.identifier} "
+                f"inputs={unit_description.inputs} adfs={unit_description.adfs} outputs={unit_description.outputs}",
+            )
+
     def _run(
         self,
         inputs: MappingDataType,
@@ -660,6 +739,7 @@ class EOProcessorWorkFlow:
                 if not unit_description.active:
                     logger.debug(f"{unit_description.processing_unit.identifier} is not activated")
                     continue
+                unit_index: int | None = None
                 try:
                     unit_index = self._plan.punits_indices[unit_description.identifier]
                     progress_logger.unit_started(execution_index, unit_description)
@@ -674,6 +754,7 @@ class EOProcessorWorkFlow:
                     )
 
                     logger.debug(f"Available product {output_manager.available_products.keys()}")
+                    unit_start_time = time.perf_counter()
                     unit_outputs = self._processing_unit_runner.run(
                         available_adfs=available_adfs,
                         output_manager=output_manager,
@@ -681,14 +762,23 @@ class EOProcessorWorkFlow:
                         validate=validate,
                         validation_mode=validation_mode,
                     )
-                    progress_logger.unit_executed(execution_index, unit_description)
+                    progress_logger.unit_executed(
+                        execution_index,
+                        unit_description,
+                        time.perf_counter() - unit_start_time,
+                    )
+                    output_handling_start_time = time.perf_counter()
                     output_manager.handle_unit_outputs(
                         eoqc_processor,
                         output_io_products,
                         unit_description,
                         unit_outputs,
                     )
-                    progress_logger.unit_outputs_handled(execution_index, unit_description)
+                    progress_logger.unit_outputs_handled(
+                        execution_index,
+                        unit_description,
+                        time.perf_counter() - output_handling_start_time,
+                    )
                     self._run_callbacks(
                         WORKFLOW_EVENT_AFTER_UNIT,
                         unit_description,
@@ -701,6 +791,26 @@ class EOProcessorWorkFlow:
                     del unit_outputs
                     gc.collect()
                 except Exception as e:
+                    try:
+                        self._run_callbacks(
+                            WORKFLOW_EVENT_ON_UNIT_ERROR,
+                            unit_description,
+                            metadata={
+                                "unit_index": unit_index,
+                                "exception": e,
+                                "exception_type": type(e).__name__,
+                                "exception_message": str(e),
+                            },
+                        )
+                    except Exception as callback_error:
+                        logger.exception("Workflow on_unit_error callback has raised an exception")
+                        self._error_policy_handler.handle(callback_error)
+                    if unit_description.allowed_to_fail:
+                        logger.warning(
+                            f"Workflow unit {unit_description.identifier} failed but is marked "
+                            f"allowed_to_fail; continuing: {e}",
+                        )
+                        continue
                     logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
                     self._error_policy_handler.handle(e)
         finally:

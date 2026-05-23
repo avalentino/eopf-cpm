@@ -119,7 +119,7 @@ Gateway example:
         cluster_config={
             "address": "<gateway-url>",
             "auth": {
-                "auth": "jupyterhub",
+                "type": "jupyterhub",
                 "api_token": "<token>",
             },
             "n_workers": 5,

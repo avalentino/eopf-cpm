@@ -716,10 +716,10 @@ def dask_context(
             yield ctx
         return
 
-    _, _, init_from_eo_configuration = _dask_context_api()
-    with init_from_eo_configuration() as ctx:
-        print(f"DASK Context : {ctx}")
-        yield ctx
+    import dask.config
+
+    with dask.config.set(scheduler="threads"):
+        yield None
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     _reset_dask_scheduler()
 
@@ -770,7 +770,12 @@ def dask_context_threads(
     ClusterType, DaskContext, _ = _dask_context_api()
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
-        cluster_config={"processes": True, "n_workers": 1, "threads_per_worker": 4},
+        cluster_config={
+            "processes": False,
+            "n_workers": 1,
+            "threads_per_worker": 4,
+            "dashboard_address": None,
+        },
     ) as ctx:
         print(f"DASK Context : {ctx}")
         _print_dask_client_cluster_info(ctx.client)

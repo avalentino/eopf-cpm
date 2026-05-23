@@ -144,10 +144,10 @@ def test_crc():
     assert crc_result == "0AD"
 
 
-def slow_func(cluster_name: str, **kwargs: Any):
+def slow_func(cluster_name: str, *, delay: float = 0.2, **kwargs: Any):
     if cluster_name is None:
         raise RuntimeError("cluster name can't be None")
-    time.sleep(5)
+    time.sleep(delay)
     return "OK"
 
 
@@ -184,12 +184,12 @@ def test_run_with_timeout():
     classwithweak = ClassWithWeakRef()
 
     with pytest.raises(TimeOutError):
-        functions_utils.run_with_timeout(classwithweak.timit, 3, "doudidou", **cluster_config)
+        functions_utils.run_with_timeout(classwithweak.timit, 0.05, "doudidou", delay=0.2, **cluster_config)
 
-    functions_utils.run_with_timeout(classwithweak.timit, 6, "doudidou", **cluster_config)
+    functions_utils.run_with_timeout(classwithweak.timit, 1, "doudidou", delay=0.01, **cluster_config)
 
     with pytest.raises(ValueError):
-        functions_utils.run_with_timeout(classwithweak.timit_exc, 6, "doudidou", **cluster_config)
+        functions_utils.run_with_timeout(classwithweak.timit_exc, 1, "doudidou", **cluster_config)
 
     print("Start method:", multiprocessing.get_start_method())
 

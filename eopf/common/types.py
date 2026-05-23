@@ -44,7 +44,6 @@ from typing import (
 
 import numpy as np
 
-
 if TYPE_CHECKING:
     try:
         from zarr import Array as ZarrArray

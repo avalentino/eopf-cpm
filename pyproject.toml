@@ -119,6 +119,7 @@ typing = [
     "types-requests",
     "types-lxml",
     "eopf[cluster-plugin]",
+    "eopf[telemetry]",
 ]
 formatter = [
     "ruff"

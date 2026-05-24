@@ -162,6 +162,11 @@ EOConfiguration().register_requested_parameter(
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__id",
+    "",
+    description="Identifier added to triggering startup logs and telemetry spans",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__interrupt_grace_period",
     2.0,
     description="Seconds to wait after signalling distributed tasks before continuing SIGINT cleanup",
@@ -255,27 +260,55 @@ class EORunner(ABC):
         logger.info(f"CPM Version {__version__}")
 
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
+        workflow_id = EOConfiguration().get("triggering__id", "")
+        if workflow_id:
+            logger.info("Triggering workflow id: %s", workflow_id)
         # Create the temporary folder if needed
         self._create_temporary()
+        workflow = parsers_results.processing_workflow
+        workflow_started = False
+        workflow_error: BaseException | None = None
         try:
+            workflow.emit_workflow_setup(
+                {
+                    "input_ids": list(parsers_results.io_config.input_products.keys()),
+                    "adf_ids": list(parsers_results.io_config.adfs.keys()),
+                    "output_ids": list(parsers_results.io_config.output_products.keys()),
+                    "workflow_id": workflow_id,
+                },
+            )
+            workflow_started = True
             with ExitStack() as context_stack:
                 context_stack.enter_context(build_dask_config_context(parsers_results.dask_config))
                 for context_manager in parsers_results.context_managers:
                     context_stack.enter_context(context_manager)
-                parsers_results.processing_workflow.run_workflow(
+                workflow.run_workflow(
                     parsers_results.io_config,
                     parsers_results.eoqc_config,
+                    emit_lifecycle_callbacks=False,
                 )
 
                 # Wait to let the user check the local dask dashboard
                 if not EOConfiguration().get("triggering__dry_run", False):
                     logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
                     time.sleep(EOConfiguration().triggering__wait_before_exit)
+        except Exception as exc:
+            workflow_error = exc
+            raise
         finally:
+            if workflow_started:
+                teardown_metadata = workflow.last_teardown_metadata
+                teardown_metadata["error_count"] = workflow.error_count + int(workflow_error is not None)
+                if workflow_error is not None:
+                    teardown_metadata["exception"] = workflow_error
+                    teardown_metadata["exception_type"] = type(workflow_error).__name__
+                    teardown_metadata["exception_message"] = str(workflow_error)
+                workflow.emit_workflow_teardown(teardown_metadata)
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 
     def _clean_temporary(self) -> None:
+        """Clean the triggering temporary folder when this runner created it."""
         from eopf.common.temp_utils import EOTemporaryFolder  # pylint: disable=import-outside-toplevel
 
         if (
@@ -288,6 +321,7 @@ class EORunner(ABC):
             EOTemporaryFolder.clear()
 
     def _create_temporary(self) -> None:
+        """Create and validate the triggering temporary folder when requested."""
         from eopf.common.temp_utils import EOTemporaryFolder  # pylint: disable=import-outside-toplevel
 
         # Temporary dictionary ?
@@ -388,6 +422,7 @@ class EORunner(ABC):
         )
 
     def _setup_logging(self, logging_config: list[Path]) -> None:
+        """Configure logging from payload and EOConfiguration settings."""
         logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
         use_basic_logging = bool(EOConfiguration().get("triggering__use_basic_logging", False))
         load_default_logging = bool(EOConfiguration().get("triggering__load_default_logging", default=False))
@@ -405,6 +440,7 @@ class EORunner(ABC):
 
     @staticmethod
     def _setup_basic_logging(logging_obfuscate: bool) -> None:
+        """Configure basic logging when requested."""
         if EOConfiguration().get("triggering__use_basic_logging", False):
             setup_basic_logging(
                 level=EOConfiguration().get("logging__level", None),
@@ -413,6 +449,7 @@ class EORunner(ABC):
 
     @staticmethod
     def _setup_file_logging(logging_config: list[Path]) -> None:
+        """Configure logging from default and payload logging files."""
         disable_existing = EOConfiguration().get("logging__disable_existing_loggers", None)
         if EOConfiguration().get("triggering__load_default_logging", default=False):
             configure_logging_from_default(disable_existing_loggers=disable_existing)
@@ -429,6 +466,7 @@ class EORunner(ABC):
         load_default_logging: bool,
         logging_config: list[Path],
     ) -> None:
+        """Validate mutually exclusive logging configuration modes."""
         if not use_basic_logging:
             return
         if load_default_logging:
@@ -457,7 +495,9 @@ class EORunner(ABC):
         from eopf.common.file_utils import make_absolute_path  # pylint: disable=import-outside-toplevel
 
         config = [conf.resolve() for conf in load_section(payload, ConfigFilesSection).config]
-        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
+        general_config = dict(load_section(payload, GeneralConfigurationSection).general_configuration)
+        if payload.get("id") is not None and "triggering__id" not in general_config:
+            general_config["triggering__id"] = payload["id"]
         # register the provided configuration files
         for conf in config:
             EOConfiguration().load_file(conf)
@@ -529,6 +569,7 @@ class EORunner(ABC):
         module_name: str,
         module_star_import: bool,
     ) -> None:
+        """Import one payload-declared external module."""
         try:
             # add folder to sys.path if provided
             if module_folder is not None:

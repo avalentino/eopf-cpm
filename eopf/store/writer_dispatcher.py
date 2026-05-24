@@ -27,6 +27,8 @@ from typing import TYPE_CHECKING, Any, Optional
 if TYPE_CHECKING:
     from xarray import DataTree
 
+    from eopf.store.abstract import EOWriter
+
 from eopf.exceptions.errors import EONoRegisteredWriterError
 from eopf.store.constants import NETCDF_EXTENSIONS, ZARR_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
@@ -78,6 +80,18 @@ def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None 
         _ensure_default_writer_registered(name)
 
 
+def get_writer_by_name(name: str) -> type[EOWriter]:
+    """Get a writer by name after registering built-in writers lazily."""
+    _ensure_default_writer_registered(name)
+    return EOWriterRegistry.get_by_name(name)
+
+
+def get_writer_by_target(filename_or_obj: str | Path | Any) -> type[EOWriter]:
+    """Get a writer for a target after registering matching built-in writers lazily."""
+    _ensure_default_writers_registered(filename_or_obj)
+    return EOWriterRegistry.get_by_target(filename_or_obj)
+
+
 def assert_writer_available(
     path: Optional[str] = None,
     engine: Optional[str] = None,
@@ -103,14 +117,12 @@ def assert_writer_available(
     """
 
     if engine is not None:
-        _ensure_default_writer_registered(engine)
-        writer = EOWriterRegistry.get_by_name(engine)
+        writer = get_writer_by_name(engine)
         if not writer.guess_can_write(path):
             raise EONoRegisteredWriterError(f"No writer  {engine} available to write {path}")
         return
     if path is not None:
-        _ensure_default_writers_registered(path)
-        EOWriterRegistry.get_by_target(path)
+        get_writer_by_target(path)
         return
 
     raise EONoRegisteredWriterError("Either path or engine requested")
@@ -137,13 +149,7 @@ def write_datatree(
     kwargs
         Extra arguments forwarded to the writer.
     """
-    if engine is not None:
-        _ensure_default_writer_registered(engine)
-    else:
-        _ensure_default_writers_registered(filename_or_obj)
-    writer_cls = (
-        EOWriterRegistry.get_by_name(engine) if engine is not None else EOWriterRegistry.get_by_target(filename_or_obj)
-    )
+    writer_cls = get_writer_by_name(engine) if engine is not None else get_writer_by_target(filename_or_obj)
 
     writer = writer_cls()
     return writer.write(dtree=dtree, filename_or_obj=filename_or_obj, **kwargs)

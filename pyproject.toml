@@ -77,6 +77,11 @@ parallel = [
     "dask[distributed,array] >=2026",
     "dask_image >=2025.11",
 ]
+telemetry = [
+    "opentelemetry-api >=1",
+    "opentelemetry-exporter-otlp >=1",
+    "opentelemetry-sdk >=1",
+]
 cluster-plugin = [
     "dask-gateway >=2024",
     "eopf[visualize]", # needed to have performance report and dashboard on gateway run
@@ -114,6 +119,7 @@ typing = [
     "types-requests",
     "types-lxml",
     "eopf[cluster-plugin]",
+    "eopf[telemetry]",
 ]
 formatter = [
     "ruff"

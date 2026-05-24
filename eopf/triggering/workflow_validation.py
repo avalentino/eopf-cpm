@@ -29,7 +29,7 @@ from eopf.triggering.interfaces import (
 )
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow import WorkflowPlan
+    from eopf.triggering.workflow_plan import WorkflowPlan
 
 
 class WorkflowValidator:

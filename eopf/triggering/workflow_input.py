@@ -36,7 +36,7 @@ from eopf.triggering.interfaces import EOADFStoreParserResult, EOInputProductPar
 from eopf.triggering.workflow_types import WorkflowProducts
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow import WorkflowPlan
+    from eopf.triggering.workflow_plan import WorkflowPlan
 
 logger = logging.getLogger(__name__)
 

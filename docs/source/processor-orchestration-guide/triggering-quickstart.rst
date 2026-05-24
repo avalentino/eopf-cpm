@@ -15,6 +15,8 @@ The smallest useful payload looks like this:
 .. code-block:: yaml
 
     ---
+    id: my-local-run
+
     workflow:
       - name: my_step
         module: my_package.my_processor
@@ -42,6 +44,11 @@ Run it locally with:
 .. code-block:: bash
 
     eopf trigger local ./trigger.yaml
+
+The optional top-level ``id`` is copied to ``triggering__id`` unless that
+configuration value is set explicitly. It appears in startup logs and
+OpenTelemetry workflow spans, which helps correlate one payload run across
+logs and traces.
 
 Here, ``local`` means that the triggering command is executed on the
 current machine. It does not force a Dask ``local`` cluster. If the

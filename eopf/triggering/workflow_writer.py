@@ -30,7 +30,7 @@ from eopf.common.types import ImmediateJob, Job
 from eopf.computing.types import DataType
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
-from eopf.store.writer_registry import EOWriterRegistry
+from eopf.store.writer_dispatcher import get_writer_by_name
 from eopf.triggering.interfaces import PathType
 from eopf.triggering.workflow_types import OutputWriteStatus
 
@@ -221,7 +221,7 @@ class ProductWriter:
         if engine is None:
             raise TriggerInvalidWorkflow("Can't have folder type without the engine parameter as we can't guess format")
 
-        writer_extension = EOWriterRegistry.get_by_name(engine).get_default_extension()
+        writer_extension = get_writer_by_name(engine).get_default_extension()
 
         if EOConfiguration().triggering__use_default_filename:
             product_name = eo_product.cpm.product_id()

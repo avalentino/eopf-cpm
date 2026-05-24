@@ -35,6 +35,7 @@ from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
+from eopf.common.types import ImmediateJob
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import reset_logging
@@ -67,7 +68,9 @@ from eopf.triggering.runner import ParsersResults
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 from eopf.triggering.workflow_callbacks import (
     WORKFLOW_EVENT_AFTER_UNIT,
+    WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH,
     WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH,
     WORKFLOW_EVENT_ON_UNIT_ERROR,
     WORKFLOW_EVENT_SETUP,
     WORKFLOW_EVENT_TEARDOWN,
@@ -167,6 +170,29 @@ def test_triggering_default_configuration_does_not_override_payload_values():
 
     assert str(EOPF_CPM_DEFAULT_CONFIG_FILE) in EOConfiguration()._param_file_list
     assert EOConfiguration().general__description == "from payload"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("payload", "expected_id"),
+    [
+        ({"id": "payload-run"}, "payload-run"),
+        ({"general_configuration": {"triggering__id": "configured-run"}}, "configured-run"),
+        (
+            {
+                "id": "payload-run",
+                "general_configuration": {"triggering__id": "configured-run"},
+            },
+            "configured-run",
+        ),
+    ],
+)
+def test_triggering_loads_workflow_id(payload, expected_id):
+    EOConfiguration().clear_loaded_configurations()
+
+    EORunner._load_eo_configuration(payload)
+
+    assert EOConfiguration().triggering__id == expected_id
 
 
 @pytest.mark.unit
@@ -810,6 +836,12 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
         events.append((context.event, context.metadata))
 
     caplog.set_level(logging.INFO, logger="eopf.triggering.workflow")
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "unit"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.run.return_value = {"out": DataTree(name="output")}
     processing_unit = _mock_processing_unit("unit")
     processing_unit.run.return_value = {}
     workflow = EOProcessorWorkFlow(
@@ -832,12 +864,78 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
         WORKFLOW_EVENT_AFTER_UNIT,
         WORKFLOW_EVENT_TEARDOWN,
     ]
-    assert events[0][1] == {"input_ids": [], "adf_ids": [], "output_ids": []}
+    assert events[0][1] == {"input_ids": [], "adf_ids": [], "output_ids": [], "workflow_id": ""}
     assert events[3][1]["error_count"] == 0
     assert "Workflow progress: 58% - unit 1/1 run call completed: unit in " in caplog.text
     assert "Workflow progress: 90% - unit 1/1 outputs handled: unit in " in caplog.text
     assert "Workflow progress: 90% - flushing pending output write jobs" in caplog.text
     assert "Workflow progress: 100% - workflow completed" in caplog.text
+
+
+@pytest.mark.unit
+def test_workflow_teardown_callback_runs_after_pending_output_flush():
+    events: list[str] = []
+
+    def record_event(context: WorkflowCallbackContext) -> None:
+        events.append(context.event)
+
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "unit"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.run.return_value = {"out": DataTree(name="output")}
+    product_writer = mock.Mock()
+    product_writer.write.return_value = OutputWriteStatus(
+        writer_params={},
+        reopen_params=None,
+        product_path="output.zarr",
+        product_name="output",
+        product_id="OUTPUT",
+        engine="cpm_zarr",
+        job=ImmediateJob(),
+        write_started_at=0.0,
+        write_is_delayed=True,
+    )
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=processing_unit,
+                inputs={},
+                adfs={},
+                outputs={"out": "OUTPUT"},
+                parameters={},
+                step=0,
+                validate=True,
+            ),
+        ],
+        callbacks=[record_event],
+    )
+    workflow._product_writer = product_writer
+
+    workflow._run(
+        inputs={},
+        output_io_products={
+            "OUTPUT": mock.Mock(
+                id="OUTPUT",
+                path="output.zarr",
+                path_type=mock.Mock(value="file"),
+                engine="cpm_zarr",
+                writer_params={},
+                reopen_params=None,
+                apply_eoqc=False,
+            ),
+        },
+        eoqc_processor=mock.Mock(),
+        validate=False,
+        validation_mode=ValidationMode.STRUCTURE,
+        available_adfs={},
+    )
+
+    assert events.index(WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH) < events.index(WORKFLOW_EVENT_TEARDOWN)
+    assert events.index(WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH) < events.index(WORKFLOW_EVENT_TEARDOWN)
 
 
 @pytest.mark.unit

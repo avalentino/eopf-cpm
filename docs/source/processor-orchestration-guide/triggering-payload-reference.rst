@@ -265,8 +265,9 @@ following top-level sections, replace the section content with a file path:
 
 * ``workflow``
 * ``breakpoints``
-* ``io`` or legacy ``I/O``
+* ``io``
 * ``context_managers``
+* ``workflow_callbacks``
 
 Example::
 

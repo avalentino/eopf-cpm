@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING, Any, Mapping, Optional, Sequence
 from eopf import EOConfiguration
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.computing.types import MappingAuxiliary, MappingDataType
+from eopf.dask_utils import clear_computation_interrupt, signal_computation_interrupt
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
@@ -277,6 +278,8 @@ class EOProcessorWorkFlow:
             callback_runner=self._run_callbacks,
         )
 
+        interrupted = False
+        clear_computation_interrupt()
         try:
             self._emit_setup_if_requested(
                 emit_lifecycle_callbacks,
@@ -293,8 +296,17 @@ class EOProcessorWorkFlow:
                 validate=validate,
                 validation_mode=validation_mode,
             )
+        except KeyboardInterrupt:
+            interrupted = True
+            self._handle_keyboard_interrupt()
+            raise
         finally:
-            self._finalize_run(output_manager, progress_logger, emit_lifecycle_callbacks)
+            self._finalize_run(
+                output_manager,
+                progress_logger,
+                emit_lifecycle_callbacks=emit_lifecycle_callbacks,
+                interrupted=interrupted,
+            )
 
     def _emit_setup_if_requested(
         self,
@@ -459,17 +471,39 @@ class EOProcessorWorkFlow:
         logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
         self._error_policy_handler.handle(error)
 
+    def _handle_keyboard_interrupt(self) -> None:
+        """Signal distributed tasks after a workflow keyboard interruption."""
+        interrupt_signalled = signal_computation_interrupt()
+        logger.warning("Workflow interrupted; signalling distributed tasks and cancelling pending output jobs")
+        if not interrupt_signalled:
+            return
+
+        grace_period_value = EOConfiguration().get("triggering__interrupt_grace_period", 2.0)
+        grace_period = 2.0 if grace_period_value is None else float(grace_period_value)
+        if grace_period <= 0:
+            return
+
+        logger.info(
+            "Waiting %.2fs for distributed tasks to observe the interruption event",
+            grace_period,
+        )
+        time.sleep(grace_period)
+
     def _finalize_run(
         self,
         output_manager: WorkflowOutputManager,
         progress_logger: WorkflowProgressLogger,
         emit_lifecycle_callbacks: bool,
+        *,
+        interrupted: bool,
     ) -> None:
         """Flush pending writes, emit teardown, clear runtime state, and finalize errors."""
         try:
             progress_logger.flushing_outputs()
-            output_manager.close_store_instances(cancel_flush=len(self._error_policy_handler.errors) != 0)
-            if len(self._error_policy_handler.errors) == 0:
+            output_manager.close_store_instances(
+                cancel_flush=interrupted or len(self._error_policy_handler.errors) != 0,
+            )
+            if not interrupted and len(self._error_policy_handler.errors) == 0:
                 progress_logger.complete()
         except Exception as e:
             self._error_policy_handler.handle(e)

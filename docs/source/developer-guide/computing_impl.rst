@@ -217,6 +217,59 @@ corresponding to the sum of two input DataArrays.
 
   The ``run`` method is responsible for calling both processing units.
 
+Handling workflow interruption in long computations
+---------------------------------------------------
+
+When triggering receives ``SIGINT`` (for example ``Ctrl+C``), CPM cancels the output write jobs it knows about and
+sets a shared Dask distributed event. Processing units remain responsible for stopping their own long-running loops,
+submitted futures, subprocesses, or other resources.
+
+The important case is code submitted to Dask: once the future is running on a worker, cancelling the client-side wait is
+not enough if the worker function never checks for cancellation. Put the check inside the submitted callable:
+
+.. code-block:: python
+
+   from distributed import Client
+
+   from eopf.dask_utils import computation_interrupted, get_computation_interrupt_event
+
+
+   def process_tiles(tiles: list[str], interrupt_event_name: str | None) -> None:
+       for tile in tiles:
+           if computation_interrupted(interrupt_event_name):
+               raise KeyboardInterrupt("CPM workflow interrupted")
+           process_tile(tile)
+
+
+   def run_heavy_processing(client: Client, tiles: list[str]) -> None:
+       interrupt_event = get_computation_interrupt_event()
+       interrupt_event_name = None if interrupt_event is None else interrupt_event.name
+       future = client.submit(process_tiles, tiles, interrupt_event_name)
+       future.result()
+
+The helper returns ``False`` when no active Dask distributed client exists, so it is safe to call from processors that
+can also run without Dask. The check must be in the worker-side function, not only around ``future.result()`` in the
+processing unit. Passing the event name explicitly follows Dask's documented ``Event("name")`` coordination pattern.
+
+For Dask array/dataframe graphs, use the same principle in the Python function submitted through ``map_blocks``,
+``map_partitions``, or a similar chunk-level operation. Pure compiled or library calls that never return to Python cannot
+observe this cooperative interruption flag until the call returns.
+
+If the processor directly needs the distributed event outside submitted work, use:
+
+.. code-block:: python
+
+   from eopf.dask_utils import get_computation_interrupt_event
+
+   interrupt_event = get_computation_interrupt_event()
+   if interrupt_event is not None and interrupt_event.is_set():
+       raise KeyboardInterrupt("CPM workflow interrupted")
+
+CPM clears this event before starting a workflow run and sets it when the workflow is interrupted. Processor developers
+should still use ``try``/``finally`` or context managers for resources owned by the processor.
+After setting the event, triggering waits ``triggering__interrupt_grace_period`` seconds before continuing cleanup so
+workers have a short window to observe the flag. The default is ``2.0`` seconds.
+
 
 
 .. note::

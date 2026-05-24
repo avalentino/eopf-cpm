@@ -166,6 +166,11 @@ EOConfiguration().register_requested_parameter(
     "",
     description="Identifier added to triggering startup logs and telemetry spans",
 )
+EOConfiguration().register_requested_parameter(
+    "triggering__interrupt_grace_period",
+    2.0,
+    description="Seconds to wait after signalling distributed tasks before continuing SIGINT cleanup",
+)
 
 
 @dataclass

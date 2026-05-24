@@ -60,6 +60,7 @@ class OpenTelemetryWorkflowCallback:
     """Workflow callback creating OpenTelemetry spans for workflow, units, and output writes."""
 
     def __init__(self, tracer: Any | None = None) -> None:
+        """Initialize span state and resolve the tracer."""
         self._tracer = tracer if tracer is not None else _get_tracer()
         self._workflow_span_context: Any | None = None
         self._workflow_span: Any | None = None
@@ -85,6 +86,7 @@ class OpenTelemetryWorkflowCallback:
             handler(context, tracer)
 
     def _event_handlers(self) -> dict[str, Callable[[WorkflowCallbackContext, Any], None]]:
+        """Return workflow event handlers keyed by event name."""
         return {
             WORKFLOW_EVENT_SETUP: self._handle_workflow_setup,
             WORKFLOW_EVENT_BEFORE_UNIT: self._handle_before_unit,
@@ -100,46 +102,58 @@ class OpenTelemetryWorkflowCallback:
         }
 
     def _handle_workflow_setup(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start the root workflow span."""
         self._start_workflow_span(context, tracer)
 
     def _handle_before_unit(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start a processing unit span."""
         self._start_unit_span(context, tracer)
 
     def _handle_after_unit(self, _context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """End the current processing unit span."""
         self._end_unit_span()
 
     def _handle_unit_error(self, context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """Record a unit error and end the unit span."""
         self._record_unit_error(context)
         self._end_unit_span()
 
     def _handle_before_output_write_submit(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start an output write submit span."""
         self._start_output_write_submit_span(context, tracer)
 
     def _handle_after_output_write_submit(self, context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """Finish an output write submit span."""
         self._set_output_write_submit_attributes(context)
         self._end_output_write_submit_span()
 
     def _handle_output_write_submit_error(self, context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """Record an output write submit error and end the span."""
         self._record_output_write_error(context, self._output_write_submit_span)
         self._end_output_write_submit_span()
 
     def _handle_before_output_write_flush(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start an output write flush span."""
         self._start_output_write_flush_span(context, tracer)
 
     def _handle_after_output_write_flush(self, _context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """End the current output write flush span."""
         self._end_output_write_flush_span()
 
     def _handle_output_write_flush_error(self, context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """Record an output write flush error and end the span."""
         self._record_output_write_error(context, self._output_write_flush_span)
         self._end_output_write_flush_span()
 
     def _handle_workflow_teardown(self, context: WorkflowCallbackContext, _tracer: Any) -> None:
+        """Close any open child spans and end the workflow span."""
         self._end_output_write_flush_span()
         self._end_output_write_submit_span()
         self._end_unit_span()
         self._end_workflow_span(context)
 
     def _start_workflow_span(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start the root workflow span with workflow metadata."""
         self._end_workflow_span(context)
         self._workflow_span_context = tracer.start_as_current_span(
             "eopf.triggering.workflow",
@@ -155,6 +169,7 @@ class OpenTelemetryWorkflowCallback:
         self._workflow_span = self._workflow_span_context.__enter__()
 
     def _end_workflow_span(self, context: WorkflowCallbackContext | None = None) -> None:
+        """End the root workflow span and record final metadata."""
         if self._workflow_span is not None and context is not None:
             error_count = context.metadata.get("error_count")
             if error_count is not None:
@@ -176,6 +191,7 @@ class OpenTelemetryWorkflowCallback:
         self._workflow_span = None
 
     def _start_unit_span(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start a span for a processing unit."""
         self._end_unit_span()
         unit_identifier = context.unit.identifier if context.unit is not None else None
         processing_unit_identifier = context.unit.processing_unit.identifier if context.unit is not None else None
@@ -190,6 +206,7 @@ class OpenTelemetryWorkflowCallback:
         self._unit_span = self._unit_span_context.__enter__()
 
     def _record_unit_error(self, context: WorkflowCallbackContext) -> None:
+        """Record exception metadata on the active unit span."""
         if self._unit_span is None:
             return
         exception = context.metadata.get("exception")
@@ -205,12 +222,14 @@ class OpenTelemetryWorkflowCallback:
         )
 
     def _end_unit_span(self) -> None:
+        """End the active unit span, if any."""
         if self._unit_span_context is not None:
             self._unit_span_context.__exit__(None, None, None)
         self._unit_span_context = None
         self._unit_span = None
 
     def _start_output_write_submit_span(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start a span for submitting an output write."""
         self._end_output_write_submit_span()
         self._output_write_submit_span_context = tracer.start_as_current_span(
             "eopf.triggering.output_write.submit",
@@ -219,18 +238,21 @@ class OpenTelemetryWorkflowCallback:
         self._output_write_submit_span = self._output_write_submit_span_context.__enter__()
 
     def _set_output_write_submit_attributes(self, context: WorkflowCallbackContext) -> None:
+        """Add final write submit attributes to the active span."""
         if self._output_write_submit_span is None:
             return
         for key, value in self._output_write_attributes(context).items():
             self._output_write_submit_span.set_attribute(key, value)
 
     def _end_output_write_submit_span(self) -> None:
+        """End the active output write submit span, if any."""
         if self._output_write_submit_span_context is not None:
             self._output_write_submit_span_context.__exit__(None, None, None)
         self._output_write_submit_span_context = None
         self._output_write_submit_span = None
 
     def _start_output_write_flush_span(self, context: WorkflowCallbackContext, tracer: Any) -> None:
+        """Start a span for flushing an output write job."""
         self._end_output_write_flush_span()
         self._output_write_flush_span_context = tracer.start_as_current_span(
             "eopf.triggering.output_write.flush",
@@ -239,6 +261,7 @@ class OpenTelemetryWorkflowCallback:
         self._output_write_flush_span = self._output_write_flush_span_context.__enter__()
 
     def _end_output_write_flush_span(self) -> None:
+        """End the active output write flush span, if any."""
         if self._output_write_flush_span_context is not None:
             self._output_write_flush_span_context.__exit__(None, None, None)
         self._output_write_flush_span_context = None
@@ -246,6 +269,7 @@ class OpenTelemetryWorkflowCallback:
 
     @staticmethod
     def _output_write_attributes(context: WorkflowCallbackContext) -> dict[str, Any]:
+        """Build OpenTelemetry attributes for output write spans."""
         attributes = {
             "eopf.output.id": context.metadata.get("output_id"),
             "eopf.output.name": context.metadata.get("output_name"),
@@ -259,6 +283,7 @@ class OpenTelemetryWorkflowCallback:
 
     @staticmethod
     def _record_output_write_error(context: WorkflowCallbackContext, span: Any | None) -> None:
+        """Record output write exception metadata on a span."""
         if span is None:
             return
         exception = context.metadata.get("exception")
@@ -275,12 +300,14 @@ def build_opentelemetry_workflow_callback() -> OpenTelemetryWorkflowCallback | N
 
 
 def _opentelemetry_enabled() -> bool:
+    """Return whether triggering OpenTelemetry instrumentation is enabled."""
     if os.getenv("OTEL_SDK_DISABLED", "").lower() == "true":
         return False
     return bool(EOConfiguration().get("triggering__opentelemetry_enabled", False))
 
 
 def _get_tracer() -> Any | None:
+    """Return the cached tracer, creating and configuring it when requested."""
     global _TRACER
 
     if not _opentelemetry_enabled():
@@ -300,6 +327,7 @@ def _get_tracer() -> Any | None:
 
 
 def _configure_sdk_from_environment(trace: Any) -> None:
+    """Configure the OpenTelemetry SDK from environment variables once."""
     global _SDK_CONFIGURED
 
     if _SDK_CONFIGURED:
@@ -335,6 +363,7 @@ def _configure_sdk_from_environment(trace: Any) -> None:
 
 
 def _build_span_exporter(console_exporter_cls: Any) -> Any | None:
+    """Build the configured span exporter, if one is available."""
     exporter_names = {
         exporter.strip().lower()
         for exporter in os.getenv("OTEL_TRACES_EXPORTER", "otlp").split(",")

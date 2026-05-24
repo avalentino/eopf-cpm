@@ -49,7 +49,7 @@ from eopf.triggering.workflow_types import (
 )
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow import WorkFlowUnitDescription, WorkflowPlan
+    from eopf.triggering.workflow_plan import WorkFlowUnitDescription, WorkflowPlan
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +57,7 @@ WorkflowCallbackRunner = Callable[[str, "WorkFlowUnitDescription | None", Mappin
 
 
 def _log_write_job_finished(store_result: OutputWriteStatus, *, action: str) -> None:
+    """Log completion timing for delayed write jobs."""
     if not store_result.write_is_delayed:
         return
     logger.info(
@@ -80,6 +81,7 @@ class WorkflowOutputManager:
         initial_products: MappingDataType,
         callback_runner: WorkflowCallbackRunner | None = None,
     ) -> None:
+        """Initialize output state for one workflow run."""
         self._plan = plan
         self._product_writer = product_writer
         self._product_opener = product_opener
@@ -206,6 +208,7 @@ class WorkflowOutputManager:
         output_name: str,
         unit_description: WorkFlowUnitDescription,
     ) -> OutputWriteStatus:
+        """Write one output and emit write submit callbacks."""
         metadata = {
             "output_id": output_id,
             "output_name": output_name,
@@ -350,6 +353,7 @@ class WorkflowOutputManager:
         self.available_store_instances.clear()
 
     def _flush_write_job(self, store_result: OutputWriteStatus, *, action: str) -> None:
+        """Wait for one pending write job and emit flush callbacks."""
         metadata = self._write_status_metadata(store_result, action=action)
         self._run_callback(WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH, None, metadata)
         try:
@@ -373,6 +377,7 @@ class WorkflowOutputManager:
 
     @staticmethod
     def _write_status_metadata(store_result: OutputWriteStatus, *, action: str) -> dict[str, Any]:
+        """Build callback metadata from an output write status."""
         return {
             "output_id": store_result.product_id,
             "product_name": store_result.product_name,
@@ -388,6 +393,7 @@ class WorkflowOutputManager:
         unit_description: WorkFlowUnitDescription | None,
         metadata: Mapping[str, Any],
     ) -> None:
+        """Run the optional workflow callback runner."""
         if self._callback_runner is None:
             return
         self._callback_runner(event, unit_description, metadata)

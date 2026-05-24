@@ -24,7 +24,7 @@ from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.datatree_validation import ValidationMode
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow import WorkFlowUnitDescription
+    from eopf.triggering.workflow_plan import WorkFlowUnitDescription
     from eopf.triggering.workflow_output import WorkflowOutputManager
 
 logger = logging.getLogger(__name__)

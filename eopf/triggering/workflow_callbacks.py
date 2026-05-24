@@ -27,7 +27,7 @@ from eopf.common.type_utils import module_available
 from eopf.exceptions.errors import DaskMonitorCriticalError
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow import WorkflowPlan, WorkFlowUnitDescription
+    from eopf.triggering.workflow_plan import WorkflowPlan, WorkFlowUnitDescription
 
 logger = logging.getLogger(__name__)
 

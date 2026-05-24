@@ -303,6 +303,7 @@ class EORunner(ABC):
             self._clean_temporary()
 
     def _clean_temporary(self) -> None:
+        """Clean the triggering temporary folder when this runner created it."""
         from eopf.common.temp_utils import EOTemporaryFolder  # pylint: disable=import-outside-toplevel
 
         if (
@@ -315,6 +316,7 @@ class EORunner(ABC):
             EOTemporaryFolder.clear()
 
     def _create_temporary(self) -> None:
+        """Create and validate the triggering temporary folder when requested."""
         from eopf.common.temp_utils import EOTemporaryFolder  # pylint: disable=import-outside-toplevel
 
         # Temporary dictionary ?
@@ -415,6 +417,7 @@ class EORunner(ABC):
         )
 
     def _setup_logging(self, logging_config: list[Path]) -> None:
+        """Configure logging from payload and EOConfiguration settings."""
         logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
         use_basic_logging = bool(EOConfiguration().get("triggering__use_basic_logging", False))
         load_default_logging = bool(EOConfiguration().get("triggering__load_default_logging", default=False))
@@ -432,6 +435,7 @@ class EORunner(ABC):
 
     @staticmethod
     def _setup_basic_logging(logging_obfuscate: bool) -> None:
+        """Configure basic logging when requested."""
         if EOConfiguration().get("triggering__use_basic_logging", False):
             setup_basic_logging(
                 level=EOConfiguration().get("logging__level", None),
@@ -440,6 +444,7 @@ class EORunner(ABC):
 
     @staticmethod
     def _setup_file_logging(logging_config: list[Path]) -> None:
+        """Configure logging from default and payload logging files."""
         disable_existing = EOConfiguration().get("logging__disable_existing_loggers", None)
         if EOConfiguration().get("triggering__load_default_logging", default=False):
             configure_logging_from_default(disable_existing_loggers=disable_existing)
@@ -456,6 +461,7 @@ class EORunner(ABC):
         load_default_logging: bool,
         logging_config: list[Path],
     ) -> None:
+        """Validate mutually exclusive logging configuration modes."""
         if not use_basic_logging:
             return
         if load_default_logging:
@@ -558,6 +564,7 @@ class EORunner(ABC):
         module_name: str,
         module_star_import: bool,
     ) -> None:
+        """Import one payload-declared external module."""
         try:
             # add folder to sys.path if provided
             if module_folder is not None:

@@ -28,7 +28,7 @@ from collections.abc import MutableMapping
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Optional, Type, Union
 
-from eopf.common.constants import OpeningMode
+from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError

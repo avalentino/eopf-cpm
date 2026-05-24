@@ -26,7 +26,7 @@ import contextlib
 from typing import Any, Iterator
 
 from eopf.accessor import EOAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.opening import OpeningMode
 
 
 @contextlib.contextmanager

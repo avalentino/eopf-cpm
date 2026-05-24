@@ -36,6 +36,7 @@ from eopf.common.yaml_codecs import BloscSpec, replace_blosc_codec
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.abstract import EOWriter
+from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
 
 
@@ -45,7 +46,7 @@ class EODataTreeZarrWriter(EOWriter):
     Xarray datatree to_zarr wrapper to provide default parameters value
     """
 
-    EXTENSIONS = (".zarr", ".zarr.zip")
+    EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
 

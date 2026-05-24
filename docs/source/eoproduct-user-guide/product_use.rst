@@ -18,7 +18,7 @@ Firstly, import the necessary libraries:
     from pathlib import Path
     from eopf.config import EOConfiguration
     from eopf import open_datatree
-    from eopf.common.constants import OpeningMode
+    from eopf.common.opening import OpeningMode
     from xarray import DataTree, DataArray
 
     test_data_folder = (Path(os.getcwd()) / "tests" / "ut" / "data" ).absolute()

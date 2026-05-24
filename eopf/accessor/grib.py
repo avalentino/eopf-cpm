@@ -29,7 +29,7 @@ from xarray import DataArray
 
 from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.types import ChunkType

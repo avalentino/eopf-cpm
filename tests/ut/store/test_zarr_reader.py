@@ -142,11 +142,11 @@ def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER_UNIT):
 
 
 @pytest.fixture
-def zarr_product_written_on_disk(setup_and_cleanup_files, OUTPUT_DIR: str):
-    file_name = f"{os.path.join(OUTPUT_DIR, _FILES['zarr'])}"
-    any = Path(os.path.join(OUTPUT_DIR, _FILES["zarr"]))
-    any.mkdir(exist_ok=True)
-    assert any.exists()
+def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
+    file_path = tmp_path / _FILES["zarr"]
+    file_path.mkdir(exist_ok=True)
+    file_name = str(file_path)
+    assert file_path.exists()
 
     dims = "_ARRAY_DIMENSIONS"
     shn = SHORT_NAME
@@ -228,7 +228,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, OUTPUT_DIR: str):
 
 
 @pytest.fixture
-def zarr_container_written_on_disk(setup_and_cleanup_files, OUTPUT_DIR: str):
+def zarr_container_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
     container = DataTree(name="test")
     container.cpm.product_kind = EOCONTAINER_CATEGORY
     container.attrs = {"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}}
@@ -251,10 +251,10 @@ def zarr_container_written_on_disk(setup_and_cleanup_files, OUTPUT_DIR: str):
     sub_container.cpm.product_kind = EOCONTAINER_CATEGORY
     sub_container["subprod"] = init_datatree("subprod", attrs=attrs)
     container["subcont"] = sub_container
-    file_name = f"{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
+    file_name = str(tmp_path / _FILES["zarrcontainer"])
     print(f"writing container {file_name}")
     EODataTreeZarrWriter().write(container, file_name)
-    return f"file://{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
+    return f"file://{file_name}"
 
 
 @pytest.mark.unit
@@ -264,15 +264,16 @@ def test_load_product_from_zarr(dask_context, zarr_product_written_on_disk: str)
 
 
 @pytest.mark.unit
-def test_load_product_from_relative(dask_context, OUTPUT_DIR, zarr_product_written_on_disk: str):
-    with change_working_dir(OUTPUT_DIR):
+def test_load_product_from_relative(dask_context, zarr_product_written_on_disk: str):
+    zarr_product_path = Path(zarr_product_written_on_disk)
+    with change_working_dir(str(zarr_product_path.parent)):
         print(os.getcwd())
-        product = EODataTreeZarrReader().open_datatree(filename_or_obj="./" + _FILES["zarr"])
+        product = EODataTreeZarrReader().open_datatree(filename_or_obj=f"./{zarr_product_path.name}")
         validate_zarr_product_load(product)
 
 
 @pytest.mark.unit
-def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_product_written_on_disk: str):
+def test_load_product_from_zarr_getitem(dask_context, zarr_product_written_on_disk: str):
     product = EODataTreeZarrReader().open_datatree(filename_or_obj=zarr_product_written_on_disk)
     validate_zarr_product_load(product)
 
@@ -291,12 +292,11 @@ def test_load_container_from_zarr(zarr_container_written_on_disk: str):
 @pytest.mark.unit
 def test_load_container_from_zarr_2(
     zarr_container_written_on_disk: str,
-    OUTPUT_DIR,
 ):
-    zarr_container_path = Path(OUTPUT_DIR) / _FILES["zarrcontainer"]
+    zarr_container_path = Path(zarr_container_written_on_disk.removeprefix("file://"))
     print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
     container = EODataTreeZarrReader().open_datatree(filename_or_obj=zarr_container_path)
-    print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
+    print(f"zarr_container_path {zarr_container_path}")
     assert len(container) == 2
     for x in container.keys():
         assert isinstance(container[x], DataTree)

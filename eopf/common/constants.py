@@ -29,8 +29,6 @@ from xarray.backends import zarr
 
 import eopf
 
-OpeningMode = Literal["w", "w-", "r", "r+", "a"]
-
 
 class ProductType(Enum):
     """

@@ -72,7 +72,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     import os
     import os.path as osp
     from eopf.store.convert import convert
-    from eopf.common.constants import OpeningMode
+    from eopf.common.opening import OpeningMode
     from eopf.common.file_utils import AnyPath
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \

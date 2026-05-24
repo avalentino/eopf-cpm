@@ -16,15 +16,12 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from eopf.config import EOConfiguration
+from eopf.store.reader_dispatcher import open_datatree
+from eopf.store.writer_dispatcher import write_datatree
 
-__version__ = "3.0.0rc3"
+__version__ = "3.0.0rc4"
 
-if TYPE_CHECKING:
-    from eopf.common.constants import OpeningMode
-    from eopf.config import EOConfiguration
-    from eopf.store.reader_dispatcher import open_datatree
-    from eopf.store.writer_dispatcher import write_datatree
 
 # More features to be imported and listed here
 __all__ = [
@@ -32,34 +29,4 @@ __all__ = [
     "open_datatree",
     "write_datatree",
     "EOConfiguration",
-    "OpeningMode",
 ]
-
-
-# PEP 562 lazy exports keep the public top-level API while avoiding heavy imports at package import time.
-def __getattr__(name: str) -> Any:
-    if name == "EOConfiguration":
-        from eopf.config import EOConfiguration  # pylint: disable=import-outside-toplevel
-
-        globals()[name] = EOConfiguration
-        return EOConfiguration
-    if name == "OpeningMode":
-        from eopf.common.constants import OpeningMode  # pylint: disable=import-outside-toplevel
-
-        globals()[name] = OpeningMode
-        return OpeningMode
-    if name == "open_datatree":
-        from eopf.store.reader_dispatcher import open_datatree  # pylint: disable=import-outside-toplevel
-
-        globals()[name] = open_datatree
-        return open_datatree
-    if name == "write_datatree":
-        from eopf.store.writer_dispatcher import write_datatree  # pylint: disable=import-outside-toplevel
-
-        globals()[name] = write_datatree
-        return write_datatree
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-def __dir__() -> list[str]:
-    return sorted([*globals(), *__all__])

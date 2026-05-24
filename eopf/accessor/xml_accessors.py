@@ -50,7 +50,7 @@ from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
-from eopf.common.constants import OpeningMode
+from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import dask_array_module

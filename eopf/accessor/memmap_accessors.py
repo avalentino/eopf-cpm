@@ -34,7 +34,7 @@ from xarray import DataArray
 
 from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import require_dask
 from eopf.common.types import ChunkType

@@ -21,25 +21,4 @@ API import for common module
 
 """
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    from .constants import OpeningMode
-
-__all__ = ["OpeningMode"]
-
-
-# PEP 562 lazy exports keep this package API available without importing heavy constants eagerly.
-def __getattr__(name: str) -> Any:
-    if name == "OpeningMode":
-        from .constants import OpeningMode  # pylint: disable=import-outside-toplevel
-
-        globals()[name] = OpeningMode
-        return OpeningMode
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-def __dir__() -> list[str]:
-    return sorted([*globals(), *__all__])
+__all__: list[str] = []

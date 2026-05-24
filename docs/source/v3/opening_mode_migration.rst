@@ -43,11 +43,11 @@ that ultimately opened files, stores, or product accessors.
 
 **After (CPM V3)**
 
-Opening modes are now standard mode strings, defined as a constrained type:
+Opening modes are now standard mode strings, exposed as a constrained type:
 
 .. code-block:: python
 
-   OpeningMode = Literal["w", "w-", "r", "r+", "a"]
+   from eopf.common.opening import OpeningMode
 
 The *meaning* of each mode is unchanged; only the representation has changed.
 

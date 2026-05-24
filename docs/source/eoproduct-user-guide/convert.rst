@@ -24,7 +24,9 @@ If the store__convert__use_multithreading EOConfiguration is set ( default to Tr
 within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
 See :ref:`dask_python_usage` for examples of configuring Dask from
 Python and EOConfiguration.
-If no dask configuration is provided it will use the default : local cluster using all CPUs.
+If no dask configuration is already loaded, call
+``EOConfiguration().load_default_file()`` or provide ``dask_context`` values
+explicitly before conversion.
 
 
 
@@ -39,7 +41,10 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     import os
     import os.path as osp
+    from eopf.config import EOConfiguration
     from eopf.store.convert import convert
+
+    EOConfiguration().load_default_file()
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -71,9 +76,12 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
     import os
     import os.path as osp
+    from eopf.config import EOConfiguration
     from eopf.store.convert import convert
     from eopf.common.opening import OpeningMode
     from eopf.common.file_utils import AnyPath
+
+    EOConfiguration().load_default_file()
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')

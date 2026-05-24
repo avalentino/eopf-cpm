@@ -556,6 +556,7 @@ class EOProcessorWorkFlow:
         self._processing_unit_runner = WorkflowProcessingUnitRunner()
         self._validator = WorkflowValidator(plan=self._plan)
         self._callbacks = list(callbacks or [])
+        self._last_teardown_metadata: dict[str, Any] = {}
 
         # Error policy
         self._init_error_policy()
@@ -572,10 +573,34 @@ class EOProcessorWorkFlow:
     def plan(self) -> WorkflowPlan:
         return self._plan
 
+    @property
+    def error_count(self) -> int:
+        """Return the number of errors collected by the workflow error policy."""
+        return len(self._error_policy_handler.errors)
+
+    @property
+    def last_teardown_metadata(self) -> dict[str, Any]:
+        """Return metadata collected at the end of the latest workflow execution."""
+        return dict(self._last_teardown_metadata)
+
+    def emit_workflow_setup(self, metadata: Mapping[str, Any]) -> None:
+        """Emit the workflow setup callback event."""
+        self._run_callbacks(WORKFLOW_EVENT_SETUP, metadata=metadata)
+
+    def emit_workflow_teardown(self, metadata: Mapping[str, Any]) -> None:
+        """Emit the workflow teardown callback event."""
+        try:
+            self._run_callbacks(WORKFLOW_EVENT_TEARDOWN, metadata=metadata)
+        except Exception as e:
+            logger.exception("Workflow teardown callback has raised an exception")
+            self._error_policy_handler.handle(e)
+
     def run_workflow(
         self,
         io_config: EOIOParserResult,
         eoqc_cfg: Optional[EOQCTriggeringConf],
+        *,
+        emit_lifecycle_callbacks: bool = True,
     ) -> None:
         """Open declared inputs, execute processing units, and write outputs.
 
@@ -653,7 +678,11 @@ class EOProcessorWorkFlow:
         # List ADFs
         io_interpreted_adf = self._input_manager.list_input_adfs(inputs_io_adfs)
 
-        logger.info("Starting workflow run")
+        workflow_id = EOConfiguration().get("triggering__id", "")
+        if workflow_id:
+            logger.info("Starting workflow run with id %s", workflow_id)
+        else:
+            logger.info("Starting workflow run")
 
         try:
             from eopf.product.datatree_validation import ValidationMode  # pylint: disable=import-outside-toplevel
@@ -666,6 +695,7 @@ class EOProcessorWorkFlow:
                 validate=EOConfiguration().triggering__validate_run,
                 validation_mode=parse_flag_expr(EOConfiguration().triggering__validate_mode, ValidationMode),
                 progress_logger=progress_logger,
+                emit_lifecycle_callbacks=emit_lifecycle_callbacks,
             )
         except Exception:
             progress_logger.failed()
@@ -702,6 +732,7 @@ class EOProcessorWorkFlow:
         validation_mode: ValidationMode,
         available_adfs: MappingAuxiliary,
         progress_logger: WorkflowProgressLogger | None = None,
+        emit_lifecycle_callbacks: bool = True,
     ) -> None:
         """Run the processing-unit loop against already opened input data.
 
@@ -728,122 +759,210 @@ class EOProcessorWorkFlow:
             product_writer=self._product_writer,
             product_opener=self._input_manager.open_product,
             initial_products=inputs,
+            callback_runner=self._run_callbacks,
         )
 
         try:
+            self._emit_setup_if_requested(
+                emit_lifecycle_callbacks,
+                inputs=inputs,
+                available_adfs=available_adfs,
+                output_io_products=output_io_products,
+            )
+            self._run_units(
+                available_adfs=available_adfs,
+                eoqc_processor=eoqc_processor,
+                output_io_products=output_io_products,
+                output_manager=output_manager,
+                progress_logger=progress_logger,
+                validate=validate,
+                validation_mode=validation_mode,
+            )
+        finally:
+            self._finalize_run(output_manager, progress_logger, emit_lifecycle_callbacks)
+
+    def _emit_setup_if_requested(
+        self,
+        emit_lifecycle_callbacks: bool,
+        *,
+        inputs: MappingDataType,
+        available_adfs: MappingAuxiliary,
+        output_io_products: Mapping[str, EOOutputProductParserResult],
+    ) -> None:
+        if not emit_lifecycle_callbacks:
+            return
+        self.emit_workflow_setup(
+            {
+                "input_ids": list(inputs.keys()),
+                "adf_ids": list(available_adfs.keys()),
+                "output_ids": list(output_io_products.keys()),
+                "workflow_id": EOConfiguration().get("triggering__id", ""),
+            },
+        )
+
+    def _run_units(
+        self,
+        *,
+        available_adfs: MappingAuxiliary,
+        eoqc_processor: EOQCProcessor,
+        output_io_products: Mapping[str, EOOutputProductParserResult],
+        output_manager: WorkflowOutputManager,
+        progress_logger: WorkflowProgressLogger,
+        validate: bool,
+        validation_mode: ValidationMode,
+    ) -> None:
+        for execution_index, unit_description in enumerate(self._plan.workflow):
+            if not unit_description.active:
+                logger.debug(f"{unit_description.processing_unit.identifier} is not activated")
+                continue
+            self._run_one_unit(
+                available_adfs=available_adfs,
+                eoqc_processor=eoqc_processor,
+                execution_index=execution_index,
+                output_io_products=output_io_products,
+                output_manager=output_manager,
+                progress_logger=progress_logger,
+                unit_description=unit_description,
+                validate=validate,
+                validation_mode=validation_mode,
+            )
+
+    def _run_one_unit(
+        self,
+        *,
+        available_adfs: MappingAuxiliary,
+        eoqc_processor: EOQCProcessor,
+        execution_index: int,
+        output_io_products: Mapping[str, EOOutputProductParserResult],
+        output_manager: WorkflowOutputManager,
+        progress_logger: WorkflowProgressLogger,
+        unit_description: WorkFlowUnitDescription,
+        validate: bool,
+        validation_mode: ValidationMode,
+    ) -> None:
+        unit_index: int | None = None
+        try:
+            unit_index = self._plan.punits_indices[unit_description.identifier]
+            self._execute_unit(
+                available_adfs=available_adfs,
+                eoqc_processor=eoqc_processor,
+                execution_index=execution_index,
+                output_io_products=output_io_products,
+                output_manager=output_manager,
+                progress_logger=progress_logger,
+                unit_description=unit_description,
+                validate=validate,
+                validation_mode=validation_mode,
+            )
+        except Exception as e:
+            self._handle_unit_exception(e, unit_description, unit_index)
+
+    def _execute_unit(
+        self,
+        *,
+        available_adfs: MappingAuxiliary,
+        eoqc_processor: EOQCProcessor,
+        execution_index: int,
+        output_io_products: Mapping[str, EOOutputProductParserResult],
+        output_manager: WorkflowOutputManager,
+        progress_logger: WorkflowProgressLogger,
+        unit_description: WorkFlowUnitDescription,
+        validate: bool,
+        validation_mode: ValidationMode,
+    ) -> None:
+        progress_logger.unit_started(execution_index, unit_description)
+        self._run_callbacks(
+            WORKFLOW_EVENT_BEFORE_UNIT,
+            unit_description,
+            metadata={"unit_index": self._plan.punits_indices[unit_description.identifier]},
+        )
+        logger.debug(f"Available product {output_manager.available_products.keys()}")
+        unit_start_time = time.perf_counter()
+        unit_outputs = self._processing_unit_runner.run(
+            available_adfs=available_adfs,
+            output_manager=output_manager,
+            unit_description=unit_description,
+            validate=validate,
+            validation_mode=validation_mode,
+        )
+        progress_logger.unit_executed(execution_index, unit_description, time.perf_counter() - unit_start_time)
+        output_handling_start_time = time.perf_counter()
+        output_manager.handle_unit_outputs(
+            eoqc_processor,
+            output_io_products,
+            unit_description,
+            unit_outputs,
+        )
+        progress_logger.unit_outputs_handled(
+            execution_index,
+            unit_description,
+            time.perf_counter() - output_handling_start_time,
+        )
+        self._run_callbacks(
+            WORKFLOW_EVENT_AFTER_UNIT,
+            unit_description,
+            metadata={
+                "output_names": list(unit_outputs.keys()),
+                "available_product_ids": list(output_manager.available_products.keys()),
+                "available_store_instance_ids": list(output_manager.available_store_instances.keys()),
+            },
+        )
+        del unit_outputs
+        gc.collect()
+
+    def _handle_unit_exception(
+        self,
+        error: Exception,
+        unit_description: WorkFlowUnitDescription,
+        unit_index: int | None,
+    ) -> None:
+        try:
             self._run_callbacks(
-                WORKFLOW_EVENT_SETUP,
+                WORKFLOW_EVENT_ON_UNIT_ERROR,
+                unit_description,
                 metadata={
-                    "input_ids": list(inputs.keys()),
-                    "adf_ids": list(available_adfs.keys()),
-                    "output_ids": list(output_io_products.keys()),
+                    "unit_index": unit_index,
+                    "exception": error,
+                    "exception_type": type(error).__name__,
+                    "exception_message": str(error),
                 },
             )
-            for execution_index, unit_description in enumerate(self._plan.workflow):
-                if not unit_description.active:
-                    logger.debug(f"{unit_description.processing_unit.identifier} is not activated")
-                    continue
-                unit_index: int | None = None
-                try:
-                    unit_index = self._plan.punits_indices[unit_description.identifier]
-                    progress_logger.unit_started(execution_index, unit_description)
-                    # The pre-unit event hosts runtime guards such as the Dask monitor without coupling workflow
-                    # orchestration to a specific backend.
-                    self._run_callbacks(
-                        WORKFLOW_EVENT_BEFORE_UNIT,
-                        unit_description,
-                        metadata={
-                            "unit_index": unit_index,
-                        },
-                    )
+        except Exception as callback_error:
+            logger.exception("Workflow on_unit_error callback has raised an exception")
+            self._error_policy_handler.handle(callback_error)
+        if unit_description.allowed_to_fail:
+            logger.warning(
+                f"Workflow unit {unit_description.identifier} failed but is marked "
+                f"allowed_to_fail; continuing: {error}",
+            )
+            return
+        logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
+        self._error_policy_handler.handle(error)
 
-                    logger.debug(f"Available product {output_manager.available_products.keys()}")
-                    unit_start_time = time.perf_counter()
-                    unit_outputs = self._processing_unit_runner.run(
-                        available_adfs=available_adfs,
-                        output_manager=output_manager,
-                        unit_description=unit_description,
-                        validate=validate,
-                        validation_mode=validation_mode,
-                    )
-                    progress_logger.unit_executed(
-                        execution_index,
-                        unit_description,
-                        time.perf_counter() - unit_start_time,
-                    )
-                    output_handling_start_time = time.perf_counter()
-                    output_manager.handle_unit_outputs(
-                        eoqc_processor,
-                        output_io_products,
-                        unit_description,
-                        unit_outputs,
-                    )
-                    progress_logger.unit_outputs_handled(
-                        execution_index,
-                        unit_description,
-                        time.perf_counter() - output_handling_start_time,
-                    )
-                    self._run_callbacks(
-                        WORKFLOW_EVENT_AFTER_UNIT,
-                        unit_description,
-                        metadata={
-                            "output_names": list(unit_outputs.keys()),
-                            "available_product_ids": list(output_manager.available_products.keys()),
-                            "available_store_instance_ids": list(output_manager.available_store_instances.keys()),
-                        },
-                    )
-                    del unit_outputs
-                    gc.collect()
-                except Exception as e:
-                    try:
-                        self._run_callbacks(
-                            WORKFLOW_EVENT_ON_UNIT_ERROR,
-                            unit_description,
-                            metadata={
-                                "unit_index": unit_index,
-                                "exception": e,
-                                "exception_type": type(e).__name__,
-                                "exception_message": str(e),
-                            },
-                        )
-                    except Exception as callback_error:
-                        logger.exception("Workflow on_unit_error callback has raised an exception")
-                        self._error_policy_handler.handle(callback_error)
-                    if unit_description.allowed_to_fail:
-                        logger.warning(
-                            f"Workflow unit {unit_description.identifier} failed but is marked "
-                            f"allowed_to_fail; continuing: {e}",
-                        )
-                        continue
-                    logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
-                    self._error_policy_handler.handle(e)
-        finally:
-            try:
-                self._run_callbacks(
-                    WORKFLOW_EVENT_TEARDOWN,
-                    metadata={
-                        "error_count": len(self._error_policy_handler.errors),
-                        "available_product_ids": list(output_manager.available_products.keys()),
-                        "available_store_instance_ids": list(output_manager.available_store_instances.keys()),
-                        "store_instance_ids": list(output_manager.store_instances.keys()),
-                    },
-                )
-            except Exception as e:
-                logger.exception("Workflow teardown callback has raised an exception")
-                self._error_policy_handler.handle(e)
-            # Product references can be released before waiting on outstanding write jobs.
-            output_manager.clear_runtime_state()
-            try:
-                progress_logger.flushing_outputs()
-                # Cancel delayed writes when the error policy collected failures; otherwise flush them.
-                output_manager.close_store_instances(
-                    cancel_flush=len(self._error_policy_handler.errors) != 0,
-                )
-                if len(self._error_policy_handler.errors) == 0:
-                    progress_logger.complete()
-            except Exception as e:
-                self._error_policy_handler.handle(e)
-            self._error_policy_handler.finalize()
+    def _finalize_run(
+        self,
+        output_manager: WorkflowOutputManager,
+        progress_logger: WorkflowProgressLogger,
+        emit_lifecycle_callbacks: bool,
+    ) -> None:
+        try:
+            progress_logger.flushing_outputs()
+            output_manager.close_store_instances(cancel_flush=len(self._error_policy_handler.errors) != 0)
+            if len(self._error_policy_handler.errors) == 0:
+                progress_logger.complete()
+        except Exception as e:
+            self._error_policy_handler.handle(e)
+        teardown_metadata = {
+            "error_count": len(self._error_policy_handler.errors),
+            "available_product_ids": list(output_manager.available_products.keys()),
+            "available_store_instance_ids": list(output_manager.available_store_instances.keys()),
+            "store_instance_ids": list(output_manager.store_instances.keys()),
+        }
+        self._last_teardown_metadata = teardown_metadata
+        if emit_lifecycle_callbacks:
+            self.emit_workflow_teardown(teardown_metadata)
+        output_manager.clear_runtime_state()
+        self._error_policy_handler.finalize()
 
     def _run_callbacks(
         self,

@@ -32,6 +32,14 @@ from eopf.computing.types import DataType, DataTypeValue, MappingDataType
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.triggering.interfaces import EOOutputProductParserResult, PathType
+from eopf.triggering.workflow_callbacks import (
+    WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH,
+    WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_SUBMIT,
+    WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH,
+    WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_SUBMIT,
+    WORKFLOW_EVENT_ON_OUTPUT_WRITE_FLUSH_ERROR,
+    WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR,
+)
 from eopf.triggering.workflow_writer import ProductWriter
 from eopf.triggering.workflow_types import (
     WORKFLOW_CACHE_OUTPUT,
@@ -44,6 +52,8 @@ if TYPE_CHECKING:
     from eopf.triggering.workflow import WorkFlowUnitDescription, WorkflowPlan
 
 logger = logging.getLogger(__name__)
+
+WorkflowCallbackRunner = Callable[[str, "WorkFlowUnitDescription | None", Mapping[str, Any] | None], None]
 
 
 def _log_write_job_finished(store_result: OutputWriteStatus, *, action: str) -> None:
@@ -68,10 +78,12 @@ class WorkflowOutputManager:
         product_writer: ProductWriter,
         product_opener: Callable[..., DataType],
         initial_products: MappingDataType,
+        callback_runner: WorkflowCallbackRunner | None = None,
     ) -> None:
         self._plan = plan
         self._product_writer = product_writer
         self._product_opener = product_opener
+        self._callback_runner = callback_runner
         self.available_products: WorkflowProducts = dict(initial_products)
         self.available_store_instances: OutputWriteStatuses = {}
         self.store_instances: OutputWriteStatuses = {}
@@ -149,16 +161,13 @@ class WorkflowOutputManager:
             self.store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
             for eo_data in current_output:
                 if isinstance(eo_data, DataTree):
-                    store_instance = self._product_writer.write(
+                    store_instance = self._write_output(
                         eo_data,
                         eoqc_processor=eoqc_processor,
-                        engine=output_io_param.engine,
-                        writer_params=output_io_param.writer_params,
-                        reopen_params=output_io_param.reopen_params,
+                        output_io_param=output_io_param,
                         output_id=output_io_param.id,
-                        output_type=output_io_param.path_type,
-                        output_path=output_io_param.path,
-                        apply_eoqc=output_io_param.apply_eoqc,
+                        output_name=output_name,
+                        unit_description=unit_description,
                     )
                     self.store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"].append(
                         store_instance,
@@ -172,8 +181,44 @@ class WorkflowOutputManager:
                     )
             return
         if isinstance(current_output, DataTree):
-            store_instance = self._product_writer.write(
+            store_instance = self._write_output(
                 current_output,
+                eoqc_processor=eoqc_processor,
+                output_io_param=output_io_param,
+                output_id=output_io_param.id,
+                output_name=output_name,
+                unit_description=unit_description,
+            )
+            self.store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
+                store_instance,
+            ]
+            self.available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
+            return
+        raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+
+    def _write_output(
+        self,
+        eo_data: DataType,
+        *,
+        eoqc_processor: EOQCProcessor,
+        output_io_param: EOOutputProductParserResult,
+        output_id: str,
+        output_name: str,
+        unit_description: WorkFlowUnitDescription,
+    ) -> OutputWriteStatus:
+        metadata = {
+            "output_id": output_id,
+            "output_name": output_name,
+            "output_path": output_io_param.path,
+            "engine": output_io_param.engine,
+            "path_type": output_io_param.path_type.value,
+            "apply_eoqc": output_io_param.apply_eoqc,
+            "product_name": eo_data.name,
+        }
+        self._run_callback(WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_SUBMIT, unit_description, metadata)
+        try:
+            store_instance = self._product_writer.write(
+                eo_data,
                 eoqc_processor=eoqc_processor,
                 engine=output_io_param.engine,
                 writer_params=output_io_param.writer_params,
@@ -183,12 +228,29 @@ class WorkflowOutputManager:
                 output_path=output_io_param.path,
                 apply_eoqc=output_io_param.apply_eoqc,
             )
-            self.store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
-                store_instance,
-            ]
-            self.available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
-            return
-        raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+        except Exception as exc:
+            self._run_callback(
+                WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR,
+                unit_description,
+                {
+                    **metadata,
+                    "exception": exc,
+                    "exception_type": type(exc).__name__,
+                    "exception_message": str(exc),
+                },
+            )
+            raise
+
+        self._run_callback(
+            WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_SUBMIT,
+            unit_description,
+            {
+                **metadata,
+                "product_path": store_instance.product_path,
+                "write_is_delayed": store_instance.write_is_delayed,
+            },
+        )
+        return store_instance
 
     @staticmethod
     def _cache_output_io_param(
@@ -229,9 +291,7 @@ class WorkflowOutputManager:
                     logger.info(
                         f"Previous job {prod_tuple.job} is not finished, closing it",
                     )
-                    prod_tuple.job.result()
-                    prod_tuple.job = None
-                    _log_write_job_finished(prod_tuple, action="Finished pending")
+                    self._flush_write_job(prod_tuple, action="Finished pending")
                 reader_params = self._get_reopen_params(prod_tuple)
                 input_products.append(
                     self._product_opener(
@@ -245,9 +305,7 @@ class WorkflowOutputManager:
 
         prod_tuple = self.available_store_instances[f"outputs.{prod_id}"][0]
         if prod_tuple.job is not None:
-            prod_tuple.job.result()
-            prod_tuple.job = None
-            _log_write_job_finished(prod_tuple, action="Finished pending")
+            self._flush_write_job(prod_tuple, action="Finished pending")
 
         return self._product_opener(
             reader_params=self._get_reopen_params(prod_tuple),
@@ -279,8 +337,7 @@ class WorkflowOutputManager:
                     if cancel_flush:
                         store_result.job.cancel()
                     else:
-                        store_result.job.result()
-                        _log_write_job_finished(store_result, action="Finished")
+                        self._flush_write_job(store_result, action="Finished")
                     gc.collect()
                     store_result.job = None
             store_results.clear()
@@ -291,3 +348,46 @@ class WorkflowOutputManager:
         """Release retained products and store references owned by this run."""
         self.available_products.clear()
         self.available_store_instances.clear()
+
+    def _flush_write_job(self, store_result: OutputWriteStatus, *, action: str) -> None:
+        metadata = self._write_status_metadata(store_result, action=action)
+        self._run_callback(WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH, None, metadata)
+        try:
+            if store_result.job is not None:
+                store_result.job.result()
+        except Exception as exc:
+            self._run_callback(
+                WORKFLOW_EVENT_ON_OUTPUT_WRITE_FLUSH_ERROR,
+                None,
+                {
+                    **metadata,
+                    "exception": exc,
+                    "exception_type": type(exc).__name__,
+                    "exception_message": str(exc),
+                },
+            )
+            raise
+        store_result.job = None
+        _log_write_job_finished(store_result, action=action)
+        self._run_callback(WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH, None, metadata)
+
+    @staticmethod
+    def _write_status_metadata(store_result: OutputWriteStatus, *, action: str) -> dict[str, Any]:
+        return {
+            "output_id": store_result.product_id,
+            "product_name": store_result.product_name,
+            "product_path": store_result.product_path,
+            "engine": store_result.engine,
+            "write_is_delayed": store_result.write_is_delayed,
+            "action": action,
+        }
+
+    def _run_callback(
+        self,
+        event: str,
+        unit_description: WorkFlowUnitDescription | None,
+        metadata: Mapping[str, Any],
+    ) -> None:
+        if self._callback_runner is None:
+            return
+        self._callback_runner(event, unit_description, metadata)

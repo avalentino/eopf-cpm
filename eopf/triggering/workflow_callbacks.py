@@ -35,6 +35,12 @@ WORKFLOW_EVENT_SETUP = "workflow_setup"
 WORKFLOW_EVENT_BEFORE_UNIT = "before_unit"
 WORKFLOW_EVENT_AFTER_UNIT = "after_unit"
 WORKFLOW_EVENT_ON_UNIT_ERROR = "on_unit_error"
+WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_SUBMIT = "before_output_write_submit"
+WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_SUBMIT = "after_output_write_submit"
+WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR = "on_output_write_submit_error"
+WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH = "before_output_write_flush"
+WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH = "after_output_write_flush"
+WORKFLOW_EVENT_ON_OUTPUT_WRITE_FLUSH_ERROR = "on_output_write_flush_error"
 WORKFLOW_EVENT_TEARDOWN = "workflow_teardown"
 
 EOConfiguration().register_requested_parameter(
@@ -61,9 +67,8 @@ class WorkflowCallbackContext:
     Attributes
     ----------
     event
-        Workflow event name. Built-in events are ``workflow_setup``,
-        ``before_unit``, ``after_unit``, ``on_unit_error``, and
-        ``workflow_teardown``.
+        Workflow event name. Built-in events include workflow lifecycle,
+        unit execution, and output write events.
     plan
         Prepared workflow plan for read-only inspection.
     unit
@@ -140,5 +145,16 @@ class DaskClusterMonitorCallback:
 
 def build_default_workflow_callbacks() -> list[WorkflowCallback]:
     """Build callbacks controlled by standard triggering configuration."""
+    callbacks: list[WorkflowCallback] = []
+
     monitor = DaskClusterMonitorCallback()
-    return [monitor] if monitor.active else []
+    if monitor.active:
+        callbacks.append(monitor)
+
+    from eopf.triggering.telemetry import build_opentelemetry_workflow_callback
+
+    telemetry = build_opentelemetry_workflow_callback()
+    if telemetry is not None:
+        callbacks.append(telemetry)
+
+    return callbacks

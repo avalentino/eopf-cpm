@@ -9,6 +9,8 @@ dotenv:
 # The priority policy of parameters is this one :
 # config_files > general_configuration > env variables starting with EOPF_
 general_configuration: # Optional
+  # Identifier added to startup logs and OpenTelemetry workflow spans
+  triggering__id: example-trigger-run
   # Choose one logging setup mode. logging.level is only used when triggering__use_basic_logging is true.
   # Do not combine triggering__use_basic_logging, triggering__load_default_logging, and top-level logging files.
   triggering__load_default_logging: false

@@ -452,21 +452,24 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     TriggeringConfigurationError
         If the store type or opening mode is invalid.
     """
-    from eopf.store.writer_registry import EOWriterRegistry  # pylint: disable=import-outside-toplevel
+    from eopf.store.writer_dispatcher import (  # pylint: disable=import-outside-toplevel
+        get_writer_by_name,
+        get_writer_by_target,
+    )
     from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
 
     writer_params = resolve_storage_options(raw.writer_params)
     reopen_params = resolve_storage_options(raw.reopen_params) if raw.reopen_params is not None else None
     path_type = PathType(raw.type)
     if raw.engine is not None:
-        writer_cls = EOWriterRegistry.get_by_name(raw.engine)
+        writer_cls = get_writer_by_name(raw.engine)
         if path_type is PathType.File:
             if not writer_cls.guess_can_write(raw.path):
                 raise TriggeringConfigurationError(f"Engine {raw.engine} is not able to write {raw.path}")
     elif path_type in (PathType.Regex, PathType.Folder):
         raise TriggeringConfigurationError("engine param is mandatory in output desc type is regex or folder")
     else:
-        writer_cls = EOWriterRegistry.get_by_target(raw.path)
+        writer_cls = get_writer_by_target(raw.path)
 
     if "mode" in writer_params and writer_params["mode"] not in writer_cls.allowed_mode():
         raise TriggeringConfigurationError(f"{writer_params['mode']} not allowed by store {writer_cls.__name__}")

@@ -26,6 +26,8 @@ following template can be found in the installation folder
     # The priority policy of parameters is this one :
     # config_files > general_configuration > env variables starting with EOPF_
     general_configuration: # Optional
+      # Identifier added to startup logs and OpenTelemetry workflow spans
+      triggering__id: example-trigger-run
       # Load the default EOPF logging configuration files.
       # Do not combine this with triggering__use_basic_logging or the top-level logging section.
       triggering__load_default_logging: true
@@ -60,6 +62,11 @@ following template can be found in the installation folder
       triggering__dask_monitor__cancel: true
       # The ClusterState needed to cancel the processing
       triggering__dask_monitor__cancel_state: PAUSED | STUCK_SPILL
+      # Optional OpenTelemetry workflow instrumentation. Requires the telemetry extra or equivalent packages.
+      triggering__opentelemetry_enabled: false
+      # Let CPM own the OpenTelemetry tracer provider setup and configure the SDK from OTEL_* env vars.
+      # Set to false when the process, launcher, or platform already configures the tracer provider.
+      triggering__opentelemetry_configure_sdk: true
     # External modules allow to import needed modules in the global scope
     external_modules: # Optional
     - name : math # Name of the module
@@ -336,6 +343,7 @@ general_configuration:
     Some triggering parameters are also available:
 
     * **"triggering__use_basic_logging"** : setup a basic logging configuration with ``logging.basicConfig``. Use this only when the payload does not provide logging configuration files and does not set ``triggering__load_default_logging``.
+    * **"triggering__id"** : optional workflow run identifier added to triggering startup logs and OpenTelemetry workflow spans. A top-level payload ``id`` is also accepted as a shorthand when ``general_configuration.triggering__id`` is not set.
     * **"triggering__validate_run"** : activate the validation around the run method, default to False
     * **"triggering__dry_run"** : validate the workflow plan and declared I/O, then log what would run without opening input products, running processing units, applying EOQC, writing outputs, or waiting before exit. Default false.
     * **"triggering__validate_mode"** : mode of validation in case the validate run is activated. Default STRUCTURE. see :ref:`product_validation`
@@ -349,12 +357,53 @@ general_configuration:
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
     * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
+    * **"triggering__opentelemetry_enabled"** : enable optional OpenTelemetry spans for triggering workflows and processing units, default false. When false, OpenTelemetry is not imported.
+    * **"triggering__opentelemetry_configure_sdk"** : let CPM install the process-global OpenTelemetry tracer provider and configure the SDK/exporter from standard ``OTEL_*`` environment variables, default true. Set it to false when another bootstrap mechanism already owns the tracer provider, for example ``opentelemetry-instrument``, deployment code, test setup, or a platform-managed OpenTelemetry configuration.
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
     * **"temporary__folder_create_folder"** : create the temporary_folder if it does not exist, optional, default to true
     * **"triggering__dask_monitor__enabled"** : Enable the dask monitor, see :ref:`dask_monitor`, default true
     * **"triggering__dask_monitor__cancel"** : Allows to cancel remaining computation, default false
     * **"triggering__dask_monitor__state"** : State in which the computation is cancelled
+
+    OpenTelemetry instrumentation is implemented as a default workflow callback.
+    Install ``eopf[telemetry]`` or equivalent OpenTelemetry packages, enable
+    ``triggering__opentelemetry_enabled``, and configure export with the usual
+    environment variables such as ``OTEL_SERVICE_NAME``,
+    ``OTEL_TRACES_EXPORTER``, ``OTEL_EXPORTER_OTLP_ENDPOINT`` and
+    ``OTEL_SDK_DISABLED``. The callback creates one workflow span, one span
+    per processing unit, and output write submit/flush spans. If
+    ``triggering__id`` is set, it is attached to the workflow span as
+    ``eopf.workflow.id``. If OpenTelemetry is not installed, or the flag is
+    false, triggering continues without tracing.
+
+    ``triggering__opentelemetry_configure_sdk`` does not enable or disable span
+    creation. It only controls whether triggering tries to configure the
+    process-global OpenTelemetry SDK. Keep it true for standalone CPM runs where
+    the payload/env vars should be enough to export traces. Set it to false when
+    the tracer provider has already been configured outside triggering; the
+    callback will still emit spans through the currently configured provider.
+
+    Local Jaeger example for development::
+
+      scripts/start_local_opentelemetry.sh start
+
+      export OTEL_SERVICE_NAME=eopf-cpm-triggering-local
+      export OTEL_TRACES_EXPORTER=otlp
+      export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
+
+    Then enable tracing in the payload::
+
+      general_configuration:
+        triggering__id: example-trigger-run
+        triggering__opentelemetry_enabled: true
+        triggering__opentelemetry_configure_sdk: true
+
+    Run the triggering command normally and open ``http://localhost:16686``.
+    In the Jaeger UI, select the ``eopf-cpm-triggering-local`` service and
+    search for traces. For a no-server smoke test, use
+    ``OTEL_TRACES_EXPORTER=console`` instead of ``otlp``; spans will be printed
+    by the local process.
 
 
 external_modules:

@@ -161,6 +161,11 @@ EOConfiguration().register_requested_parameter(
     True,
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
 )
+EOConfiguration().register_requested_parameter(
+    "triggering__id",
+    "",
+    description="Identifier added to triggering startup logs and telemetry spans",
+)
 
 
 @dataclass
@@ -250,23 +255,50 @@ class EORunner(ABC):
         logger.info(f"CPM Version {__version__}")
 
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
+        workflow_id = EOConfiguration().get("triggering__id", "")
+        if workflow_id:
+            logger.info("Triggering workflow id: %s", workflow_id)
         # Create the temporary folder if needed
         self._create_temporary()
+        workflow = parsers_results.processing_workflow
+        workflow_started = False
+        workflow_error: BaseException | None = None
         try:
+            workflow.emit_workflow_setup(
+                {
+                    "input_ids": list(parsers_results.io_config.input_products.keys()),
+                    "adf_ids": list(parsers_results.io_config.adfs.keys()),
+                    "output_ids": list(parsers_results.io_config.output_products.keys()),
+                    "workflow_id": workflow_id,
+                },
+            )
+            workflow_started = True
             with ExitStack() as context_stack:
                 context_stack.enter_context(build_dask_config_context(parsers_results.dask_config))
                 for context_manager in parsers_results.context_managers:
                     context_stack.enter_context(context_manager)
-                parsers_results.processing_workflow.run_workflow(
+                workflow.run_workflow(
                     parsers_results.io_config,
                     parsers_results.eoqc_config,
+                    emit_lifecycle_callbacks=False,
                 )
 
                 # Wait to let the user check the local dask dashboard
                 if not EOConfiguration().get("triggering__dry_run", False):
                     logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
                     time.sleep(EOConfiguration().triggering__wait_before_exit)
+        except Exception as exc:
+            workflow_error = exc
+            raise
         finally:
+            if workflow_started:
+                teardown_metadata = workflow.last_teardown_metadata
+                teardown_metadata["error_count"] = workflow.error_count + int(workflow_error is not None)
+                if workflow_error is not None:
+                    teardown_metadata["exception"] = workflow_error
+                    teardown_metadata["exception_type"] = type(workflow_error).__name__
+                    teardown_metadata["exception_message"] = str(workflow_error)
+                workflow.emit_workflow_teardown(teardown_metadata)
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 
@@ -452,7 +484,9 @@ class EORunner(ABC):
         from eopf.common.file_utils import make_absolute_path  # pylint: disable=import-outside-toplevel
 
         config = [conf.resolve() for conf in load_section(payload, ConfigFilesSection).config]
-        general_config = load_section(payload, GeneralConfigurationSection).general_configuration
+        general_config = dict(load_section(payload, GeneralConfigurationSection).general_configuration)
+        if payload.get("id") is not None and "triggering__id" not in general_config:
+            general_config["triggering__id"] = payload["id"]
         # register the provided configuration files
         for conf in config:
             EOConfiguration().load_file(conf)

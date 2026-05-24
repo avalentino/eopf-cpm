@@ -57,6 +57,8 @@ If you are discovering triggering, the easiest way to read a payload is:
 - ``workflow`` declares the processing steps and how data moves between them.
 - triggering opens the declared inputs, runs the workflow, then writes
   the declared outputs.
+- ``workflow_callbacks`` can attach Python functions to workflow events
+  such as setup, before/after each unit, unit errors and teardown.
 
 In practice, most users only need three parts at first:
 
@@ -102,6 +104,7 @@ You usually do not need these features at first:
 - advanced Dask context tuning beyond the cluster or client setup
   required by your processor
 - breakpoints
+- workflow callbacks
 - regex-based output routing
 - Kafka or web-based triggers
 

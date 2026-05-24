@@ -31,10 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, List, Optional, Union
 
-from dotenv import load_dotenv
-
 from eopf import EOConfiguration, __version__
-from eopf.common.env_utils import resolve_env_vars
 from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import (
@@ -56,7 +53,6 @@ from eopf.triggering.parsers import (
     ConfigFilesSection,
     ContextManagersSectionRaw,
     DaskConfigSectionRaw,
-    DotEnvSection,
     EOIOSectionRaw,
     ExternalModulesSection,
     GeneralConfigurationSection,
@@ -224,14 +220,12 @@ class EORunner(ABC):
         None
 
         """
-        from eopf.common import file_utils  # pylint: disable=import-outside-toplevel
         from eopf.common.functions_utils import change_working_dir  # pylint: disable=import-outside-toplevel
-        from eopf.common.yaml_codecs import register_yaml_codecs  # pylint: disable=import-outside-toplevel
+        from eopf.triggering.payload_loader import load_triggering_payload_file  # pylint: disable=import-outside-toplevel
 
-        register_yaml_codecs()
         payload_dir = Path(payload_file).resolve().parent
         working_dir = Path(working_dir) if working_dir is not None else payload_dir
-        payload = file_utils.load_yaml_file(payload_file)
+        payload = load_triggering_payload_file(payload_file)
         if working_dir is not None:
             logger.info(f"Changing working directory to : {working_dir}")
         with change_working_dir(working_dir):
@@ -336,13 +330,9 @@ class EORunner(ABC):
         """
 
         payload = normalize_legacy_dask_context_section(payload)
-        # First search for dotenv in payload
-        dotenvs = [resolve_env_vars(dotenv).resolve() for dotenv in load_section(payload, DotEnvSection).dotenv]
+        from eopf.triggering.payload_loader import prepare_triggering_payload  # pylint: disable=import-outside-toplevel
 
-        self._load_dotenvs(dotenvs)
-
-        # resolve all env_vars in the payload
-        payload = resolve_env_vars(payload)
+        payload = prepare_triggering_payload(payload)
         if self.clean:
             # Clear process state so successive runs do not leak configuration or logging into each other.
             EOConfiguration().clear_loaded_configurations()
@@ -480,18 +470,6 @@ class EORunner(ABC):
         if EOConfiguration().get("triggering__load_default_configuration", True):
             EOConfiguration().load_default_file(policy="old")
         return config, general_config, secret_files
-
-    def _load_dotenvs(self, dotenvs: list[Path]) -> None:
-        # register the provided env files
-        for envfile in dotenvs:
-            if not Path(envfile).is_file():
-                raise TriggerInvalidWorkflow(f"{envfile} dotenv file from dotenv  section doesn't exists")
-            logger.info(f"Loading {envfile} into env vars")
-            load_dotenv(
-                str(envfile),
-            )
-        if dotenvs:
-            EOConfiguration().refresh_environ()
 
     @staticmethod
     def activate_breakpoints(io_breakpoint: EOBreakPointParserResult | None) -> None:

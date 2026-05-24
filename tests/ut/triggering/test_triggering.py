@@ -61,6 +61,7 @@ from eopf.triggering.parsers import (
     normalize_legacy_dask_context_section,
     validate_triggering_payload_structure,
 )
+from eopf.triggering.payload_loader import load_triggering_payload_file, prepare_triggering_payload
 from eopf.triggering.runner import ParsersResults
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 from eopf.triggering.workflow_callbacks import (
@@ -539,6 +540,87 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
 def test_validate_triggering_payload_structure_rejects_missing_io():
     with pytest.raises(Exception, match="io"):
         validate_triggering_payload_structure({"workflow": []})
+
+
+@pytest.mark.unit
+def test_load_triggering_payload_file_resolves_section_includes_relative_to_declaring_file(tmp_path):
+    payload_dir = tmp_path / "payload"
+    payload_dir.mkdir()
+    nested_dir = payload_dir / "nested"
+    nested_dir.mkdir()
+    io_file = nested_dir / "io.yaml"
+
+    (payload_dir / "trigger.yaml").write_text(
+        """
+workflow: nested/workflow.yaml
+io: nested/io.yaml
+context_managers: nested/context-managers.yaml
+""",
+        encoding="utf-8",
+    )
+    (nested_dir / "workflow.yaml").write_text(
+        """
+- name: unit
+  module: my.module
+  processing_unit: MyUnit
+""",
+        encoding="utf-8",
+    )
+    io_file.write_text(
+        """
+input_products: []
+output_products: []
+""",
+        encoding="utf-8",
+    )
+    (nested_dir / "context-managers.yaml").write_text("[]\n", encoding="utf-8")
+
+    payload = load_triggering_payload_file(payload_dir / "trigger.yaml")
+
+    assert payload["workflow"][0]["name"] == "unit"
+    assert payload["io"] == {"input_products": [], "output_products": []}
+    assert payload["context_managers"] == []
+
+
+@pytest.mark.unit
+def test_load_triggering_payload_file_rejects_non_mapping_payload(tmp_path):
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text("[]\n", encoding="utf-8")
+
+    with pytest.raises(TriggerInvalidWorkflow, match="must contain a YAML mapping"):
+        load_triggering_payload_file(payload_file)
+
+
+@pytest.mark.unit
+def test_load_triggering_payload_file_resolves_env_vars_in_include_paths(tmp_path, monkeypatch):
+    workflow_file = tmp_path / "workflow.yaml"
+    workflow_file.write_text("[]\n", encoding="utf-8")
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text("workflow: $WORKFLOW_FILE\nio: {input_products: [], output_products: []}\n", encoding="utf-8")
+    monkeypatch.setenv("WORKFLOW_FILE", str(workflow_file))
+
+    payload = load_triggering_payload_file(payload_file)
+
+    assert payload["workflow"] == []
+
+
+@pytest.mark.unit
+def test_prepare_triggering_payload_loads_dotenv_before_resolving_payload(tmp_path, monkeypatch):
+    dotenv_file = tmp_path / ".env"
+    dotenv_file.write_text("TRIGGER_INPUT=input-from-dotenv.zarr\n", encoding="utf-8")
+    monkeypatch.delenv("TRIGGER_INPUT", raising=False)
+
+    payload = {
+        "dotenv": [str(dotenv_file)],
+        "io": {
+            "input_products": [{"id": "input", "path": "$TRIGGER_INPUT"}],
+            "output_products": [],
+        },
+    }
+
+    resolved_payload = prepare_triggering_payload(payload)
+
+    assert resolved_payload["io"]["input_products"][0]["path"] == "input-from-dotenv.zarr"
 
 
 @pytest.mark.unit

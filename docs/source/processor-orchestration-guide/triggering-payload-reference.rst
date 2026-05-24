@@ -220,6 +220,13 @@ following template can be found in the installation folder
     dask_config:
       scheduler: threads
       distributed.worker.local_directory: "~/eopf/output"
+    # > workflow_callbacks : Optional callbacks invoked at workflow execution events
+    workflow_callbacks:
+      - module: my_package.trigger_callbacks
+        function: record_workflow_event
+        active: true
+        parameters:
+          marker: production
     # > logging : Optional custom Python logging configuration file(s) to load.
     # Do not set this when triggering__use_basic_logging or triggering__load_default_logging is true.
     # logging:
@@ -241,6 +248,40 @@ following template can be found in the installation folder
       - "./config" # Optional
     environment: # Optional : set environment variables before starting dask
       DASK_ROOT_CONFIG : "~/.eopf/dask_config"
+
+
+Splitting large payloads
+========================
+
+Large payloads can move selected sections to separate YAML files. For the
+following top-level sections, replace the section content with a file path:
+
+* ``workflow``
+* ``breakpoints``
+* ``io`` or legacy ``I/O``
+* ``context_managers``
+
+Example::
+
+  workflow: workflow.yaml
+  io: io.yaml
+  context_managers: dask-context.yaml
+
+Relative include paths are resolved from the YAML file that declares them,
+not from the process working directory. Include paths may use environment
+variables that are already present in the process environment. Values loaded
+from the payload ``dotenv`` section are applied after the payload sections are
+assembled, then environment variables are resolved across the full payload.
+The included file must contain the content of the section itself. For example,
+``workflow.yaml`` contains the workflow list directly::
+
+  - name: processor_1
+    module: my_processor
+    processing_unit: MyProcessor
+    inputs:
+      l1: INPUT_L1
+    outputs:
+      l2: OUTPUT_L2
 
 
 Rules by section
@@ -459,6 +500,51 @@ dask_config
     when the configuration should be external to the triggering payload.
     This section is ignored when absent and only requires Dask when it is
     present.
+
+workflow_callbacks
+    (``optional``) ordered list of Python callback functions invoked by the
+    workflow runner at execution events. Each item imports
+    ``module.function`` and calls it with a
+    :py:class:`~eopf.triggering.workflow_callbacks.WorkflowCallbackContext`
+    as first argument. Values from ``parameters`` are passed as keyword
+    arguments.
+
+    * **"module"**: Python module containing the callback function
+    * **"function"**: callable name in the module
+    * **"parameters"**: keyword arguments passed after the callback context, default ``{}``
+    * **"active"**: optional boolean to disable an item, default ``true``
+
+    Callback signature example::
+
+      def record_workflow_event(context, marker=None):
+          print(context.event, context.unit.identifier if context.unit else None, marker)
+
+    Payload example::
+
+      workflow_callbacks:
+        - module: my_package.trigger_callbacks
+          function: record_workflow_event
+          parameters:
+            marker: production
+
+    The callback receives all workflow events and should inspect
+    ``context.event`` when it only handles some of them. Current event names
+    are:
+
+    * ``workflow_setup``: before units are executed
+    * ``before_unit``: before each active processing unit is run
+    * ``after_unit``: after a unit has run and its outputs have been handled
+    * ``on_unit_error``: when a unit raises an exception
+    * ``workflow_teardown``: during final cleanup
+
+    ``context.plan`` exposes the prepared workflow plan for read-only
+    inspection. ``context.unit`` is set for unit-level events. ``context.metadata``
+    contains event-specific details such as input/output identifiers, unit
+    index, output names, or exception information.
+
+    Callback exceptions are handled by the triggering error policy. In
+    particular, ``on_unit_error`` callback failures are reported through the
+    same error policy as processing-unit failures.
 
 logging:
     (``optional``) list of custom Python logging configuration files. See :ref:`logging`.

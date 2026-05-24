@@ -33,19 +33,13 @@ import yaml
 from eopf import EOConfiguration, __version__
 from eopf.cli.cli import async_cmd, click_callback
 from eopf.exceptions.errors import ExceptionWithExitCode
+from eopf.triggering.payload_loader import load_triggering_payload_file
 from eopf.triggering.runner import EORunner
 
 
 def _load_yaml_file(file_name: str) -> dict[str, Any]:
-    """Load a YAML file and recursively resolve selected nested YAML references."""
-    with open(file_name, encoding="utf-8") as f:
-        data = yaml.safe_load(f)
-
-    for key in ["workflow", "breakpoints", "I/O", "context_managers"]:
-        if isinstance(data.get(key), str):
-            data[key] = _load_yaml_file(data[key])
-
-    return data
+    """Load a triggering YAML file and recursively resolve supported section includes."""
+    return load_triggering_payload_file(file_name)
 
 
 load_yaml_file = click_callback(_load_yaml_file)

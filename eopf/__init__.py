@@ -17,6 +17,8 @@
 from __future__ import annotations
 
 from eopf.config import EOConfiguration
+import eopf.product.dataarray_cpm_accessor as _dataarray_cpm_accessor  # noqa: F401
+import eopf.product.datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F401
 from eopf.store.reader_dispatcher import open_datatree
 from eopf.store.writer_dispatcher import write_datatree
 

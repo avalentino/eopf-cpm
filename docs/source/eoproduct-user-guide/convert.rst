@@ -45,6 +45,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     from eopf.store.convert import convert
 
     EOConfiguration().load_default_file()
+    EOConfiguration()["store__convert__use_multithreading"] = False
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -82,6 +83,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     from eopf.common.file_utils import AnyPath
 
     EOConfiguration().load_default_file()
+    EOConfiguration()["store__convert__use_multithreading"] = False
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -158,6 +160,8 @@ If both source / target interact with S3 bucket, both parameters must be filled 
 
 .. jupyter-execute::
 
+   from eopf.config import EOConfiguration
+
    # EDIT WITH YOUR PATHS
    path_to_safe = "s3://dpr-cpm-input/cpm/unit_test_data/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr')
@@ -171,6 +175,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    # Add this parameter if you want to overwrite the output of the conversion if it already exists
    target_store_config = dict(mode="w")
    source_store_config = {"storage_options" :S3_CONFIG}
+   EOConfiguration()["store__convert__use_multithreading"] = False
 
    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
    result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config,source_store_kwargs=source_store_config)
@@ -186,8 +191,11 @@ Aside from connection credentials, you can define custom parameters for stores t
 
 .. jupyter-execute::
 
+    from eopf.config import EOConfiguration
+
     path_to_safe  = os.path.join(os.getcwd(), 'docs', 'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+    EOConfiguration()["store__convert__use_multithreading"] = False
 
     # ADD YOUR CUSTOM CONFIGURATION
     from eopf.common.type_utils import get_blosc_codec

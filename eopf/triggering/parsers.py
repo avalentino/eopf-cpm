@@ -48,8 +48,9 @@ from eopf.triggering.interfaces import (
 )
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
+    from eopf.triggering.workflow import EOProcessorWorkFlow
     from eopf.triggering.workflow_callbacks import WorkflowCallback
+    from eopf.triggering.workflow_plan import WorkFlowUnitDescription
 
 T = TypeVar("T")
 
@@ -608,7 +609,7 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
     TriggerInvalidWorkflow
         If required inputs or ADFs are missing.
     """
-    from eopf.triggering.workflow import WorkFlowUnitDescription  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.workflow_plan import WorkFlowUnitDescription  # pylint: disable=import-outside-toplevel
 
     active = _evaluate_workflow_active(raw.active)
     if not active:
@@ -766,7 +767,9 @@ def build_workflow(
         Built workflow object.
     """
     from eopf.triggering.workflow import EOProcessorWorkFlow  # pylint: disable=import-outside-toplevel
-    from eopf.triggering.workflow_callbacks import build_default_workflow_callbacks  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.workflow_callbacks import (
+        build_default_workflow_callbacks,  # pylint: disable=import-outside-toplevel
+    )
 
     units = [build_workflow_unit(raw) for raw in raw_units]
     return EOProcessorWorkFlow(

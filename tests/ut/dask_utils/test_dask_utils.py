@@ -30,31 +30,24 @@ from eopf.dask_utils.dask_context_manager import DaskContext
 from eopf.dask_utils.dask_helpers import (
     ImmediateFuture,
     cancel_futures,
+    clear_computation_interrupt,
     compute,
+    computation_interrupted,
     get_distributed_client,
+    get_computation_interrupt_event,
     is_distributed,
     is_worker_reachable,
     scatter,
+    signal_computation_interrupt,
     wait_and_get_results,
 )
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
 
 
-@pytest.fixture(scope="function")
-def distributed_context():
-    with DaskContext(
-        cluster_type=ClusterType.LOCAL,
-        cluster_config={
-            "n_workers": 1,
-            "threads_per_worker": 1,
-        },
-    ) as ctx:
-        yield ctx
-
-
 @pytest.mark.unit
-def test_get_distributed_client():
+def test_distributed_client_detection():
     assert get_distributed_client() is None
+    assert not is_distributed()
 
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
@@ -64,8 +57,10 @@ def test_get_distributed_client():
         },
     ) as ctx:  # noqa
         assert get_distributed_client() is not None
+        assert is_distributed()
 
     assert get_distributed_client() is None
+    assert not is_distributed()
 
 
 @pytest.mark.unit
@@ -77,19 +72,21 @@ def test_get_distributed_client_ignores_stale_client_without_scheduler():
 
 
 @pytest.mark.unit
-def test_is_distributed():
-    assert not is_distributed()
+def test_computation_interrupt_event_helpers(dask_context_threads):
+    event = get_computation_interrupt_event()
 
-    with DaskContext(
-        cluster_type=ClusterType.LOCAL,
-        cluster_config={
-            "n_workers": 1,
-            "threads_per_worker": 1,
-        },
-    ) as ctx:  # noqa
-        assert is_distributed()
+    assert event is not None
+    assert clear_computation_interrupt()
+    assert not computation_interrupted()
+    assert not computation_interrupted(event)
+    assert signal_computation_interrupt()
+    assert computation_interrupted()
+    assert computation_interrupted(event)
+    assert clear_computation_interrupt()
+    assert not computation_interrupted()
 
-    assert not is_distributed()
+    with mock.patch("eopf.dask_utils.dask_helpers.get_distributed_client", return_value=None):
+        assert not computation_interrupted()
 
 
 @pytest.mark.unit
@@ -217,7 +214,7 @@ def test_worker_reachable_without_client(
 
 
 @pytest.mark.unit
-def test_compute_with_client_returns_real_futures(distributed_context):
+def test_compute_with_client_returns_real_futures(dask_context_threads):
     x = da.arange(10).sum()
     futures = compute(x)
 
@@ -231,9 +228,9 @@ def test_compute_with_client_returns_real_futures(distributed_context):
 
 
 @pytest.mark.unit
-def test_wait_and_get_results_mixed_futurelike_and_future_keeps_order(distributed_context):
+def test_wait_and_get_results_mixed_futurelike_and_future_keeps_order(dask_context_threads):
     f1 = ImmediateFuture("local")
-    f2 = distributed_context.client.submit(lambda: "remote")
+    f2 = dask_context_threads.client.submit(lambda: "remote")
     f3 = ImmediateFuture("local2")
 
     res = wait_and_get_results([f1, f2, f3])
@@ -241,22 +238,22 @@ def test_wait_and_get_results_mixed_futurelike_and_future_keeps_order(distribute
 
 
 @pytest.mark.unit
-def test_wait_and_get_results_raises_on_future_error(distributed_context):
-    ok = distributed_context.client.submit(lambda: 123)
-    boom = distributed_context.client.submit(lambda: 1 / 0)
+def test_wait_and_get_results_raises_on_future_error(dask_context_threads):
+    ok = dask_context_threads.client.submit(lambda: 123)
+    boom = dask_context_threads.client.submit(lambda: 1 / 0)
 
     with pytest.raises(DaskComputingError):
         wait_and_get_results([ok, boom], cancel_at_first_error=True)
 
 
 @pytest.mark.unit
-def test_cancel_futures_with_client(distributed_context):
+def test_cancel_futures_with_client(dask_context_threads):
     # Create a "long" task so it can be cancelled deterministically
     def sleepy():
         time.sleep(5)
         return 1
 
-    fut = distributed_context.client.submit(sleepy)
+    fut = dask_context_threads.client.submit(sleepy)
     cancel_futures([fut], force=True)
 
     # Depending on timing, it may end as "cancelled" or sometimes "error"/"finished" if too fast,
@@ -265,7 +262,7 @@ def test_cancel_futures_with_client(distributed_context):
 
 
 @pytest.mark.unit
-def test_scatter_with_client_returns_future(distributed_context):
+def test_scatter_with_client_returns_future(dask_context_threads):
     arr = da.ones((4, 4), chunks=(2, 2))
     out = scatter(arr)
 

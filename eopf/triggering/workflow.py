@@ -30,6 +30,7 @@ from eopf.computing import EOProcessingUnit
 from eopf.computing.types import MappingAuxiliary, MappingDataType
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
 from eopf.computing.validation_model import EOProcessingModel
+from eopf.dask_utils import clear_computation_interrupt, signal_computation_interrupt
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
@@ -730,6 +731,8 @@ class EOProcessorWorkFlow:
             initial_products=inputs,
         )
 
+        interrupted = False
+        clear_computation_interrupt()
         try:
             self._run_callbacks(
                 WORKFLOW_EVENT_SETUP,
@@ -817,33 +820,63 @@ class EOProcessorWorkFlow:
                         continue
                     logger.exception(f"{unit_description.processing_unit.identifier} has raised an exception")
                     self._error_policy_handler.handle(e)
+        except KeyboardInterrupt:
+            interrupted = True
+            self._handle_keyboard_interrupt()
+            raise
         finally:
-            try:
-                self._run_callbacks(
-                    WORKFLOW_EVENT_TEARDOWN,
-                    metadata={
-                        "error_count": len(self._error_policy_handler.errors),
-                        "available_product_ids": list(output_manager.available_products.keys()),
-                        "available_store_instance_ids": list(output_manager.available_store_instances.keys()),
-                        "store_instance_ids": list(output_manager.store_instances.keys()),
-                    },
-                )
-            except Exception as e:
-                logger.exception("Workflow teardown callback has raised an exception")
-                self._error_policy_handler.handle(e)
-            # Product references can be released before waiting on outstanding write jobs.
-            output_manager.clear_runtime_state()
-            try:
-                progress_logger.flushing_outputs()
-                # Cancel delayed writes when the error policy collected failures; otherwise flush them.
-                output_manager.close_store_instances(
-                    cancel_flush=len(self._error_policy_handler.errors) != 0,
-                )
-                if len(self._error_policy_handler.errors) == 0:
-                    progress_logger.complete()
-            except Exception as e:
-                self._error_policy_handler.handle(e)
-            self._error_policy_handler.finalize()
+            self._finalize_run(output_manager, progress_logger, interrupted=interrupted)
+
+    def _handle_keyboard_interrupt(self) -> None:
+        interrupt_signalled = signal_computation_interrupt()
+        logger.warning("Workflow interrupted; signalling distributed tasks and cancelling pending output jobs")
+        if not interrupt_signalled:
+            return
+
+        grace_period_value = EOConfiguration().get("triggering__interrupt_grace_period", 2.0)
+        grace_period = 2.0 if grace_period_value is None else float(grace_period_value)
+        if grace_period <= 0:
+            return
+
+        logger.info(
+            "Waiting %.2fs for distributed tasks to observe the interruption event",
+            grace_period,
+        )
+        time.sleep(grace_period)
+
+    def _finalize_run(
+        self,
+        output_manager: WorkflowOutputManager,
+        progress_logger: WorkflowProgressLogger,
+        *,
+        interrupted: bool,
+    ) -> None:
+        try:
+            self._run_callbacks(
+                WORKFLOW_EVENT_TEARDOWN,
+                metadata={
+                    "error_count": len(self._error_policy_handler.errors),
+                    "available_product_ids": list(output_manager.available_products.keys()),
+                    "available_store_instance_ids": list(output_manager.available_store_instances.keys()),
+                    "store_instance_ids": list(output_manager.store_instances.keys()),
+                },
+            )
+        except Exception as e:
+            logger.exception("Workflow teardown callback has raised an exception")
+            self._error_policy_handler.handle(e)
+        # Product references can be released before waiting on outstanding write jobs.
+        output_manager.clear_runtime_state()
+        try:
+            progress_logger.flushing_outputs()
+            # Cancel delayed writes on errors or user interruption; otherwise flush them.
+            output_manager.close_store_instances(
+                cancel_flush=interrupted or len(self._error_policy_handler.errors) != 0,
+            )
+            if not interrupted and len(self._error_policy_handler.errors) == 0:
+                progress_logger.complete()
+        except Exception as e:
+            self._error_policy_handler.handle(e)
+        self._error_policy_handler.finalize()
 
     def _run_callbacks(
         self,

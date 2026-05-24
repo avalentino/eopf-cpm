@@ -81,6 +81,7 @@ from eopf.product.utils.dtree_transformers_utils import (
 )
 from eopf.product.versioning import get_version_info
 from eopf.store.abstract import EOReader
+from eopf.store.constants import SAFE_EXTENSIONS
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.safe_reader_helpers import (
@@ -473,7 +474,7 @@ class EODataTreeSafeReader(EOReader):
         """
         if not isinstance(filename_or_obj, (str, Path)):
             raise ValueError("Only str and Path supported")
-        if Path(filename_or_obj).name.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
+        if Path(filename_or_obj).name.endswith(SAFE_EXTENSIONS):
             return True
 
         # special case for Sentinel 2 L0

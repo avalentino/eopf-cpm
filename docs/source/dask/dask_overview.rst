@@ -58,8 +58,8 @@ layer:
 - :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` creates
   and closes the cluster and client in a context manager
 - CPM-specific options are handled on top of the upstream Dask APIs
-- the same configuration structure can be reused from EOConfiguration or
-  from the triggering payload ``dask_context`` section
+- the same configuration values can be reused from EOConfiguration or
+  from a triggering payload ``context_managers`` item using ``DaskContext``
 
 In practice there are three kinds of parameters:
 

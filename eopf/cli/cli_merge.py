@@ -24,6 +24,7 @@ from zarr.errors import ContainsGroupError
 
 import eopf.computing.merge
 from eopf import __version__
+from eopf.cli.configuration import load_default_cli_configuration
 
 
 @click.command(
@@ -61,6 +62,8 @@ def merge_cli(
     overwrite: bool,
 ) -> int:
     """Merge multiple products into a single output product."""
+    load_default_cli_configuration()
+
     logger = logging.getLogger("eopf.cli.merge")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Merging products in {products_path} to {output_product}")

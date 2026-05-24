@@ -94,11 +94,17 @@
             }
         ]
     },
-    "dask_context": {
-        "cluster_type": "local",
-        "cluster_config": {},
-        "client_config": {}
-    },
+    "context_managers": [
+        {
+            "module": "eopf.dask_utils.dask_context_manager",
+            "context_manager": "DaskContext",
+            "parameters": {
+                "cluster_type": "local",
+                "cluster_config": {},
+                "client_config": {}
+            }
+        }
+    ],
     "logging": [
         "/home/beon/git/eopf-cpm/eopf/logging/conf/default.json"
     ],

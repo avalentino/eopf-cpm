@@ -153,7 +153,7 @@ def remote_dask_cluster_decorator(config: dict[Any, Any]) -> Any:
     ...    "cluster_config": {
     ...        "address": "http://xxx.xxx.xxx.xxx/services/dask-gateway",
     ...        "auth": {
-    ...            "auth": "jupyterhub",
+    ...            "type": "jupyterhub",
     ...            "api_token": "xxxxxxxxxxxxxx"
     ...        },
     ...        "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:feat-create-docker-image",

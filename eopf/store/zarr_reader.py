@@ -30,6 +30,7 @@ from eopf.common.file_utils import storage_options_to_obstore_config
 from eopf.common.type_utils import zarr_v3
 from eopf.common.xarray_utils import get_xarray_zarr_read_kwargs
 from eopf.store.abstract import EOReader
+from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.reader_registry import EOReaderRegistry
 
 
@@ -39,7 +40,7 @@ class EODataTreeZarrReader(EOReader):
     Custom zarr reader
     """
 
-    EXTENSIONS = (".zarr", ".zarr.zip")
+    EXTENSIONS = ZARR_EXTENSIONS
 
     def open_datatree(
         self,
@@ -51,6 +52,7 @@ class EODataTreeZarrReader(EOReader):
     ) -> DataTree:
         logger = logging.getLogger("eopf.store.zarr_reader")
 
+        logger.info(f"Opening {filename_or_obj}")
         used_read_kwargs: dict[str, Any] = get_xarray_zarr_read_kwargs(
             filename_or_obj=filename_or_obj,
             **kwargs,

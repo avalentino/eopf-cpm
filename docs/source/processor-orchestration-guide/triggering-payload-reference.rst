@@ -41,6 +41,8 @@ following template can be found in the installation folder
       triggering__temporary_shared: true
       # Validate the outputs of the processing units
       triggering__validate_run: true
+      # Validate and log the workflow plan without opening products, running units, or writing outputs
+      triggering__dry_run: false
       # Validation mode on product if validate_run is True, can be METADATA/STRUCTURE/NONE
       # METADATA enforces the ProductConvention, including STAC and CPM metadata rules
       triggering__validate_mode: METADATA
@@ -90,6 +92,8 @@ following template can be found in the installation folder
       active : true # Optional
       # Validate or not the outputs when triggering__validate_run is activated
       validate : false
+      # Allow this unit to fail without failing the workflow, only for units whose outputs are not consumed downstream
+      allowed_to_fail: false # Optional
       # python module to import from
       module: eopf.computing.utils
       # python class to import from the module
@@ -184,35 +188,45 @@ following template can be found in the installation folder
         engine: cpm_zarr
         writer_params:
             mode: "w"
-    # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
-    dask_context: # Optional
-      # Cluster type: local, gateway or address
-      cluster_type: local
-      # All these parameters are directly given to the dask cluster constructor for example LocalCluster
-      cluster_config:
-        n_workers : 6
-        threads_per_worker : 1
-      # All these parameters are directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
-      client_config:
-        # For cluster_type: address
-        address: tcp://scheduler-host:8786
-      # Optional: Activate the dask performance report file writing in this file
-      performance_report_file: report.html
-      # Optional: Export sampled distributed memory usage to this CSV file.
-      # If measures is set, one file per measure will be written from this base name.
-      memory_sampler_file: memory.csv
-      # Optional: Config forwarded to distributed.diagnostics.MemorySampler.sample
-      memory_sampler_config:
-        interval: 0.5
-        measures: [process, managed, unmanaged]
-      # Optional: Forward distributed worker logs from this logger name
-      forward_worker_logger: distributed.worker
-      # Optional: Logging level used when forwarding distributed worker logs
-      forward_worker_logger_level: 20
+    # > context_managers : Optional context managers entered around the processing run
+    context_managers:
+      - module: eopf.dask_utils.dask_context_manager
+        context_manager: DaskContext
+        parameters:
+          # Cluster type: local, gateway or address
+          cluster_type: local
+          # All these parameters are directly given to the dask cluster constructor for example LocalCluster
+          cluster_config:
+            n_workers : 6
+            threads_per_worker : 1
+          # All these parameters are directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
+          client_config:
+            # For cluster_type: address
+            address: tcp://scheduler-host:8786
+          # Optional: Activate the dask performance report file writing in this file
+          performance_report_file: report.html
+          # Optional: Export sampled distributed memory usage to this CSV file.
+          # If measures is set, one file per measure will be written from this base name.
+          memory_sampler_file: memory.csv
+          # Optional: Config forwarded to distributed.diagnostics.MemorySampler.sample
+          memory_sampler_config:
+            interval: 0.5
+            measures: [process, managed, unmanaged]
+          # Optional: Forward distributed worker logs from this logger name
+          forward_worker_logger: distributed.worker
+          # Optional: Logging level used when forwarding distributed worker logs
+          forward_worker_logger_level: 20
     # > dask_config : Optional Dask configuration applied before the processing run
     dask_config:
       scheduler: threads
       distributed.worker.local_directory: "~/eopf/output"
+    # > workflow_callbacks : Optional callbacks invoked at workflow execution events
+    workflow_callbacks:
+      - module: my_package.trigger_callbacks
+        function: record_workflow_event
+        active: true
+        parameters:
+          marker: production
     # > logging : Optional custom Python logging configuration file(s) to load.
     # Do not set this when triggering__use_basic_logging or triggering__load_default_logging is true.
     # logging:
@@ -234,6 +248,40 @@ following template can be found in the installation folder
       - "./config" # Optional
     environment: # Optional : set environment variables before starting dask
       DASK_ROOT_CONFIG : "~/.eopf/dask_config"
+
+
+Splitting large payloads
+========================
+
+Large payloads can move selected sections to separate YAML files. For the
+following top-level sections, replace the section content with a file path:
+
+* ``workflow``
+* ``breakpoints``
+* ``io`` or legacy ``I/O``
+* ``context_managers``
+
+Example::
+
+  workflow: workflow.yaml
+  io: io.yaml
+  context_managers: dask-context.yaml
+
+Relative include paths are resolved from the YAML file that declares them,
+not from the process working directory. Include paths may use environment
+variables that are already present in the process environment. Values loaded
+from the payload ``dotenv`` section are applied after the payload sections are
+assembled, then environment variables are resolved across the full payload.
+The included file must contain the content of the section itself. For example,
+``workflow.yaml`` contains the workflow list directly::
+
+  - name: processor_1
+    module: my_processor
+    processing_unit: MyProcessor
+    inputs:
+      l1: INPUT_L1
+    outputs:
+      l2: OUTPUT_L2
 
 
 Rules by section
@@ -289,6 +337,7 @@ general_configuration:
 
     * **"triggering__use_basic_logging"** : setup a basic logging configuration with ``logging.basicConfig``. Use this only when the payload does not provide logging configuration files and does not set ``triggering__load_default_logging``.
     * **"triggering__validate_run"** : activate the validation around the run method, default to False
+    * **"triggering__dry_run"** : validate the workflow plan and declared I/O, then log what would run without opening input products, running processing units, applying EOQC, writing outputs, or waiting before exit. Default false.
     * **"triggering__validate_mode"** : mode of validation in case the validate run is activated. Default STRUCTURE. see :ref:`product_validation`
     * **"triggering__use_default_filename"** : use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_configuration"** : load the default EOConfiguration file before payload configuration files, default to true. Set it to false to only use configuration files and values provided by the triggering payload.
@@ -298,6 +347,7 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
+    * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
@@ -333,8 +383,9 @@ workflow:
         * Then check **"inputs"** and **"outputs"** to understand the data flow.
         * Read **"parameters"** last, once the wiring is already clear.
 
-        * **"active"**: (optional) Allows to deactivate this step for testing other execution path
+        * **"active"**: (optional) Allows to deactivate this step for testing other execution path. Can be a boolean or a safe boolean expression after environment variable resolution, such as ``"'${MODE}' == 'L1B'"``.
         * **"validate"**: (optional) Allows to deactivate the validation of this unit outputs
+        * **"allowed_to_fail"**: (optional) Allows this unit to fail without failing the workflow. This is intended for optional units such as non-critical QC/reporting steps. Downstream active units cannot use outputs produced by an ``allowed_to_fail`` unit as mandatory inputs. Optional downstream inputs are accepted with a warning.
         * **"step"**: (information) Step number information, not used during processing
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
@@ -387,32 +438,113 @@ io:
         - **"adf_params"** : parameters of the adf, see the ".*_params" section
 
 
-dask_context
-    (``optional``) configuration for :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext`
+context_managers
+    (``optional``) ordered list of Python context managers entered around the processing run.
+    Each item imports ``module.context_manager``, calls it with ``parameters`` as keyword arguments,
+    and enters the returned context manager.
 
-    See :ref:`dask_context_setup` for the full standalone Dask context guide and
-    the meaning of the CPM-specific fields. This page only documents how
-    that configuration is embedded in a triggering payload.
-    ``dask_context`` requires the optional ``parallel`` dependencies
-    because it creates or connects to a ``dask.distributed`` client.
+    * **"module"**: Python module containing the context manager class or factory
+    * **"context_manager"**: class or callable name in the module
+    * **"parameters"**: keyword arguments passed to the class or callable, default ``{}``
+    * **"active"**: optional boolean to disable an item, default ``true``
 
-    * **"cluster_type"**: type of dask cluster that should be used.
-      Supported values are ``local``, ``gateway`` and ``address``.
-    * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
-    * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
-    * **"performance_report_file"**: Dask performance report file to write to for example 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
-    * **"memory_sampler_file"**: CSV file written by CPM with sampled distributed memory usage
-    * **"memory_sampler_config"**: parameters forwarded to ``distributed.diagnostics.memory_sampler.MemorySampler.sample(...)``. Common keys are ``interval``, ``measure`` and ``measures``.
-    * **"forward_worker_logger"**: logger name forwarded with ``Client.forward_logging(...)`` after the client starts
-    * **"forward_worker_logger_level"**: logging level passed to ``Client.forward_logging(...)``
+    To use CPM's Dask context, set ``module`` to ``eopf.dask_utils.dask_context_manager``,
+    ``context_manager`` to ``DaskContext``, and put the usual Dask context fields under
+    ``parameters``. This requires the optional ``parallel`` dependencies. The
+    legacy top-level ``dask_context`` section is still accepted with a
+    deprecation warning. See :doc:`../v3/triggering_migration` for the
+    migration from the deprecated top-level ``dask_context`` section.
+
+    Gateway example relying on Dask Gateway environment discovery::
+
+      context_managers:
+        - module: eopf.dask_utils.dask_context_manager
+          context_manager: DaskContext
+          parameters:
+            cluster_type: gateway
+            cluster_config:
+              n_workers: 4
+            client_config: {}
+
+    In many managed Dask Gateway/JupyterHub deployments, the gateway URL and
+    authentication are discovered automatically by Dask Gateway from the
+    runtime environment. Environment variables commonly used by these
+    platforms include ``DASK_GATEWAY__ADDRESS``, ``JUPYTERHUB_API_TOKEN`` and
+    ``JUPYTER_TOKEN``. You do not need to repeat them in the triggering
+    payload when Dask Gateway can already discover them.
+
+    Explicit gateway address/authentication can still be provided when the
+    runtime environment does not provide them, or when you need to override
+    them::
+
+      context_managers:
+        - module: eopf.dask_utils.dask_context_manager
+          context_manager: DaskContext
+          parameters:
+            cluster_type: gateway
+            cluster_config:
+              address: $DASK_GATEWAY__ADDRESS
+              auth:
+                type: jupyterhub
+                api_token: $JUPYTERHUB_API_TOKEN
+              n_workers: 4
+            client_config: {}
+
+    ``cluster_config.auth.type`` is passed to Dask Gateway authentication. The
+    remaining ``auth`` keys are forwarded as authentication keyword arguments.
 
 dask_config
     (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.
-    This section is entered before ``dask_context``, so distributed cluster/client creation sees these values.
+    This section is entered before ``context_managers``, so distributed cluster/client creation sees these values.
     You can also use the standard Dask mechanisms, such as ``dask.yaml`` or ``DASK_*`` environment variables,
     when the configuration should be external to the triggering payload.
     This section is ignored when absent and only requires Dask when it is
     present.
+
+workflow_callbacks
+    (``optional``) ordered list of Python callback functions invoked by the
+    workflow runner at execution events. Each item imports
+    ``module.function`` and calls it with a
+    :py:class:`~eopf.triggering.workflow_callbacks.WorkflowCallbackContext`
+    as first argument. Values from ``parameters`` are passed as keyword
+    arguments.
+
+    * **"module"**: Python module containing the callback function
+    * **"function"**: callable name in the module
+    * **"parameters"**: keyword arguments passed after the callback context, default ``{}``
+    * **"active"**: optional boolean to disable an item, default ``true``
+
+    Callback signature example::
+
+      def record_workflow_event(context, marker=None):
+          print(context.event, context.unit.identifier if context.unit else None, marker)
+
+    Payload example::
+
+      workflow_callbacks:
+        - module: my_package.trigger_callbacks
+          function: record_workflow_event
+          parameters:
+            marker: production
+
+    The callback receives all workflow events and should inspect
+    ``context.event`` when it only handles some of them. Current event names
+    are:
+
+    * ``workflow_setup``: before units are executed
+    * ``before_unit``: before each active processing unit is run
+    * ``after_unit``: after a unit has run and its outputs have been handled
+    * ``on_unit_error``: when a unit raises an exception
+    * ``workflow_teardown``: during final cleanup
+
+    ``context.plan`` exposes the prepared workflow plan for read-only
+    inspection. ``context.unit`` is set for unit-level events. ``context.metadata``
+    contains event-specific details such as input/output identifiers, unit
+    index, output names, or exception information.
+
+    Callback exceptions are handled by the triggering error policy. In
+    particular, ``on_unit_error`` callback failures are reported through the
+    same error policy as processing-unit failures.
 
 logging:
     (``optional``) list of custom Python logging configuration files. See :ref:`logging`.

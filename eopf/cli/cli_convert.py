@@ -25,6 +25,7 @@ import logging
 import click
 
 from eopf import EOConfiguration, __version__
+from eopf.cli.configuration import load_default_cli_configuration
 from eopf.store.convert import NamingStrategy, convert
 
 
@@ -67,6 +68,8 @@ def convert_cli(
     naming_strategy: str | None,
 ) -> int:
     """Convert a product to another format."""
+    load_default_cli_configuration()
+
     logger = logging.getLogger("eopf.cli.convert")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Converting product {source_path} to {target_path}")

@@ -22,13 +22,23 @@ from eopf.computing.abstract import (
     EOProcessingStep,
     EOProcessingUnit,
 )
-from eopf.computing.types import ADF, AuxiliaryDataFile, DataType, MappingAuxiliary, MappingDataType
+from eopf.computing.types import (
+    ADF,
+    AuxiliaryDataFile,
+    DataType,
+    DataTypeValue,
+    MappingAuxiliary,
+    MappingDataType,
+    MutableMappingDataType,
+)
 
 __all__ = [
     "EOProcessingStep",
     "EOProcessingUnit",
     "MappingDataType",
+    "MutableMappingDataType",
     "DataType",
+    "DataTypeValue",
     "AuxiliaryDataFile",
     "MappingAuxiliary",
     "ADF",

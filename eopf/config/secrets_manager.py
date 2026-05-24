@@ -23,7 +23,7 @@ Secret manager
 import logging
 from typing import Any, Optional, Protocol, runtime_checkable
 
-from eopf.common.types import Singleton
+from eopf.common.singleton import Singleton
 from eopf.exceptions.errors import InvalidConfigurationError
 
 logger = logging.getLogger(__name__)

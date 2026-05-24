@@ -33,19 +33,13 @@ import yaml
 from eopf import EOConfiguration, __version__
 from eopf.cli.cli import async_cmd, click_callback
 from eopf.exceptions.errors import ExceptionWithExitCode
+from eopf.triggering.payload_loader import load_triggering_payload_file
 from eopf.triggering.runner import EORunner
 
 
 def _load_yaml_file(file_name: str) -> dict[str, Any]:
-    """Load a YAML file and recursively resolve selected nested YAML references."""
-    with open(file_name, encoding="utf-8") as f:
-        data = yaml.safe_load(f)
-
-    for key in ["workflow", "breakpoints", "I/O", "dask_context"]:
-        if isinstance(data.get(key), str):
-            data[key] = _load_yaml_file(data[key])
-
-    return data
+    """Load a triggering YAML file and recursively resolve supported section includes."""
+    return load_triggering_payload_file(file_name)
 
 
 load_yaml_file = click_callback(_load_yaml_file)
@@ -147,8 +141,8 @@ def tasktable_command(
     help=(
         "Run the payload on the current machine from the given YAML data.\n\n"
         "This command only selects where triggering itself is executed.\n"
-        "It does not force local Dask resources: the payload dask_context still decides\n"
-        "whether the run uses local, gateway, or address-based Dask execution.\n\n"
+        "It does not force local Dask resources: payload context_managers decide\n"
+        "whether a Dask context or any other runtime context is entered.\n\n"
         "If working dir is not provided, it is set to YAML_DATA_FILE.parent.\n"
         "Relative paths in the YAML file are resolved from that working directory."
     ),

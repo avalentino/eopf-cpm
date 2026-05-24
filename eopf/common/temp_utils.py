@@ -32,7 +32,7 @@ from typing import Any, Optional
 
 from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath, format_s3_cloud_config
-from eopf.common.types import Singleton
+from eopf.common.singleton import Singleton
 from eopf.config.secrets_manager import SecretsManager
 
 logger = logging.getLogger(__name__)

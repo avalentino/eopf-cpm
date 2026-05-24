@@ -25,6 +25,7 @@ import click
 from xarray import DataTree
 
 from eopf import __version__, open_datatree, write_datatree
+from eopf.cli.configuration import load_default_cli_configuration
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
 
@@ -70,6 +71,8 @@ def qualitycontrol_check(
     add_config_folder: str | None,
 ) -> None:
     """Apply quality control checks on a product."""
+    load_default_cli_configuration()
+
     logger = logging.getLogger()
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Checking product {product_path}")

@@ -17,7 +17,36 @@ with the most widespread processing orchestration systems
 (Spring Cloud Data Flow, Apache Airflow, Zeebee, Apache Beam ...).
 """
 
-from eopf.triggering.runner import EORunner
-from eopf.triggering.parsers import TriggeringPayloadStructure, validate_triggering_payload_structure
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from eopf.triggering.parsers import TriggeringPayloadStructure, validate_triggering_payload_structure
+    from eopf.triggering.runner import EORunner
 
 __all__ = ["EORunner", "TriggeringPayloadStructure", "validate_triggering_payload_structure"]
+
+
+# PEP 562 lazy exports keep triggering imports compatible while deferring runner/parser imports.
+def __getattr__(name: str) -> Any:
+    if name == "EORunner":
+        from eopf.triggering.runner import EORunner  # pylint: disable=import-outside-toplevel
+
+        globals()[name] = EORunner
+        return EORunner
+    if name == "TriggeringPayloadStructure":
+        from eopf.triggering.parsers import TriggeringPayloadStructure  # pylint: disable=import-outside-toplevel
+
+        globals()[name] = TriggeringPayloadStructure
+        return TriggeringPayloadStructure
+    if name == "validate_triggering_payload_structure":
+        from eopf.triggering.parsers import validate_triggering_payload_structure  # pylint: disable=import-outside-toplevel
+
+        globals()[name] = validate_triggering_payload_structure
+        return validate_triggering_payload_structure
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted([*globals(), *__all__])

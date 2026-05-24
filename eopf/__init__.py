@@ -14,12 +14,16 @@
 # limitations under the License.
 """Earth Observation Platform Core Python Modules"""
 
-__version__ = "3.0.0beta4"
+from __future__ import annotations
 
-from eopf.common import OpeningMode
 from eopf.config import EOConfiguration
+import eopf.product.dataarray_cpm_accessor as _dataarray_cpm_accessor  # noqa: F401
+import eopf.product.datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F401
 from eopf.store.reader_dispatcher import open_datatree
 from eopf.store.writer_dispatcher import write_datatree
+
+__version__ = "3.0.0rc4"
+
 
 # More features to be imported and listed here
 __all__ = [
@@ -27,5 +31,4 @@ __all__ = [
     "open_datatree",
     "write_datatree",
     "EOConfiguration",
-    "OpeningMode",
 ]

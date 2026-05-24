@@ -24,21 +24,18 @@ from __future__ import annotations
 
 import importlib
 import logging
+import warnings
 from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
-from eopf.common.functions_utils import AllowedMultiplicity
-from eopf.common.type_utils import require_dask, require_distributed
+from eopf.common.functions_utils import AllowedMultiplicity, safe_eval
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
-from eopf.store.reader_dispatcher import assert_reader_available
-from eopf.store.writer_registry import EOWriterRegistry
-from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOBreakPointParserResult,
@@ -49,10 +46,10 @@ from eopf.triggering.interfaces import (
     EOQCTriggeringConf,
     PathType,
 )
-from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 
 if TYPE_CHECKING:
-    from eopf.dask_utils.dask_context_manager import DaskContext
+    from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
+    from eopf.triggering.workflow_callbacks import WorkflowCallback
 
 T = TypeVar("T")
 
@@ -108,6 +105,45 @@ def load_section(data: dict[str, Any], section: type[T]) -> T:
         raise TriggeringConfigurationError(f"Error on payload {e}") from e
 
 
+def normalize_legacy_dask_context_section(payload: dict[str, Any]) -> dict[str, Any]:
+    """Convert the deprecated top-level dask_context section to a context manager."""
+    if "dask_context" not in payload:
+        return payload
+
+    warnings.warn(
+        "The top-level dask_context payload section is deprecated. "
+        "Define eopf.dask_utils.dask_context_manager.DaskContext in context_managers instead.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+
+    dask_context = payload["dask_context"]
+    if not isinstance(dask_context, dict):
+        raise TriggeringConfigurationError("The top-level dask_context payload section must be a mapping.")
+
+    context_managers = list(payload.get("context_managers", []))
+    has_explicit_dask_context = any(
+        isinstance(context_manager, dict)
+        and context_manager.get("module") == "eopf.dask_utils.dask_context_manager"
+        and context_manager.get("context_manager") == "DaskContext"
+        for context_manager in context_managers
+    )
+    if not has_explicit_dask_context:
+        context_managers.insert(
+            0,
+            {
+                "module": "eopf.dask_utils.dask_context_manager",
+                "context_manager": "DaskContext",
+                "parameters": dask_context,
+            },
+        )
+
+    normalized_payload = dict(payload)
+    normalized_payload["context_managers"] = context_managers
+    normalized_payload.pop("dask_context")
+    return normalized_payload
+
+
 # -----------------------------------------------------------------------------
 # Raw dataclasses
 # -----------------------------------------------------------------------------
@@ -132,28 +168,25 @@ class ConfigFilesSection:
 
 
 @dataclass
-class DaskRaw:
-    """Raw Dask context configuration parsed from workflow files."""
-
-    cluster_type: str = "address"
-    cluster_config: Optional[dict[str, Any]] = None
-    client_config: Optional[dict[str, Any]] = None
-    performance_report_file: Optional[Union[str, Path]] = None
-    task_stream_file: Optional[Union[str, Path]] = None
-    memory_sampler_file: Optional[Union[str, Path]] = None
-    memory_sampler_config: Optional[dict[str, Any]] = None
-    forward_worker_logger: Optional[str] = None
-    forward_worker_logger_level: int = logging.NOTSET
-
-
-@dataclass
-class DaskContextSectionRaw:
-    dask_context: Optional[DaskRaw] = None
-
-
-@dataclass
 class DaskConfigSectionRaw:
     dask_config: Optional[dict[str, Any]] = None
+
+
+@dataclass
+class ContextManagerRaw:
+    """Raw context manager declaration parsed from the triggering payload."""
+
+    module: str
+    context_manager: str
+    parameters: dict[str, Any] = field(default_factory=dict)
+    active: bool = True
+
+
+@dataclass
+class ContextManagersSectionRaw:
+    """Raw context manager section parsed from the triggering payload."""
+
+    context_managers: list[ContextManagerRaw] = field(default_factory=list)
 
 
 @dataclass
@@ -245,8 +278,9 @@ class WorkflowRaw:
     adfs: Dict[str, Any] = field(default_factory=dict)
 
     step: int = 0
-    active: bool = True
+    active: bool | str = True
     validate: bool = True
+    allowed_to_fail: bool = False
     mode: Optional[str] = None
 
 
@@ -256,13 +290,30 @@ class WorkflowSectionRaw:
 
 
 @dataclass
+class WorkflowCallbackRaw:
+    """Raw callback declaration parsed from the triggering payload."""
+
+    module: str
+    function: str
+    parameters: dict[str, Any] = field(default_factory=dict)
+    active: bool = True
+
+
+@dataclass
+class WorkflowCallbacksSectionRaw:
+    """Raw workflow callback section parsed from the triggering payload."""
+
+    workflow_callbacks: list[WorkflowCallbackRaw] = field(default_factory=list)
+
+
+@dataclass
 class TriggeringPayloadStructure:
     """Side-effect-free parsed structure of a triggering payload."""
 
     breakpoints: BreakPointSectionRaw
     config: ConfigFilesSection
+    context_managers: ContextManagersSectionRaw
     dask_config: DaskConfigSectionRaw
-    dask_context: DaskContextSectionRaw
     dotenv: DotEnvSection
     external_modules: ExternalModulesSection
     general_configuration: GeneralConfigurationSection
@@ -271,6 +322,7 @@ class TriggeringPayloadStructure:
     quality_control: QualityControlSection
     secret: SecretSection
     workflow: WorkflowSectionRaw
+    workflow_callbacks: WorkflowCallbacksSectionRaw
 
 
 def validate_triggering_payload_structure(payload: dict[str, Any]) -> TriggeringPayloadStructure:
@@ -281,11 +333,12 @@ def validate_triggering_payload_structure(payload: dict[str, Any]) -> Triggering
     configure logging, activate breakpoints, import external modules, create
     Dask contexts, inspect stores, or instantiate processing units.
     """
+    payload = normalize_legacy_dask_context_section(payload)
     return TriggeringPayloadStructure(
         breakpoints=load_section(payload, BreakPointSectionRaw),
         config=load_section(payload, ConfigFilesSection),
+        context_managers=load_section(payload, ContextManagersSectionRaw),
         dask_config=load_section(payload, DaskConfigSectionRaw),
-        dask_context=load_section(payload, DaskContextSectionRaw),
         dotenv=load_section(payload, DotEnvSection),
         external_modules=load_section(payload, ExternalModulesSection),
         general_configuration=load_section(payload, GeneralConfigurationSection),
@@ -294,6 +347,7 @@ def validate_triggering_payload_structure(payload: dict[str, Any]) -> Triggering
         quality_control=load_section(payload, QualityControlSection),
         secret=load_section(payload, SecretSection),
         workflow=load_section(payload, WorkflowSectionRaw),
+        workflow_callbacks=load_section(payload, WorkflowCallbacksSectionRaw),
     )
 
 
@@ -317,6 +371,8 @@ def build_breakpoints(raw: BreakPointRaw | None) -> EOBreakPointParserResult | N
     if raw is None:
         return None
 
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     breakpoint_params = resolve_storage_options(raw.breakpoints_params)
     return EOBreakPointParserResult(
         ids=raw.ids,
@@ -324,57 +380,6 @@ def build_breakpoints(raw: BreakPointRaw | None) -> EOBreakPointParserResult | N
         folder=raw.folder,
         beakpoint_params=breakpoint_params,
     )
-
-
-def build_dask_context(raw: Optional[DaskRaw]) -> DaskContext | nullcontext[None]:
-    """
-    Build the Dask context from its raw configuration.
-
-    Parameters
-    ----------
-    raw: Optional[DaskRaw]
-        Raw Dask context configuration.
-
-    Returns
-    -------
-    DaskContext | nullcontext[None]
-        Configured Dask context, or a null context if no Dask section is provided.
-
-    Raises
-    ------
-    TriggeringConfigurationError
-        If the Dask context cannot be created from the raw configuration.
-    """
-    if raw is None:
-        return nullcontext()
-
-    logger = logging.getLogger("eopf.triggering.parser")
-    try:
-        if raw.cluster_type == "disabled":
-            raise TriggeringConfigurationError(
-                "dask_context.cluster_type='disabled' was removed. "
-                "Remove dask_context and use top-level dask_config, dask.yaml, or DASK_* environment variables "
-                "for config-only Dask runs.",
-            )
-        require_dask("Dask context")
-        require_distributed("Dask context")
-        from eopf.dask_utils.dask_cluster_type import ClusterType
-        from eopf.dask_utils.dask_context_manager import DaskContext
-
-        return DaskContext(
-            cluster_type=ClusterType(raw.cluster_type),
-            cluster_config=raw.cluster_config,
-            client_config=raw.client_config,
-            performance_report_file=raw.performance_report_file,
-            task_stream_file=raw.task_stream_file,
-            memory_sampler_file=raw.memory_sampler_file,
-            memory_sampler_config=raw.memory_sampler_config,
-            forward_worker_logger=raw.forward_worker_logger,
-            forward_worker_logger_level=raw.forward_worker_logger_level,
-        )
-    except Exception as e:
-        logger.exception(f"Encountered an exception in Dask Context parsing : {e}")
-        raise TriggeringConfigurationError(f"Error on dask context parsing : {e}") from e
 
 
 def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextManager[None]:
@@ -394,14 +399,38 @@ def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextM
 def _dask_config_context(raw: dict[str, Any]) -> Iterator[None]:
     logger = logging.getLogger("eopf.triggering.parser")
     try:
+        from eopf.common.type_utils import require_dask  # pylint: disable=import-outside-toplevel
+
         require_dask("Dask config")
-        import dask.config
+        import dask.config  # pylint: disable=import-outside-toplevel
 
         with dask.config.set(raw):
             yield
     except Exception as e:
         logger.exception(f"Encountered an exception in Dask config parsing : {e}")
         raise TriggeringConfigurationError(f"Error on dask config parsing : {e}") from e
+
+
+def build_context_managers(raw_context_managers: list[ContextManagerRaw]) -> list[AbstractContextManager[Any]]:
+    """Build context managers declared by the triggering payload."""
+    context_managers: list[AbstractContextManager[Any]] = []
+    for raw in raw_context_managers:
+        if not raw.active:
+            continue
+        try:
+            module = importlib.import_module(raw.module)
+            context_manager_factory = getattr(module, raw.context_manager)
+            context_manager = context_manager_factory(**raw.parameters)
+        except (ImportError, ModuleNotFoundError, AttributeError, TypeError, ValueError) as e:
+            raise TriggeringConfigurationError(
+                f"Error while building context manager {raw.module}.{raw.context_manager}: {type(e)} {e}",
+            ) from e
+        if not hasattr(context_manager, "__enter__") or not hasattr(context_manager, "__exit__"):
+            raise TriggeringConfigurationError(
+                f"Context manager {raw.module}.{raw.context_manager} did not return a context manager",
+            )
+        context_managers.append(context_manager)
+    return context_managers
 
 
 def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
@@ -423,6 +452,9 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     TriggeringConfigurationError
         If the store type or opening mode is invalid.
     """
+    from eopf.store.writer_registry import EOWriterRegistry  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     writer_params = resolve_storage_options(raw.writer_params)
     reopen_params = resolve_storage_options(raw.reopen_params) if raw.reopen_params is not None else None
     path_type = PathType(raw.type)
@@ -469,6 +501,9 @@ def build_input_product(raw: EOInputRaw) -> EOInputProductParserResult:
     TriggeringConfigurationError
         If the store type is invalid.
     """
+    from eopf.store.reader_dispatcher import assert_reader_available  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     path_type = PathType(raw.type)
     if path_type == PathType.File:
         assert_reader_available(raw.path, raw.engine)
@@ -501,12 +536,28 @@ def build_adf(raw: EOADFRaw) -> EOADFStoreParserResult:
     EOADFStoreParserResult
         Parsed ADF result.
     """
+    from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
+
     adf_params = resolve_storage_options(raw.adf_params)
     return EOADFStoreParserResult(
         id=raw.id,
         path=raw.path,
         adf_params=adf_params,
     )
+
+
+def _build_id_mapping(items: list[Any], section_name: str) -> dict[str, Any]:
+    mapped = {}
+    duplicated_ids = set()
+    for item in items:
+        if item.id in mapped:
+            duplicated_ids.add(item.id)
+        mapped[item.id] = item
+    if duplicated_ids:
+        raise TriggeringConfigurationError(
+            f"Duplicated id(s) in io.{section_name}: {', '.join(sorted(duplicated_ids))}",
+        )
+    return mapped
 
 
 def build_io(raw: EOIORaw) -> EOIOParserResult:
@@ -523,10 +574,13 @@ def build_io(raw: EOIORaw) -> EOIOParserResult:
     EOIOParserResult
         Parsed IO section result.
     """
+    output_products = [build_output_product(item) for item in raw.output_products]
+    input_products = [build_input_product(item) for item in raw.input_products]
+    adfs = [build_adf(item) for item in raw.adfs]
     return EOIOParserResult(
-        output_products=[build_output_product(item) for item in raw.output_products],
-        input_products=[build_input_product(item) for item in raw.input_products],
-        adfs=[build_adf(item) for item in raw.adfs],
+        output_products=_build_id_mapping(output_products, "output_products"),
+        input_products=_build_id_mapping(input_products, "input_products"),
+        adfs=_build_id_mapping(adfs, "adfs"),
     )
 
 
@@ -551,10 +605,10 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
     TriggerInvalidWorkflow
         If required inputs or ADFs are missing.
     """
-    if not raw.active:
-        return None
-    # inactive → trivial object
-    if not raw.active:
+    from eopf.triggering.workflow import WorkFlowUnitDescription  # pylint: disable=import-outside-toplevel
+
+    active = _evaluate_workflow_active(raw.active)
+    if not active:
         return None
 
     # dynamic import
@@ -600,7 +654,7 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
         )
 
     return WorkFlowUnitDescription(
-        raw.active,
+        active,
         mode,
         unit,
         raw.inputs,
@@ -609,10 +663,90 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
         raw.parameters,
         raw.step,
         raw.validate,
+        raw.allowed_to_fail,
     )
 
 
-def build_workflow(raw_units: list[WorkflowRaw]) -> EOProcessorWorkFlow:
+def _evaluate_workflow_active(active: bool | str) -> bool:
+    """Evaluate the workflow active flag after environment variable resolution."""
+    if isinstance(active, bool):
+        return active
+    if not isinstance(active, str):
+        raise TriggeringConfigurationError("Workflow active must be a boolean or string expression")
+
+    expression = active.strip()
+    bool_values = {
+        "true": True,
+        "1": True,
+        "yes": True,
+        "on": True,
+        "false": False,
+        "0": False,
+        "no": False,
+        "off": False,
+    }
+    if expression.lower() in bool_values:
+        return bool_values[expression.lower()]
+
+    try:
+        result = safe_eval(expression)
+    except Exception as e:
+        raise TriggeringConfigurationError(
+            f"Invalid workflow active expression {active!r}. Use a boolean or a safe boolean expression.",
+        ) from e
+
+    if not isinstance(result, bool):
+        raise TriggeringConfigurationError(
+            f"Invalid workflow active expression {active!r}. Expression must evaluate to a boolean.",
+        )
+    return result
+
+
+def build_workflow_callbacks(raw_callbacks: list[WorkflowCallbackRaw]) -> list[WorkflowCallback]:
+    """Build external workflow callbacks from payload declarations.
+
+    Parameters
+    ----------
+    raw_callbacks
+        Callback declarations from the ``workflow_callbacks`` payload section.
+
+    Returns
+    -------
+    list[WorkflowCallback]
+        Callable callback adapters ready to be registered on the workflow.
+
+    Raises
+    ------
+    TriggeringConfigurationError
+        If a callback module or callable cannot be imported.
+    """
+    from eopf.triggering.workflow_callbacks import (  # pylint: disable=import-outside-toplevel
+        ExternalWorkflowCallback,
+    )
+
+    callbacks: list[WorkflowCallback] = []
+    for raw in raw_callbacks:
+        if not raw.active:
+            continue
+        try:
+            module = importlib.import_module(raw.module)
+            callback = getattr(module, raw.function)
+        except (ImportError, ModuleNotFoundError, AttributeError) as e:
+            raise TriggeringConfigurationError(
+                f"Error while importing workflow callback {raw.module}.{raw.function}: {type(e)} {e}",
+            ) from e
+        if not callable(callback):
+            raise TriggeringConfigurationError(
+                f"Workflow callback {raw.module}.{raw.function} is not callable",
+            )
+        callbacks.append(ExternalWorkflowCallback(callback=callback, parameters=raw.parameters))
+    return callbacks
+
+
+def build_workflow(
+    raw_units: list[WorkflowRaw],
+    callbacks: list[WorkflowCallback] | None = None,
+) -> EOProcessorWorkFlow:
     """
     Build the workflow from its raw workflow unit definitions.
 
@@ -620,13 +754,19 @@ def build_workflow(raw_units: list[WorkflowRaw]) -> EOProcessorWorkFlow:
     ----------
     raw_units: list[WorkflowRaw]
         Raw workflow unit configurations.
+    callbacks
+        Workflow callbacks registered for execution events.
 
     Returns
     -------
     EOProcessorWorkFlow
         Built workflow object.
     """
+    from eopf.triggering.workflow import EOProcessorWorkFlow  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.workflow_callbacks import build_default_workflow_callbacks  # pylint: disable=import-outside-toplevel
+
     units = [build_workflow_unit(raw) for raw in raw_units]
     return EOProcessorWorkFlow(
         workflow_units=[unit for unit in units if unit is not None],
+        callbacks=[*build_default_workflow_callbacks(), *(callbacks or [])],
     )

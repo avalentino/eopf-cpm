@@ -60,10 +60,13 @@ io:
           shuffle: 2
         mode: "w"
         compute: false
-dask_context:
-  cluster_type: local
-  cluster_config: { }
-  client_config: { }
+context_managers:
+  - module: eopf.dask_utils.dask_context_manager
+    context_manager: DaskContext
+    parameters:
+      cluster_type: local
+      cluster_config: { }
+      client_config: { }
 logging:
   - "./default.json"
 config:

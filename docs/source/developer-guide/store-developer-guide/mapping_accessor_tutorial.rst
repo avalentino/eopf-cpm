@@ -25,7 +25,7 @@ Before starting , let's define all necessary imports and input paths:
     from eopf.config.config import EOConfiguration
 
     from eopf.accessor import EOAccessor, EOAccessorRegistry
-    from eopf.common.constants import OpeningMode
+    from eopf.common.opening import OpeningMode
     from eopf.accessor.abstract import EOReadOnlyAccessor
     from eopf.exceptions import AccessorNotOpenError
     from xarray import DataArray, DataTree

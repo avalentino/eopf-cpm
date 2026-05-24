@@ -18,9 +18,9 @@ from typing import Any, Optional
 
 import pytest
 
-from eopf.config.secrets_manager import SecretsManager
 from eopf.config.secret_providers.dict_secret_store import DictSecretStore
 from eopf.config.secret_providers.file_secret_store import FileSecretStore
+from eopf.config.secrets_manager import SecretsManager
 
 
 @pytest.fixture

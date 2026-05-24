@@ -589,18 +589,22 @@ def test_extract_payload(trigger_class, payload, monkeypatch):
         )
         assert all(
             (unit.processing_unit.__class__.__name__ in units_classes and unit.parameters in parameters)
-            for unit in parsers_results.processing_workflow._workflow
+            for unit in parsers_results.processing_workflow.plan.workflow
         )
     else:
-        assert parsers_results.processing_workflow._workflow[0].processing_unit.__class__.__name__ == payload[
+        assert parsers_results.processing_workflow.plan.workflow[0].processing_unit.__class__.__name__ == payload[
             "workflow"
         ].get(
             "processing_unit",
         )
-        assert parsers_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parsers_results.processing_workflow.plan.workflow[0].parameters == payload["workflow"].get(
+            "parameters",
+            {},
+        )
     inputs_products_data = payload["io"].get("input_products")
     inputs_products = parsers_results.io_config.input_products
-    for product, input_product_data in zip(inputs_products, inputs_products_data):
+    for input_product_data in inputs_products_data:
+        product = inputs_products[input_product_data["id"]]
         engine = product.engine
         assert EOReaderRegistry.contains(engine)
         assert (
@@ -618,7 +622,7 @@ def test_extract_payload(trigger_class, payload, monkeypatch):
     print(EOReaderRegistry.available())
     assert EOReaderRegistry.contains(output_product_data[0].get("engine"))
 
-    assert parsers_results.io_config.output_products[0].writer_params == resolve_storage_options(
+    assert parsers_results.io_config.output_products[output_product_data[0]["id"]].writer_params == resolve_storage_options(
         payload["io"]
         .get("output_products", {})[0]
         .get(
@@ -627,7 +631,7 @@ def test_extract_payload(trigger_class, payload, monkeypatch):
         ),
     )
 
-    assert isinstance(parsers_results.dask_context, nullcontext)
+    assert parsers_results.context_managers == []
 
 
 @pytest.mark.unit

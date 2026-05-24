@@ -57,7 +57,9 @@ class AuxiliaryDataFile:
 ADF: TypeAlias = AuxiliaryDataFile
 MappingAuxiliary: TypeAlias = Mapping[str, AuxiliaryDataFile]
 DataType: TypeAlias = DataTree
-MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
+DataTypeValue: TypeAlias = DataType | Iterable[DataType]
+MappingDataType: TypeAlias = Mapping[str, DataTypeValue]
+MutableMappingDataType: TypeAlias = dict[str, DataTypeValue]
 
 
 def is_iterable(value: Any) -> bool:

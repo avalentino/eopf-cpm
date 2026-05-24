@@ -19,15 +19,63 @@ write_datatree
 
 """
 
-from pathlib import Path
-from typing import Any, Optional
+from __future__ import annotations
 
-from xarray import DataTree
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Optional
+
+if TYPE_CHECKING:
+    from xarray import DataTree
 
 from eopf.exceptions.errors import EONoRegisteredWriterError
-from eopf.store.netcdf_writer import EODataTreeNetCdfWriter  # noqa
+from eopf.store.constants import NETCDF_EXTENSIONS, ZARR_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
-from eopf.store.zarr_writer import EODataTreeZarrWriter  # noqa
+
+
+_DEFAULT_WRITER_NAMES = ("cpm_netcdf", "cpm_zarr")
+
+
+def _default_writer_names_for_target(filename_or_obj: str | Path | Any) -> tuple[str, ...]:
+    """Return the default writer names whose suffixes match the target."""
+    if not isinstance(filename_or_obj, (str, Path)):
+        return _DEFAULT_WRITER_NAMES
+
+    suffixes = "".join(Path(filename_or_obj).suffixes).lower()
+    if suffixes.endswith(ZARR_EXTENSIONS):
+        return ("cpm_zarr",)
+    if suffixes.endswith(NETCDF_EXTENSIONS):
+        return ("cpm_netcdf",)
+
+    return _DEFAULT_WRITER_NAMES
+
+
+def _ensure_default_writer_registered(name: str) -> bool:
+    """Register one built-in writer by name and report whether the name is built in."""
+    if EOWriterRegistry.contains(name):
+        return True
+
+    if name == "cpm_netcdf":
+        from eopf.store.netcdf_writer import EODataTreeNetCdfWriter  # pylint: disable=import-outside-toplevel
+
+        if not EOWriterRegistry.contains(name):
+            EOWriterRegistry.register(name)(EODataTreeNetCdfWriter)
+        return True
+
+    if name == "cpm_zarr":
+        from eopf.store.zarr_writer import EODataTreeZarrWriter  # pylint: disable=import-outside-toplevel
+
+        if not EOWriterRegistry.contains(name):
+            EOWriterRegistry.register(name)(EODataTreeZarrWriter)
+        return True
+
+    return False
+
+
+def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None = None) -> None:
+    """Register built-in writers needed for a target, or all built-ins when no target is known."""
+    names = _DEFAULT_WRITER_NAMES if filename_or_obj is None else _default_writer_names_for_target(filename_or_obj)
+    for name in names:
+        _ensure_default_writer_registered(name)
 
 
 def assert_writer_available(
@@ -55,11 +103,13 @@ def assert_writer_available(
     """
 
     if engine is not None:
+        _ensure_default_writer_registered(engine)
         writer = EOWriterRegistry.get_by_name(engine)
         if not writer.guess_can_write(path):
             raise EONoRegisteredWriterError(f"No writer  {engine} available to write {path}")
         return
     if path is not None:
+        _ensure_default_writers_registered(path)
         EOWriterRegistry.get_by_target(path)
         return
 
@@ -87,6 +137,10 @@ def write_datatree(
     kwargs
         Extra arguments forwarded to the writer.
     """
+    if engine is not None:
+        _ensure_default_writer_registered(engine)
+    else:
+        _ensure_default_writers_registered(filename_or_obj)
     writer_cls = (
         EOWriterRegistry.get_by_name(engine) if engine is not None else EOWriterRegistry.get_by_target(filename_or_obj)
     )

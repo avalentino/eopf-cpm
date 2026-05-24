@@ -148,3 +148,4 @@ dmypy.json
 
 # Agent file
 AGENTS.md
+.codex

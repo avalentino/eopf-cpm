@@ -223,8 +223,8 @@ trigger
     Run the payload on the current machine from the given YAML data
 
     This command only selects where triggering itself is executed.
-    It does not force local Dask resources: the payload dask_context still decides
-    whether the run uses local, gateway, address-based, or no Dask execution.
+    It does not force local Dask resources: payload context_managers decide
+    whether a Dask context or any other runtime context is entered.
 
     If working dir is not provided the working directory will be set to the YAML_DATA_FILE.parent.
     Thus all relative path in the YAML_DATA_FILE will be resolved using the working dir.

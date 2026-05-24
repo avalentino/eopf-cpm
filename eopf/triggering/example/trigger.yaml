@@ -21,6 +21,8 @@ general_configuration: # Optional
   triggering__temporary_shared: true
   # Validate the outputs of the processing units
   triggering__validate_run: true
+  # Validate and log the workflow plan without opening products, running units, or writing outputs
+  triggering__dry_run: false
   # Validation mode on product if validate_run is True
   # METADATA enforces the ProductConvention, including STAC and CPM metadata rules
   triggering__validate_mode: METADATA
@@ -197,30 +199,33 @@ io:
     # minimal output that can be provided: engine is deduced from extension, assuming file and default writer options
     - id: output_minimal
       path: "./finals/minimal.zarr"
-# > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
-dask_context: # Optional
-  # one of ClusterType: local, gateway, address
-  cluster_type: local
-  # All these parameters will be directly given to the dask cluster constructor for example LocalCluster
-  cluster_config:
-    n_workers: 6
-    threads_per_worker: 1
-  # All these parameters will be directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
-  client_config: { }
-  # Optional : Activate the dask performance report file writing in this file
-  performance_report_file: report.html
-  # Optional : Export the dashboard task stream as a standalone HTML file
-  task_stream_file: task-stream.html
-  # Optional : Export sampled distributed memory usage to this CSV file
-  memory_sampler_file: memory.csv
-  # Optional : Memory sampler config forwarded to distributed.diagnostics.MemorySampler.sample
-  memory_sampler_config:
-    interval: 0.5
-    measures: [process, managed, unmanaged]
-  # Optional : Forward distributed worker logs from this logger name
-  forward_worker_logger: distributed.worker
-  # Optional : Logging level used when forwarding distributed worker logs
-  forward_worker_logger_level: 20
+# > context_managers : Optional context managers entered around the processing run
+context_managers:
+  - module: eopf.dask_utils.dask_context_manager
+    context_manager: DaskContext
+    parameters:
+      # one of ClusterType: local, gateway, address
+      cluster_type: local
+      # All these parameters will be directly given to the dask cluster constructor for example LocalCluster
+      cluster_config:
+        n_workers: 6
+        threads_per_worker: 1
+      # All these parameters will be directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
+      client_config: { }
+      # Optional : Activate the dask performance report file writing in this file
+      performance_report_file: report.html
+      # Optional : Export the dashboard task stream as a standalone HTML file
+      task_stream_file: task-stream.html
+      # Optional : Export sampled distributed memory usage to this CSV file
+      memory_sampler_file: memory.csv
+      # Optional : Memory sampler config forwarded to distributed.diagnostics.MemorySampler.sample
+      memory_sampler_config:
+        interval: 0.5
+        measures: [process, managed, unmanaged]
+      # Optional : Forward distributed worker logs from this logger name
+      forward_worker_logger: distributed.worker
+      # Optional : Logging level used when forwarding distributed worker logs
+      forward_worker_logger_level: 20
 # > dask_config : Optional Dask configuration applied before the processing run.
 # Use this for scheduler options and distributed config keys, dict same as in dask.config.set.
 dask_config: { }

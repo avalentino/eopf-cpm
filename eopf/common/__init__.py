@@ -21,6 +21,4 @@ API import for common module
 
 """
 
-from .constants import OpeningMode
-
-__all__ = ["OpeningMode"]
+__all__: list[str] = []

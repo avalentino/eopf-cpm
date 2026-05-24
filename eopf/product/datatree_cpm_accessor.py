@@ -54,7 +54,6 @@ from eopf.common.yaml_codecs import BloscSpec
 from eopf.exceptions.errors import InvalidProductError
 from eopf.exceptions.warnings import ProcessingHistoryWarning
 from eopf.product.product_convention_provider import get_product_convention
-from eopf.store.zarr_writer import EODataTreeZarrWriter
 
 # CPM imports
 
@@ -167,6 +166,8 @@ class CPMProductAccessor:
         default_codec
         kwargs
         """
+        from eopf.store.zarr_writer import EODataTreeZarrWriter  # pylint: disable=import-outside-toplevel
+
         return EODataTreeZarrWriter().write(
             filename_or_obj=filename_or_obj,
             dtree=self.tree,

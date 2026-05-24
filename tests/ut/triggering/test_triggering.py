@@ -35,25 +35,64 @@ from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.config.config import EOConfiguration
-from eopf.exceptions.errors import TriggeringConfigurationError
+from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import reset_logging
+from eopf.product.datatree_validation import ValidationMode
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering import EORunner
 from eopf.triggering.general_utils import resolve_storage_options
+from eopf.triggering.interfaces import EOIOParserResult
 from eopf.triggering.parsers import (
     BreakPointSectionRaw,
     ConfigFilesSection,
-    DaskContextSectionRaw,
+    ContextManagersSectionRaw,
     DotEnvSection,
     EOIOSectionRaw,
     SecretSection,
+    WorkflowCallbacksSectionRaw,
+    WorkflowRaw,
     WorkflowSectionRaw,
-    build_dask_context,
+    build_context_managers,
+    build_io,
+    build_workflow_unit,
+    build_workflow_callbacks,
     load_section,
+    normalize_legacy_dask_context_section,
     validate_triggering_payload_structure,
 )
+from eopf.triggering.payload_loader import load_triggering_payload_file, prepare_triggering_payload
 from eopf.triggering.runner import ParsersResults
+from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
+from eopf.triggering.workflow_callbacks import (
+    WORKFLOW_EVENT_AFTER_UNIT,
+    WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_ON_UNIT_ERROR,
+    WORKFLOW_EVENT_SETUP,
+    WORKFLOW_EVENT_TEARDOWN,
+    WorkflowCallbackContext,
+)
+
+WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
+CONTEXT_MANAGER_EVENTS: list[str] = []
+
+
+class RecordingContextManager:
+    def __init__(self, marker: str = "default") -> None:
+        self.marker = marker
+
+    def __enter__(self) -> "RecordingContextManager":
+        CONTEXT_MANAGER_EVENTS.append(f"enter:{self.marker}")
+        return self
+
+    def __exit__(self, *args: Any, **kwargs: Any) -> None:
+        CONTEXT_MANAGER_EVENTS.append(f"exit:{self.marker}")
+
+
+def record_workflow_callback(context: WorkflowCallbackContext, marker: str | None = None) -> None:
+    """Record callback invocation details for parser tests."""
+    unit_identifier = context.unit.identifier if context.unit is not None else None
+    WORKFLOW_CALLBACK_INVOCATIONS.append((context.event, unit_identifier, marker))
 
 
 @pytest.mark.unit
@@ -191,10 +230,10 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
         print(parameters)
         assert all(
             (unit.processing_unit.__class__.__name__ in units_classes)
-            for unit in parser_results.processing_workflow._workflow
+            for unit in parser_results.processing_workflow.plan.workflow
         )
 
-        for unit in parser_results.processing_workflow._workflow:
+        for unit in parser_results.processing_workflow.plan.workflow:
             for unit_payload in payload["workflow"]:
                 if unit_payload["name"] == unit.identifier:
                     print(unit_payload["parameters"])
@@ -205,16 +244,20 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
                     )
 
     else:
-        assert parser_results.processing_workflow._workflow[0].processing_unit.__class__.__name__ == payload[
+        assert parser_results.processing_workflow.plan.workflow[0].processing_unit.__class__.__name__ == payload[
             "workflow"
         ].get(
             "processing_unit",
         )
-        assert parser_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parser_results.processing_workflow.plan.workflow[0].parameters == payload["workflow"].get(
+            "parameters",
+            {},
+        )
 
     inputs_products_data = payload["io"].get("input_products")
     inputs_products = parser_results.io_config.input_products
-    for product, input_product_data in zip(inputs_products, inputs_products_data):
+    for input_product_data in inputs_products_data:
+        product = inputs_products[input_product_data["id"]]
         if product.engine is not None:
             assert EOReaderRegistry.contains(product.engine)
 
@@ -226,7 +269,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
     print(parser_results.io_config.output_products)
 
     assert EOWriterRegistry.contains(output_product_data[0].get("engine"))
-    assert parser_results.io_config.output_products[0].writer_params == resolve_storage_options(
+    assert parser_results.io_config.output_products[output_product_data[0]["id"]].writer_params == resolve_storage_options(
         payload["io"]
         .get("output_products", {})[0]
         .get(
@@ -239,7 +282,8 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
     empty_stores = EOReaderRegistry.get_by_name("fakereader")
     print(empty_stores)
 
-    assert isinstance(parser_results.dask_context, DaskContext)
+    assert len(parser_results.context_managers) == 1
+    assert isinstance(parser_results.context_managers[0], DaskContext)
 
 
 @pytest.mark.unit
@@ -312,8 +356,9 @@ def test_trigger_heavy_configures_dask_logging(TRIGGER_YAML_HEAVY_FILE_FILLED):
     with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
         yaml_data = yaml.safe_load(f)
 
-    assert yaml_data["dask_context"]["forward_worker_logger"] == "distributed.worker"
-    assert yaml_data["dask_context"]["forward_worker_logger_level"] == logging.INFO
+    dask_context_params = yaml_data["context_managers"][0]["parameters"]
+    assert dask_context_params["forward_worker_logger"] == "distributed.worker"
+    assert dask_context_params["forward_worker_logger_level"] == logging.INFO
     assert yaml_data["general_configuration"]["logging__dask_level"] == "DEBUG"
     assert {os.path.basename(path) for path in yaml_data["logging"]} == {"eopf.json", "dask.yaml"}
 
@@ -464,7 +509,13 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
         "secret": ["/missing/secret.yaml"],
         "dotenv": ["/missing/.env"],
         "logging": ["/missing/logging.yaml"],
-        "dask_context": {"cluster_type": "local"},
+        "context_managers": [
+            {
+                "module": "eopf.dask_utils.dask_context_manager",
+                "context_manager": "DaskContext",
+                "parameters": {"cluster_type": "local"},
+            },
+        ],
         "external_modules": [{"name": "missing_module"}],
         "workflow": [
             {
@@ -489,6 +540,127 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
 def test_validate_triggering_payload_structure_rejects_missing_io():
     with pytest.raises(Exception, match="io"):
         validate_triggering_payload_structure({"workflow": []})
+
+
+@pytest.mark.unit
+def test_load_triggering_payload_file_resolves_section_includes_relative_to_declaring_file(tmp_path):
+    payload_dir = tmp_path / "payload"
+    payload_dir.mkdir()
+    nested_dir = payload_dir / "nested"
+    nested_dir.mkdir()
+    io_file = nested_dir / "io.yaml"
+
+    (payload_dir / "trigger.yaml").write_text(
+        """
+workflow: nested/workflow.yaml
+io: nested/io.yaml
+context_managers: nested/context-managers.yaml
+""",
+        encoding="utf-8",
+    )
+    (nested_dir / "workflow.yaml").write_text(
+        """
+- name: unit
+  module: my.module
+  processing_unit: MyUnit
+""",
+        encoding="utf-8",
+    )
+    io_file.write_text(
+        """
+input_products: []
+output_products: []
+""",
+        encoding="utf-8",
+    )
+    (nested_dir / "context-managers.yaml").write_text("[]\n", encoding="utf-8")
+
+    payload = load_triggering_payload_file(payload_dir / "trigger.yaml")
+
+    assert payload["workflow"][0]["name"] == "unit"
+    assert payload["io"] == {"input_products": [], "output_products": []}
+    assert payload["context_managers"] == []
+
+
+@pytest.mark.unit
+def test_load_triggering_payload_file_rejects_non_mapping_payload(tmp_path):
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text("[]\n", encoding="utf-8")
+
+    with pytest.raises(TriggerInvalidWorkflow, match="must contain a YAML mapping"):
+        load_triggering_payload_file(payload_file)
+
+
+@pytest.mark.unit
+def test_load_triggering_payload_file_resolves_env_vars_in_include_paths(tmp_path, monkeypatch):
+    workflow_file = tmp_path / "workflow.yaml"
+    workflow_file.write_text("[]\n", encoding="utf-8")
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text("workflow: $WORKFLOW_FILE\nio: {input_products: [], output_products: []}\n", encoding="utf-8")
+    monkeypatch.setenv("WORKFLOW_FILE", str(workflow_file))
+
+    payload = load_triggering_payload_file(payload_file)
+
+    assert payload["workflow"] == []
+
+
+@pytest.mark.unit
+def test_prepare_triggering_payload_loads_dotenv_before_resolving_payload(tmp_path, monkeypatch):
+    dotenv_file = tmp_path / ".env"
+    dotenv_file.write_text("TRIGGER_INPUT=input-from-dotenv.zarr\n", encoding="utf-8")
+    monkeypatch.delenv("TRIGGER_INPUT", raising=False)
+
+    payload = {
+        "dotenv": [str(dotenv_file)],
+        "io": {
+            "input_products": [{"id": "input", "path": "$TRIGGER_INPUT"}],
+            "output_products": [],
+        },
+    }
+
+    resolved_payload = prepare_triggering_payload(payload)
+
+    assert resolved_payload["io"]["input_products"][0]["path"] == "input-from-dotenv.zarr"
+
+
+@pytest.mark.unit
+def test_validate_triggering_payload_structure_accepts_legacy_dask_context_with_warning():
+    payload = {
+        "io": {"input_products": [], "output_products": []},
+        "workflow": [],
+        "dask_context": {"cluster_type": "local"},
+    }
+    original_payload = dict(payload)
+
+    with pytest.warns(DeprecationWarning, match="top-level dask_context payload section is deprecated"):
+        structure = validate_triggering_payload_structure(payload)
+
+    assert payload == original_payload
+    assert len(structure.context_managers.context_managers) == 1
+    context_manager = structure.context_managers.context_managers[0]
+    assert context_manager.module == "eopf.dask_utils.dask_context_manager"
+    assert context_manager.context_manager == "DaskContext"
+    assert context_manager.parameters == {"cluster_type": "local"}
+
+
+@pytest.mark.unit
+def test_legacy_dask_context_does_not_override_explicit_dask_context():
+    payload = {
+        "dask_context": {"cluster_type": "local"},
+        "context_managers": [
+            {
+                "module": "eopf.dask_utils.dask_context_manager",
+                "context_manager": "DaskContext",
+                "parameters": {"cluster_type": "gateway"},
+            },
+        ],
+    }
+
+    with pytest.warns(DeprecationWarning, match="top-level dask_context payload section is deprecated"):
+        normalized_payload = normalize_legacy_dask_context_section(payload)
+
+    assert normalized_payload["context_managers"] == payload["context_managers"]
+    assert "dask_context" not in normalized_payload
 
 
 @pytest.mark.unit
@@ -549,37 +721,531 @@ def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
 
 
 @pytest.mark.unit
-def test_dask_context_forward_worker_logger_parsing():
-    payload = {
-        "dask_context": {
-            "cluster_type": "local",
-            "forward_worker_logger": "distributed.worker",
-            "forward_worker_logger_level": 20,
+def test_build_io_rejects_duplicate_adf_ids():
+    raw_io = load_section(
+        {
+            "io": {
+                "adfs": [
+                    {"id": "duplicate", "path": "first"},
+                    {"id": "duplicate", "path": "second"},
+                ],
+            },
         },
+        EOIOSectionRaw,
+    ).io
+
+    with pytest.raises(TriggeringConfigurationError, match="Duplicated id.*io.adfs.*duplicate"):
+        build_io(raw_io)
+
+
+@pytest.mark.unit
+def test_workflow_callback_section_builds_external_callbacks():
+    raw_callbacks = load_section(
+        {
+            "workflow_callbacks": [
+                {
+                    "module": "tests.ut.triggering.test_triggering",
+                    "function": "record_workflow_callback",
+                    "parameters": {"marker": "from-payload"},
+                },
+            ],
+        },
+        WorkflowCallbacksSectionRaw,
+    ).workflow_callbacks
+
+    callbacks = build_workflow_callbacks(raw_callbacks)
+    WORKFLOW_CALLBACK_INVOCATIONS.clear()
+    callbacks[0](
+        WorkflowCallbackContext(
+            event=WORKFLOW_EVENT_BEFORE_UNIT,
+            plan=mock.Mock(),
+        ),
+    )
+
+    assert WORKFLOW_CALLBACK_INVOCATIONS == [("before_unit", None, "from-payload")]
+
+
+@pytest.mark.unit
+def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
+    events: list[tuple[str, dict[str, Any]]] = []
+
+    def record_event(context: WorkflowCallbackContext) -> None:
+        events.append((context.event, context.metadata))
+
+    caplog.set_level(logging.INFO, logger="eopf.triggering.workflow")
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "unit"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.run.return_value = {}
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=processing_unit,
+                inputs={},
+                adfs={},
+                outputs={},
+                parameters={},
+                step=0,
+                validate=True,
+            ),
+        ],
+        callbacks=[record_event],
+    )
+
+    workflow._run(
+        inputs={},
+        output_io_products={},
+        eoqc_processor=mock.Mock(),
+        validate=False,
+        validation_mode=ValidationMode.STRUCTURE,
+        available_adfs={},
+    )
+
+    assert [event for event, _ in events] == [
+        WORKFLOW_EVENT_SETUP,
+        WORKFLOW_EVENT_BEFORE_UNIT,
+        WORKFLOW_EVENT_AFTER_UNIT,
+        WORKFLOW_EVENT_TEARDOWN,
+    ]
+    assert events[0][1] == {"input_ids": [], "adf_ids": [], "output_ids": []}
+    assert events[3][1]["error_count"] == 0
+    assert "Workflow progress: 58% - unit 1/1 run call completed: unit in " in caplog.text
+    assert "Workflow progress: 90% - unit 1/1 outputs handled: unit in " in caplog.text
+    assert "Workflow progress: 90% - flushing pending output write jobs" in caplog.text
+    assert "Workflow progress: 100% - workflow completed" in caplog.text
+
+
+@pytest.mark.unit
+def test_workflow_run_emits_on_unit_error_callback():
+    events: list[tuple[str, dict[str, Any]]] = []
+
+    def record_event(context: WorkflowCallbackContext) -> None:
+        events.append((context.event, context.metadata))
+
+    expected_error = TriggerInvalidWorkflow("unit failed")
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "unit"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.run.side_effect = expected_error
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=processing_unit,
+                inputs={},
+                adfs={},
+                outputs={},
+                parameters={},
+                step=0,
+                validate=True,
+            ),
+        ],
+        callbacks=[record_event],
+    )
+
+    with pytest.raises(TriggerInvalidWorkflow, match="unit failed"):
+        workflow._run(
+            inputs={},
+            output_io_products={},
+            eoqc_processor=mock.Mock(),
+            validate=False,
+            validation_mode=ValidationMode.STRUCTURE,
+            available_adfs={},
+        )
+
+    assert [event for event, _ in events] == [
+        WORKFLOW_EVENT_SETUP,
+        WORKFLOW_EVENT_BEFORE_UNIT,
+        WORKFLOW_EVENT_ON_UNIT_ERROR,
+        WORKFLOW_EVENT_TEARDOWN,
+    ]
+    error_metadata = events[2][1]
+    assert error_metadata["unit_index"] == 0
+    assert error_metadata["exception"] is expected_error
+    assert error_metadata["exception_type"] == "TriggerInvalidWorkflow"
+    assert error_metadata["exception_message"] == "unit failed"
+    assert events[3][1]["error_count"] == 1
+
+
+@pytest.mark.unit
+def test_workflow_allowed_to_fail_unit_continues_without_final_error():
+    events: list[tuple[str, dict[str, Any]]] = []
+
+    def record_event(context: WorkflowCallbackContext) -> None:
+        events.append((context.event, context.metadata))
+
+    expected_error = RuntimeError("optional unit failed")
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "optional"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.run.side_effect = expected_error
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=processing_unit,
+                inputs={},
+                adfs={},
+                outputs={},
+                parameters={},
+                step=0,
+                validate=True,
+                allowed_to_fail=True,
+            ),
+        ],
+        callbacks=[record_event],
+    )
+
+    workflow._run(
+        inputs={},
+        output_io_products={},
+        eoqc_processor=mock.Mock(),
+        validate=False,
+        validation_mode=ValidationMode.STRUCTURE,
+        available_adfs={},
+    )
+
+    assert [event for event, _ in events] == [
+        WORKFLOW_EVENT_SETUP,
+        WORKFLOW_EVENT_BEFORE_UNIT,
+        WORKFLOW_EVENT_ON_UNIT_ERROR,
+        WORKFLOW_EVENT_TEARDOWN,
+    ]
+    assert events[2][1]["exception"] is expected_error
+    assert events[3][1]["error_count"] == 0
+
+
+@pytest.mark.unit
+def test_workflow_on_unit_error_callback_exception_goes_through_error_policy():
+    def raise_callback_error(context: WorkflowCallbackContext) -> None:
+        if context.event == WORKFLOW_EVENT_ON_UNIT_ERROR:
+            raise RuntimeError("callback failed")
+
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "optional"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.run.side_effect = RuntimeError("optional unit failed")
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=processing_unit,
+                inputs={},
+                adfs={},
+                outputs={},
+                parameters={},
+                step=0,
+                validate=True,
+                allowed_to_fail=True,
+            ),
+        ],
+        callbacks=[raise_callback_error],
+    )
+
+    with pytest.raises(RuntimeError, match="callback failed"):
+        workflow._run(
+            inputs={},
+            output_io_products={},
+            eoqc_processor=mock.Mock(),
+            validate=False,
+            validation_mode=ValidationMode.STRUCTURE,
+            available_adfs={},
+        )
+
+
+@pytest.mark.unit
+def test_workflow_rejects_dependency_on_allowed_to_fail_unit_output():
+    optional_unit = mock.Mock()
+    optional_unit.identifier = "optional"
+    optional_unit.processing_model.return_value = None
+    optional_unit.get_mandatory_input_list.return_value = []
+    optional_unit.get_mandatory_adf_list.return_value = []
+    downstream_unit = mock.Mock()
+    downstream_unit.identifier = "downstream"
+    downstream_unit.processing_model.return_value = None
+    downstream_unit.get_mandatory_input_list.return_value = ["source"]
+    downstream_unit.get_mandatory_adf_list.return_value = []
+
+    with pytest.raises(TriggerInvalidWorkflow, match="depends on output optional_output from allowed-to-fail unit"):
+        EOProcessorWorkFlow(
+            workflow_units=[
+                WorkFlowUnitDescription(
+                    active=True,
+                    mode="",
+                    processing_unit=optional_unit,
+                    inputs={},
+                    adfs={},
+                    outputs={"result": "optional_output"},
+                    parameters={},
+                    step=0,
+                    validate=True,
+                    allowed_to_fail=True,
+                ),
+                WorkFlowUnitDescription(
+                    active=True,
+                    mode="",
+                    processing_unit=downstream_unit,
+                    inputs={"source": "optional_output"},
+                    adfs={},
+                    outputs={},
+                    parameters={},
+                    step=0,
+                    validate=True,
+                ),
+            ],
+        )
+
+
+@pytest.mark.unit
+def test_workflow_warns_on_optional_dependency_on_allowed_to_fail_unit_output(caplog):
+    caplog.set_level(logging.WARNING, logger="eopf.triggering.workflow")
+    optional_unit = mock.Mock()
+    optional_unit.identifier = "optional"
+    optional_unit.processing_model.return_value = None
+    optional_unit.get_mandatory_input_list.return_value = []
+    optional_unit.get_mandatory_adf_list.return_value = []
+    downstream_unit = mock.Mock()
+    downstream_unit.identifier = "downstream"
+    downstream_unit.processing_model.return_value = None
+    downstream_unit.get_mandatory_input_list.return_value = []
+    downstream_unit.get_mandatory_adf_list.return_value = []
+
+    EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=optional_unit,
+                inputs={},
+                adfs={},
+                outputs={"result": "optional_output"},
+                parameters={},
+                step=0,
+                validate=True,
+                allowed_to_fail=True,
+            ),
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=downstream_unit,
+                inputs={"source": "optional_output"},
+                adfs={},
+                outputs={},
+                parameters={},
+                step=0,
+                validate=True,
+            ),
+        ],
+    )
+
+    assert (
+        "Workflow unit downstream has optional input source wired to output optional_output "
+        "from allowed-to-fail unit optional"
+    ) in caplog.text
+
+
+@pytest.mark.unit
+def test_workflow_dry_run_validates_and_logs_without_running_units(caplog):
+    caplog.set_level(logging.INFO, logger="eopf.triggering.workflow")
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "unit"
+    processing_unit.processing_model.return_value = None
+    processing_unit.get_mandatory_input_list.return_value = []
+    processing_unit.get_mandatory_adf_list.return_value = []
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            WorkFlowUnitDescription(
+                active=True,
+                mode="",
+                processing_unit=processing_unit,
+                inputs={},
+                adfs={},
+                outputs={},
+                parameters={},
+                step=0,
+                validate=True,
+            ),
+        ],
+    )
+
+    EOConfiguration()["triggering__dry_run"] = True
+    try:
+        workflow.run_workflow(
+            EOIOParserResult(output_products={}, input_products={}, adfs={}),
+            eoqc_cfg=None,
+        )
+    finally:
+        EOConfiguration()["triggering__dry_run"] = False
+
+    processing_unit.run.assert_not_called()
+    processing_unit.run_validating.assert_not_called()
+    assert "Dry-run mode enabled: workflow validated; no products will be opened or written" in caplog.text
+    assert "Dry-run unit 1/1: unit" in caplog.text
+
+
+@pytest.mark.unit
+def test_workflow_rejects_empty_active_unit_list():
+    processing_unit = mock.Mock()
+    processing_unit.identifier = "inactive"
+
+    with pytest.raises(TriggerInvalidWorkflow, match="at least one active processing unit"):
+        EOProcessorWorkFlow(workflow_units=[])
+
+    with pytest.raises(TriggerInvalidWorkflow, match="at least one active processing unit"):
+        EOProcessorWorkFlow(
+            workflow_units=[
+                WorkFlowUnitDescription(
+                    active=False,
+                    mode="",
+                    processing_unit=processing_unit,
+                    inputs={},
+                    adfs={},
+                    outputs={},
+                    parameters={},
+                    step=0,
+                    validate=True,
+                ),
+            ],
+        )
+
+
+@pytest.mark.unit
+def test_workflow_unit_active_accepts_resolved_env_expression(monkeypatch):
+    monkeypatch.setenv("MODE", "L1B")
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestAbstractProcessingUnit",
+        active=resolve_env_vars("'${MODE}' == 'L1B'"),
+    )
+
+    unit = build_workflow_unit(raw)
+
+    assert unit is not None
+    assert unit.active is True
+
+
+@pytest.mark.unit
+def test_workflow_unit_active_false_expression_skips_import(monkeypatch):
+    monkeypatch.setenv("MODE", "L1A")
+    raw = WorkflowRaw(
+        name="unit",
+        module="missing_module",
+        processing_unit="MissingProcessingUnit",
+        active=resolve_env_vars("'${MODE}' == 'L1B'"),
+    )
+
+    assert build_workflow_unit(raw) is None
+
+
+@pytest.mark.unit
+def test_workflow_unit_active_rejects_invalid_expression():
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestAbstractProcessingUnit",
+        active="MODE is L1B",
+    )
+
+    with pytest.raises(TriggeringConfigurationError, match="Invalid workflow active expression"):
+        build_workflow_unit(raw)
+
+
+@pytest.mark.unit
+def test_workflow_unit_active_rejects_non_boolean_expression():
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestAbstractProcessingUnit",
+        active="'L1B'",
+    )
+
+    with pytest.raises(TriggeringConfigurationError, match="Expression must evaluate to a boolean"):
+        build_workflow_unit(raw)
+
+
+@pytest.mark.unit
+def test_context_manager_forward_worker_logger_parsing():
+    payload = {
+        "context_managers": [
+            {
+                "module": "eopf.dask_utils.dask_context_manager",
+                "context_manager": "DaskContext",
+                "parameters": {
+                    "cluster_type": "local",
+                    "forward_worker_logger": "distributed.worker",
+                    "forward_worker_logger_level": 20,
+                },
+            },
+        ],
     }
 
-    raw = load_section(payload, DaskContextSectionRaw).dask_context
-    assert raw is not None
-    assert raw.forward_worker_logger == "distributed.worker"
-    assert raw.forward_worker_logger_level == 20
+    raw = load_section(payload, ContextManagersSectionRaw).context_managers
+    assert raw[0].parameters["forward_worker_logger"] == "distributed.worker"
+    assert raw[0].parameters["forward_worker_logger_level"] == 20
 
 
 @pytest.mark.unit
 @pytest.mark.dask_only
-def test_dask_context_forward_worker_logger_building():
+def test_context_manager_forward_worker_logger_building():
     from eopf.dask_utils.dask_context_manager import DaskContext
 
     payload = {
-        "dask_context": {
-            "cluster_type": "local",
-            "forward_worker_logger": "distributed.worker",
-            "forward_worker_logger_level": 20,
-        },
+        "context_managers": [
+            {
+                "module": "eopf.dask_utils.dask_context_manager",
+                "context_manager": "DaskContext",
+                "parameters": {
+                    "cluster_type": "local",
+                    "forward_worker_logger": "distributed.worker",
+                    "forward_worker_logger_level": 20,
+                },
+            },
+        ],
     }
 
-    raw = load_section(payload, DaskContextSectionRaw).dask_context
-    assert raw is not None
-    ctx = build_dask_context(raw)
+    raw = load_section(payload, ContextManagersSectionRaw).context_managers
+    ctx = build_context_managers(raw)[0]
     assert isinstance(ctx, DaskContext)
     assert ctx._forward_worker_logger == "distributed.worker"
     assert ctx._forward_worker_logger_level == 20
+
+
+@pytest.mark.unit
+def test_context_manager_building_from_payload_declaration():
+    CONTEXT_MANAGER_EVENTS.clear()
+    payload = {
+        "context_managers": [
+            {
+                "module": "tests.ut.triggering.test_triggering",
+                "context_manager": "RecordingContextManager",
+                "parameters": {"marker": "payload"},
+            },
+            {
+                "module": "tests.ut.triggering.test_triggering",
+                "context_manager": "RecordingContextManager",
+                "parameters": {"marker": "inactive"},
+                "active": False,
+            },
+        ],
+    }
+
+    context_managers = build_context_managers(load_section(payload, ContextManagersSectionRaw).context_managers)
+
+    assert len(context_managers) == 1
+    with context_managers[0]:
+        CONTEXT_MANAGER_EVENTS.append("inside")
+    assert CONTEXT_MANAGER_EVENTS == ["enter:payload", "inside", "exit:payload"]

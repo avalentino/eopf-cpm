@@ -17,7 +17,9 @@
 All stores are based on the main abstract EOProductStore class.
 """
 
-__all__ = ["open_datatree", "write_datatree"]
+from __future__ import annotations
 
 from eopf.store.reader_dispatcher import open_datatree
 from eopf.store.writer_dispatcher import write_datatree
+
+__all__ = ["open_datatree", "write_datatree"]

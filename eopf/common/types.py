@@ -82,34 +82,6 @@ def ensure_zarr_format(value: int) -> ZarrFormat:
     return cast(ZarrFormat, value)
 
 
-class Singleton(type):
-    """
-    Singleton pattern holder to use as metaclass
-
-    Can hold multiple singleton in the same
-
-    """
-
-    _instances: dict[Any, Any] = {}
-
-    def __call__(cls, *args: Any, **kwargs: Any) -> Any:
-        """Return the existing singleton instance or create it."""
-        if cls not in cls._instances:
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
-        return cls._instances[cls]
-
-    def clear(cls, *, gc_collect: bool = False) -> None:
-        """Clear the cached singleton instance for this class."""
-        cls._instances.pop(cls, None)
-        if gc_collect:
-            import gc
-
-            gc.collect()
-
-    def is_instantiated(cls) -> bool:
-        return cls in cls._instances
-
-
 # --------------------------------
 # Future protocol
 # --------------------------------

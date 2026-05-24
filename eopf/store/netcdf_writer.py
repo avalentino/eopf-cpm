@@ -27,6 +27,7 @@ from xarray import DataTree
 
 from eopf.common.xarray_utils import sanitize_datatree_attrs_for_netcdf
 from eopf.store.abstract import EOWriter
+from eopf.store.constants import NETCDF_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
 
 
@@ -36,7 +37,7 @@ class EODataTreeNetCdfWriter(EOWriter):
     Xarray datatree to_netcdf wrapper to provide default parameters value and format datatree
     """
 
-    EXTENSIONS = (".nc", ".nc.zip")
+    EXTENSIONS = NETCDF_EXTENSIONS
     DEFAULT_EXTENSION = ".nc"
     ALLOWED_MODE = (
         "w",

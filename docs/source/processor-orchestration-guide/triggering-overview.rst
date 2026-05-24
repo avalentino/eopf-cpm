@@ -16,9 +16,9 @@ inputs, running the workflow, and writing the declared outputs.
 
 When you run ``eopf trigger local``, ``local`` refers only to the fact
 that the triggering command itself runs on the current machine. It does
-not mean the payload will necessarily use a Dask ``local`` cluster. The
-payload ``dask_context`` still controls whether execution uses local
-Dask resources, Dask Gateway, or an existing scheduler address.
+not mean the payload will necessarily use a Dask ``local`` cluster. A
+Dask item in payload ``context_managers`` controls whether execution
+uses local Dask resources, Dask Gateway, or an existing scheduler address.
 
 The main information a user usually provides is:
 
@@ -57,6 +57,8 @@ If you are discovering triggering, the easiest way to read a payload is:
 - ``workflow`` declares the processing steps and how data moves between them.
 - triggering opens the declared inputs, runs the workflow, then writes
   the declared outputs.
+- ``workflow_callbacks`` can attach Python functions to workflow events
+  such as setup, before/after each unit, unit errors and teardown.
 
 In practice, most users only need three parts at first:
 
@@ -99,15 +101,17 @@ Most users start with one of these situations:
 You usually do not need these features at first:
 
 - ``external_modules`` for dynamic imports
-- advanced ``dask_context`` tuning beyond the cluster or client setup
+- advanced Dask context tuning beyond the cluster or client setup
   required by your processor
 - breakpoints
+- workflow callbacks
 - regex-based output routing
 - Kafka or web-based triggers
 
 If your processor relies on Dask, you still need to declare the
-appropriate ``dask_context`` in the payload. Triggering does not create
-that execution context automatically for you if not asked in the payload.
+appropriate ``DaskContext`` item in payload ``context_managers``.
+Triggering does not create that execution context automatically for you
+if not asked in the payload.
 
 Next steps
 ==========

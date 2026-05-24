@@ -44,6 +44,7 @@ Example:
     import eopf
     from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
 
+    eopf.EOConfiguration().load_default_file()
     eopf.EOConfiguration()["dask__export_graphs"] = "./graphs/"
 
     eopf.EOConfiguration().load_dict(
@@ -71,9 +72,9 @@ Example:
         print(ctx.cluster)
         print(ctx.client.dashboard_link)
 
-If no Dask parameters have been specified in EOConfiguration,
-``init_from_eo_configuration()`` falls back to the default behavior of
-:py:class:`~eopf.dask_utils.dask_context_manager.DaskContext`.
+``init_from_eo_configuration()`` expects ``dask_context__cluster_type`` to be
+available in EOConfiguration. Load the default configuration or provide this
+parameter explicitly before calling it.
 
 
 Instantiate DaskContext directly
@@ -119,7 +120,7 @@ Gateway example:
         cluster_config={
             "address": "<gateway-url>",
             "auth": {
-                "auth": "jupyterhub",
+                "type": "jupyterhub",
                 "api_token": "<token>",
             },
             "n_workers": 5,

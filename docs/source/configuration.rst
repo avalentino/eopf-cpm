@@ -195,11 +195,11 @@ Once the :py:class:`~eopf.config.config.EOConfiguration` singleton is imported a
 Indexing configuration parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Once the configuration is registered, one can load a parameter (for example ``general__title``) from the configuration singleton with :
+Once the configuration is registered, one can load a parameter (for example ``radiometric_correction__band_name``) from the configuration singleton with :
 
 .. jupyter-execute::
 
-   EOConfiguration().general__title
+   EOConfiguration().radiometric_correction__band_name
 
 Configuration values are not necessarily applied by the component that owns the
 same domain. For example, ``logging__level`` is no longer enforced globally by
@@ -216,13 +216,13 @@ One can also call :
 
    # If throws=False -> returns the value or None
    # If throws=True -> returns the value or raise an exception
-   EOConfiguration().get("general__title", throws=False) # returns the value or None
+   EOConfiguration().get("radiometric_correction__band_name", throws=False) # returns the value or None
 
 Additionally one can check if a parameter is available in the configuration with the following line :
 
 .. jupyter-execute::
 
-   EOConfiguration().has_value("general__title")
+   EOConfiguration().has_value("radiometric_correction__band_name")
 
 
 Validating that all mandatory parameters have a value

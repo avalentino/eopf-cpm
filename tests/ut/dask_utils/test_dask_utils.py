@@ -14,6 +14,8 @@
 # limitations under the License.
 import os
 import time
+from types import SimpleNamespace
+from unittest import mock
 
 import pytest
 
@@ -64,6 +66,14 @@ def test_get_distributed_client():
         assert get_distributed_client() is not None
 
     assert get_distributed_client() is None
+
+
+@pytest.mark.unit
+def test_get_distributed_client_ignores_stale_client_without_scheduler():
+    stale_client = SimpleNamespace(status="running", scheduler=None)
+
+    with mock.patch("distributed.get_client", return_value=stale_client):
+        assert get_distributed_client() is None
 
 
 @pytest.mark.unit

@@ -257,7 +257,7 @@ def scatter(data: Any, **kwargs: Any) -> Any:
 
 def get_distributed_client() -> "Client | None":
     """
-    Get the client, None if not available
+    Get the client, None if not available or no longer connected.
     """
     if not module_available("distributed"):
         return None
@@ -268,6 +268,8 @@ def get_distributed_client() -> "Client | None":
         client = get_client()
     except ValueError:
         client = None
+    if client is not None and (client.status != "running" or client.scheduler is None):
+        return None
     return client
 
 

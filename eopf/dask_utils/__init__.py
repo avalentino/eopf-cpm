@@ -19,5 +19,17 @@ Handles all interactions with dask
 """
 
 from eopf.dask_utils.dask_cluster_type import ClusterType
+from eopf.dask_utils.dask_helpers import (
+    clear_computation_interrupt,
+    computation_interrupted,
+    get_computation_interrupt_event,
+    signal_computation_interrupt,
+)
 
-__all__ = ["ClusterType"]
+__all__ = [
+    "ClusterType",
+    "clear_computation_interrupt",
+    "computation_interrupted",
+    "get_computation_interrupt_event",
+    "signal_computation_interrupt",
+]

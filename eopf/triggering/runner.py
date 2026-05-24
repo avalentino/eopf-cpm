@@ -161,6 +161,11 @@ EOConfiguration().register_requested_parameter(
     True,
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
 )
+EOConfiguration().register_requested_parameter(
+    "triggering__interrupt_grace_period",
+    2.0,
+    description="Seconds to wait after signalling distributed tasks before continuing SIGINT cleanup",
+)
 
 
 @dataclass

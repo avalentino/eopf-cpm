@@ -50,6 +50,7 @@ EOConfiguration().register_requested_parameter(
 )
 
 DoneCallback = Callable[[Any], Any]
+COMPUTATION_INTERRUPT_EVENT_NAME = "eopf-cpm-computation-interrupted"
 
 
 class ImmediateFuture:
@@ -271,6 +272,53 @@ def get_distributed_client() -> "Client | None":
     if client is not None and (client.status != "running" or client.scheduler is None):
         return None
     return client
+
+
+def get_computation_interrupt_event() -> Any | None:
+    """Return the shared distributed interrupt event, or None without an active client."""
+    client = get_distributed_client()
+    if client is None:
+        return None
+
+    from distributed import Event
+
+    return Event(COMPUTATION_INTERRUPT_EVENT_NAME, client=client)
+
+
+def clear_computation_interrupt() -> bool:
+    """Clear the shared interrupt event before starting a new computation."""
+    event = get_computation_interrupt_event()
+    if event is None:
+        return False
+    event.clear()
+    return True
+
+
+def signal_computation_interrupt() -> bool:
+    """Signal running distributed tasks that the current computation should stop."""
+    event = get_computation_interrupt_event()
+    if event is None:
+        return False
+    event.set()
+    return True
+
+
+def computation_interrupted(event: Any | str | None = None) -> bool:
+    """Return whether the shared interrupt event is set."""
+    if isinstance(event, str):
+        if not module_available("distributed"):
+            return False
+        from distributed import Event
+
+        event = Event(event)
+    elif event is None:
+        event = get_computation_interrupt_event()
+    if event is None:
+        return False
+    try:
+        return bool(event.is_set())
+    except RuntimeError:
+        return False
 
 
 def _is_distributed_future(value: Any) -> bool:

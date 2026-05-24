@@ -26,6 +26,7 @@ from warnings import warn
 import pytest
 import yaml
 from click.testing import CliRunner
+from xarray import DataTree
 
 from eopf import open_datatree
 from eopf.cli.cli_triggering_triggers import trigger_cli
@@ -805,7 +806,7 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
     processing_unit.processing_model.return_value = None
     processing_unit.get_mandatory_input_list.return_value = []
     processing_unit.get_mandatory_adf_list.return_value = []
-    processing_unit.run.return_value = {}
+    processing_unit.run.return_value = {"out": DataTree(name="output")}
     workflow = EOProcessorWorkFlow(
         workflow_units=[
             WorkFlowUnitDescription(
@@ -858,7 +859,7 @@ def test_workflow_teardown_callback_runs_after_pending_output_flush():
     processing_unit.processing_model.return_value = None
     processing_unit.get_mandatory_input_list.return_value = []
     processing_unit.get_mandatory_adf_list.return_value = []
-    processing_unit.run.return_value = {}
+    processing_unit.run.return_value = {"out": DataTree(name="output")}
     product_writer = mock.Mock()
     product_writer.write.return_value = OutputWriteStatus(
         writer_params={},

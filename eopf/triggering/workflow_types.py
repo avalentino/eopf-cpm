@@ -157,6 +157,10 @@ class WorkflowExecutionReport:
     units: list[WorkflowUnitReport] = field(default_factory=list)
     written_products: list[WrittenProductReport] = field(default_factory=list)
 
+    def written_product_paths(self) -> list[str]:
+        """Return the destination paths of products written by the workflow."""
+        return [product.path for product in self.written_products]
+
     def format(self) -> str:
         """Return a readable multi-line report for logs."""
         return "\n".join(_format_execution_report_lines(self))

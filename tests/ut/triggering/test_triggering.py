@@ -76,10 +76,14 @@ from eopf.triggering.workflow_callbacks import (
     WORKFLOW_EVENT_TEARDOWN,
     WorkflowCallbackContext,
 )
+from eopf.triggering.workflow_input import WorkflowInputManager
 from eopf.triggering.workflow_types import OutputWriteStatus, WorkflowExecutionReport
 
 WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
 CONTEXT_MANAGER_EVENTS: list[str] = []
+SAMPLE_OL_1_EFR_ZIP = (
+    "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
+)
 
 
 def _mock_processing_unit(
@@ -366,6 +370,47 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
             assert "measurements" in loaded_prod
             pf.rm(recursive=True)
     EOTemporaryFolder.clear(gc_collect=True)
+
+
+@pytest.mark.unit
+def test_triggering_regex_input_uses_regex_matching(tmp_path):
+    (tmp_path / "S01SIWSLC_20260408T174632.zarr").mkdir()
+    (tmp_path / "S01SIWSLC_20260408T174632.txt").touch()
+    (tmp_path / "S02MSIL1C_20260408T174632.zarr").touch()
+
+    results = WorkflowInputManager._get_input_product_path_list(
+        str(tmp_path),
+        PathType.Regex,
+        "slcs",
+        {},
+        r"S01.*\.zarr",
+        None,
+    )
+
+    assert set(results) == {str(tmp_path / "S01SIWSLC_20260408T174632.zarr")}
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_triggering_regex_input_uses_regex_matching_on_s3(
+    s3_test_data,
+    s3_config_real,
+):
+    full_path = os.path.join(f"{s3_test_data[0]}://{s3_test_data[1]}", SAMPLE_OL_1_EFR_ZIP)
+
+    results = WorkflowInputManager._get_input_product_path_list(
+        full_path,
+        PathType.Regex,
+        "olci",
+        {"storage_options": s3_config_real},
+        r".*/Oa12_.*\.nc",
+        None,
+    )
+
+    assert len(results) == 2
+    expected_prefix = f"{s3_test_data[0]}://{s3_test_data[1]}/{SAMPLE_OL_1_EFR_ZIP}/"
+    assert all(result.startswith(expected_prefix) for result in results)
+    assert all(result.endswith(".nc") for result in results)
 
 
 @pytest.mark.unit

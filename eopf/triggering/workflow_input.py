@@ -198,7 +198,7 @@ class WorkflowInputManager:
         if input_type == PathType.Regex:
             if regex is None:
                 raise KeyError("missing regex param in store_params for regex selection")
-            product_path_list = input_product_anypath.glob(regex)
+            product_path_list = input_product_anypath.find(regex, include_dirs=True)
             if multiplicity is not None:
                 verify_multiplicity(product_path_list, multiplicity)
             return [p.get_url_and_params()[0] for p in product_path_list]

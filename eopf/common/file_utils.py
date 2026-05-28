@@ -919,17 +919,24 @@ class AnyPath:
         item._detect_sub_filesystems()
         return item
 
-    def find(self, regex: str | None = None) -> list[Self]:
+    def find(self, regex: str | None = None, *, include_dirs: bool = False) -> list[Self]:
         """
         Find files under this path.
 
         :param regex: Regular expression to filter results. This expression is joined after the current path.
             A leading ``.*/`` is treated as zero or more child directories, so it also matches files directly
             under the current path.
+        :param include_dirs: Include directories in the returned paths.
         :return: List of matching paths.
         """
         path_regexes = self._find_regex_patterns(regex)
-        found_paths = (self._normalize_found_path(path) for path in self.fs.find(self.fs_path))
+        found_paths = (
+            self._normalize_found_path(path)
+            for path in self.fs.find(
+                self.fs_path,
+                withdirs=include_dirs,
+            )
+        )
         return [self._child_from_fs_path(path) for path in found_paths if self._matches_any_regex(path, path_regexes)]
 
     def glob(self, pattern: str) -> list[Self]:

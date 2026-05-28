@@ -70,6 +70,7 @@ from eopf.triggering.parsers import (
     load_section,
     normalize_legacy_dask_context_section,
 )
+from eopf.triggering.workflow_types import WorkflowExecutionReport
 
 if TYPE_CHECKING:
     from eopf.triggering.workflow import EOProcessorWorkFlow
@@ -207,6 +208,11 @@ class EORunner(ABC):
         self.eotemp_trigger_created: bool = False
         self._payload_dir: Path | None = None
         self._working_dir: Path | None = None
+        self._last_report = WorkflowExecutionReport(workflow_id="")
+
+    def get_report(self) -> WorkflowExecutionReport:
+        """Return the report for the latest execution."""
+        return self._last_report
 
     def run_from_file(
         self,
@@ -258,6 +264,7 @@ class EORunner(ABC):
 
         logger.debug(f" >> {EORunner.run.__qualname__}")
         logger.info(f"CPM Version {__version__}")
+        self._last_report = WorkflowExecutionReport(workflow_id="")
 
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
         workflow_id = EOConfiguration().get("triggering__id", "")
@@ -304,6 +311,13 @@ class EORunner(ABC):
                     teardown_metadata["exception_type"] = type(workflow_error).__name__
                     teardown_metadata["exception_message"] = str(workflow_error)
                 workflow.emit_workflow_teardown(teardown_metadata)
+                self._last_report = workflow.get_report()
+                if workflow_error is not None:
+                    self._last_report.status = "failed"
+                    self._last_report.exception_type = type(workflow_error).__name__
+                    self._last_report.exception_message = str(workflow_error)
+                    self._last_report.error_count = teardown_metadata["error_count"]
+                logger.info("\n%s", self._last_report.format())
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 

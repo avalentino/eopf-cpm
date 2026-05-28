@@ -45,6 +45,7 @@ from eopf.triggering.workflow_types import (
     WORKFLOW_CACHE_OUTPUT,
     OutputWriteStatus,
     OutputWriteStatuses,
+    WrittenProductReport,
     WorkflowProducts,
 )
 
@@ -60,12 +61,13 @@ def _log_write_job_finished(store_result: OutputWriteStatus, *, action: str) -> 
     """Log completion timing for delayed write jobs."""
     if not store_result.write_is_delayed:
         return
+    finished_at = store_result.write_finished_at or time.perf_counter()
     logger.info(
         "%s write job for output %s (%s) in %.2fs",
         action,
         store_result.product_id,
         store_result.product_path,
-        time.perf_counter() - store_result.write_started_at,
+        finished_at - store_result.write_started_at,
     )
 
 
@@ -231,6 +233,8 @@ class WorkflowOutputManager:
                 output_path=output_io_param.path,
                 apply_eoqc=output_io_param.apply_eoqc,
             )
+            store_instance.unit_identifier = str(unit_description.identifier)
+            store_instance.output_name = output_name
         except Exception as exc:
             self._run_callback(
                 WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR,
@@ -347,6 +351,21 @@ class WorkflowOutputManager:
         self.store_instances.clear()
         gc.collect()
 
+    def written_products_report(self) -> list[WrittenProductReport]:
+        """Return report entries for products written during the workflow run."""
+        return [
+            WrittenProductReport(
+                product_id=store_result.product_id,
+                path=store_result.product_path,
+                unit_identifier=store_result.unit_identifier,
+                output_name=store_result.output_name,
+                engine=store_result.engine,
+                write_total_seconds=store_result.write_total_seconds,
+            )
+            for store_results in self.available_store_instances.values()
+            for store_result in store_results
+        ]
+
     def clear_runtime_state(self) -> None:
         """Release retained products and store references owned by this run."""
         self.available_products.clear()
@@ -372,6 +391,8 @@ class WorkflowOutputManager:
             )
             raise
         store_result.job = None
+        if store_result.write_finished_at is None:
+            store_result.write_finished_at = time.perf_counter()
         _log_write_job_finished(store_result, action=action)
         self._run_callback(WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH, None, metadata)
 

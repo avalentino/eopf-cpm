@@ -57,8 +57,8 @@ from eopf.triggering.parsers import (
     WorkflowSectionRaw,
     build_context_managers,
     build_io,
-    build_workflow_unit,
     build_workflow_callbacks,
+    build_workflow_unit,
     load_section,
     normalize_legacy_dask_context_section,
     validate_triggering_payload_structure,
@@ -67,16 +67,16 @@ from eopf.triggering.payload_loader import load_triggering_payload_file, prepare
 from eopf.triggering.runner import ParsersResults
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 from eopf.triggering.workflow_callbacks import (
-    WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH,
-    WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH,
+    WORKFLOW_EVENT_BEFORE_UNIT,
     WORKFLOW_EVENT_ON_UNIT_ERROR,
     WORKFLOW_EVENT_SETUP,
     WORKFLOW_EVENT_TEARDOWN,
     WorkflowCallbackContext,
 )
-from eopf.triggering.workflow_types import OutputWriteStatus
+from eopf.triggering.workflow_types import OutputWriteStatus, WorkflowExecutionReport
 
 WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
 CONTEXT_MANAGER_EVENTS: list[str] = []
@@ -939,6 +939,61 @@ def test_workflow_teardown_callback_runs_after_pending_output_flush():
 
 
 @pytest.mark.unit
+def test_workflow_execution_report_collects_timings_and_written_products():
+    processing_unit = _mock_processing_unit("unit")
+    processing_unit.run.return_value = {"out": DataTree(name="output")}
+    product_writer = mock.Mock()
+    product_writer.write.return_value = OutputWriteStatus(
+        writer_params={},
+        reopen_params=None,
+        product_path="output.zarr",
+        product_name="output",
+        product_id="OUTPUT",
+        engine="cpm_zarr",
+        job=ImmediateJob(),
+        write_started_at=0.0,
+        write_is_delayed=False,
+        write_submit_seconds=0.1,
+        write_finished_at=0.1,
+    )
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[_workflow_unit(processing_unit, outputs={"out": "OUTPUT"})],
+    )
+    workflow._product_writer = product_writer
+    report = WorkflowExecutionReport(workflow_id="run-id")
+
+    workflow._run(
+        inputs={},
+        output_io_products={
+            "OUTPUT": EOOutputProductParserResult(
+                id="OUTPUT",
+                path="output.zarr",
+                path_type=PathType.File,
+                engine="cpm_zarr",
+                writer_params={},
+                reopen_params=None,
+                apply_eoqc=False,
+            ),
+        },
+        eoqc_processor=mock.Mock(),
+        validate=False,
+        validation_mode=ValidationMode.STRUCTURE,
+        available_adfs={},
+        report=report,
+    )
+
+    assert report.status == "completed"
+    assert report.processing_seconds >= 0.0
+    assert report.output_writing_seconds >= 0.0
+    assert report.units[0].identifier == "unit"
+    assert report.units[0].output_names == ["out"]
+    assert report.written_products[0].product_id == "OUTPUT"
+    assert report.written_products[0].path == "output.zarr"
+    assert report.written_products[0].unit_identifier == "unit"
+    assert report.written_products[0].output_name == "out"
+
+
+@pytest.mark.unit
 def test_workflow_run_emits_on_unit_error_callback():
     events: list[tuple[str, dict[str, Any]]] = []
 
@@ -1121,6 +1176,25 @@ def test_workflow_rejects_dependency_on_allowed_to_fail_unit_output():
                 _workflow_unit(downstream_unit, inputs={"source": "optional_output"}),
             ],
         )
+
+
+@pytest.mark.unit
+def test_workflow_planner_resolves_dotted_unit_name_dependency():
+    calibration_unit = _mock_processing_unit("Calibration.1")
+    reference_dem_unit = _mock_processing_unit("ReferenceDEM.2", mandatory_inputs=["slcs"])
+
+    workflow = EOProcessorWorkFlow(
+        workflow_units=[
+            _workflow_unit(calibration_unit, outputs={"slcs": "slcs"}),
+            _workflow_unit(reference_dem_unit, inputs={"slcs": "Calibration.1.slcs"}),
+        ],
+    )
+
+    calibration_index = workflow.plan.punits_indices["Calibration.1"]
+    reference_dem_index = workflow.plan.punits_indices["ReferenceDEM.2"]
+
+    assert calibration_index in workflow.plan.processing_units_graph.graph[reference_dem_index]
+    assert not workflow.plan.processing_units_weak_graph.is_leaf(calibration_index)
 
 
 @pytest.mark.unit

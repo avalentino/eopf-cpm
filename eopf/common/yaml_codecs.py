@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -94,6 +94,7 @@ def build_blosc_codec(spec: BloscSpec, *, zarr_format: ZarrFormat) -> Any:
         cname=spec.cname,
         clevel=spec.clevel,
         shuffle=spec.shuffle,
+        blocksize=spec.blocksize,
     )
 
 

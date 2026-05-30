@@ -41,6 +41,11 @@ following template can be found in the installation folder
       triggering__create_temporary: true
       # Ensure that the temporary folder is reachable from the workers, default to false
       triggering__temporary_shared: true
+      # Parameters forwarded when writing/reopening temporary workflow cache products
+      # The cache format is always cpm_zarr for compatibility.
+      triggering__cache_writer_params:
+        mode: w
+      triggering__cache_reader_params: {}
       # Validate the outputs of the processing units
       triggering__validate_run: true
       # Validate and log the workflow plan without opening products, running units, or writing outputs
@@ -118,8 +123,9 @@ following template can be found in the installation folder
         l1a: output_l1a_internal
         # "processing_unit_output_regex" : "io output id", supports regex on the processor output name
         l1b_.*: output_folder
-        # Special "cache" output to put the product in a temporary folder then reload from disc
-        # Only working if triggering__create_temporary=True, it is cleanup at the end
+        # Special "cache" output to put the product in a temporary folder then reload from disc.
+        # Only working if triggering__create_temporary=True, it is cleaned up at the end.
+        # Cache products are written and reopened with cpm_zarr.
         l1b_intermediate: cache
       # Any parameters to pass to the **kwargs of the ProcessingUnit
       parameters: # Optional
@@ -356,6 +362,8 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
+    * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
+    * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
     * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"triggering__opentelemetry_enabled"** : enable optional OpenTelemetry spans for triggering workflows and processing units, default false. When false, OpenTelemetry is not imported.
@@ -515,6 +523,10 @@ context_managers
             cluster_config:
               n_workers: 4
             client_config: {}
+            wait_for_workers: true
+            wait_timeout: 120
+            wait_raises: true
+            connect_timeout: 60
 
     In many managed Dask Gateway/JupyterHub deployments, the gateway URL and
     authentication are discovered automatically by Dask Gateway from the
@@ -539,9 +551,16 @@ context_managers
                 api_token: $JUPYTERHUB_API_TOKEN
               n_workers: 4
             client_config: {}
+            wait_for_workers: true
+            connect_timeout: 60
 
     ``cluster_config.auth.type`` is passed to Dask Gateway authentication. The
     remaining ``auth`` keys are forwarded as authentication keyword arguments.
+    ``wait_for_workers``, ``wait_timeout``, ``wait_raises`` and
+    ``connect_timeout`` are CPM ``DaskContext`` parameters and must be placed
+    beside ``cluster_config``, not inside it. ``wait_timeout`` is for waiting
+    for workers after the client exists; ``connect_timeout`` is for Dask
+    Gateway cluster creation or connection.
 
 dask_config
     (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.

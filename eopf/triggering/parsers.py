@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -473,7 +473,8 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
         writer_cls = get_writer_by_target(raw.path)
 
     if "mode" in writer_params and writer_params["mode"] not in writer_cls.allowed_mode():
-        raise TriggeringConfigurationError(f"{writer_params['mode']} not allowed by store {writer_cls.__name__}")
+        mode = writer_params["mode"]
+        raise TriggeringConfigurationError(f"{mode} not allowed by store {writer_cls.__name__}")
 
     return EOOutputProductParserResult(
         id=raw.id,
@@ -558,8 +559,9 @@ def _build_id_mapping(items: list[Any], section_name: str) -> dict[str, Any]:
             duplicated_ids.add(item.id)
         mapped[item.id] = item
     if duplicated_ids:
+        formatted_ids = ", ".join(sorted(duplicated_ids))
         raise TriggeringConfigurationError(
-            f"Duplicated id(s) in io.{section_name}: {', '.join(sorted(duplicated_ids))}",
+            f"Duplicated id(s) in io.{section_name}: {formatted_ids}",
         )
     return mapped
 

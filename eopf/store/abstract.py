@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -42,14 +42,33 @@ class EOWriter(ABC):
         **kwargs: Any,
     ) -> Any:
         """
+        Write ``dtree`` to ``filename_or_obj``.
 
         Parameters
         ----------
         dtree
+            DataTree to write.
         filename_or_obj
+            Output path, URL, store, or file-like object accepted by the
+            concrete writer backend.
         kwargs
+            Writer-specific options.
+
+        Returns
+        -------
+        Any
+            Backend-specific write result.
+
+            Synchronous writes must be complete before returning. Their return
+            value is intentionally backend-specific and callers must not rely
+            on it being the output path.
+
+            Lazy writes, for example when a writer supports ``compute=False``,
+            must return a Dask delayed object representing the pending write.
+            Callers that need to schedule asynchronous writes should detect and
+            compute that delayed object.
         """
-        ...
+        raise NotImplementedError
 
     @classmethod
     def guess_can_write(cls, filename_or_obj: str | Path | Any) -> bool:
@@ -118,7 +137,7 @@ class EOReader(ABC):
             Reader-specific defaults, validation, and interpretation are handled
             by the underlying reader implementation, not by this interface.
         """
-        ...
+        raise NotImplementedError
 
     @classmethod
     def guess_can_open(cls, filename_or_obj: str | Path | Any) -> bool:

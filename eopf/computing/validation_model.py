@@ -166,7 +166,8 @@ class EOProcessingModel(BaseModel):
             raise EOComputingModelError("modes must include a config for default_mode")
         missing_modes = set(self.available_modes) - set(self.modes_config.keys())
         if missing_modes:
-            raise EOComputingModelError(f"modes is missing configs for: {', '.join(missing_modes)}")
+            formatted_missing_modes = ", ".join(missing_modes)
+            raise EOComputingModelError(f"modes is missing configs for: {formatted_missing_modes}")
         return self
 
 

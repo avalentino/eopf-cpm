@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -188,12 +188,12 @@ def test_gateway():
             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
             "worker_memory": 1,
             "n_workers": 1,
-            "connect_timeout": 600,
-            "wait_for_workers": True,
-            "wait_timeout": 800,
-            "wait_raises": True,
         },
         client_config={"timeout": "320s"},
+        connect_timeout=600,
+        wait_for_workers=True,
+        wait_timeout=800,
+        wait_raises=True,
     ) as ctx:
         print(f"DASK Context : {ctx}")
 
@@ -320,9 +320,9 @@ def test_gateway_mock():
                         "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
                         "worker_memory": 4,
                         "n_workers": 4,
-                        "connect_timeout": 60,
                     },
                     client_config={"timeout": "320s"},
+                    connect_timeout=60,
                 ) as ctx:
                     print(f"DASK Context : {ctx}")
 
@@ -342,9 +342,9 @@ def test_gateway_mock():
                         cluster_type=ClusterType.GATEWAY,
                         cluster_config={
                             "address": "dummy_address",
-                            "connect_timeout": 1,
                         },
                         client_config={"timeout": "320s"},
+                        connect_timeout=1,
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
 
@@ -353,11 +353,11 @@ def test_gateway_mock():
                         cluster_type=ClusterType.GATEWAY,
                         cluster_config={
                             "address": "dummy_address",
-                            "wait_for_workers": True,
-                            "wait_timeout": 1,
                             "n_workers": 400,
                         },
                         client_config={"timeout": "320s"},
+                        wait_for_workers=True,
+                        wait_timeout=1,
                     ) as ctx:
                         print(f"DASK Context : {ctx}")
 
@@ -390,6 +390,37 @@ def test_forward_worker_logger_level_is_forwarded():
 
 
 @pytest.mark.unit
+def test_wait_options_are_explicit_dask_context_options():
+    with mock.patch("eopf.dask_utils.dask_context_manager.LocalCluster") as local_cluster:
+        ctx = DaskContext(
+            cluster_type=ClusterType.LOCAL,
+            cluster_config={"n_workers": 1, "dashboard_address": None},
+            wait_for_workers=True,
+            wait_timeout=12,
+            wait_raises=False,
+            connect_timeout=34,
+        )
+
+    local_cluster.assert_called_once_with(n_workers=1, dashboard_address=None)
+    assert ctx._wait_workers is True
+    assert ctx._wait_timeout == 12
+    assert ctx._wait_raises is False
+    assert ctx._connect_timeout == 34
+
+
+@pytest.mark.unit
+def test_wait_options_in_cluster_config_are_not_interpreted():
+    with mock.patch("eopf.dask_utils.dask_context_manager.LocalCluster") as local_cluster:
+        ctx = DaskContext(
+            cluster_type=ClusterType.LOCAL,
+            cluster_config={"n_workers": 1, "wait_for_workers": True},
+        )
+
+    local_cluster.assert_called_once_with(n_workers=1, wait_for_workers=True)
+    assert ctx._wait_workers is False
+
+
+@pytest.mark.unit
 def test_address_cluster_missing_address():
     with pytest.raises(TriggeringConfigurationError):
         DaskContext(cluster_type=ClusterType.ADDRESS, client_config={})
@@ -405,6 +436,10 @@ def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_
             "dask_context__task_stream_file": str(tmp_path / "task-stream.html"),
             "dask_context__memory_sampler_file": str(tmp_path / "memory.csv"),
             "dask_context__memory_sampler_config__interval": 0.5,
+            "dask_context__wait_for_workers": True,
+            "dask_context__wait_timeout": 45,
+            "dask_context__wait_raises": False,
+            "dask_context__connect_timeout": 67,
         },
     )
 
@@ -413,6 +448,10 @@ def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_
         assert ctx._task_stream_file == str(tmp_path / "task-stream.html")
         assert ctx._memory_sampler_file == tmp_path / "memory.csv"
         assert ctx._memory_sampler_config == {"interval": 0.5}
+        assert ctx._wait_workers is True
+        assert ctx._wait_timeout == 45
+        assert ctx._wait_raises is False
+        assert ctx._connect_timeout == 67
         assert "interval" not in ctx._client_config
     finally:
         conf.clear_loaded_configurations()

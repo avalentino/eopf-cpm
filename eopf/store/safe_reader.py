@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -22,14 +22,13 @@ EOSafeStore implementation
 import copy
 import logging
 import os
-from collections.abc import MutableMapping
+from collections.abc import Hashable, MutableMapping
 from pathlib import Path
 from re import match
 from typing import (
     Any,
     Callable,
     Dict,
-    Hashable,
     Optional,
     Tuple,
     Union,
@@ -587,8 +586,9 @@ class EODataTreeSafeReader(EOReader):
             return data_with_coord
 
         except Exception as err:
+            long_name = eov.attrs["long_name"]
             raise EOVariableAssignCoordsError(
-                f"Can not assign {coords_dict} to {eov.attrs['long_name']}: {err}",
+                f"Can not assign {coords_dict} to {long_name}: {err}",
             ) from err
 
     def __has_missing_coord_description(self, namespace: str) -> bool:
@@ -671,8 +671,9 @@ class EODataTreeSafeReader(EOReader):
 
         # coordinates are assigned to eov based on dimensions
         # hence, if no dimension is assigned the coord is not used
+        source_path = eo_obj_description["source_path"]
         logger.warning(
-            f"{eo_obj_description['source_path']} is missing dimensions."
+            f"{source_path} is missing dimensions."
             f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
         )
         return []
@@ -769,7 +770,8 @@ class EODataTreeSafeReader(EOReader):
                         eo_obj_description[k] = eo_obj_attrs[legacy_attribute_name]
                     else:
                         raise StoreLoadFailure(
-                            f"{file_path}:{var_path}: Legacy attribute {legacy_attribute_name} can not be found in {eo_obj_attrs}!",
+                            f"{file_path}:{var_path}: Legacy attribute {legacy_attribute_name} "
+                            f"can not be found in {eo_obj_attrs}!",
                         )
                 else:
                     pass

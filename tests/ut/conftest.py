@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -816,6 +816,7 @@ def dask_gateway_context(
             "dashboard_address": 0,  # random dashboard port
         },
         client_config={"timeout": "320s"},
+        connect_timeout=60,
     ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx

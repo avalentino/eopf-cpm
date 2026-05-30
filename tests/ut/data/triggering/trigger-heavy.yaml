@@ -6,6 +6,9 @@ general_configuration:
   breakpoints__folder: ./breakpoints
   triggering__use_default_filename: False
   triggering__wait_before_exit: 1
+  triggering__cache_writer_params:
+    mode: "w"
+    compute: false
 workflow:
   - module: tests.ut.computing.test_abstract
     processing_unit: TestAbstractProcessor
@@ -67,6 +70,7 @@ context_managers:
       cluster_type: local
       cluster_config: { }
       client_config: { }
+      connect_timeout: 60
 logging:
   - "./default.json"
 config:

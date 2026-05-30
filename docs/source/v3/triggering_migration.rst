@@ -66,6 +66,10 @@ Before:
      cluster_config:
        n_workers: 6
        threads_per_worker: 1
+       wait_for_workers: true
+       wait_timeout: 120
+       wait_raises: true
+       connect_timeout: 60
      client_config: {}
      performance_report_file: report.html
      task_stream_file: task-stream.html
@@ -89,6 +93,10 @@ After:
            n_workers: 6
            threads_per_worker: 1
          client_config: {}
+         wait_for_workers: true
+         wait_timeout: 120
+         wait_raises: true
+         connect_timeout: 60
          performance_report_file: report.html
          task_stream_file: task-stream.html
          memory_sampler_file: memory.csv
@@ -101,6 +109,14 @@ After:
 The values that used to be directly under ``dask_context`` move
 unchanged under the ``parameters`` mapping. The ``module`` and
 ``context_manager`` fields tell triggering what to import and instantiate.
+
+The worker wait options and gateway connection timeout are no longer accepted
+inside ``cluster_config``. Move ``wait_for_workers``, ``wait_timeout``,
+``wait_raises`` and ``connect_timeout`` next to ``cluster_config`` and
+``client_config`` under ``parameters``. They are CPM ``DaskContext`` options,
+not Dask cluster constructor options. ``wait_timeout`` controls the worker
+readiness wait after client creation; ``connect_timeout`` controls Dask Gateway
+cluster creation or connection.
 
 The top-level ``dask_config`` section is unchanged. It is still entered
 before ``context_managers``, so Dask configuration values are visible

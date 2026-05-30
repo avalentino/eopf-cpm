@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -518,36 +518,44 @@ def _process_variable_dims(
 
         ref = dim_info[dim]
         if length != ref["length"]:
+            ref_length = ref["length"]
+            ref_path = ref["path"]
+            ref_variable = ref["variable"]
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
                 (
                     f"Dimension '{dim}' has inconsistent lengths: "
                     f"{length} at {rel_path}/{var_name}, but "
-                    f"{ref['length']} at {ref['path']}/{ref['variable']}. "
+                    f"{ref_length} at {ref_path}/{ref_variable}. "
                     "If resolutions differ, use dimension names x_10m, x_20m, etc."
                 ),
                 logger,
             )
         if (coords is None) != (ref["coords"] is None):
+            coord_status = "missing" if coords is None else "present"
+            ref_coord_status = "missing" if ref["coords"] is None else "present"
+            ref_path = ref["path"]
+            ref_variable = ref["variable"]
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
                 (
                     f"Dimension '{dim}' coordinate presence mismatch: "
-                    f"{'missing' if coords is None else 'present'} at {rel_path}/{var_name}, "
-                    f"but {'missing' if ref['coords'] is None else 'present'} "
-                    f"at {ref['path']}/{ref['variable']}."
+                    f"{coord_status} at {rel_path}/{var_name}, "
+                    f"but {ref_coord_status} at {ref_path}/{ref_variable}."
                 ),
                 logger,
             )
         if coords is not None and ref["coords"] is not None and not coords.equals(ref["coords"]):
+            ref_path = ref["path"]
+            ref_variable = ref["variable"]
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
                 (
                     f"Dimension '{dim}' has inconsistent coordinate values between "
-                    f"{rel_path}/{var_name} and {ref['path']}/{ref['variable']}. "
+                    f"{rel_path}/{var_name} and {ref_path}/{ref_variable}. "
                     "If grids differ, use different dimension names."
                 ),
                 logger,

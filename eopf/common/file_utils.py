@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -204,7 +204,8 @@ class PathModel:
             return path
         if path.startswith(f"{protocol}://"):
             return path
-        return f"{protocol}://{path.lstrip('/')}"
+        stripped_path = path.lstrip("/")
+        return f"{protocol}://{stripped_path}"
 
     def _local_fs_path_to_url(self, path: str) -> str:
         if os.path.isabs(path):
@@ -919,7 +920,7 @@ class AnyPath:
         item._detect_sub_filesystems()
         return item
 
-    def find(self, regex: str | None = None) -> list[Self]:
+    def find(self, regex: str | None = None, *, include_dirs: bool = False) -> list[Self]:
         """
         Find files under this path.
 
@@ -929,7 +930,8 @@ class AnyPath:
         :return: List of matching paths.
         """
         path_regexes = self._find_regex_patterns(regex)
-        found_paths = (self._normalize_found_path(path) for path in self.fs.find(self.fs_path))
+        found = self.fs.find(self.fs_path, withdirs=include_dirs)
+        found_paths = (self._normalize_found_path(path) for path in found)
         return [self._child_from_fs_path(path) for path in found_paths if self._matches_any_regex(path, path_regexes)]
 
     def glob(self, pattern: str) -> list[Self]:

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,34 +21,20 @@ write_datatree
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional
+
+from eopf.exceptions.errors import EONoRegisteredWriterError
+from eopf.store.writer_registry import EOWriterRegistry
 
 if TYPE_CHECKING:
     from xarray import DataTree
 
     from eopf.store.abstract import EOWriter
 
-from eopf.exceptions.errors import EONoRegisteredWriterError
-from eopf.store.constants import NETCDF_EXTENSIONS, ZARR_EXTENSIONS
-from eopf.store.writer_registry import EOWriterRegistry
-
-
 _DEFAULT_WRITER_NAMES = ("cpm_netcdf", "cpm_zarr")
-
-
-def _default_writer_names_for_target(filename_or_obj: str | Path | Any) -> tuple[str, ...]:
-    """Return the default writer names whose suffixes match the target."""
-    if not isinstance(filename_or_obj, (str, Path)):
-        return _DEFAULT_WRITER_NAMES
-
-    suffixes = "".join(Path(filename_or_obj).suffixes).lower()
-    if suffixes.endswith(ZARR_EXTENSIONS):
-        return ("cpm_zarr",)
-    if suffixes.endswith(NETCDF_EXTENSIONS):
-        return ("cpm_netcdf",)
-
-    return _DEFAULT_WRITER_NAMES
+logger = logging.getLogger(__name__)
 
 
 def _ensure_default_writer_registered(name: str) -> bool:
@@ -75,8 +61,7 @@ def _ensure_default_writer_registered(name: str) -> bool:
 
 def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None = None) -> None:
     """Register built-in writers needed for a target, or all built-ins when no target is known."""
-    names = _DEFAULT_WRITER_NAMES if filename_or_obj is None else _default_writer_names_for_target(filename_or_obj)
-    for name in names:
+    for name in _DEFAULT_WRITER_NAMES:
         _ensure_default_writer_registered(name)
 
 
@@ -90,6 +75,13 @@ def get_writer_by_target(filename_or_obj: str | Path | Any) -> type[EOWriter]:
     """Get a writer for a target after registering matching built-in writers lazily."""
     _ensure_default_writers_registered(filename_or_obj)
     return EOWriterRegistry.get_by_target(filename_or_obj)
+
+
+def _writer_name(writer_cls: type[EOWriter]) -> str:
+    for name, registered_writer in EOWriterRegistry.available().items():
+        if registered_writer is writer_cls:
+            return name
+    return writer_cls.__name__
 
 
 def assert_writer_available(
@@ -148,8 +140,22 @@ def write_datatree(
         Optional explicit writer name.
     kwargs
         Extra arguments forwarded to the writer.
+
+    Returns
+    -------
+    Any
+        The selected writer's backend-specific write result. If the writer was
+        called lazily, for example with ``compute=False``, this may be a Dask
+        delayed object representing the pending write.
     """
     writer_cls = get_writer_by_name(engine) if engine is not None else get_writer_by_target(filename_or_obj)
+    selected_engine = engine if engine is not None else _writer_name(writer_cls)
+    logger.info(
+        "Selected writer engine '%s' (%s) for %s",
+        selected_engine,
+        writer_cls.__name__,
+        filename_or_obj,
+    )
 
     writer = writer_cls()
     return writer.write(dtree=dtree, filename_or_obj=filename_or_obj, **kwargs)

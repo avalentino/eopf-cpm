@@ -3,7 +3,7 @@
 # Define the license header content
 read -r -d '' LICENSE <<'EOF'
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.

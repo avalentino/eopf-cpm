@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -66,7 +66,7 @@ class EOPFCLI(click.Group):
 )
 def eopf_cli() -> None:  # pragma: no cover
     """Root command group for CPM command-line tools."""
-    ...
+    return None
 
 
 T = TypeVar("T")

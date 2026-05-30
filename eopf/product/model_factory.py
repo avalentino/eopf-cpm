@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -162,8 +162,9 @@ class EOPFModelFactory:
                 registered_any = True
 
         if not registered_any:
+            formatted_paths = ", ".join(str(path) for path in paths)
             raise FileNotFoundError(
-                f"None of the configured model paths exist: {', '.join(str(path) for path in paths)}",
+                f"None of the configured model paths exist: {formatted_paths}",
             )
 
     def _get_default_model_paths(self) -> list[Path]:

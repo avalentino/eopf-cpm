@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,8 +20,9 @@ EODataTreeStore implementation
 """
 
 import logging
+from collections.abc import Hashable, Mapping
 from pathlib import Path
-from typing import Any, Hashable, Mapping
+from typing import Any
 
 from xarray import DataTree
 from zarr.errors import ContainsGroupError
@@ -72,7 +73,10 @@ class EODataTreeZarrWriter(EOWriter):
 
         Returns
         -------
-
+        Any
+            Result returned by xarray ``DataTree.to_zarr``. For synchronous
+            writes this is backend-specific. With ``compute=False``, xarray may
+            return a Dask delayed write object.
         """
 
         logger = logging.getLogger("eopf.store.xarray_zarr_writer")

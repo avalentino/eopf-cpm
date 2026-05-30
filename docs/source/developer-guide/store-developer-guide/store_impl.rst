@@ -75,7 +75,16 @@ They request to implement:
   - write : the reading function
   - guess_can_write : semantic guessing of the capability to write the product path : Absolutely no file exist check in this !!!!
 
-Then by adding the EOWriterRegistry.register annotation you can enlist your reader to be available when using eopf.write_datatree function
+Then by adding the EOWriterRegistry.register annotation you can enlist your writer to be available when using
+eopf.write_datatree function.
+
+Writers registered with the default ``discoverable_by_target=True`` participate in target-based discovery when
+``write_datatree(..., engine=None)`` is used. In that case, the registry calls ``guess_can_write`` on registered
+discoverable writers and raises an ambiguity error if more than one writer matches the target.
+
+Writers registered with ``discoverable_by_target=False`` are excluded from automatic target discovery, but remain
+available by explicit engine name. This is useful for specialized or limited writers that should only be selected on
+purpose.
 
 
 .. jupyter-execute::
@@ -125,6 +134,16 @@ Then by adding the EOWriterRegistry.register annotation you can enlist your read
 
     print(f"Available writers after register: {EOWriterRegistry.available()}")
 
+
+To register a writer that must be selected explicitly:
+
+.. code-block:: python
+
+    @EOWriterRegistry.register("custom_fast_writer", discoverable_by_target=False)
+    class EOCustomFastWriter(EOWriter):
+        ...
+
+    write_datatree(dtree, "product.zarr", engine="custom_fast_writer")
 
 
 .. _Zarr: https://zarr.readthedocs.io/en/stable/

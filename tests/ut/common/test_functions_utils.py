@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -178,7 +178,6 @@ def test_run_with_timeout():
         "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
         "worker_memory": 4,
         "n_workers": 8,
-        "connect_timeout": 60,
     }
     # multiprocessing.set_start_method("spawn", force=True)
     classwithweak = ClassWithWeakRef()

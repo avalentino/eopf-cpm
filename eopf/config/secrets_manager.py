@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -50,7 +50,7 @@ class SecretsProvider(Protocol):
         Secret mapping, all available provider secrets, or None when the named
         secret is not provided by this provider.
         """
-        ...
+        raise NotImplementedError
 
     def resolve_secret_name(self, path: str) -> Optional[str]:
         """
@@ -64,7 +64,7 @@ class SecretsProvider(Protocol):
         -------
         Secret name to use for the path, or None when no binding matches.
         """
-        ...
+        raise NotImplementedError
 
 
 class SecretsManager(metaclass=Singleton):
@@ -130,7 +130,8 @@ class SecretsManager(metaclass=Singleton):
                 continue
             if secrets is not None:
                 logger.warning(
-                    f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
+                    f"Duplicate secret provider : {secret_name} was provided by {first_provider} "
+                    f"but also by {provider}",
                 )
 
         if secrets is not None:
@@ -165,7 +166,8 @@ class SecretsManager(metaclass=Singleton):
                 continue
             if secret_name is not None:
                 logger.warning(
-                    f"Duplicate secret provider : {secret_name} was provided by {first_provider} but also by {provider}",
+                    f"Duplicate secret provider : {secret_name} was provided by {first_provider} "
+                    f"but also by {provider}",
                 )
         if secret_name is not None:
             return secret_name

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -155,6 +155,16 @@ EOConfiguration().register_requested_parameter(
     "triggering__temporary_shared",
     False,
     description="Ensure that the temporary folder is reachable from all the dask worker",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__cache_writer_params",
+    {},
+    description="Writer parameters used for temporary workflow cache products",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__cache_reader_params",
+    {},
+    description="Reader parameters used to reopen temporary workflow cache products",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__progress_logging",

@@ -86,6 +86,14 @@ context_managers:
       memory_sampler_config:
         interval: 0.5
         measures: [ process, managed ]
+      # Wait for workers after the Dask client is created
+      wait_for_workers: false
+      # Timeout in seconds when wait_for_workers is enabled
+      wait_timeout: 120
+      # Raise when wait_for_workers times out
+      wait_raises: true
+      # Timeout in seconds for Dask Gateway cluster creation or connection
+      connect_timeout: 60
       # Forward distributed worker logs from this logger name
       forward_worker_logger: distributed.worker
       # Logging level used when forwarding distributed worker logs

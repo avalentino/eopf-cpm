@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -28,13 +28,13 @@ runtime `EOQCConfig` instances containing typed inspection objects.
 import logging
 import os
 import re
+from importlib import import_module
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, List, Mapping, Optional, Sequence, Union
 
 import dacite
 
-import eopf.qualitycontrol.impl  # noqa
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import nested_apply, semver_key, validate_semver
@@ -52,6 +52,7 @@ from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 logger = logging.getLogger(__name__)
 
 # Warning do not remove it initialise the factory
+import_module("eopf.qualitycontrol.impl")
 
 EOConfiguration().register_requested_parameter(
     name="qualitycontrol__folder",
@@ -463,8 +464,9 @@ class EOQCConfigRepository:
                 try:
                     validate_semver(inspection["version"], "inspection_version")
                 except ValueError as e:
+                    inspection_version = inspection["version"]
                     raise EOQCInspectionMalformed(
-                        f"Invalid inspection version semver in {inspection_file}: {inspection['version']}",
+                        f"Invalid inspection version semver in {inspection_file}: {inspection_version}",
                     ) from e
                 if inspection["identifier"] == inspection_id and inspection["version"] == inspection_version:
                     return inspection

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -217,7 +217,9 @@ class WorkflowInputManager:
         """Open one product with ``open_datatree`` and set its runtime name."""
         from eopf import open_datatree  # pylint: disable=import-outside-toplevel
 
+        reader_params = dict(reader_params)
+        reader_engine = reader_params.pop("engine", engine)
         logger.debug(f"Reading : {path} with params {reader_params}")
-        product = open_datatree(engine=engine, filename_or_obj=path, **reader_params)
+        product = open_datatree(engine=reader_engine, filename_or_obj=path, **reader_params)
         product.name = product_id
         return product

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -57,8 +57,8 @@ from eopf.triggering.parsers import (
     WorkflowSectionRaw,
     build_context_managers,
     build_io,
-    build_workflow_unit,
     build_workflow_callbacks,
+    build_workflow_unit,
     load_section,
     normalize_legacy_dask_context_section,
     validate_triggering_payload_structure,
@@ -67,15 +67,17 @@ from eopf.triggering.payload_loader import load_triggering_payload_file, prepare
 from eopf.triggering.runner import ParsersResults
 from eopf.triggering.workflow import EOProcessorWorkFlow, WorkFlowUnitDescription
 from eopf.triggering.workflow_callbacks import (
-    WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH,
-    WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH,
+    WORKFLOW_EVENT_BEFORE_UNIT,
     WORKFLOW_EVENT_ON_UNIT_ERROR,
     WORKFLOW_EVENT_SETUP,
     WORKFLOW_EVENT_TEARDOWN,
     WorkflowCallbackContext,
 )
+from eopf.triggering.workflow_input import WorkflowInputManager
+from eopf.triggering.workflow_output import WorkflowOutputManager
 from eopf.triggering.workflow_types import OutputWriteStatus
 
 WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
@@ -114,6 +116,99 @@ def _workflow_unit(
         step=step,
         validate=True,
         allowed_to_fail=allowed_to_fail,
+    )
+
+
+@pytest.mark.unit
+def test_cache_output_uses_configured_write_and_read_params(monkeypatch: pytest.MonkeyPatch):
+    class FakeTempFolder:
+        def get_uuid_subfolder(self):
+            return self
+
+        def get_url_and_params(self):
+            return "memory://cache-product", {"storage_options": {"token": "cache"}}
+
+    monkeypatch.setattr("eopf.triggering.workflow_output.EOTemporaryFolder", FakeTempFolder)
+    EOConfiguration()["triggering__create_temporary"] = True
+    EOConfiguration()["triggering__cache_writer_params"] = {"mode": "w", "compute": False}
+    EOConfiguration()["triggering__cache_reader_params"] = {"consolidated": False}
+
+    try:
+        output_io_param, output_id = WorkflowOutputManager._cache_output_io_param(
+            "prepared",
+            _workflow_unit(_mock_processing_unit("prepare")),
+        )
+    finally:
+        EOConfiguration()["triggering__cache_writer_params"] = {}
+        EOConfiguration()["triggering__cache_reader_params"] = {}
+
+    assert output_id == "prepare.prepared"
+    assert output_io_param.engine == "cpm_zarr"
+    assert output_io_param.writer_params == {
+        "mode": "w",
+        "compute": False,
+        "storage_options": {"token": "cache"},
+    }
+    assert output_io_param.reopen_params == {
+        "consolidated": False,
+        "storage_options": {"token": "cache"},
+    }
+
+
+@pytest.mark.unit
+def test_stored_output_reopens_with_reader_auto_discovery():
+    product_opener = mock.Mock(return_value=DataTree())
+    manager = WorkflowOutputManager(
+        plan=mock.Mock(),
+        product_writer=mock.Mock(),
+        product_opener=product_opener,
+        initial_products={},
+    )
+    manager.available_store_instances["outputs.output"] = [
+        OutputWriteStatus(
+            writer_params={},
+            reopen_params=None,
+            product_path="output.zarr",
+            product_name="output",
+            product_id="output",
+            engine="cpm_zarr",
+            job=None,
+            write_started_at=0.0,
+            write_is_delayed=False,
+        ),
+    ]
+
+    manager.resolve_product_input("output")
+
+    product_opener.assert_called_once_with(
+        reader_params={},
+        engine=None,
+        path="output.zarr",
+        product_id="output",
+    )
+
+
+@pytest.mark.unit
+def test_open_product_uses_reader_params_engine_override(monkeypatch: pytest.MonkeyPatch):
+    opened = DataTree()
+    open_datatree = mock.Mock(return_value=opened)
+    monkeypatch.setattr("eopf.open_datatree", open_datatree)
+    reader_params = {"engine": "cpm_zarr", "storage_options": {"token": "cache"}}
+
+    product = WorkflowInputManager.open_product(
+        reader_params=reader_params,
+        engine=None,
+        path="output.zarr",
+        product_id="output",
+    )
+
+    assert product is opened
+    assert product.name == "output"
+    assert reader_params == {"engine": "cpm_zarr", "storage_options": {"token": "cache"}}
+    open_datatree.assert_called_once_with(
+        engine="cpm_zarr",
+        filename_or_obj="output.zarr",
+        storage_options={"token": "cache"},
     )
 
 
@@ -332,7 +427,9 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
     print(parser_results.io_config.output_products)
 
     assert EOWriterRegistry.contains(output_product_data[0].get("engine"))
-    assert parser_results.io_config.output_products[output_product_data[0]["id"]].writer_params == resolve_storage_options(
+    assert parser_results.io_config.output_products[
+        output_product_data[0]["id"]
+    ].writer_params == resolve_storage_options(
         payload["io"]
         .get("output_products", {})[0]
         .get(
@@ -454,7 +551,7 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED, full_image_ops):
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
     "TRIGGER_YAML_HEAVY_FILE_FILLED",
-    [{"size_x": 500, "size_y": 500, "chunk_x": 500, "chunk_y": 500, "nb_var": 2}],
+    [{"size_x": 500, "size_y": 500, "chunk_x": 500, "chunk_y": 500, "nb_var": 5000}],
     indirect=True,
 )
 def test_trigger_heavy_real_s3_temporary_folder(
@@ -659,7 +756,9 @@ def test_load_triggering_payload_file_resolves_env_vars_in_include_paths(tmp_pat
     workflow_file = tmp_path / "workflow.yaml"
     workflow_file.write_text("[]\n", encoding="utf-8")
     payload_file = tmp_path / "payload.yaml"
-    payload_file.write_text("workflow: $WORKFLOW_FILE\nio: {input_products: [], output_products: []}\n", encoding="utf-8")
+    payload_file.write_text(
+        "workflow: $WORKFLOW_FILE\nio: {input_products: [], output_products: []}\n", encoding="utf-8",
+    )
     monkeypatch.setenv("WORKFLOW_FILE", str(workflow_file))
 
     payload = load_triggering_payload_file(payload_file)
@@ -1259,6 +1358,10 @@ def test_context_manager_forward_worker_logger_parsing():
                 "context_manager": "DaskContext",
                 "parameters": {
                     "cluster_type": "local",
+                    "wait_for_workers": True,
+                    "wait_timeout": 12,
+                    "wait_raises": False,
+                    "connect_timeout": 34,
                     "forward_worker_logger": "distributed.worker",
                     "forward_worker_logger_level": 20,
                 },
@@ -1267,6 +1370,10 @@ def test_context_manager_forward_worker_logger_parsing():
     }
 
     raw = load_section(payload, ContextManagersSectionRaw).context_managers
+    assert raw[0].parameters["wait_for_workers"] is True
+    assert raw[0].parameters["wait_timeout"] == 12
+    assert raw[0].parameters["wait_raises"] is False
+    assert raw[0].parameters["connect_timeout"] == 34
     assert raw[0].parameters["forward_worker_logger"] == "distributed.worker"
     assert raw[0].parameters["forward_worker_logger_level"] == 20
 
@@ -1283,6 +1390,10 @@ def test_context_manager_forward_worker_logger_building():
                 "context_manager": "DaskContext",
                 "parameters": {
                     "cluster_type": "local",
+                    "wait_for_workers": True,
+                    "wait_timeout": 12,
+                    "wait_raises": False,
+                    "connect_timeout": 34,
                     "forward_worker_logger": "distributed.worker",
                     "forward_worker_logger_level": 20,
                 },
@@ -1293,6 +1404,10 @@ def test_context_manager_forward_worker_logger_building():
     raw = load_section(payload, ContextManagersSectionRaw).context_managers
     ctx = build_context_managers(raw)[0]
     assert isinstance(ctx, DaskContext)
+    assert ctx._wait_workers is True
+    assert ctx._wait_timeout == 12
+    assert ctx._wait_raises is False
+    assert ctx._connect_timeout == 34
     assert ctx._forward_worker_logger == "distributed.worker"
     assert ctx._forward_worker_logger_level == 20
 

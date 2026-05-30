@@ -51,11 +51,21 @@ The Dask context is split into the following parts:
   starts
 - ``forward_worker_logger_level``: logging level passed to
   ``Client.forward_logging(...)``
+- ``wait_for_workers``: CPM wait policy after client creation
+- ``wait_timeout``: timeout used when waiting for workers
+- ``wait_raises``: whether a worker wait timeout raises
+- ``connect_timeout``: timeout used when creating or connecting to a
+  Dask Gateway cluster
 
 As a rule of thumb:
 
 - put scheduler or cluster creation parameters in ``cluster_config``
 - put client connection parameters in ``client_config``
+- put CPM ``DaskContext`` behavior parameters such as
+  ``wait_for_workers``, ``wait_timeout``, ``wait_raises``,
+  ``connect_timeout``, ``performance_report_file``,
+  ``memory_sampler_file`` and ``forward_worker_logger`` directly in the
+  Dask context parameters
 - put Dask configuration keys in the top-level triggering payload
   ``dask_config``, or in Dask's normal ``dask.yaml`` / ``DASK_*``
   environment variables
@@ -75,9 +85,6 @@ Top level of the Dask context:
   workers to the local process
 - ``forward_worker_logger_level``: logging level used when forwarding
   worker logs
-
-Additional CPM keys in ``cluster_config``:
-
 - ``wait_for_workers``: wait for the minimum workers to be available
   before resuming. The minimum is computed from the actual cluster
   setup:
@@ -93,6 +100,10 @@ Additional CPM keys in ``cluster_config``:
 - ``wait_timeout``: timeout used when waiting for workers
 - ``wait_raises``: raise an exception if the timeout is reached before
   enough workers are ready
+
+These wait options are not ``cluster_config`` entries. ``cluster_config``
+is forwarded to Dask cluster constructors, so CPM-only options must be
+declared alongside ``cluster_config`` and ``client_config``.
 
 
 Supported cluster types
@@ -158,11 +169,15 @@ Common gateway keys are:
 - ``n_workers``: number of workers, or a scaling dictionary
 - ``address``: gateway URL
 - ``reuse_cluster``: reuse an existing cluster if possible
-- ``connect_timeout``: timeout for creating or connecting to the cluster
 
 The remaining gateway keys are forwarded to the Dask Gateway cluster
 creation logic. Their exact meaning depends on the Gateway deployment
 and its configured cluster options.
+
+Use the explicit ``wait_timeout`` DaskContext option to control the
+timeout for waiting for workers after client creation. Use the explicit
+``connect_timeout`` DaskContext option to control the timeout for
+creating or connecting to a Dask Gateway cluster.
 
 JupyterHub-backed deployments commonly provide the gateway address and
 authentication information through environment variables such as
@@ -223,6 +238,10 @@ Typical examples:
 - ``threads_per_worker``: ``cluster_config``
 - ``memory_limit``: ``cluster_config``
 - ``timeout`` for :py:class:`~distributed.Client`: ``client_config``
+- ``wait_for_workers`` / ``wait_timeout`` / ``wait_raises``:
+  top-level ``DaskContext`` parameters
+- ``connect_timeout`` for Dask Gateway creation/connection:
+  top-level ``DaskContext`` parameter
 - distributed config keys such as local directories:
   top-level ``dask_config``
 

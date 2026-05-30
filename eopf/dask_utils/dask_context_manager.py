@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -80,6 +80,14 @@ class DaskContext:
     memory_sampler_config : Optional[dict]
         config for the memory sampler, mainly interval and measure. If a measures list is in dict, one csv file will be
         exported per measure.
+    wait_for_workers: bool
+        Whether to wait for the configured minimum workers after client creation.
+    wait_timeout: int
+        Timeout in seconds for worker readiness.
+    wait_raises: bool
+        Whether worker readiness timeout should raise.
+    connect_timeout: int
+        Timeout in seconds for Dask Gateway cluster creation or connection.
     forward_worker_logger: Optional[str]
         Activate worker log forward on this logger name
     forward_worker_logger_level: int
@@ -96,22 +104,24 @@ class DaskContext:
         task_stream_file: Optional[Union[str, Path]] = None,
         memory_sampler_file: Optional[Union[str, Path]] = None,
         memory_sampler_config: Optional[dict[str, Any]] = None,
+        wait_for_workers: Optional[bool] = None,
+        wait_timeout: Optional[int] = None,
+        wait_raises: Optional[bool] = None,
+        connect_timeout: Optional[int] = None,
         forward_worker_logger: Optional[str] = None,
         forward_worker_logger_level: int = logging.NOTSET,
     ) -> None:
-        # from params
-        if cluster_type is None:
-            raise ValueError("Cluster type cannot be None")
-        self._cluster_type: ClusterType = ClusterType(cluster_type)
-        self._client_config: dict[str, Any] = client_config if client_config else {}
-        self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
-        self._wait_workers: bool = self._cluster_config.pop("wait_for_workers", False)
-        self._wait_timeout: int = self._cluster_config.pop("wait_timeout", 120)
-        self._wait_raises: bool = self._cluster_config.pop("wait_raises", True)
+        self._cluster_type = self._validated_cluster_type(cluster_type)
+        self._client_config = client_config if client_config else {}
+        self._cluster_config = cluster_config if cluster_config else {}
+        self._wait_workers = self._value_or_default(wait_for_workers, False)
+        self._wait_timeout = self._value_or_default(wait_timeout, 120)
+        self._wait_raises = self._value_or_default(wait_raises, True)
+        self._connect_timeout = self._value_or_default(connect_timeout, 60)
         self._performance_report_file = performance_report_file
         self._task_stream_file = task_stream_file
         self._memory_sampler_file = Path(memory_sampler_file) if memory_sampler_file is not None else None
-        self._memory_sampler_config: dict[str, Any] = memory_sampler_config if memory_sampler_config is not None else {}
+        self._memory_sampler_config = memory_sampler_config if memory_sampler_config is not None else {}
         self._forward_worker_logger: Optional[str] = forward_worker_logger
         self._forward_worker_logger_level: Optional[int] = forward_worker_logger_level
 
@@ -137,11 +147,22 @@ class DaskContext:
         )
 
         # detect any other client, this might cause conflict on the cluster
-        if self._cluster_type is not None:
-            self._detect_existing_client()
+        self._detect_existing_client()
 
         # setup cluster
         self._setup_cluster(self._cluster_type)
+
+    @staticmethod
+    def _validated_cluster_type(cluster_type: ClusterType | str) -> ClusterType:
+        if cluster_type is None:
+            raise ValueError("Cluster type cannot be None")
+        return ClusterType(cluster_type)
+
+    @staticmethod
+    def _value_or_default[T](value: Optional[T], default: T) -> T:
+        if value is None:
+            return default
+        return value
 
     def _setup_cluster(self, cluster_type: ClusterType | None) -> None:
         setup_dict: dict[ClusterType | None, Callable[[], None]] = {
@@ -465,7 +486,7 @@ class DaskContext:
             logger.info(f"Available options on gateway: {gateway.cluster_options(use_local_defaults=False)}")
             # reuse existing cluster ?
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
-            wait_timeout: int = self._cluster_config.pop("connect_timeout", 60)
+            connect_timeout = self._connect_timeout
             if previous_cluster_name is not None:
                 available_clusters = [
                     cluster.name for cluster in gateway.list_clusters() if cluster.status == ClusterStatus.RUNNING
@@ -478,14 +499,14 @@ class DaskContext:
                     try:
                         cluster = functions_utils.run_with_timeout(
                             gateway.connect,
-                            timeout=wait_timeout,
+                            timeout=connect_timeout,
                             cluster_name=previous_cluster_name,
                             **self._cluster_config,
                         )
                     except TimeOutError as exc:
                         raise DaskClusterTimeout(
                             f"Connecting to Dask Gateway cluster {previous_cluster_name} "
-                            f"timed out after {wait_timeout} seconds.",
+                            f"timed out after {connect_timeout} seconds.",
                         ) from exc
                 else:
                     raise DaskClusterNotFound(
@@ -498,11 +519,11 @@ class DaskContext:
                     cluster = functions_utils.run_with_timeout(
                         gateway.new_cluster,
                         **self._cluster_config,
-                        timeout=wait_timeout,
+                        timeout=connect_timeout,
                     )
                 except TimeOutError as exc:
                     raise DaskClusterTimeout(
-                        f"Creating a new cluster timed out after {wait_timeout} seconds.",
+                        f"Creating a new cluster timed out after {connect_timeout} seconds.",
                     ) from exc
             # scale the cluster
             if n_workers is not None:
@@ -575,7 +596,8 @@ class DaskContext:
         if measures is None:
             label = "dask_context"
             if "measure" in base_config:
-                label = f"dask_context_{base_config['measure']}"
+                measure = base_config["measure"]
+                label = f"dask_context_{measure}"
             context = self._memory_sampler.sample(label, client=self._client, **base_config)
             context.__enter__()
             sampler_contexts.append(context)

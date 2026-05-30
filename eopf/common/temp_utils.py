@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -79,7 +79,8 @@ class S3TemporaryDirectory:
         self._base_dir = directory
         if not self._base_dir.isdir():
             raise ValueError(f"S3 Temporary base folder {self._base_dir} doesn't point to a folder")
-        self._temp_dir = self._base_dir / f"{prefix or ''}{uuid.uuid4()}"
+        folder_prefix = prefix or ""
+        self._temp_dir = self._base_dir / f"{folder_prefix}{uuid.uuid4()}"
         # Create a marker file to ensure the "folder" exists on S3 filesystem
         self._keep_file = self._temp_dir / ".keep"
         self._keep_file.touch()
@@ -214,7 +215,8 @@ class EOTemporaryFolder(metaclass=Singleton):
                 )
                 self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
             else:
-                self._tmp_dir = self._base_anypath / f"{prefix or ''}{uuid.uuid4()}"
+                folder_prefix = prefix or ""
+                self._tmp_dir = self._base_anypath / f"{folder_prefix}{uuid.uuid4()}"
                 self._user_anypath = self._tmp_dir
                 self._user_anypath.mkdir()
         else:

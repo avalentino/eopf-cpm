@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -63,7 +63,11 @@ class EODataTreeNetCdfWriter(EOWriter):
 
         Returns
         -------
-
+        Any
+            Result returned by xarray ``DataTree.to_netcdf``. For normal
+            path-based synchronous writes this is backend-specific and should
+            not be treated as the output path. With ``compute=False``, xarray
+            may return a Dask delayed write object.
         """
 
         logger = logging.getLogger("eopf.store.netcdf_writer")

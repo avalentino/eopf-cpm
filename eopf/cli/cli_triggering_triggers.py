@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -49,7 +49,8 @@ def _format_server_info(value: str) -> str:
     """Ensure the server URL ends with /run."""
     url = urlparser.urlparse(value)
     if not url.path.endswith("/run"):
-        url = urlparser.urlparse(f"{url.geturl().rstrip('/')}/run")
+        stripped_url = url.geturl().rstrip("/")
+        url = urlparser.urlparse(f"{stripped_url}/run")
     return url.geturl()
 
 
@@ -198,9 +199,9 @@ def request_command(
         json=yaml.safe_dump(yaml_data_file),
         timeout=60,
     )
+    response_content = response.content.decode("utf-8", errors="replace")
     click.echo(
-        f"Server return status code {response.status_code} "
-        f"with content: {response.content.decode('utf-8', errors='replace')}",
+        f"Server return status code {response.status_code} with content: {response_content}",
     )
 
 

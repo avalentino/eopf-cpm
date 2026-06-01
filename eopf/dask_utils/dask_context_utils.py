@@ -78,6 +78,11 @@ EOConfiguration().register_requested_parameter(
     param_is_optional=True,
     description="Timeout in seconds when creating or connecting to a Dask Gateway cluster",
 )
+EOConfiguration().register_requested_parameter(
+    "dask_context__auto_gc",
+    param_is_optional=True,
+    description="Whether DaskContext registers the worker auto-garbage-collection plugin",
+)
 
 _NESTED_CONFIG_PREFIXES = {
     "dask_context__cluster_config__": "cluster_config",
@@ -93,6 +98,7 @@ _DIRECT_CONFIG_FIELDS = {
     "dask_context__forward_worker_logger": "forward_worker_logger",
     "dask_context__wait_for_workers": "wait_for_workers",
     "dask_context__wait_raises": "wait_raises",
+    "dask_context__auto_gc": "auto_gc",
 }
 
 _DIRECT_CONFIG_CONVERTERS = {
@@ -130,6 +136,7 @@ def init_from_eo_configuration() -> DaskContext:
         "wait_timeout": None,
         "wait_raises": None,
         "connect_timeout": None,
+        "auto_gc": None,
     }
     cluster_type_str = conf.dask_context__cluster_type
     cluster_type = ClusterType(cluster_type_str)
@@ -163,6 +170,7 @@ def init_from_eo_configuration() -> DaskContext:
         connect_timeout=config_values["connect_timeout"],
         forward_worker_logger=config_values["forward_worker_logger"],
         forward_worker_logger_level=config_values["forward_worker_logger_level"],
+        auto_gc=config_values["auto_gc"],
     )
 
 

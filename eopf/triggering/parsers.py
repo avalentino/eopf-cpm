@@ -404,12 +404,12 @@ def _dask_config_context(raw: dict[str, Any]) -> Iterator[None]:
 
         require_dask("Dask config")
         import dask.config  # pylint: disable=import-outside-toplevel
-
-        with dask.config.set(raw):
-            yield
     except Exception as e:
         logger.exception(f"Encountered an exception in Dask config parsing : {e}")
         raise TriggeringConfigurationError(f"Error on dask config parsing : {e}") from e
+
+    with dask.config.set(raw):
+        yield
 
 
 def build_context_managers(raw_context_managers: list[ContextManagerRaw]) -> list[AbstractContextManager[Any]]:

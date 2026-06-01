@@ -145,5 +145,46 @@ To register a writer that must be selected explicitly:
 
     write_datatree(dtree, "product.zarr", engine="custom_fast_writer")
 
+The built-in ``fast_zarr`` writer follows this pattern. Inspired by the ACRI-ST
+FastZarrStore idea, it writes DataTree products through direct Zarr API calls
+and is intended for metadata-heavy products where xarray metadata creation
+dominates the write time. It is not selected from the ``.zarr`` target
+extension; select it explicitly:
+
+.. code-block:: python
+
+    write_datatree(dtree, "product.zarr", engine="fast_zarr", compute=True)
+
+With ``compute=False``, metadata is created immediately and the returned value
+is the pending Dask store operation for array chunks, matching xarray-style
+lazy write scheduling.
+
+``fast_zarr`` is a narrow performance path, not a complete replacement for
+``DataTree.to_zarr`` or the ``cpm_zarr`` writer. Use it only for full-product
+Zarr writes where the direct Zarr path is acceptable and metadata creation
+cost dominates the write time.
+
+The supported API is intentionally restricted:
+
+* ``mode``: only ``"w"`` and ``"w-"`` are supported.
+* ``compute``: supported. With ``compute=False``, metadata is created
+  immediately and array writes are returned as a Dask operation.
+* ``group``, ``consolidated``, ``storage_options``, ``default_codec`` and
+  ``zarr_format``: supported.
+* ``use_obstore``: supported for S3-backed Zarr stores.
+* ``encoding``: only ``chunks``, ``dtype``, ``_FillValue``, ``fill_value``,
+  ``compressor`` and ``compressors`` are supported.
+
+Unsupported xarray features are rejected explicitly with
+``NotImplementedError`` instead of being silently ignored. This includes append
+dimensions, ``mode="a"``, ``mode="r+"``, region writes, safe chunk validation,
+coordinate/CF encoding logic such as ``scale_factor`` and ``add_offset``,
+and backend-specific xarray keyword arguments outside the list above. For Zarr
+v2, ``compute=False`` with ``consolidated=True`` returns a Dask operation that
+consolidates metadata after delayed array writes complete. Zarr v3 does not use
+the same consolidated metadata model, and ``consolidated=True`` is rejected for
+``zarr_format=3``. Use ``cpm_zarr`` when full xarray write semantics are
+required.
+
 
 .. _Zarr: https://zarr.readthedocs.io/en/stable/

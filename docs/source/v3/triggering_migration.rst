@@ -18,6 +18,13 @@ If you look at the example provided in eopf/triggering/example you can see that:
 - no more opening mode in output definition: you can pass the "mode" parameter directly in writer_params
 - zarr is written eagerly, if you want it lazily you have to set compute=False in the writer_params
 - report_path in eoqc is renamed report_folder
+- S3 workflow outputs can optionally be staged locally before upload with
+  ``triggering__stage_s3_outputs``. For safer publication, set
+  ``triggering__stage_s3_temporary_prefix`` to upload the local staged product
+  to a temporary S3 prefix before copying it to the final output prefix.
+  With a remote Dask scheduler, staged Zarr outputs switch to sub-DataTree
+  writing when the estimated product size is greater than 25% of available
+  runner memory.
 - ``dask_context`` is removed from triggering payloads. Use the generic
   ``context_managers`` section and declare
   ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.

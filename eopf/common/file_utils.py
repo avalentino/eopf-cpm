@@ -23,8 +23,10 @@ import json
 import os
 import posixpath
 import re
+import shutil
 import warnings
 from collections.abc import Hashable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
@@ -703,6 +705,46 @@ class AnyPath:
         """
         self.fs.rm(self.fs_path, recursive=recursive)
 
+    def copy_to(self, target: "AnyPath", *, max_workers: int | None = None, **copy_kwargs: Any) -> None:
+        """
+        Copy this file or directory to another path.
+
+        Directories are copied recursively while preserving paths relative to
+        this source directory.
+        """
+        if self.isdir() and max_workers is not None and max_workers > 1:
+            self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
+            return
+        if self.isdir() and self.islocal() and not target.islocal():
+            target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+            return
+        if self.isdir():
+            for source_file in self.find(include_dirs=False):
+                relative_path = source_file.relpath(self)
+                source_file._copy_file_to(target / relative_path, **copy_kwargs)
+            return
+        self._copy_file_to(target, **copy_kwargs)
+
+    def _copy_dir_to_parallel(self, *, target: "AnyPath", max_workers: int, **copy_kwargs: Any) -> None:
+        """
+        Copy this directory with parallel per-file transfers.
+        """
+        source_files = self.find(include_dirs=False)
+
+        def copy_one(source_file: AnyPath) -> None:
+            relative_path = source_file.relpath(self)
+            source_file._copy_file_to(target / relative_path, **copy_kwargs)
+
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            list(executor.map(copy_one, source_files))
+
+    def _copy_file_to(self, target: "AnyPath", **copy_kwargs: Any) -> None:
+        """
+        Copy this file to a target path.
+        """
+        with self.open("rb") as source_file, target.open("wb", **copy_kwargs) as target_file:
+            shutil.copyfileobj(source_file, target_file)
+
     def _join(self, *parts: str) -> str:
         """
         Join non-empty path components using POSIX separators.
@@ -1004,13 +1046,14 @@ class AnyPath:
             return self._tmp_dir
         return self._tmp_dir / self.basename
 
-    def to_zarr_store(self) -> "ZarrStoreLike":
+    def to_zarr_store(self, *, use_obstore: bool = True) -> "ZarrStoreLike":
         """
         Convert this path object to a Zarr store.
 
         Returns a store suitable for Zarr v2 and v3.
         Local paths -> LocalStore
-        fsspec mappers / remote FS -> FsspecStore
+        S3 paths -> ObjectStore when requested and available
+        fsspec mappers / other remote FS -> FsspecStore
         Kerchunk references -> mapping-compatible
         """
         from eopf.common.type_utils import zarr_v3
@@ -1032,6 +1075,17 @@ class AnyPath:
                 return LocalStore(self.fs_path)
 
         fs_kwargs = dict(self._fs_kwargs)
+
+        if protocol == "s3" and zarr_v3() and use_obstore:
+            from obstore.store import S3Store
+            from zarr.storage import ObjectStore  # type: ignore[attr-defined,unused-ignore]
+
+            return ObjectStore(
+                S3Store.from_url(
+                    self.url,
+                    config=storage_options_to_obstore_config(fs_kwargs),
+                ),
+            )
 
         if protocol in {"s3", "http", "https"}:
             if not zarr_v3():

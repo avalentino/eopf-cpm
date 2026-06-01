@@ -92,6 +92,9 @@ class DaskContext:
         Activate worker log forward on this logger name
     forward_worker_logger_level: int
         Logging level used when forwarding worker logs
+    auto_gc: bool
+        Whether to register the worker plugin that runs garbage collection
+        after task execution.
     """
 
     def __init__(
@@ -110,6 +113,7 @@ class DaskContext:
         connect_timeout: Optional[int] = None,
         forward_worker_logger: Optional[str] = None,
         forward_worker_logger_level: int = logging.NOTSET,
+        auto_gc: Optional[bool] = None,
     ) -> None:
         self._cluster_type = self._validated_cluster_type(cluster_type)
         self._client_config = client_config if client_config else {}
@@ -124,6 +128,7 @@ class DaskContext:
         self._memory_sampler_config = memory_sampler_config if memory_sampler_config is not None else {}
         self._forward_worker_logger: Optional[str] = forward_worker_logger
         self._forward_worker_logger_level: Optional[int] = forward_worker_logger_level
+        self._auto_gc = self._value_or_default(auto_gc, True)
 
         # internal state
         self._cluster: Optional[Any] = None
@@ -222,7 +227,8 @@ class DaskContext:
         # Initiate client
         logger.info(f"Dask Client : {str(self._client)}")
         logger.debug(f"Starting dask client : {id(self._client)}")
-        self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
+        if self._auto_gc:
+            self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
         logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         # Wait for the minimum workers to be available:
@@ -283,7 +289,8 @@ class DaskContext:
         if self._client is not None:
             logger.debug(f"Stopping dask client : {id(self._client)}")
             logger.debug(f"processing : {self._client.processing()}")
-            self._client.unregister_worker_plugin(name="auto-gc")
+            if self._auto_gc:
+                self._client.unregister_worker_plugin(name="auto-gc")
             self._client.__exit__(*args, **kwargs)
 
         if self._cluster is not None:

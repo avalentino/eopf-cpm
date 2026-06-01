@@ -5,6 +5,7 @@ Table of contents
    :maxdepth: 1
    :caption: V3
 
+   3.0.0rc3 to 3.0.0rc4 migration guide <rc3_to_rc4_migration>
    Datatree migration guide <migration_datatree>
    OpeningInfo migration guide <opening_mode_migration>
    Processor developer migration guide <computing_migration>

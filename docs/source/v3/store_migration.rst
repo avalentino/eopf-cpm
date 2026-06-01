@@ -12,7 +12,12 @@ EOZarrStore or EOSafeStore.
 
 This also means that you are no longer tied to CPM Reader/Writer and you can use directly Xarray.
 
-For the `zarr` format we mostly provide default parameters values such as encoding and chunk but using directly Xarray is still valid. The cpm engine name is `cpm_zarr` both for open_datatree and write_datatree/cpm.to_zarr.
+For the `zarr` format we mostly provide default parameters values such as
+write encoding and Dask chunks, but using directly Xarray is still valid. The
+cpm engine name is `cpm_zarr` both for open_datatree and
+write_datatree/cpm.to_zarr. On read, CPM does not override Xarray CF decoding
+defaults; pass options such as ``decode_cf`` or ``mask_and_scale`` explicitly
+when you need a specific decoding policy.
 
 For `Safe` of course you will need our EODataTreeSafeReader but it is automatically chosen by eopf.open_datatree when the path represent a SAFE product. The engine name for open_datatree is `safe`. No writer is yet available.
 

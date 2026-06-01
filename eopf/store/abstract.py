@@ -54,6 +54,9 @@ class EOWriter(ABC):
         kwargs
             Writer-specific options.
 
+            Concrete writers that expose named options in their signature
+            should make every option after ``filename_or_obj`` keyword-only.
+
         Returns
         -------
         Any
@@ -136,6 +139,8 @@ class EOReader(ABC):
             Accepted keyword arguments depend on the selected reader/backend.
             Reader-specific defaults, validation, and interpretation are handled
             by the underlying reader implementation, not by this interface.
+            Concrete readers that expose named options in their signature should
+            make every option after ``filename_or_obj`` keyword-only.
         """
         raise NotImplementedError
 

@@ -184,29 +184,29 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
 ):
     _require_dask()
     trigger_filename = "trigger-heavy.yaml"
+    image_config = getattr(request, "param", None)
+    if isinstance(image_config, str):
+        trigger_filename = image_config
+        image_config = None
+    elif isinstance(image_config, dict) and "trigger_filename" in image_config:
+        image_config = dict(image_config)
+        trigger_filename = image_config.pop("trigger_filename")
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER_UNIT, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
 
-    image_config = getattr(request, "param", None)
     if image_config is not None:
         data["workflow"][0].setdefault("parameters", {}).update(image_config)
 
-    data["io"]["output_products"][0]["path"] = os.path.join(
-        OUTPUT_DIR,
-        data["io"]["output_products"][0]["path"],
-    )
-    data["io"]["output_products"][1]["path"] = os.path.join(
-        OUTPUT_DIR,
-        data["io"]["output_products"][1]["path"],
-    )
+    for output_product in data["io"]["output_products"]:
+        output_product["path"] = os.path.join(OUTPUT_DIR, output_product["path"])
     data["context_managers"] = [
         {
             "module": "eopf.dask_utils.dask_context_manager",
             "context_manager": "DaskContext",
             "parameters": {
                 "cluster_type": "local",
-                "cluster_config": {"processes": True, "threads_per_worker": 1},
+                "cluster_config": {"processes": True, "threads_per_worker": 4},
                 "client_config": {},
                 "forward_worker_logger": "distributed.worker",
                 "forward_worker_logger_level": logging.INFO,

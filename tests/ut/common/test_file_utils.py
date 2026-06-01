@@ -17,6 +17,7 @@ import os
 import os.path as osp
 import platform
 import shutil
+from io import BytesIO
 from pathlib import Path
 
 import pytest
@@ -44,7 +45,6 @@ from eopf.common.file_utils import (
 from eopf.common.functions_utils import change_working_dir, is_serializable
 from eopf.common.temp_utils import EOLocalTemporaryFolder
 from eopf.common.yaml_codecs import register_yaml_codecs
-from eopf.config import EOConfiguration
 from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions import MissingConfigurationParameterError
@@ -1254,6 +1254,22 @@ def test_any_path_to_zarr_store_s3(s3_test_data, s3_config_real):
 
 
 @pytest.mark.unit
+def test_any_path_to_zarr_store_s3_uses_obstore_when_requested():
+    from zarr.storage import ObjectStore
+
+    path_obj = AnyPath(
+        "s3://bucket/product.zarr",
+        key="access",
+        secret="secret",
+        client_kwargs={"endpoint_url": "https://s3.example.com", "region_name": "eu-west-1"},
+    )
+
+    store = path_obj.to_zarr_store(use_obstore=True)
+
+    assert isinstance(store, ObjectStore)
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize("protocol", ["http", "https"])
 def test_any_path_open_and_get_http(protocol, stac_extension_schema_url):
     """
@@ -1525,6 +1541,74 @@ def test_compute_json_size():
     payload = {"value": "é", "items": [1, 2]}
 
     assert compute_json_size(payload) == len(json.dumps(payload).encode("utf-8"))
+
+
+@pytest.mark.unit
+def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_path: Path):
+    source_path = tmp_path / "source.zarr"
+    source_path.mkdir()
+    (source_path / "zarr.json").write_text("{}", encoding="utf-8")
+    target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
+    put_calls: list[dict[str, object]] = []
+
+    class FakeRemoteFs:
+        def put(self, source: str, target_path: str, *, recursive: bool) -> None:
+            put_calls.append(
+                {
+                    "source": source,
+                    "target_path": target_path,
+                    "recursive": recursive,
+                },
+            )
+
+    target._fs = FakeRemoteFs()
+
+    AnyPath.cast(source_path).copy_to(target)
+
+    assert put_calls == [
+        {
+            "source": str(source_path),
+            "target_path": "bucket/output.zarr",
+            "recursive": True,
+        },
+    ]
+
+
+@pytest.mark.unit
+def test_anypath_copy_to_can_copy_local_directory_to_remote_in_parallel(tmp_path: Path):
+    source_path = tmp_path / "source.zarr"
+    source_path.mkdir()
+    (source_path / "zarr.json").write_text("{}", encoding="utf-8")
+    (source_path / "data.bin").write_bytes(b"data")
+    target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
+    written: dict[str, bytes] = {}
+
+    class FakeRemoteFile(BytesIO):
+        def __init__(self, path: str):
+            super().__init__()
+            self._path = path
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            written[self._path] = self.getvalue()
+            self.close()
+
+    class FakeRemoteFs:
+        def open(self, path: str, mode: str = "rb", **kwargs: object):
+            assert mode == "wb"
+            assert kwargs == {"block_size": 8}
+            return FakeRemoteFile(path)
+
+    target._fs = FakeRemoteFs()
+
+    AnyPath.cast(source_path).copy_to(target, max_workers=2, block_size=8)
+
+    assert written == {
+        "bucket/output.zarr/data.bin": b"data",
+        "bucket/output.zarr/zarr.json": b"{}",
+    }
 
 
 @pytest.mark.unit

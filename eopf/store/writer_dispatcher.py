@@ -56,6 +56,13 @@ def _ensure_default_writer_registered(name: str) -> bool:
             EOWriterRegistry.register(name)(EODataTreeZarrWriter)
         return True
 
+    if name == "fast_zarr":
+        from eopf.store.fast_zarr_writer import EODataTreeFastZarrWriter  # pylint: disable=import-outside-toplevel
+
+        if not EOWriterRegistry.contains(name):
+            EOWriterRegistry.register(name, discoverable_by_target=False)(EODataTreeFastZarrWriter)
+        return True
+
     return False
 
 

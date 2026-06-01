@@ -21,6 +21,10 @@ general_configuration: # Optional
   triggering__create_temporary: true
   # Ensure that the temporary is reachable from the workers, default to false
   triggering__temporary_shared: true
+  # Stage s3:// workflow outputs through a local temporary product before upload, default to false
+  triggering__stage_s3_outputs: false
+  # When S3 staging is enabled, upload first to a temporary S3 prefix before final copy, default to false
+  triggering__stage_s3_temporary_prefix: false
   # Validate the outputs of the processing units
   triggering__validate_run: true
   # Validate and log the workflow plan without opening products, running units, or writing outputs

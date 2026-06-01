@@ -229,6 +229,8 @@ following template can be found in the installation folder
           forward_worker_logger: distributed.worker
           # Optional: Logging level used when forwarding distributed worker logs
           forward_worker_logger_level: 20
+          # Optional: register a worker plugin that runs gc.collect() after task execution
+          auto_gc: true
     # > dask_config : Optional Dask configuration applied before the processing run
     dask_config:
       scheduler: threads
@@ -362,6 +364,8 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
+    * **"triggering__stage_s3_temporary_prefix"** : when staged S3 outputs are enabled, upload to a
+      temporary S3 prefix before copying to the final prefix, default false
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
     * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
     * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
@@ -481,6 +485,20 @@ io:
         - **"type"** : (optional, default to filename). "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each product. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
         - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 
+      When ``triggering__stage_s3_outputs`` is enabled, outputs targeting
+      ``s3://`` are staged through a local temporary product path first, then
+      uploaded to S3. With a remote Dask scheduler, CPM materializes the result
+      on the runner before local disk I/O. If a Zarr product is estimated not
+      to fit within 25% of available runner memory, the Zarr writer materializes
+      and writes one DataTree node at a time. Configure
+      ``temporary__folder_local`` if the default local temporary directory is
+      not appropriate.
+      Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the
+      local staged product to a temporary S3 prefix first, then copy it to the
+      final S3 prefix and clean the temporary prefix. This avoids exposing a
+      partially uploaded product during the initial local-to-S3 upload, at the
+      cost of an extra S3-to-S3 copy.
+
       Example::
 
         output_products:
@@ -556,11 +574,13 @@ context_managers
 
     ``cluster_config.auth.type`` is passed to Dask Gateway authentication. The
     remaining ``auth`` keys are forwarded as authentication keyword arguments.
-    ``wait_for_workers``, ``wait_timeout``, ``wait_raises`` and
-    ``connect_timeout`` are CPM ``DaskContext`` parameters and must be placed
-    beside ``cluster_config``, not inside it. ``wait_timeout`` is for waiting
-    for workers after the client exists; ``connect_timeout`` is for Dask
-    Gateway cluster creation or connection.
+    ``wait_for_workers``, ``wait_timeout``, ``wait_raises``,
+    ``connect_timeout`` and ``auto_gc`` are CPM ``DaskContext`` parameters and
+    must be placed beside ``cluster_config``, not inside it. ``wait_timeout``
+    is for waiting for workers after the client exists; ``connect_timeout`` is
+    for Dask Gateway cluster creation or connection. ``auto_gc`` controls
+    whether CPM registers a worker plugin that runs ``gc.collect()`` after
+    task execution.
 
 dask_config
     (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.

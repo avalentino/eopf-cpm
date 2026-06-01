@@ -47,6 +47,7 @@ def image_generator(
     chunk_y: int = 125,
     min_value: int = 0,
     max_value: int = 100,
+    deep_level: int = 0,
     stac_properties: Mapping[str, Any] | None = None,
 ) -> DataTree:
     """
@@ -76,6 +77,7 @@ def image_generator(
     dataset = image_node.ds or xr.Dataset()
     x_coord = da.arange(0, size_x, chunks=chunk_x)
     y_coord = da.arange(0, size_y, chunks=chunk_y)
+    deep_level = max(0, int(deep_level))
 
     for index in range(nb_var):
         variable_name = f"b{index}"
@@ -85,18 +87,25 @@ def image_generator(
             size=(size_x, size_y),
             chunks=(chunk_x, chunk_y),
         )
+        data_array = xr.DataArray(
+            data,
+            dims=("x", "y"),
+            coords={"x": x_coord, "y": y_coord},
+            attrs={
+                "long_name": "truc",
+                "short_name": variable_name,
+                "dtype": "uint16",
+            },
+        )
+        if deep_level > 0:
+            group_path = "/".join(f"level_{level}" for level in range(deep_level))
+            product[f"measurements/image/{group_path}/{variable_name}"] = xr.Dataset(
+                {variable_name: data_array},
+            )
+            continue
         dataset = dataset.assign(
             {
-                variable_name: xr.DataArray(
-                    data,
-                    dims=("x", "y"),
-                    coords={"x": x_coord, "y": y_coord},
-                    attrs={
-                        "long_name": "truc",
-                        "short_name": variable_name,
-                        "dtype": "uint16",
-                    },
-                ),
+                variable_name: data_array,
             },
         )
 

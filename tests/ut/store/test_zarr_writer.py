@@ -17,6 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import xarray as xr
+from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.store.zarr_reader import EODataTreeZarrReader
@@ -28,6 +30,68 @@ def test_zarr_write(OUTPUT_DIR, fake_quality_datatree):
     output_file = Path(OUTPUT_DIR) / "olci_zarr_test_output.zarr"
 
     EODataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file)
+
+
+@pytest.mark.unit
+def test_zarr_write_by_subdatatree_rebases_path_encoding():
+    product = DataTree(name="product")
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", [1, 2, 3])}),
+    )
+
+    write_kwargs = EODataTreeZarrWriter()._get_node_dataset_write_kwargs(
+        filename_or_obj="encoded.zarr",
+        node=product["measurements"],
+        zarr_format=2,
+        encoding={"/measurements": {"measurement": {"chunks": (1,)}}},
+        default_codec=None,
+    )
+
+    assert write_kwargs["encoding"]["measurement"]["chunks"] == (1,)
+
+
+@pytest.mark.unit
+def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
+    product = DataTree(name="product", dataset=xr.Dataset(attrs={"root_attr": "root"}))
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset(
+            {
+                "measurement": xr.DataArray(
+                    [1, 2, 3],
+                    dims=("x",),
+                    attrs={"units": "count"},
+                ),
+            },
+            attrs={"group_attr": "measurements"},
+        ),
+    )
+    product["quality"] = DataTree(
+        name="quality",
+        dataset=xr.Dataset(
+            {
+                "flag": xr.DataArray(
+                    [True, False, True],
+                    dims=("x",),
+                    attrs={"flag_meanings": "valid invalid valid"},
+                ),
+            },
+            attrs={"group_attr": "quality"},
+        ),
+    )
+    writer = EODataTreeZarrWriter()
+    reader = EODataTreeZarrReader()
+    normal_path = tmp_path / "normal.zarr"
+    subdatatree_path = tmp_path / "subdatatree.zarr"
+
+    writer.write(product, normal_path, zarr_format=2)
+    writer.write(product, subdatatree_path, zarr_format=2, write_by_subdatatree=True)
+
+    xr.testing.assert_identical(
+        reader.open_datatree(normal_path),
+        reader.open_datatree(subdatatree_path),
+    )
 
 
 @pytest.mark.unit

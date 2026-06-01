@@ -242,6 +242,8 @@ class FakeClient:
         self.started_time = None
         self.cluster = "dummy_cluster"
         self.forward_logging_calls = []
+        self.register_plugin_calls = []
+        self.unregister_worker_plugin_calls = []
 
     def __enter__(self):
         self.started_time = time.time()
@@ -254,7 +256,7 @@ class FakeClient:
         pass
 
     def register_plugin(self, *args, **kwargs):
-        pass
+        self.register_plugin_calls.append((args, kwargs))
 
     def dashboard_link(self, *args, **kwargs):
         return "42 "
@@ -263,7 +265,7 @@ class FakeClient:
         return "42 "
 
     def unregister_worker_plugin(self, name, nanny=None):
-        pass
+        self.unregister_worker_plugin_calls.append((name, nanny))
 
     def forward_logging(self, logger_name=None, level=0):
         self.forward_logging_calls.append((logger_name, level))
@@ -390,6 +392,38 @@ def test_forward_worker_logger_level_is_forwarded():
 
 
 @pytest.mark.unit
+def test_auto_gc_plugin_is_registered_by_default():
+    client = FakeClient()
+
+    with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
+        with DaskContext(
+            cluster_type=ClusterType.ADDRESS,
+            client_config={"address": "tcp://scheduler:8786"},
+        ):
+            pass
+
+    assert client.register_plugin_calls
+    assert client.register_plugin_calls[0][1]["name"] == "auto-gc"
+    assert client.unregister_worker_plugin_calls == [("auto-gc", None)]
+
+
+@pytest.mark.unit
+def test_auto_gc_plugin_can_be_disabled():
+    client = FakeClient()
+
+    with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
+        with DaskContext(
+            cluster_type=ClusterType.ADDRESS,
+            client_config={"address": "tcp://scheduler:8786"},
+            auto_gc=False,
+        ):
+            pass
+
+    assert client.register_plugin_calls == []
+    assert client.unregister_worker_plugin_calls == []
+
+
+@pytest.mark.unit
 def test_wait_options_are_explicit_dask_context_options():
     with mock.patch("eopf.dask_utils.dask_context_manager.LocalCluster") as local_cluster:
         ctx = DaskContext(
@@ -440,6 +474,7 @@ def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_
             "dask_context__wait_timeout": 45,
             "dask_context__wait_raises": False,
             "dask_context__connect_timeout": 67,
+            "dask_context__auto_gc": False,
         },
     )
 
@@ -452,6 +487,7 @@ def test_init_from_eo_configuration_forwards_task_stream_and_memory_sampler(tmp_
         assert ctx._wait_timeout == 45
         assert ctx._wait_raises is False
         assert ctx._connect_timeout == 67
+        assert ctx._auto_gc is False
         assert "interval" not in ctx._client_config
     finally:
         conf.clear_loaded_configurations()

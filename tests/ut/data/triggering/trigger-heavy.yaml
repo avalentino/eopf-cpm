@@ -50,7 +50,7 @@ io:
       engine: cpm_zarr
       writer_params:
         mode: "w"
-        compute: false
+        compute: true
       apply_eoqc: true
     - id: outputs
       path: "./finals/"
@@ -62,7 +62,7 @@ io:
           clevel: 3
           shuffle: 2
         mode: "w"
-        compute: false
+        compute: true
 context_managers:
   - module: eopf.dask_utils.dask_context_manager
     context_manager: DaskContext

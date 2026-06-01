@@ -47,6 +47,7 @@ from eopf.common.constants import (
     ProductKind,
 )
 from eopf.common.date_utils import force_utc_iso8601
+from eopf.common.file_utils import compute_json_size
 from eopf.common.types import ZarrFormat
 from eopf.common.yaml_codecs import BloscSpec
 
@@ -630,11 +631,14 @@ class CPMProductAccessor:
     # DATASIZE
     # ======================================================================
     def datasize(self) -> int:
-        """Return total logical byte size across all DataArrays (data_vars + coords)
+        """Return total logical byte size across all DataArrays, coords, and attrs
         in the entire DataTree."""
         total = 0
 
         for _, node in self.tree.subtree_with_keys:
+            if node.attrs:
+                total += compute_json_size(node.attrs)
+
             ds = node.ds
             if ds is None:
                 continue

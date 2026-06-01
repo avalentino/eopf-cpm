@@ -408,11 +408,6 @@ def get_xarray_zarr_read_kwargs(*, filename_or_obj: str | Path | Any, **kwargs: 
         # Preserve store chunking with Dask when available. Without Dask,
         # xarray must use its non-Dask backend arrays.
         "chunks": default_chunks,
-        # CF decoding ON (xarray default)
-        "decode_cf": True,
-        "mask_and_scale": True,
-        "decode_coords": True,
-        "decode_times": True,
     }
 
     used_read_kwargs.update(kwargs)

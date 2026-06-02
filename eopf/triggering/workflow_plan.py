@@ -248,8 +248,8 @@ class WorkflowPlanner:
         workflow_unit: WorkFlowUnitDescription,
     ) -> None:
         """Add one input dependency or requested external input to the plan."""
-        pu_id = input_product_id.split(".")[0]
-        if pu_id in processing_units_names:
+        pu_id = self._resolve_processing_unit_reference(input_product_id, processing_units_names)
+        if pu_id is not None:
             if pu_id in allowed_to_fail_units:
                 self._validate_allowed_to_fail_dependency(pu_id, workflow_unit, input_product_id, unit_input_name)
             processing_units_graph.add_edge(punits_indices[workflow_unit.identifier], punits_indices[pu_id])
@@ -267,6 +267,14 @@ class WorkflowPlanner:
             )
             return
         self._add_requested_input(input_product_id, requested_io_inputs, unit_input_name, workflow_unit)
+
+    @staticmethod
+    def _resolve_processing_unit_reference(input_product_id: str, processing_units_names: Sequence[str]) -> str | None:
+        """Return the referenced processing-unit id from a workflow input id."""
+        for processing_unit_name in sorted(processing_units_names, key=len, reverse=True):
+            if input_product_id == processing_unit_name or input_product_id.startswith(f"{processing_unit_name}."):
+                return processing_unit_name
+        return None
 
     def _add_producer_dependencies(
         self,

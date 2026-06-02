@@ -172,9 +172,9 @@ following template can be found in the installation folder
         engine: safe
         # Optional : can be filename, folder or regex (default to filename)
         type: regex
-        # glob regex to apply
-        regex: "S3A_OL*"
-        # Optional : multiplicity of the glob : exactly_one, at_least_one, more_than_one or a digit
+        # Python regular expression to apply under the declared path
+        regex: "S3A_OL.*"
+        # Optional : multiplicity of the regex result : exactly_one, at_least_one, more_than_one or a digit
         multiplicity: exactly_one
       # Adf inputs are not opened by the triggering, the info is just passed to the ProcessingUnit
       adfs: # Optional
@@ -455,7 +455,8 @@ io:
     * **"input_products"**: dictionary used to identify input products to use
         - **"id"**: identifier used for the opened input DataTree inside the workflow
         - **"path"**: uri or path (relative to the runner) to the product (e.g. ``data/S3A_OL_1_EFR____NT_002.SEN3``)
-        - **"type"** : (optional, default to filename) "filename" for a single product output. "folder" to list multiple products and regex to apply a regex
+        - **"type"** : (optional, default to filename) "filename" for a single product output. "folder" to list multiple products and "regex" to apply a Python regular expression under the declared path.
+        - **"regex"** : regular expression used when ``type: regex``. It is not a shell glob; use ``.*`` instead of ``*``. For example ``S3A_OL.*`` matches direct children under ``path`` and ``.*/S3A_OL.*`` matches below nested folders.
         - **"reader_params"** : parameters of the reader, see the ".*_params" section.
 
       Example::

@@ -206,6 +206,7 @@ merge = "eopf.cli.cli_merge:merge_cli"
 convert = "eopf.cli.cli_convert:convert_cli"
 model = "eopf.cli.cli_model:model_cli"
 validate = "eopf.cli.cli_validate:validate_cli"
+analyse = "eopf.cli.cli_analyse:analyse_cli"
 
 [project.entry-points."eopf.io.mapping_folder"]
 default = "eopf.io.mapping"

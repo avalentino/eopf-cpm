@@ -45,5 +45,6 @@ Commands:
   qualitycontrol  CLI commands to run EOQC processor
   trigger         CLI commands to trigger EOProcessingUnit
   validate        Validate a product.
+  analyse         Analyse a datatree.
   web-server      Run web services to execute EOTrigger from POST payloads.
 """

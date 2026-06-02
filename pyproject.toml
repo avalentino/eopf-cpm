@@ -61,6 +61,7 @@ dependencies = [
     "xmlschema >=4",
     "json5",
     "pandas >=2.2",
+    "pyarrow",
     "PyYAML >=6",
 ]
 license = { file = "LICENSE" }

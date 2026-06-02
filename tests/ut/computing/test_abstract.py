@@ -414,10 +414,13 @@ def test_heavy_processor_preserves_nested_image_groups_without_compute():
 
     result = TestHeavyProcessingProcessor("identifier").run_validating({"in": heavy_in_prod["out"]})
 
-    assert "measurements/image/level_0/level_1/b0/edges" in result["out"]
-    assert "measurements/image/level_0/level_1/b0/fft" in result["out"]
-    assert "measurements/image/level_0/level_1/b0/denoised" in result["out"]
-    assert "conditions/level_0/level_1/b0/mask" in result["out"]
+    for path in (
+        "measurements/image/level_0/level_1/b0/edges",
+        "measurements/image/level_0/level_1/b0/fft",
+        "measurements/image/level_0/level_1/b0/denoised",
+        "conditions/level_0/level_1/b0/mask",
+    ):
+        assert result["out"][path] is not None
     assert "edges_b0" in result["out"]["measurements/image/level_0/level_1/b0/edges"].ds.data_vars
     assert "mask_b1" in result["out"]["conditions/level_0/level_1/b1/mask"].ds.data_vars
 

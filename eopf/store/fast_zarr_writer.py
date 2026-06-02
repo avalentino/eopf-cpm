@@ -384,6 +384,8 @@ class _DirectDataTreeZarrWriter:
         fill_value = encoding.get("_FillValue", encoding.get("fill_value"))
         if fill_value is not None:
             kwargs["fill_value"] = fill_value
+        elif self.zarr_format == 2:
+            kwargs["fill_value"] = None
         if self.zarr_format == 3:
             kwargs["dimension_names"] = dims
             if "compressors" in encoding:

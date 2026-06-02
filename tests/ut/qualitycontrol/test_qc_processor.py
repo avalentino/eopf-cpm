@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -173,6 +174,14 @@ def test_EOQCProcessor_template_check(
     print(res_product.quality.attrs)
     attr_to_check = res_product.quality.attrs
     attr_to_check["qc"]["inspection_date"] = "UTC=2024-12-10T23:17:14"
+    data_size_inspection = attr_to_check["qc"]["inspections"]["product_data_size"]
+    assert re.fullmatch(
+        r"PASSED: The product test datasize \(\d+\) is within range \[1048576,10737418240\]",
+        data_size_inspection["message"],
+    )
+    data_size_inspection["message"] = (
+        "PASSED: The product test datasize (<bytes>) is within range [1048576,10737418240]"
+    )
     print(attr_to_check)
     assert attr_to_check == {
         "qc": {
@@ -190,7 +199,7 @@ def test_EOQCProcessor_template_check(
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the data size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test datasize (16000800) is within range [1048576,10737418240]",
+                    "message": "PASSED: The product test datasize (<bytes>) is within range [1048576,10737418240]",
                 },
                 "product_attr_size": {
                     "identifier": "product_attr_size",

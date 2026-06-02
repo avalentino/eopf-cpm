@@ -1046,7 +1046,7 @@ class AnyPath:
             return self._tmp_dir
         return self._tmp_dir / self.basename
 
-    def to_zarr_store(self, *, use_obstore: bool = True) -> "ZarrStoreLike":
+    def to_zarr_store(self, *, use_obstore: bool = False) -> "ZarrStoreLike":
         """
         Convert this path object to a Zarr store.
 

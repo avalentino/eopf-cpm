@@ -904,7 +904,7 @@ def test_any_path_find_s3_matches_immediate_children_from_bucket_qualified_and_r
     """
     product = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
     path_obj = AnyPath(f"s3://dpr-cpm-input/cpm/unit_test_data/{product}", anon=True)
-    monkeypatch.setattr(path_obj.fs, "find", lambda _: [returned_fs_path])
+    monkeypatch.setattr(path_obj.fs, "find", lambda _, withdirs=False: [returned_fs_path])
 
     results = path_obj.find(r".*/Oa12_.*\.nc")
 

@@ -185,11 +185,14 @@ integration-tests-s1:
 #     - schedules
   before_script:
     - pip install uv
+    - uv sync
+    - uv pip install s3cmd
     - >-
-      s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET --host s3.sbg.perf.cloud.ovh.net
+      uv run s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET
+      --host "s3.sbg.perf.cloud.ovh.net"
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
-      s3://dpr-common/cpm-test-data/ci_test_data/s01/ ./s01 --dryrun
+      "s3://dpr-common/cpm-test-data/ci_test_data/s01/" /data/cache-ci/ci_test_data/s01/
 #  needs:
 #    - unit-tests
 #  dependencies:
@@ -217,12 +220,16 @@ integration-tests-s2:
 #     - schedules
   before_script:
     - pip install uv
+    - uv sync
+    - uv pip install s3cmd
     - >-
-      s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET --host s3.sbg.perf.cloud.ovh.net
+      uv run s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET
+      --host "s3.sbg.perf.cloud.ovh.net"
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
-      s3://dpr-common/cpm-test-data/ci_test_data/s02/ ./s02 --dryrun
-#  needs:
+      "s3://dpr-common/cpm-test-data/ci_test_data/s02/" /data/cache-ci/ci_test_data/s02/
+
+  #  needs:
 #    - unit-tests
 #  dependencies:
 #    - unit-tests
@@ -248,11 +255,14 @@ integration-tests-s3:
 #   - schedules
   before_script:
     - pip install uv
+    - uv sync
+    - uv pip install s3cmd
     - >-
-      s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET --host s3.sbg.perf.cloud.ovh.net
+      uv run s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET
+      --host "s3.sbg.perf.cloud.ovh.net"
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
-      s3://dpr-common/cpm-test-data/ci_test_data/s03/ ./s03 --dryrun
+      "s3://dpr-common/cpm-test-data/ci_test_data/s03/" /data/cache-ci/ci_test_data/s03/
 #  needs:
 #    - unit-tests
 #  dependencies:

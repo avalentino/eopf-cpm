@@ -45,6 +45,7 @@ from eopf.triggering.workflow_output import WorkflowOutputManager
 from eopf.triggering.workflow_plan import WorkFlowUnitDescription, WorkflowPlan, WorkflowPlanner
 from eopf.triggering.workflow_progress import WorkflowProgressLogger
 from eopf.triggering.workflow_pu_runner import WorkflowProcessingUnitRunner
+from eopf.triggering.workflow_types import WorkflowExecutionReport, WorkflowUnitReport
 from eopf.triggering.workflow_validation import WorkflowValidator
 from eopf.triggering.workflow_writer import ProductWriter
 
@@ -71,6 +72,7 @@ class EOProcessorWorkFlow:
         self._validator = WorkflowValidator(plan=self._plan)
         self._callbacks = list(callbacks or [])
         self._last_teardown_metadata: dict[str, Any] = {}
+        self._last_report = WorkflowExecutionReport(workflow_id="")
 
         # Error policy
         self._init_error_policy()
@@ -98,6 +100,10 @@ class EOProcessorWorkFlow:
     def last_teardown_metadata(self) -> dict[str, Any]:
         """Return metadata collected at the end of the latest workflow execution."""
         return dict(self._last_teardown_metadata)
+
+    def get_report(self) -> WorkflowExecutionReport:
+        """Return the report for the latest workflow execution."""
+        return self._last_report
 
     def emit_workflow_setup(self, metadata: Mapping[str, Any]) -> None:
         """Emit the workflow setup callback event."""
@@ -138,6 +144,17 @@ class EOProcessorWorkFlow:
         inputs_io_products = io_config.input_products
         inputs_io_adfs = io_config.adfs
         output_io_products = io_config.output_products
+        workflow_id = str(EOConfiguration().get("triggering__id", "") or "")
+        report = WorkflowExecutionReport(
+            workflow_id=workflow_id,
+            status="running",
+            dry_run=bool(EOConfiguration().get("triggering__dry_run", False)),
+            input_ids=list(inputs_io_products.keys()),
+            adf_ids=list(inputs_io_adfs.keys()),
+            output_ids=list(output_io_products.keys()),
+        )
+        self._last_report = report
+        overall_start_time = time.perf_counter()
 
         # Validate the workflow consistency
         progress_logger = WorkflowProgressLogger(total_units=len(self._plan.workflow))
@@ -149,18 +166,28 @@ class EOProcessorWorkFlow:
                 inputs_io_products,
                 output_io_products,
             )
-        except Exception:
+        except Exception as exc:
+            report.status = "failed"
+            report.exception_type = type(exc).__name__
+            report.exception_message = str(exc)
+            report.overall_seconds = time.perf_counter() - overall_start_time
             progress_logger.failed()
             raise
 
         if EOConfiguration().get("triggering__dry_run", False):
             try:
                 self._input_manager.validate_input_references(inputs_io_products, inputs_io_adfs)
-            except Exception:
+            except Exception as exc:
+                report.status = "failed"
+                report.exception_type = type(exc).__name__
+                report.exception_message = str(exc)
+                report.overall_seconds = time.perf_counter() - overall_start_time
                 progress_logger.failed()
                 raise
             self._log_dry_run_plan(inputs_io_products, inputs_io_adfs, output_io_products)
             progress_logger.complete()
+            report.status = "dry_run"
+            report.overall_seconds = time.perf_counter() - overall_start_time
             return
 
         # Instance EOQCProcessor
@@ -177,16 +204,21 @@ class EOProcessorWorkFlow:
 
         # Start timing
         logger.info("Opening input products")
-        start_time = time.time()
+        start_time = time.perf_counter()
         # Open input products
         try:
             io_opened_products: MappingDataType = self._input_manager.open_input_products(
                 inputs_io_products,
             )
-        except Exception:
+        except Exception as exc:
+            report.status = "failed"
+            report.exception_type = type(exc).__name__
+            report.exception_message = str(exc)
+            report.overall_seconds = time.perf_counter() - overall_start_time
             progress_logger.failed()
             raise
-        elapsed = time.time() - start_time
+        elapsed = time.perf_counter() - start_time
+        report.input_opening_seconds = elapsed
         minutes, seconds = divmod(elapsed, 60)
         logger.info(f"Opened input products in {int(minutes)}m {seconds:.2f}s")
         progress_logger.inputs_opened()
@@ -194,7 +226,6 @@ class EOProcessorWorkFlow:
         # List ADFs
         io_interpreted_adf = self._input_manager.list_input_adfs(inputs_io_adfs)
 
-        workflow_id = EOConfiguration().get("triggering__id", "")
         if workflow_id:
             logger.info("Starting workflow run with id %s", workflow_id)
         else:
@@ -212,11 +243,17 @@ class EOProcessorWorkFlow:
                 validation_mode=parse_flag_expr(EOConfiguration().triggering__validate_mode, ValidationMode),
                 progress_logger=progress_logger,
                 emit_lifecycle_callbacks=emit_lifecycle_callbacks,
+                report=report,
             )
-        except Exception:
+        except Exception as exc:
+            report.status = "failed"
+            report.exception_type = type(exc).__name__
+            report.exception_message = str(exc)
+            report.overall_seconds = time.perf_counter() - overall_start_time
             progress_logger.failed()
             raise
-        elapsed = time.time() - start_time
+        elapsed = time.perf_counter() - overall_start_time
+        report.overall_seconds = elapsed
         minutes, seconds = divmod(elapsed, 60)
 
         # End of computation part
@@ -249,6 +286,7 @@ class EOProcessorWorkFlow:
         available_adfs: MappingAuxiliary,
         progress_logger: WorkflowProgressLogger | None = None,
         emit_lifecycle_callbacks: bool = True,
+        report: WorkflowExecutionReport | None = None,
     ) -> None:
         """Run the processing-unit loop against already opened input data.
 
@@ -269,6 +307,8 @@ class EOProcessorWorkFlow:
         """
 
         progress_logger = progress_logger or WorkflowProgressLogger(total_units=len(self._plan.workflow))
+        if report is not None:
+            self._last_report = report
 
         output_manager = WorkflowOutputManager(
             plan=self._plan,
@@ -295,6 +335,7 @@ class EOProcessorWorkFlow:
                 progress_logger=progress_logger,
                 validate=validate,
                 validation_mode=validation_mode,
+                report=report,
             )
         except KeyboardInterrupt:
             interrupted = True
@@ -306,6 +347,7 @@ class EOProcessorWorkFlow:
                 progress_logger,
                 emit_lifecycle_callbacks=emit_lifecycle_callbacks,
                 interrupted=interrupted,
+                report=report,
             )
 
     def _emit_setup_if_requested(
@@ -338,6 +380,7 @@ class EOProcessorWorkFlow:
         progress_logger: WorkflowProgressLogger,
         validate: bool,
         validation_mode: ValidationMode,
+        report: WorkflowExecutionReport | None,
     ) -> None:
         """Run active workflow units in planned order."""
         for execution_index, unit_description in enumerate(self._plan.workflow):
@@ -354,6 +397,7 @@ class EOProcessorWorkFlow:
                 unit_description=unit_description,
                 validate=validate,
                 validation_mode=validation_mode,
+                report=report,
             )
 
     def _run_one_unit(
@@ -368,6 +412,7 @@ class EOProcessorWorkFlow:
         unit_description: WorkFlowUnitDescription,
         validate: bool,
         validation_mode: ValidationMode,
+        report: WorkflowExecutionReport | None,
     ) -> None:
         """Run one workflow unit and apply the unit error policy."""
         unit_index: int | None = None
@@ -383,6 +428,7 @@ class EOProcessorWorkFlow:
                 unit_description=unit_description,
                 validate=validate,
                 validation_mode=validation_mode,
+                report=report,
             )
         except Exception as e:
             self._handle_unit_exception(e, unit_description, unit_index)
@@ -399,6 +445,7 @@ class EOProcessorWorkFlow:
         unit_description: WorkFlowUnitDescription,
         validate: bool,
         validation_mode: ValidationMode,
+        report: WorkflowExecutionReport | None,
     ) -> None:
         """Execute one unit and persist its outputs."""
         progress_logger.unit_started(execution_index, unit_description)
@@ -416,7 +463,8 @@ class EOProcessorWorkFlow:
             validate=validate,
             validation_mode=validation_mode,
         )
-        progress_logger.unit_executed(execution_index, unit_description, time.perf_counter() - unit_start_time)
+        unit_processing_seconds = time.perf_counter() - unit_start_time
+        progress_logger.unit_executed(execution_index, unit_description, unit_processing_seconds)
         output_handling_start_time = time.perf_counter()
         output_manager.handle_unit_outputs(
             eoqc_processor,
@@ -424,11 +472,23 @@ class EOProcessorWorkFlow:
             unit_description,
             unit_outputs,
         )
+        output_handling_seconds = time.perf_counter() - output_handling_start_time
         progress_logger.unit_outputs_handled(
             execution_index,
             unit_description,
-            time.perf_counter() - output_handling_start_time,
+            output_handling_seconds,
         )
+        if report is not None:
+            report.processing_seconds += unit_processing_seconds
+            report.output_writing_seconds += output_handling_seconds
+            report.units.append(
+                WorkflowUnitReport(
+                    identifier=str(unit_description.identifier),
+                    processing_seconds=unit_processing_seconds,
+                    output_writing_seconds=output_handling_seconds,
+                    output_names=list(unit_outputs.keys()),
+                ),
+            )
         self._run_callbacks(
             WORKFLOW_EVENT_AFTER_UNIT,
             unit_description,
@@ -496,13 +556,17 @@ class EOProcessorWorkFlow:
         emit_lifecycle_callbacks: bool,
         *,
         interrupted: bool,
+        report: WorkflowExecutionReport | None,
     ) -> None:
         """Flush pending writes, emit teardown, clear runtime state, and finalize errors."""
         try:
             progress_logger.flushing_outputs()
+            flush_start_time = time.perf_counter()
             output_manager.close_store_instances(
                 cancel_flush=interrupted or len(self._error_policy_handler.errors) != 0,
             )
+            if report is not None:
+                report.output_flush_seconds = time.perf_counter() - flush_start_time
             if not interrupted and len(self._error_policy_handler.errors) == 0:
                 progress_logger.complete()
         except Exception as e:
@@ -514,6 +578,10 @@ class EOProcessorWorkFlow:
             "store_instance_ids": list(output_manager.store_instances.keys()),
         }
         self._last_teardown_metadata = teardown_metadata
+        if report is not None:
+            report.error_count = len(self._error_policy_handler.errors)
+            report.status = "failed" if interrupted or report.error_count else "completed"
+            report.written_products = output_manager.written_products_report()
         if emit_lifecycle_callbacks:
             self.emit_workflow_teardown(teardown_metadata)
         output_manager.clear_runtime_state()

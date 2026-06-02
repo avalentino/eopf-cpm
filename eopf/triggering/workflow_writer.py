@@ -234,7 +234,7 @@ class ProductWriter:
                 writer_params=writer_params,
                 product_path=product_path,
             )
-
+        write_submit_seconds = time.perf_counter() - write_started_at
         if _is_dask_delayed(writer_result):
             writer_future = _compute_dask_collection(writer_result)
             job: Job = DaskWriteJob(futures=writer_future)
@@ -242,16 +242,18 @@ class ProductWriter:
                 "Submitted lazy Dask write job for output %s (%s) in %.2fs",
                 output_id,
                 product_path,
-                time.perf_counter() - write_started_at,
+                write_submit_seconds,
             )
+            write_finished_at = None
         else:
             job = ImmediateJob(result=writer_result)
             logger.info(
                 "Wrote output %s (%s) synchronously in %.2fs",
                 output_id,
                 product_path,
-                time.perf_counter() - write_started_at,
+                write_submit_seconds,
             )
+            write_finished_at = write_started_at + write_submit_seconds
         return OutputWriteStatus(
             writer_params=writer_params,
             reopen_params=reopen_params,
@@ -262,6 +264,8 @@ class ProductWriter:
             job=job,
             write_started_at=write_started_at,
             write_is_delayed=_is_dask_delayed(writer_result),
+            write_submit_seconds=write_submit_seconds,
+            write_finished_at=write_finished_at,
         )
 
     def _write_product(

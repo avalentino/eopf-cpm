@@ -1204,7 +1204,7 @@ name = "eccodeslib"
 version = "2.47.1.20"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "eckitlib", marker = "sys_platform != 'win32'" },
+    { name = "eckitlib" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e6/d5/be95dc969b82fb0dd247f208f72e088c52f0c64a13bb8832bec75e52939f/eccodeslib-2.47.1.20-cp313-cp313-macosx_13_0_arm64.whl", hash = "sha256:caa1f317ef8836e6c2a553bafffa563c9e2d101692648f6fed0abd7f0c758c59", size = 8904200, upload-time = "2026-05-27T12:34:23.744Z" },
@@ -1291,7 +1291,7 @@ dependencies = [
 [package.optional-dependencies]
 cluster-plugin = [
     { name = "bokeh" },
-    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask", extra = ["array", "dataframe", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
     { name = "graphviz" },
@@ -1303,7 +1303,7 @@ dev = [
     { name = "bandit" },
     { name = "bokeh" },
     { name = "breathe" },
-    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask", extra = ["array", "dataframe", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
     { name = "defusedxml" },
@@ -1368,7 +1368,7 @@ dev = [
 doc = [
     { name = "bokeh" },
     { name = "breathe" },
-    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask", extra = ["array", "dataframe", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
     { name = "fonttools" },
@@ -1425,7 +1425,7 @@ notebook = [
     { name = "matplotlib" },
 ]
 parallel = [
-    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask", extra = ["array", "dataframe", "distributed"] },
     { name = "dask-image" },
 ]
 security = [
@@ -1450,7 +1450,7 @@ tests = [
 ]
 tests-parallel = [
     { name = "bokeh" },
-    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask", extra = ["array", "dataframe", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
     { name = "defusedxml" },
@@ -1466,7 +1466,7 @@ tests-parallel = [
 ]
 typing = [
     { name = "bokeh" },
-    { name = "dask", extra = ["array", "distributed"] },
+    { name = "dask", extra = ["array", "dataframe", "distributed"] },
     { name = "dask-gateway" },
     { name = "dask-image" },
     { name = "graphviz" },
@@ -1501,7 +1501,7 @@ requires-dist = [
     { name = "click", specifier = ">=8" },
     { name = "cloudpickle", specifier = ">=3" },
     { name = "dacite", specifier = ">=1" },
-    { name = "dask", extras = ["distributed", "array"], marker = "extra == 'parallel'", specifier = ">=2026" },
+    { name = "dask", extras = ["distributed", "array", "dataframe"], marker = "extra == 'parallel'", specifier = ">=2026" },
     { name = "dask-gateway", marker = "extra == 'cluster-plugin'", specifier = ">=2024" },
     { name = "dask-image", marker = "extra == 'parallel'", specifier = ">=2025.11" },
     { name = "deepdiff", specifier = ">=8.6.1" },

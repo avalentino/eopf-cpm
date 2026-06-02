@@ -492,7 +492,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     data["io"]["input_products"][0]["path"] = INPUT_DIR
     data["io"]["input_products"][0].update(
         {
-            "regex": "S2*_MSIL2A*.SAFE",
+            "regex": r"S2.*_MSIL2A.*\.SAFE",
             "multiplicity": "exactly_one",
         },
     )

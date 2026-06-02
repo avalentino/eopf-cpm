@@ -18,7 +18,6 @@ import pytest
 from xarray import DataTree
 
 from eopf.product.datatree_validation import (
-    MANDATORY_TOP_ATTR_CATEGORY,
     AttributeModel,
     ValidationMode,
     _has_oblivion_ancestors,
@@ -64,12 +63,12 @@ class EmptyAttrCategoryConvention(StacProductStructureConventionMixin):
     "validation_mode, list_mode",
     [
         (
-                ValidationMode.METADATA | ValidationMode.STRUCTURE,
-                [ValidationMode.METADATA, ValidationMode.STRUCTURE],
+            ValidationMode.METADATA | ValidationMode.STRUCTURE,
+            [ValidationMode.METADATA, ValidationMode.STRUCTURE],
         ),
         (
-                ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL,
-                [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
+            ValidationMode.METADATA | ValidationMode.STRUCTURE | ValidationMode.MODEL,
+            [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
         ),
         (
             ValidationMode.FULL,
@@ -89,8 +88,8 @@ def test_validation_mode_flags(validation_mode, list_mode):
     [
         (ValidationMode.METADATA, [ValidationMode.METADATA, ValidationMode.STRUCTURE]),
         (
-                ValidationMode.METADATA | ValidationMode.MODEL,
-                [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
+            ValidationMode.METADATA | ValidationMode.MODEL,
+            [ValidationMode.METADATA, ValidationMode.STRUCTURE, ValidationMode.MODEL],
         ),
     ],
 )
@@ -195,7 +194,7 @@ def test_check_attributes_top_category_missing():
     check_attributes_top_category(product, anomalies, None)
 
     assert len(anomalies) >= 1
-    for key in MANDATORY_TOP_ATTR_CATEGORY:
+    for key in StacProductStructureConventionMixin.get_mandatory_attr_category():
         assert key in anomalies[0].description
 
 

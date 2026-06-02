@@ -75,7 +75,7 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 
 [project.optional-dependencies]
 parallel = [
-    "dask[distributed,array] >=2026",
+    "dask[distributed,array,dataframe] >=2026",
     "dask_image >=2025.11",
 ]
 telemetry = [

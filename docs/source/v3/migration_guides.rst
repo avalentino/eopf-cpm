@@ -17,3 +17,4 @@ Table of contents
    QualityControl migration guide <qualitycontrol_migration>
    Validation migration guide <validation_migration>
    Versioning migration <versioning_migration>
+   3.0.0rc3 to 3.0.0rc4 migration <rc3_to_rc4_migration>

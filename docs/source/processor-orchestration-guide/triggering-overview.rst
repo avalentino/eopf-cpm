@@ -37,6 +37,56 @@ loaded, which prevents state from previous runs leaking into the next run.
 Embedded callers can use ``EORunner(clean=False)`` only when the current
 process configuration and logging state must be preserved deliberately.
 
+When using ``EORunner`` directly from Python, the latest execution report
+is available with ``get_report()`` after ``run`` or ``run_from_file``::
+
+    from eopf.triggering import EORunner
+
+    runner = EORunner()
+    runner.run_from_file("payload.yaml")
+
+    report = runner.get_report()
+    print(report.status)
+    print(report.overall_seconds)
+    for product in report.written_products:
+        print(product.product_id, product.path)
+
+    output_paths = report.written_product_paths()
+
+The report contains the overall duration, input opening time, per
+processing-unit timing, output writing and flush timing, written product
+paths, declared input/ADF/output ids and failure information when an
+exception ended the run. ``get_report()`` returns the latest run only; it
+is reset at the beginning of each ``run`` call.
+
+Use ``written_product_paths()`` when you only need the filenames or URLs
+of the products written by the workflow.
+
+The report can also be formatted for logs or notebooks::
+
+    print(report.format())
+
+Example output::
+
+    Workflow execution report
+      workflow_id: demo-run
+      status: completed
+      dry_run: False
+      overall: 18.42s
+      input_opening: 2.31s
+      processing_units: 12.84s
+      output_writing: 1.08s
+      output_flush: 0.42s
+      errors: 0
+      inputs: INPUT_L1
+      adfs: DEM
+      declared_outputs: OUTPUT_L2
+      units:
+        - Calibration.1: processing=8.76s, output_writing=0.64s, outputs=slcs
+        - ReferenceDEM.2: processing=4.08s, output_writing=0.44s, outputs=DEM
+      written_products:
+        - OUTPUT_L2: s3://bucket/output/product.zarr (unit=ReferenceDEM.2, output=DEM, engine=zarr, write=1.50s)
+
 .. warning::
 
     All relative paths in the payload file will be resolved using the

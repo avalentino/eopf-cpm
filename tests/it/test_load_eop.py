@@ -232,7 +232,7 @@ def test_SAFE_load_to_eop_to_zarr(
     test_product_url, test_product_param = test_product.get_url_and_params()
     eoProduct = open_datatree(test_product_url, mask_and_scale=False, engine="safe", **test_product_param)
 
-    if not eoProduct.cpm.is_valid(validation_mode=ValidationMode.MODEL):
+    if not eoProduct.cpm.is_valid(validation_mode=ValidationMode.MODEL)[0]:
         raise InvalidProductError("Product isn't valid compared to its model.")
 
     # Save the resulted EOProduct into ZARR storage format

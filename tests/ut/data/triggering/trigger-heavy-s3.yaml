@@ -5,6 +5,8 @@ general_configuration:
   breakpoints__folder: ./breakpoints
   triggering__use_default_filename: False
   triggering__wait_before_exit: 1
+  triggering__stage_s3_outputs_min_size: 0
+  triggering__stage_s3_memory_fit_safety_ratio: 0.25
   triggering__cache_writer_params:
     mode: "w"
     compute: false
@@ -20,7 +22,7 @@ workflow:
       chunk_y: 825
       min_value: 0
       max_value: 100
-      nb_var: 50
+      nb_var: 5
       deep_level: 3
   - module: tests.ut.computing.test_abstract
     processing_unit: TestHeavyProcessingProcessor

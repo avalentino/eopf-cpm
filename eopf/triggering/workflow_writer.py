@@ -45,7 +45,8 @@ from eopf.triggering.workflow_types import OutputWriteStatus
 
 logger = logging.getLogger(__name__)
 S3_PROTOCOL_PREFIX = "s3://"
-MEMORY_FIT_SAFETY_RATIO = 0.25
+DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO = 0.25
+STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG = "triggering__stage_s3_memory_fit_safety_ratio"
 
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_outputs",
@@ -56,6 +57,13 @@ EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_outputs_min_size",
     0,
     description="Minimum product logical size in bytes required before staging an S3 workflow output",
+)
+EOConfiguration().register_requested_parameter(
+    STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
+    DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
+    description=(
+        "Fraction of available runner memory a staged S3 Zarr output may use before switching to write_by_subdatatree"
+    ),
 )
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_upload_workers",
@@ -529,7 +537,19 @@ class ProductWriter:
         if estimated_nbytes <= 0:
             return True
         available_nbytes = psutil.virtual_memory().available
-        return estimated_nbytes <= available_nbytes * MEMORY_FIT_SAFETY_RATIO
+        return estimated_nbytes <= available_nbytes * ProductWriter._memory_fit_safety_ratio()
+
+    @staticmethod
+    def _memory_fit_safety_ratio() -> float:
+        """Return the configured memory fit ratio for staged S3 Zarr writes."""
+        configured_ratio = EOConfiguration().get(
+            STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
+            DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
+        )
+        ratio = float(configured_ratio) if configured_ratio is not None else DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO
+        if ratio <= 0:
+            raise ValueError(f"{STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG} must be greater than 0")
+        return ratio
 
     @staticmethod
     def _estimated_product_nbytes(eo_data: DataType) -> int:
@@ -571,6 +591,7 @@ class ProductWriter:
         """Return whether an S3 workflow output should use local staging."""
         if not ProductWriter._is_s3_path(path):
             return False
+        # We don't stage generators as it will consume it
         if is_iterable(eo_data):
             return False
         if not bool(EOConfiguration().get("triggering__stage_s3_outputs", False)):

@@ -601,6 +601,26 @@ def test_product_writer_memory_fit_rejects_products_over_safety_margin(monkeypat
 
 
 @pytest.mark.unit
+def test_product_writer_memory_fit_uses_configured_safety_ratio(monkeypatch: pytest.MonkeyPatch):
+    product = DataTree(name="product")
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
+    )
+
+    monkeypatch.setattr(
+        "eopf.triggering.workflow_writer.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=100),
+    )
+
+    EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.5
+    try:
+        assert ProductWriter._fits_available_memory(product) is True
+    finally:
+        EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.25
+
+
+@pytest.mark.unit
 def test_open_product_uses_reader_params_engine_override(monkeypatch: pytest.MonkeyPatch):
     opened = DataTree()
     open_datatree = mock.Mock(return_value=opened)

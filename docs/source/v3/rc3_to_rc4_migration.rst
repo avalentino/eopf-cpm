@@ -92,10 +92,13 @@ Triggering S3 output staging
 
    general_configuration:
      triggering__stage_s3_outputs: true
+     triggering__stage_s3_outputs_min_size: 0
 
 When enabled, CPM writes the product to a local temporary path first, then
 uploads the staged product to S3. This can be faster than direct S3 writes for
-Zarr products with many chunks or metadata files.
+Zarr products with many chunks or metadata files. Use
+``triggering__stage_s3_outputs_min_size`` to skip staging below a logical
+byte-size threshold. The default is ``0``.
 
 For safer publication, enable the temporary-prefix upload mode:
 
@@ -111,8 +114,9 @@ This avoids exposing a partially uploaded product during the initial
 local-to-S3 upload. The final promotion is still S3 copy-based, not atomic.
 
 For remote Dask schedulers, staged Zarr outputs switch to
-``write_by_subdatatree`` when the estimated product size is greater than 25%
-of available runner memory. Each DataTree node is computed back to runner
+``write_by_subdatatree`` when the estimated product size is greater than
+``triggering__stage_s3_memory_fit_safety_ratio`` of available runner memory.
+The default ratio is ``0.25``. Each DataTree node is computed back to runner
 memory and written to the local staged Zarr path before upload.
 
 Configure ``temporary__folder_local`` when the default local temporary

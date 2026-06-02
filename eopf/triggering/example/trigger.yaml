@@ -23,6 +23,10 @@ general_configuration: # Optional
   triggering__temporary_shared: true
   # Stage s3:// workflow outputs through a local temporary product before upload, default to false
   triggering__stage_s3_outputs: false
+  # Minimum logical product size in bytes before S3 output staging is used, default to 0
+  triggering__stage_s3_outputs_min_size: 0
+  # Fraction of available runner memory allowed before staged Zarr outputs switch to write_by_subdatatree
+  triggering__stage_s3_memory_fit_safety_ratio: 0.25
   # When S3 staging is enabled, upload first to a temporary S3 prefix before final copy, default to false
   triggering__stage_s3_temporary_prefix: false
   # Validate the outputs of the processing units

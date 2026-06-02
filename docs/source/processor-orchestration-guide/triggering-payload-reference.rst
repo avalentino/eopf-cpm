@@ -364,6 +364,9 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
+    * **"triggering__stage_s3_outputs"** : write S3 workflow outputs through a local temporary product before upload, default false
+    * **"triggering__stage_s3_outputs_min_size"** : minimum product logical size in bytes required before staging an S3 workflow output, default 0
+    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to ``write_by_subdatatree``, default 0.25
     * **"triggering__stage_s3_temporary_prefix"** : when staged S3 outputs are enabled, upload to a
       temporary S3 prefix before copying to the final prefix, default false
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
@@ -487,10 +490,13 @@ io:
 
       When ``triggering__stage_s3_outputs`` is enabled, outputs targeting
       ``s3://`` are staged through a local temporary product path first, then
-      uploaded to S3. With a remote Dask scheduler, CPM materializes the result
-      on the runner before local disk I/O. If a Zarr product is estimated not
-      to fit within 25% of available runner memory, the Zarr writer materializes
-      and writes one DataTree node at a time. Configure
+      uploaded to S3. Set ``triggering__stage_s3_outputs_min_size`` to avoid
+      staging outputs below a logical byte-size threshold; the default is ``0``.
+      With a remote Dask scheduler, CPM materializes the result on the runner
+      before local disk I/O. If a Zarr product is estimated not to fit within
+      ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner
+      memory, the Zarr writer materializes and writes one DataTree node at a
+      time. The default ratio is ``0.25``. Configure
       ``temporary__folder_local`` if the default local temporary directory is
       not appropriate.
       Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the

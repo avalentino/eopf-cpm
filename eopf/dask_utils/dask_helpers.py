@@ -34,8 +34,6 @@ from eopf.common.type_utils import module_available
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
 
-logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
-
 if TYPE_CHECKING:
     from distributed import Client, Future
 
@@ -483,6 +481,7 @@ def estimate_limit_from_dask_conf() -> tuple[float, float, float, int]:
         cluster_memory_limit_mb=cluster_memory_limit_mb,
         n_workers=n_workers,
     )
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
     logger.info(f"Cluster_memory_limit_mb: {cluster_memory_limit_mb}")
     logger.info(f"Number workers: {n_workers}")
     logger.info(f"Min_chunk_size: {min_chunk_size}")
@@ -513,8 +512,8 @@ def estimate_min_chunk_size_mb(memory_limit: float, threads_per_worker: int) -> 
     # minimal chunk (~2–5% mem_per_task)
     min_chunk = mem_per_task * 0.02
 
-    # absolute limit size 50 MB
-    return max(min_chunk, 50)
+    # absolute limit size 10 MB
+    return max(min_chunk, 100)
 
 
 def estimate_min_array_size_mb(n_workers: int, threads_per_worker: int) -> float:
@@ -528,7 +527,7 @@ def estimate_min_array_size_mb(n_workers: int, threads_per_worker: int) -> float
     target_chunks = total_workers_slots * 10
 
     # minimal chunk ≈ 50 MB
-    min_chunk_mb = 50
+    min_chunk_mb = 100
 
     return target_chunks * min_chunk_mb
 

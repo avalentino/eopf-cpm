@@ -18,12 +18,14 @@
 
 from typing import Any
 
-import dask.array as da
-
 import pytest
 import numpy as np
 import xarray as xr
 from xarray import DataTree
+
+pytestmark = pytest.mark.dask_only
+da = pytest.importorskip("dask.array")
+pytest.importorskip("distributed")
 
 from eopf import EOConfiguration
 from eopf.dask_utils.dask_analyser import (
@@ -36,6 +38,7 @@ from eopf.dask_utils.dask_analyser import (
 )
 from eopf.dask_utils.dask_helpers import estimate_limit_from_dask_conf
 from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
+
 
 @pytest.fixture
 def local_dask_config() -> dict[str, Any]:
@@ -95,32 +98,8 @@ def make_test_dataset(make_chunked_dataarray):
     return _factory
 
 
-# @pytest.mark.unit
-# def test_analyze_nonoptimized_datatree(local_dask_config, make_test_dataset):
-
-#     dt = DataTree(name="root")
-
-#     dt["raw"] = DataTree(dataset=make_test_dataset("raw", chunks=(3, 256, 256), dtype="float32"))
-#     dt["processed"] = DataTree(dataset=make_test_dataset("processed", chunks=(5, 2048, 2048), dtype="float32"))
-#     dt["analysis"] = DataTree(
-#         dataset=make_test_dataset("analysis", chunks=(5, 50 * 10980, 50 * 10980), dtype="float32")
-#     )
-#     min_array_size, min_chunk_size, max_chunk_size, max_node = estimate_limit_from_dask_conf()
-
-#     rules = [
-#         TooMuchNodeRule(max_node=max_node),
-#         TooSmallChunksRule(min_mb=min_chunk_size),
-#         TooBigChunksRule(max_mb=max_chunk_size),
-#         TooSmallArrayRule(min_mb=min_array_size),
-#     ]
-
-#     engine = DaskAnalyzerData(rules)
-#     detected_anomalies = engine.analyze(dt)
-#     for i in detected_anomalies:
-#         print(i)
-
 @pytest.mark.unit
-def test_analyze_optimized_datatree(local_dask_config, make_test_dataset):
+def test_analyze_datatree(local_dask_config, make_test_dataset):
 
     dt = DataTree(name="root")
 
@@ -142,28 +121,36 @@ def test_analyze_optimized_datatree(local_dask_config, make_test_dataset):
     detected_anomalies = engine.analyze(dt)
     expected_anomalies = [
         AnomalyDescriptor(
-            level='warning',
-            rule='TooMuchNode',
-            node_path=None,
-            variable='root',
-            message='The node number is to big for Dask',
-            details={'current_node_size': 4, 'target_node_size': 3},
+            level="warning",
+            rule="TooMuchNode",
+            node_path="",
+            variable=None,
+            message="The node number is too big for Dask",
+            details={"current_node_size": 4, "target_node_size": 2},
         ),
         AnomalyDescriptor(
-            level='warning',
-            rule='TooSmallChunks',
-            node_path='/raw',
-            variable='data',
-            message='Chunk are too small < 50 Mb (to much tasks)',
-            details={'size_mb': np.float64(0.75)},
+            level="warning",
+            rule="TooSmallChunks",
+            node_path="/raw",
+            variable="data",
+            message="Chunks are too small < 100 Mb (too many tasks)",
+            details={"size_mb": np.float64(0.75)},
         ),
         AnomalyDescriptor(
-            level='warning',
-            rule='TooBigChunks',
-            node_path='/analysis',
-            variable='data',
-            message='Chunk are too big > 491.52 Mb (out of memory risk)',
-            details={'size_mb': np.float64(2299.51)},
+            level="warning",
+            rule="TooSmallChunks",
+            node_path="/processed",
+            variable="data",
+            message="Chunks are too small < 100 Mb (too many tasks)",
+            details={"size_mb": np.float64(80.0)},
+        ),
+        AnomalyDescriptor(
+            level="warning",
+            rule="TooBigChunks",
+            node_path="/analysis",
+            variable="data",
+            message="Chunks are too big > 491.52 Mb (out of memory risk)",
+            details={"size_mb": np.float64(2299.51)},
         ),
     ]
     assert detected_anomalies == expected_anomalies

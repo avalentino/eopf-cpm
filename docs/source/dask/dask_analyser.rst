@@ -1,11 +1,10 @@
 .. _dask_analyser:
 
-#############
 Dask Analyser
-#############
+=============
 
 Overview
-========
+--------
 
 The ``dask_analyser`` module is a utility designed to evaluate
 Dask cluster configuration and chunking strategy for ``xarray.DataTree`` data.
@@ -21,7 +20,7 @@ This helps avoid:
 - poor parallel performance
 
 Purpose
-^^^^^^^
+-------
 
 The analyser checks whether data chunking and tree structure are compatible
 with the current Dask configuration, and reports anomalies such as:
@@ -31,14 +30,18 @@ with the current Dask configuration, and reports anomalies such as:
 - an overly large datatree structure
 
 Command line usage
-==================
+------------------
 
 .. code-block:: text
 
-    eopf analyse product_datatree --cfg_dask conf.json --mode Full
+    eopf analyse product_datatree --mode Full --max_chunk_size 500 --max_node 10
+
+    eopf analyse product_datatree --mode Full --max_chunk_size 500 --min_chunk_size 100 --max_node 10 --min_array_size 100
+
+    eopf analyse product_datatree --mode TooSmallChunks|TooBigChunks --min_chunk_size 100 --max_chunk_size 500
 
 Python usage
-============
+------------
 
 Available functions
 ^^^^^^^^^^^^^^^^^^^
@@ -63,7 +66,21 @@ Usage
         TooBigChunksRule,
         TooSmallArrayRule,
     )
-
+    from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
+    conf = EOConfiguration()
+    conf.clear_loaded_configurations()
+    conf.load_dict(
+        {"dask_context": {
+            "cluster_type": "local",
+            "cluster_config": {
+                "threads_per_worker": 2,
+                "n_workers": 6,
+                "memory_limit": "12GiB"
+            },
+        },
+        }
+    )
+    init_from_eo_configuration()
     min_array_size, min_chunk_size, max_chunk_size, max_node = estimate_limit_from_dask_conf()
 
     rules = [
@@ -77,7 +94,7 @@ Usage
     anomalies = engine.analyze(dt)
 
 Output
-^^^^^^
+------
 
 The analyser returns:
 - minimum array size
@@ -95,7 +112,7 @@ Example log output
 - ``INFO:eopf.dask_utils.dask_analyser:AnomalyDescriptor(level='warning', rule='too_big_chunks', node_path='/analysis', variable='data1', message='Chunks are too big > 491.52 Mb (out of memory risk)', details={'size_mb': 2299.51})``
 
 Notes
-=====
+-----
 
 - The analyser relies on Dask configuration values defined in the project
   configuration.

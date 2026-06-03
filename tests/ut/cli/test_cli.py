@@ -38,6 +38,7 @@ Options:
   --help     Show this message and exit.
 
 Commands:
+  analyse         Analyse a datatree.
   convert         Convert a product to another format.
   kafka-consumer  Consume Kafka messages and execute EOTrigger.
   merge           Merge multiple S2 L1C or S2 L2A products into a single one.
@@ -45,6 +46,5 @@ Commands:
   qualitycontrol  CLI commands to run EOQC processor
   trigger         CLI commands to trigger EOProcessingUnit
   validate        Validate a product.
-  analyse         Analyse a datatree.
   web-server      Run web services to execute EOTrigger from POST payloads.
 """

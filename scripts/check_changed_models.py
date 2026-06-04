@@ -49,7 +49,7 @@ def get_changed_mappings() -> list[str]:
     """
     repo = git.Repo(EOPF_CPM_PATH.parent)
     target_branch = os.environ.get('CI_MERGE_REQUEST_TARGET_BRANCH_NAME', 'v3.X.Y')
-
+    target_branch = f"origin/{target_branch}"
     diff = repo.git.diff(target_branch, '--name-only')
     changed_mappings = [file.split("/")[-1] for file in diff.splitlines() if file.startswith("eopf/store/mapping/")]
     return changed_mappings
@@ -106,7 +106,7 @@ def check_models_validity(
 
     if invalid_models:
         raise InvalidProductError(
-            f"{len(invalid_models)} product(s) not invalid compared to pydantic model.: {invalid_models}",
+            f"{len(invalid_models)} product(s) not valid compared to pydantic model.: {invalid_models}",
         )
 
 

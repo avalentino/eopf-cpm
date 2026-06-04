@@ -283,6 +283,18 @@ integration-tests-s3:
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
+check-mappings-validity:
+  stage: test
+  before_script:
+    - pip install uv
+    # configure the CPM directory as safe to deal with "dubious ownership" when fetching
+    # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/jobs/392784#L29
+    - git config --global --add safe.directory /builds/cpm/eopf-cpm
+    # fetch the latest commit from the target branch to diff it
+    - git fetch --depth=1 origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+  script:  # use doc env to get GitPython
+      uv run --extra doc --frozen --link-mode=copy python scripts/check_changed_models.py
+
 security:
   stage: test
   before_script:

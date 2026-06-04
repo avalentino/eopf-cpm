@@ -1,9 +1,22 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import json
 import os
 import shutil
 import time
 from pathlib import Path
-from typing import Any, Optional, Union
 
 import pytest
 from xarray import DataTree
@@ -17,26 +30,15 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 from tests.it.utils import (
     EXCEPTED_MAPPINGS,
     get_test_logger,
-    get_test_products_list,
+    find_test_products, get_test_products_list, CI_CACHE_DIRS,
 )
 
-LOCAL_PRODUCTS_DIR = Path(EOPF_CPM_PATH) / "../../../CPM/"
 # Path to integration test data directory
 INTEGRATION_DIR = Path(EOPF_CPM_PATH) / "../tests/data/integration/"
 ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
 
 # Initialize the Test logger
 TEST_LOGGER = get_test_logger()
-
-# Get the default test products
-DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(
-    [
-        AnyPath("/data/cache-ci/ci_test_data/s01"),
-        AnyPath("/data/cache-ci/ci_test_data/s02"),
-        AnyPath("/data/cache-ci/ci_test_data/s03"),
-    ],
-)
-print(DEFAULT_TEST_PRODUCTS_LIST)
 
 SUPPORTED_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
@@ -49,46 +51,6 @@ for pdt in SUPPORTED_PRODUCT_TYPES:
     mission = pdt[0][:3]
     mark = getattr(pytest.mark, mission)
     marked_products.append(pytest.param(*pdt, marks=mark))
-
-
-def check_tested_mapping(
-        product_type: str,
-        processing_version: str,
-) -> dict[str, Any] | None:
-    """
-    .
-    """
-    TEST_LOGGER.info(f"Testing mapping for product type {product_type}, processing version {processing_version}")
-
-    # Get the mapping content associated with product type and product version
-    mapping_content = EOPFMappingFactory().get_mapping(
-        product_type=product_type,
-        legacy_processing_version=processing_version,
-    )
-    return mapping_content
-
-
-def find_test_products(
-        mapping_content: dict[str, Any],  # MappingContentType
-        test_products_list: list[AnyPath],
-        return_only_one: Optional[bool] = True,
-) -> Union[AnyPath, list[AnyPath]] | None:
-    """
-    .
-    """
-    # Get a test product as per the provided mapping content
-    if return_only_one:
-        for test_product in test_products_list:
-            if EOPFMappingFactory()._guess_compatible(mapping_content, test_product):
-                return test_product  # Return the first product that matches the given mapping_content
-    else:
-        test_products: list[AnyPath] = list()
-        for product in test_products_list:
-            if EOPFMappingFactory()._guess_compatible(mapping_content, product):
-                test_products.append(product)
-        return test_products  # Return all products that matches the given mapping_content
-
-    return None  # No product was found
 
 
 def save_eop_to_zarr(
@@ -215,10 +177,16 @@ def test_SAFE_load_to_eop_to_zarr(
     assert zarr_temp_directory.exists()
 
     # Retrieve and Check the mapping content for current scenario
-    mapping_content = check_tested_mapping(product_type=product_type, processing_version=processing_version)
+    mapping_content = EOPFMappingFactory().get_mapping(
+        product_type=product_type,
+        legacy_processing_version=processing_version,
+    )
 
     # Find test product - default only first product found is returned
-    test_product = find_test_products(mapping_content=mapping_content, test_products_list=DEFAULT_TEST_PRODUCTS_LIST)
+    test_product = find_test_products(
+        mapping_content=mapping_content,
+        test_products_list=get_test_products_list(CI_CACHE_DIRS),
+    )
 
     if not test_product:
         msg = (
@@ -229,8 +197,7 @@ def test_SAFE_load_to_eop_to_zarr(
         raise RuntimeError(msg)
 
     # Test product loading
-    test_product_url, test_product_param = test_product.get_url_and_params()
-    eoProduct = open_datatree(test_product_url, mask_and_scale=False, engine="safe", **test_product_param)
+    eoProduct = open_datatree(test_product, mask_and_scale=False, engine="safe")
 
     if not eoProduct.cpm.is_valid(validation_mode=ValidationMode.MODEL)[0]:
         raise InvalidProductError("Product isn't valid compared to its model.")

@@ -21,4 +21,21 @@ API import for common module
 
 """
 
-__all__: list[str] = []
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .execution_status import (
+    ExecutionStatus,
+    ExecutionStatusSnapshot,
+    get_execution_status,
+    reset_execution_status,
+    set_execution_exit_code,
+    update_execution_progress,
+)
+
+__all__ = [
+    "ExecutionStatus",
+    "ExecutionStatusSnapshot",
+    "get_execution_status",
+    "reset_execution_status",
+    "set_execution_exit_code",
+    "update_execution_progress",
+]

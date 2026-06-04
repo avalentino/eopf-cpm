@@ -47,6 +47,7 @@ The EOPF-QC report contains for each inspected product:
     * Plots of key EOProduct’s variables
 """
 
-from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .eo_qc_config import EOQCConfig, EOQCConfigRepository
 
 __all__ = ["EOQCConfig", "EOQCConfigRepository"]

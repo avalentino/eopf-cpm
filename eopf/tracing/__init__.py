@@ -31,7 +31,8 @@ We provide a default Prometheus configuration file, i.e. prometheus-cpm.yml , wi
 for rapid configuration.
 """
 
-from eopf.dask_utils.profiler import single_thread_profiler
-from eopf.tracing.progress import EOProgress, distributed_progress, local_progress
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .progress import EOProgress, distributed_progress, local_progress
+from ..dask_utils.profiler import single_thread_profiler
 
 __all__ = ["single_thread_profiler", "local_progress", "distributed_progress", "EOProgress"]

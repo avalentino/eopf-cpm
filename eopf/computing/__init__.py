@@ -18,11 +18,12 @@ homogeneous API implementing advanced parallelism features whatever the executio
 
 """
 
-from eopf.computing.abstract import (
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .abstract import (
     EOProcessingStep,
     EOProcessingUnit,
 )
-from eopf.computing.types import (
+from .types import (
     ADF,
     AuxiliaryDataFile,
     DataType,

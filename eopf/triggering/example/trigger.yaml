@@ -15,6 +15,12 @@ general_configuration: # Optional
   # Do not combine triggering__use_basic_logging, triggering__load_default_logging, and top-level logging files.
   triggering__load_default_logging: false
   triggering__use_basic_logging: false
+  # Workflow progress logs are enabled by default.
+  # Set logging__progress_level to PROGRESS to use the CPM custom progress log level.
+  # Set logging__progress_format to PERCENTAGE to log only values like "42%".
+  triggering__progress_logging: true
+  logging__progress_level: INFO
+  logging__progress_format: FULL
   # Wait before stopping the dask cluster, useful for localCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
   # Create a temp folder at startup, optional, default to true

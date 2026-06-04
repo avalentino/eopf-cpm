@@ -157,7 +157,10 @@ class EOProcessorWorkFlow:
         overall_start_time = time.perf_counter()
 
         # Validate the workflow consistency
-        progress_logger = WorkflowProgressLogger(total_units=len(self._plan.workflow))
+        progress_logger = WorkflowProgressLogger.from_workflow_units(
+            self._plan.workflow,
+            input_product_count=len(inputs_io_products),
+        )
         progress_logger.start()
 
         try:
@@ -306,7 +309,10 @@ class EOProcessorWorkFlow:
             Declared ADFs keyed by payload ADF id.
         """
 
-        progress_logger = progress_logger or WorkflowProgressLogger(total_units=len(self._plan.workflow))
+        progress_logger = progress_logger or WorkflowProgressLogger.from_workflow_units(
+            self._plan.workflow,
+            input_product_count=len(inputs),
+        )
         if report is not None:
             self._last_report = report
 

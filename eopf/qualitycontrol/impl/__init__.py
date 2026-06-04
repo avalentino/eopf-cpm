@@ -20,15 +20,16 @@ API import for EOQC Impl
 
 """
 
-from eopf.qualitycontrol.impl.eo_qc_attr_impl import (
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .eo_qc_attr_impl import (
     EOQCAttrAvailable,
     EOQCAttrInPossibleValues,
     EOQCAttrInRange,
     EOQCAttrRegexMatch,
     EOQCCountAttr,
 )
-from eopf.qualitycontrol.impl.eo_qc_impl import EOQCFormula, EOQCRunner, EOQCValid
-from eopf.qualitycontrol.impl.eo_qc_var_impl import EOQCCountVar, EOQCPathAvailable, EOQCVarInRange
+from .eo_qc_impl import EOQCFormula, EOQCRunner, EOQCValid
+from .eo_qc_var_impl import EOQCCountVar, EOQCPathAvailable, EOQCVarInRange
 
 __all__ = [
     "EOQCRunner",

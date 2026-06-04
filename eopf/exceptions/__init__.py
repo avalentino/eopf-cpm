@@ -14,6 +14,7 @@
 # limitations under the License.
 """Provide generic Exceptions and Warnings for eopf modules"""
 
+# PEP 328 explicit relative imports are intentional here for package re-exports.
 from .errors import (
     AccessorNotDefinedError,
     AccessorNotOpenError,

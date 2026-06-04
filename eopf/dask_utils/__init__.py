@@ -18,8 +18,9 @@ dask_utils module
 Handles all interactions with dask
 """
 
-from eopf.dask_utils.dask_cluster_type import ClusterType
-from eopf.dask_utils.dask_helpers import (
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .dask_cluster_type import ClusterType
+from .dask_helpers import (
     clear_computation_interrupt,
     computation_interrupted,
     get_computation_interrupt_event,

@@ -38,9 +38,14 @@ from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.common.types import ImmediateJob
+from eopf.computing import MappingAuxiliary, MappingDataType
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
-from eopf.logging import reset_logging
+from eopf.common import (
+    reset_execution_status,
+    set_execution_exit_code,
+)
+from eopf.logging import PROGRESS_LOG_LEVEL, log_progress, reset_logging
 from eopf.product.datatree_validation import ValidationMode
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
@@ -80,6 +85,7 @@ from eopf.triggering.workflow_callbacks import (
 )
 from eopf.triggering.workflow_input import WorkflowInputManager
 from eopf.triggering.workflow_output import WorkflowOutputManager
+from eopf.triggering.workflow_progress import WorkflowProgressLogger
 from eopf.triggering.workflow_types import OutputWriteStatus, WorkflowExecutionReport
 from eopf.triggering.workflow_writer import ProductWriter
 
@@ -100,6 +106,7 @@ def _mock_processing_unit(
     processing_unit.processing_model.return_value = None
     processing_unit.get_mandatory_input_list.return_value = mandatory_inputs or []
     processing_unit.get_mandatory_adf_list.return_value = []
+    processing_unit.get_processing_complexity.return_value = 1.0
     return processing_unit
 
 
@@ -1466,10 +1473,146 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
     ]
     assert events[0][1] == {"input_ids": [], "adf_ids": [], "output_ids": [], "workflow_id": ""}
     assert events[3][1]["error_count"] == 0
-    assert "Workflow progress: 58% - unit 1/1 run call completed: unit in " in caplog.text
+    assert "Workflow progress: 90% - unit 1/1 run call completed: unit in " in caplog.text
     assert "Workflow progress: 90% - unit 1/1 outputs handled: unit in " in caplog.text
     assert "Workflow progress: 90% - flushing pending output write jobs" in caplog.text
     assert "Workflow progress: 100% - workflow completed" in caplog.text
+
+
+@pytest.mark.unit
+def test_workflow_progress_logger_uses_configured_progress_level(caplog):
+    caplog.set_level(PROGRESS_LOG_LEVEL, logger="eopf.triggering.workflow_progress")
+    EOConfiguration()["logging__progress_level"] = "PROGRESS"
+    try:
+        WorkflowProgressLogger(total_units=0).start()
+    finally:
+        EOConfiguration()["logging__progress_level"] = "INFO"
+
+    assert caplog.records[-1].levelno == PROGRESS_LOG_LEVEL
+    assert caplog.records[-1].levelname == "PROGRESS"
+    assert caplog.records[-1].message == "Workflow progress: 0% - starting workflow"
+
+
+@pytest.mark.unit
+def test_workflow_progress_logger_can_log_percentage_only(caplog):
+    caplog.set_level(logging.INFO, logger="eopf.triggering.workflow_progress")
+    EOConfiguration()["logging__progress_format"] = "PERCENTAGE"
+    try:
+        WorkflowProgressLogger(total_units=0).start()
+    finally:
+        EOConfiguration()["logging__progress_format"] = "FULL"
+
+    assert caplog.records[-1].message == "0%"
+
+
+@pytest.mark.unit
+def test_workflow_progress_logger_uses_processing_unit_complexity(caplog):
+    caplog.set_level(logging.INFO, logger="eopf.triggering.workflow_progress")
+    light_unit = _mock_processing_unit("light")
+    heavy_unit = _mock_processing_unit("heavy")
+    light_unit.get_processing_complexity.return_value = 1.0
+    heavy_unit.get_processing_complexity.return_value = 3.0
+
+    light_description = _workflow_unit(light_unit)
+    heavy_description = _workflow_unit(heavy_unit)
+    progress_logger = WorkflowProgressLogger.from_workflow_units([light_description, heavy_description])
+
+    progress_logger.unit_executed(0, light_description, 0.0)
+    progress_logger.unit_outputs_handled(0, light_description, 0.0)
+    progress_logger.unit_started(1, heavy_description)
+
+    assert "Workflow progress: 22% - unit 1/2 run call completed: light in 0.00s" in caplog.text
+    assert "Workflow progress: 22% - unit 1/2 outputs handled: light in 0.00s" in caplog.text
+    assert "Workflow progress: 22% - running unit 2/2: heavy" in caplog.text
+
+
+@pytest.mark.unit
+def test_workflow_progress_logger_weights_lazy_unit_by_declared_outputs(caplog):
+    caplog.set_level(logging.INFO, logger="eopf.triggering.workflow_progress")
+    lazy_unit = _mock_processing_unit("lazy")
+    lazy_unit.get_processing_complexity.return_value = 0.0
+    lazy_description = _workflow_unit(lazy_unit, outputs={"intermediate": "cache"})
+    progress_logger = WorkflowProgressLogger.from_workflow_units([lazy_description])
+
+    progress_logger.unit_executed(0, lazy_description, 0.0)
+    progress_logger.unit_outputs_handled(0, lazy_description, 0.0)
+    progress_logger.flushing_outputs()
+
+    assert "Workflow progress: 0% - unit 1/1 run call completed: lazy in 0.00s" in caplog.text
+    assert "Workflow progress: 90% - unit 1/1 outputs handled: lazy in 0.00s" in caplog.text
+    assert "Workflow progress: 90% - flushing pending output write jobs" in caplog.text
+
+
+@pytest.mark.unit
+def test_log_progress_updates_status_and_logs(caplog):
+    reset_execution_status()
+    caplog.set_level(logging.INFO)
+    EOConfiguration()["logging__progress_format"] = "PERCENTAGE"
+    try:
+        progress_percent = log_progress(42, "processor step")
+    finally:
+        EOConfiguration()["logging__progress_format"] = "FULL"
+        reset_execution_status()
+
+    assert progress_percent == 42
+    assert caplog.records[-1].message == "42%"
+
+
+@pytest.mark.unit
+def test_triggering_local_command_uses_status_exit_code(tmp_path, monkeypatch):
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text("{}\n", encoding="utf-8")
+
+    def run_from_file(self: EORunner, payload_file: str, working_dir: str | None = None) -> None:
+        reset_execution_status()
+        set_execution_exit_code(7)
+
+    monkeypatch.setattr(EORunner, "run_from_file", run_from_file)
+
+    result = CliRunner().invoke(trigger_cli, args=["local", str(payload_file)])
+
+    assert result.exit_code == 7
+    reset_execution_status()
+
+
+@pytest.mark.unit
+def test_triggering_processing_unit_can_set_exit_code(tmp_path, monkeypatch):
+    payload_file = tmp_path / "payload.yaml"
+    payload_file.write_text("{}\n", encoding="utf-8")
+
+    processing_unit = _mock_processing_unit("status_unit")
+
+    def run_unit(inputs: MappingDataType, adfs: MappingAuxiliary, **kwargs: Any) -> dict[str, DataTree]:
+        set_execution_exit_code(7)
+        return {}
+
+    processing_unit.run.side_effect = run_unit
+    parser_results = ParsersResults(
+        breakpoints=None,
+        general_config={},
+        processing_workflow=EOProcessorWorkFlow(workflow_units=[_workflow_unit(processing_unit)]),
+        io_config=EOIOParserResult(output_products={}, input_products={}, adfs={}),
+        dask_config=None,
+        context_managers=[],
+        logging_config=[],
+        config=[],
+        secret_files=[],
+        eoqc_config=None,
+    )
+
+    def extract_from_payload_and_init_conf_logging(self: EORunner, payload: dict[str, Any]) -> ParsersResults:
+        return parser_results
+
+    EOConfiguration()["triggering__create_temporary"] = False
+    monkeypatch.setattr(EORunner, "extract_from_payload_and_init_conf_logging", extract_from_payload_and_init_conf_logging)
+    try:
+        result = CliRunner().invoke(trigger_cli, args=["local", str(payload_file)])
+    finally:
+        EOConfiguration()["triggering__create_temporary"] = True
+        reset_execution_status()
+
+    assert result.exit_code == 7
+    processing_unit.run.assert_called_once()
 
 
 @pytest.mark.unit

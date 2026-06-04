@@ -35,6 +35,7 @@ from eopf.cli.cli import async_cmd, click_callback
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.triggering.payload_loader import load_triggering_payload_file
 from eopf.triggering.runner import EORunner
+from eopf.common.execution_status import get_execution_status
 
 
 def _load_yaml_file(file_name: str) -> dict[str, Any]:
@@ -171,6 +172,9 @@ def local_command(
     except Exception as err:
         logger.error(f"Standard exception : Error running {yaml_data_file}: {err}")
         raise
+    exit_code = get_execution_status().exit_code
+    if exit_code != 0:
+        raise click.exceptions.Exit(exit_code)
 
 
 @trigger_cli.command(

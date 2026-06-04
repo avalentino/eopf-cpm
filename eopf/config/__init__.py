@@ -17,6 +17,7 @@ config module
 
 """
 
-from eopf.config.config import EOConfiguration
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .config import EOConfiguration
 
 __all__ = ["EOConfiguration"]

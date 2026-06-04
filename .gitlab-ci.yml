@@ -181,8 +181,8 @@ unit-tests-gateway:
 
 integration-tests-s1:
   stage: test
-#   only:  # todo: un-comment before merging
-#     - schedules
+  only:
+    - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -193,10 +193,10 @@ integration-tests-s1:
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
       "s3://dpr-common/cpm-test-data/ci_test_data/s01/" /data/cache-ci/ci_test_data/s01/
-#  needs:
-#    - unit-tests
-#  dependencies:
-#    - unit-tests
+  needs:
+    - unit-tests
+  dependencies:
+    - unit-tests
   script:
     #- >-
     #  uv run --extra tests --extra notebook --frozen --link-mode=copy
@@ -216,8 +216,8 @@ integration-tests-s1:
 
 integration-tests-s2:
   stage: test
-#   only:  # todo: un-comment before merging
-#     - schedules
+  only:
+    - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -229,10 +229,10 @@ integration-tests-s2:
       --signature-v2
       "s3://dpr-common/cpm-test-data/ci_test_data/s02/" /data/cache-ci/ci_test_data/s02/
 
-  #  needs:
-#    - unit-tests
-#  dependencies:
-#    - unit-tests
+  needs:
+    - unit-tests
+  dependencies:
+    - unit-tests
   script:
     #- >-
     #  uv run --extra tests --extra notebook --frozen --link-mode=copy
@@ -251,8 +251,8 @@ integration-tests-s2:
 
 integration-tests-s3:
   stage: test
-#  only:  # todo: un-comment before merging
-#   - schedules
+  only:
+   - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -263,10 +263,10 @@ integration-tests-s3:
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
       "s3://dpr-common/cpm-test-data/ci_test_data/s03/" /data/cache-ci/ci_test_data/s03/
-#  needs:
-#    - unit-tests
-#  dependencies:
-#    - unit-tests
+  needs:
+    - unit-tests
+  dependencies:
+    - unit-tests
   script:
     #- >-
     #  uv run --extra tests --extra notebook --frozen --link-mode=copy

@@ -139,6 +139,7 @@ unit-tests:
       -m unit
       --durations=0
       --error-for-skips
+    - mv .coverage .coverage_ut
   artifacts:
     expire_in: 1h
     reports:
@@ -149,7 +150,7 @@ unit-tests:
         - $REPORTS/TEST-*.xml
     paths:
       - $REPORTS
-      - .coverage
+      - .coverage_ut
 
 unit-tests-gateway:
   stage: test
@@ -205,19 +206,30 @@ integration-tests-s1:
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --cov-report=term-missing
-      --cov-append
+      --junit-xml=${REPORTS}/TEST-pytests_S01.xml
+      --cov-report=xml:${REPORTS}/coverage_S01.xml
       --s3
       -v tests/it/test_load_eop.py
       -m "integration and S01"
-      --integration
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage_S03.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage_S03
+
 
 integration-tests-s2:
   stage: test
-  only:
-    - schedules
+#  only:
+#    - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -228,7 +240,6 @@ integration-tests-s2:
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
       "s3://dpr-common/cpm-test-data/ci_test_data/s02/" /data/cache-ci/ci_test_data/s02/
-
   needs:
     - unit-tests
   dependencies:
@@ -241,13 +252,25 @@ integration-tests-s2:
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --cov-report=term-missing
-      --cov-append
+      --junit-xml=${REPORTS}/TEST-pytests_S02.xml
+      --cov-report=xml:${REPORTS}/coverage_S02.xml
       --s3
       -v tests/it/test_load_eop.py
       -m "integration and S02"
       --error-for-skips
+    - mv .coverage .coverage_s2  # to not overwrite the .coverage produced by unit tests
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage_S02.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage_S02
 
 integration-tests-s3:
   stage: test
@@ -275,13 +298,66 @@ integration-tests-s3:
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --cov-report=term-missing
-      --cov-append
+      --junit-xml=${REPORTS}/TEST-pytests_S03.xml
+      --cov-report=xml:${REPORTS}/coverage_S03.xml
       --s3
       -v tests/it/test_load_eop.py
       -m "integration and S03"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage_S03.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage_S03
+
+
+combine-coverages:
+  stage: test
+#  only:
+#   - schedules
+  needs:
+    - unit-tests
+    - integration-tests-s1
+    - integration-tests-s2
+    - integration-tests-s3
+  dependencies:
+    - unit-tests
+    - integration-tests-s1
+    - integration-tests-s2
+    - integration-tests-s3
+  before_script:
+    - pip install uv
+  script:
+    - mkdir -p ${REPORTS}
+    - >-
+      uv run --extra tests --frozen --link-mode=copy
+      python -m coverage combine .coverage_ut .coverage_S01 .coverage_S02 .coverage_S03
+    - >-
+      uv run --extra tests --frozen --link-mode=copy
+      python -m coverage xml -o ${REPORTS}/coverage.xml
+    - >-
+      uv run --extra tests --frozen --link-mode=copy
+      python -m coverage report
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage
+
 
 check-mappings-validity:
   stage: test

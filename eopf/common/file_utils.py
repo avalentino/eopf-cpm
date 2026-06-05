@@ -711,19 +711,51 @@ class AnyPath:
 
         Directories are copied recursively while preserving paths relative to
         this source directory.
+
+        For directory copies, the implementation selects the fastest available
+        backend:
+
+        * same non-local protocol on both sides (typically S3 → S3): use the
+          filesystem's server-side ``copy`` to avoid downloading and
+          re-uploading every chunk;
+        * local → remote: use ``target.fs.put(recursive=True)`` so backends like
+          :mod:`s3fs` can batch and use multipart uploads;
+        * remote → local: use ``self.fs.get(recursive=True)`` for the symmetric
+          download fast path;
+        * otherwise fall back to per-file streaming, parallelized with
+          ``max_workers`` when requested.
+
+        ``max_workers`` only applies to the per-file streaming fallback; bulk
+        backend transfers manage their own concurrency.
         """
-        if self.isdir() and max_workers is not None and max_workers > 1:
-            self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
-            return
-        if self.isdir() and self.islocal() and not target.islocal():
-            target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
-            return
         if self.isdir():
+            if self._can_use_server_side_copy(target):
+                self.fs.copy(self.fs_path, target.fs_path, recursive=True)
+                return
+            if self.islocal() and not target.islocal():
+                target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+                return
+            if not self.islocal() and target.islocal():
+                self.fs.get(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+                return
+            if max_workers is not None and max_workers > 1:
+                self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
+                return
             for source_file in self.find(include_dirs=False):
                 relative_path = source_file.relpath(self)
                 source_file._copy_file_to(target / relative_path, **copy_kwargs)
             return
         self._copy_file_to(target, **copy_kwargs)
+
+    def _can_use_server_side_copy(self, target: "AnyPath") -> bool:
+        """Return whether ``self.fs.copy`` can perform a same-filesystem transfer."""
+        if self.islocal() or target.islocal():
+            return False
+        if self.protocol != target.protocol:
+            return False
+        if self.fs is target.fs:
+            return True
+        return self.fs_kwargs == target.fs_kwargs
 
     def _copy_dir_to_parallel(self, *, target: "AnyPath", max_workers: int, **copy_kwargs: Any) -> None:
         """
@@ -742,6 +774,8 @@ class AnyPath:
         """
         Copy this file to a target path.
         """
+        if target.islocal():
+            target.dirname().mkdir(exist_ok=True)
         with self.open("rb") as source_file, target.open("wb", **copy_kwargs) as target_file:
             shutil.copyfileobj(source_file, target_file)
 

@@ -364,10 +364,10 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
-    * **"triggering__stage_s3_outputs"** : write S3 workflow outputs through a local temporary product before upload, default false
-    * **"triggering__stage_s3_outputs_min_size"** : minimum product logical size in bytes required before staging an S3 workflow output, default 0
-    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to ``write_by_subdatatree``, default 0.25
-    * **"triggering__stage_s3_temporary_prefix"** : when staged S3 outputs are enabled, upload to a
+    * **"triggering__stage_s3_outputs"** : experimental; write S3 workflow outputs through a local temporary product before upload, default false
+    * **"triggering__stage_s3_outputs_min_size"** : minimum product logical size in bytes required before using experimental S3 workflow output staging, default 0
+    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to experimental ``write_by_subdatatree``, default 0.25
+    * **"triggering__stage_s3_temporary_prefix"** : experimental; when staged S3 outputs are enabled, upload to a
       temporary S3 prefix before copying to the final prefix, default false
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
     * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
@@ -495,18 +495,23 @@ io:
       ``s3://`` are staged through a local temporary product path first, then
       uploaded to S3. Set ``triggering__stage_s3_outputs_min_size`` to avoid
       staging outputs below a logical byte-size threshold; the default is ``0``.
+      S3 output staging is experimental and its behavior may still change.
       With a remote Dask scheduler, CPM materializes the result on the runner
       before local disk I/O. If a Zarr product is estimated not to fit within
       ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner
       memory, the Zarr writer materializes and writes one DataTree node at a
-      time. The default ratio is ``0.25``. Configure
+      time using the experimental ``write_by_subdatatree`` mode. This mode is
+      synchronous and does not support ``compute=False``. The default ratio is
+      ``0.25``. Configure
       ``temporary__folder_local`` if the default local temporary directory is
       not appropriate.
       Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the
       local staged product to a temporary S3 prefix first, then copy it to the
       final S3 prefix and clean the temporary prefix. This avoids exposing a
       partially uploaded product during the initial local-to-S3 upload, at the
-      cost of an extra S3-to-S3 copy.
+      cost of an extra S3-to-S3 copy. The final promotion is still S3
+      copy-based and is not atomic: a reader observing the destination prefix
+      while the promotion runs may still see a partial product.
 
       Example::
 

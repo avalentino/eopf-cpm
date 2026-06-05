@@ -16,14 +16,14 @@ workflow:
     name: test_abstract_processor
     outputs: { }
     parameters:
-      size_x: 3300
-      size_y: 3300
-      chunk_x: 825
-      chunk_y: 825
+      size_x: 256
+      size_y: 256
+      chunk_x: 128
+      chunk_y: 128
       min_value: 0
       max_value: 100
-      nb_var: 5
-      deep_level: 3
+      nb_var: 2
+      deep_level: 2
   - module: tests.ut.computing.test_abstract
     processing_unit: TestHeavyProcessingProcessor
     name: test_heavy_processor

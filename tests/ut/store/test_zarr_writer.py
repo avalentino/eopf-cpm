@@ -95,6 +95,18 @@ def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
 
 
 @pytest.mark.unit
+def test_zarr_write_by_subdatatree_rejects_compute_false(tmp_path):
+    with pytest.raises(NotImplementedError, match="write_by_subdatatree does not support compute=False"):
+        EODataTreeZarrWriter().write(
+            DataTree(name="product", dataset=xr.Dataset({"value": ("x", [1])})),
+            tmp_path / "subdatatree-lazy.zarr",
+            zarr_format=2,
+            write_by_subdatatree=True,
+            compute=False,
+        )
+
+
+@pytest.mark.unit
 @pytest.mark.real_s3
 def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s3_output_config_real):
     protocol, base_path = s3_output_test_data

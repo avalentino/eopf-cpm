@@ -51,35 +51,38 @@ STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG = "triggering__stage_s3_memory_fit_safet
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_outputs",
     False,
-    description="Write S3 workflow outputs through a local temporary product before uploading",
+    description="Experimental: write S3 workflow outputs through a local temporary product before uploading",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_outputs_min_size",
     0,
-    description="Minimum product logical size in bytes required before staging an S3 workflow output",
+    description="Minimum product logical size in bytes required before using experimental S3 output staging",
 )
 EOConfiguration().register_requested_parameter(
     STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
     DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
     description=(
-        "Fraction of available runner memory a staged S3 Zarr output may use before switching to write_by_subdatatree"
+        "Fraction of available runner memory a staged S3 Zarr output may use before switching to "
+        "experimental write_by_subdatatree"
     ),
 )
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_upload_workers",
     8,
-    description="Maximum parallel file uploads used when copying a staged S3 directory output",
+    description="Maximum parallel file uploads used when copying an experimental staged S3 directory output",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_upload_options",
     None,
     param_is_optional=True,
-    description="Extra keyword arguments forwarded to fsspec when uploading staged S3 outputs",
+    description="Extra keyword arguments forwarded to fsspec when uploading experimental staged S3 outputs",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_temporary_prefix",
     False,
-    description="Upload staged S3 workflow outputs to a temporary prefix before copying to the final prefix",
+    description=(
+        "Experimental: upload staged S3 workflow outputs to a temporary prefix before copying to the final prefix"
+    ),
 )
 
 
@@ -395,7 +398,7 @@ class ProductWriter:
         product_path: str,
         writer_params: dict[str, Any],
     ) -> None:
-        """Upload a staged local product to its final S3 destination."""
+        """Upload an experimental staged local product to its final S3 destination."""
         storage_options = resolve_storage_options_from_secrets(
             product_path,
             writer_params.get("storage_options"),
@@ -431,7 +434,7 @@ class ProductWriter:
         target: AnyPath,
         mode: str,
     ) -> None:
-        """Upload to a temporary S3 prefix, then copy it to the final target."""
+        """Upload an experimental staged product to a temporary S3 prefix, then copy it to the final target."""
         ProductWriter._check_staged_target_can_be_replaced(target=target, mode=mode)
         temporary_target = ProductWriter._temporary_s3_target(target)
         upload_started_at = time.perf_counter()
@@ -463,7 +466,7 @@ class ProductWriter:
 
     @staticmethod
     def _cleanup_staged_s3_temporary_prefix(target: AnyPath) -> None:
-        """Remove a staged S3 temporary prefix without hiding the original error."""
+        """Remove an experimental staged S3 temporary prefix without hiding the original error."""
         try:
             if target.exists():
                 target.rm(recursive=True)
@@ -472,18 +475,18 @@ class ProductWriter:
 
     @staticmethod
     def _use_temporary_s3_prefix() -> bool:
-        """Return whether staged S3 uploads should go through a temporary prefix."""
+        """Return whether experimental staged S3 uploads should go through a temporary prefix."""
         return bool(EOConfiguration().get("triggering__stage_s3_temporary_prefix", False))
 
     @staticmethod
     def _staged_s3_upload_workers() -> int:
-        """Return the configured parallel upload worker count for staged S3 outputs."""
+        """Return the configured parallel upload worker count for experimental staged S3 outputs."""
         configured_workers = EOConfiguration().get("triggering__stage_s3_upload_workers", 8)
         return 1 if configured_workers is None else max(1, int(configured_workers))
 
     @staticmethod
     def _staged_s3_upload_options() -> dict[str, Any]:
-        """Return fsspec keyword arguments used while uploading staged S3 outputs."""
+        """Return fsspec keyword arguments used while uploading experimental staged S3 outputs."""
         configured_options = EOConfiguration().get("triggering__stage_s3_upload_options", {})
         return {} if configured_options is None else dict(configured_options)
 
@@ -514,6 +517,12 @@ class ProductWriter:
         return any(extension in ZARR_EXTENSIONS for extension in writer_cls.EXTENSIONS)
 
     @staticmethod
+    def _supports_subdatatree_write(*, engine: str | None, product_path: str) -> bool:
+        """Return whether the selected writer supports experimental ``write_by_subdatatree=True``."""
+        writer_cls = ProductWriter._writer_cls(engine=engine, product_path=product_path)
+        return bool(getattr(writer_cls, "SUPPORTS_WRITE_BY_SUBDATATREE", False))
+
+    @staticmethod
     def _writer_cls(*, engine: str | None, product_path: str) -> Any:
         """Return the writer selected for an output."""
         if engine is None:
@@ -527,9 +536,10 @@ class ProductWriter:
         engine: str | None,
         product_path: str,
     ) -> bool:
-        """Return whether staged Zarr output must avoid full driver materialization."""
+        """Return whether experimental staged Zarr output must avoid full driver materialization."""
         return (
             ProductWriter._is_zarr_output(engine=engine, product_path=product_path)
+            and ProductWriter._supports_subdatatree_write(engine=engine, product_path=product_path)
             and ProductWriter._has_remote_distributed_client()
             and not ProductWriter._fits_available_memory(eo_data)
         )
@@ -545,7 +555,7 @@ class ProductWriter:
 
     @staticmethod
     def _memory_fit_safety_ratio() -> float:
-        """Return the configured memory fit ratio for staged S3 Zarr writes."""
+        """Return the configured memory fit ratio for experimental staged S3 Zarr writes."""
         configured_ratio = EOConfiguration().get(
             STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
             DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,

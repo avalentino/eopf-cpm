@@ -127,6 +127,62 @@ def test_fast_zarr_compute_false_propagates_dask_write_failure(tmp_path):
 
 
 @pytest.mark.unit
+def test_fast_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
+    product = _fast_zarr_reference_product()
+    normal_path = tmp_path / "fast-normal.zarr"
+    subdatatree_path = tmp_path / "fast-subdatatree.zarr"
+    reader = EODataTreeZarrReader()
+
+    write_datatree(product, normal_path, engine="fast_zarr", zarr_format=2)
+    write_datatree(product, subdatatree_path, engine="fast_zarr", zarr_format=2, write_by_subdatatree=True)
+
+    xr.testing.assert_identical(
+        reader.open_datatree(normal_path),
+        reader.open_datatree(subdatatree_path),
+    )
+
+
+@pytest.mark.unit
+def test_fast_zarr_write_by_subdatatree_flushes_each_dask_node(tmp_path, monkeypatch):
+    import dask.array as da
+
+    product = DataTree(name="product", dataset=xr.Dataset(attrs={"root_attr": "root"}))
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", da.from_array(np.array([1, 2, 3]), chunks=(2,)))}),
+    )
+    product["quality"] = DataTree(
+        name="quality",
+        dataset=xr.Dataset({"flag": ("x", da.from_array(np.array([0, 1, 0]), chunks=(2,)))}),
+    )
+    store_calls: list[int] = []
+    original_store = da.store
+
+    def recording_store(sources, targets, **kwargs):
+        store_calls.append(len(sources))
+        return original_store(sources, targets, **kwargs)
+
+    monkeypatch.setattr(da, "store", recording_store)
+
+    write_datatree(product, tmp_path / "fast-subdatatree-dask.zarr", engine="fast_zarr", write_by_subdatatree=True)
+
+    assert store_calls == [1, 1]
+
+
+@pytest.mark.unit
+def test_fast_zarr_write_by_subdatatree_rejects_compute_false(tmp_path):
+    with pytest.raises(NotImplementedError, match="write_by_subdatatree does not support compute=False"):
+        write_datatree(
+            _fast_zarr_reference_product(),
+            tmp_path / "fast-subdatatree-lazy.zarr",
+            engine="fast_zarr",
+            zarr_format=2,
+            write_by_subdatatree=True,
+            compute=False,
+        )
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize("zarr_format", [2, 3], ids=["zarr_v2", "zarr_v3"])
 def test_fast_zarr_matches_cpm_zarr_for_zarr_format(tmp_path, zarr_format):
     product = _fast_zarr_reference_product()

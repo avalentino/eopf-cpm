@@ -33,6 +33,7 @@ class EOWriter(ABC):
     EXTENSIONS: ClassVar[tuple[str, ...]] = ()
     DEFAULT_EXTENSION: ClassVar[str | None] = None
     ALLOWED_MODE: ClassVar[tuple[str, ...]] = ()
+    SUPPORTS_WRITE_BY_SUBDATATREE: ClassVar[bool] = False
 
     @abstractmethod
     def write(

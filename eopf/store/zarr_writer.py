@@ -51,6 +51,7 @@ class EODataTreeZarrWriter(EOWriter):
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
+    SUPPORTS_WRITE_BY_SUBDATATREE = True
 
     def write(
         self,
@@ -73,6 +74,10 @@ class EODataTreeZarrWriter(EOWriter):
         encoding
         default_codec
         write_by_subdatatree
+            Experimental feature. Write each DataTree node separately to reduce
+            full-product materialization on the runner. The behavior and
+            supported option combinations may still change. ``compute=False``
+            is not supported with this mode.
         kwargs
 
         Returns
@@ -89,6 +94,8 @@ class EODataTreeZarrWriter(EOWriter):
             replace_blosc_codec(default_codec, zarr_format=zarr_format) if default_codec is not None else default_codec
         )
         if write_by_subdatatree:
+            if kwargs.get("compute") is False:
+                raise NotImplementedError("write_by_subdatatree does not support compute=False")
             return self._write_by_subdatatree(
                 dtree=dtree,
                 filename_or_obj=filename_or_obj,

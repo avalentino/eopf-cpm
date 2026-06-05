@@ -1,8 +1,14 @@
-.. _dask_cluster_type_migration:
+.. _dask_context_migration:
 
-###########################
-Dask Cluster Type Migration
-###########################
+######################
+Dask Context Migration
+######################
+
+This guide covers the breaking changes affecting ``DaskContext`` and how
+to update existing CPM configurations.
+
+Supported cluster types
+=======================
 
 ``DaskContext`` now supports only the cluster types that match the CPM
 runtime model:
@@ -166,3 +172,59 @@ now fail during cluster type parsing. Update them to ``local``,
 ``gateway`` or ``address`` before running CPM. If no distributed client
 is needed, remove ``dask_context`` and use top-level ``dask_config`` or
 standard Dask configuration instead.
+
+
+Worker wait and connection options moved out of ``cluster_config``
+=================================================================
+
+``wait_for_workers``, ``wait_timeout``, ``wait_raises`` and
+``connect_timeout`` are now explicit ``DaskContext`` keyword arguments. In
+previous releases they were tolerated inside ``cluster_config`` and popped
+before forwarding the remaining keys to the cluster constructor. There is no
+compatibility shim: payloads that still nest them inside ``cluster_config``
+now forward them as-is to :class:`dask.distributed.LocalCluster` or
+:meth:`dask_gateway.Gateway.new_cluster`, which raise
+``TypeError: unexpected keyword argument``.
+
+Before:
+
+.. code-block:: yaml
+
+    dask_context:
+      cluster_type: local
+      cluster_config:
+        n_workers: 4
+        wait_for_workers: true
+        wait_timeout: 120
+        wait_raises: true
+        connect_timeout: 60
+
+After (Python API):
+
+.. code-block:: python
+
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"n_workers": 4},
+        wait_for_workers=True,
+        wait_timeout=120,
+        wait_raises=True,
+        connect_timeout=60,
+    ) as ctx:
+        ...
+
+After (triggering payload, through ``context_managers``):
+
+.. code-block:: yaml
+
+    context_managers:
+      - module: eopf.dask_utils.dask_context_manager
+        context_manager: DaskContext
+        parameters:
+          cluster_type: local
+          cluster_config:
+            n_workers: 4
+          wait_for_workers: true
+          wait_timeout: 120
+          wait_raises: true
+          connect_timeout: 60

@@ -11,8 +11,9 @@ It is split by reading level:
 - Continue with :doc:`dask_context_setup` for the CPM-specific context
   structure and parameter mapping.
 - Use :doc:`dask_python_usage` for Python examples.
-- Use :doc:`dask_cluster_type_migration` if you still rely on removed
-  cluster provisioning backends.
+- Use :doc:`dask_context_migration` if you still rely on removed
+  cluster provisioning backends or pre-rc4 ``cluster_config`` placement
+  of worker-wait and gateway-connection options.
 - Continue with profiling and monitoring once the setup already works.
 
 Dask and ``distributed`` are optional dependencies
@@ -57,4 +58,4 @@ is documented in :ref:`triggering-usage`.
    Dask Overview <dask_overview>
    Dask Context Setup <dask_context_setup>
    Dask Usage from Python <dask_python_usage>
-   Dask Cluster Type Migration <dask_cluster_type_migration>
+   Dask Context Migration <dask_context_migration>

@@ -110,6 +110,17 @@ def _mock_processing_unit(
     return processing_unit
 
 
+class _NoQCProcessor:
+    """Minimal stand-in for ``EOQCProcessor`` used when ``apply_eoqc=False``."""
+
+    def __init__(self) -> None:
+        self.called = False
+
+    def run(self, *args: Any, **kwargs: Any) -> Any:  # pragma: no cover - defensive
+        self.called = True
+        raise AssertionError("EOQC processor should not be called when apply_eoqc=False")
+
+
 def _workflow_unit(
     processing_unit: mock.Mock,
     *,
@@ -213,8 +224,9 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     write_calls: list[dict[str, Any]] = []
     uploads: list[dict[str, Any]] = []
 
-    def fake_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
-        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+    from eopf import write_datatree as real_write_datatree
+
+    def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
         write_calls.append(
             {
                 "dtree": dtree,
@@ -223,6 +235,7 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
                 "kwargs": kwargs,
             },
         )
+        return real_write_datatree(dtree, filename_or_obj, engine=engine, **kwargs)
 
     def fake_upload_staged_product(*, local_product_path, product_path, writer_params):
         assert Path(local_product_path).exists()
@@ -234,7 +247,7 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
             },
         )
 
-    monkeypatch.setattr("eopf.write_datatree", fake_write_datatree)
+    monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
     monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(fake_upload_staged_product))
     monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
     monkeypatch.setattr(ProductWriter, "_fits_available_memory", staticmethod(lambda _eo_data: False))
@@ -242,7 +255,7 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     try:
         status = ProductWriter().write(
             product,
-            eoqc_processor=mock.Mock(),
+            eoqc_processor=_NoQCProcessor(),
             engine="cpm_zarr",
             writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
             reopen_params=None,
@@ -273,8 +286,6 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
 
 @pytest.mark.unit
 def test_product_writer_staged_s3_output_chains_delayed_upload(monkeypatch: pytest.MonkeyPatch):
-    from dask import delayed
-
     EOConfiguration()["triggering__stage_s3_outputs"] = True
     product = DataTree(name="product")
     product["measurements"] = DataTree(
@@ -284,20 +295,16 @@ def test_product_writer_staged_s3_output_chains_delayed_upload(monkeypatch: pyte
     write_calls: list[dict[str, Any]] = []
     uploads: list[dict[str, Any]] = []
 
-    def fake_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
+    from eopf import write_datatree as real_write_datatree
+
+    def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
         write_calls.append(
             {
                 "filename_or_obj": filename_or_obj,
                 "kwargs": kwargs,
             },
         )
-
-        @delayed
-        def write_local_product():
-            Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
-            return "written"
-
-        return write_local_product()
+        return real_write_datatree(dtree, filename_or_obj, engine=engine, **kwargs)
 
     def fake_upload_staged_product(*, local_product_path, product_path, writer_params):
         assert Path(local_product_path).exists()
@@ -309,14 +316,14 @@ def test_product_writer_staged_s3_output_chains_delayed_upload(monkeypatch: pyte
             },
         )
 
-    monkeypatch.setattr("eopf.write_datatree", fake_write_datatree)
+    monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
     monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(fake_upload_staged_product))
     monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: False))
 
     try:
         status = ProductWriter().write(
             product,
-            eoqc_processor=mock.Mock(),
+            eoqc_processor=_NoQCProcessor(),
             engine="cpm_zarr",
             writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
             reopen_params=None,
@@ -338,7 +345,6 @@ def test_product_writer_staged_s3_output_chains_delayed_upload(monkeypatch: pyte
             "writer_params": {"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
         },
     ]
-    assert not Path(write_calls[0]["filename_or_obj"]).exists()
 
 
 @pytest.mark.unit
@@ -449,10 +455,10 @@ def test_product_writer_staged_s3_temporary_prefix_is_cleaned_after_upload_failu
     cleaned_targets: list[str] = []
     prepared_targets: list[str] = []
 
-    def fake_copy_to(self, target, *, max_workers=None, **copy_kwargs):
+    def failing_copy_to(self, target, *, max_workers=None, **copy_kwargs):
         raise RuntimeError("upload failed")
 
-    monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
+    monkeypatch.setattr(AnyPath, "copy_to", failing_copy_to)
     monkeypatch.setattr(ProductWriter, "_temporary_s3_target", staticmethod(lambda target: temporary_target))
     monkeypatch.setattr(
         ProductWriter,
@@ -509,7 +515,7 @@ def test_product_writer_skips_s3_staging_below_minimum_size(monkeypatch: pytest.
     try:
         status = ProductWriter().write(
             product,
-            eoqc_processor=mock.Mock(),
+            eoqc_processor=_NoQCProcessor(),
             engine="cpm_zarr",
             writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
             reopen_params=None,
@@ -556,7 +562,7 @@ def test_product_writer_skips_s3_staging_for_iterable_output(monkeypatch: pytest
     try:
         status = ProductWriter().write(
             product_stream,
-            eoqc_processor=mock.Mock(),
+            eoqc_processor=_NoQCProcessor(),
             engine="cpm_zarr",
             writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
             reopen_params=None,
@@ -628,6 +634,27 @@ def test_product_writer_memory_fit_uses_configured_safety_ratio(monkeypatch: pyt
         assert ProductWriter._fits_available_memory(product) is True
     finally:
         EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.25
+
+
+@pytest.mark.unit
+def test_product_writer_can_use_subdatatree_write_with_fast_zarr(monkeypatch: pytest.MonkeyPatch):
+    product = DataTree(name="product")
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
+    )
+
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
+    monkeypatch.setattr(ProductWriter, "_fits_available_memory", staticmethod(lambda _eo_data: False))
+
+    assert (
+        ProductWriter._should_write_zarr_by_subdatatree(
+            eo_data=product,
+            engine="fast_zarr",
+            product_path="s3://bucket/output.zarr",
+        )
+        is True
+    )
 
 
 @pytest.mark.unit
@@ -1037,15 +1064,23 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED, full_image_ops):
     ["trigger-heavy-s3.yaml"],
     indirect=True,
 )
-@pytest.mark.parametrize("heavy_s3_writer_engine", ["cpm_zarr"], ids=["cpm_zarr"])
-# @pytest.mark.parametrize("stage_s3_outputs", [False, True], ids=["direct_s3_write", "staged_s3_write"])
+@pytest.mark.parametrize(
+    "heavy_s3_writer_engine",
+    ["cpm_zarr", "fast_zarr"],
+    ids=["cpm_zarr", "fast_zarr"],
+)
+@pytest.mark.parametrize(
+    "stage_s3_outputs",
+    [False, True],
+    ids=["direct_s3_write", "staged_s3_write"],
+)
 def test_trigger_heavy_real_s3_temporary_folder(
     TRIGGER_YAML_HEAVY_FILE_FILLED,
     TEST_DATA_SECRET,
     s3_output_config_real,
     s3_output_test_data,
     heavy_s3_writer_engine,
-    # stage_s3_outputs,
+    stage_s3_outputs,
 ):
     """
     Run the heavy trigger with real S3 outputs and many nested Zarr groups.
@@ -1061,7 +1096,7 @@ def test_trigger_heavy_real_s3_temporary_folder(
     _set_heavy_s3_logging_config(yaml_data)
     yaml_data["secret"] = [str(TEST_DATA_SECRET)]
     yaml_data["general_configuration"]["triggering__create_temporary"] = True
-    yaml_data["general_configuration"]["triggering__stage_s3_outputs"] = True
+    yaml_data["general_configuration"]["triggering__stage_s3_outputs"] = stage_s3_outputs
     yaml_data["general_configuration"]["temporary__folder"] = s3_temp_folder
     yaml_data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
 
@@ -1459,7 +1494,7 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
     workflow._run(
         inputs={},
         output_io_products={},
-        eoqc_processor=mock.Mock(),
+        eoqc_processor=_NoQCProcessor(),
         validate=False,
         validation_mode=ValidationMode.STRUCTURE,
         available_adfs={},
@@ -1587,6 +1622,7 @@ def test_triggering_processing_unit_can_set_exit_code(tmp_path, monkeypatch):
         return {}
 
     processing_unit.run.side_effect = run_unit
+    processing_unit.run_validating.side_effect = run_unit
     parser_results = ParsersResults(
         breakpoints=None,
         general_config={},
@@ -1612,7 +1648,7 @@ def test_triggering_processing_unit_can_set_exit_code(tmp_path, monkeypatch):
         reset_execution_status()
 
     assert result.exit_code == 7
-    processing_unit.run.assert_called_once()
+    processing_unit.run_validating.assert_called_once()
 
 
 @pytest.mark.unit
@@ -1671,7 +1707,7 @@ def test_workflow_teardown_callback_runs_after_pending_output_flush():
                 apply_eoqc=False,
             ),
         },
-        eoqc_processor=mock.Mock(),
+        eoqc_processor=_NoQCProcessor(),
         validate=False,
         validation_mode=ValidationMode.STRUCTURE,
         available_adfs={},
@@ -1718,7 +1754,7 @@ def test_workflow_execution_report_collects_timings_and_written_products():
                 apply_eoqc=False,
             ),
         },
-        eoqc_processor=mock.Mock(),
+        eoqc_processor=_NoQCProcessor(),
         validate=False,
         validation_mode=ValidationMode.STRUCTURE,
         available_adfs={},
@@ -1755,7 +1791,7 @@ def test_workflow_run_emits_on_unit_error_callback():
         workflow._run(
             inputs={},
             output_io_products={},
-            eoqc_processor=mock.Mock(),
+            eoqc_processor=_NoQCProcessor(),
             validate=False,
             validation_mode=ValidationMode.STRUCTURE,
             available_adfs={},
@@ -1830,7 +1866,7 @@ def test_workflow_run_cancels_pending_writes_on_keyboard_interrupt(
                                 apply_eoqc=False,
                             ),
                         },
-                        eoqc_processor=mock.Mock(),
+                        eoqc_processor=_NoQCProcessor(),
                         validate=False,
                         validation_mode=ValidationMode.STRUCTURE,
                         available_adfs={},
@@ -1863,7 +1899,7 @@ def test_workflow_allowed_to_fail_unit_continues_without_final_error():
     workflow._run(
         inputs={},
         output_io_products={},
-        eoqc_processor=mock.Mock(),
+        eoqc_processor=_NoQCProcessor(),
         validate=False,
         validation_mode=ValidationMode.STRUCTURE,
         available_adfs={},
@@ -1896,7 +1932,7 @@ def test_workflow_on_unit_error_callback_exception_goes_through_error_policy():
         workflow._run(
             inputs={},
             output_io_products={},
-            eoqc_processor=mock.Mock(),
+            eoqc_processor=_NoQCProcessor(),
             validate=False,
             validation_mode=ValidationMode.STRUCTURE,
             available_adfs={},

@@ -23,6 +23,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Hashable, Mapping
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, cast
 
@@ -56,10 +57,25 @@ FAST_ZARR_SUPPORTED_ENCODING_KEYS = {
 }
 
 
+@dataclass(frozen=True)
+class _FastZarrWriteOptions:
+    zarr_format: ZarrFormat
+    encoding: Mapping[Hashable, Any] | None
+    mode: str
+    compute: bool
+    group: str | None
+    use_obstore: bool
+    consolidated: bool
+    storage_options: dict[str, Any]
+
+
 @EOWriterRegistry.register("fast_zarr", discoverable_by_target=False)
 class EODataTreeFastZarrWriter(EOWriter):
     """
     Direct Zarr writer selected explicitly with ``engine="fast_zarr"``.
+
+    Experimental feature: this writer is not a stable replacement for
+    ``engine="cpm_zarr"`` and its supported API may still change.
 
     This writer is optimized for creating metadata-heavy DataTree products by
     bypassing xarray's Zarr metadata writer. The approach is inspired by the
@@ -70,6 +86,7 @@ class EODataTreeFastZarrWriter(EOWriter):
     - ``mode`` is limited to ``"w"`` and ``"w-"``.
     - ``compute``, ``group``, ``consolidated``, ``storage_options``,
       ``default_codec``, and ``zarr_format`` are supported.
+    - ``write_by_subdatatree`` is supported only with ``compute=True``.
     - ``use_obstore`` is accepted for S3-backed Zarr stores.
     - ``encoding`` is supported only for ``chunks``, ``dtype``, ``_FillValue``,
       ``fill_value``, ``compressor``, and ``compressors``.
@@ -81,6 +98,7 @@ class EODataTreeFastZarrWriter(EOWriter):
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
+    SUPPORTS_WRITE_BY_SUBDATATREE = True
 
     def write(
         self,
@@ -90,6 +108,7 @@ class EODataTreeFastZarrWriter(EOWriter):
         zarr_format: ZarrFormat | None = None,
         encoding: Mapping[Hashable, Any] | None = None,
         default_codec: BloscSpec | Any = None,
+        write_by_subdatatree: bool = False,
         **kwargs: Any,
     ) -> Any:
         """
@@ -97,24 +116,81 @@ class EODataTreeFastZarrWriter(EOWriter):
 
         Parameters follow the xarray writer where supported. ``compute=False``
         writes metadata immediately and returns a Dask delayed object for array
-        data writes.
+        data writes. Experimental ``write_by_subdatatree=True`` flushes each
+        DataTree node before moving to the next one and does not support
+        ``compute=False``.
         """
         import zarr  # pylint: disable=import-outside-toplevel
 
-        zarr_format = self._resolve_zarr_format(zarr_format)
-        encoding = replace_blosc_codec(encoding, zarr_format=zarr_format) if encoding is not None else encoding
-        default_codec = (
-            replace_blosc_codec(default_codec, zarr_format=zarr_format) if default_codec is not None else default_codec
+        options = self._write_options(
+            dtree=dtree,
+            filename_or_obj=filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            write_by_subdatatree=write_by_subdatatree,
+            **kwargs,
+        )
+        store = self._zarr_store(
+            filename_or_obj=filename_or_obj,
+            storage_options=options.storage_options,
+            use_obstore=options.use_obstore,
+        )
+        write_started_at = time.perf_counter()
+        root = zarr.open_group(store, mode=cast(Any, options.mode), zarr_format=options.zarr_format)
+        writer = _DirectDataTreeZarrWriter(
+            root=root,
+            zarr_format=options.zarr_format,
+            encoding=options.encoding,
+            base_group=options.group,
+        )
+        result = writer.write(dtree, compute=options.compute, write_by_subdatatree=write_by_subdatatree)
+        result = self._finalize_metadata(
+            result=result,
+            store=store,
+            compute=options.compute,
+            consolidated=options.consolidated,
+            zarr_format=options.zarr_format,
+        )
+
+        logger.info(
+            "Prepared fast Zarr write to %s in %.2fs (compute=%s, write_by_subdatatree=%s)",
+            filename_or_obj,
+            time.perf_counter() - write_started_at,
+            options.compute,
+            write_by_subdatatree,
+        )
+        return result
+
+    def _write_options(
+        self,
+        *,
+        dtree: DataTree,
+        filename_or_obj: str | Path | Any,
+        zarr_format: ZarrFormat | None,
+        encoding: Mapping[Hashable, Any] | None,
+        default_codec: BloscSpec | Any,
+        write_by_subdatatree: bool,
+        **kwargs: Any,
+    ) -> _FastZarrWriteOptions:
+        """Resolve and validate direct Zarr write options."""
+        resolved_zarr_format = self._resolve_zarr_format(zarr_format)
+        resolved_encoding = (
+            replace_blosc_codec(encoding, zarr_format=resolved_zarr_format) if encoding is not None else encoding
+        )
+        resolved_default_codec = (
+            replace_blosc_codec(default_codec, zarr_format=resolved_zarr_format)
+            if default_codec is not None
+            else default_codec
         )
         used_write_kwargs = get_xarray_zarr_write_kwargs(
             filename_or_obj=filename_or_obj,
             value=dtree,
-            zarr_format=zarr_format,
-            encoding=encoding if encoding is not None or default_codec is not None else None,
-            default_codec=default_codec,
+            zarr_format=resolved_zarr_format,
+            encoding=resolved_encoding if resolved_encoding is not None or resolved_default_codec is not None else None,
+            default_codec=resolved_default_codec,
             **kwargs,
         )
-
         storage_options = self._direct_zarr_storage_options(
             dict(used_write_kwargs.pop("storage_options", {})),
         )
@@ -122,28 +198,50 @@ class EODataTreeFastZarrWriter(EOWriter):
         compute = cast(bool, used_write_kwargs.pop("compute", True))
         group = cast(str | None, used_write_kwargs.pop("group", None))
         use_obstore = cast(bool, used_write_kwargs.pop("use_obstore", False))
-        consolidated = bool(used_write_kwargs.pop("consolidated", zarr_format != 3))
+        consolidated = bool(used_write_kwargs.pop("consolidated", resolved_zarr_format != 3))
         used_write_kwargs.pop("zarr_format", None)
         used_encoding = cast(Mapping[Hashable, Any] | None, used_write_kwargs.pop("encoding", None))
         self._reject_unsupported_kwargs(used_write_kwargs)
         self._reject_unsupported_mode(mode)
         self._reject_unsupported_encoding(used_encoding)
+        if write_by_subdatatree and not compute:
+            raise NotImplementedError("write_by_subdatatree does not support compute=False")
+        return _FastZarrWriteOptions(
+            zarr_format=resolved_zarr_format,
+            encoding=used_encoding,
+            mode=mode,
+            compute=compute,
+            group=group,
+            use_obstore=use_obstore,
+            consolidated=consolidated,
+            storage_options=storage_options,
+        )
 
+    @staticmethod
+    def _zarr_store(
+        *,
+        filename_or_obj: str | Path | Any,
+        storage_options: dict[str, Any],
+        use_obstore: bool,
+    ) -> Any:
+        """Return the Zarr store used by the direct writer."""
         if isinstance(filename_or_obj, (str, Path, AnyPath)):
             path = AnyPath.cast(filename_or_obj, **storage_options)
-            store = path.to_zarr_store(use_obstore=use_obstore)
-        else:
-            store = filename_or_obj
+            return path.to_zarr_store(use_obstore=use_obstore)
+        return filename_or_obj
 
-        write_started_at = time.perf_counter()
-        root = zarr.open_group(store, mode=cast(Any, mode), zarr_format=zarr_format)
-        writer = _DirectDataTreeZarrWriter(
-            root=root,
-            zarr_format=zarr_format,
-            encoding=used_encoding,
-            base_group=group,
-        )
-        result = writer.write(dtree, compute=compute)
+    @staticmethod
+    def _finalize_metadata(
+        *,
+        result: Any,
+        store: Any,
+        compute: bool,
+        consolidated: bool,
+        zarr_format: ZarrFormat,
+    ) -> Any:
+        """Consolidate Zarr v2 metadata immediately or after a delayed write."""
+        import zarr  # pylint: disable=import-outside-toplevel
+
         if consolidated and zarr_format != 3:
             if compute:
                 zarr.consolidate_metadata(store)
@@ -151,13 +249,6 @@ class EODataTreeFastZarrWriter(EOWriter):
                 result = _consolidate_metadata_after(result, store)
             else:
                 zarr.consolidate_metadata(store)
-
-        logger.info(
-            "Prepared fast Zarr write to %s in %.2fs (compute=%s)",
-            filename_or_obj,
-            time.perf_counter() - write_started_at,
-            compute,
-        )
         return result
 
     @staticmethod
@@ -264,7 +355,7 @@ class _DirectDataTreeZarrWriter:
         self._dask_sources: list[Any] = []
         self._dask_targets: list[Any] = []
 
-    def write(self, dtree: DataTree, *, compute: bool) -> Any:
+    def write(self, dtree: DataTree, *, compute: bool, write_by_subdatatree: bool) -> Any:
         for node in dtree.subtree:
             group_path = self._node_group_path(node)
             group = self._require_group(group_path)
@@ -276,6 +367,8 @@ class _DirectDataTreeZarrWriter:
                     variable_name=str(variable_name),
                     data_array=data_array,
                 )
+            if write_by_subdatatree:
+                self._write_dask_arrays(compute=True)
         return self._write_dask_arrays(compute=compute)
 
     def _write_data_array(
@@ -312,7 +405,11 @@ class _DirectDataTreeZarrWriter:
             return None
         import dask.array as da  # pylint: disable=import-outside-toplevel
 
-        return da.store(self._dask_sources, self._dask_targets, lock=False, compute=compute)
+        sources = self._dask_sources
+        targets = self._dask_targets
+        self._dask_sources = []
+        self._dask_targets = []
+        return da.store(sources, targets, lock=False, compute=compute)
 
     def _require_group(self, group_path: str | None) -> Any:
         group = self.root

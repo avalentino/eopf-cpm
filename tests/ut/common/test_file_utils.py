@@ -18,6 +18,7 @@ import os.path as osp
 import platform
 import shutil
 from io import BytesIO
+import uuid
 from pathlib import Path
 
 import pytest
@@ -1575,12 +1576,42 @@ def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_pa
 
 
 @pytest.mark.unit
-def test_anypath_copy_to_can_copy_local_directory_to_remote_in_parallel(tmp_path: Path):
-    source_path = tmp_path / "source.zarr"
-    source_path.mkdir()
-    (source_path / "zarr.json").write_text("{}", encoding="utf-8")
-    (source_path / "data.bin").write_bytes(b"data")
+def test_anypath_copy_to_same_remote_protocol_uses_server_side_copy_for_equivalent_fs():
+    source = AnyPath.cast("s3://bucket/tmp-output.zarr", anon=True)
     target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
+    copy_calls: list[dict[str, object]] = []
+
+    class FakeRemoteFs:
+        def isdir(self, path: str) -> bool:
+            return path == "bucket/tmp-output.zarr"
+
+        def copy(self, source_path: str, target_path: str, *, recursive: bool) -> None:
+            copy_calls.append(
+                {
+                    "source_path": source_path,
+                    "target_path": target_path,
+                    "recursive": recursive,
+                },
+            )
+
+    source._fs = FakeRemoteFs()
+    target._fs = FakeRemoteFs()
+
+    source.copy_to(target, max_workers=4)
+
+    assert copy_calls == [
+        {
+            "source_path": "bucket/tmp-output.zarr",
+            "target_path": "bucket/output.zarr",
+            "recursive": True,
+        },
+    ]
+
+
+@pytest.mark.unit
+def test_anypath_copy_to_remote_file_does_not_create_parent_marker():
+    source = AnyPath.cast("s3://bucket/source/data.bin", anon=True)
+    target = AnyPath.cast("s3://bucket/output/sub/data.bin", anon=True)
     written: dict[str, bytes] = {}
 
     class FakeRemoteFile(BytesIO):
@@ -1596,19 +1627,141 @@ def test_anypath_copy_to_can_copy_local_directory_to_remote_in_parallel(tmp_path
             self.close()
 
     class FakeRemoteFs:
+        def isdir(self, path: str) -> bool:
+            return False
+
         def open(self, path: str, mode: str = "rb", **kwargs: object):
+            if mode == "rb":
+                assert path == "bucket/source/data.bin"
+                return BytesIO(b"data")
             assert mode == "wb"
             assert kwargs == {"block_size": 8}
             return FakeRemoteFile(path)
 
-    target._fs = FakeRemoteFs()
+    fake_fs = FakeRemoteFs()
+    source._fs = fake_fs
+    target._fs = fake_fs
 
-    AnyPath.cast(source_path).copy_to(target, max_workers=2, block_size=8)
+    source.copy_to(target, block_size=8)
 
-    assert written == {
-        "bucket/output.zarr/data.bin": b"data",
-        "bucket/output.zarr/zarr.json": b"{}",
-    }
+    assert written == {"bucket/output/sub/data.bin": b"data"}
+    assert "bucket/output/sub/.keep" not in written
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_anypath_copy_to_local_to_remote_real_s3(
+    tmp_path: Path,
+    s3_output_test_data,
+    s3_output_config_real,
+):
+    protocol, base_path = s3_output_test_data
+    if protocol is None:
+        pytest.skip("S3_OUTPUT_TEST_DATA_FOLDER must include a protocol")
+
+    source_path = tmp_path / "source.zarr"
+    source_path.mkdir()
+    (source_path / "zarr.json").write_text("{}", encoding="utf-8")
+    (source_path / "sub").mkdir()
+    (source_path / "sub" / "data.bin").write_bytes(b"data")
+
+    run_path = f"{protocol}://{base_path}/{uuid.uuid4()}"
+    target = AnyPath(f"{run_path}/output.zarr", **s3_output_config_real)
+    try:
+        AnyPath.cast(source_path).copy_to(target, max_workers=2)
+
+        assert (target / "zarr.json").exists()
+        assert (target / "sub" / "data.bin").exists()
+        with (target / "zarr.json").open("rb") as f:
+            assert f.read() == b"{}"
+        with (target / "sub" / "data.bin").open("rb") as f:
+            assert f.read() == b"data"
+    finally:
+        run = AnyPath(run_path, **s3_output_config_real)
+        if run.exists():
+            run.rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_anypath_copy_to_same_remote_fs_real_s3(
+    s3_output_test_data,
+    s3_output_config_real,
+):
+    protocol, base_path = s3_output_test_data
+    if protocol is None:
+        pytest.skip("S3_OUTPUT_TEST_DATA_FOLDER must include a protocol")
+
+    run_path = f"{protocol}://{base_path}/{uuid.uuid4()}"
+    source = AnyPath(f"{run_path}/source.zarr", **s3_output_config_real)
+    target = AnyPath(f"{run_path}/output.zarr", **s3_output_config_real)
+    try:
+        source.mkdir(exist_ok=True)
+        with (source / "zarr.json").open("wb") as f:
+            f.write(b"{}")
+        (source / "sub").mkdir(exist_ok=True)
+        with (source / "sub" / "data.bin").open("wb") as f:
+            f.write(b"data")
+
+        source.copy_to(target, max_workers=4)
+
+        assert (target / "zarr.json").exists()
+        with (target / "zarr.json").open("rb") as f:
+            assert f.read() == b"{}"
+        with (target / "sub" / "data.bin").open("rb") as f:
+            assert f.read() == b"data"
+    finally:
+        run = AnyPath(run_path, **s3_output_config_real)
+        if run.exists():
+            run.rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_anypath_copy_to_remote_to_local_real_s3(
+    tmp_path: Path,
+    s3_output_test_data,
+    s3_output_config_real,
+):
+    protocol, base_path = s3_output_test_data
+    if protocol is None:
+        pytest.skip("S3_OUTPUT_TEST_DATA_FOLDER must include a protocol")
+
+    run_path = f"{protocol}://{base_path}/{uuid.uuid4()}"
+    source = AnyPath(f"{run_path}/source.zarr", **s3_output_config_real)
+    target_path = tmp_path / "downloaded.zarr"
+    target = AnyPath.cast(str(target_path))
+    try:
+        source.mkdir(exist_ok=True)
+        with (source / "zarr.json").open("wb") as f:
+            f.write(b"{}")
+        (source / "sub").mkdir(exist_ok=True)
+        with (source / "sub" / "data.bin").open("wb") as f:
+            f.write(b"data")
+
+        source.copy_to(target)
+
+        assert (target_path / "zarr.json").read_bytes() == b"{}"
+        assert (target_path / "sub" / "data.bin").read_bytes() == b"data"
+    finally:
+        run = AnyPath(run_path, **s3_output_config_real)
+        if run.exists():
+            run.rm(recursive=True)
+
+
+@pytest.mark.unit
+def test_anypath_copy_to_local_to_local_directory(tmp_path: Path):
+    source_path = tmp_path / "source.zarr"
+    source_path.mkdir()
+    (source_path / "zarr.json").write_text("{}", encoding="utf-8")
+    (source_path / "sub").mkdir()
+    (source_path / "sub" / "data.bin").write_bytes(b"data")
+
+    target_path = tmp_path / "out.zarr"
+    AnyPath.cast(source_path).copy_to(AnyPath.cast(target_path), max_workers=2)
+
+    assert (target_path / "zarr.json").read_bytes() == b"{}"
+    assert (target_path / "sub" / "data.bin").read_bytes() == b"data"
 
 
 @pytest.mark.unit

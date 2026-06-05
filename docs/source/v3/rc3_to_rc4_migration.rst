@@ -236,6 +236,11 @@ Triggering S3 output staging
 ``3.0.0rc4`` adds optional local staging for workflow outputs targeting
 ``s3://``:
 
+.. warning::
+
+   S3 output staging and temporary-prefix promotion are experimental. Their
+   behavior and configuration may still change.
+
 .. code-block:: yaml
 
    general_configuration:
@@ -264,8 +269,9 @@ local-to-S3 upload. The final promotion is still S3 copy-based, not atomic.
 For remote Dask schedulers, staged Zarr outputs switch to
 ``write_by_subdatatree`` when the estimated product size is greater than
 ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner memory.
-The default ratio is ``0.25``. Each DataTree node is computed back to runner
-memory and written to the local staged Zarr path before upload.
+The default ratio is ``0.25``. ``write_by_subdatatree`` is experimental and
+does not support ``compute=False``. Each DataTree node is computed back to
+runner memory and written to the local staged Zarr path before upload.
 
 Configure ``temporary__folder_local`` when the default local temporary
 directory is not appropriate for staged output size.
@@ -292,6 +298,20 @@ should be placed beside ``cluster_config``:
          wait_timeout: 120
          wait_raises: true
          connect_timeout: 60
+
+.. warning::
+
+   In rc3, ``wait_for_workers``, ``wait_timeout``, ``wait_raises`` and
+   ``connect_timeout`` could also be nested *inside* ``cluster_config:``.
+   They were popped from the dict before forwarding the remaining keys to
+   the cluster factory.
+
+   Starting with rc4 they are explicit ``DaskContext`` keyword arguments
+   and there is no compatibility shim. Leaving them inside ``cluster_config``
+   now forwards them as-is to :class:`dask.distributed.LocalCluster` or
+   :meth:`dask_gateway.Gateway.new_cluster`, which will raise
+   ``TypeError: unexpected keyword argument``. Move them up one level as
+   shown above.
 
 The automatic worker garbage-collection plugin remains enabled by default, but
 can now be disabled:
@@ -377,10 +397,10 @@ to:
 
    writer.write(dtree, path, zarr_format=2)
 
-The Zarr writer adds ``write_by_subdatatree``. This writes one DataTree node at
-a time. Each node dataset is computed before being written to the target Zarr
-group, which is useful when the whole product should not be materialized at
-once on the runner.
+The CPM and fast Zarr writers support ``write_by_subdatatree``. This writes one
+DataTree node at a time, which is useful when the whole product should not be
+materialized at once on the runner. This mode is experimental and its behavior
+may still change. It does not support ``compute=False``.
 
 The CPM Zarr reader no longer explicitly sets xarray CF decoding options such
 as ``decode_cf``, ``mask_and_scale``, ``decode_coords`` or ``decode_times``.

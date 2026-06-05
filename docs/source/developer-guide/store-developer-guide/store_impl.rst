@@ -151,24 +151,31 @@ and is intended for metadata-heavy products where xarray metadata creation
 dominates the write time. It is not selected from the ``.zarr`` target
 extension; select it explicitly:
 
+.. warning::
+
+   ``fast_zarr`` is experimental. It is a narrow performance path, not a stable
+   replacement for ``cpm_zarr``. Its supported API and behavior may still
+   change.
+
 .. code-block:: python
 
     write_datatree(dtree, "product.zarr", engine="fast_zarr", compute=True)
 
 With ``compute=False``, metadata is created immediately and the returned value
 is the pending Dask store operation for array chunks, matching xarray-style
-lazy write scheduling.
+lazy write scheduling. ``compute=False`` is not supported when
+``write_by_subdatatree=True``.
 
-``fast_zarr`` is a narrow performance path, not a complete replacement for
-``DataTree.to_zarr`` or the ``cpm_zarr`` writer. Use it only for full-product
-Zarr writes where the direct Zarr path is acceptable and metadata creation
-cost dominates the write time.
+Use ``fast_zarr`` only for full-product Zarr writes where the direct Zarr path
+is acceptable and metadata creation cost dominates the write time.
 
 The supported API is intentionally restricted:
 
 * ``mode``: only ``"w"`` and ``"w-"`` are supported.
 * ``compute``: supported. With ``compute=False``, metadata is created
   immediately and array writes are returned as a Dask operation.
+* ``write_by_subdatatree``: experimental. Supported only with ``compute=True``;
+  Dask-backed arrays are flushed after each DataTree node.
 * ``group``, ``consolidated``, ``storage_options``, ``default_codec`` and
   ``zarr_format``: supported.
 * ``use_obstore``: supported for S3-backed Zarr stores.

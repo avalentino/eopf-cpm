@@ -21,10 +21,13 @@ If you look at the example provided in eopf/triggering/example you can see that:
 - S3 workflow outputs can optionally be staged locally before upload with
   ``triggering__stage_s3_outputs``. For safer publication, set
   ``triggering__stage_s3_temporary_prefix`` to upload the local staged product
-  to a temporary S3 prefix before copying it to the final output prefix.
+  to a temporary S3 prefix before copying it to the final output prefix. The
+  final promotion is S3 copy-based and is not atomic. S3 output staging is
+  experimental and its behavior may still change.
   With a remote Dask scheduler, staged Zarr outputs switch to sub-DataTree
-  writing when the estimated product size is greater than 25% of available
-  runner memory.
+  writing with experimental ``write_by_subdatatree`` when the estimated product
+  size is greater than 25% of available runner memory. This mode is synchronous
+  and does not support ``compute=False``.
 - ``dask_context`` is removed from triggering payloads. Use the generic
   ``context_managers`` section and declare
   ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.

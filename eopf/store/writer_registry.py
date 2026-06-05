@@ -131,6 +131,11 @@ class EOWriterRegistry:
         return dict(cls._writers)
 
     @classmethod
+    def is_discoverable_by_target(cls, writer_name: str) -> bool:
+        """Return whether a registered writer participates in target-based discovery."""
+        return cls._discoverable_by_target.get(writer_name, True)
+
+    @classmethod
     def contains(cls, writer_name: str) -> bool:
         """
         Test if a writer is available with this name

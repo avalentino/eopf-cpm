@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,14 +19,15 @@ The accessor package provides accessor that allow reading and writing the data f
 All accessor are based on the main abstract EOAccessor class.
 """
 
-from eopf.accessor.abstract import EOAccessor
-from eopf.accessor.accessor_factory import EOAccessorRegistry
-from eopf.accessor.attribute_to_flag_var import FromAttributesToFlagValueAccessor, FromAttributesToVariableAccessor
-from eopf.accessor.filename_to_variable import FilenameToVariableAccessor, PathToAttrAccessor
-from eopf.accessor.grib import EOGribAccessor
-from eopf.accessor.netcdf_accessors import EONetCDFDAttrAccessor, EONetCDFDimensionAccessor
-from eopf.accessor.xml_accessors import XMLAnglesAccessor, XMLManifestAccessor, XMLMultipleFilesAccessor, XMLTPAccessor
-from eopf.common.type_utils import module_available
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .abstract import EOAccessor
+from .accessor_factory import EOAccessorRegistry
+from .attribute_to_flag_var import FromAttributesToFlagValueAccessor, FromAttributesToVariableAccessor
+from .filename_to_variable import FilenameToVariableAccessor, PathToAttrAccessor
+from .grib import EOGribAccessor
+from .netcdf_accessors import EONetCDFDAttrAccessor, EONetCDFDimensionAccessor
+from .xml_accessors import XMLAnglesAccessor, XMLManifestAccessor, XMLMultipleFilesAccessor, XMLTPAccessor
+from ..common.type_utils import module_available
 
 __all__ = [
     "EOAccessor",
@@ -45,19 +46,19 @@ __all__ = [
 ]
 
 if module_available("dask"):
-    from eopf.accessor.memmap_accessors import FixedMemMapAccessor as FixedMemMapAccessor  # pylint: disable=useless-import-alias
-    from eopf.accessor.memmap_accessors import MemMapAccessor as MemMapAccessor  # pylint: disable=useless-import-alias
-    from eopf.accessor.memmap_accessors import MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor  # pylint: disable=useless-import-alias
-    from eopf.accessor.rasterio import (
+    from .memmap_accessors import FixedMemMapAccessor as FixedMemMapAccessor  # pylint: disable=useless-import-alias
+    from .memmap_accessors import MemMapAccessor as MemMapAccessor  # pylint: disable=useless-import-alias
+    from .memmap_accessors import MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor  # pylint: disable=useless-import-alias
+    from .rasterio import (
         EOFoldedMultiSourceRasterIOAccessor as EOFoldedMultiSourceRasterIOAccessor,  # pylint: disable=useless-import-alias
     )
-    from eopf.accessor.rasterio import (
+    from .rasterio import (
         EOMultiSourceRasterIOAccessor as EOMultiSourceRasterIOAccessor,  # pylint: disable=useless-import-alias
     )
-    from eopf.accessor.rasterio import (
+    from .rasterio import (
         EORasterIOAccessor as EORasterIOAccessor,  # pylint: disable=useless-import-alias
     )
-    from eopf.accessor.xml_accessors import XMLSingleFileAccessor as XMLSingleFileAccessor  # pylint: disable=useless-import-alias
+    from .xml_accessors import XMLSingleFileAccessor as XMLSingleFileAccessor  # pylint: disable=useless-import-alias
 
     __all__.extend(
         [

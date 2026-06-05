@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -47,6 +47,7 @@ The EOPF-QC report contains for each inspected product:
     * Plots of key EOProduct’s variables
 """
 
-from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .eo_qc_config import EOQCConfig, EOQCConfigRepository
 
 __all__ = ["EOQCConfig", "EOQCConfigRepository"]

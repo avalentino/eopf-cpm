@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -61,7 +61,8 @@ def convert(
 
     Parameters
     ----------
-    naming_strategy: naming strategy; GIVEN : keep origin target_path, PRODUCT_NAME : target_path / product.name + engine extension,
+    naming_strategy: naming strategy; GIVEN : keep origin target_path,
+        PRODUCT_NAME : target_path / product.name + engine extension,
         PRODUCT_ID: target_path / product.id + engine extension
     source_path: str
         file system path to an existing product

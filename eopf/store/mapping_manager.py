@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -414,7 +414,8 @@ class FindUnrollFormatter(AbstractMappingFormatter):
         """
         required_kwargs = {"product_url", "pattern", "json_data_in"}
         if missing_kwargs := required_kwargs.difference(kwargs.keys()):
-            raise MissingArgumentsMappingFormatterError(f"{','.join(missing_kwargs)} missing")
+            formatted_missing_kwargs = ",".join(missing_kwargs)
+            raise MissingArgumentsMappingFormatterError(f"{formatted_missing_kwargs} missing")
 
         # extract info from SAFE
         safe_fn = kwargs["product_url"].fs_path.split("/")[-1]

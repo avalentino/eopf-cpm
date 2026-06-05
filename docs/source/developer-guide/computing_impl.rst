@@ -278,6 +278,37 @@ workers have a short window to observe the flag. The default is ``2.0`` seconds.
    configuration (see :ref:`logging`). In the snippet above, the logger is defined in the ``__init__()`` method of the
    current class.
 
+Progress estimates and non-exception exit codes
+-----------------------------------------------
+
+Processing units should not set the global workflow percentage directly: they
+do not know the full workflow shape, downstream dependencies, or output writing
+cost. Instead, expose a coarse relative complexity marker on the processing
+unit class. Triggering combines this marker with minimal input-read weight and
+the number of declared outputs, including ``cache`` outputs, to estimate
+workflow progress:
+
+.. code-block:: python
+
+   from eopf.computing import EOProcessingUnit
+   from eopf.common import set_execution_exit_code
+
+   class MyLazyUnit(EOProcessingUnit):
+       # Fully lazy unit: most work happens later when outputs are written.
+       PROCESSING_COMPLEXITY = 0.0
+
+       def run(self, inputs, adfs=None, **kwargs):
+           set_execution_exit_code(7)
+           return {}
+
+The default ``PROCESSING_COMPLEXITY`` is ``1.0``. Use higher values for units
+that should represent a larger share of the workflow processing time, and
+``0.0`` for fully lazy units. Lazy units still contribute to progress through
+their declared outputs. ``set_execution_exit_code`` requests the exit code
+returned by the local triggering CLI when the processor completes without
+raising an exception. If several threads request exit codes, the highest
+non-zero code is kept.
+
 
 Create the processing units
 ------------------------------

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -156,6 +156,7 @@ class EOProcessingUnit(EOProcessingBase):
     PROCESSOR_VERSION = ""
     PROCESSOR_LEVEL = ""
     PROCESSOR_MODEL = True
+    PROCESSING_COMPLEXITY = 1.0
     _processing_model: Optional[EOProcessingModel] = None
 
     def __init_subclass__(cls) -> None:
@@ -177,6 +178,10 @@ class EOProcessingUnit(EOProcessingBase):
     @classmethod
     def processing_model(cls) -> Optional[EOProcessingModel]:
         return cls._processing_model
+
+    def get_processing_complexity(self, **kwargs: Any) -> float:
+        """Return the relative processing complexity used by workflow progress estimates."""
+        return float(self.PROCESSING_COMPLEXITY)
 
     @classmethod
     def get_available_modes(cls) -> List[str]:

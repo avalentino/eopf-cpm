@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,8 +23,10 @@ import json
 import os
 import posixpath
 import re
+import shutil
 import warnings
 from collections.abc import Hashable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from hashlib import md5
 from pathlib import Path, PurePath, PurePosixPath
@@ -204,7 +206,8 @@ class PathModel:
             return path
         if path.startswith(f"{protocol}://"):
             return path
-        return f"{protocol}://{path.lstrip('/')}"
+        stripped_path = path.lstrip("/")
+        return f"{protocol}://{stripped_path}"
 
     def _local_fs_path_to_url(self, path: str) -> str:
         if os.path.isabs(path):
@@ -702,6 +705,80 @@ class AnyPath:
         """
         self.fs.rm(self.fs_path, recursive=recursive)
 
+    def copy_to(self, target: "AnyPath", *, max_workers: int | None = None, **copy_kwargs: Any) -> None:
+        """
+        Copy this file or directory to another path.
+
+        Directories are copied recursively while preserving paths relative to
+        this source directory.
+
+        For directory copies, the implementation selects the fastest available
+        backend:
+
+        * same non-local protocol on both sides (typically S3 → S3): use the
+          filesystem's server-side ``copy`` to avoid downloading and
+          re-uploading every chunk;
+        * local → remote: use ``target.fs.put(recursive=True)`` so backends like
+          :mod:`s3fs` can batch and use multipart uploads;
+        * remote → local: use ``self.fs.get(recursive=True)`` for the symmetric
+          download fast path;
+        * otherwise fall back to per-file streaming, parallelized with
+          ``max_workers`` when requested.
+
+        ``max_workers`` only applies to the per-file streaming fallback; bulk
+        backend transfers manage their own concurrency.
+        """
+        if self.isdir():
+            if self._can_use_server_side_copy(target):
+                self.fs.copy(self.fs_path, target.fs_path, recursive=True)
+                return
+            if self.islocal() and not target.islocal():
+                target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+                return
+            if not self.islocal() and target.islocal():
+                self.fs.get(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+                return
+            if max_workers is not None and max_workers > 1:
+                self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
+                return
+            for source_file in self.find(include_dirs=False):
+                relative_path = source_file.relpath(self)
+                source_file._copy_file_to(target / relative_path, **copy_kwargs)
+            return
+        self._copy_file_to(target, **copy_kwargs)
+
+    def _can_use_server_side_copy(self, target: "AnyPath") -> bool:
+        """Return whether ``self.fs.copy`` can perform a same-filesystem transfer."""
+        if self.islocal() or target.islocal():
+            return False
+        if self.protocol != target.protocol:
+            return False
+        if self.fs is target.fs:
+            return True
+        return self.fs_kwargs == target.fs_kwargs
+
+    def _copy_dir_to_parallel(self, *, target: "AnyPath", max_workers: int, **copy_kwargs: Any) -> None:
+        """
+        Copy this directory with parallel per-file transfers.
+        """
+        source_files = self.find(include_dirs=False)
+
+        def copy_one(source_file: AnyPath) -> None:
+            relative_path = source_file.relpath(self)
+            source_file._copy_file_to(target / relative_path, **copy_kwargs)
+
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            list(executor.map(copy_one, source_files))
+
+    def _copy_file_to(self, target: "AnyPath", **copy_kwargs: Any) -> None:
+        """
+        Copy this file to a target path.
+        """
+        if target.islocal():
+            target.dirname().mkdir(exist_ok=True)
+        with self.open("rb") as source_file, target.open("wb", **copy_kwargs) as target_file:
+            shutil.copyfileobj(source_file, target_file)
+
     def _join(self, *parts: str) -> str:
         """
         Join non-empty path components using POSIX separators.
@@ -1009,13 +1086,14 @@ class AnyPath:
             return self._tmp_dir
         return self._tmp_dir / self.basename
 
-    def to_zarr_store(self) -> "ZarrStoreLike":
+    def to_zarr_store(self, *, use_obstore: bool = False) -> "ZarrStoreLike":
         """
         Convert this path object to a Zarr store.
 
         Returns a store suitable for Zarr v2 and v3.
         Local paths -> LocalStore
-        fsspec mappers / remote FS -> FsspecStore
+        S3 paths -> ObjectStore when requested and available
+        fsspec mappers / other remote FS -> FsspecStore
         Kerchunk references -> mapping-compatible
         """
         from eopf.common.type_utils import zarr_v3
@@ -1037,6 +1115,17 @@ class AnyPath:
                 return LocalStore(self.fs_path)
 
         fs_kwargs = dict(self._fs_kwargs)
+
+        if protocol == "s3" and zarr_v3() and use_obstore:
+            from obstore.store import S3Store
+            from zarr.storage import ObjectStore  # type: ignore[attr-defined,unused-ignore]
+
+            return ObjectStore(
+                S3Store.from_url(
+                    self.url,
+                    config=storage_options_to_obstore_config(fs_kwargs),
+                ),
+            )
 
         if protocol in {"s3", "http", "https"}:
             if not zarr_v3():

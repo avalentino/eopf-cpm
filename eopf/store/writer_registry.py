@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,11 +32,14 @@ class EOWriterRegistry:
     """
 
     _writers: dict[str, Type[EOWriter]] = {}
+    _discoverable_by_target: dict[str, bool] = {}
 
     @classmethod
     def register(
         cls,
         name: str,
+        *,
+        discoverable_by_target: bool = True,
     ) -> Callable[
         [Type[EOWriter]],
         Type[EOWriter],
@@ -46,6 +49,9 @@ class EOWriterRegistry:
         Parameters
         ----------
         name
+        discoverable_by_target
+            Whether the writer participates in target-based discovery.
+            Writers registered with ``False`` can still be retrieved by name.
 
         Returns
         -------
@@ -58,6 +64,7 @@ class EOWriterRegistry:
             if name in cls._writers:
                 raise ValueError(f"Writer {name!r} already registered")
             cls._writers[name] = writer_cls
+            cls._discoverable_by_target[name] = discoverable_by_target
             return writer_cls
 
         return decorator
@@ -79,7 +86,11 @@ class EOWriterRegistry:
         EONoRegisteredWriterError is none found
         EOAmbiguousWriterError is multiple found
         """
-        matches = [writer_cls for writer_cls in cls._writers.values() if writer_cls.guess_can_write(filename_or_obj)]
+        matches = [
+            writer_cls
+            for name, writer_cls in cls._writers.items()
+            if cls._discoverable_by_target.get(name, True) and writer_cls.guess_can_write(filename_or_obj)
+        ]
         if not matches:
             raise EONoRegisteredWriterError(f"No registered writer compatible with filename : {filename_or_obj}")
 
@@ -120,6 +131,11 @@ class EOWriterRegistry:
         return dict(cls._writers)
 
     @classmethod
+    def is_discoverable_by_target(cls, writer_name: str) -> bool:
+        """Return whether a registered writer participates in target-based discovery."""
+        return cls._discoverable_by_target.get(writer_name, True)
+
+    @classmethod
     def contains(cls, writer_name: str) -> bool:
         """
         Test if a writer is available with this name
@@ -142,3 +158,4 @@ class EOWriterRegistry:
 
         """
         cls._writers.clear()
+        cls._discoverable_by_target.clear()

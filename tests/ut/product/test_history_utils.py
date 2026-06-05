@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -12,6 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from copy import deepcopy
+
 import pytest
 from xarray import DataTree
 
@@ -75,34 +77,32 @@ TEST_ATTRS = {
 def test_get_history():
     prod_name = "test"
     eop = DataTree(name=prod_name)
-    eop.attrs = TEST_ATTRS
+    eop.attrs = deepcopy(TEST_ATTRS)
     print(eop.attrs)
     eop.cpm.product_kind = EOPRODUCT_CATEGORY
     eop.cpm.sort_attributes()
     # Sort the processing history first
     eop.cpm.sort_processing_history()
+    expected_history = deepcopy(eop.attrs["processing_history"])
     print(eop.attrs)
     # EOProduct tests
     # test retrieve entire history
-    assert history_utils.get_history(eop)[prod_name] == TEST_ATTRS["processing_history"]
+    assert history_utils.get_history(eop)[prod_name] == expected_history
 
     # test retrieve a level
-    assert history_utils.get_history(eop, level_id=-1)[prod_name] == TEST_ATTRS["processing_history"]["Level-1 Product"]
-    assert (
-        history_utils.get_history(eop, level_id="Level-1 Product")[prod_name]
-        == TEST_ATTRS["processing_history"]["Level-1 Product"]
-    )
+    assert history_utils.get_history(eop, level_id=-1)[prod_name] == expected_history["Level-1 Product"]
+    assert history_utils.get_history(eop, level_id="Level-1 Product")[prod_name] == expected_history["Level-1 Product"]
     assert history_utils.get_history(eop, level_id="Level-4 Product") is None
     assert history_utils.get_history(eop, level_id=8) is None
 
     # test retrieve an entry
     assert (
         history_utils.get_history(eop, level_id=-1, entry_id=-1)[prod_name]
-        == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
+        == expected_history["Level-1 Product"][-1]
     )
     assert (
         history_utils.get_history(eop, level_id=-1, entry_id="L1.2 processor")[prod_name]
-        == TEST_ATTRS["processing_history"]["Level-1 Product"][-1]
+        == expected_history["Level-1 Product"][-1]
     )
     assert history_utils.get_history(eop, level_id=-1, entry_id=-3) is None
     assert history_utils.get_history(eop, level_id=-1, entry_id="L1.7 processor") is None
@@ -119,12 +119,12 @@ def test_get_history():
     eoc["right1"].cpm.product_kind = EOCONTAINER_CATEGORY
     eoc["right1"]["test"] = eop
     expected_result = {
-        "root/left1/left2/test": TEST_ATTRS["processing_history"],
-        "root/right1/test": TEST_ATTRS["processing_history"],
+        "root/left1/left2/test": expected_history,
+        "root/right1/test": expected_history,
     }
     assert history_utils.get_history(eoc) == expected_result
     expected_result = {
-        "root/right1/test": TEST_ATTRS["processing_history"],
+        "root/right1/test": expected_history,
     }
     assert history_utils.get_history(eoc, eop_id="right") == expected_result
 
@@ -134,7 +134,8 @@ def test_extend_history():
 
     prod_name = "test"
     eop = DataTree(name=prod_name)
-    eop.attrs = TEST_ATTRS
+    eop.attrs = deepcopy(TEST_ATTRS)
+    eop.cpm.product_kind = EOPRODUCT_CATEGORY
 
     # test EOProduct
     # test add entry to latest level
@@ -296,7 +297,7 @@ def test_add_eopf_cpm_entry_to_history():
 
     prod_name = "test"
     eop = DataTree(name=prod_name)
-    eop.attrs = TEST_ATTRS
+    eop.attrs = deepcopy(TEST_ATTRS)
     eop.cpm.product_kind = EOPRODUCT_CATEGORY
     history_utils.add_eopf_cpm_entry_to_history(
         eop,

@@ -1,4 +1,4 @@
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,7 +20,8 @@ from eopf.exceptions.errors import (
     EONoRegisteredWriterError,
 )
 from eopf.store.writer_registry import EOWriterRegistry
-from tests.ut.store.utils import isolated_writer_registry
+
+pytest_plugins = ("tests.ut.store.utils",)
 
 
 class _FakeWriterA:
@@ -95,6 +96,17 @@ def test_get_by_target_raises_if_multiple_writers_match(isolated_writer_registry
         match=r"Multiple writers are compatible with 'file.common'",
     ):
         EOWriterRegistry.get_by_target("file.common")
+
+
+@pytest.mark.unit
+def test_get_by_target_ignores_non_discoverable_writer(isolated_writer_registry):
+    EOWriterRegistry.register("writer1")(_FakeWriterCommon1)
+    EOWriterRegistry.register("writer2", discoverable_by_target=False)(_FakeWriterCommon2)
+
+    writer = EOWriterRegistry.get_by_target("file.common")
+
+    assert writer is _FakeWriterCommon1
+    assert EOWriterRegistry.get_by_name("writer2") is _FakeWriterCommon2
 
 
 @pytest.mark.unit

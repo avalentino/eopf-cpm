@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,17 +21,16 @@ Dispatch the reading to the correct reader, fallback to xarray if non suitable
 from __future__ import annotations
 
 import logging
-
 import warnings
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional
 
-if TYPE_CHECKING:
-    from xarray import DataTree
-
 from eopf.exceptions.errors import EONoRegisteredReaderError
 from eopf.store.constants import NETCDF_EXTENSIONS, SAFE_EXTENSIONS_LOWER, ZARR_EXTENSIONS
 from eopf.store.reader_registry import EOReaderRegistry
+
+if TYPE_CHECKING:
+    from xarray import DataTree
 
 
 _DEFAULT_READER_NAMES = ("cpm_netcdf", "safe", "cpm_zarr")
@@ -216,7 +215,8 @@ def open_datatree(
             logger.exception(exc)
             errors.append(f"{reader_cls.__name__}: {exc}")
 
+    formatted_errors = "; ".join(errors)
     raise EONoRegisteredReaderError(
         f"No registered EOReader was able to open {filename_or_obj!r}. "
-        f"Tried {len(reader_candidates)} candidate(s): {'; '.join(errors)}",
+        f"Tried {len(reader_candidates)} candidate(s): {formatted_errors}",
     )

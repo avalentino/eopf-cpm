@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -35,6 +35,7 @@ from eopf.cli.cli import async_cmd, click_callback
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.triggering.payload_loader import load_triggering_payload_file
 from eopf.triggering.runner import EORunner
+from eopf.common.execution_status import get_execution_status
 
 
 def _load_yaml_file(file_name: str) -> dict[str, Any]:
@@ -49,7 +50,8 @@ def _format_server_info(value: str) -> str:
     """Ensure the server URL ends with /run."""
     url = urlparser.urlparse(value)
     if not url.path.endswith("/run"):
-        url = urlparser.urlparse(f"{url.geturl().rstrip('/')}/run")
+        stripped_url = url.geturl().rstrip("/")
+        url = urlparser.urlparse(f"{stripped_url}/run")
     return url.geturl()
 
 
@@ -170,6 +172,9 @@ def local_command(
     except Exception as err:
         logger.error(f"Standard exception : Error running {yaml_data_file}: {err}")
         raise
+    exit_code = get_execution_status().exit_code
+    if exit_code != 0:
+        raise click.exceptions.Exit(exit_code)
 
 
 @trigger_cli.command(
@@ -198,9 +203,9 @@ def request_command(
         json=yaml.safe_dump(yaml_data_file),
         timeout=60,
     )
+    response_content = response.content.decode("utf-8", errors="replace")
     click.echo(
-        f"Server return status code {response.status_code} "
-        f"with content: {response.content.decode('utf-8', errors='replace')}",
+        f"Server return status code {response.status_code} with content: {response_content}",
     )
 
 

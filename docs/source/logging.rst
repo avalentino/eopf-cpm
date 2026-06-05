@@ -93,7 +93,28 @@ If you want to set up a simple configuration, call
    setup_basic_logging(level=INFO, format=None, file="default_log_file.log")
 
 This is a wrapper around :func:`logging.basicConfig` that also accepts standard
-logging level names.
+logging level names. CPM also registers a custom ``PROGRESS`` level for
+progress-only records:
+
+.. jupyter-execute::
+
+   from eopf.logging import PROGRESS_LOG_LEVEL, log_progress
+
+   setup_basic_logging(level=PROGRESS_LOG_LEVEL)
+   log_progress(42, "processor step completed")
+
+``log_progress`` updates the process-global execution progress and emits a
+progress log record. Configure these records with ``logging__progress_level``
+and ``logging__progress_format``. Execution progress is monotonic: lower
+percentages do not reduce the current execution progress. Use
+:func:`eopf.common.set_execution_exit_code` when an execution must
+return a non-zero code without raising an exception.
+
+For processing units executed by triggering, do not set workflow percentages
+from processor code. Use the processing unit ``PROCESSING_COMPLEXITY`` marker
+so triggering can estimate progress from the full workflow. Triggering combines
+minimal input-read weight, processing complexity, and declared output count
+including ``cache`` outputs.
 
 When triggering uses ``triggering__use_basic_logging``, the
 ``general_configuration.logging.level`` value is passed to this helper. That

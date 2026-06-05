@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -108,10 +108,6 @@ class TestAbstractProcessor(EOProcessingUnit):
         if not shouldbehere:
             raise KeyError("Conf shouldbehere is not here")
 
-        for input_id, input_product in inputs.items():
-            if not isinstance(input_product, DataTree):
-                raise TypeError(f"Input '{input_id}' must be a DataTree")
-
         image_kwargs = {
             "nb_var": kwargs.get("nb_var", 12),
             "size_x": kwargs.get("size_x", 500),
@@ -120,6 +116,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             "chunk_y": kwargs.get("chunk_y", 125),
             "min_value": kwargs.get("min_value", 0),
             "max_value": kwargs.get("max_value", 100),
+            "deep_level": kwargs.get("deep_level", 0),
         }
         multi_image_kwargs = {
             **image_kwargs,
@@ -187,6 +184,31 @@ def _make_image_ds(
     return xr.Dataset({name: da_xr})
 
 
+def _image_variable_items(image_group: DataTree) -> list[tuple[str, str, xr.DataArray]]:
+    """Return image variables from a flat or nested synthetic image group."""
+    items: list[tuple[str, str, xr.DataArray]] = []
+    for node in image_group.subtree:
+        if node.ds is None:
+            continue
+        for var_name, var_dataarray in node.ds.data_vars.items():
+            if not var_name.startswith("b"):
+                continue
+            relative_group = node.path.removeprefix(image_group.path).strip("/")
+            if relative_group == var_name:
+                relative_group = ""
+            elif relative_group.endswith(f"/{var_name}"):
+                relative_group = relative_group.removesuffix(f"/{var_name}")
+            items.append((relative_group, var_name, var_dataarray))
+    return items
+
+
+def _nested_output_group(base_group: str, relative_group: str, variable_name: str, suffix: str) -> str:
+    """Return the output group path for a flat or nested synthetic variable."""
+    if not relative_group:
+        return f"{base_group}/{suffix}"
+    return f"{base_group}/{relative_group}/{variable_name}/{suffix}"
+
+
 class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
 
@@ -225,11 +247,9 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         fft_vars: dict[str, xr.DataArray] = {}
         denoised_vars: dict[str, xr.DataArray] = {}
         mask_vars: dict[str, xr.DataArray] = {}
+        nested_outputs: dict[str, dict[str, xr.DataArray]] = {}
 
-        for var_name, var_dataarray in band_group.ds.data_vars.items():
-            if not var_name.startswith("b"):
-                continue
-
+        for relative_group, var_name, var_dataarray in _image_variable_items(band_group):
             xda = var_dataarray
             coords = xda.coords
             dims = xda.dims
@@ -278,11 +298,32 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
                 attrs={"long_name": "truc", "short_name": f"mask_{var_name}", "dtype": "uint16"},
             )
 
-        output["measurements/image/edges"] = DataTree(dataset=xr.Dataset(edges_vars), name="edges")
-        output["measurements/image/fft"] = DataTree(dataset=xr.Dataset(fft_vars), name="fft")
-        output["measurements/image/denoised"] = DataTree(dataset=xr.Dataset(denoised_vars), name="denoised")
-        output["conditions/mask"] = DataTree(dataset=xr.Dataset(mask_vars), name="mask")
-        assert output["conditions/mask"] is not None
+            if relative_group:
+                nested_outputs[_nested_output_group("measurements/image", relative_group, var_name, "edges")] = {
+                    f"edges_{var_name}": edges_vars.pop(f"edges_{var_name}"),
+                }
+                nested_outputs[_nested_output_group("measurements/image", relative_group, var_name, "fft")] = {
+                    f"fft_{var_name}": fft_vars.pop(f"fft_{var_name}"),
+                }
+                nested_outputs[_nested_output_group("measurements/image", relative_group, var_name, "denoised")] = {
+                    f"denoised_{var_name}": denoised_vars.pop(f"denoised_{var_name}"),
+                }
+                nested_outputs[_nested_output_group("conditions", relative_group, var_name, "mask")] = {
+                    f"mask_{var_name}": mask_vars.pop(f"mask_{var_name}"),
+                }
+
+        if nested_outputs:
+            for group_path, variables in nested_outputs.items():
+                output[group_path] = DataTree(
+                    dataset=xr.Dataset(variables),
+                    name=group_path.rsplit("/", maxsplit=1)[-1],
+                )
+        else:
+            output["measurements/image/edges"] = DataTree(dataset=xr.Dataset(edges_vars), name="edges")
+            output["measurements/image/fft"] = DataTree(dataset=xr.Dataset(fft_vars), name="fft")
+            output["measurements/image/denoised"] = DataTree(dataset=xr.Dataset(denoised_vars), name="denoised")
+            output["conditions/mask"] = DataTree(dataset=xr.Dataset(mask_vars), name="mask")
+            assert output["conditions/mask"] is not None
 
         # ------------------------------------------------------------
         # RETURN OUTPUT PRODUCT
@@ -356,6 +397,32 @@ def test_heavy_processor_builds_multiband_output_without_compute():
     assert len(result["out"]["measurements/image/fft"].ds.data_vars) == 12
     assert len(result["out"]["measurements/image/denoised"].ds.data_vars) == 12
     assert len(result["out"]["conditions/mask"].ds.data_vars) == 12
+
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+def test_heavy_processor_preserves_nested_image_groups_without_compute():
+    heavy_in_prod = TestAbstractProcessor("test_abstract_processor").run(
+        inputs={},
+        size_x=50,
+        size_y=50,
+        chunk_x=25,
+        chunk_y=25,
+        nb_var=2,
+        deep_level=2,
+    )
+
+    result = TestHeavyProcessingProcessor("identifier").run_validating({"in": heavy_in_prod["out"]})
+
+    for path in (
+        "measurements/image/level_0/level_1/b0/edges",
+        "measurements/image/level_0/level_1/b0/fft",
+        "measurements/image/level_0/level_1/b0/denoised",
+        "conditions/level_0/level_1/b0/mask",
+    ):
+        assert result["out"][path] is not None
+    assert "edges_b0" in result["out"]["measurements/image/level_0/level_1/b0/edges"].ds.data_vars
+    assert "mask_b1" in result["out"]["conditions/level_0/level_1/b1/mask"].ds.data_vars
 
 
 class TestSleepProcessingProcessor(EOProcessingUnit):

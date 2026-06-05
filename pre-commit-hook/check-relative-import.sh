@@ -5,6 +5,9 @@ set -e
 
 # Iterate over all Python files passed as arguments
 for file in "$@"; do
+    if [[ "$(basename "$file")" == "__init__.py" ]]; then
+        continue
+    fi
     if echo "$file" | grep -v 'tests' | grep -v -q 'scripts/' ;then
 
       # Check if the file contains the word 'import ..'

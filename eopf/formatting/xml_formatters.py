@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -498,7 +498,8 @@ class ToProcessingHistoryS03(ToProcessingHistory):
             return self._get_product_output_level(node)
 
         if "outputLevel" in node.keys():
-            return f"Level-{str(node.attrib['outputLevel'])} Product"
+            output_level = node.attrib["outputLevel"]
+            return f"Level-{str(output_level)} Product"
 
         s3_product_name_pattern = r".*S3[A-D]_[A-Z]{2}_(\d).*"
         if len(node_data[PROCESSING_HISTORY_OUTPUTS_FIELD]) > 0:

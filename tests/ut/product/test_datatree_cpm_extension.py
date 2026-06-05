@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -14,6 +14,7 @@
 # limitations under the License.
 import json
 
+import numpy as np
 import pytest
 from xarray import DataArray, DataTree
 
@@ -289,6 +290,35 @@ def test_datasize(fake_quality_datatree):
     size = dt.cpm.datasize()
     assert isinstance(size, int)
     assert size > 0
+
+
+@pytest.mark.unit
+def test_datasize_computes_exact_data_and_coord_bytes():
+    product = DataTree(name="product")
+    product.attrs["mission"] = "S2"
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=DataArray(
+            np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int16),
+            dims=("y", "x"),
+            coords={
+                "x": np.array([10, 20, 30], dtype=np.int32),
+                "y": np.array([1, 2], dtype=np.uint8),
+            },
+            name="signal",
+        ).to_dataset(),
+    )
+    product["measurements"].attrs["level"] = 1
+    product["quality"] = DataTree(
+        name="quality",
+        dataset=DataArray(np.array([True, False], dtype=np.bool_), dims=("y",), name="mask").to_dataset(),
+    )
+
+    expected_attrs_size = len(json.dumps({"mission": "S2"}).encode("utf-8")) + len(
+        json.dumps({"level": 1}).encode("utf-8"),
+    )
+
+    assert product.cpm.datasize() == 28 + expected_attrs_size
 
 
 # ---------------------------------------------------------------------

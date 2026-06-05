@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,11 +16,12 @@
 
 from __future__ import annotations
 
-from eopf.config import EOConfiguration
-import eopf.product.dataarray_cpm_accessor as _dataarray_cpm_accessor  # noqa: F401
-import eopf.product.datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F401
-from eopf.store.reader_dispatcher import open_datatree
-from eopf.store.writer_dispatcher import write_datatree
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .config import EOConfiguration
+from .product import dataarray_cpm_accessor as _dataarray_cpm_accessor  # noqa: F401
+from .product import datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F401
+from .store.reader_dispatcher import open_datatree
+from .store.writer_dispatcher import write_datatree
 
 __version__ = "3.0.0rc4"
 

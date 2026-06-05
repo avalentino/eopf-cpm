@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -269,11 +269,14 @@ class WorkflowOutputManager:
             output_payload_id = f"{unit_description.identifier}.{output_name}"
             temp_folder: AnyPath = EOTemporaryFolder().get_uuid_subfolder()
             xarray_path, xarray_storage_options = temp_folder.get_url_and_params()
+            writer_params = dict(EOConfiguration().get("triggering__cache_writer_params", {}) or {})
+            reader_params = dict(EOConfiguration().get("triggering__cache_reader_params", {}) or {})
+            if "storage_options" in xarray_storage_options:
+                writer_params["storage_options"] = xarray_storage_options["storage_options"]
+                reader_params["storage_options"] = xarray_storage_options["storage_options"]
             output_io_param = EOOutputProductParserResult(
-                writer_params={"storage_options": xarray_storage_options["storage_options"]}
-                if "storage_options" in xarray_storage_options
-                else {},
-                reopen_params=None,
+                writer_params=writer_params,
+                reopen_params=reader_params,
                 id=output_payload_id,
                 path_type=PathType.Folder,
                 engine="cpm_zarr",
@@ -303,7 +306,7 @@ class WorkflowOutputManager:
                 input_products.append(
                     self._product_opener(
                         reader_params=reader_params,
-                        engine=prod_tuple.engine,
+                        engine=None,
                         path=prod_tuple.product_path,
                         product_id=prod_tuple.product_id,
                     ),
@@ -316,7 +319,7 @@ class WorkflowOutputManager:
 
         return self._product_opener(
             reader_params=self._get_reopen_params(prod_tuple),
-            engine=prod_tuple.engine,
+            engine=None,
             path=prod_tuple.product_path,
             product_id=prod_tuple.product_id,
         )

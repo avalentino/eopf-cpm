@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -48,7 +48,11 @@ from eopf.exceptions.warnings import (
 DEFAULT_CFG_DIR = Path(__file__).parent / "conf"
 DEFAULT_LOG_FORMAT = "%(asctime)s : [%(levelname)s] %(name)s : %(module)s : %(funcName)s :: %(message)s"
 DEFAULT_LOG_LEVEL = logging.INFO
-STANDARD_LOG_LEVELS = {DEBUG, INFO, WARNING, ERROR, CRITICAL}
+PROGRESS_LOG_LEVEL = 25
+PROGRESS_LOG_LEVEL_NAME = "PROGRESS"
+STANDARD_LOG_LEVELS = {DEBUG, INFO, PROGRESS_LOG_LEVEL, WARNING, ERROR, CRITICAL}
+
+logging.addLevelName(PROGRESS_LOG_LEVEL, PROGRESS_LOG_LEVEL_NAME)
 
 
 class PasswordFilter(logging.Filter):

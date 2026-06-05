@@ -36,6 +36,10 @@ The EOConfiguration keys are:
 - ``dask_context__memory_sampler_config__*``
 - ``dask_context__forward_worker_logger``
 - ``dask_context__forward_worker_logger_level``
+- ``dask_context__wait_for_workers``
+- ``dask_context__wait_timeout``
+- ``dask_context__wait_raises``
+- ``dask_context__connect_timeout``
 
 Example:
 
@@ -59,6 +63,10 @@ Example:
                 },
                 "forward_worker_logger": "distributed.worker",
                 "forward_worker_logger_level": 20,
+                "wait_for_workers": True,
+                "wait_timeout": 120,
+                "wait_raises": True,
+                "connect_timeout": 60,
                 "cluster_config": {
                     "n_workers": 5,
                     "memory_limit": "2GiB",

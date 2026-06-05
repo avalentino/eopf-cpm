@@ -41,6 +41,11 @@ following template can be found in the installation folder
       triggering__create_temporary: true
       # Ensure that the temporary folder is reachable from the workers, default to false
       triggering__temporary_shared: true
+      # Parameters forwarded when writing/reopening temporary workflow cache products
+      # The cache format is always cpm_zarr for compatibility.
+      triggering__cache_writer_params:
+        mode: w
+      triggering__cache_reader_params: {}
       # Validate the outputs of the processing units
       triggering__validate_run: true
       # Validate and log the workflow plan without opening products, running units, or writing outputs
@@ -118,8 +123,9 @@ following template can be found in the installation folder
         l1a: output_l1a_internal
         # "processing_unit_output_regex" : "io output id", supports regex on the processor output name
         l1b_.*: output_folder
-        # Special "cache" output to put the product in a temporary folder then reload from disc
-        # Only working if triggering__create_temporary=True, it is cleanup at the end
+        # Special "cache" output to put the product in a temporary folder then reload from disc.
+        # Only working if triggering__create_temporary=True, it is cleaned up at the end.
+        # Cache products are written and reopened with cpm_zarr.
         l1b_intermediate: cache
       # Any parameters to pass to the **kwargs of the ProcessingUnit
       parameters: # Optional
@@ -223,6 +229,8 @@ following template can be found in the installation folder
           forward_worker_logger: distributed.worker
           # Optional: Logging level used when forwarding distributed worker logs
           forward_worker_logger_level: 20
+          # Optional: register a worker plugin that runs gc.collect() after task execution
+          auto_gc: true
     # > dask_config : Optional Dask configuration applied before the processing run
     dask_config:
       scheduler: threads
@@ -356,7 +364,16 @@ general_configuration:
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
-    * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are unit-weighted estimates. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
+    * **"triggering__stage_s3_outputs"** : experimental; write S3 workflow outputs through a local temporary product before upload, default false
+    * **"triggering__stage_s3_outputs_min_size"** : minimum product logical size in bytes required before using experimental S3 workflow output staging, default 0
+    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to experimental ``write_by_subdatatree``, default 0.25
+    * **"triggering__stage_s3_temporary_prefix"** : experimental; when staged S3 outputs are enabled, upload to a
+      temporary S3 prefix before copying to the final prefix, default false
+    * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
+    * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
+    * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are weighted with minimal input-read weight, each processing unit's ``PROCESSING_COMPLEXITY`` marker, and the number of declared outputs including ``cache`` outputs. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
+    * **"logging__progress_level"** : log level used for workflow progress messages, default ``INFO``. Set it to ``PROGRESS`` to emit progress records with the custom CPM progress logging level.
+    * **"logging__progress_format"** : progress log message format, default ``FULL``. Set it to ``PERCENTAGE`` to log only the percentage, for example ``42%``. The aliases ``PERCENT`` and ``PERCENTAGE_ONLY`` are also accepted.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"triggering__opentelemetry_enabled"** : enable optional OpenTelemetry spans for triggering workflows and processing units, default false. When false, OpenTelemetry is not imported.
     * **"triggering__opentelemetry_configure_sdk"** : let CPM install the process-global OpenTelemetry tracer provider and configure the SDK/exporter from standard ``OTEL_*`` environment variables, default true. Set it to false when another bootstrap mechanism already owns the tracer provider, for example ``opentelemetry-instrument``, deployment code, test setup, or a platform-managed OpenTelemetry configuration.
@@ -474,6 +491,28 @@ io:
         - **"type"** : (optional, default to filename). "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each product. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
         - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 
+      When ``triggering__stage_s3_outputs`` is enabled, outputs targeting
+      ``s3://`` are staged through a local temporary product path first, then
+      uploaded to S3. Set ``triggering__stage_s3_outputs_min_size`` to avoid
+      staging outputs below a logical byte-size threshold; the default is ``0``.
+      S3 output staging is experimental and its behavior may still change.
+      With a remote Dask scheduler, CPM materializes the result on the runner
+      before local disk I/O. If a Zarr product is estimated not to fit within
+      ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner
+      memory, the Zarr writer materializes and writes one DataTree node at a
+      time using the experimental ``write_by_subdatatree`` mode. This mode is
+      synchronous and does not support ``compute=False``. The default ratio is
+      ``0.25``. Configure
+      ``temporary__folder_local`` if the default local temporary directory is
+      not appropriate.
+      Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the
+      local staged product to a temporary S3 prefix first, then copy it to the
+      final S3 prefix and clean the temporary prefix. This avoids exposing a
+      partially uploaded product during the initial local-to-S3 upload, at the
+      cost of an extra S3-to-S3 copy. The final promotion is still S3
+      copy-based and is not atomic: a reader observing the destination prefix
+      while the promotion runs may still see a partial product.
+
       Example::
 
         output_products:
@@ -516,6 +555,10 @@ context_managers
             cluster_config:
               n_workers: 4
             client_config: {}
+            wait_for_workers: true
+            wait_timeout: 120
+            wait_raises: true
+            connect_timeout: 60
 
     In many managed Dask Gateway/JupyterHub deployments, the gateway URL and
     authentication are discovered automatically by Dask Gateway from the
@@ -540,9 +583,18 @@ context_managers
                 api_token: $JUPYTERHUB_API_TOKEN
               n_workers: 4
             client_config: {}
+            wait_for_workers: true
+            connect_timeout: 60
 
     ``cluster_config.auth.type`` is passed to Dask Gateway authentication. The
     remaining ``auth`` keys are forwarded as authentication keyword arguments.
+    ``wait_for_workers``, ``wait_timeout``, ``wait_raises``,
+    ``connect_timeout`` and ``auto_gc`` are CPM ``DaskContext`` parameters and
+    must be placed beside ``cluster_config``, not inside it. ``wait_timeout``
+    is for waiting for workers after the client exists; ``connect_timeout`` is
+    for Dask Gateway cluster creation or connection. ``auto_gc`` controls
+    whether CPM registers a worker plugin that runs ``gc.collect()`` after
+    task execution.
 
 dask_config
     (``optional``) Dask configuration passed to ``dask.config.set(...)`` for the processing run.

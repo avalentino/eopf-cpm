@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -70,6 +70,7 @@ from eopf.triggering.parsers import (
     load_section,
     normalize_legacy_dask_context_section,
 )
+from eopf.common.execution_status import reset_execution_status
 from eopf.triggering.workflow_types import WorkflowExecutionReport
 
 if TYPE_CHECKING:
@@ -156,6 +157,16 @@ EOConfiguration().register_requested_parameter(
     "triggering__temporary_shared",
     False,
     description="Ensure that the temporary folder is reachable from all the dask worker",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__cache_writer_params",
+    {},
+    description="Writer parameters used for temporary workflow cache products",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__cache_reader_params",
+    {},
+    description="Reader parameters used to reopen temporary workflow cache products",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__progress_logging",
@@ -263,6 +274,7 @@ class EORunner(ABC):
         """
 
         logger.debug(f" >> {EORunner.run.__qualname__}")
+        reset_execution_status()
         logger.info(f"CPM Version {__version__}")
         self._last_report = WorkflowExecutionReport(workflow_id="")
 

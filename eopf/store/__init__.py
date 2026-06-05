@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,7 +19,8 @@ All stores are based on the main abstract EOProductStore class.
 
 from __future__ import annotations
 
-from eopf.store.reader_dispatcher import open_datatree
-from eopf.store.writer_dispatcher import write_datatree
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .reader_dispatcher import open_datatree
+from .writer_dispatcher import write_datatree
 
 __all__ = ["open_datatree", "write_datatree"]

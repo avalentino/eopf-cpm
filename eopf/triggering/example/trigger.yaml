@@ -15,12 +15,26 @@ general_configuration: # Optional
   # Do not combine triggering__use_basic_logging, triggering__load_default_logging, and top-level logging files.
   triggering__load_default_logging: false
   triggering__use_basic_logging: false
+  # Workflow progress logs are enabled by default.
+  # Set logging__progress_level to PROGRESS to use the CPM custom progress log level.
+  # Set logging__progress_format to PERCENTAGE to log only values like "42%".
+  triggering__progress_logging: true
+  logging__progress_level: INFO
+  logging__progress_format: FULL
   # Wait before stopping the dask cluster, useful for localCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
   # Create a temp folder at startup, optional, default to true
   triggering__create_temporary: true
   # Ensure that the temporary is reachable from the workers, default to false
   triggering__temporary_shared: true
+  # Stage s3:// workflow outputs through a local temporary product before upload, default to false
+  triggering__stage_s3_outputs: false
+  # Minimum logical product size in bytes before S3 output staging is used, default to 0
+  triggering__stage_s3_outputs_min_size: 0
+  # Fraction of available runner memory allowed before staged Zarr outputs switch to write_by_subdatatree
+  triggering__stage_s3_memory_fit_safety_ratio: 0.25
+  # When S3 staging is enabled, upload first to a temporary S3 prefix before final copy, default to false
+  triggering__stage_s3_temporary_prefix: false
   # Validate the outputs of the processing units
   triggering__validate_run: true
   # Validate and log the workflow plan without opening products, running units, or writing outputs
@@ -224,6 +238,14 @@ context_managers:
       memory_sampler_config:
         interval: 0.5
         measures: [process, managed, unmanaged]
+      # Optional : Wait for the configured minimum workers after client creation
+      wait_for_workers: false
+      # Optional : Timeout in seconds when wait_for_workers is enabled
+      wait_timeout: 120
+      # Optional : Raise when wait_for_workers times out
+      wait_raises: true
+      # Optional : Timeout in seconds for Dask Gateway cluster creation or connection
+      connect_timeout: 60
       # Optional : Forward distributed worker logs from this logger name
       forward_worker_logger: distributed.worker
       # Optional : Logging level used when forwarding distributed worker logs

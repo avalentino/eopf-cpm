@@ -1,4 +1,4 @@
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -39,10 +39,17 @@ def isolated_reader_registry():
 @pytest.fixture
 def isolated_writer_registry():
     previous = EOWriterRegistry.available()
+    previous_discoverability = {
+        name: EOWriterRegistry.is_discoverable_by_target(name)
+        for name in previous
+    }
     EOWriterRegistry.clear()
     try:
         yield
     finally:
         EOWriterRegistry.clear()
-        for name, reader_cls in previous.items():
-            EOWriterRegistry.register(name)(reader_cls)
+        for name, writer_cls in previous.items():
+            EOWriterRegistry.register(
+                name,
+                discoverable_by_target=previous_discoverability[name],
+            )(writer_cls)

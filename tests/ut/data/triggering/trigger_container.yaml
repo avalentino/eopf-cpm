@@ -75,6 +75,7 @@ context_managers:
       cluster_type: local
       cluster_config: { }
       client_config: { }
+      connect_timeout: 60
 logging:
   - "./default.json"
 config:

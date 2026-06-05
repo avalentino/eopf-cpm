@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -58,6 +58,31 @@ EOConfiguration().register_requested_parameter(
     param_is_optional=True,
     description="Logging level used when forwarding distributed worker logs in init_from_eo_configuration",
 )
+EOConfiguration().register_requested_parameter(
+    "dask_context__wait_for_workers",
+    param_is_optional=True,
+    description="Whether DaskContext waits for workers after client creation",
+)
+EOConfiguration().register_requested_parameter(
+    "dask_context__wait_timeout",
+    param_is_optional=True,
+    description="Timeout in seconds when waiting for Dask workers",
+)
+EOConfiguration().register_requested_parameter(
+    "dask_context__wait_raises",
+    param_is_optional=True,
+    description="Whether DaskContext raises when waiting for workers times out",
+)
+EOConfiguration().register_requested_parameter(
+    "dask_context__connect_timeout",
+    param_is_optional=True,
+    description="Timeout in seconds when creating or connecting to a Dask Gateway cluster",
+)
+EOConfiguration().register_requested_parameter(
+    "dask_context__auto_gc",
+    param_is_optional=True,
+    description="Whether DaskContext registers the worker auto-garbage-collection plugin",
+)
 
 _NESTED_CONFIG_PREFIXES = {
     "dask_context__cluster_config__": "cluster_config",
@@ -71,6 +96,9 @@ _DIRECT_CONFIG_FIELDS = {
     "dask_context__task_stream_file": "task_stream_file",
     "dask_context__memory_sampler_file": "memory_sampler_file",
     "dask_context__forward_worker_logger": "forward_worker_logger",
+    "dask_context__wait_for_workers": "wait_for_workers",
+    "dask_context__wait_raises": "wait_raises",
+    "dask_context__auto_gc": "auto_gc",
 }
 
 _DIRECT_CONFIG_CONVERTERS = {
@@ -78,6 +106,8 @@ _DIRECT_CONFIG_CONVERTERS = {
         "forward_worker_logger_level",
         int,
     ),
+    "dask_context__wait_timeout": ("wait_timeout", int),
+    "dask_context__connect_timeout": ("connect_timeout", int),
 }
 
 
@@ -102,6 +132,11 @@ def init_from_eo_configuration() -> DaskContext:
         "memory_sampler_config": {},
         "forward_worker_logger": None,
         "forward_worker_logger_level": logging.NOTSET,
+        "wait_for_workers": None,
+        "wait_timeout": None,
+        "wait_raises": None,
+        "connect_timeout": None,
+        "auto_gc": None,
     }
     cluster_type_str = conf.dask_context__cluster_type
     cluster_type = ClusterType(cluster_type_str)
@@ -129,8 +164,13 @@ def init_from_eo_configuration() -> DaskContext:
         task_stream_file=config_values["task_stream_file"],
         memory_sampler_file=config_values["memory_sampler_file"],
         memory_sampler_config=config_values["memory_sampler_config"],
+        wait_for_workers=config_values["wait_for_workers"],
+        wait_timeout=config_values["wait_timeout"],
+        wait_raises=config_values["wait_raises"],
+        connect_timeout=config_values["connect_timeout"],
         forward_worker_logger=config_values["forward_worker_logger"],
         forward_worker_logger_level=config_values["forward_worker_logger_level"],
+        auto_gc=config_values["auto_gc"],
     )
 
 

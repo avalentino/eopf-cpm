@@ -56,7 +56,7 @@ EOPF CPM is licensed under the Apache License, Version 2.0. See LICENSE.txt for 
 Copyright
 =========
 
-Copyright (C)  2021-2025 ESA
+Copyright (C)  2021-2026 CS Group
 
 
 

@@ -8,6 +8,33 @@ processors from a YAML payload. It manages the execution chain around
 the processing units: opening the declared inputs, running the
 workflow, and writing the declared outputs.
 
+Runtime Status
+--------------
+
+Processing units can update the process-global execution status without
+raising an exception. They should not set the workflow percentage directly;
+triggering estimates workflow progress from orchestration milestones, minimal
+input-read weight, each processing unit's ``PROCESSING_COMPLEXITY`` marker, and
+the number of declared outputs including ``cache`` outputs.
+
+.. code-block:: python
+
+   from eopf.computing import EOProcessingUnit
+   from eopf.common import set_execution_exit_code
+
+   class MyUnit(EOProcessingUnit):
+       PROCESSING_COMPLEXITY = 2.0
+
+       def run(self, inputs, adfs=None, **kwargs):
+           set_execution_exit_code(7)
+           return {}
+
+``PROCESSING_COMPLEXITY`` defaults to ``1.0``. Use ``0.0`` for fully lazy units;
+their declared outputs still contribute to the workflow progress estimate.
+``set_execution_exit_code`` requests the exit code returned by the local
+triggering CLI when the execution completes without raising. If several threads
+request exit codes, the highest non-zero code is kept.
+
 This landing page is split by usage level:
 
 - Start with :doc:`triggering-overview` if you want the mental model.

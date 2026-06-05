@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -14,7 +14,8 @@
 # limitations under the License.
 """eopf.formatting provide a convenience way to convert object in any eopf workflow."""
 
-from eopf.formatting.formatters_factory import EOFormatterFactory
+# PEP 328 explicit relative imports are intentional here for package re-exports.
+from .formatters_factory import EOFormatterFactory
 
 __all__ = [
     "EOFormatterFactory",

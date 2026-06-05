@@ -75,7 +75,16 @@ They request to implement:
   - write : the reading function
   - guess_can_write : semantic guessing of the capability to write the product path : Absolutely no file exist check in this !!!!
 
-Then by adding the EOWriterRegistry.register annotation you can enlist your reader to be available when using eopf.write_datatree function
+Then by adding the EOWriterRegistry.register annotation you can enlist your writer to be available when using
+eopf.write_datatree function.
+
+Writers registered with the default ``discoverable_by_target=True`` participate in target-based discovery when
+``write_datatree(..., engine=None)`` is used. In that case, the registry calls ``guess_can_write`` on registered
+discoverable writers and raises an ambiguity error if more than one writer matches the target.
+
+Writers registered with ``discoverable_by_target=False`` are excluded from automatic target discovery, but remain
+available by explicit engine name. This is useful for specialized or limited writers that should only be selected on
+purpose.
 
 
 .. jupyter-execute::
@@ -125,6 +134,64 @@ Then by adding the EOWriterRegistry.register annotation you can enlist your read
 
     print(f"Available writers after register: {EOWriterRegistry.available()}")
 
+
+To register a writer that must be selected explicitly:
+
+.. code-block:: python
+
+    @EOWriterRegistry.register("custom_fast_writer", discoverable_by_target=False)
+    class EOCustomFastWriter(EOWriter):
+        ...
+
+    write_datatree(dtree, "product.zarr", engine="custom_fast_writer")
+
+The built-in ``fast_zarr`` writer follows this pattern. Inspired by the ACRI-ST
+FastZarrStore idea, it writes DataTree products through direct Zarr API calls
+and is intended for metadata-heavy products where xarray metadata creation
+dominates the write time. It is not selected from the ``.zarr`` target
+extension; select it explicitly:
+
+.. warning::
+
+   ``fast_zarr`` is experimental. It is a narrow performance path, not a stable
+   replacement for ``cpm_zarr``. Its supported API and behavior may still
+   change.
+
+.. code-block:: python
+
+    write_datatree(dtree, "product.zarr", engine="fast_zarr", compute=True)
+
+With ``compute=False``, metadata is created immediately and the returned value
+is the pending Dask store operation for array chunks, matching xarray-style
+lazy write scheduling. ``compute=False`` is not supported when
+``write_by_subdatatree=True``.
+
+Use ``fast_zarr`` only for full-product Zarr writes where the direct Zarr path
+is acceptable and metadata creation cost dominates the write time.
+
+The supported API is intentionally restricted:
+
+* ``mode``: only ``"w"`` and ``"w-"`` are supported.
+* ``compute``: supported. With ``compute=False``, metadata is created
+  immediately and array writes are returned as a Dask operation.
+* ``write_by_subdatatree``: experimental. Supported only with ``compute=True``;
+  Dask-backed arrays are flushed after each DataTree node.
+* ``group``, ``consolidated``, ``storage_options``, ``default_codec`` and
+  ``zarr_format``: supported.
+* ``use_obstore``: supported for S3-backed Zarr stores.
+* ``encoding``: only ``chunks``, ``dtype``, ``_FillValue``, ``fill_value``,
+  ``compressor`` and ``compressors`` are supported.
+
+Unsupported xarray features are rejected explicitly with
+``NotImplementedError`` instead of being silently ignored. This includes append
+dimensions, ``mode="a"``, ``mode="r+"``, region writes, safe chunk validation,
+coordinate/CF encoding logic such as ``scale_factor`` and ``add_offset``,
+and backend-specific xarray keyword arguments outside the list above. For Zarr
+v2, ``compute=False`` with ``consolidated=True`` returns a Dask operation that
+consolidates metadata after delayed array writes complete. Zarr v3 does not use
+the same consolidated metadata model, and ``consolidated=True`` is rejected for
+``zarr_format=3``. Use ``cpm_zarr`` when full xarray write semantics are
+required.
 
 
 .. _Zarr: https://zarr.readthedocs.io/en/stable/

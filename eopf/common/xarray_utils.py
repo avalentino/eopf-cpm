@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 ESA
+# Copyright (C) 2026 CS Group
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -30,7 +30,6 @@ from numcodecs import Blosc
 from xarray import DataArray, Dataset, DataTree
 from xarray.backends.zarr import ZarrFormat
 
-from eopf import EOConfiguration
 from eopf.common.file_utils import resolve_storage_options_from_secrets
 from eopf.common.json_utils import decode_all_attrs
 from eopf.common.type_utils import (
@@ -40,6 +39,7 @@ from eopf.common.type_utils import (
     module_available,
     zarr_v3,
 )
+from eopf.config.config import EOConfiguration
 
 EOConfiguration().register_requested_parameter(
     "zarr__format",
@@ -376,7 +376,8 @@ def _normalize_filename(filename_or_obj: str | Path | Any) -> str | None:
 def validate_xarray_zarr_write_kwargs(**kwargs: Any) -> None:
     """Validate keyword arguments forwarded to xarray Zarr writing."""
     if "mode" in kwargs and kwargs["mode"] not in ZARR_XARRAY_ALLOWED_MODES:
-        raise ValueError(f"Invalid Zarr mode: {kwargs['mode']}")
+        mode = kwargs["mode"]
+        raise ValueError(f"Invalid Zarr mode: {mode}")
     zarr_format = kwargs.get(
         "zarr_format",
         (
@@ -407,11 +408,6 @@ def get_xarray_zarr_read_kwargs(*, filename_or_obj: str | Path | Any, **kwargs: 
         # Preserve store chunking with Dask when available. Without Dask,
         # xarray must use its non-Dask backend arrays.
         "chunks": default_chunks,
-        # CF decoding ON (xarray default)
-        "decode_cf": True,
-        "mask_and_scale": True,
-        "decode_coords": True,
-        "decode_times": True,
     }
 
     used_read_kwargs.update(kwargs)

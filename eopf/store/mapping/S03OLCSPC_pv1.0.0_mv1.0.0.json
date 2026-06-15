@@ -38,15 +38,10 @@
                 "dimensions": [
                     "selected_rows"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<u2"
-                },
                 "attributes": {
                     "long_name": "Selected rows index for which the wavelengths are provided",
-                    "valid_min": 0,
-                    "valid_max": 519,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -63,9 +58,6 @@
                     "diffuser_acquisitions",
                     "detectors"
                 ],
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<u1"
-                },
                 "attributes": {
                     "long_name": "quality flags",
                     "flag_masks": [
@@ -92,16 +84,11 @@
                     "modules",
                     "min_mean_max"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "charge-coupled device temperature in shutter mode",
                     "units": "C",
-                    "valid_min": -100.0,
-                    "valid_max": 100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -118,16 +105,11 @@
                     "modules",
                     "min_mean_max"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "charge-coupled device temperature in diffuser mode",
                     "units": "C",
-                    "valid_min": -100.0,
-                    "valid_max": 100.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -144,17 +126,11 @@
                     "diffuser_acquisitions",
                     "detectors"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -1.0,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "absolute central wavelengths for all pixels of all cameras in diffuser acquisitions selected rows",
                     "units": "nm",
-                    "valid_min": 390.0,
-                    "valid_max": 1040.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "fill_value": -1.0,
                     "dtype": "<f8"
                 },
@@ -172,16 +148,11 @@
                     "bands_total",
                     "dark_pixels"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Time average of the dark pixels of the 5 cameras at the configured bands for spectral calibration plus the smear band, all acquired in shutter position of both orbit N and N+1",
                     "units": "count",
-                    "valid_min": 0.0,
-                    "valid_max": 200.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -198,16 +169,11 @@
                     "bands_total",
                     "blank_pixels"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Time average of the blank pixels of the 5 cameras at the configured bands for spectral calibration plus the smear band, all acquired in shutter position of both orbit N and N+1",
                     "units": "count",
-                    "valid_min": 0.0,
-                    "valid_max": 200.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -224,16 +190,11 @@
                     "bands_total",
                     "dark_pixels"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Time average of the dark pixels of the 5 cameras at the configured bands for spectral calibration plus the smear band, all acquired in diffuser position of both orbit N and N+1",
                     "units": "count",
-                    "valid_min": 0.0,
-                    "valid_max": 200.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -250,16 +211,11 @@
                     "bands_total",
                     "blank_pixels"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Time average of the blank pixels of the 5 cameras at the configured bands for the spectral calibration plus the smear band, all acquired in diffuser position of both orbit N and N+1",
                     "units": "count",
-                    "valid_min": 0.0,
-                    "valid_max": 200.0,
+                    "valid_min": "from_legacy_attr:valid_min",
+                    "valid_max": "from_legacy_attr:valid_max",
                     "dtype": "<f8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -274,9 +230,6 @@
                 "dimensions": [
                     "diffuser_acquisitions"
                 ],
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<i8"
-                },
                 "attributes": {
                     "long_name": "Measurement time stamp for each row of the product",
                     "standard_name": "time",

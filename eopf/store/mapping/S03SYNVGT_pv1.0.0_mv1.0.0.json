@@ -42,12 +42,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -10000,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "top-of-atmosphere reflectance for VGT B0 channel",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -70,9 +64,6 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "dtype": "<f8",
@@ -91,11 +82,6 @@
                 "dimensions": [
                     "latitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
@@ -117,9 +103,6 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "dtype": "<f8",
@@ -138,11 +121,6 @@
                 "dimensions": [
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
@@ -164,12 +142,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -10000,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "top-of-atmosphere reflectance for VGT B2 channel",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -192,12 +164,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -10000,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "top-of-atmosphere reflectance for VGT B3 channel",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -220,12 +186,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -10000,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "top-of-atmosphere reflectance for VGT MIR channel",
                     "valid_min": "from_legacy_attr:valid_min",
@@ -248,12 +208,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 255,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "aerosol optical thickness at 550 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
@@ -277,9 +231,6 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "dtype": "<f8",
@@ -298,11 +249,6 @@
                 "dimensions": [
                     "latitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
@@ -324,9 +270,6 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "dtype": "<f8",
@@ -345,11 +288,6 @@
                 "dimensions": [
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
@@ -371,12 +309,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 255,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "total column ozone",
                     "units": "atm.cm",
@@ -400,12 +332,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -128,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "solar azimuth angle",
                     "standard_name": "solar_azimuth_angle",
@@ -430,9 +356,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 1
-                },
                 "attributes": {
                     "flag_masks": [
                         1024,
@@ -484,9 +407,6 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "dtype": "<f8",
@@ -505,11 +425,6 @@
                 "dimensions": [
                     "latitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
@@ -531,9 +446,6 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "dtype": "<f8",
@@ -552,11 +464,6 @@
                 "dimensions": [
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
@@ -578,12 +485,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 255,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "solar zenith angle",
                     "standard_name": "solar_zenith_angle",
@@ -608,12 +509,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": -128,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "view azimuth angle",
                     "units": "degrees",
@@ -637,9 +532,6 @@
                     "latitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude cell boundaries",
                     "dtype": "<f8",
@@ -658,11 +550,6 @@
                 "dimensions": [
                     "latitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
@@ -684,9 +571,6 @@
                     "longitude",
                     "vertices"
                 ],
-                "mask_and_scale": {
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude cell boundaries",
                     "dtype": "<f8",
@@ -705,11 +589,6 @@
                 "dimensions": [
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 9.969209968386869e+36
-                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
@@ -731,12 +610,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 255,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "view zenith angle",
                     "units": "degrees",
@@ -760,12 +633,6 @@
                     "latitude",
                     "longitude"
                 ],
-                "mask_and_scale": {
-                    "valid_min": "from_legacy_attr:valid_min",
-                    "valid_max": "from_legacy_attr:valid_max",
-                    "fill_value": 255,
-                    "scale_factor": "from_legacy_attr:scale_factor"
-                },
                 "attributes": {
                     "long_name": "total column water vapor",
                     "units": "g.cm-2",

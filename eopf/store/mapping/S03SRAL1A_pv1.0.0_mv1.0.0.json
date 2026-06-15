@@ -22,12 +22,10 @@
                     "dtype": "|i1",
                     "long_name": "tracking configuration - acquisition status : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_acquisition acquisition"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "no_acquisition acquisition",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -48,14 +46,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "corrected AGC for c band: l1a_echo_sar_ku mode; agc corrected for instrumental errors (calibration)",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -76,14 +72,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "corrected AGC for ku band: l1a_echo_sar_ku mode; agc corrected for instrumental errors (calibration)",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -103,12 +97,10 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "agccode for c band : l1a_echo_sar_ku mode"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "long_name": "agccode for c band : l1a_echo_sar_ku mode",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -129,12 +121,10 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "agccode for ku band : l1a_echo_sar_ku mode",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -155,14 +145,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "altitude of satellite : l1a_echo_sar_ku mode; altitude of the center of mass of the satellite",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "scale_factor": 0.0001,
                     "add_offset": 700000.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -183,12 +171,10 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "bursts counter within the tracking cycle : l1a_echo_sar_ku mode",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -209,12 +195,10 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "bursts counter within the product : l1a_echo_sar_ku mode; range 1 to number of records in the product",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -235,14 +219,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "ku band burst phase corrections (cal1) : l1a_echo_sar_ku mode; average of the CAL1 Phase Burst Calibrations in the temporal window defined in S3__SR_1_CONCAX for the sensing start time of the product.",
-                    "units": "radian"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "radian",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "sar_ku_pulse_burst_ind"
                 ]
@@ -258,14 +240,12 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "ku band burst power corrections (cal1) : l1a_echo_sar_ku mode; average of the CAL1 Power Burst Calibrations in the temporal window defined in S3__SR_1_CONCAX for the sensing start time of the product.",
-                    "units": "FFT power unit"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "FFT power unit",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "sar_ku_pulse_burst_ind"
                 ]
@@ -282,12 +262,10 @@
                     "dtype": "|i1",
                     "long_name": "tracking configuration - closed loop gain : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": " Nominal_value Nominal_value_with_back-off"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": " Nominal_value Nominal_value_with_back-off",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -308,14 +286,12 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "distance antenna-CoG correction : l1a_echo_sar_ku mode; distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 32767
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -336,12 +312,10 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "applied altitude command COR2 : l1a_echo_sar_ku mode",
-                    "units": "3.125/1024*10^-9 s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "3.125/1024*10^-9 s",
                     "fill_value": 32767
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -362,12 +336,10 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "altitude command COR2 computed with nav DEM : l1a_echo_sar_ku mode",
-                    "units": "3.125/1024 10-9 s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "3.125/1024 10-9 s",
                     "fill_value": 32767
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -389,12 +361,10 @@
                     "dtype": "|i1",
                     "long_name": "tracking configuration - DEM EEPROM read access : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "enabled disabled"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "enabled disabled",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -415,12 +385,10 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "distance error computed on the echo of the cycle (N-2) in open loop mode",
-                    "units": "3.125/64*10^-9 s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "3.125/64*10^-9 s",
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -474,12 +442,10 @@
                     "dtype": "|i1",
                     "long_name": "time status flag : l1a_echo_sar_ku mode; flag indicating if the time is synchronized or not with GPS time",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "synchronization no_synchronization"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "synchronization no_synchronization",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -500,14 +466,12 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "c band samples of the normalized GPRW (cal2) : l1a_echo_sar_ku mode; normalized GPRW waveform correction to be applied. The zero-frequency gate of the GPRW is at gate 63 (0-based indexing). The spectrum is the average of the LTM GPRW spectrum in the temporal window defined in S3__SR_1_CONCAX for the sensing start time of the product.",
-                    "units": "FFT power unit"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "FFT power unit",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "echo_sample_ind"
                 ]
@@ -523,14 +487,12 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "ku band samples of the normalized GPRW (cal2) : l1a_echo_sar_ku mode; normalized GPRW waveform correction to be applied. The zero-frequency gate of the GPRW is at gate 63 (0-based indexing). The spectrum is the average of the LTM GPRW spectrum in the temporal window defined in S3__SR_1_CONCAX for the sensing start time of the product.",
-                    "units": "FFT power unit"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "FFT power unit",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "echo_sample_ind"
                 ]
@@ -546,12 +508,10 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "applied altitude command H0 : l1a_echo_sar_ku mode",
-                    "units": "3.125/64*10^-9 s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "3.125/64*10^-9 s",
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -572,12 +532,10 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "altitude command H0 computed with nav DEM : l1a_echo_sar_ku mode",
-                    "units": "3.125/64*10^-9 s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "3.125/64*10^-9 s",
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -598,14 +556,12 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "i2+q2 measurement for c band : l1a_echo_PLRM mode; tracking echoes from on board tracker. For engineering analysis only",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "scale_factor": 0.001,
                     "add_offset": 0.0,
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a",
@@ -628,14 +584,12 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "i2+q2 measurement for ku band : l1a_echo_PLRM mode; tracking echoes from on board tracker. For engineering analysis only",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "scale_factor": 0.001,
                     "add_offset": 0.0,
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a",
@@ -658,12 +612,10 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "c band echoes, i measurements : l1a_echo_sar_ku mode; c band echoes of a burst, I values (2*128 samples) in the time domain. The pulses are not corrected for AGC",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a",
@@ -688,12 +640,10 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "ku band echoes, i measurements : l1a_echo_sar_ku mode; ku band echoes of a burst, I values (64*128 samples) in the time domain. The pulses are not corrected for AGC",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a",
@@ -718,14 +668,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "internal path correction for ku band : l1a_echo_sar_ku mode; value the closest in time from the burst time tag",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -753,12 +701,10 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1a_echo_sar_ku mode",
-                    "units": "second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "second",
                     "fill_value": 4294967295
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -777,12 +723,10 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1a_echo_sar_ku mode",
-                    "units": "second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "second",
                     "fill_value": 4294967295
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -801,12 +745,10 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1a_echo_sar_ku mode",
-                    "units": "second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "second",
                     "fill_value": 4294967295
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -825,12 +767,10 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1a_echo_sar_ku mode",
-                    "units": "2^-24 second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "2^-24 second",
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -849,12 +789,10 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1a_echo_sar_ku mode",
-                    "units": "2^-24 second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "2^-24 second",
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -873,12 +811,10 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1a_echo_sar_ku mode",
-                    "units": "2^-24 second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "2^-24 second",
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -890,14 +826,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -925,14 +859,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -951,14 +883,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -977,14 +907,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -996,14 +924,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1031,14 +957,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1057,14 +981,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1083,14 +1005,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1a_echo_sar_ku mode",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1103,12 +1023,10 @@
                     "dtype": "|i1",
                     "long_name": "loss of track criterion : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "normal loss_of_track"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "normal loss_of_track",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1130,12 +1048,10 @@
                     "dtype": "|i1",
                     "long_name": "navigation bulletin source identifier : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "gps doris"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "gps doris",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1157,12 +1073,10 @@
                     "dtype": "|i1",
                     "long_name": "navigation bulletin status : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "ok ko"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "ok ko",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1184,12 +1098,10 @@
                     "dtype": "|i1",
                     "long_name": "operating instrument : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "A B"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "A B",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1210,14 +1122,12 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "orbital altitude rate : l1a_echo_sar_ku mode",
-                    "units": "m/s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m/s",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 32767
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1238,14 +1148,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "satellite pointing angle - pitch : l1a_echo_sar_ku mode; value for the closest in time from the burst time tag, given in the nadir pointing reference frame",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1266,14 +1174,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "sral mispointing angle - pitch : l1a_echo_sar_ku mode; value for the closest in time from the burst time tag, given in the nadir pointing reference frame",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1294,12 +1200,10 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "c band echoes, q measurements : l1a_echo_sar_ku mode; c band echoes of a burst, q values (2*128 samples) in the time domain. The pulses are not corrected for AGC",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a",
@@ -1324,12 +1228,10 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "ku band echoes, q measurements: l1a_echo_sar_ku mode; ku band echoes of a burst, q values (64*128 samples) in the time domain. The pulses are not corrected for AGC",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a",
@@ -1354,14 +1256,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "corrected range for ku band : l1a_echo_sar_ku mode; distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "scale_factor": 0.0001,
                     "add_offset": 700000.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1382,14 +1282,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "satellite pointing angle - roll : l1a_echo_sar_ku mode; value for the closest in time from the burst time tag, given in the nadir pointing reference frame",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1410,14 +1308,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "sral mispointing angle - roll : l1a_echo_sar_ku mode; value for the closest in time from the burst time tag, given in the nadir pointing reference frame",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1487,12 +1383,10 @@
                     "dtype": "|i1",
                     "long_name": "sar mode identifier : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1 2]",
-                    "flag_meanings": "closed_loop open_loop open_loop_fixed_gain"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "closed_loop open_loop open_loop_fixed_gain",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1513,14 +1407,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "scaling factor for sigma0 evaluation for c band: l1a_echo_sar_ku mode; scaling factor corrected for AGC instrumental errors and internal calibration",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1541,14 +1433,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "scaling factor for sigma0 evaluation for ku band: l1a_echo_sar_ku mode; scaling factor corrected for AGC instrumental errors and internal calibration",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1569,12 +1459,10 @@
                 "attributes": {
                     "dtype": "<u2",
                     "long_name": "source sequence count : l1a_echo_sar_ku mode",
-                    "units": "count"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "count",
                     "fill_value": 65535
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1595,14 +1483,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "internal calibration correction on Sigma0 for c band: l1a_echo_sar_ku mode",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1623,14 +1509,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "internal calibration correction on Sigma0 for ku band: l1a_echo_sar_ku mode",
-                    "units": "dB"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "dB",
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1651,12 +1535,10 @@
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp SRAL fine datation : l1a_echo_sar_ku mode",
-                    "units": "137.5*10^-9 second"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "137.5*10^-9 second",
                     "fill_value": 4294967295
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1678,12 +1560,10 @@
                     "dtype": "|i1",
                     "long_name": "altimeter surface type : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1 2 3]",
-                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1809,14 +1689,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "uso frequency drift correction : l1a_echo_sar_ku mode; value the closest in time from the burst time tag",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -1844,12 +1722,10 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1a_echo_sar_ku mode",
-                    "units": "days since 2000-01-01 00:00:00.0"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "days since 2000-01-01 00:00:00.0",
                     "fill_value": 32767
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1868,12 +1744,10 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1a_echo_sar_ku mode",
-                    "units": "days since 2000-01-01 00:00:00.0"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "days since 2000-01-01 00:00:00.0",
                     "fill_value": 32767
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1892,12 +1766,10 @@
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1a_echo_sar_ku mode",
-                    "units": "days since 2000-01-01 00:00:00.0"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "days since 2000-01-01 00:00:00.0",
                     "fill_value": 32767
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1916,12 +1788,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "s",
                     "fill_value": 1.8446744073709552e+19
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1940,12 +1810,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "s",
                     "fill_value": 1.8446744073709552e+19
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1964,12 +1832,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "s",
                     "fill_value": 1.8446744073709552e+19
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2045,12 +1911,10 @@
                     "dtype": "|i1",
                     "long_name": "altimeter configuration - weighting function : l1a_echo_sar_ku mode",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "enabled disabled"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "enabled disabled",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2071,12 +1935,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "satellite altitude - x component : l1a_echo_sar_ku mode",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "fill_value": 1.8446744073709552e+19
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2097,12 +1959,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "satellite velocity - x component : l1a_echo_sar_ku mode",
-                    "units": "m/s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m/s",
                     "fill_value": 1.8446744073709552e+19
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2123,12 +1983,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "satellite altitude - y component : l1a_echo_sar_ku mode",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "fill_value": 1.8446744073709552e+19
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2149,12 +2007,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "satellite velocity - y component : l1a_echo_sar_ku mode",
-                    "units": "m/s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m/s",
                     "fill_value": 1.8446744073709552e+19
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2175,14 +2031,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "satellite pointing angle - yaw : l1a_echo_sar_ku mode; value for the closest in time from the burst time tag, given in the nadir pointing reference frame",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2203,14 +2057,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "sral mispointing angle - yaw : l1a_echo_sar_ku mode; value for the closest in time from the burst time tag, given in the nadir pointing reference frame",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2231,12 +2083,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "satellite altitude - z component : l1a_echo_sar_ku mode",
-                    "units": "m"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m",
                     "fill_value": 1.8446744073709552e+19
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"
@@ -2257,12 +2107,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "satellite velocity - z component : l1a_echo_sar_ku mode",
-                    "units": "m/s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "m/s",
                     "fill_value": 1.8446744073709552e+19
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time_l1a"

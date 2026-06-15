@@ -1894,7 +1894,9 @@
                 "other_metadata/eopf_category": {},
                 "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
-                "stac_discovery/assets": {"dont_look_under": true},
+                "stac_discovery/assets": {
+                    "dont_look_under": true
+                },
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true
@@ -2685,7 +2687,9 @@
                 "other_metadata/eopf_category": {},
                 "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
-                "stac_discovery/assets": {"dont_look_under": true},
+                "stac_discovery/assets": {
+                    "dont_look_under": true
+                },
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true
@@ -3746,7 +3750,9 @@
                 "other_metadata/eopf_category": {},
                 "stac_discovery/properties/product:type": {},
                 "stac_discovery/links": {},
-                "stac_discovery/assets": {"dont_look_under": true},
+                "stac_discovery/assets": {
+                    "dont_look_under": true
+                },
                 "stac_discovery/properties/processing:software": {
                     "required": false,
                     "dont_look_under": true

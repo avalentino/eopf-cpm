@@ -216,7 +216,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "virtual channel id"
+                    "long_name": "virtual channel identification"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
@@ -301,7 +301,7 @@
             "accessor_config": "@#copy{'map':'<SELF[l0_mapping/accessor_config]>'}#@",
             "transform": {
                 "attributes": {
-                    "long_name": "m pdu headers"
+                    "long_name": "multiplexing protocol data unit"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [

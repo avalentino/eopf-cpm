@@ -118,18 +118,15 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                    "dtype": "<i4",
+                    "units": "m",
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": -1000000,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -500000,
-                    "valid_max": 1000000,
-                    "eopf_target_dtype": "<f8"
-                },
-                "attributes": {
-                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
-                    "dtype": "<i4",
-                    "units": "m"
+                    "valid_max": 1000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -149,18 +146,15 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                    "dtype": "<i4",
+                    "units": "m",
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": -5000000,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -1000000,
-                    "valid_max": 50000000,
-                    "eopf_target_dtype": "<f8"
-                },
-                "attributes": {
-                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
-                    "dtype": "<i4",
-                    "units": "m"
+                    "valid_max": 50000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -180,19 +174,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -450,
-                    "valid_max": 9000,
-                    "eopf_target_dtype": "<f8"
-                },
                 "attributes": {
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "standard_name": "surface_altitude",
                     "dtype": "<i2",
-                    "units": "m"
+                    "units": "m",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -450,
+                    "valid_max": 9000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -213,19 +204,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -90000000,
-                    "valid_max": 90000000,
-                    "eopf_target_dtype": "<f8"
-                },
                 "attributes": {
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -244,14 +232,6 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
-                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "long_name": "longitude of detector FOV centre on the earth's surface",
@@ -323,15 +303,13 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "valid_min": -90.0,
-                    "valid_max": 90.0
-                },
                 "attributes": {
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "standard_name": "latitude",
                     "dtype": "<f8",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
@@ -351,15 +329,13 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
-                },
                 "attributes": {
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "standard_name": "longitude",
                     "dtype": "<f8",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_tp]>'}#@"
             }
@@ -394,18 +370,15 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                    "dtype": "<i4",
+                    "units": "m",
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": -1000000,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -500000,
-                    "valid_max": 1000000,
-                    "eopf_target_dtype": "<f8"
-                },
-                "attributes": {
-                    "long_name": "geolocated x (across track) coordinate of detector FOV centre",
-                    "dtype": "<i4",
-                    "units": "m"
+                    "valid_max": 1000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -425,18 +398,15 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                    "dtype": "<i4",
+                    "units": "m",
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": -5000000,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -1000000,
-                    "valid_max": 50000000,
-                    "eopf_target_dtype": "<f8"
-                },
-                "attributes": {
-                    "long_name": "geolocated y (along track) coordinate of detector FOV centre",
-                    "dtype": "<i4",
-                    "units": "m"
+                    "valid_max": 50000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -456,19 +426,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -450,
-                    "valid_max": 9000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "standard_name": "surface_altitude",
                     "dtype": "<i2",
-                    "units": "m"
+                    "units": "m",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -450,
+                    "valid_max": 9000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -489,19 +456,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -90000000,
-                    "valid_max": 90000000,
-                    "eopf_target_dtype": "<f8"
-                },
                 "attributes": {
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "units": "degrees_north"
+                    "units": "degrees_north",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -521,19 +485,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -2147483648,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
-                    "eopf_target_dtype": "<f8"
-                },
                 "attributes": {
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "units": "degrees_east"
+                    "units": "degrees_east",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -2147483648,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             }
@@ -979,14 +940,11 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 255,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded pixel detector number",
                     "dtype": "<u1",
-                    "coordinates": "latitude_in longitude_in"
+                    "coordinates": "latitude_in longitude_in",
+                    "fill_value": 255
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1007,14 +965,11 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded pixel number",
                     "dtype": "<u2",
-                    "coordinates": "latitude_in longitude_in"
+                    "coordinates": "latitude_in longitude_in",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1035,14 +990,11 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "pixel scan number",
                     "dtype": "<u2",
-                    "coordinates": "latitude_in longitude_in"
+                    "coordinates": "latitude_in longitude_in",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1063,13 +1015,10 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 255,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded pixel detector number",
-                    "dtype": "<u1"
+                    "dtype": "<u1",
+                    "fill_value": 255
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1090,13 +1039,10 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded pixel number",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1117,13 +1063,10 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "pixel scan number",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "fill_value": 65535
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1144,19 +1087,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1177,19 +1117,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded locally correlated LST uncertainties due to geolocation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1210,19 +1147,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded locally correlated LST uncertainties due to fractional vegetation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1243,19 +1177,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded locally correlated LST uncertainties from pre-launch calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000,
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1276,19 +1207,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded uncorrelated LST uncertainties from on-board calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1309,19 +1237,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded large systematic LST uncertainties",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1342,19 +1267,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded locally correlated LST uncertainties due to atmospheric fit",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1375,19 +1297,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded locally correlated LST uncertainties due to geolocation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1408,19 +1327,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded locally correlated LST uncertainties due to fractional vegetation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1441,19 +1357,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded locally correlated LST uncertainties from pre-lauch calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1474,19 +1387,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded uncorrelated LST uncertainties from on-board calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1507,19 +1417,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded large systematic LST uncertainties",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1540,19 +1447,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -25000,
-                    "valid_max": 25000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Gridded Normalized Difference Vegetation Index",
                     "standard_name": "normalized_difference_vegetation_index",
                     "dtype": "<i2",
-                    "coordinates": "latitude_in longitude_in"
+                    "coordinates": "latitude_in longitude_in",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -25000,
+                    "valid_max": 25000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1573,20 +1477,17 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -30000,
-                    "valid_max": 32767,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Gridded Total Column Water Vapour",
                     "standard_name": "atmosphere_mass_content_of_water_vapor",
                     "dtype": "<i2",
                     "coordinates": "latitude_in longitude_in",
-                    "units": "kg m-2"
+                    "units": "kg m-2",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -30000,
+                    "valid_max": 32767
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1662,19 +1563,16 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -25000,
-                    "valid_max": 25000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded fractional vegetation cover",
                     "standard_name": "vegetation_area_fraction",
                     "dtype": "<i2",
-                    "coordinates": "latitude_in longitude_in"
+                    "coordinates": "latitude_in longitude_in",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -25000,
+                    "valid_max": 25000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1695,18 +1593,15 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Ungridded Normalized Difference Vegetation Index",
+                    "standard_name": "normalized_difference_vegetation_index",
+                    "dtype": "<i2",
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": -32768,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -25000,
-                    "valid_max": 25000,
-                    "eopf_target_dtype": "<f4"
-                },
-                "attributes": {
-                    "long_name": "Ungridded Normalized Difference Vegetation Index",
-                    "standard_name": "normalized_difference_vegetation_index",
-                    "dtype": "<i2"
+                    "valid_max": 25000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1727,19 +1622,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -30000,
-                    "valid_max": 32767,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "Ungridded Total Column Water Vapour",
                     "standard_name": "atmosphere_mass_content_of_water_vapor",
                     "dtype": "<i2",
-                    "units": "kg m-2"
+                    "units": "kg m-2",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -30000,
+                    "valid_max": 32767
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -1785,18 +1677,15 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "ungridded fractional vegetation cover",
+                    "standard_name": "vegetation_area_fraction",
+                    "dtype": "<i2",
                     "add_offset": "from_legacy_attr:add_offset",
                     "fill_value": -32768,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -25000,
-                    "valid_max": 25000,
-                    "eopf_target_dtype": "<f4"
-                },
-                "attributes": {
-                    "long_name": "ungridded fractional vegetation cover",
-                    "standard_name": "vegetation_area_fraction",
-                    "dtype": "<i2"
+                    "valid_max": 25000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2681,20 +2570,17 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": -32767,
-                    "valid_max": 32767,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded land surface temperature",
                     "standard_name": "surface_temperature",
                     "coordinates": "latitude_in longitude_in",
                     "dtype": "<i2",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": -32767,
+                    "valid_max": 32767
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2716,20 +2602,17 @@
                         "columns"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "gridded land surface temperature estimated total uncertainty",
                     "coordinates": "latitude_in longitude_in",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2794,14 +2677,7 @@
                     "fill_value": -32768,
                     "scale_factor": "from_legacy_attr:scale_factor",
                     "valid_min": -32767,
-                    "valid_max": 32767,
-                    "eopf_target_dtype": "<f4"
-                },
-                "attributes": {
-                    "long_name": "ungridded land surface temperature",
-                    "standard_name": "surface_temperature",
-                    "dtype": "<i2",
-                    "units": "K"
+                    "valid_max": 32767
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2823,19 +2699,16 @@
                         "orphan_pixels"
                     ]
                 },
-                "mask_and_scale": {
-                    "add_offset": "from_legacy_attr:add_offset",
-                    "fill_value": -32768,
-                    "scale_factor": "from_legacy_attr:scale_factor",
-                    "valid_min": 0,
-                    "valid_max": 4000,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "ungridded land surface temperature estimated total uncertainty",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "units": "K"
+                    "units": "K",
+                    "add_offset": "from_legacy_attr:add_offset",
+                    "fill_value": -32768,
+                    "scale_factor": "from_legacy_attr:scale_factor",
+                    "valid_min": 0,
+                    "valid_max": 4000
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2892,15 +2765,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "scan number of the first nadir scan contributing to each line",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2919,15 +2789,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "scan number of the last nadir scan contributing to each line",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2946,14 +2813,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": -9223372036854775808
-                },
                 "attributes": {
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units",
+                    "fill_value": -9223372036854775808
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2972,14 +2837,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": -9223372036854775808
-                },
                 "attributes": {
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units",
+                    "fill_value": -9223372036854775808
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -2998,15 +2861,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "scan number of the first oblique scan contributing to each line",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -3025,15 +2885,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "scan number of the last oblique scan contributing to each line",
-                    "dtype": "<u2"
+                    "dtype": "<u2",
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -3052,14 +2909,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": -9223372036854775808
-                },
                 "attributes": {
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units",
+                    "fill_value": -9223372036854775808
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -3078,14 +2933,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": -9223372036854775808
-                },
                 "attributes": {
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units",
+                    "fill_value": -9223372036854775808
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },
@@ -3104,14 +2957,12 @@
                         "rows"
                     ]
                 },
-                "mask_and_scale": {
-                    "fill_value": -9223372036854775808
-                },
                 "attributes": {
                     "long_name": "time at which the sub-satellite point crosses the image row",
                     "standard_name": "time",
                     "dtype": "<M8[ns]",
-                    "units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units",
+                    "fill_value": -9223372036854775808
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_in]>'}#@"
             },

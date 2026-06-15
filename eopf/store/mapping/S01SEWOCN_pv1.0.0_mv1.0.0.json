@@ -259,14 +259,12 @@
             "accessor_id": "netcdf",
             "is_optional": true,
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "m/m",
                     "long_name": "normalised jacobian array in range direction describing the non-linear resampling transformation for the cartesian cross-spectra, half the array is provided corresponding to positive frequencies, it is normalized by osw_ground_range_size and has to be divided by this later in order to get the actual jacobian vector for the given imagette",
                     "dtype": "<f4",
-                    "dimensions": "kx"
+                    "dimensions": "kx",
+                    "fill_value": -999.0
                 },
                 "dimensions": [
                     "kx"
@@ -280,14 +278,12 @@
             "accessor_id": "netcdf",
             "is_optional": true,
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "m/m",
                     "long_name": "normalised jacobian array in azimuth direction describing the non-linear resampling transformation for the cartesian cross-spectra, half the array is provided corresponding to positive frequencies, it is normalized by osw_azimuth_size and has to be divided by this later in order to get the actual jacobian vector for the given imagette",
                     "dtype": "<f4",
-                    "dimensions": "ky"
+                    "dimensions": "ky",
+                    "fill_value": -999.0
                 },
                 "dimensions": [
                     "ky"
@@ -2022,15 +2018,13 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "degrees_east",
                     "long_name": "geodetic longitude at cell center",
                     "standard_name": "longitude",
                     "dtype": "<f4",
-                    "dimensions": "azimuth range swath"
+                    "dimensions": "azimuth range swath",
+                    "fill_value": -999.0
                 },
                 "dimensions": [
                     "azimuth",
@@ -2045,15 +2039,13 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "degrees_north",
                     "long_name": "geodetic latitude at cell center",
                     "standard_name": "latitude",
                     "dtype": "<f4",
-                    "dimensions": "azimuth range swath"
+                    "dimensions": "azimuth range swath",
+                    "fill_value": -999.0
                 },
                 "dimensions": [
                     "azimuth",

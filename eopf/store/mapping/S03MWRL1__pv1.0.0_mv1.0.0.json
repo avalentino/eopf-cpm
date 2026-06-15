@@ -15,12 +15,10 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "analog-to-digital converter gain"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "long_name": "analog-to-digital converter gain",
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"
@@ -40,12 +38,10 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "analog-to-digital converter offset"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "long_name": "analog-to-digital converter offset",
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"
@@ -66,14 +62,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "antenna temperature",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -96,14 +90,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "brightness temperature",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -126,14 +118,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "voltage error in observation mode",
-                    "units": "V"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "V",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -163,12 +153,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "gps time for observation mode in gregorian calendar",
-                    "units": "seconds since 1980-01-06 00:00:00.0"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "seconds since 1980-01-06 00:00:00.0",
                     "fill_value": 1.84467440737096e+19
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "conditions"
         },
@@ -210,12 +198,10 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time for observation mode",
-                    "units": "2^-24 seconds"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "2^-24 seconds",
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "conditions"
         },
@@ -238,14 +224,12 @@
                     "dtype": "<i4",
                     "long_name": "latitude for observation mode",
                     "standard_name": "latitude",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -267,14 +251,12 @@
                     "dtype": "<i4",
                     "long_name": "latitude for observation mode",
                     "standard_name": "latitude",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -296,14 +278,12 @@
                     "dtype": "<i4",
                     "long_name": "latitude for observation mode",
                     "standard_name": "latitude",
-                    "units": "degrees_north"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_north",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -325,14 +305,12 @@
                     "dtype": "<i4",
                     "long_name": "longitude for observation mode",
                     "standard_name": "longitude",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -354,14 +332,12 @@
                     "dtype": "<i4",
                     "long_name": "longitude for observation mode",
                     "standard_name": "longitude",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -383,14 +359,12 @@
                     "dtype": "<i4",
                     "long_name": "longitude for observation mode",
                     "standard_name": "longitude",
-                    "units": "degrees_east"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees_east",
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -447,14 +421,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "averaged noise injection temperature",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -477,14 +449,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "averaged noise source physical temperature",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -506,14 +476,12 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "noise pulse length"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "long_name": "noise pulse length",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -536,14 +504,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the calibration wave guide",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -566,14 +532,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the dicke load",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -596,14 +560,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the feeder",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -626,14 +588,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the noise sources",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -656,14 +616,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the reflector",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"
@@ -684,14 +642,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the sky horn",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"
@@ -712,14 +668,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "physical temperature of the switch assembly",
-                    "units": "K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -742,12 +696,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "pitch angle",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "fill_value": 2147483647.0
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"
@@ -767,14 +719,12 @@
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "receiver gain",
-                    "units": "mV/K"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "mV/K",
                     "scale_factor": 0.0001,
                     "add_offset": 0.0,
                     "fill_value": 2147483647
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -797,12 +747,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "roll angle",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "fill_value": 2147483647.0
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"
@@ -823,12 +771,10 @@
                     "dtype": "|u1",
                     "long_name": "quality flag of brightness temperature based on calibration",
                     "flag_values": "0b, 1b, 2b",
-                    "flag_meanings": "nominal, limits, out of limits"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "nominal, limits, out of limits",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -852,12 +798,10 @@
                     "dtype": "|u1",
                     "long_name": "quality flag of brightness temperature based on thresholds",
                     "flag_values": "0b, 1b",
-                    "flag_meanings": "valid, invalid"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "flag_meanings": "valid, invalid",
                     "fill_value": 127
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time",
@@ -999,12 +943,10 @@
                 "attributes": {
                     "dtype": "<u2",
                     "long_name": "days utc since 2000-01-01",
-                    "units": "days"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "days",
                     "fill_value": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "conditions"
         },
@@ -1024,12 +966,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "second in the day utc for observation mode",
-                    "units": "s"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "s",
                     "fill_value": 1.84467440737096e+19
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "conditions"
         },
@@ -1042,12 +982,10 @@
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "yaw angle",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
+                    "units": "degrees",
                     "fill_value": 2147483647.0
                 },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": {
                     "eopf": [
                         "time"

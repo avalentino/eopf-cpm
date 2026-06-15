@@ -262,7 +262,7 @@
                 "attributes": {
                     "long_name": "spectral band number",
                     "dimensions": "band",
-                    "dtype": "<U3",
+                    "dtype": "<S3",
                     "flag_values": [
                         0,
                         1,
@@ -311,7 +311,7 @@
                 "attributes": {
                     "long_name": "spectral band number",
                     "dimensions": "band",
-                    "dtype": "<U3",
+                    "dtype": "<S3",
                     "flag_values": [
                         0,
                         1,
@@ -357,15 +357,10 @@
                 "dimensions": [
                     "detector"
                 ],
-                "mask_and_scale": {
-                    "valid_min": 1,
-                    "fill_value": 0,
-                    "valid_max": 12
-                },
                 "attributes": {
                     "long_name": "detector module number",
                     "dimensions": "detector",
-                    "dtype": "<U3"
+                    "dtype": "<S3"
                 }
             }
         },
@@ -437,18 +432,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -468,18 +461,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -499,18 +490,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -530,18 +519,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -561,18 +548,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -592,18 +577,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -623,18 +606,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -654,18 +635,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 842 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 842 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -685,18 +664,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 09 940 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 09 940 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -716,18 +693,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -747,18 +722,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -778,17 +751,15 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Aerosol Optical Thickness map (at 550nm)",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "Aerosol Optical Thickness map (at 550nm)",
-                    "dtype": "<u2",
-                    "dimensions": "y x"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -808,18 +779,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Water Vapour Content map at 60m",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "cm",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "Water Vapour Content map at 60m",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "cm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
@@ -862,18 +831,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -893,18 +860,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -924,18 +889,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -955,18 +918,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -986,18 +947,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1017,18 +976,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1048,18 +1005,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1079,18 +1034,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1110,18 +1063,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 865 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 865 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1141,18 +1092,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1172,18 +1121,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1203,17 +1150,15 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Aerosol Optical Thickness map at 20m (for 550nm)",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "Aerosol Optical Thickness map at 20m (for 550nm)",
-                    "dtype": "<u2",
-                    "dimensions": "y x"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1233,18 +1178,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Water Vapour Content map at 20m",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "cm",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "Water Vapour Content map at 20m",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "cm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1264,17 +1207,15 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "scene classification map at 20m",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 1,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "scene classification map at 20m",
-                    "dtype": "<u1",
-                    "dimensions": "y x"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
@@ -1294,17 +1235,15 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Aerosol Optical Thickness map at 10m (for 550nm) resampled from 20m AOT map",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "Aerosol Optical Thickness map at 10m (for 550nm) resampled from 20m AOT map",
-                    "dtype": "<u2",
-                    "dimensions": "y x"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -1324,18 +1263,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "Water Vapour Content map at 10m",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "cm",
                     "add_offset": 0,
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "Water Vapour Content map at 10m",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "cm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -1355,18 +1292,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 08 842 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 08 842 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -1386,18 +1321,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -1417,18 +1350,16 @@
                     "y",
                     "x"
                 ],
-                "mask_and_scale": {
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
+                    "dtype": "<u2",
+                    "dimensions": "y x",
+                    "units": "digital_counts",
                     "add_offset": -0.1,
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
                     "valid_max": 65535
-                },
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y x",
-                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
@@ -1444,16 +1375,14 @@
                 "sub_array": {
                     "band": 0
                 },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 101,
-                    "valid_max": 100
-                },
                 "attributes": {
                     "long_name": "snow probability mask at 20m",
                     "dtype": "<f4",
                     "dimensions": "y x",
-                    "units": "percentage"
+                    "units": "percentage",
+                    "valid_min": 0,
+                    "fill_value": 101,
+                    "valid_max": 100
                 },
                 "dimensions": [
                     "y",

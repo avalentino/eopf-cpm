@@ -1170,7 +1170,6 @@ def test_any_path_get(embedbed_test_data_folder_str):
     """
     Unit test for AnyPath.get()
     """
-    breakpoint()
     # Local file will not call get()
     full_path = osp.realpath(osp.join(embedbed_test_data_folder_str, "OLCI_COG_light", "attrs.json"))
     path_obj = AnyPath(full_path)

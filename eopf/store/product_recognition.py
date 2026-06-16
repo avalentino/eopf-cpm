@@ -21,7 +21,7 @@ Recognition functions to establish matching mapping
 
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Optional, Type
+from typing import Any, Callable, Optional, Tuple, Type
 
 from lxml import etree
 
@@ -36,6 +36,82 @@ class EOProductRecognition(ABC):
         """
         Function that should contain the code for a mapping to recognize a given input product.
         """
+
+
+def get_mode_and_ipf_version(product_path: AnyPath) -> Tuple[Any, Any]:
+    manifest_path = product_path / "manifest.safe"
+    if manifest_path.exists():
+
+        with manifest_path.open() as xml_fobj:
+            xml_str = xml_fobj.read()
+        tree = etree.fromstring(xml_str)
+
+        mode_tag = tree.find(
+            "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
+            "xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/"
+            "s1sarl2:mode",
+            tree.nsmap,  # type: ignore
+        )
+        if mode_tag is not None:
+            mode = mode_tag.text
+        else:
+            raise ValueError(f"No s1sarl2:mode found in {manifest_path}")
+
+        ipf_version_tag = tree.find(
+            "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
+            "xmlData/safe:processing/safe:facility/safe:software",
+            tree.nsmap,  # type: ignore
+        )
+        if ipf_version_tag is not None:
+            ipf_version = ipf_version_tag.attrib["version"]
+        else:
+            raise ValueError(f"No safe:software found in {manifest_path}")
+
+        return mode, ipf_version
+
+    raise KeyError(f"Can not recognise product {product_path}")
+
+
+class EOS01IPFProductRecognition(EOProductRecognition):
+    """
+    Generic super class to recognize different S01S IPF versions
+    """
+
+    def __init__(self, mode: str, min_valid_version: float, max_valid_version: float) -> None:
+        self.mode = mode
+        self.min_valid_version = min_valid_version
+        self.max_valid_version = max_valid_version
+
+    def check_mode(self, mode: str) -> bool:
+        return mode == self.mode
+
+    def check_ipf_version(self, ipf_version: str) -> bool:
+        return self.min_valid_version <= float(ipf_version) < self.max_valid_version
+
+    def guess_can_read(self, product_path: AnyPath) -> bool:
+        # the recognition is done based on the IPF processing version in manifest.safe
+        mode, ipf_version = get_mode_and_ipf_version(product_path)
+
+        return self.check_mode(mode) and self.check_ipf_version(ipf_version)
+
+
+class EOS01IPF3ProductRecognition(EOS01IPFProductRecognition):
+    """
+    Recognize S01S from IPF < 4 (before October 2025)
+    """
+
+    def __init__(self, mode: str) -> None:
+        super().__init__(mode, 3.00, 3.999)
+
+
+class EOS01IPF4ProductRecognition(EOS01IPFProductRecognition):
+    """
+    Recognize S01S from IPF4 (from October 2025)
+    """
+
+    def __init__(self, mode: str) -> None:
+        super().__init__(mode, 4.00, 4.999)
+
 
 
 class EOPFAbstractProductRecognitionFactory(ABC):
@@ -202,3 +278,83 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
             return "psd-15" in xml_tag_text(tree.tag)
 
         return False
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SSMOCN_IPF4")
+class EOS01SSMOCNIPF4Recognition(EOS01IPF4ProductRecognition):
+    """
+    Recognize S01SSMOCN from IPF4 (from October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("SM")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SSMOCN_IPF3")
+class EOS01SSMOCNIPF3Recognition(EOS01IPF3ProductRecognition):
+    """
+    Recognize S01SSMOCN from IPF < 4 (before October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("SM")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SIWOCN_IPF4")
+class EOS01SIWOCNIPF4Recognition(EOS01IPF4ProductRecognition):
+    """
+    Recognize S01SIWOCN from IPF4 (from October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("IW")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SIWOCN_IPF3")
+class EOS01SIWOCNIPF3Recognition(EOS01IPF3ProductRecognition):
+    """
+    Recognize S01SIWOCN from IPF < 4 (before October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("IW")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SEWOCN_IPF4")
+class EOS01SEWOCNIPF4Recognition(EOS01IPF4ProductRecognition):
+    """
+    Recognize S01SEWOCN from IPF4 (from October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("EW")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SEWOCN_IPF3")
+class EOS01SEWOCNIPF3Recognition(EOS01IPF3ProductRecognition):
+    """
+    Recognize S01SEWOCN from IPF < 4 (before October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("EW")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SWVOCN_IPF4")
+class EOS01SWVOCNIPF4Recognition(EOS01IPF4ProductRecognition):
+    """
+    Recognize S01SWVOCN from IPF4 (from October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("WV")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S01SWVOCN_IPF3")
+class EOS01SWVOCNIPF3Recognition(EOS01IPF3ProductRecognition):
+    """
+    Recognize S01SWVOCN from IPF < 4 (before October 2025)
+    """
+
+    def __init__(self) -> None:
+        super().__init__("WV")

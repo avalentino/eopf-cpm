@@ -124,7 +124,7 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
     """
     # Concat the tiles into a single dataset
     tiles = _open_tiles(paths)
-    ds = xr.concat(tiles, "tile")
+    ds = xr.concat(tiles, "tile", join="outer")
     slicers = {}
     for ds_tile in tiles:
         path = ds_tile["tile"].item()
@@ -306,6 +306,7 @@ def _merge_group(ds: Dataset, tiles: list[Dataset], merge_kwargs: MergeKwargs) -
             **merge_kwargs,
             data_vars="minimal",
             coords="minimal",
+            join="outer",
         )
         if not isinstance(ds_combined, Dataset):
             raise MergingError("Combined data is not an Xarray dataset")

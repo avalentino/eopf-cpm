@@ -182,8 +182,8 @@ unit-tests-gateway:
 
 integration-tests-s1:
   stage: test
-  only:
-    - schedules
+#  only:
+#    - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -274,8 +274,8 @@ integration-tests-s2:
 
 integration-tests-s3:
   stage: test
-  only:
-   - schedules
+#  only:
+#   - schedules
   before_script:
     - pip install uv
     - uv sync

@@ -89,7 +89,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
     def check_ipf_version(self, ipf_version: str) -> bool:
         return self.min_valid_version <= float(ipf_version) < self.max_valid_version
 
-    def guess_compatible(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         # the recognition is done based on the IPF processing version in manifest.safe
         mode, ipf_version = self.get_mode_and_ipf_version(product_path)
 

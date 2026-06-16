@@ -22,20 +22,18 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
       - id: check-toml
-        exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
-          \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
       - id: check-json
-        exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
+        exclude: "(?x)^(\n  tests/ut/data/.+\\.json\n)$\n"
       - id: pretty-format-json
         args:
           - --no-sort-keys
           - --indent=4
           - --autofix
-        exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
+        exclude: "(?x)^(\n  tests/ut/data/.+\\.json\n)$\n"
       - id: check-yaml
         args:
           - --unsafe
-        exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
+        exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/ut/data/.+\\.yaml\n)$\n"
         args:
           - --unsafe
 

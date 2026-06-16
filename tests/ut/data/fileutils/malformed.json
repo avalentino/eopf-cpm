@@ -2,7 +2,7 @@
     "breakpoints": [
         {
             "related_unit": "test_abstract_processor",
-            "break_mode": "s"
+            "break_mode": "s",
         }
     ],
     "workflow": {

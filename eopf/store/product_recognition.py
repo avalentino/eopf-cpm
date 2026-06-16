@@ -43,9 +43,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
     Generic super class to recognize different S01S IPF versions
     """
 
-    def __init__(
-        self, mode: str, min_valid_version: float, max_valid_version: float
-    ) -> None:
+    def __init__(self, mode: str, min_valid_version: float, max_valid_version: float) -> None:
         self.mode = mode
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version
@@ -53,7 +51,6 @@ class EOS01IPFProductRecognition(EOProductRecognition):
     def get_mode_and_ipf_version(self, product_path: AnyPath) -> Tuple[Any, Any]:
         manifest_path = product_path / "manifest.safe"
         if manifest_path.exists():
-
             with manifest_path.open() as xml_fobj:
                 xml_str = xml_fobj.read()
             tree = etree.fromstring(xml_str)

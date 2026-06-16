@@ -24,12 +24,13 @@ from __future__ import annotations
 import gc
 import logging
 import math
-import re
 import time
 from asyncio import CancelledError
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable, Optional
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import memory_to_mb
 from eopf.common.type_utils import module_available
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
@@ -53,6 +54,14 @@ EOConfiguration().register_requested_parameter(
 
 DoneCallback = Callable[[Any], Any]
 COMPUTATION_INTERRUPT_EVENT_NAME = "eopf-cpm-computation-interrupted"
+
+
+@dataclass(frozen=True)
+class LimitDaskParameters:
+    min_array_size: float
+    min_chunk_size: float
+    max_chunk_size: float
+    max_node: int
 
 
 class ImmediateFuture:
@@ -416,39 +425,10 @@ def wait_for_workers(minimum_workers: int = 1, timeout: int = 60) -> None:
             time.sleep(5)
 
 
-def memory_to_mb(memory_str: str) -> float:
-    """
-    Convertit une string (ex: '8GiB', '500MB', '1024kb') en MB.
-    Supporte KB, MB, GB, KiB, MiB, GiB (case insensitive).
-    """
+def estimate_limit_from_dask_conf(conf: EOConfiguration | None = None) -> LimitDaskParameters:
+    if conf is None:
+        conf = EOConfiguration()
 
-    pattern = re.match(r"^\s*([\d.]+)\s*([a-zA-Z]+)\s*$", memory_str)
-    if not pattern:
-        raise ValueError(f"invalid format: {memory_str}")
-
-    value = float(pattern.group(1))
-    unit = pattern.group(2).lower()
-
-    conversion = {
-        "b": 1 / (1024 * 1024),
-        "kb": 1 / 1024,
-        "kib": 1 / 1024,
-        "mb": 1,
-        "mib": 1,
-        "gb": 1024,
-        "gib": 1024,
-        "tb": 1024 * 1024,
-        "tib": 1024 * 1024,
-    }
-
-    if unit not in conversion:
-        raise ValueError(f"Unité inconnue: {unit}")
-
-    return value * conversion[unit]
-
-
-def estimate_limit_from_dask_conf() -> tuple[float, float, float, int]:
-    conf = EOConfiguration()
     memory_limit = conf.get("dask_context__cluster_config__memory_limit", throws=True)
     if memory_limit is None:
         raise ValueError("memory_limit is not set")
@@ -481,13 +461,20 @@ def estimate_limit_from_dask_conf() -> tuple[float, float, float, int]:
         cluster_memory_limit_mb=cluster_memory_limit_mb,
         n_workers=n_workers,
     )
+
     logger = logging.getLogger("eopf.dask_utils.dask_utils")
     logger.info(f"Cluster_memory_limit_mb: {cluster_memory_limit_mb}")
     logger.info(f"Number workers: {n_workers}")
     logger.info(f"Min_chunk_size: {min_chunk_size}")
     logger.info(f"Max_chunk_size: {max_chunk_size}")
     logger.info(f"Max dask nodes: {max_node}")
-    return min_array_size, min_chunk_size, max_chunk_size, max_node
+
+    return LimitDaskParameters(
+        min_array_size=min_array_size,
+        min_chunk_size=min_chunk_size,
+        max_chunk_size=max_chunk_size,
+        max_node=max_node,
+    )
 
 
 def estimate_maximal_chunk_size(memory_limit: float, threads_per_worker: int) -> float:

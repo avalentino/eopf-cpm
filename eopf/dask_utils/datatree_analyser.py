@@ -7,7 +7,7 @@ import numpy as np
 import xarray as xr
 import logging
 
-logger = logging.getLogger("eopf.dask_utils.dask_analyser")
+logger = logging.getLogger("eopf.dask_utils.datatree_analyser")
 AnalysisAnomalyCategories = Literal["TooSmallChunks", "TooBigChunks", "TooSmallArray", "TooMuchNode"]
 
 
@@ -36,10 +36,13 @@ class AnalysisRule(ABC):
     rule_type: str
 
     @abstractmethod
-    def analyze(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]: ...
+    def analyse(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+        """Analyze a DataArray or DataTree and return detected anomalies."""
+        ...
 
     def optimize(self, datatree: xr.DataArray | DataTree) -> xr.DataArray | DataTree:
-        return datatree  # par défaut : no-op
+        """Return an optimized version of the input object."""
+        return datatree  # default : no-op
 
 
 class TooSmallChunksRule(AnalysisRule):
@@ -47,9 +50,11 @@ class TooSmallChunksRule(AnalysisRule):
     rule_type = "dataset"
 
     def __init__(self, min_mb: float = 10.0):
+        """Initialize the rule with a minimum chunk size threshold in MB."""
         self.min_mb = min_mb
 
-    def analyze(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+    def analyse(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+        """Detect chunks smaller than the configured minimum size."""
         if not isinstance(datatree, xr.DataArray) or not datatree.chunks:
             return []
 
@@ -73,6 +78,7 @@ class TooSmallChunksRule(AnalysisRule):
         return anomalies
 
     def optimize(self, datatree: xr.DataArray | DataTree) -> xr.DataArray | DataTree:
+        """Rechunk a DataArray using Dask auto-chunking."""
         if not isinstance(datatree, xr.DataArray):
             return datatree
         return datatree.chunk("auto")
@@ -83,9 +89,11 @@ class TooBigChunksRule(AnalysisRule):
     rule_type = "dataset"
 
     def __init__(self, max_mb: float = 1000.0):
+        """Initialize the rule with a maximum chunk size threshold in MB."""
         self.max_mb = max_mb
 
-    def analyze(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+    def analyse(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+        """Detect chunks larger than the configured maximum size."""
         if not isinstance(datatree, xr.DataArray) or not datatree.chunks:
             return []
 
@@ -114,9 +122,11 @@ class TooSmallArrayRule(AnalysisRule):
     rule_type = "dataset"
 
     def __init__(self, min_mb: float = 1.0):
+        """Initialize the rule with a minimum array size threshold in MB."""
         self.min_mb = min_mb
 
-    def analyze(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+    def analyse(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+        """Detect DataArrays that are too small for Dask."""
         if not isinstance(datatree, xr.DataArray):
             return []
 
@@ -140,9 +150,11 @@ class TooMuchNodeRule(AnalysisRule):
     rule_type = "datatree"
 
     def __init__(self, max_node: int = 1):
+        """Initialize the rule with a maximum node count."""
         self.max_node = max_node
 
-    def analyze(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+    def analyse(self, datatree: xr.DataArray | DataTree, node_path: str | None) -> list[AnomalyDescriptor]:
+        """Detect DataTrees whose node count exceeds the configured limit."""
         if not isinstance(datatree, DataTree):
             return []
 
@@ -163,13 +175,15 @@ class TooMuchNodeRule(AnalysisRule):
 
 class DaskAnalyzerData:
     def __init__(self, rules: list[AnalysisRule]):
+        """Create an analyzer with the provided rules."""
         self.rules = rules
 
-    def analyze(self, dt: DataTree) -> list[AnomalyDescriptor]:
+    def analyse(self, dt: DataTree) -> list[AnomalyDescriptor]:
+        """Run all applicable rules on a DataTree and its dataset variables."""
         anomalies: list[AnomalyDescriptor] = []
         for rule in self.rules:
             if rule.rule_type == "datatree":
-                anomalies.extend(rule.analyze(dt, None))
+                anomalies.extend(rule.analyse(dt, None))
 
         for node in dt.subtree:
             if node.ds is None:
@@ -179,9 +193,19 @@ class DaskAnalyzerData:
             for data_array in node.ds.data_vars.values():
                 for rule in self.rules:
                     if rule.rule_type == "dataset":
-                        anomalies.extend(rule.analyze(data_array, node_path))
+                        anomalies.extend(rule.analyse(data_array, node_path))
 
         return anomalies
+
+
+@dataclass
+class NormalizedParameters:
+    """Normalized analysis thresholds used internally by the analyzer."""
+
+    min_chunk_size: float
+    max_chunk_size: float
+    min_array_size: float
+    max_node: int
 
 
 def _normalize_analysis_parameters(
@@ -189,12 +213,13 @@ def _normalize_analysis_parameters(
     min_chunk_size: float | None,
     min_array_size: float | None,
     max_node: int | None,
-) -> tuple[float, float, float, int]:
-    return (
-        float(min_chunk_size) if min_chunk_size is not None else 0.0,
-        float(max_chunk_size) if max_chunk_size is not None else float("inf"),
-        float(min_array_size) if min_array_size is not None else 0.0,
-        int(max_node) if max_node is not None else 0,
+) -> NormalizedParameters:
+    """Normalize optional analysis parameters into concrete values."""
+    return NormalizedParameters(
+        min_chunk_size=float(min_chunk_size) if min_chunk_size is not None else 0.0,
+        max_chunk_size=float(max_chunk_size) if max_chunk_size is not None else float("inf"),
+        min_array_size=float(min_array_size) if min_array_size is not None else 0.0,
+        max_node=int(max_node) if max_node is not None else 0,
     )
 
 
@@ -205,6 +230,7 @@ def _build_analysis_rules(
     min_array_size: float,
     max_node: int,
 ) -> list[AnalysisRule]:
+    """Build the list of analysis rules from the selected mode and thresholds."""
     rules: list[AnalysisRule] = []
     if mode & AnalysisMode.TooSmallChunks:
         rules.append(TooSmallChunksRule(min_mb=min_chunk_size))
@@ -226,7 +252,7 @@ def run_analysis(
     max_node: int | None = None,
 ) -> list[AnomalyDescriptor]:
     """
-    run analysis according to the selected mode
+    run analysis according to the selected mode and thresholds, and return the list of detected anomalies.
 
     Parameters
     ----------
@@ -244,7 +270,7 @@ def run_analysis(
         Override max number of nodes
     """
 
-    min_chunk_size, max_chunk_size, min_array_size, max_node = _normalize_analysis_parameters(
+    params = _normalize_analysis_parameters(
         max_chunk_size=max_chunk_size,
         min_chunk_size=min_chunk_size,
         min_array_size=min_array_size,
@@ -253,14 +279,14 @@ def run_analysis(
 
     rules = _build_analysis_rules(
         mode=mode,
-        min_chunk_size=min_chunk_size,
-        max_chunk_size=max_chunk_size,
-        min_array_size=min_array_size,
-        max_node=max_node,
+        min_chunk_size=params.min_chunk_size,
+        max_chunk_size=params.max_chunk_size,
+        min_array_size=params.min_array_size,
+        max_node=params.max_node,
     )
 
     if not rules:
         raise ValueError(f"No analysis rules selected for mode: {mode}")
 
     logger.info(f"Running analysis with rules: {[r.category for r in rules]}")
-    return DaskAnalyzerData(rules).analyze(dt)
+    return DaskAnalyzerData(rules).analyse(dt)

@@ -12,7 +12,7 @@ Dask in EOPF CPM Guide
    How to setup dask within eopf cpm ? <dask_setup>
    Dask Overview <dask_overview>
    Dask Context Setup <dask_context_setup>
-   Dask Analyser <dask_analyser>
+   Datatree Analyser <datatree_analyser>
    Dask Usage from Python <dask_python_usage>
    Dask Context Migration <dask_context_migration>
    Profiling with Dask <dask_profiling>

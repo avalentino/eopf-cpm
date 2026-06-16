@@ -28,7 +28,7 @@ da = pytest.importorskip("dask.array")
 pytest.importorskip("distributed")
 
 from eopf import EOConfiguration
-from eopf.dask_utils.dask_analyser import (
+from eopf.dask_utils.datatree_analyser import (
     AnomalyDescriptor,
     DaskAnalyzerData,
     TooBigChunksRule,
@@ -108,17 +108,18 @@ def test_analyze_datatree(local_dask_config, make_test_dataset):
     dt["analysis"] = DataTree(
         dataset=make_test_dataset("analysis", chunks=(5, 50 * 10980, 50 * 10980), dtype="float32"),
     )
-    min_array_size, min_chunk_size, max_chunk_size, max_node = estimate_limit_from_dask_conf()
+    conf = EOConfiguration()
+    dask_parameters = estimate_limit_from_dask_conf(conf)
 
     rules = [
-        TooMuchNodeRule(max_node=max_node),
-        TooSmallChunksRule(min_mb=min_chunk_size),
-        TooBigChunksRule(max_mb=max_chunk_size),
-        TooSmallArrayRule(min_mb=min_array_size),
+        TooMuchNodeRule(max_node=dask_parameters.max_node),
+        TooSmallChunksRule(min_mb=dask_parameters.min_chunk_size),
+        TooBigChunksRule(max_mb=dask_parameters.max_chunk_size),
+        TooSmallArrayRule(min_mb=dask_parameters.min_array_size),
     ]
 
     engine = DaskAnalyzerData(rules)
-    detected_anomalies = engine.analyze(dt)
+    detected_anomalies = engine.analyse(dt)
     expected_anomalies = [
         AnomalyDescriptor(
             level="warning",

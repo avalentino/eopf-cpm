@@ -1,12 +1,12 @@
-.. _dask_analyser:
+.. _datatree_analyser:
 
-Dask Analyser
+Datatree Analyser
 =============
 
 Overview
 --------
 
-The ``dask_analyser`` module is a utility designed to evaluate
+The ``datatree_analyser`` module is a utility designed to evaluate
 Dask cluster configuration and chunking strategy for ``xarray.DataTree`` data.
 
 It estimates:
@@ -59,7 +59,7 @@ Usage
 .. code-block:: python
 
     from eopf.dask_utils.dask_helpers import estimate_limit_from_dask_conf
-    from eopf.dask_utils.dask_analyser import (
+    from eopf.dask_utils.datatree_analyser import (
         DaskAnalyzerData,
         TooMuchNodeRule,
         TooSmallChunksRule,
@@ -81,7 +81,7 @@ Usage
         }
     )
     init_from_eo_configuration()
-    min_array_size, min_chunk_size, max_chunk_size, max_node = estimate_limit_from_dask_conf()
+    min_array_size, min_chunk_size, max_chunk_size, max_node = estimate_limit_from_dask_conf(conf)
 
     rules = [
         TooMuchNodeRule(max_node=max_node),
@@ -91,7 +91,7 @@ Usage
     ]
 
     engine = DaskAnalyzerData(rules)
-    anomalies = engine.analyze(dt)
+    anomalies = engine.analyse(dt)
 
 Output
 ------
@@ -107,9 +107,9 @@ It also produces a list of anomaly descriptors for each dataset node.
 Example log output
 ^^^^^^^^^^^^^^^^^^
 
-- ``INFO:eopf.dask_utils.dask_analyser:AnomalyDescriptor(level='warning', rule='too_much_node', node_path=None, variable='root', message='The node number is too big for Dask', details={'current_node_size': 4, 'target_node_size': 3})``
-- ``INFO:eopf.dask_utils.dask_analyser:AnomalyDescriptor(level='warning', rule='too_small_chunks', node_path='/raw', variable='data2', message='Chunks are too small < 50 Mb (too many tasks)', details={'size_mb': 0.75})``
-- ``INFO:eopf.dask_utils.dask_analyser:AnomalyDescriptor(level='warning', rule='too_big_chunks', node_path='/analysis', variable='data1', message='Chunks are too big > 491.52 Mb (out of memory risk)', details={'size_mb': 2299.51})``
+- ``INFO:eopf.dask_utils.datatree_analyser:AnomalyDescriptor(level='warning', rule='too_much_node', node_path=None, variable='root', message='The node number is too big for Dask', details={'current_node_size': 4, 'target_node_size': 3})``
+- ``INFO:eopf.dask_utils.datatree_analyser:AnomalyDescriptor(level='warning', rule='too_small_chunks', node_path='/raw', variable='data2', message='Chunks are too small < 50 Mb (too many tasks)', details={'size_mb': 0.75})``
+- ``INFO:eopf.dask_utils.datatree_analyser:AnomalyDescriptor(level='warning', rule='too_big_chunks', node_path='/analysis', variable='data1', message='Chunks are too big > 491.52 Mb (out of memory risk)', details={'size_mb': 2299.51})``
 
 Notes
 -----

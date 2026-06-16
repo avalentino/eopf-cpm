@@ -26,7 +26,7 @@ from xarray import DataTree
 
 from eopf import __version__, open_datatree
 from eopf.common.functions_utils import parse_flag_expr
-from eopf.dask_utils.dask_analyser import AnalysisMode, run_analysis
+from eopf.dask_utils.datatree_analyser import AnalysisMode, run_analysis
 
 
 def _validate_mode_compatibility(

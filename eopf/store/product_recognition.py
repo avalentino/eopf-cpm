@@ -38,40 +38,6 @@ class EOProductRecognition(ABC):
         """
 
 
-def get_mode_and_ipf_version(product_path: AnyPath) -> Tuple[Any, Any]:
-    manifest_path = product_path / "manifest.safe"
-    if manifest_path.exists():
-
-        with manifest_path.open() as xml_fobj:
-            xml_str = xml_fobj.read()
-        tree = etree.fromstring(xml_str)
-
-        mode_tag = tree.find(
-            "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
-            "xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/"
-            "s1sarl2:mode",
-            tree.nsmap,
-        )
-        if mode_tag is not None:
-            mode = mode_tag.text
-        else:
-            raise ValueError(f"No s1sarl2:mode found in {manifest_path}")
-
-        ipf_version_tag = tree.find(
-            "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
-            "xmlData/safe:processing/safe:facility/safe:software",
-            tree.nsmap,
-        )
-        if ipf_version_tag is not None:
-            ipf_version = ipf_version_tag.attrib["version"]
-        else:
-            raise ValueError(f"No safe:software found in {manifest_path}")
-
-        return mode, ipf_version
-
-    raise KeyError(f"Can not recognise product {product_path}")
-
-
 class EOS01IPFProductRecognition(EOProductRecognition):
     """
     Generic super class to recognize different S01S IPF versions
@@ -84,15 +50,48 @@ class EOS01IPFProductRecognition(EOProductRecognition):
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version
 
+    def get_mode_and_ipf_version(self, product_path: AnyPath) -> Tuple[Any, Any]:
+        manifest_path = product_path / "manifest.safe"
+        if manifest_path.exists():
+
+            with manifest_path.open() as xml_fobj:
+                xml_str = xml_fobj.read()
+            tree = etree.fromstring(xml_str)
+
+            mode_tag = tree.find(
+                "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
+                "xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/"
+                "s1sarl2:mode",
+                tree.nsmap,
+            )
+            if mode_tag is not None:
+                mode = mode_tag.text
+            else:
+                raise ValueError(f"No s1sarl2:mode found in {manifest_path}")
+
+            ipf_version_tag = tree.find(
+                "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
+                "xmlData/safe:processing/safe:facility/safe:software",
+                tree.nsmap,
+            )
+            if ipf_version_tag is not None:
+                ipf_version = ipf_version_tag.attrib["version"]
+            else:
+                raise ValueError(f"No safe:software found in {manifest_path}")
+
+            return mode, ipf_version
+
+        raise KeyError(f"Can not recognise product {product_path}")
+
     def check_mode(self, mode: str) -> bool:
         return mode == self.mode
 
     def check_ipf_version(self, ipf_version: str) -> bool:
         return self.min_valid_version <= float(ipf_version) < self.max_valid_version
 
-    def guess_can_read(self, product_path: AnyPath) -> bool:
+    def guess_compatible(self, product_path: AnyPath) -> bool:
         # the recognition is done based on the IPF processing version in manifest.safe
-        mode, ipf_version = get_mode_and_ipf_version(product_path)
+        mode, ipf_version = self.get_mode_and_ipf_version(product_path)
 
         return self.check_mode(mode) and self.check_ipf_version(ipf_version)
 

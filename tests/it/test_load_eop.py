@@ -199,9 +199,6 @@ def test_SAFE_load_to_eop_to_zarr(
     # Test product loading
     eoProduct = open_datatree(test_product, mask_and_scale=False, engine="safe")
 
-    # if not eoProduct.cpm.is_valid(validation_mode=ValidationMode.MODEL)[0]:
-    #     raise InvalidProductError("Product isn't valid compared to its model.")
-
     # Save the resulted EOProduct into ZARR storage format
     start_time = time.time()
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)

@@ -50,7 +50,7 @@ def get_mode_and_ipf_version(product_path: AnyPath) -> Tuple[Any, Any]:
             "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
             "xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/"
             "s1sarl2:mode",
-            tree.nsmap,  # type: ignore
+            tree.nsmap,
         )
         if mode_tag is not None:
             mode = mode_tag.text
@@ -60,7 +60,7 @@ def get_mode_and_ipf_version(product_path: AnyPath) -> Tuple[Any, Any]:
         ipf_version_tag = tree.find(
             "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
             "xmlData/safe:processing/safe:facility/safe:software",
-            tree.nsmap,  # type: ignore
+            tree.nsmap,
         )
         if ipf_version_tag is not None:
             ipf_version = ipf_version_tag.attrib["version"]
@@ -77,7 +77,9 @@ class EOS01IPFProductRecognition(EOProductRecognition):
     Generic super class to recognize different S01S IPF versions
     """
 
-    def __init__(self, mode: str, min_valid_version: float, max_valid_version: float) -> None:
+    def __init__(
+        self, mode: str, min_valid_version: float, max_valid_version: float
+    ) -> None:
         self.mode = mode
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version
@@ -111,7 +113,6 @@ class EOS01IPF4ProductRecognition(EOS01IPFProductRecognition):
 
     def __init__(self, mode: str) -> None:
         super().__init__(mode, 4.00, 4.999)
-
 
 
 class EOPFAbstractProductRecognitionFactory(ABC):
@@ -153,7 +154,9 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
         *args: Any,
         **kwargs: Any,
     ) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
-        def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
+        def inner_register(
+            wrapped: Type[EOProductRecognition],
+        ) -> Type[EOProductRecognition]:
             for mapping in args:
                 cls.function_uids[mapping] = wrapped
             return wrapped

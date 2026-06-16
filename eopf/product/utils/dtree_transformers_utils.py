@@ -30,6 +30,7 @@ import numpy as np
 from lxml import etree
 from xarray import DataArray, Dataset
 from xarray.core.types import ErrorOptionsWithWarn
+import dask.dataframe as ddf
 
 from eopf.common.constants import (
     ADD_OFFSET,
@@ -218,7 +219,7 @@ def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Uni
 
     # Flatten all dates and convert to dask dataframe
     x = input_data.ravel().reshape(-1, 26)
-    df = x.to_dask_dataframe()
+    df = ddf.from_array(x.astype(str))
 
     # Each row consists of 26 columns each with one character of the date => join these characters
     df = df.astype(str).map_partitions(lambda pdf: pdf.apply("".join, axis=1), meta=(None, str))

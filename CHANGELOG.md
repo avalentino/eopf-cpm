@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.8.0 - Due date: 09/04/2026
+## Release 3.0.0rc4 - Due date: 17/06/2026
 
 ### Description
 
@@ -19,9 +19,69 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 1052 | closed | correct units in S03SLSFRP |
+| 1100 | closed | CRISTAL : timeliness_category: New Tag FTD |
+| 1053 | closed | Modify and simplify mappings for CPM V3.0 |
+| 1025 | opened | Implement an xarray datatree analyzer/optimizer |
+| 1018 | opened | S03ALTL1R mapping corrections |
+| 880 | opened | Check and correct the products using the Pydantic models |
+| 1106 | closed | Set exit code for non exception cases |
+| 1103 | closed | Second step of a pipeline called without inputs from the first step |
+| 1098 | closed | EORunner : Retrieve the output products after running a processor. |
+| 1089 | closed | Invalid S3 paths generated when using regex input products (3.0.0rc2) |
+| 1086 | closed | Reduce strictness on optional attributes, and semantic versioning |
+| 1085 | closed | Add payload validator as client APi |
+| 1084 | closed | Still some STAC hardcoded elements |
+| 1083 | closed | Make EOLogging more standard |
+| 1082 | closed | EOPF-CPM V3 fails to read Sentinel-1 GRD range noise annotation. |
+| 1080 | closed | Regexes in triggering are not handled as regex but as glob |
+| 1065 | closed | Archive CPM build project |
+| 1064 | closed | Clean old branches |
+| 1022 | closed | Write local then push to S3 in triggering |
+| 982 | closed | Separate secrets from EOConfiguration |
+| 940 | closed | How to provide Basic Auth credentials through trigerring? |
+| 919 | closed | Checklist for DPR processor Integration |
+| 821 | closed | Refactor triggering |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 2.8.1 - Due date: Unknown
+
+### Description
+
+
+2.8.0 Corrections and Sentinel 1/2 L0 corrections
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 1091 | closed | mapping for SR_1_CAL and MW_1_CAL products |
+| 1088 | closed | OLCI L1 EO and L2 mappings: inconsistencies and issues |
+| 1072 | closed | Update STAC extensions |
+| 1066 | closed | Help for S1 & S3-Alt Task-tables |
+| 1050 | closed | Improve product search in integration tests |
+| 1038 | closed | Add the task table ICD to the documentation |
+| 894 | closed | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
+| 815 | closed | Additional guidance required for accessing test data |
+
+
+
+## Milestone 2.8.0 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
 | 1056 | closed | rename S03ALTL1A and S03ALTL1R products |
 | 1054 | closed | Update pydantic models |
+| 1052 | closed | correct units in S03SLSFRP |
 | 1044 | closed | Missleading representation of SCL array as float64 in Sentinel-2 Level-2A products |
 | 1036 | closed | Issue with S03 SYN mappings |
 | 1021 | closed | Product types discrepancies between CPM and L0 |
@@ -38,67 +98,10 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-# Future/unreleased milestones
-
-## Milestone 3.0.0rc3 - Due date: 2026-04-10
+## Milestone 3.0.0rc2 - Due date: Unknown
 
 ### Description
 
-CPM 3.0.0rc3 continues the V3 migration by consolidating the DataTree-based
-product model, improving triggering flexibility, and preparing the product
-interface for versioned mappings and pluggable implementations.
-
-#### Features
-
-- Implement product versioning and mapping versioning (#981)
-- Make the Product Interface interchangeable (#1063)
-- Support multiple Dask schedulers in triggering: multithreaded,
-  multiprocessing, synchronous, and distributed (#1029)
-- Improve error reporting for missing mandatory inputs or ADFs (#1028)
-- Move Dask/Distributed out of the main target to make it optional (#1027)
-- Add option to forward worker logs from Dask (#1012)
-- Add Dask MemorySampler and resource profiler in triggering (#989)
-- Refactor CLI commands based on click (#867)
-- Add experimental support for obstore as an alternative to s3fs (#828)
-- Introduce NetCDF EOProduct format definition (#471)
-- Refactor NetCDF accessor implementation (#252)
-
-#### Fixes
-
-- Fix CPM V3 issue where output writer engine was ignored (#1081)
-- Raise exception when environment variables in payload are not resolved (#1057)
-- Fix typing issue in payload `dask_context` section, where `dict` did not
-  match the expected union type (#1045)
-- Fix incompatibility with EOPF STAC metadata constraints (#1040)
-- Improve error clarity when configuration parameters are missing in triggering
-  (#1034)
-- Fix inability to open Sentinel-1 GRD products using `EODataTreeSafeStore`
-  (#1030)
-
-#### Improvements
-
-- Improve handling and validation of triggering inputs and configuration
-- Enhance modularity by decoupling product model and processing logic
-- Improve logging and observability of distributed executions
-- General refactoring of NetCDF and product handling components
-
-#### Documentation
-
-- Update images and documentation for CPM V3 (#1048)
-- Improve documentation for NetCDF EOProduct format (#471)
-
-#### Dependencies and compatibility
-
-- Replace `lxml-stubs` with `types-lxml` (#1077)
-- Address compatibility issues with NumPy 2.4.0 and HDF kerchunk (#966)
-- Address compatibility issues with NetCDF >= 1.7.3 (#962)
-
-#### Breaking / notable changes
-
-- Dask is no longer part of the core dependency and must be installed
-  explicitly for distributed features
-- Product interface is now pluggable, impacting integration points
-- Changes in NetCDF handling and EOProduct structure may require adaptation
 
 
 ### Issues
@@ -106,11 +109,275 @@ interface for versioned mappings and pluggable implementations.
 
 | id | state | title |
 |-----|-----|-----|
-| 1081 | closed | Fix CPM V3 issue where output writer engine was ignored |
-| 1077 | closed | Replace lxml-stubs with types-lxml |
+| 1031 | closed | Remove AnyPath by default |
+| 994 | closed | Add per array compression setting |
+| 973 | closed | Deactivate delayed computing in Zarr if target folder is not worker reachable |
+| 942 | closed | Refactor stores |
+| 614 | closed | Zarr V3 switch |
+
+
+
+## Milestone 2.5.7 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 724 | closed | define mandatory STAC metadata |
+| 721 | closed | Triggering : handle exit codes + error handling strategy |
+| 720 | closed | Add license header in all files |
+| 709 | closed | Error of missing RFI annotation data  in S-1 IW GRDH scene |
+| 702 | closed | Move back merging tools to CPM |
+| 700 | closed | Misconceptions Regarding Cloud Optimized GeoTIFF (COG) |
+| 688 | closed | Insert verifications with official STAC schemas in EOQC |
+| 674 | closed | Investigate why flit doesn't find the version from git |
+
+
+
+## Milestone 2.5.2 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 624 | closed | STAC definition in metadata (stac_discovery) |
+| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
+| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 618 | closed | Missing dependencies : BS4 + IPython ... |
+| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
+| 616 | closed | Add Version of CPM in the pyproject file ? |
+| 612 | closed | converting to zarr format bug |
+| 611 | closed | How to decode read data to datetime? |
+| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
+| 604 | closed | Container structure distorted when stored in zarr |
+| 523 | closed | Triggering for EOQC |
+
+
+
+## Milestone 2.5.1 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 599 | closed | Add legacy mappings in version 2.5.1 |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
+| 596 | closed | overrides package missing in pyproject |
+| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+
+
+
+## Milestone 2.5.0 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
+| 575 | closed | Sentinel-1 L12 Mapping |
+
+
+
+## Milestone 2.4.1 - Due date: Unknown
+
+### Description
+
+
+Corrective updates to 2.4.1
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
+| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
+
+
+
+## Milestone 2.3.2 - Due date: Unknown
+
+### Description
+
+
+Corrective updates to 2.3.1  and DataTree implementation
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 548 | closed | Some metadata are not extracted correctly |
+| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
+| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
+| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
+| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
+| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
+| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
+| 504 | closed | Support: assign coordinates on group dimensions |
+| 387 | closed | Bad exception raised when missing coordinates group in mapping |
+
+
+
+## Milestone 2.3.1 - Due date: Unknown
+
+### Description
+
+
+Fix 2.3.0 issues
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
+| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
+
+
+
+## Milestone 2.0.2 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 455 | closed | test.zarr file inside output.zarr directory |
+
+
+
+## Milestone 1.5.3 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
+| 404 | closed | CI gitlab : deps-sec failed |
+
+
+
+# Past releases
+
+## Release 2.8.1 - Release date: 03/06/2026
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 1091 | closed | mapping for SR_1_CAL and MW_1_CAL products |
+| 1088 | closed | OLCI L1 EO and L2 mappings: inconsistencies and issues |
+| 1072 | closed | Update STAC extensions |
+| 1066 | closed | Help for S1 & S3-Alt Task-tables |
+| 1050 | closed | Improve product search in integration tests |
+| 1038 | closed | Add the task table ICD to the documentation |
+| 894 | closed | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
+| 815 | closed | Additional guidance required for accessing test data |
+
+
+
+## Release 3.0.0rc3 - Release date: 03/05/2026
+
+### Description
+
+
+
+# CPM V3 rc3 – Changelog
+
+## Features
+
+* Implement product versioning and mapping versioning (#981)
+* Make the Product Interface interchangeable (#1063)
+* Support multiple Dask schedulers in triggering (multithreaded, multiprocessing, synchronous — not only distributed) (#1029)
+* Improve error reporting for missing mandatory inputs or ADFs (#1028)
+* Move Dask/Distributed out of the main target to make it optional (#1027)
+* Add option to forward worker logs from Dask (#1012)
+* Add Dask MemorySampler and resource profiler in triggering (#989)
+* Refactor CLI commands based on click (#867)
+* Add experimental support for obstore as an alternative to s3fs (#828)
+* Introduce NetCDF EOProduct format definition (#471)
+* Refactor netcdf accessor implementation (#252)
+
+## Fixes
+
+* Fix CPM V3 issue where output writer engine was ignored (#1081)
+* Raise exception when environment variables in payload are not resolved (#1057)
+* Fix typing issue in payload dask_context section (dict not matching union type) (#1045)
+* Fix incompatibility with EOPF STAC metadata constraints (#1040)
+* Improve error clarity when configuration parameters are missing in triggering (#1034)
+* Fix inability to open Sentinel-1 GRD products using EODataTreeSafeStore (#1030)
+
+## Improvements
+
+* Improve handling and validation of triggering inputs and configuration
+* Enhance modularity by decoupling product model and processing logic
+* Improve logging and observability of distributed executions
+* General refactoring of NetCDF and product handling components
+
+## Documentation
+
+* Update images and documentation for CPM V3 (#1048)
+* Improve documentation for NetCDF EOProduct format (#471)
+
+## Dependencies & Compatibility
+
+* Replace lxml-stubs with types-lxml (#1077)
+* Address compatibility issues with:
+
+  * NumPy 2.4.0 and HDF kerchunk (#966)
+  * NetCDF ≥ 1.7.3 (#962)
+
+## Breaking / Notable Changes
+
+* Dask is no longer part of the core dependency and must be installed explicitly for distributed features
+* Product interface is now pluggable, impacting integration points
+* Changes in NetCDF handling and EOProduct structure may require adaptation
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 1081 | closed | CPM V3: output writer engine is ignored |
+| 1077 | closed | Consider replacing lxml-stubs by types-lxml |
 | 1063 | closed | Make the Product Interface interchangeable |
-| 1057 | closed | Raise exception when environment variables in payload are not resolved |
-| 1048 | closed | Update images and documentation for CPM V3 |
+| 1057 | closed | Raise exception if not resolved env var in payload |
+| 1055 | closed | filename should be file in possible input types |
+| 1048 | closed | Update images in doc for CPM V3 |
 | 1045 | closed | Payload dask_context section fails: "can not match type "dict" to any type of "dask_context" union" |
 | 1040 | closed | EOPF does not allow asset STAC metadata |
 | 1034 | closed | Missing configuration parameters in triggering is not obvious |
@@ -118,41 +385,55 @@ interface for versioned mappings and pluggable implementations.
 | 1029 | closed | Make possible to use dask multithread/process/synchronous scheduler and not distributed in triggering |
 | 1028 | closed | Error not obvious when missing a mandatory input or adf |
 | 1027 | closed | move Distributed/Dask out of the main target |
-| 1012 | closed | Add option to forward worker logs from Dask |
-| 989 | closed | Add Dask MemorySampler and resource profiler in triggering |
-| 981 | closed | Implement product versioning and mapping versioning |
+| 1012 | closed | Add option to forward worker logs |
+| 989 | closed | Add Dask MemorySampler/Ressources profiler in triggering |
+| 981 | closed | Implement product versionning, mapping versionning and so on |
 | 966 | closed | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
 | 962 | closed | NetCDF 1.7.3 and beyond compatiblity issue |
 | 867 | closed | Refactor click command |
 | 828 | closed | Test obstore instead of s3fs |
-| 471 | closed | Introduce NetCDF EOProduct format definition and improve documentation |
+| 471 | closed | NETCDF EOProduct format definition |
 | 252 | closed | Refactor netcdfaccessor |
 
 
 
-## Milestone 2.8.1 - Due date: Unknown
+## Release 2.8.0 - Release date: 09/04/2026
 
 ### Description
 
 
-2.8.0 Corrections and Sentinel 1/2 L0 corrections
+
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 1041 | opened | S1 SAFE to Zarr Conversion Error: "ValueError: At least one manifest must be provided" |
-| 1038 | opened | Add the task table ICD to the documentation |
-| 1035 | opened | Issue with S02 RAW mappings |
-| 980 | opened | L0 very long conversion time |
-| 919 | opened | Checklist for DPR processor Integration |
-| 894 | opened | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
-| 880 | opened | Check and correct the products using the Pydantic models |
-| 851 | opened | Fields not found in the provided new .zarr L0 format |
-| 815 | opened | Additional guidance required for accessing test data |
+| 1056 | closed | rename S03ALTL1A and S03ALTL1R products |
+| 1054 | closed | Update pydantic models |
+| 1052 | closed | correct units in S03SLSFRP |
+| 1044 | closed | Missleading representation of SCL array as float64 in Sentinel-2 Level-2A products |
+| 1036 | closed | Issue with S03 SYN mappings |
+| 1021 | closed | Product types discrepancies between CPM and L0 |
+| 1002 | closed | S03OLCLFR mapping corrections |
+| 993 | closed | S03OLCEFR mapping corrections |
+| 964 | closed | Multiple MR CI conflicting |
+| 948 | closed | Converting an SLSTR SAFE to Zarr |
+| 936 | closed | STAC metadata at product level |
+| 887 | closed | S1 L1 mapping quality, noise group |
+| 861 | closed | Fix raw_data_analysis dictionary |
+| 845 | closed | Re activate integration tests |
+| 816 | closed | Sentinel-1 SLC missing burst geometry polygon |
+| 423 | closed | Replace pytest-lazyfixture in future releases |
 
 
-# Past releases
+
+## Release 3.0.0rc2 : zarr v3 comptable version - Release date: 26/03/2026
+
+### Description
+
+
+Zarr V3 compatible version of CPM V3
+
 
 ## Release 2.6.4 - Release date: 08/01/2026
 

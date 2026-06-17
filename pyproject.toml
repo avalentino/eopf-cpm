@@ -22,6 +22,7 @@ classifiers = [
 ]
 requires-python = ">=3.13.0"
 dependencies = [
+    "starlette >=1.3.0", # deps-sec CVE-2026-54282
     "setuptools >=78.1.1",
     "dotenv",
     "pydantic >=2, <3",
@@ -84,6 +85,7 @@ telemetry = [
     "opentelemetry-sdk >=1",
 ]
 cluster-plugin = [
+    "aiohttp >=3.14.1", # deps-sec CVE-2026-54273
     "dask-gateway >=2024",
     "eopf[visualize]", # needed to have performance report and dashboard on gateway run
     "eopf[parallel]",

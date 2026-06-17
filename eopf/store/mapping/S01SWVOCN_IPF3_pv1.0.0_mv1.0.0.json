@@ -999,7 +999,7 @@
                         "long_name": "land flag : true if presence of more than 10% of land coverage, false otherwise",
                         "flag_values": "[false true]",
                         "flag_meanings": "no_land land",
-                        "dtype": "<b1",
+                        "dtype": "<i1",
                         "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
@@ -1327,7 +1327,7 @@
                         "long_name": "confidence flag for wave direction resolution, false if the wave direction is resolved and true if there is a 180-degree ambiguity in the wave direction",
                         "flag_values": "[false true]",
                         "flag_meanings": "resolved ambiguous",
-                        "dtype": "<b1",
+                        "dtype": "<i1",
                         "dimensions": "azimuth range partition"
                     },
                     "dimensions": [
@@ -2365,7 +2365,7 @@
                         "long_name": "land flag : true if presence of more than 10% of land coverage, false otherwise",
                         "flag_values": "[false true]",
                         "flag_meanings": "no_land land",
-                        "dtype": "<b1",
+                        "dtype": "<i1",
                         "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
@@ -2542,7 +2542,7 @@
                         "long_name": "confidence flag on estimated doppler centroid frequency; true is good confidence and false is bad confidence",
                         "flag_values": "[false true]",
                         "flag_meanings": "bad good",
-                        "dtype": "<b1",
+                        "dtype": "<i1",
                         "coordinates": "latitude longitude",
                         "dimensions": "azimuth range"
                     },

@@ -1300,15 +1300,15 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": false
-                    },
                     "attributes": {
                         "long_name": "confidence flag for wave direction resolution, false if the wave direction is resolved and true if there is a 180-degree ambiguity in the wave direction",
                         "flag_values": "[false true]",
                         "flag_meanings": "resolved ambiguous",
-                        "dtype": "<b1",
-                        "dimensions": "azimuth range partition"
+                        "dtype": "<i1",
+                        "dimensions": "azimuth range partition",
+                        "fill_value": -128,
+                        "valid_min": 0,
+                        "valid_max": 1
                     },
                     "dimensions": [
                         "azimuth",

@@ -150,7 +150,7 @@ def get_product_id_stac_based(
         duration_in_second = 9999
 
     timeline_tag = "X"
-    if properties.timeliness_category in ["NR", "NRT", "NRT-3h"]:
+    if properties.timeliness_category in ["NR", "NRT", "NRT-3h", "FTD-6h"]:
         timeline_tag = "T"
     elif properties.timeliness_category in ["ST", "24H", "STC", "Fast-24h", "AL"]:
         timeline_tag = "_"

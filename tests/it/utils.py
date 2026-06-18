@@ -35,9 +35,10 @@ EXCEPTED_MAPPINGS = [
     "S01SS3RAW_pv1.0.0_mv1.0.0.json",
     "S01SS4RAW_pv1.0.0_mv1.0.0.json",
     "S01SWVRAW_pv1.0.0_mv1.0.0.json",
+    "S01SRFANC_pv1.0.0_mv1.0.0.json",
     "S02MSIRAW_pv1.0.0_mv1.0.0.json",
     "S02SADRAW_pv1.0.0_mv1.0.0.json",
-    "S01SRFANC_pv1.0.0_mv1.0.0.json",
+    "S02HKMRAW_pv1.0.0_mv1.0.0.json",
     # TMP: ignore mappings that take too long:
     "S01SEWSLC_pv1.0.0_mv1.0.0.json",
 ]

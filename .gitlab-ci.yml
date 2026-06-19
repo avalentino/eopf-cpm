@@ -189,7 +189,8 @@ integration-tests-s1:
     - uv sync
     - uv pip install s3cmd
     - >-
-      uv run s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET
+      uv run s3cmd sync --access_key=$S3_COMMON_READONLY_ACCESS_KEY
+      --secret_key=$S3_COMMON_READONLY_SECRET_KEY
       --host "s3.sbg.perf.cloud.ovh.net"
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
@@ -235,7 +236,8 @@ integration-tests-s2:
     - uv sync
     - uv pip install s3cmd
     - >-
-      uv run s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET
+      uv run s3cmd sync --access_key=$S3_COMMON_READONLY_ACCESS_KEY
+      --secret_key=$S3_COMMON_READONLY_SECRET_KEY
       --host "s3.sbg.perf.cloud.ovh.net"
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2
@@ -281,7 +283,8 @@ integration-tests-s3:
     - uv sync
     - uv pip install s3cmd
     - >-
-      uv run s3cmd sync --access_key=$S3_KEY --secret_key=$S3_SECRET
+      uv run s3cmd sync --access_key=$S3_COMMON_READONLY_ACCESS_KEY
+      --secret_key=$S3_COMMON_READONLY_SECRET_KEY
       --host "s3.sbg.perf.cloud.ovh.net"
       --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
       --signature-v2

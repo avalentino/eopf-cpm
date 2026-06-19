@@ -311,10 +311,11 @@ class ToNumber(EOAbstractSingleValueFormatter):
                 min_value = type_info.min  # pylint: disable=no-member
                 max_value = type_info.max  # pylint: disable=no-member
                 # check in case we have overflow
-                if min_value <= potential_number <= max_value and xpath_input == str(
-                    tested_type(xpath_input),
-                ):
-                    return tested_type(xpath_input)
+                with numpy.errstate(over="ignore", invalid="ignore"):
+                    if min_value <= potential_number <= max_value and xpath_input == str(
+                        tested_type(xpath_input),
+                    ):
+                        return tested_type(xpath_input)
                 return None
             type_info = numpy.iinfo(tested_type)
             # get the maximum possible value of the number

@@ -101,6 +101,6 @@ def merge_data(merged_root: ET.Element, source_root: ET.Element) -> None:
         # Find the xmlData in source manifest
         source_bloc_children = source_root.findall(f"{bloc_path}/{children_name}")
 
-        if merged_bloc and source_bloc_children:
+        if merged_bloc is not None and source_bloc_children:
             for source_bloc_child in source_bloc_children:
                 merged_bloc.append(source_bloc_child)

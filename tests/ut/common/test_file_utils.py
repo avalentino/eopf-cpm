@@ -1958,6 +1958,7 @@ def test_original_input_is_not_modified():
     }
 
     original = cfg.copy()
-    format_s3_cloud_config(cfg)
+    with pytest.warns(DeprecationWarning):
+        format_s3_cloud_config(cfg)
 
     assert cfg == original

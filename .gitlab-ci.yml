@@ -219,12 +219,12 @@ integration-tests-s1:
     reports:
       coverage_report:
         coverage_format: cobertura
-        path: $REPORTS/coverage_S03.xml
+        path: $REPORTS/coverage_S01.xml
       junit:
         - $REPORTS/TEST-*.xml
     paths:
       - $REPORTS
-      - .coverage_S03
+      - .coverage_S01
 
 
 integration-tests-s2:
@@ -260,7 +260,7 @@ integration-tests-s2:
       -v tests/it/test_load_eop.py
       -m "integration and S02"
       --error-for-skips
-    - mv .coverage .coverage_s2  # to not overwrite the .coverage produced by unit tests
+    - mv .coverage .coverage_S02  # to not overwrite the .coverage produced by unit tests
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     expire_in: 1h

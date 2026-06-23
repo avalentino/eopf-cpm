@@ -182,8 +182,6 @@ unit-tests-gateway:
 
 integration-tests-s1:
   stage: test
-  only:
-    - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -200,9 +198,6 @@ integration-tests-s1:
   dependencies:
     - unit-tests
   script:
-    #- >-
-    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
-    #  python tests/data_retrieval.py S1
     - >-
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
@@ -225,12 +220,11 @@ integration-tests-s1:
     paths:
       - $REPORTS
       - .coverage_S01
-
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 integration-tests-s2:
   stage: test
-  only:
-    - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -247,9 +241,6 @@ integration-tests-s2:
   dependencies:
     - unit-tests
   script:
-    #- >-
-    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
-    #  python tests/data_retrieval.py S2
     - >-
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
@@ -273,11 +264,11 @@ integration-tests-s2:
     paths:
       - $REPORTS
       - .coverage_S02
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 integration-tests-s3:
   stage: test
-  only:
-   - schedules
   before_script:
     - pip install uv
     - uv sync
@@ -294,9 +285,6 @@ integration-tests-s3:
   dependencies:
     - unit-tests
   script:
-    #- >-
-    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
-    #  python tests/data_retrieval.py S3
     - >-
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
@@ -319,7 +307,8 @@ integration-tests-s3:
     paths:
       - $REPORTS
       - .coverage_S03
-
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
 
 combine-coverages:
   stage: test

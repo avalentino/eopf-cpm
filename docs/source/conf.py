@@ -105,8 +105,8 @@ _generate_pfsd_versioning_table()
 
 
 project = "EOPF Core Python Modules"
-copyright = "2026, ESA"
-author = "CS GROUP"
+copyright = "2026 CS - SOPRA STERIA"
+author = "CS - SOPRA STERIA"
 
 # The full version, including alpha/beta/rc tags
 # The value is patched by the CI pipeline when generating the documentation.

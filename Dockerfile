@@ -33,7 +33,7 @@ LABEL org.opencontainers.image.source="https://gitlab.eopf.copernicus.eu/cpm/eop
 LABEL org.opencontainers.image.url="https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/Dockerfile"
 LABEL org.opencontainers.image.revision="$CI_COMMIT_SHA"
 LABEL org.opencontainers.image.vendor="ESA"
-LABEL org.opencontainers.image.authors="CS Group"
+LABEL org.opencontainers.image.authors="CS - SOPRA STERIA"
 LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"
 
 # Install uv (runtime only needed for install step; you can remove it after if you want)

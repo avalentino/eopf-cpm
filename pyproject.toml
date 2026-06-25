@@ -123,6 +123,7 @@ typing = [
     "types-lxml",
     "eopf[cluster-plugin]",
     "eopf[telemetry]",
+    "scipy-stubs",
 ]
 formatter = [
     "ruff"

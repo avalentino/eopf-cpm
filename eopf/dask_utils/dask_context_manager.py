@@ -230,7 +230,7 @@ class DaskContext:
         if self._auto_gc:
             self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
-        logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
+        self._log_dashboard_status()
         # Wait for the minimum workers to be available:
         if self._wait_workers:
             logger.info(f"Waiting for {self._minimum_workers} workers to be ready")
@@ -256,6 +256,17 @@ class DaskContext:
         if self._memory_sampler is not None:
             self._memory_sampler_contexts = self._start_memory_sampler_contexts()
         return self
+
+    def _log_dashboard_status(self) -> None:
+        """Log the dashboard link only when dashboard dependencies are installed."""
+        if self._client is None:
+            return
+        if find_spec("bokeh") is None:
+            logger.warning(
+                "Dask dashboard requested but 'bokeh' is not installed. Install it with the eopf[visualize] target.",
+            )
+            return
+        logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
 
     def __exit__(self, *args: Any, **kwargs: Any) -> None:
         """

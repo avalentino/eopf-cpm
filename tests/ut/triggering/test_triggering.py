@@ -12,9 +12,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import io
 import json
 import logging
 import os
+import sys
 import traceback
 import types
 import uuid
@@ -46,6 +48,7 @@ from eopf.common import (
     set_execution_exit_code,
 )
 from eopf.logging import PROGRESS_LOG_LEVEL, log_progress, reset_logging
+from eopf.logging.log import DEFAULT_LOG_FORMAT
 from eopf.product.datatree_validation import ValidationMode
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
@@ -58,12 +61,14 @@ from eopf.triggering.parsers import (
     ContextManagersSectionRaw,
     DotEnvSection,
     EOIOSectionRaw,
+    EOOutputRaw,
     SecretSection,
     WorkflowCallbacksSectionRaw,
     WorkflowRaw,
     WorkflowSectionRaw,
     build_context_managers,
     build_io,
+    build_output_product,
     build_workflow_callbacks,
     build_workflow_unit,
     load_section,
@@ -86,7 +91,12 @@ from eopf.triggering.workflow_callbacks import (
 from eopf.triggering.workflow_input import WorkflowInputManager
 from eopf.triggering.workflow_output import WorkflowOutputManager
 from eopf.triggering.workflow_progress import WorkflowProgressLogger
-from eopf.triggering.workflow_types import OutputWriteStatus, WorkflowExecutionReport
+from eopf.triggering.workflow_types import (
+    OutputWriteStatus,
+    WorkflowExecutionReport,
+    WorkflowUnitReport,
+    WrittenProductReport,
+)
 from eopf.triggering.workflow_writer import ProductWriter
 
 WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
@@ -224,8 +234,6 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     write_calls: list[dict[str, Any]] = []
     uploads: list[dict[str, Any]] = []
 
-    from eopf import write_datatree as real_write_datatree
-
     def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
         write_calls.append(
             {
@@ -235,7 +243,8 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
                 "kwargs": kwargs,
             },
         )
-        return real_write_datatree(dtree, filename_or_obj, engine=engine, **kwargs)
+        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+        return None
 
     def fake_upload_staged_product(*, local_product_path, product_path, writer_params):
         assert Path(local_product_path).exists()
@@ -271,8 +280,9 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     assert status.write_is_delayed is False
     assert len(write_calls) == 1
     assert write_calls[0]["filename_or_obj"] != status.product_path
+    assert write_calls[0]["engine"] == "cpm_zarr_subdatatree"
     assert write_calls[0]["kwargs"]["compute"] is True
-    assert write_calls[0]["kwargs"]["write_by_subdatatree"] is True
+    assert "write_by_subdatatree" not in write_calls[0]["kwargs"]
     assert "storage_options" not in write_calls[0]["kwargs"]
     assert uploads == [
         {
@@ -282,6 +292,16 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
         },
     ]
     assert "Wrote staged S3 output s3://bucket/output.zarr locally at " in caplog.text
+
+
+@pytest.mark.unit
+def test_product_writer_logs_experimental_s3_staging_warning(caplog):
+    caplog.set_level(logging.WARNING, logger="eopf.triggering.workflow_writer")
+
+    ProductWriter._warn_experimental_s3_staging("s3://bucket/output.zarr")
+
+    assert "Experimental feature: S3 output staging writes s3://bucket/output.zarr" in caplog.text
+    assert "Behavior and failure recovery may change" in caplog.text
 
 
 @pytest.mark.unit
@@ -783,6 +803,48 @@ def test_basic_logging_is_exclusive_with_logging_configuration(payload):
 
 
 @pytest.mark.unit
+def test_basic_logging_overrides_implicit_handler_from_default_configuration(monkeypatch):
+    original_load_default_file = EOConfiguration.load_default_file
+
+    def load_default_file_with_early_log(self, *args, **kwargs):
+        logging.warning("early log before basic logging setup")
+        return original_load_default_file(self, *args, **kwargs)
+
+    stderr = io.StringIO()
+    monkeypatch.setattr(sys, "stderr", stderr)
+    monkeypatch.setattr(EOConfiguration, "load_default_file", load_default_file_with_early_log)
+
+    EORunner(clean=True).extract_from_payload_and_init_conf_logging(
+        {
+            "general_configuration": {
+                "logging": {"level": "DEBUG"},
+                "triggering__use_basic_logging": True,
+            },
+            "io": {},
+            "workflow": [
+                {
+                    "name": "unit",
+                    "module": "tests.ut.computing.test_dummy",
+                    "processing_unit": "TestDummyProcessor",
+                },
+            ],
+        },
+    )
+
+    root_logger = logging.getLogger()
+    assert root_logger.level == logging.DEBUG
+    assert len(root_logger.handlers) == 1
+    root_handler = root_logger.handlers[0]
+    assert isinstance(root_handler, logging.StreamHandler)
+    assert root_handler.formatter is not None
+    assert root_handler.formatter._fmt == DEFAULT_LOG_FORMAT
+
+    logging.getLogger("third_party_module").info("third party info emitted")
+    root_handler.flush()
+    assert "third party info emitted" in stderr.getvalue()
+
+
+@pytest.mark.unit
 def test_clean_runner_clears_configuration_and_logging():
     EOConfiguration().load_dict({"test__clean_runner_marker": "kept"})
     test_logger = logging.getLogger("eopf.test.clean_runner")
@@ -1242,6 +1304,70 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
 def test_validate_triggering_payload_structure_rejects_missing_io():
     with pytest.raises(Exception, match="io"):
         validate_triggering_payload_structure({"workflow": []})
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_fast_zarr_mode_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: fast_zarr only supports mode",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="output.zarr",
+                engine="fast_zarr",
+                writer_params={"mode": "a"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_generic_writer_mode_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: bad not allowed by store EODataTreeZarrWriter",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="output.zarr",
+                engine="cpm_zarr",
+                writer_params={"mode": "bad"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_fast_zarr_unsupported_kwargs_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: fast_zarr does not support these xarray Zarr keyword "
+        "arguments: append_dim",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="output.zarr",
+                engine="fast_zarr",
+                writer_params={"append_dim": "time"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_subdatatree_s3_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: sub-DataTree writers only support local filesystem",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="s3://bucket/output.zarr",
+                engine="cpm_zarr_subdatatree",
+            ),
+        )
 
 
 @pytest.mark.unit
@@ -1770,6 +1896,63 @@ def test_workflow_execution_report_collects_timings_and_written_products():
     assert report.written_products[0].path == "output.zarr"
     assert report.written_products[0].unit_identifier == "unit"
     assert report.written_products[0].output_name == "out"
+
+
+@pytest.mark.unit
+def test_workflow_execution_report_formats_as_single_json_line():
+    report = WorkflowExecutionReport(
+        workflow_id="run-id",
+        status="completed",
+        dry_run=False,
+        overall_seconds=9.591,
+        input_opening_seconds=3.134,
+        processing_seconds=0.024,
+        output_writing_seconds=5.895,
+        output_flush_seconds=0.264,
+        error_count=0,
+        input_ids=["L1C"],
+        adf_ids=["GIP_CONVERT"],
+        output_ids=["output_pvi"],
+        units=[
+            WorkflowUnitReport(
+                identifier="example_processor_1",
+                processing_seconds=0.024,
+                output_writing_seconds=0.0,
+                output_names=["tci"],
+            ),
+        ],
+        written_products=[
+            WrittenProductReport(
+                product_id="output_pvi",
+                path="outputs/S2MSIPVI_20220306T100031_0000_A122_T626.zarr",
+                unit_identifier="example_processor_1",
+                output_name="tci",
+                engine="cpm_zarr",
+                write_total_seconds=5.895,
+            ),
+        ],
+    )
+
+    formatted = report.format()
+
+    assert "\n" not in formatted
+    parsed = json.loads(formatted)
+    assert parsed["message"] == "Workflow execution report"
+    assert parsed["workflow_id"] == "run-id"
+    assert parsed["overall"] == 9.59
+    assert parsed["processing_units"] == 0.02
+    assert parsed["inputs"] == ["L1C"]
+    assert parsed["declared_outputs"] == ["output_pvi"]
+    assert parsed["units"] == [
+        {
+            "identifier": "example_processor_1",
+            "processing": 0.02,
+            "output_writing": 0.0,
+            "outputs": ["tci"],
+        },
+    ]
+    assert parsed["written_products"][0]["path"] == "outputs/S2MSIPVI_20220306T100031_0000_A122_T626.zarr"
+    assert parsed["written_products"][0]["write"] == 5.89
 
 
 @pytest.mark.unit

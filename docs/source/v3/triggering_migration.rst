@@ -24,10 +24,12 @@ If you look at the example provided in eopf/triggering/example you can see that:
   to a temporary S3 prefix before copying it to the final output prefix. The
   final promotion is S3 copy-based and is not atomic. S3 output staging is
   experimental and its behavior may still change.
-  With a remote Dask scheduler, staged Zarr outputs switch to sub-DataTree
-  writing with experimental ``write_by_subdatatree`` when the estimated product
-  size is greater than 25% of available runner memory. This mode is synchronous
-  and does not support ``compute=False``.
+  With a remote Dask scheduler, staged Zarr outputs switch to the experimental
+  sub-DataTree writer when the estimated product size is greater than 25% of
+  available runner memory. This writer is synchronous and does not support
+  ``compute=False``. It is intended for local filesystem Zarr targets, and
+  direct ``s3://`` targets are rejected. S3 staging uses it only for the local
+  temporary product before uploading the completed Zarr directory.
 - ``dask_context`` is removed from triggering payloads. Use the generic
   ``context_managers`` section and declare
   ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.

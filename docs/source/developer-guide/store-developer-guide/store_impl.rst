@@ -163,8 +163,8 @@ extension; select it explicitly:
 
 With ``compute=False``, metadata is created immediately and the returned value
 is the pending Dask store operation for array chunks, matching xarray-style
-lazy write scheduling. ``compute=False`` is not supported when
-``write_by_subdatatree=True``.
+lazy write scheduling. ``compute=False`` is not supported by the
+``fast_zarr_subdatatree`` writer.
 
 Use ``fast_zarr`` only for full-product Zarr writes where the direct Zarr path
 is acceptable and metadata creation cost dominates the write time.
@@ -174,8 +174,11 @@ The supported API is intentionally restricted:
 * ``mode``: only ``"w"`` and ``"w-"`` are supported.
 * ``compute``: supported. With ``compute=False``, metadata is created
   immediately and array writes are returned as a Dask operation.
-* ``write_by_subdatatree``: experimental. Supported only with ``compute=True``;
-  Dask-backed arrays are flushed after each DataTree node.
+* ``fast_zarr_subdatatree``: experimental. Supported only with
+  ``compute=True``; Dask-backed arrays are flushed after each DataTree node.
+  Treat this writer as local-filesystem-only. Direct ``s3://`` targets are
+  rejected; S3 staging uses it only for the local temporary product before
+  uploading the completed Zarr directory.
 * ``group``, ``consolidated``, ``storage_options``, ``default_codec`` and
   ``zarr_format``: supported.
 * ``use_obstore``: supported for S3-backed Zarr stores.
@@ -192,6 +195,20 @@ consolidates metadata after delayed array writes complete. Zarr v3 does not use
 the same consolidated metadata model, and ``consolidated=True`` is rejected for
 ``zarr_format=3``. Use ``cpm_zarr`` when full xarray write semantics are
 required.
+
+For workflows that produce very large or deeply nested Zarr products, the
+experimental sub-DataTree writers can reduce peak scheduler and runner memory
+pressure by flushing one DataTree node before moving to the next one:
+
+.. code-block:: python
+
+    write_datatree(dtree, "product.zarr", engine="cpm_zarr_subdatatree", compute=True)
+    write_datatree(dtree, "product.zarr", engine="fast_zarr_subdatatree", compute=True)
+
+Use these writers only for local filesystem targets. For S3 outputs, enable
+triggering S3 staging and keep the declared output engine as ``cpm_zarr`` or
+``fast_zarr``; triggering will use the sub-DataTree writer only against the
+local staged product when needed.
 
 
 .. _Zarr: https://zarr.readthedocs.io/en/stable/

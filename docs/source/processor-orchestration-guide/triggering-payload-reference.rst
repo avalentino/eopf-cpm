@@ -366,7 +366,7 @@ general_configuration:
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
     * **"triggering__stage_s3_outputs"** : experimental; write S3 workflow outputs through a local temporary product before upload, default false
     * **"triggering__stage_s3_outputs_min_size"** : minimum product logical size in bytes required before using experimental S3 workflow output staging, default 0
-    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to experimental ``write_by_subdatatree``, default 0.25
+    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to the experimental sub-DataTree writer, default 0.25
     * **"triggering__stage_s3_temporary_prefix"** : experimental; when staged S3 outputs are enabled, upload to a
       temporary S3 prefix before copying to the final prefix, default false
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
@@ -495,14 +495,17 @@ io:
       ``s3://`` are staged through a local temporary product path first, then
       uploaded to S3. Set ``triggering__stage_s3_outputs_min_size`` to avoid
       staging outputs below a logical byte-size threshold; the default is ``0``.
-      S3 output staging is experimental and its behavior may still change.
+      S3 output staging is experimental and its behavior, configuration, and
+      failure recovery may still change.
       With a remote Dask scheduler, CPM materializes the result on the runner
       before local disk I/O. If a Zarr product is estimated not to fit within
       ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner
       memory, the Zarr writer materializes and writes one DataTree node at a
-      time using the experimental ``write_by_subdatatree`` mode. This mode is
-      synchronous and does not support ``compute=False``. The default ratio is
-      ``0.25``. Configure
+      time using the experimental sub-DataTree writer. This writer is
+      intended for local filesystem Zarr targets only, is synchronous, and does
+      not support ``compute=False``. Direct ``s3://`` sub-DataTree writes are
+      rejected; S3 staging uses it only against the local temporary staged
+      product before upload. The default ratio is ``0.25``. Configure
       ``temporary__folder_local`` if the default local temporary directory is
       not appropriate.
       Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the
@@ -512,6 +515,70 @@ io:
       cost of an extra S3-to-S3 copy. The final promotion is still S3
       copy-based and is not atomic: a reader observing the destination prefix
       while the promotion runs may still see a partial product.
+
+      For large or deeply nested Zarr products, prefer S3 staging instead of a
+      direct S3 writer. With a remote Dask scheduler, staging can switch to the
+      experimental sub-DataTree writer so that CPM writes one DataTree node at
+      a time to the local staged product, instead of asking xarray/Dask to
+      schedule the whole product write graph at once.
+
+      Use the staging options as follows:
+
+      * ``triggering__stage_s3_outputs``: enable the feature. When ``true``,
+        final outputs whose path starts with ``s3://`` are written first to a
+        local temporary product, then uploaded to S3.
+      * ``triggering__stage_s3_outputs_min_size``: minimum logical product size
+        required before staging is used. ``0`` means stage every S3 output.
+        Increase it when small products should continue to use the normal
+        direct writer path.
+      * ``triggering__stage_s3_memory_fit_safety_ratio``: memory threshold used
+        for staged Zarr outputs with a remote Dask scheduler. If the estimated
+        product size is greater than this fraction of available runner memory,
+        triggering writes the local staged Zarr product with the experimental
+        sub-DataTree writer to reduce peak memory pressure. The default
+        ``0.25`` means "switch to node-by-node writing when the product is
+        larger than 25% of available runner memory".
+      * ``triggering__stage_s3_temporary_prefix``: publish more safely by
+        uploading to a temporary S3 prefix first, then copying to the final
+        prefix and cleaning the temporary prefix. This avoids exposing the
+        final prefix during the initial upload, but it adds an S3-to-S3 copy
+        and the final promotion is still not atomic.
+
+      Example staged S3 Zarr output::
+
+        general_configuration:
+          triggering__stage_s3_outputs: true
+          triggering__stage_s3_outputs_min_size: 0
+          triggering__stage_s3_memory_fit_safety_ratio: 0.25
+          triggering__stage_s3_temporary_prefix: true
+
+        io:
+          output_products:
+            - id: OUTPUT_L2
+              path: s3://bucket/products/output.zarr
+              type: file
+              engine: cpm_zarr
+              writer_params:
+                mode: "w"
+                compute: true
+
+      To force node-by-node writes for a local Zarr output, select the
+      experimental writer explicitly::
+
+        io:
+          output_products:
+            - id: OUTPUT_L2
+              path: ./output.zarr
+              type: file
+              engine: cpm_zarr_subdatatree
+              writer_params:
+                mode: "w"
+                compute: true
+
+      Do not use ``cpm_zarr_subdatatree`` or ``fast_zarr_subdatatree`` with a
+      direct ``s3://`` path. Triggering validates this configuration and
+      rejects it before running the workflow. Use ``triggering__stage_s3_outputs``
+      for S3 instead.
 
       Example::
 

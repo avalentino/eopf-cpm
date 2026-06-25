@@ -38,7 +38,7 @@ from eopf.store.writer_registry import EOWriterRegistry
 
 EOConfiguration().register_requested_parameter(
     "store__convert__use_multithreading",
-    default_value=True,
+    default_value=False,
     description="Activate Dask LocalCluster if no Dask client detected",
 )
 
@@ -159,7 +159,14 @@ def _setup_dask() -> Union[Any]:
     dask_context_manager: Union[Any] = contextlib.nullcontext()
     if eopf_config.store__convert__use_multithreading:
         LOGGER.debug("MultiThread Convert enabled")
-        require_distributed("Multithreaded convert")
+        try:
+            require_distributed("Multithreaded convert")
+        except ImportError as exc:
+            raise ImportError(
+                "Multithreaded convert requires the Dask distributed package. "
+                "Install the parallel optional dependencies, or run eopf convert without "
+                "--use-multithreading.",
+            ) from exc
         from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
         from eopf.dask_utils.dask_helpers import get_distributed_client
 

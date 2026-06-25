@@ -1904,6 +1904,8 @@ numpy==2.5.0 \
     #   netcdf4
     #   numcodecs
     #   numexpr
+    #   numpy-typing-compat
+    #   optype
     #   pandas
     #   pims
     #   pyogrio
@@ -1914,6 +1916,10 @@ numpy==2.5.0 \
     #   tifffile
     #   xarray
     #   zarr
+numpy-typing-compat==20260602.2.5 \
+    --hash=sha256:1885a678e9a24564839ed5d1711c0031735fb7de7f0b5ed88d550e5d45a8d4f9 \
+    --hash=sha256:21ba7757c8924d359a9ed3ab2163c282a70983ae64498fdba6d1892a6641c8b1
+    # via optype
 numpydoc==1.10.0 \
     --hash=sha256:3149da9874af890bcc2a82ef7aae5484e5aa81cb2778f08e3c307ba6d963721b \
     --hash=sha256:3f7970f6eee30912260a6b31ac72bba2432830cd6722569ec17ee8d3ef5ffa01
@@ -2005,6 +2011,10 @@ opentelemetry-semantic-conventions==0.64b0 \
     --hash=sha256:72f76fb2d1582d9d033dd1fcd84532e961e6ff3d90d24ba6fabc72975a83864c \
     --hash=sha256:ea77e85e354b8f604ddbe5f3d9135216f982fa4d77e5859ac30f6d8a50505aa6
     # via opentelemetry-sdk
+optype==0.18.0 \
+    --hash=sha256:91822ed8516e7a4f225ba53d30f291776c35f31553fb952d7cda98286679c5a6 \
+    --hash=sha256:ea10dee61b15ca299ed0d97025d362585c4dfc5481159bb999a1d0d414bbcb04
+    # via scipy-stubs
 orderly-set==5.5.0 \
     --hash=sha256:46f0b801948e98f427b412fcabb831677194c05c3b699b80de260374baa0b1e7 \
     --hash=sha256:e87185c8e4d8afa64e7f8160ee2c542a475b738bc891dc3f58102e654125e6ce
@@ -2957,6 +2967,10 @@ scipy==1.18.0 \
     # via
     #   dask-image
     #   eopf
+scipy-stubs==1.18.0.0 \
+    --hash=sha256:872ec1066a75feb5c5d8451231e8f7826d08d53fb806c526abd5f97bb1ba29fb \
+    --hash=sha256:a1fc917da66e4d338998839170e218754a669f6455c24243890a1e572bde98f6
+    # via eopf
 send2trash==2.1.0 \
     --hash=sha256:0da2f112e6d6bb22de6aa6daa7e144831a4febf2a87261451c4ad849fe9a873c \
     --hash=sha256:1c72b39f09457db3c05ce1d19158c2cbef4c32b8bedd02c155e49282b7ea7459

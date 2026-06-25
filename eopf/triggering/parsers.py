@@ -472,9 +472,10 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     else:
         writer_cls = get_writer_by_target(raw.path)
 
-    if "mode" in writer_params and writer_params["mode"] not in writer_cls.allowed_mode():
-        mode = writer_params["mode"]
-        raise TriggeringConfigurationError(f"{mode} not allowed by store {writer_cls.__name__}")
+    try:
+        writer_cls().validate_write_options(raw.path, **writer_params)
+    except (NotImplementedError, TypeError, ValueError) as exc:
+        raise TriggeringConfigurationError(f"Invalid writer configuration for output {raw.id}: {exc}") from exc
 
     return EOOutputProductParserResult(
         id=raw.id,

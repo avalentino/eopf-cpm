@@ -35,7 +35,7 @@ from eopf.common.type_utils import module_available, require_dask
 from eopf.common.types import ImmediateJob, Job
 from eopf.computing.types import DataType, is_iterable
 from eopf.dask_utils.dask_helpers import get_distributed_client
-from eopf.exceptions.errors import EOStoreProductAlreadyExistsError, TriggerInvalidWorkflow
+from eopf.exceptions.errors import EONoRegisteredWriterError, EOStoreProductAlreadyExistsError, TriggerInvalidWorkflow
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.writer_dispatcher import get_writer_by_name
@@ -47,6 +47,10 @@ logger = logging.getLogger(__name__)
 S3_PROTOCOL_PREFIX = "s3://"
 DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO = 0.25
 STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG = "triggering__stage_s3_memory_fit_safety_ratio"
+SUBDATATREE_WRITER_BY_ENGINE = {
+    "cpm_zarr": "cpm_zarr_subdatatree",
+    "fast_zarr": "fast_zarr_subdatatree",
+}
 
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_outputs",
@@ -63,7 +67,7 @@ EOConfiguration().register_requested_parameter(
     DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
     description=(
         "Fraction of available runner memory a staged S3 Zarr output may use before switching to "
-        "experimental write_by_subdatatree"
+        "the experimental sub-DataTree writer"
     ),
 )
 EOConfiguration().register_requested_parameter(
@@ -302,6 +306,7 @@ class ProductWriter:
                 writer_params,
                 force_compute=has_remote_client,
             )
+            self._warn_experimental_s3_staging(product_path)
             logger.info("Staging S3 output %s through local path %s", product_path, local_product_path)
             local_write_started_at = time.perf_counter()
             if self._should_write_zarr_by_subdatatree(
@@ -311,8 +316,8 @@ class ProductWriter:
             ):
                 writer_result = self._write_product(
                     eo_data=eo_data,
-                    engine=engine,
-                    writer_params={**local_writer_params, "write_by_subdatatree": True},
+                    engine=self._subdatatree_writer_engine(engine=engine, product_path=product_path),
+                    writer_params=local_writer_params,
                     product_path=local_product_path,
                 )
             elif has_remote_client:
@@ -363,6 +368,15 @@ class ProductWriter:
         if force_compute:
             local_writer_params["compute"] = True
         return local_writer_params
+
+    @staticmethod
+    def _warn_experimental_s3_staging(product_path: str) -> None:
+        """Warn that staged S3 workflow outputs are experimental."""
+        logger.warning(
+            "Experimental feature: S3 output staging writes %s through a local temporary product before upload. "
+            "Behavior and failure recovery may change in a future release.",
+            product_path,
+        )
 
     @staticmethod
     def _upload_staged_product_after_delayed_write(
@@ -518,9 +532,21 @@ class ProductWriter:
 
     @staticmethod
     def _supports_subdatatree_write(*, engine: str | None, product_path: str) -> bool:
-        """Return whether the selected writer supports experimental ``write_by_subdatatree=True``."""
-        writer_cls = ProductWriter._writer_cls(engine=engine, product_path=product_path)
-        return bool(getattr(writer_cls, "SUPPORTS_WRITE_BY_SUBDATATREE", False))
+        """Return whether the selected writer has an experimental sub-DataTree writer."""
+        try:
+            subdatatree_engine = ProductWriter._subdatatree_writer_engine(engine=engine, product_path=product_path)
+            get_writer_by_name(subdatatree_engine)
+        except (KeyError, EONoRegisteredWriterError):
+            return False
+        return True
+
+    @staticmethod
+    def _subdatatree_writer_engine(*, engine: str | None, product_path: str) -> str:
+        """Return the engine name for the paired experimental sub-DataTree writer."""
+        if engine is None:
+            ProductWriter._writer_cls(engine=engine, product_path=product_path)
+            return SUBDATATREE_WRITER_BY_ENGINE["cpm_zarr"]
+        return SUBDATATREE_WRITER_BY_ENGINE[engine]
 
     @staticmethod
     def _writer_cls(*, engine: str | None, product_path: str) -> Any:

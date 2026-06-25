@@ -22,7 +22,7 @@ from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.store.zarr_reader import EODataTreeZarrReader
-from eopf.store.zarr_writer import EODataTreeZarrWriter
+from eopf.store.zarr_writer import EODataTreeSubDataTreeZarrWriter, EODataTreeZarrWriter
 
 
 @pytest.mark.unit
@@ -40,7 +40,7 @@ def test_zarr_write_by_subdatatree_rebases_path_encoding():
         dataset=xr.Dataset({"measurement": ("x", [1, 2, 3])}),
     )
 
-    write_kwargs = EODataTreeZarrWriter()._get_node_dataset_write_kwargs(
+    write_kwargs = EODataTreeSubDataTreeZarrWriter()._get_node_dataset_write_kwargs(
         filename_or_obj="encoded.zarr",
         node=product["measurements"],
         zarr_format=2,
@@ -81,12 +81,13 @@ def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
         ),
     )
     writer = EODataTreeZarrWriter()
+    subdatatree_writer = EODataTreeSubDataTreeZarrWriter()
     reader = EODataTreeZarrReader()
     normal_path = tmp_path / "normal.zarr"
     subdatatree_path = tmp_path / "subdatatree.zarr"
 
     writer.write(product, normal_path, zarr_format=2)
-    writer.write(product, subdatatree_path, zarr_format=2, write_by_subdatatree=True)
+    subdatatree_writer.write(product, subdatatree_path, zarr_format=2)
 
     xr.testing.assert_identical(
         reader.open_datatree(normal_path),
@@ -95,14 +96,28 @@ def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
 
 
 @pytest.mark.unit
-def test_zarr_write_by_subdatatree_rejects_compute_false(tmp_path):
-    with pytest.raises(NotImplementedError, match="write_by_subdatatree does not support compute=False"):
-        EODataTreeZarrWriter().write(
+def test_zarr_subdatatree_writer_rejects_compute_false(tmp_path, caplog):
+    caplog.set_level("WARNING", logger="eopf.store.xarray_zarr_writer")
+
+    with pytest.raises(NotImplementedError, match="cpm_zarr_subdatatree does not support compute=False"):
+        EODataTreeSubDataTreeZarrWriter().write(
             DataTree(name="product", dataset=xr.Dataset({"value": ("x", [1])})),
             tmp_path / "subdatatree-lazy.zarr",
             zarr_format=2,
-            write_by_subdatatree=True,
             compute=False,
+        )
+
+    assert "Experimental feature: cpm_zarr_subdatatree writes one DataTree node at a time" in caplog.text
+    assert "local filesystem Zarr targets" in caplog.text
+
+
+@pytest.mark.unit
+def test_zarr_subdatatree_writer_rejects_direct_s3_target():
+    with pytest.raises(NotImplementedError, match="direct S3 targets are not supported"):
+        EODataTreeSubDataTreeZarrWriter().write(
+            DataTree(name="product", dataset=xr.Dataset({"value": ("x", [1])})),
+            "s3://bucket/product.zarr",
+            zarr_format=2,
         )
 
 

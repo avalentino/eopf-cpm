@@ -33,7 +33,6 @@ class EOWriter(ABC):
     EXTENSIONS: ClassVar[tuple[str, ...]] = ()
     DEFAULT_EXTENSION: ClassVar[str | None] = None
     ALLOWED_MODE: ClassVar[tuple[str, ...]] = ()
-    SUPPORTS_WRITE_BY_SUBDATATREE: ClassVar[bool] = False
 
     @abstractmethod
     def write(
@@ -73,6 +72,16 @@ class EOWriter(ABC):
             compute that delayed object.
         """
         raise NotImplementedError
+
+    def validate_write_options(
+        self,
+        filename_or_obj: str | Path | Any,
+        **kwargs: Any,
+    ) -> None:
+        """Validate writer-specific options without writing data."""
+        mode = kwargs.get("mode")
+        if mode is not None and mode not in self.allowed_mode():
+            raise ValueError(f"{mode} not allowed by store {self.__class__.__name__}")
 
     @classmethod
     def guess_can_write(cls, filename_or_obj: str | Path | Any) -> bool:

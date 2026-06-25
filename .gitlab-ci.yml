@@ -731,7 +731,7 @@ pages:
     # Create/override redirect to the latest stable release, falling back
     # to the default branch when no stable release documentation exists.
     - DEFAULT_DOC_VERSION="$(cat default_doc_version.txt)"
-    - echo "Default documentation version: ${DEFAULT_DOC_VERSION}"
+    - 'echo "Default documentation version: ${DEFAULT_DOC_VERSION}"'
     - echo -e "/${CI_PROJECT_NAME}/ /${CI_PROJECT_NAME}/${DEFAULT_DOC_VERSION}/index.html 301\n/${CI_PROJECT_NAME}/index.html /${CI_PROJECT_NAME}/${DEFAULT_DOC_VERSION}/index.html 301" > public/_redirects
   artifacts:
     paths:

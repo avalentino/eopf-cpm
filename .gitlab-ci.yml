@@ -312,8 +312,6 @@ integration-tests-s3:
 
 combine-coverages:
   stage: test
-  only:
-    - schedules
   needs:
     - unit-tests
     - integration-tests-s1

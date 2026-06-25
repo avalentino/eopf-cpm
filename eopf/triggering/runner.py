@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, List, Optional, Union
 
 from eopf import EOConfiguration, __version__
+from eopf.common.execution_status import reset_execution_status
 from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import (
@@ -70,7 +71,6 @@ from eopf.triggering.parsers import (
     load_section,
     normalize_legacy_dask_context_section,
 )
-from eopf.common.execution_status import reset_execution_status
 from eopf.triggering.workflow_types import WorkflowExecutionReport
 
 if TYPE_CHECKING:
@@ -248,7 +248,9 @@ class EORunner(ABC):
 
         """
         from eopf.common.functions_utils import change_working_dir  # pylint: disable=import-outside-toplevel
-        from eopf.triggering.payload_loader import load_triggering_payload_file  # pylint: disable=import-outside-toplevel
+        from eopf.triggering.payload_loader import (
+            load_triggering_payload_file,  # pylint: disable=import-outside-toplevel
+        )
 
         payload_dir = Path(payload_file).resolve().parent
         working_dir = Path(working_dir) if working_dir is not None else payload_dir
@@ -301,6 +303,7 @@ class EORunner(ABC):
                 context_stack.enter_context(build_dask_config_context(parsers_results.dask_config))
                 for context_manager in parsers_results.context_managers:
                     context_stack.enter_context(context_manager)
+
                 workflow.run_workflow(
                     parsers_results.io_config,
                     parsers_results.eoqc_config,
@@ -329,7 +332,7 @@ class EORunner(ABC):
                     self._last_report.exception_type = type(workflow_error).__name__
                     self._last_report.exception_message = str(workflow_error)
                     self._last_report.error_count = teardown_metadata["error_count"]
-                logger.info("\n%s", self._last_report.format())
+                logger.info("%s", self._last_report.format())
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 
@@ -362,7 +365,9 @@ class EORunner(ABC):
                 from eopf.common.type_utils import module_available  # pylint: disable=import-outside-toplevel
 
                 if module_available("distributed"):
-                    from eopf.dask_utils.dask_helpers import is_worker_reachable  # pylint: disable=import-outside-toplevel
+                    from eopf.dask_utils.dask_helpers import (
+                        is_worker_reachable,  # pylint: disable=import-outside-toplevel
+                    )
 
                     reachable = is_worker_reachable(temp_dir)
                 else:
@@ -528,7 +533,9 @@ class EORunner(ABC):
         for conf in config:
             EOConfiguration().load_file(conf)
         # secrets
-        from eopf.config.secret_providers.file_secret_store import FileSecretStore  # pylint: disable=import-outside-toplevel
+        from eopf.config.secret_providers.file_secret_store import (
+            FileSecretStore,  # pylint: disable=import-outside-toplevel
+        )
 
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files

@@ -86,9 +86,10 @@ def convert_cli(
         EOConfiguration()["mapping__default_folder"] = mapping_folder
     if use_multithreading:
         EOConfiguration()["store__convert__use_multithreading"] = True
-
+    else:
+        EOConfiguration()["store__convert__use_multithreading"] = False
     resolved_naming_strategy = NamingStrategy(naming_strategy.upper()) if naming_strategy else NamingStrategy.GIVEN
-    if naming_strategy is not NamingStrategy.GIVEN and not target_engine:
+    if resolved_naming_strategy is not NamingStrategy.GIVEN and not target_engine:
         raise click.UsageError(
             "--target-engine is required when --naming-strategy is PRODUCT_NAME or PRODUCT_ID.",
         )

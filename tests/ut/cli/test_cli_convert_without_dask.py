@@ -22,26 +22,26 @@ from eopf.cli.cli_convert import convert_cli
 @pytest.mark.unit
 def test_cli_convert_does_not_enable_multithreading_by_default(monkeypatch):
     def fake_convert(**kwargs):
-        assert not EOConfiguration().get("store__convert__use_multithreading")
+        assert not bool(EOConfiguration().get("store__convert__use_multithreading"))
         return None, "target"
 
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fake_convert)
 
     result = CliRunner().invoke(convert_cli, ["source", "target"])
-
+    print(repr(result.exception))
     assert result.exit_code == 0
 
 
 @pytest.mark.unit
 def test_cli_convert_can_enable_multithreading(monkeypatch):
     def fake_convert(**kwargs):
-        assert EOConfiguration().get("store__convert__use_multithreading")
+        assert bool(EOConfiguration().get("store__convert__use_multithreading"))
         return None, "target"
 
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fake_convert)
 
     result = CliRunner().invoke(convert_cli, ["source", "target", "--use-multithreading"])
-
+    print(result.exception)
     assert result.exit_code == 0
 
 
@@ -54,7 +54,7 @@ def test_cli_convert_requires_target_engine_for_generated_names(monkeypatch, nam
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fail_if_called)
 
     result = CliRunner().invoke(convert_cli, ["source", "target", "--naming-strategy", naming_strategy])
-
+    print(result.exception)
     assert result.exit_code != 0
     assert "--target-engine is required" in result.output
 

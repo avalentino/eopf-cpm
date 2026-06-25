@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from typing import Any, TypeAlias
 
@@ -162,86 +163,62 @@ class WorkflowExecutionReport:
         return [product.path for product in self.written_products]
 
     def format(self) -> str:
-        """Return a readable multi-line report for logs."""
-        return "\n".join(_format_execution_report_lines(self))
+        """Return a compact single-line JSON report for logs."""
+        return json.dumps(_execution_report_to_json_dict(self), separators=(",", ":"))
 
 
-def _format_execution_report_lines(report: WorkflowExecutionReport) -> list[str]:
-    """Return formatted report lines."""
-    return [
-        *_format_summary_lines(report),
-        *_format_optional_summary_lines(report),
-        *_format_unit_lines(report.units),
-        *_format_written_product_lines(report.written_products),
-    ]
-
-
-def _format_summary_lines(report: WorkflowExecutionReport) -> list[str]:
-    """Return the always-present report summary lines."""
-    return [
-        "Workflow execution report",
-        f"  workflow_id: {report.workflow_id or '-'}",
-        f"  status: {report.status}",
-        f"  dry_run: {report.dry_run}",
-        f"  overall: {report.overall_seconds:.2f}s",
-        f"  input_opening: {report.input_opening_seconds:.2f}s",
-        f"  processing_units: {report.processing_seconds:.2f}s",
-        f"  output_writing: {report.output_writing_seconds:.2f}s",
-        f"  output_flush: {report.output_flush_seconds:.2f}s",
-        f"  errors: {report.error_count}",
-    ]
-
-
-def _format_optional_summary_lines(report: WorkflowExecutionReport) -> list[str]:
-    """Return optional report summary lines."""
-    lines = []
+def _execution_report_to_json_dict(report: WorkflowExecutionReport) -> dict[str, Any]:
+    """Return the workflow execution report as JSON-serializable data."""
+    data: dict[str, Any] = {
+        "message": "Workflow execution report",
+        "workflow_id": report.workflow_id or "-",
+        "status": report.status,
+        "dry_run": report.dry_run,
+        "overall": _round_seconds(report.overall_seconds),
+        "input_opening": _round_seconds(report.input_opening_seconds),
+        "processing_units": _round_seconds(report.processing_seconds),
+        "output_writing": _round_seconds(report.output_writing_seconds),
+        "output_flush": _round_seconds(report.output_flush_seconds),
+        "errors": report.error_count,
+        "inputs": report.input_ids,
+        "adfs": report.adf_ids,
+        "declared_outputs": report.output_ids,
+        "units": [_unit_report_to_json_dict(unit) for unit in report.units],
+        "written_products": [_written_product_report_to_json_dict(product) for product in report.written_products],
+    }
     if report.exception_type is not None:
-        lines.append(f"  exception: {report.exception_type}: {report.exception_message}")
-    lines.extend(_format_id_lines(report))
-    return lines
+        data["exception"] = {
+            "type": report.exception_type,
+            "message": report.exception_message,
+        }
+    return data
 
 
-def _format_id_lines(report: WorkflowExecutionReport) -> list[str]:
-    """Return declared input, ADF and output id lines."""
-    labels_and_ids = (
-        ("inputs", report.input_ids),
-        ("adfs", report.adf_ids),
-        ("declared_outputs", report.output_ids),
-    )
-    return [f"  {label}: {', '.join(ids)}" for label, ids in labels_and_ids if ids]
+def _unit_report_to_json_dict(unit: WorkflowUnitReport) -> dict[str, Any]:
+    """Return one workflow unit report as JSON-serializable data."""
+    return {
+        "identifier": unit.identifier,
+        "processing": _round_seconds(unit.processing_seconds),
+        "output_writing": _round_seconds(unit.output_writing_seconds),
+        "outputs": unit.output_names,
+    }
 
 
-def _format_unit_lines(units: list[WorkflowUnitReport]) -> list[str]:
-    """Return per-unit report lines."""
-    if not units:
-        return []
-    return ["  units:", *[_format_unit_line(unit) for unit in units]]
+def _written_product_report_to_json_dict(product: WrittenProductReport) -> dict[str, Any]:
+    """Return one written product report as JSON-serializable data."""
+    return {
+        "product_id": product.product_id,
+        "path": product.path,
+        "unit": product.unit_identifier,
+        "output": product.output_name,
+        "engine": product.engine,
+        "write": None if product.write_total_seconds is None else _round_seconds(product.write_total_seconds),
+    }
 
 
-def _format_unit_line(unit: WorkflowUnitReport) -> str:
-    """Return one per-unit report line."""
-    outputs = ", ".join(unit.output_names) if unit.output_names else "-"
-    return (
-        f"    - {unit.identifier}: processing={unit.processing_seconds:.2f}s, "
-        f"output_writing={unit.output_writing_seconds:.2f}s, outputs={outputs}"
-    )
-
-
-def _format_written_product_lines(products: list[WrittenProductReport]) -> list[str]:
-    """Return written product report lines."""
-    if not products:
-        return []
-    return ["  written_products:", *[_format_written_product_line(product) for product in products]]
-
-
-def _format_written_product_line(product: WrittenProductReport) -> str:
-    """Return one written product report line."""
-    total = "-" if product.write_total_seconds is None else f"{product.write_total_seconds:.2f}s"
-    return (
-        f"    - {product.product_id}: {product.path} "
-        f"(unit={product.unit_identifier or '-'}, output={product.output_name or '-'}, "
-        f"engine={product.engine or '-'}, write={total})"
-    )
+def _round_seconds(seconds: float) -> float:
+    """Round duration values to the precision previously used in text logs."""
+    return round(seconds, 2)
 
 
 WorkflowProducts: TypeAlias = MutableMappingDataType

@@ -20,10 +20,11 @@ Dask resources configuration
 For pure I/O conversion using input SAFE without further computation we discourage the use of Dask cluster (even local one)
 as the overhead of small conversion task can be pretty big.
 
-If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
+If the ``store__convert__use_multithreading`` EOConfiguration is set to ``True`` (default: ``False``), the Dask cluster will be initialized
 within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
 See :ref:`dask_python_usage` for examples of configuring Dask from
 Python and EOConfiguration.
+The ``eopf convert`` CLI enables this mode with ``--use-multithreading``.
 If no dask configuration is already loaded, call
 ``EOConfiguration().load_default_file()`` or provide ``dask_context`` values
 explicitly before conversion.

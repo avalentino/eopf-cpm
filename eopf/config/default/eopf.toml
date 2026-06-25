@@ -26,4 +26,4 @@ memory_limit = "8GiB"
 
 
 [store.convert]
-use_multithreading = true
+use_multithreading = false

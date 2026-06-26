@@ -42,32 +42,33 @@ convert
 
     Usage: eopf convert [OPTIONS] SOURCE_PATH TARGET_PATH
 
-    Convert a product to an other format
+      Convert a product to another format.
 
-    CPM Version 3.0.0rc2
-
-    Args:
-
-      source_path = Source product to convert
-
-      target_path = Product to write the result to or directory
-
-      [--target_engine] = specify the target engine, mandatory with PRODUCT_NAME
-      or PRODUCT_ID naming (ex: zarr)
-
-      [--mapping-folder] = specify alternative mapping folder
-
-      [--naming_strategy] = specify naming strategy
+      CPM Version 3.0.0rc4
 
     Options:
-      --target_engine TEXT
-      --mapping-folder PATH
-      --naming-strategy TEXT  naming strategy; GIVEN : keep origin target_path,
-                              PRODUCT_NAME : target_path / product.name + engine
-                              extension, PRODUCT_ID: target_path / product.id +
-                              engine extension
-      --help                  Show this message and exit.
-
+      --version                       Show the version and exit.
+      --target-engine TEXT            Target engine to use for output.
+      --mapping-folder PATH           Alternative mapping folder. If relative,
+                                      relative to the current working directory.
+      --naming-strategy [given|product_name|product_id]
+                                      Naming strategy: GIVEN = keep target_path as
+                                      given, PRODUCT_NAME = target_path /
+                                      product.name + engine extension, PRODUCT_ID =
+                                      target_path / product.id + engine extension.
+      --use-multithreading            Run conversion inside a Dask context. Requires
+                                      the parallel optional dependencies.
+      --stage-source                  Download the source product to a local
+                                      temporary folder before converting. Useful for
+                                      S3 sources.
+      --stage-output                  Write the converted product to a local
+                                      temporary folder first, then upload to the
+                                      target path. Useful for S3 targets.
+      --source-s3-alias TEXT          Secret alias for source S3 credentials
+                                      (resolved via SecretsManager).
+      --output-s3-alias TEXT          Secret alias for output S3 credentials
+                                      (resolved via SecretsManager).
+      --help                          Show this message and exit.
 
 
 kafka-consumer

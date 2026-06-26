@@ -24,9 +24,20 @@ import logging
 from typing import Any, Optional, Protocol, runtime_checkable
 
 from eopf.common.singleton import Singleton
+from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import InvalidConfigurationError
 
 logger = logging.getLogger(__name__)
+
+EOConfiguration().register_requested_parameter(
+    "secrets__file",
+    param_is_optional=True,
+    default_value=None,
+    description=(
+        "Path to a secret file (JSON, YAML, or TOML) that is automatically registered "
+        "as a FileSecretStore provider the first time a secret is requested."
+    ),
+)
 
 
 @runtime_checkable
@@ -76,6 +87,7 @@ class SecretsManager(metaclass=Singleton):
     """
 
     providers: list[SecretsProvider] = []
+    _default_secret_file_loaded: bool = False
 
     def __init__(self) -> None:
         """
@@ -84,6 +96,23 @@ class SecretsManager(metaclass=Singleton):
 
         """
         self.providers = []
+        self._default_secret_file_loaded = False
+
+    def _load_default_secret_file(self) -> None:
+        """Register the FileSecretStore from ``secrets__file`` config if set and not yet loaded."""
+        if self._default_secret_file_loaded:
+            return
+        self._default_secret_file_loaded = True
+        try:
+            from eopf.config.secret_providers.file_secret_store import FileSecretStore  # pylint: disable=import-outside-toplevel
+
+            secret_file = EOConfiguration().get("secrets__file", None)
+            if not secret_file:
+                return
+            logger.info("Auto-registering default secret file from configuration: %s", secret_file)
+            self.add_provider(FileSecretStore(secret_file))
+        except Exception as exc:
+            logger.warning("Could not auto-load default secret file: %s", exc)
 
     def add_provider(self, provider: SecretsProvider) -> None:
         """
@@ -118,6 +147,7 @@ class SecretsManager(metaclass=Singleton):
 
         if self.providers is None:
             return {}
+        self._load_default_secret_file()
         secrets: dict[str, Any] | None = None
         first_provider = None
         for provider in self.providers:
@@ -153,6 +183,8 @@ class SecretsManager(metaclass=Singleton):
         """
         # No provider registered
         if not self.providers:
+            self._load_default_secret_file()
+        if not self.providers:
             return None
         first_provider = None
         secret_name = None
@@ -182,3 +214,6 @@ class SecretsManager(metaclass=Singleton):
 
         """
         cls.clear()
+        instance = cls.__dict__.get("_instance")
+        if instance is not None:
+            instance._default_secret_file_loaded = False

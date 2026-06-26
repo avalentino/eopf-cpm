@@ -30,6 +30,117 @@ If no dask configuration is already loaded, call
 explicitly before conversion.
 
 
+S3 staging and credentials
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+S3 staging
+^^^^^^^^^^
+
+The ``convert`` function and CLI support two independent staging flags:
+
+- ``stage_source`` / ``--stage-source``: download the source product to a local
+  temporary folder before reading. Useful when the source is on S3 and local I/O
+  is faster, or when the reader does not support streaming from S3.
+- ``stage_target`` / ``--stage-output``: write the converted product to a local
+  temporary folder first, then upload it to the (S3) target path.  Avoids partial
+  writes and is often faster than writing many small Zarr chunks directly to S3.
+
+In Python:
+
+.. code-block:: python
+
+    from eopf.store.convert import convert
+
+    convert(
+        "s3://input-bucket/product.SEN3",
+        "s3://output-bucket/products/",
+        target_store_kwargs={"engine": "cpm_zarr", "mode": "w"},
+        stage_source=True,
+        stage_target=True,
+    )
+
+On the command line:
+
+.. code-block:: bash
+
+    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
+        --target-engine cpm_zarr \
+        --stage-source \
+        --stage-output
+
+The local staging folder is controlled by ``temporary__folder_local`` in
+``EOConfiguration``.
+
+S3 credentials via secret aliases
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Instead of passing raw credentials in ``source_store_kwargs`` / ``target_store_kwargs``,
+you can reference a named secret registered in :class:`~eopf.config.secrets_manager.SecretsManager`
+using the ``--source-s3-alias`` and ``--output-s3-alias`` CLI options (or build the
+``storage_options`` dict from the secret yourself in Python).
+
+**Automatic resolution via secret bindings (no alias required)**
+
+The recommended approach when using ``FileSecretStore`` or ``DictSecretStore``
+is to define a ``secret_bindings`` section in your secret file.  Their
+``resolve_secret_name`` implementation then matches the S3 URL prefix
+automatically — no ``--source-s3-alias`` or ``--output-s3-alias`` option
+needed:
+
+.. code-block:: yaml
+
+   # secrets.yaml
+   secret_bindings:
+     s3://input-bucket: input-creds
+     s3://output-bucket: output-creds
+
+   input-creds:
+     key: INPUT_ACCESS_KEY
+     secret: ${INPUT_SECRET_KEY}
+     client_kwargs:
+       endpoint_url: https://s3.example.com
+       region_name: eu-west-1
+
+   output-creds:
+     key: OUTPUT_ACCESS_KEY
+     secret: ${OUTPUT_SECRET_KEY}
+     client_kwargs:
+       endpoint_url: https://s3.example.com
+       region_name: eu-west-1
+
+With the secret file loaded (via ``EOPF_SECRETS__FILE`` or
+``SecretsManager().add_provider(...)``), CPM automatically picks up the right
+credentials for each S3 URL — no ``--source-s3-alias`` or ``--output-s3-alias``
+needed:
+
+.. code-block:: bash
+
+    export EOPF_SECRETS__FILE=/etc/eopf/secrets.yaml
+    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
+        --target-engine cpm_zarr \
+        --stage-source \
+        --stage-output
+
+**Explicit alias (override or when no binding is defined)**
+
+When no ``secret_bindings`` entry matches your URL, or you want to select a
+specific secret explicitly, pass the alias name with ``--source-s3-alias`` /
+``--output-s3-alias``:
+
+.. code-block:: bash
+
+    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
+        --target-engine cpm_zarr \
+        --source-s3-alias my-input-s3 \
+        --output-s3-alias my-output-s3 \
+        --stage-source \
+        --stage-output
+
+The alias names must match top-level keys in the registered secret file.
+Explicit ``storage_options`` passed via Python always take precedence over
+both bindings and aliases.
+
+
 
 Converting a local legacy product (safe format) into new format
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -108,18 +219,21 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
 The conversion supports conversion both from local and remote s3 storage, from SAFE/SEN3/zip legacy zip formats.
 However, some limitations apply:
-- For Sentinel-2 products on remote s3 storage, the convert function will download the product automatically in a temporary folder;
-due to current limitations of rasterio on reading large JP2000 from s3. Make sure enough space is available on your computer under /tmp/eopf_<>.
-- All products in zip format, either stored locally or on remote storage, will be decompressed in a temporary folder; due to limitations
-of reading various data formats from zip format. Make sure enough space is available on your computer under /tmp/eopf_<>.
 
+- **Zip files** (``*.SAFE.zip``, ``*.SEN3.zip``, ``*.nc.zip``, etc.) are **not decompressed** to disk. Instead,
+  they are opened transparently as virtual filesystems using fsspec's zip backend. The zip file is read in-place,
+  whether it is stored locally or on remote S3. Note that random-access reads inside a zip over S3 can be slow;
+  use ``--stage-source`` (CLI) or ``stage_source=True`` (API) to download the zip locally first when performance
+  matters (see :ref:`s3-staging-and-credentials`).
+- For most product types on remote s3 storage, direct reading is not supported and ``stage_source=True`` must be
+  used. Only Sentinel-1 and Sentinel-3 have limited ``direct_read`` support.
 
 For Sentinel-1 and Sentinel-3 products we provide the user the ability to read products directly from s3 storage, via direct_read parameter.
 Nevertheless, the parameter is set by default to False, as directly reading from s3 storage can result in longer conversion times.
 To demonstrate this, we have tested various product types' conversion from local storage, s3 storage with temporary download (indirect read),
 s3 direct read, and s3 indirect read from zip format; see table below for results. Note, the remote storage was located more than 1000km away
-from the computer carrying in the conversion. With indirect reading, the convert will first download and the product, under /tmp/eopf_<>,
-unzip if necessary and then carry the conversion starting from the local copies.
+from the computer carrying in the conversion. With indirect reading, the convert will download the product (as-is, including zip files) under /tmp/eopf_<>
+and then carry the conversion starting from the local copy.
 
 ============== ====================== ========================= ====================== =========================
  Product type   local convert (safe)   s3 indirect read (safe)   s3 direct read (safe)  s3 indirect read zipped
@@ -219,11 +333,12 @@ By default, eopf-cpm use the following configurations for writing stores:
 
 .. note::
 
-   Please note the following limitations on the current version of the EOPF-CPM conversion
-    - If you want to use an archive as input of the conversion, please note that only ``.zip`` extension is handled (not ``.tar.gz``).
-    - Conversion does not handle the generation of output archives. In other words, you can specify a path to a zip file
-      or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
-      output_path of the conversion.
+   Please note the following limitations on the current version of the EOPF-CPM conversion:
+
+   - Only ``.zip`` archives are supported as input (not ``.tar.gz``). Zip files are opened transparently as virtual
+     filesystems using fsspec — they are **not** extracted to disk. The zip extension is auto-detected; you may also
+     use the explicit ``zip::`` prefix (e.g. ``zip::/path/to/product.SAFE.zip``).
+   - Output archives are not supported. The output path must be a regular (non-zipped) path.
 
 EODataTreeZarrWriter
 ~~~~~~~~~~~~~~~~~~~~

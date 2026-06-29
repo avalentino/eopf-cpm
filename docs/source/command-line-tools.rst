@@ -52,15 +52,16 @@ convert
 
       target_path = Product to write the result to or directory
 
-      [--target_engine] = specify the target engine, mandatory with PRODUCT_NAME
-      or PRODUCT_ID naming (ex: zarr)
+      [--target_engine] = specify the EOPF target writer engine, mandatory
+      with PRODUCT_NAME or PRODUCT_ID naming (ex: cpm_zarr)
 
       [--mapping-folder] = specify alternative mapping folder
 
       [--naming_strategy] = specify naming strategy
 
     Options:
-      --target_engine TEXT
+      --target_engine TEXT   EOPF target writer engine, e.g. cpm_zarr or
+                             cpm_netcdf
       --mapping-folder PATH
       --naming-strategy TEXT  naming strategy; GIVEN : keep origin target_path,
                               PRODUCT_NAME : target_path / product.name + engine

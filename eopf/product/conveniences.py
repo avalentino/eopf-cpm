@@ -182,11 +182,16 @@ def _get_properties_for_product_id(
         if not timeliness_category:
             raise InvalidProductError("Missing product:timeliness_category attr")
 
+        relative_orbit = props["sat:relative_orbit"]
+        if relative_orbit > 999:
+            warnings.warn("Maximum relative_orbit exceeded, putting 999 in name")
+            relative_orbit = 999
+
         return FilenameProperties(
             start_datetime=props["start_datetime"],
             end_datetime=props["end_datetime"],
             platform_unit=props["platform"][-1].upper(),
-            relative_orbit=props["sat:relative_orbit"],
+            relative_orbit=relative_orbit,
             timeliness_category=timeliness_category,
         )
     except KeyError as exc:

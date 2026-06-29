@@ -50,6 +50,8 @@ class EODataTreeNetCdfWriter(EOWriter):
         self,
         dtree: DataTree,
         filename_or_obj: str | Path | Any,
+        *,
+        backend_engine: str | None = None,
         **kwargs: Any,
     ) -> Any:
         """
@@ -58,6 +60,9 @@ class EODataTreeNetCdfWriter(EOWriter):
         ----------
         dtree
         filename_or_obj
+        backend_engine
+            Optional xarray NetCDF backend engine forwarded as
+            ``DataTree.to_netcdf(engine=...)``.
 
         kwargs
 
@@ -71,6 +76,8 @@ class EODataTreeNetCdfWriter(EOWriter):
         """
 
         logger = logging.getLogger("eopf.store.netcdf_writer")
+        if backend_engine is not None:
+            kwargs["engine"] = backend_engine
 
         logger.info(f"Writing {filename_or_obj} with params : {kwargs}")
 

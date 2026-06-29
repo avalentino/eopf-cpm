@@ -34,7 +34,7 @@ from eopf.config import EOConfiguration
 from eopf.product.datatree_validation import ValidationMode
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import open_datatree, write_datatree
-from eopf.store.writer_registry import EOWriterRegistry
+from eopf.store.writer_dispatcher import get_writer_by_name
 
 EOConfiguration().register_requested_parameter(
     "store__convert__use_multithreading",
@@ -112,7 +112,7 @@ def convert(
                 raise ValueError(
                     "engine must be specified in target store kwargs for PRODUCT_ID or PRODUCT_NAME naming_strategy",
                 )
-            writer = EOWriterRegistry.get_by_name(target_store_kwargs["engine"])
+            writer = get_writer_by_name(target_store_kwargs["engine"])
             if naming_strategy == NamingStrategy.PRODUCT_ID:
                 target_fpath = Path(target_path) / f"{eop.cpm.product_id()}{writer.DEFAULT_EXTENSION}"
             else:

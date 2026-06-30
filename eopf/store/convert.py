@@ -22,26 +22,40 @@ EOProduct format conversion function
 
 import contextlib
 import logging
+import socket
 import time
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Optional, Tuple, Union
+from urllib.parse import urlparse
 
 from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath, resolve_storage_options_from_secrets
 from eopf.common.temp_utils import EOLocalTemporaryFolder
-from eopf.common.type_utils import require_distributed
+from eopf.common.type_utils import module_available, require_dask, require_distributed
 from eopf.config import EOConfiguration
 from eopf.product.datatree_validation import ValidationMode
 from eopf.product.history_utils import add_eopf_cpm_entry_to_history
 from eopf.store import open_datatree, write_datatree
+from eopf.store.staging import prepare_staged_local_write
 from eopf.store.writer_registry import EOWriterRegistry
 
+DEFAULT_STAGE_TARGET_MEMORY_FIT_SAFETY_RATIO = 0.25
+STAGE_TARGET_MEMORY_FIT_SAFETY_RATIO_CONFIG = "store__convert__stage_target_memory_fit_safety_ratio"
+
 EOConfiguration().register_requested_parameter(
-    "store__convert__use_multithreading",
+    "store__convert__use_dask_config",
     default_value=False,
-    description="Activate Dask LocalCluster if no Dask client detected",
+    description="Use Dask context configuration from EOConfiguration if no Dask client is already available",
+)
+EOConfiguration().register_requested_parameter(
+    STAGE_TARGET_MEMORY_FIT_SAFETY_RATIO_CONFIG,
+    DEFAULT_STAGE_TARGET_MEMORY_FIT_SAFETY_RATIO,
+    description=(
+        "Fraction of available driver memory a staged convert target may use before switching "
+        "remote-Dask Zarr staging to the experimental sub-DataTree writer"
+    ),
 )
 
 
@@ -100,7 +114,7 @@ def convert(
         target_store_kwargs,
     )
 
-    # Setup dask
+    # Setup Dask from EOConfiguration when requested.
     dask_context_manager = _setup_dask()
     with dask_context_manager:
         LOGGER.info(f"Converting {source_path} to {target_path}")
@@ -168,25 +182,28 @@ def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
 def _setup_dask() -> Union[Any]:
     LOGGER = logging.getLogger("eopf.store.convert")
     eopf_config = EOConfiguration()
-    # Check if a dask client is already available, if not create default
+    # Check if a Dask client is already available. If so, reuse it instead of
+    # creating another one from EOConfiguration.
     dask_context_manager: Union[Any] = contextlib.nullcontext()
-    if eopf_config.store__convert__use_multithreading:
-        LOGGER.debug("MultiThread Convert enabled")
+    if eopf_config.store__convert__use_dask_config:
+        LOGGER.debug("Dask EOConfiguration convert context enabled")
         try:
-            require_distributed("Multithreaded convert")
+            require_distributed("Dask-configured convert")
         except ImportError as exc:
             raise ImportError(
-                "Multithreaded convert requires the Dask distributed package. "
+                "Dask-configured convert requires the Dask distributed package. "
                 "Install the parallel optional dependencies, or run eopf convert without "
-                "--use-multithreading.",
+                "--use-dask-config.",
             ) from exc
         from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
         from eopf.dask_utils.dask_helpers import get_distributed_client
 
         client = get_distributed_client()
         if client is None:
-            # default to cluster setup in eo configuration
+            # Default to cluster setup in EOConfiguration.
             dask_context_manager = init_from_eo_configuration()
+        else:
+            LOGGER.debug("Reusing existing Dask client for convert: %s", client)
 
     return dask_context_manager
 
@@ -226,24 +243,122 @@ def _write_convert_output(
         return
 
     staging_folder: AnyPath = EOLocalTemporaryFolder().get_uuid_subfolder()
-    local_product_path = staging_folder / target_fpath.name
-    logger.info(
-        "Staging output: writing locally to %s before uploading to %s",
-        local_product_path.fs_path,
-        target_fpath,
+    try:
+        local_product_path = staging_folder / target_fpath.name
+        logger.info(
+            "Staging output: writing locally to %s before uploading to %s",
+            local_product_path.fs_path,
+            target_fpath,
+        )
+        write_started_at = time.time()
+        writer_result = _write_staged_local_product(
+            eop=eop,
+            local_product_path=local_product_path.fs_path,
+            target_fpath=target_fpath,
+            target_store_kwargs=target_store_kwargs,
+            logger=logger,
+        )
+        _compute_if_delayed(writer_result)
+        logger.info("Local write finished in %.2fs, uploading to %s", time.time() - write_started_at, target_fpath)
+        storage_options = resolve_storage_options_from_secrets(
+            str(target_fpath),
+            target_store_kwargs.get("storage_options"),
+        )
+        remote_target = AnyPath.cast(str(target_fpath), **(storage_options or {}))
+        upload_started_at = time.time()
+        local_product_path.copy_to(remote_target)
+        logger.info("Upload finished in %.2fs", time.time() - upload_started_at)
+    finally:
+        if staging_folder.exists():
+            staging_folder.rm(recursive=True)
+
+
+def _write_staged_local_product(
+    *,
+    eop: DataTree,
+    local_product_path: str,
+    target_fpath: Path,
+    target_store_kwargs: dict[str, Any],
+    logger: logging.Logger,
+) -> Any:
+    """Write staged output to a local path in a way compatible with the active Dask client."""
+    engine = target_store_kwargs.get("engine")
+    staged_write = prepare_staged_local_write(
+        eo_data=eop,
+        engine=engine,
+        product_path=target_fpath,
+        writer_kwargs=target_store_kwargs,
+        has_remote_client=_has_remote_distributed_client(),
+        memory_fit_safety_ratio_config=STAGE_TARGET_MEMORY_FIT_SAFETY_RATIO_CONFIG,
+        default_memory_fit_safety_ratio=DEFAULT_STAGE_TARGET_MEMORY_FIT_SAFETY_RATIO,
+        operation_name="Staged convert output",
+        logger=logger,
     )
-    write_started_at = time.time()
-    write_datatree(
-        filename_or_obj=local_product_path.fs_path,
-        dtree=eop,
-        **{k: v for k, v in target_store_kwargs.items() if k != "storage_options"},
+
+    return write_datatree(
+        filename_or_obj=local_product_path,
+        dtree=staged_write.eo_data,
+        engine=staged_write.engine,
+        **staged_write.writer_kwargs,
     )
-    logger.info("Local write finished in %.2fs, uploading to %s", time.time() - write_started_at, target_fpath)
-    storage_options = resolve_storage_options_from_secrets(
-        str(target_fpath),
-        target_store_kwargs.get("storage_options"),
-    )
-    remote_target = AnyPath.cast(str(target_fpath), **(storage_options or {}))
-    upload_started_at = time.time()
-    local_product_path.copy_to(remote_target)
-    logger.info("Upload finished in %.2fs", time.time() - upload_started_at)
+
+
+def _compute_if_delayed(value: Any) -> None:
+    """Compute a delayed staged write before the staged product is uploaded."""
+    if not module_available("dask"):
+        return
+
+    from dask.delayed import Delayed
+
+    if not isinstance(value, Delayed):
+        return
+    require_dask("staged convert output write")
+    if module_available("distributed"):
+        from distributed import get_client
+
+        try:
+            client = get_client()
+        except ValueError:
+            client = None
+        if client is not None:
+            client.compute(value).result()
+            return
+
+    import dask
+
+    dask.compute(value)
+
+
+def _has_remote_distributed_client() -> bool:
+    """Return whether the active Dask client is attached to a non-local scheduler."""
+    if not module_available("distributed"):
+        return False
+
+    from eopf.dask_utils.dask_helpers import get_distributed_client
+
+    client = get_distributed_client()
+    if client is None:
+        return False
+    try:
+        address = client.scheduler_info().get("address", "")
+    except Exception:
+        return True
+    host = urlparse(address).hostname
+    if host is None:
+        return False
+    return not _is_local_host(host)
+
+
+def _is_local_host(host: str) -> bool:
+    """Return whether a scheduler host resolves to this machine."""
+    if host in {"localhost", "127.0.0.1", "::1"}:
+        return True
+    local_names = {socket.gethostname(), socket.getfqdn()}
+    if host in local_names:
+        return True
+    try:
+        local_ips = set(socket.gethostbyname_ex(socket.gethostname())[2])
+        host_ips = set(socket.gethostbyname_ex(host)[2])
+    except socket.gaierror:
+        return False
+    return bool(local_ips & host_ips)

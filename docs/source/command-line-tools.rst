@@ -56,8 +56,9 @@ convert
                                       given, PRODUCT_NAME = target_path /
                                       product.name + engine extension, PRODUCT_ID =
                                       target_path / product.id + engine extension.
-      --use-multithreading            Run conversion inside a Dask context. Requires
-                                      the parallel optional dependencies.
+      --use-dask-config               Use the Dask context configured in
+                                      EOConfiguration unless a Dask client
+                                      already exists.
       --stage-source                  Download the source product to a local
                                       temporary folder before converting. Useful for
                                       S3 sources.

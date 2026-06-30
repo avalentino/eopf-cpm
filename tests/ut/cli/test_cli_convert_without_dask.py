@@ -20,9 +20,9 @@ from eopf.cli.cli_convert import convert_cli
 
 
 @pytest.mark.unit
-def test_cli_convert_does_not_enable_multithreading_by_default(monkeypatch):
+def test_cli_convert_does_not_use_dask_config_by_default(monkeypatch):
     def fake_convert(**kwargs):
-        assert not bool(EOConfiguration().get("store__convert__use_multithreading"))
+        assert not bool(EOConfiguration().get("store__convert__use_dask_config"))
         return None, "target"
 
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fake_convert)
@@ -33,14 +33,14 @@ def test_cli_convert_does_not_enable_multithreading_by_default(monkeypatch):
 
 
 @pytest.mark.unit
-def test_cli_convert_can_enable_multithreading(monkeypatch):
+def test_cli_convert_can_use_dask_config(monkeypatch):
     def fake_convert(**kwargs):
-        assert bool(EOConfiguration().get("store__convert__use_multithreading"))
+        assert bool(EOConfiguration().get("store__convert__use_dask_config"))
         return None, "target"
 
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fake_convert)
 
-    result = CliRunner().invoke(convert_cli, ["source", "target", "--use-multithreading"])
+    result = CliRunner().invoke(convert_cli, ["source", "target", "--use-dask-config"])
     print(result.exception)
     assert result.exit_code == 0
 

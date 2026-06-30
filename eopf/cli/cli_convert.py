@@ -33,10 +33,10 @@ from eopf.config.secrets_manager import SecretsManager
 from eopf.store.convert import NamingStrategy, convert
 
 
-def _configure_conversion_options(mapping_folder: str | None, use_multithreading: bool) -> None:
+def _configure_conversion_options(mapping_folder: str | None, use_dask_config: bool) -> None:
     if mapping_folder is not None:
         EOConfiguration()["mapping__default_folder"] = mapping_folder
-    EOConfiguration()["store__convert__use_multithreading"] = use_multithreading
+    EOConfiguration()["store__convert__use_dask_config"] = use_dask_config
 
 
 def _resolve_naming_strategy(naming_strategy: str | None, target_engine: str | None) -> NamingStrategy:
@@ -94,9 +94,9 @@ def _log_staging_options(logger: logging.Logger, stage_source: bool, stage_outpu
     ),
 )
 @click.option(
-    "--use-multithreading",
+    "--use-dask-config",
     is_flag=True,
-    help="Run conversion inside a Dask context. Requires the parallel optional dependencies.",
+    help="Use the Dask context configured in EOConfiguration unless a Dask client already exists.",
 )
 @click.option(
     "--stage-source",
@@ -126,7 +126,7 @@ def convert_cli(
     target_engine: str | None,
     mapping_folder: str | None,
     naming_strategy: str | None,
-    use_multithreading: bool,
+    use_dask_config: bool,
     stage_source: bool,
     stage_output: bool,
     source_s3_alias: str | None,
@@ -141,7 +141,7 @@ def convert_cli(
     logger.info(f"Target engine: {target_engine}")
     _log_staging_options(logger, stage_source, stage_output)
 
-    _configure_conversion_options(mapping_folder, use_multithreading)
+    _configure_conversion_options(mapping_folder, use_dask_config)
     resolved_naming_strategy = _resolve_naming_strategy(naming_strategy, target_engine)
     source_store_kwargs = _store_kwargs(s3_alias=source_s3_alias)
     target_store_kwargs = _store_kwargs(engine=target_engine, s3_alias=output_s3_alias)

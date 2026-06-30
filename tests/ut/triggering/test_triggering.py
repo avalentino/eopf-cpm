@@ -1924,7 +1924,7 @@ def test_workflow_execution_report_formats_as_single_json_line():
         written_products=[
             WrittenProductReport(
                 product_id="output_pvi",
-                path="outputs/S2MSIPVI_20220306T100031_0000_A122_T626.zarr",
+                path="outputs/S2MSIPVI_20220306T100031_00000_A0122_T626.zarr",
                 unit_identifier="example_processor_1",
                 output_name="tci",
                 engine="cpm_zarr",
@@ -1951,7 +1951,7 @@ def test_workflow_execution_report_formats_as_single_json_line():
             "outputs": ["tci"],
         },
     ]
-    assert parsed["written_products"][0]["path"] == "outputs/S2MSIPVI_20220306T100031_0000_A122_T626.zarr"
+    assert parsed["written_products"][0]["path"] == "outputs/S2MSIPVI_20220306T100031_00000_A0122_T626.zarr"
     assert parsed["written_products"][0]["write"] == 5.89
 
 

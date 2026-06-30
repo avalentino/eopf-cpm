@@ -336,7 +336,7 @@ The mandatory elements are:
 - processing:datetime
 - processing:level
 - product:type (necessary for the product name and product structure)
-- product:timeliness (necessary for the product name)
+- product:timeliness_category (necessary for the product name)
 - sat:relative_orbit (necessary for the product name)
 - sat:absolute_orbit
 - sat:orbit_state

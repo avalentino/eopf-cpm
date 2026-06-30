@@ -283,7 +283,7 @@ def input_dir(tmp_path: Path) -> str:
                 )
 
             dt = DataTree.from_dict(datatree_dict)
-            dt.to_zarr(path / f"tile_{counter:02d}.zarr")
+            dt.to_zarr(path / f"tile_{counter:02d}.zarr", consolidated=False)
     return str(path)
 
 
@@ -406,7 +406,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
             )
 
         dt = DataTree.from_dict(datatree_dict)
-        dt.to_zarr(path / f"tile_{counter:02d}.zarr")
+        dt.to_zarr(path / f"tile_{counter:02d}.zarr", consolidated=False)
     return str(path)
 
 
@@ -548,5 +548,5 @@ def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTr
 @pytest.mark.unit
 def test_merge_to_zarr(tmp_path: Path, dt: DataTree) -> None:
     path = tmp_path / "combined.zarr"
-    dt.to_zarr(path)
-    open_datatree(path, engine="zarr")
+    dt.to_zarr(path, consolidated = False)
+    open_datatree(path, engine="zarr", consolidated = False)

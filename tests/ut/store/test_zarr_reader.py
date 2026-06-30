@@ -139,6 +139,7 @@ def test_read_real_s3_not_found(
         store().open_datatree(
             filename_or_obj=path,
             storage_options=s3_config_real,
+            consolidated= False,
         )
 
 
@@ -176,7 +177,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
     shn = SHORT_NAME
     eova = ZARR_EOV_ATTRS
 
-    root = zarr.open_group(file_name, mode="w")
+    root = zarr.open_group(file_name, mode="w",zarr_format=3)
     root.attrs["top_level"] = True
     root.attrs["other_metadata"] = {"eopf_category": "eoproduct"}
     root.create_group("coordinates")
@@ -189,19 +190,13 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
             "radiance": (("rows", "columns"), np.zeros((2, 3))),
             "orphan": (("depths", "length"), np.zeros((2, 3))),
         },
-    ).to_zarr(
-        store=f"{file_name}/coordinates/grid",
-        mode="a",
-    )
+    ).to_zarr(store=f"{file_name}/coordinates/grid", mode="a", consolidated=False)
     xarray.Dataset(
         {
             "radiance": (("rows", "columns"), np.zeros((2, 3))),
             "orphan": (("depths", "length"), np.zeros((2, 3))),
         },
-    ).to_zarr(
-        store=f"{file_name}/coordinates/tie_point",
-        mode="a",
-    )
+    ).to_zarr(store=f"{file_name}/coordinates/tie_point", mode="a", consolidated=False)
 
     root.create_group("measurements")
     root["measurements"].attrs["description"] = "measurements Data Group"
@@ -221,7 +216,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
                 attrs={dims: ["rows", "dim2"], eova: {shn: "alt_cart"}},
             ),
         },
-    ).to_zarr(store=f"{file_name}/measurements/geo_position/altitude", mode="a")
+    ).to_zarr(store=f"{file_name}/measurements/geo_position/altitude", consolidated=False, mode="a")
     xarray.Dataset(
         {
             "polarian": xarray.DataArray(
@@ -233,7 +228,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
                 attrs={dims: ["rows", "dim2"], eova: {shn: "lat_cart"}},
             ),
         },
-    ).to_zarr(store=f"{file_name}/measurements/geo_position/latitude", mode="a")
+    ).to_zarr(store=f"{file_name}/measurements/geo_position/latitude", consolidated=False, mode="a")
     xarray.Dataset(
         {
             "polarian": xarray.DataArray(
@@ -245,7 +240,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
                 attrs={dims: ["rows", "columns"], eova: {shn: "lon_cart"}},
             ),
         },
-    ).to_zarr(store=f"{file_name}/measurements/geo_position/longitude", mode="a")
+    ).to_zarr(store=f"{file_name}/measurements/geo_position/longitude", consolidated=False, mode="a")
     zarr.consolidate_metadata(root.store)
 
     return file_name

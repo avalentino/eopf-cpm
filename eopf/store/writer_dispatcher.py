@@ -77,6 +77,8 @@ def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None 
 def get_writer_by_name(name: str) -> type[EOWriter]:
     """Get a writer by name after registering built-in writers lazily."""
     _ensure_default_writer_registered(name)
+    if not EOWriterRegistry.contains(name):
+        _ensure_default_writers_registered()
     return EOWriterRegistry.get_by_name(name)
 
 

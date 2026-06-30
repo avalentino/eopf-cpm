@@ -86,6 +86,24 @@ Writers registered with ``discoverable_by_target=False`` are excluded from autom
 available by explicit engine name. This is useful for specialized or limited writers that should only be selected on
 purpose.
 
+The ``engine`` argument of ``write_datatree`` is an EOPF writer registry key,
+not an xarray backend engine. For example, ``engine="cpm_netcdf"`` selects the
+EOPF NetCDF writer. To select the xarray NetCDF backend used internally by that
+writer, pass ``backend_engine``:
+
+.. code-block:: python
+
+    write_datatree(
+        dtree,
+        "product.nc",
+        engine="cpm_netcdf",
+        backend_engine="h5netcdf",
+    )
+
+``backend_engine`` is forwarded as ``DataTree.to_netcdf(engine=...)`` by the
+``cpm_netcdf`` writer. It is not an EOPF writer selection key and it is not
+used by ``eopf convert``.
+
 
 .. jupyter-execute::
 

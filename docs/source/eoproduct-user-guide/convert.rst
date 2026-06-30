@@ -222,6 +222,11 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
         - PRODUCT_NAME : target_path / product.name + engine extension ( engine parameter is then mandatory in target_store_kwargs)
         - PRODUCT_ID: target_path / product.id + engine extension ( engine parameter is then mandatory in target_store_kwargs)
 
+    The ``engine`` value in ``target_store_kwargs`` is an EOPF writer engine
+    such as ``cpm_zarr`` or ``cpm_netcdf``. It is used to select the EOPF
+    writer and, with ``PRODUCT_NAME`` or ``PRODUCT_ID``, to resolve the output
+    extension. It is not an xarray backend engine.
+
 
 .. note::
 

@@ -259,7 +259,10 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
     monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(fake_upload_staged_product))
     monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
-    monkeypatch.setattr(ProductWriter, "_fits_available_memory", staticmethod(lambda _eo_data: False))
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=1),
+    )
 
     try:
         status = ProductWriter().write(
@@ -295,10 +298,19 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
 
 
 @pytest.mark.unit
-def test_product_writer_logs_experimental_s3_staging_warning(caplog):
+def test_product_writer_logs_experimental_s3_staging_warning(monkeypatch: pytest.MonkeyPatch, caplog):
     caplog.set_level(logging.WARNING, logger="eopf.triggering.workflow_writer")
 
-    ProductWriter._warn_experimental_s3_staging("s3://bucket/output.zarr")
+    monkeypatch.setattr("eopf.write_datatree", lambda **_: None)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: False))
+
+    ProductWriter()._write_staged_s3_product(
+        eo_data=DataTree(name="product"),
+        engine="cpm_zarr",
+        writer_params={"mode": "w", "storage_options": {"token": "secret"}},
+        product_path="s3://bucket/output.zarr",
+    )
 
     assert "Experimental feature: S3 output staging writes s3://bucket/output.zarr" in caplog.text
     assert "Behavior and failure recovery may change" in caplog.text
@@ -421,7 +433,6 @@ def test_product_writer_staged_s3_upload_can_use_temporary_prefix(
 ):
     local_product_path = tmp_path / "output.zarr"
     local_product_path.mkdir()
-    temporary_target = AnyPath.cast("s3://bucket/output.zarr.tmp-test", anon=True)
     copy_calls: list[dict[str, str]] = []
     prepared_targets: list[dict[str, str]] = []
     cleaned_targets: list[str] = []
@@ -433,7 +444,7 @@ def test_product_writer_staged_s3_upload_can_use_temporary_prefix(
         prepared_targets.append({"target": target.fs_path, "mode": mode})
 
     monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
-    monkeypatch.setattr(ProductWriter, "_temporary_s3_target", staticmethod(lambda target: temporary_target))
+    monkeypatch.setattr("eopf.triggering.workflow_writer.uuid.uuid4", lambda: "test")
     monkeypatch.setattr(
         ProductWriter,
         "_check_staged_target_can_be_replaced",
@@ -471,7 +482,6 @@ def test_product_writer_staged_s3_temporary_prefix_is_cleaned_after_upload_failu
 ):
     local_product_path = tmp_path / "output.zarr"
     local_product_path.mkdir()
-    temporary_target = AnyPath.cast("s3://bucket/output.zarr.tmp-test", anon=True)
     cleaned_targets: list[str] = []
     prepared_targets: list[str] = []
 
@@ -479,7 +489,7 @@ def test_product_writer_staged_s3_temporary_prefix_is_cleaned_after_upload_failu
         raise RuntimeError("upload failed")
 
     monkeypatch.setattr(AnyPath, "copy_to", failing_copy_to)
-    monkeypatch.setattr(ProductWriter, "_temporary_s3_target", staticmethod(lambda target: temporary_target))
+    monkeypatch.setattr("eopf.triggering.workflow_writer.uuid.uuid4", lambda: "test")
     monkeypatch.setattr(
         ProductWriter,
         "_check_staged_target_can_be_replaced",
@@ -605,76 +615,106 @@ def test_product_writer_skips_s3_staging_for_iterable_output(monkeypatch: pytest
 
 
 @pytest.mark.unit
-def test_product_writer_memory_fit_uses_cpm_datasize(monkeypatch: pytest.MonkeyPatch):
-    product = DataTree(name="product")
-    product["measurements"] = DataTree(
-        name="measurements",
-        dataset=xr.Dataset({"measurement": ("x", [1, 2, 3])}),
-    )
-
-    monkeypatch.setattr(
-        "eopf.triggering.workflow_writer.psutil.virtual_memory",
-        lambda: types.SimpleNamespace(available=100),
-    )
-
-    assert ProductWriter._fits_available_memory(product) is True
-
-
-@pytest.mark.unit
-def test_product_writer_memory_fit_rejects_products_over_safety_margin(monkeypatch: pytest.MonkeyPatch):
+def test_product_writer_staged_s3_remote_zarr_uses_normal_writer_when_product_fits_memory(
+    monkeypatch: pytest.MonkeyPatch,
+):
     product = DataTree(name="product")
     product["measurements"] = DataTree(
         name="measurements",
         dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
     )
+    write_calls: list[dict[str, Any]] = []
 
+    def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
+        write_calls.append({"dtree": dtree, "filename_or_obj": filename_or_obj, "engine": engine, "kwargs": kwargs})
+        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
     monkeypatch.setattr(
-        "eopf.triggering.workflow_writer.psutil.virtual_memory",
-        lambda: types.SimpleNamespace(available=100),
-    )
-
-    assert ProductWriter._fits_available_memory(product) is False
-
-
-@pytest.mark.unit
-def test_product_writer_memory_fit_uses_configured_safety_ratio(monkeypatch: pytest.MonkeyPatch):
-    product = DataTree(name="product")
-    product["measurements"] = DataTree(
-        name="measurements",
-        dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
-    )
-
-    monkeypatch.setattr(
-        "eopf.triggering.workflow_writer.psutil.virtual_memory",
+        "eopf.store.staging.psutil.virtual_memory",
         lambda: types.SimpleNamespace(available=100),
     )
 
     EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.5
     try:
-        assert ProductWriter._fits_available_memory(product) is True
+        ProductWriter()._write_staged_s3_product(
+            eo_data=product,
+            engine="cpm_zarr",
+            writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+            product_path="s3://bucket/output.zarr",
+        )
     finally:
         EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.25
 
+    assert write_calls[0]["engine"] == "cpm_zarr"
+    assert write_calls[0]["kwargs"]["compute"] is True
+
 
 @pytest.mark.unit
-def test_product_writer_can_use_subdatatree_write_with_fast_zarr(monkeypatch: pytest.MonkeyPatch):
+def test_product_writer_staged_s3_remote_netcdf_rejects_large_product_before_compute(
+    monkeypatch: pytest.MonkeyPatch,
+):
     product = DataTree(name="product")
     product["measurements"] = DataTree(
         name="measurements",
         dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
     )
 
+    monkeypatch.setattr("eopf.write_datatree", lambda **_: pytest.fail("large NetCDF should fail before writing"))
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
     monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
-    monkeypatch.setattr(ProductWriter, "_fits_available_memory", staticmethod(lambda _eo_data: False))
-
-    assert (
-        ProductWriter._should_write_zarr_by_subdatatree(
-            eo_data=product,
-            engine="fast_zarr",
-            product_path="s3://bucket/output.zarr",
-        )
-        is True
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=1),
     )
+
+    with pytest.raises(ValueError, match="outputs without a sub-DataTree writer"):
+        ProductWriter()._write_staged_s3_product(
+            eo_data=product,
+            engine="cpm_netcdf",
+            writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+            product_path="s3://bucket/output.nc",
+        )
+
+
+@pytest.mark.unit
+def test_product_writer_staged_s3_remote_fast_zarr_uses_subdatatree_when_product_exceeds_memory(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    product = DataTree(name="product")
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
+    )
+    write_calls: list[dict[str, Any]] = []
+
+    def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
+        write_calls.append({"dtree": dtree, "filename_or_obj": filename_or_obj, "engine": engine, "kwargs": kwargs})
+        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=1),
+    )
+
+    ProductWriter()._write_staged_s3_product(
+        eo_data=product,
+        engine="fast_zarr",
+        writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+        product_path="s3://bucket/output.zarr",
+    )
+
+    assert write_calls[0] == {
+        "dtree": product,
+        "filename_or_obj": write_calls[0]["filename_or_obj"],
+        "engine": "fast_zarr_subdatatree",
+        "kwargs": {"mode": "w", "compute": True},
+    }
 
 
 @pytest.mark.unit

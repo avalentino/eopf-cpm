@@ -286,7 +286,9 @@ class FakeClient:
 
 
 @pytest.mark.unit
-def test_gateway_mock():
+def test_gateway_mock(caplog):
+    caplog.set_level(logging.INFO, logger="eopf.dask_utils.dask_context_manager")
+    dask_gateway_options = pytest.importorskip("dask_gateway.options")
     # Create mock cluster
     mock_cluster = FakeCluster("foobar")
 
@@ -303,6 +305,10 @@ def test_gateway_mock():
     mock_gateway.connect.side_effect = slow_connect
     mock_gateway.new_cluster.side_effect = slow_new_cluster
     mock_gateway.new_cluster.__name__ = "mocker_new"
+    mock_gateway.cluster_options.return_value = dask_gateway_options.Options(
+        dask_gateway_options.String("image", default="worker:latest", label="Image"),
+        dask_gateway_options.Integer("worker_memory", default=4, min=1, max=32, label="Memory"),
+    )
     mock_gateway.list_clusters.return_value = [
         FakeCluster(name="foo1"),
         FakeCluster(name="foo2"),
@@ -325,9 +331,14 @@ def test_gateway_mock():
                         "n_workers": 4,
                     },
                     client_config={"timeout": "320s"},
-                    connect_timeout=60,
+                        connect_timeout=60,
                 ) as ctx:
                     print(f"DASK Context : {ctx}")
+                assert (
+                    "Available options on gateway: "
+                    "[{'name': 'image', 'value': 'worker:latest'}, {'name': 'worker_memory', 'value': 4}]"
+                    in caplog.text
+                )
 
                 with pytest.raises(DaskClusterNotFound):
                     with DaskContext(

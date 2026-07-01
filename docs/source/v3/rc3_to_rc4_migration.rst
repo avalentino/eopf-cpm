@@ -390,6 +390,29 @@ S3 storage option resolution now uses ``SecretsManager``. Existing payload
 custom code that called ``EOConfiguration.resolve_secret`` should migrate to
 ``SecretsManager.resolve_secret_name``.
 
+**New in rc4: auto-loading a default secret file**
+
+Instead of registering a provider in code, you can now set ``secrets__file``
+in any EOPF configuration file and the provider will be loaded automatically
+the first time a secret is requested:
+
+.. code-block:: toml
+
+   # eopf.toml or any registered configuration file
+   [secrets]
+   file = "/etc/eopf/secrets.yaml"
+
+Or via environment variable (``EOPF_`` prefix maps to ``EOConfiguration``
+after stripping the prefix and lowercasing):
+
+.. code-block:: bash
+
+   export EOPF_SECRETS__FILE=/etc/eopf/secrets.yaml
+
+This is a drop-in replacement for the manual ``add_provider`` call. It is
+particularly useful for deployments where the secret file path comes from a
+configuration file or environment variable rather than code.
+
 See :doc:`secrets_migration` for the full migration.
 
 Path handling changes

@@ -37,12 +37,12 @@ And the default copyright holder is:
 
 ### S3 dataset output
 
-- Path(s): `s3://dpr-cpm-ouptut/cpm/unit_test_data`
+- Path(s): `s3://dpr-cpm-outptut/cpm/unit_test_data`
 - Description: External test data used by the unit test
 - Provenance / source: External S3 storage
 - Copyright holder: 2026 CS - SOPRA STERIA
 - License type: Apache License 2.0
-- Source URL / S3 URI: `s3://dpr-cpm-ouptut/cpm/unit_test_data`
+- Source URL / S3 URI: `s3://dpr-cpm-outptut/cpm/unit_test_data`
 
 ## Notes
 

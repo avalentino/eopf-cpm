@@ -583,11 +583,9 @@ S (analysiS); S and T are used instead of A and F to distinguish them
 from the hexadecimal number and from the platform identifier. This field
 is based on the ``product:timeliness_category`` metadata.
 
-* ``product:timeliness_category`` in ``NR``, ``NRT``, ``NRT-3h``,
-  ``FTD-6h``  <==>  X = ``T``
-* ``product:timeliness_category`` in ``ST``, ``24H``, ``STC``,
-  ``Fast-24h``, ``AL``  <==>  X = ``_``
-* ``product:timeliness_category`` in ``NTC``, ``NT``  <==>  X = ``S``
+* ``product:timeliness_category`` = ``NRT``  <==>  X = ``T``
+* ``product:timeliness_category`` = ``STC``  <==>  X = ``_``
+* ``product:timeliness_category`` = ``NTC``  <==>  X = ``S``
 
 For product types where the auxiliary data quality level is not applicable, X is ‘\_’.
 

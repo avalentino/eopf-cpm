@@ -1,5 +1,3 @@
-.. filepath: /home/florian/dev/eopf-cpm/tests/README.rst
-
 Test input data and licenses
 ============================
 
@@ -37,7 +35,7 @@ And the default copyright holder is:
 - License type: Apache License 2.0
 - Source URL / S3 URI: `s3://dpr-cpm-input/cpm/unit_test_data`
 
-### S3 dataset input
+### S3 dataset output
 
 - Path(s): `s3://dpr-cpm-ouptut/cpm/unit_test_data`
 - Description: External test data used by the unit test

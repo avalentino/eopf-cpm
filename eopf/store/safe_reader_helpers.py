@@ -226,7 +226,7 @@ def load_external_accessors(mapping: dict[str, Any]) -> None:
 def remove_ds_elem_with_empty_dims(ds: Any) -> Any:
     """ "
     Removes DataSet elements, variables and coordinates, that have 0 dimensions.
-    As Xarray zarr writer does not allow data with 0 dimensions to be written.
+    Xarray zarr writer does not allow data with 0 dimensions to be written.
     """
     # remove variables with dimensions 0
     for k, v in ds.items():
@@ -241,5 +241,5 @@ def remove_ds_elem_with_empty_dims(ds: Any) -> Any:
 
 
 def clean_dtree(dtree: DataTree) -> DataTree:
-    """ " Cleans a DataTee from diverse"""
+    """Cleans a DataTee from non-standard data"""
     return dtree.map_over_datasets(remove_ds_elem_with_empty_dims)

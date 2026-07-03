@@ -18,6 +18,7 @@ RUN uv build --wheel --out-dir /opt/dist
 RUN uv export \
     --frozen \
     --no-dev \
+    --extra cluster-plugin \
     --no-editable \
     --no-emit-workspace \
     -o /opt/requirements.txt

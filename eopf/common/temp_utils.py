@@ -57,13 +57,6 @@ EOConfiguration().register_requested_parameter(
     description="S3 secret to use to create temp folder",
 )
 
-EOConfiguration().register_requested_parameter(
-    "temporary__folder_create_folder",
-    param_is_optional=True,
-    default_value=True,
-    description="Create the folder if no exist if True, else raise exception",
-)
-
 
 class S3TemporaryDirectory:
     """Mimics tempfile.TemporaryDirectory but for S3 using fsspec, with automatic cleanup."""
@@ -230,12 +223,6 @@ class EOTemporaryFolder(metaclass=Singleton):
         """Ensure the configured temporary base folder exists."""
         if self._base_anypath.isdir():
             return
-        if not bool(EOConfiguration().temporary__folder_create_folder):
-            raise ValueError(
-                "Temporary base folder EOConfiguration().temporary__folder : {EOConfiguration().temporary__folder}"
-                " doesn't point to an existing folder, use EOConfiguration().temporary__folder_create_folder"
-                " if you want to create it automatically ",
-            )
         self._base_anypath.mkdir()
 
     def _create_temp_target(
@@ -306,12 +293,6 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
     def __init__(self, prefix: str = "eoptmp-") -> None:
         self._base_anypath = AnyPath.cast(EOConfiguration().temporary__folder_local)
         if not self._base_anypath.isdir():
-            if not bool(EOConfiguration().temporary__folder_create_folder):
-                raise ValueError(
-                    "Temporary base folder EOConfiguration().temporary__folder : {EOConfiguration().temporary__folder}"
-                    " doesn't point to an existing folder, use EOConfiguration().temporary__folder_create_folder"
-                    " if you want to create it automatically ",
-                )
             self._base_anypath.mkdir()
         if self._base_anypath.islocal():
             logger.debug(f"Creating local temporary folder in {self._base_anypath}")

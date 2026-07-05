@@ -59,8 +59,6 @@ following template can be found in the installation folder
       temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
       # S3 secret name to get in secrets files, optional, only if using S3
       temporary__folder_s3_secret: test_data
-      # Create the temporary_folder if it does not exist, optional, default to true
-      temporary__folder_create_folder: true
       # Activate the dask monitor
       triggering__dask_monitor__enabled: true
       # Allows the dask monitor to cancel the processing
@@ -378,6 +376,7 @@ general_configuration:
     * **"triggering__opentelemetry_enabled"** : enable optional OpenTelemetry spans for triggering workflows and processing units, default false. When false, OpenTelemetry is not imported.
     * **"triggering__opentelemetry_configure_sdk"** : let CPM install the process-global OpenTelemetry tracer provider and configure the SDK/exporter from standard ``OTEL_*`` environment variables, default true. Set it to false when another bootstrap mechanism already owns the tracer provider, for example ``opentelemetry-instrument``, deployment code, test setup, or a platform-managed OpenTelemetry configuration.
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
+      Missing temporary base folders are created automatically.
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
 
     For ``*_params`` sections, ``secret_alias`` is generic. It resolves a
@@ -385,7 +384,6 @@ general_configuration:
     CPM only applies S3-specific validation/normalization when the target path
     starts with ``s3://``. Non-S3 targets such as ``https://`` keep their
     ``storage_options`` unchanged.
-    * **"temporary__folder_create_folder"** : create the temporary_folder if it does not exist, optional, default to true
     * **"triggering__dask_monitor__enabled"** : Enable the dask monitor, see :ref:`dask_monitor`, default true
     * **"triggering__dask_monitor__cancel"** : Allows to cancel remaining computation, default false
     * **"triggering__dask_monitor__state"** : State in which the computation is cancelled

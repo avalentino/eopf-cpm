@@ -18,8 +18,8 @@ are no longer available.
 It will uses the following EOConfiguration parameters:
 
   - **temporary__folder** : base path to use, can be s3, local or any accepted in AnyPath. Default to tempfile.gettempdir()
+    Missing base folders are created automatically. If creation fails, the underlying filesystem error is raised.
   - **temporary__folder_s3_secret** : s3 secret name to use for s3 credentials. See :ref:`configuration`
-  - **temporary__folder_create_folder** : Create or not the folder if doesn't exists. Default True
   - **temporary__folder_local** : base path to use for local temp folder, only local folder. Default to tempfile.gettempdir()
 
 

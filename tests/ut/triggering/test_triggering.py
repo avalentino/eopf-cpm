@@ -157,7 +157,7 @@ def _mock_processing_unit(
 ) -> mock.Mock:
     processing_unit = mock.Mock()
     processing_unit.identifier = identifier
-    processing_unit.processing_model.return_value = None
+    processing_unit.processor_contract.return_value = None
     processing_unit.get_mandatory_input_list.return_value = mandatory_inputs or []
     processing_unit.get_mandatory_adf_list.return_value = []
     processing_unit.get_processing_complexity.return_value = 1.0
@@ -1694,7 +1694,7 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
     caplog.set_level(logging.INFO, logger="eopf.triggering.workflow")
     processing_unit = mock.Mock()
     processing_unit.identifier = "unit"
-    processing_unit.processing_model.return_value = None
+    processing_unit.processor_contract.return_value = None
     processing_unit.get_mandatory_input_list.return_value = []
     processing_unit.get_mandatory_adf_list.return_value = []
     processing_unit.run.return_value = {"out": DataTree(name="output")}
@@ -1874,7 +1874,7 @@ def test_workflow_teardown_callback_runs_after_pending_output_flush():
 
     processing_unit = mock.Mock()
     processing_unit.identifier = "unit"
-    processing_unit.processing_model.return_value = None
+    processing_unit.processor_contract.return_value = None
     processing_unit.get_mandatory_input_list.return_value = []
     processing_unit.get_mandatory_adf_list.return_value = []
     processing_unit.run.return_value = {"out": DataTree(name="output")}

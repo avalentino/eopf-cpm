@@ -226,6 +226,9 @@ Secrets and storage option handling
   matching binding.
 - ``AnyPath`` and temporary folder secret handling only apply S3 formatting in
   actual S3 code paths.
+- ``temporary__folder_create_folder`` was removed. Missing temporary base
+  folders are now always created automatically. If creation fails, the
+  underlying filesystem or object-store error is raised.
 
 Migration rules for the local worktree
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -269,6 +272,16 @@ with:
    earthdata:
      client_kwargs:
        trust_env: true
+
+Remove ``temporary__folder_create_folder`` from configuration files:
+
+.. code-block:: yaml
+
+   general_configuration:
+     temporary__folder: /scratch/eopf/tmp
+
+CPM now creates ``temporary__folder`` and ``temporary__folder_local`` when they
+are missing.
 
 Current diff scope
 ------------------

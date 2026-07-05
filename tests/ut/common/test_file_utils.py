@@ -206,7 +206,18 @@ def test_resolve_storage_options_from_secrets_uses_secret_binding(tmp_path: Path
 
 
 @pytest.mark.unit
-def test_resolve_storage_options_from_secrets_warns_with_secret_and_s3_path(tmp_path: Path, caplog: pytest.LogCaptureFixture):
+@pytest.mark.parametrize(
+    "binding",
+    [
+        "dpr-cpm-input/cpm/unit_test_data",
+        "s3://dpr-cpm-input/cpm/unit_test_data",
+    ],
+)
+def test_resolve_storage_options_from_secrets_warns_with_secret_and_s3_path(
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    binding: str,
+):
     SecretsManager.clear()
     secrets_manager = SecretsManager()
 
@@ -214,7 +225,7 @@ def test_resolve_storage_options_from_secrets_warns_with_secret_and_s3_path(tmp_
     secret_file.write_text(
         json.dumps(
             {
-                "secret_bindings": {"dpr-cpm-input/cpm/unit_test_data": "test_data"},
+                "secret_bindings": {binding: "test_data"},
                 "test_data": {
                     "key": "resolved-key",
                     "secret": "resolved-secret",
@@ -237,40 +248,6 @@ def test_resolve_storage_options_from_secrets_warns_with_secret_and_s3_path(tmp_
         assert s3_path in msg
         assert "s3_cloud.client_kwargs.endpoint_url" in msg
         assert "s3_cloud.client_kwargs.region_name" in msg
-    finally:
-        SecretsManager.clear()
-
-
-@pytest.mark.unit
-def test_resolve_storage_options_from_secrets_warns_for_s3_scheme_binding(tmp_path: Path, caplog: pytest.LogCaptureFixture):
-    SecretsManager.clear()
-    secrets_manager = SecretsManager()
-
-    secret_file = tmp_path / "secrets.json"
-    secret_file.write_text(
-        json.dumps(
-            {
-                "secret_bindings": {"s3://dpr-cpm-input/cpm/unit_test_data": "test_data"},
-                "test_data": {
-                    "key": "resolved-key",
-                    "secret": "resolved-secret",
-                },
-            },
-        ),
-        encoding="utf-8",
-    )
-
-    try:
-        secrets_manager.add_provider(FileSecretStore(secret_file))
-
-        s3_path = "s3://dpr-cpm-input/cpm/unit_test_data/product"
-        with caplog.at_level(logging.WARNING, logger="eopf.common.file_utils"):
-            result = resolve_storage_options_from_secrets(s3_path, None)
-
-        assert result == {"key": "resolved-key", "secret": "resolved-secret"}
-        msg = caplog.text
-        assert "secret 'test_data'" in msg
-        assert s3_path in msg
     finally:
         SecretsManager.clear()
 

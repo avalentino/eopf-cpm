@@ -113,12 +113,13 @@ def get_product_id_stac_based(
     - Add "_"
     - Take start_datetime as YYYYMMDDTHHMMSS
     - Add "_"
-    - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
+    - Take end_datetime and start_datetime and calculate the difference in seconds (between 00000 to 99999)
     - Add "_"
     - Take the last character of "platform"  (A or B)
-    - Take sat:relative_orbit (between 000 and 999)
+    - Take sat:relative_orbit (between 0000 and 9999)
     - Add "_"
-    - Take product:timeline: if it is NRT add "T";  if it is STC add "_" ; if it is NTC, add "S"
+    - Take product:timeliness_category: if it is NR/NRT/NRT-3h/FTD-6h add "T";
+      if it is ST/24H/STC/Fast-24h/AL add "_"; if it is NTC/NT add "S"
     - Generate a Hexadecimal CRC on 3 characters
     if mission specific provided :
     - Add "_"
@@ -145,9 +146,9 @@ def get_product_id_stac_based(
             - date_utils.get_datetime_from_utc(properties.start_datetime)
         ).total_seconds(),
     )
-    if duration_in_second > 9999:
-        warnings.warn("Maximum sensing duration exceeded, putting 9999 in name")
-        duration_in_second = 9999
+    if duration_in_second > 99999:
+        warnings.warn("Maximum sensing duration exceeded, putting 99999 in name")
+        duration_in_second = 99999
 
     timeline_tag = "X"
     if properties.timeliness_category in ["NR", "NRT", "NRT-3h", "FTD-6h"]:
@@ -166,8 +167,8 @@ def get_product_id_stac_based(
     else:
         mission_specific = ""
     product_id = (
-        f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_"
-        f"{properties.platform_unit}{properties.relative_orbit:03d}_"
+        f"{product_type}_{start_datetime_str}_{duration_in_second:05d}_"
+        f"{properties.platform_unit}{properties.relative_orbit:04d}_"
         f"{timeline_tag}{crc}{mission_specific}"
     )
     return product_id
@@ -183,9 +184,9 @@ def _get_properties_for_product_id(
             raise InvalidProductError("Missing product:timeliness_category attr")
 
         relative_orbit = props["sat:relative_orbit"]
-        if relative_orbit > 999:
-            warnings.warn("Maximum relative_orbit exceeded, putting 999 in name")
-            relative_orbit = 999
+        if relative_orbit > 9999:
+            warnings.warn("Maximum relative_orbit exceeded, putting 9999 in name")
+            relative_orbit = 9999
 
         return FilenameProperties(
             start_datetime=props["start_datetime"],

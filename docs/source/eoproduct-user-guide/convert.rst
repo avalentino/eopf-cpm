@@ -15,19 +15,175 @@ products into supported DataTree-backed storage formats.
 
 
 Dask resources configuration
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For pure I/O conversion using input SAFE without further computation we discourage the use of Dask cluster (even local one)
 as the overhead of small conversion task can be pretty big.
 
-If the ``store__convert__use_multithreading`` EOConfiguration is set to ``True`` (default: ``False``), the Dask cluster will be initialized
-within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
-See :ref:`dask_python_usage` for examples of configuring Dask from
-Python and EOConfiguration.
-The ``eopf convert`` CLI enables this mode with ``--use-multithreading``.
-If no dask configuration is already loaded, call
+If the ``store__convert__use_dask_config`` EOConfiguration is set to
+``True`` (default: ``False``), convert uses the Dask context declared in
+EOConfiguration. The Dask context is initialized with
+:py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using
+:py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
+The ``eopf convert`` CLI enables this mode with ``--use-dask-config``.
+
+This option does not make convert manage parallelism directly. It asks convert
+to use the Dask settings already loaded in
+EOConfiguration, for example the ``dask_context`` section from a configuration
+file or environment variables:
+
+.. code-block:: toml
+
+    [store.convert]
+    use_dask_config = true
+
+    [dask_context]
+    cluster_type = "local"
+
+    [dask_context.cluster_config]
+    n_workers = 2
+    threads_per_worker = 2
+
+For command-line use, the equivalent environment variables are:
+
+.. code-block:: bash
+
+    export EOPF_STORE__CONVERT__USE_DASK_CONFIG=true
+    export EOPF_DASK_CONTEXT__CLUSTER_TYPE=local
+    export EOPF_DASK_CONTEXT__CLUSTER_CONFIG__N_WORKERS=2
+    export EOPF_DASK_CONTEXT__CLUSTER_CONFIG__THREADS_PER_WORKER=2
+
+If no Dask configuration is already loaded, call
 ``EOConfiguration().load_default_file()`` or provide ``dask_context`` values
-explicitly before conversion.
+explicitly before conversion. See :ref:`dask_python_usage` for examples of
+configuring Dask from Python and EOConfiguration.
+
+If a Dask distributed client already exists when conversion starts, convert
+reuses that client and does not create another Dask context.
+
+
+S3 staging and credentials
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+S3 staging
+^^^^^^^^^^
+
+The ``convert`` function and CLI support two independent staging flags:
+
+- ``stage_source`` / ``--stage-source``: download the source product to a local
+  temporary folder before reading. Useful when the source is on S3 and local I/O
+  is faster, or when the reader does not support streaming from S3.
+- ``stage_target`` / ``--stage-output``: write the converted product to a local
+  temporary folder first, then upload it to the (S3) target path.  Avoids partial
+  writes and is often faster than writing many small Zarr chunks directly to S3.
+
+When ``stage_target`` is used while the active Dask client is connected to a
+remote scheduler, convert does not let remote workers write to the runner's
+local staging path. It first materializes the product on the runner, then writes
+the staged product locally and uploads it. For large Zarr outputs that should
+not fit in runner memory, convert uses the experimental sub-DataTree Zarr writer
+(``cpm_zarr_subdatatree`` or ``fast_zarr_subdatatree``) so nodes are computed
+and flushed one at a time. This fallback is only available for Zarr writers.
+
+The memory decision uses ``store__convert__stage_target_memory_fit_safety_ratio``
+(default: ``0.25``), the fraction of currently available runner memory a product
+may use before convert switches staged remote-Dask Zarr output to the
+sub-DataTree writer.
+
+In Python:
+
+.. code-block:: python
+
+    from eopf.store.convert import convert
+
+    convert(
+        "s3://input-bucket/product.SEN3",
+        "s3://output-bucket/products/",
+        target_store_kwargs={"engine": "cpm_zarr", "mode": "w"},
+        stage_source=True,
+        stage_target=True,
+    )
+
+On the command line:
+
+.. code-block:: bash
+
+    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
+        --target-engine cpm_zarr \
+        --stage-source \
+        --stage-output
+
+The local staging folder is controlled by ``temporary__folder_local`` in
+``EOConfiguration``.
+
+S3 credentials via secret aliases
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Instead of passing raw credentials in ``source_store_kwargs`` / ``target_store_kwargs``,
+you can reference a named secret registered in :class:`~eopf.config.secrets_manager.SecretsManager`
+using the ``--source-s3-alias`` and ``--output-s3-alias`` CLI options (or build the
+``storage_options`` dict from the secret yourself in Python).
+
+**Automatic resolution via secret bindings (no alias required)**
+
+The recommended approach when using ``FileSecretStore`` or ``DictSecretStore``
+is to define a ``secret_bindings`` section in your secret file.  Their
+``resolve_secret_name`` implementation then matches the S3 URL prefix
+automatically — no ``--source-s3-alias`` or ``--output-s3-alias`` option
+needed:
+
+.. code-block:: yaml
+
+   # secrets.yaml
+   secret_bindings:
+     s3://input-bucket: input-creds
+     s3://output-bucket: output-creds
+
+   input-creds:
+     key: INPUT_ACCESS_KEY
+     secret: ${INPUT_SECRET_KEY}
+     client_kwargs:
+       endpoint_url: https://s3.example.com
+       region_name: eu-west-1
+
+   output-creds:
+     key: OUTPUT_ACCESS_KEY
+     secret: ${OUTPUT_SECRET_KEY}
+     client_kwargs:
+       endpoint_url: https://s3.example.com
+       region_name: eu-west-1
+
+With the secret file loaded (via ``EOPF_SECRETS__FILE`` or
+``SecretsManager().add_provider(...)``), CPM automatically picks up the right
+credentials for each S3 URL — no ``--source-s3-alias`` or ``--output-s3-alias``
+needed:
+
+.. code-block:: bash
+
+    export EOPF_SECRETS__FILE=/etc/eopf/secrets.yaml
+    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
+        --target-engine cpm_zarr \
+        --stage-source \
+        --stage-output
+
+**Explicit alias (override or when no binding is defined)**
+
+When no ``secret_bindings`` entry matches your URL, or you want to select a
+specific secret explicitly, pass the alias name with ``--source-s3-alias`` /
+``--output-s3-alias``:
+
+.. code-block:: bash
+
+    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
+        --target-engine cpm_zarr \
+        --source-s3-alias my-input-s3 \
+        --output-s3-alias my-output-s3 \
+        --stage-source \
+        --stage-output
+
+The alias names must match top-level keys in the registered secret file.
+Explicit ``storage_options`` passed via Python always take precedence over
+both bindings and aliases.
 
 
 
@@ -46,7 +202,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     from eopf.store.convert import convert
 
     EOConfiguration().load_default_file()
-    EOConfiguration()["store__convert__use_multithreading"] = False
+    EOConfiguration()["store__convert__use_dask_config"] = False
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -89,7 +245,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     from eopf.common.file_utils import AnyPath
 
     EOConfiguration().load_default_file()
-    EOConfiguration()["store__convert__use_multithreading"] = False
+    EOConfiguration()["store__convert__use_dask_config"] = False
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -113,18 +269,21 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
 The conversion supports conversion both from local and remote s3 storage, from SAFE/SEN3/zip legacy zip formats.
 However, some limitations apply:
-- For Sentinel-2 products on remote s3 storage, the convert function will download the product automatically in a temporary folder;
-due to current limitations of rasterio on reading large JP2000 from s3. Make sure enough space is available on your computer under /tmp/eopf_<>.
-- All products in zip format, either stored locally or on remote storage, will be decompressed in a temporary folder; due to limitations
-of reading various data formats from zip format. Make sure enough space is available on your computer under /tmp/eopf_<>.
 
+- **Zip files** (``*.SAFE.zip``, ``*.SEN3.zip``, ``*.nc.zip``, etc.) are **not decompressed** to disk. Instead,
+  they are opened transparently as virtual filesystems using fsspec's zip backend. The zip file is read in-place,
+  whether it is stored locally or on remote S3. Note that random-access reads inside a zip over S3 can be slow;
+  use ``--stage-source`` (CLI) or ``stage_source=True`` (API) to download the zip locally first when performance
+  matters (see :ref:`s3-staging-and-credentials`).
+- For most product types on remote s3 storage, direct reading is not supported and ``stage_source=True`` must be
+  used. Only Sentinel-1 and Sentinel-3 have limited ``direct_read`` support.
 
 For Sentinel-1 and Sentinel-3 products we provide the user the ability to read products directly from s3 storage, via direct_read parameter.
 Nevertheless, the parameter is set by default to False, as directly reading from s3 storage can result in longer conversion times.
 To demonstrate this, we have tested various product types' conversion from local storage, s3 storage with temporary download (indirect read),
 s3 direct read, and s3 indirect read from zip format; see table below for results. Note, the remote storage was located more than 1000km away
-from the computer carrying in the conversion. With indirect reading, the convert will first download and the product, under /tmp/eopf_<>,
-unzip if necessary and then carry the conversion starting from the local copies.
+from the computer carrying in the conversion. With indirect reading, the convert will download the product (as-is, including zip files) under /tmp/eopf_<>
+and then carry the conversion starting from the local copy.
 
 ============== ====================== ========================= ====================== =========================
  Product type   local convert (safe)   s3 indirect read (safe)   s3 direct read (safe)  s3 indirect read zipped
@@ -181,7 +340,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    # Add this parameter if you want to overwrite the output of the conversion if it already exists
    target_store_config = dict(mode="w")
    source_store_config = {"storage_options" :S3_CONFIG}
-   EOConfiguration()["store__convert__use_multithreading"] = False
+   EOConfiguration()["store__convert__use_dask_config"] = False
 
    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
    result = convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config,source_store_kwargs=source_store_config)
@@ -201,7 +360,7 @@ Aside from connection credentials, you can define custom parameters for stores t
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', 'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
-    EOConfiguration()["store__convert__use_multithreading"] = False
+    EOConfiguration()["store__convert__use_dask_config"] = False
 
     # ADD YOUR CUSTOM CONFIGURATION
     from eopf.common.type_utils import get_blosc_codec
@@ -224,11 +383,12 @@ By default, eopf-cpm use the following configurations for writing stores:
 
 .. note::
 
-   Please note the following limitations on the current version of the EOPF-CPM conversion
-    - If you want to use an archive as input of the conversion, please note that only ``.zip`` extension is handled (not ``.tar.gz``).
-    - Conversion does not handle the generation of output archives. In other words, you can specify a path to a zip file
-      or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
-      output_path of the conversion.
+   Please note the following limitations on the current version of the EOPF-CPM conversion:
+
+   - Only ``.zip`` archives are supported as input (not ``.tar.gz``). Zip files are opened transparently as virtual
+     filesystems using fsspec — they are **not** extracted to disk. The zip extension is auto-detected; you may also
+     use the explicit ``zip::`` prefix (e.g. ``zip::/path/to/product.SAFE.zip``).
+   - Output archives are not supported. The output path must be a regular (non-zipped) path.
 
 EODataTreeZarrWriter
 ~~~~~~~~~~~~~~~~~~~~

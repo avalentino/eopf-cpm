@@ -487,68 +487,93 @@ class DaskContext:
             from dask_gateway.auth import get_auth  # pylint: disable=import-outside-toplevel
             from dask_gateway.client import ClusterStatus  # pylint: disable=import-outside-toplevel
 
-            # setup gateway Auth
-            # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
-            if "auth" in self._cluster_config:
-                auth_kwargs = self._cluster_config.pop("auth")
-                dask.config.set(gateway__auth__kwargs=auth_kwargs)
-                auth_type = auth_kwargs.pop("type", None)
-                auth = get_auth(auth_type)
-            else:
-                auth = None  # can be omitted if in a dask gateway environment
-            # Number of workers
+            auth = self._gateway_auth(get_auth)
             n_workers: Optional[int | dict[str, Any]] = self._cluster_config.pop("n_workers", None)
-            # setup gateway
             gateway_url = self._cluster_config.pop("address", None)  # can be omitted if in a dask gateway environment
             gateway = Gateway(address=gateway_url, auth=auth)
-            logger.info(f"Available options on gateway: {gateway.cluster_options(use_local_defaults=False)}")
-            # reuse existing cluster ?
+            gateway_options = gateway.cluster_options(use_local_defaults=False)
+            logger.info(
+                "Available options on gateway: %s",
+                [{"name": name, "value": value} for name, value in gateway_options.items()],
+            )
+
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
             connect_timeout = self._connect_timeout
             if previous_cluster_name is not None:
-                available_clusters = [
-                    cluster.name for cluster in gateway.list_clusters() if cluster.status == ClusterStatus.RUNNING
-                ]
-                if previous_cluster_name in available_clusters:
-                    logger.info(f"Reusing previous cluster {previous_cluster_name}")
-                    logger.debug(
-                        f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
-                    )
-                    try:
-                        cluster = functions_utils.run_with_timeout(
-                            gateway.connect,
-                            timeout=connect_timeout,
-                            cluster_name=previous_cluster_name,
-                            **self._cluster_config,
-                        )
-                    except TimeOutError as exc:
-                        raise DaskClusterTimeout(
-                            f"Connecting to Dask Gateway cluster {previous_cluster_name} "
-                            f"timed out after {connect_timeout} seconds.",
-                        ) from exc
-                else:
-                    raise DaskClusterNotFound(
-                        f"Previous cluster not found on the gateway : {previous_cluster_name}, "
-                        f"available : {available_clusters}",
-                    )
+                cluster = self._connect_gateway_cluster(
+                    gateway=gateway,
+                    gateway_url=gateway_url,
+                    previous_cluster_name=previous_cluster_name,
+                    running_status=ClusterStatus.RUNNING,
+                    connect_timeout=connect_timeout,
+                )
             else:
-                logger.info(f"Creating new cluster with config {self._cluster_config}")
-                try:
-                    cluster = functions_utils.run_with_timeout(
-                        gateway.new_cluster,
-                        **self._cluster_config,
-                        timeout=connect_timeout,
-                    )
-                except TimeOutError as exc:
-                    raise DaskClusterTimeout(
-                        f"Creating a new cluster timed out after {connect_timeout} seconds.",
-                    ) from exc
-            # scale the cluster
+                cluster = self._create_gateway_cluster(gateway=gateway, connect_timeout=connect_timeout)
+
             if n_workers is not None:
                 self._scale_gateway_cluster(cluster, n_workers)
             self._cluster = cluster
         except ModuleNotFoundError as exc:
             raise PackageNotFoundError("Package dask_gateway should be installed.") from exc
+
+    def _gateway_auth(self, get_auth: Callable[[str | None], Any]) -> Any:
+        """
+        Build Dask Gateway authentication from cluster configuration.
+
+        The ``auth`` block is optional because gateway deployments may provide
+        authentication through their environment.
+        """
+        if "auth" not in self._cluster_config:
+            return None
+
+        auth_kwargs = self._cluster_config.pop("auth")
+        dask.config.set(gateway__auth__kwargs=auth_kwargs)
+        auth_type = auth_kwargs.pop("type", None)
+        return get_auth(auth_type)
+
+    def _connect_gateway_cluster(
+        self,
+        *,
+        gateway: Any,
+        gateway_url: str | None,
+        previous_cluster_name: str,
+        running_status: Any,
+        connect_timeout: int,
+    ) -> Any:
+        """Connect to a named running gateway cluster or raise a typed error."""
+        available_clusters = [cluster.name for cluster in gateway.list_clusters() if cluster.status == running_status]
+        if previous_cluster_name not in available_clusters:
+            raise DaskClusterNotFound(
+                f"Previous cluster not found on the gateway : {previous_cluster_name}, "
+                f"available : {available_clusters}",
+            )
+
+        logger.info(f"Reusing previous cluster {previous_cluster_name}")
+        logger.debug(f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status")
+        try:
+            return functions_utils.run_with_timeout(
+                gateway.connect,
+                timeout=connect_timeout,
+                cluster_name=previous_cluster_name,
+                **self._cluster_config,
+            )
+        except TimeOutError as exc:
+            raise DaskClusterTimeout(
+                f"Connecting to Dask Gateway cluster {previous_cluster_name} "
+                f"timed out after {connect_timeout} seconds.",
+            ) from exc
+
+    def _create_gateway_cluster(self, *, gateway: Any, connect_timeout: int) -> Any:
+        """Create a new gateway cluster with timeout-aware error translation."""
+        logger.info(f"Creating new cluster with config {self._cluster_config}")
+        try:
+            return functions_utils.run_with_timeout(
+                gateway.new_cluster,
+                **self._cluster_config,
+                timeout=connect_timeout,
+            )
+        except TimeOutError as exc:
+            raise DaskClusterTimeout(f"Creating a new cluster timed out after {connect_timeout} seconds.") from exc
 
     def _scale_gateway_cluster(
         self,

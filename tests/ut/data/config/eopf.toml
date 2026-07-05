@@ -31,7 +31,8 @@ level = "DEBUG"
 packet_cache_size = 20000
 
 [store.convert]
-use_multithreading = false
+use_dask_config = false
+stage_target_memory_fit_safety_ratio = 0.25
 
 #[zarr]
 #format = 3

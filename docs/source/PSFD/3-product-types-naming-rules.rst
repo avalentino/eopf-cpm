@@ -560,7 +560,7 @@ The product type is also available in the STAC discovery metadata product:type.
 
 Sentinel product (file) names are built using a schema:
 
-MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[\_Z\*]
+MMMSSSCCC_YYYYMMDDTHHMMSS_UUUUU_PRRRR_XVVV[\_Z\*]
 
 (type, time, duration, platform and relative orbit, aux level and quasi-unique identification,
 type-specific part)
@@ -572,20 +572,20 @@ MMMSSSCCC 9 characters product type
 YYYYMMDDTHHMMSS acquisition start time (time of first instrumental
 measurement without milliseconds and microseconds) in ISO 8601 format
 
-UUUU acquisition duration in seconds, 0000..9999 (9999 is used when the duration is more than 9999s)
+UUUUU acquisition duration in seconds, 00000..99999 (99999 is used when the duration is more than 99999s)
 
 P platform, A, B, C, …
 
-RRR relative orbit number or pass/track number for MWR&SRAL, 000..999
+RRRR relative orbit number or pass/track number for MWR&SRAL, 0000..9999
 
-X auxiliary data consolidation level, T (forecasT) or S (analysiS),
-(S and T are used instead of A and F to distinguish them from the
-hexadecimal number and from the platform identifier); note that this
-field is based on the product:timeline metadata.
+X auxiliary data consolidation level, T (forecasT), \_ (short-term) or
+S (analysiS); S and T are used instead of A and F to distinguish them
+from the hexadecimal number and from the platform identifier. This field
+is based on the ``product:timeliness_category`` metadata.
 
-* product:timeline = NRT  <==>  X = T
-* product:timeline = STC  <==>  X = _
-* product:timeline = NTC  <==>  X = S
+* ``product:timeliness_category`` = ``NRT``  <==>  X = ``T``
+* ``product:timeliness_category`` = ``STC``  <==>  X = ``_``
+* ``product:timeliness_category`` = ``NTC``  <==>  X = ``S``
 
 For product types where the auxiliary data quality level is not applicable, X is ‘\_’.
 
@@ -608,7 +608,7 @@ These extensions are rather free and are not yet defined for the nominal product
 
 Example:
 
-S01SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV
+S01SEWOCN_20210926T090903_00064_B0175_S28C_5464A_SV
 
 with
 
@@ -616,9 +616,9 @@ S01SEWOCN type name
 
 20210926T090903 acquisition start time in UTC
 
-0064 duration of 64 seconds
+00064 duration of 64 seconds
 
-B platform Sentinel-1 B, 175 relative orbit 175
+B platform Sentinel-1 B, 0175 relative orbit 175
 
 S analysis level of consolidated auxiliary data, 28C quasi-unique number
 
@@ -647,12 +647,12 @@ Details of these formats are defined in section 4.
 
 Examples of product names:
 
-- ``S01SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV``
-- ``S01SEWGRD_20210926T090903_0064_B175_S4A9_5464B_DH``
-- ``S02MSIL1C_20190313T123122_0028_A015_T7F0_35VPH``
-- ``S03ALTL2H_20230121T070448_3029_B075_T1EC_004``
-- ``S03OLCEFR_20220119T092920_0180_B061_S34C``
-- ``S03SLSRBT_20220512T023357_0180_A085_S852``
+- ``S01SEWOCN_20210926T090903_00064_B0175_S28C_5464A_SV``
+- ``S01SEWGRD_20210926T090903_00064_B0175_S4A9_5464B_DH``
+- ``S02MSIL1C_20190313T123122_00028_A0015_T7F0_35VPH``
+- ``S03ALTL2H_20230121T070448_03029_B0075_T1EC_004``
+- ``S03OLCEFR_20220119T092920_00180_B0061_S34C``
+- ``S03SLSRBT_20220512T023357_00180_A0085_S852``
 
 Examples of EOPF products are available on
 \ https://dpr-common.s3.sbg.io.cloud.ovh.net/index.html\

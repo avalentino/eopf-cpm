@@ -173,5 +173,10 @@ This concerns the logging path, configuration or secrets.
 
 All paths, parameters and storage_options are forwarded to eopf.open_datatree or eopf.write_datatree
 
+``*_params`` sections now use ``secret_alias`` when they need to resolve
+storage options from the secrets manager. The former ``s3_secret_alias`` key is
+gone. S3-specific configuration validation is only applied when the target path
+starts with ``s3://``.
+
 As said in the store migration guide the lifecycle of the delayed writing is now handled in triggering and no longer in the
 stores

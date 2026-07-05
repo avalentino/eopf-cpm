@@ -32,8 +32,10 @@ to the ``common`` secret:
      "common": {
        "key": "YOUR_S3_BUCKET_ACCESS_KEY",
        "secret": "${YOUR_S3_BUCKET_SECRET_KEY}",
-       "endpoint_url": "URL",
-       "region_name": "REGION"
+       "client_kwargs": {
+         "endpoint_url": "URL",
+         "region_name": "REGION"
+       }
      }
    }
 
@@ -88,3 +90,6 @@ Triggering
 
 Triggering payloads can still list secret files in the ``secret`` section.
 These files are loaded with ``FileSecretStore`` before the workflow runs.
+Payload ``*_params`` sections use ``secret_alias`` to resolve a secret and
+forward it as ``storage_options``. S3-specific validation is only applied for
+``s3://`` targets.

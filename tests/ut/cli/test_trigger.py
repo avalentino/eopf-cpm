@@ -263,7 +263,10 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     with open(TRIGGER_YAML_S3_FILE_FILLED) as f:
         data = yaml.safe_load(f)
 
-    storage_options = resolve_storage_options(data["io"]["output_products"][0]["writer_params"])["storage_options"]
+    storage_options = resolve_storage_options(
+        data["io"]["output_products"][0]["writer_params"],
+        data["io"]["output_products"][0]["path"],
+    )["storage_options"]
     output_product = AnyPath.cast(
         data["io"]["output_products"][0]["path"],
         **storage_options,
@@ -612,6 +615,7 @@ def test_extract_payload(trigger_class, payload, monkeypatch):
         )
         assert product.reader_params == resolve_storage_options(
             input_product_data.get("store_params", {}),
+            input_product_data.get("path"),
         )
 
     output_product_data = payload["io"].get("output_products")
@@ -629,6 +633,7 @@ def test_extract_payload(trigger_class, payload, monkeypatch):
             "store_params",
             {},
         ),
+        output_product_data[0].get("path"),
     )
 
     assert parsers_results.context_managers == []

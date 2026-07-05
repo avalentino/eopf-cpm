@@ -106,6 +106,50 @@ SAMPLE_OL_1_EFR_ZIP = (
 )
 
 
+@pytest.mark.unit
+def test_resolve_storage_options_formats_secret_alias_for_s3_path():
+    with mock.patch("eopf.triggering.general_utils.SecretsManager") as secrets_manager:
+        secrets_manager.return_value.secrets.return_value = {
+            "key": "my-key",
+            "secret": "my-secret",
+            "client_kwargs": {
+                "endpoint_url": "https://s3.example.com",
+                "region_name": "eu-west-1",
+            },
+        }
+
+        result = resolve_storage_options({"secret_alias": "common"}, "s3://bucket/data")
+
+    assert result == {
+        "storage_options": {
+            "key": "my-key",
+            "secret": "my-secret",
+            "client_kwargs": {
+                "endpoint_url": "https://s3.example.com",
+                "region_name": "eu-west-1",
+            },
+        },
+    }
+
+
+@pytest.mark.unit
+def test_resolve_storage_options_keeps_non_s3_secret_alias_raw():
+    with mock.patch("eopf.triggering.general_utils.SecretsManager") as secrets_manager:
+        secrets_manager.return_value.secrets.return_value = {
+            "token": "abc123",
+            "username": "user",
+        }
+
+        result = resolve_storage_options({"secret_alias": "common"}, "/tmp/data")
+
+    assert result == {
+        "storage_options": {
+            "token": "abc123",
+            "username": "user",
+        },
+    }
+
+
 def _mock_processing_unit(
     identifier: str,
     *,
@@ -951,7 +995,10 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
             assert EOReaderRegistry.contains(product.engine)
 
         assert product.path == input_product_data.get("path")
-        assert product.reader_params == resolve_storage_options(input_product_data.get("reader_params", {}))
+        assert product.reader_params == resolve_storage_options(
+            input_product_data.get("reader_params", {}),
+            input_product_data.get("path"),
+        )
 
     output_product_data = payload["io"].get("output_products")
 
@@ -967,6 +1014,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
             "writer_params",
             {},
         ),
+        output_product_data[0].get("path"),
     )
 
     # external import test

@@ -20,11 +20,11 @@ file handling utilities
 """
 
 import json
+import logging
 import os
 import posixpath
 import re
 import shutil
-import warnings
 from collections.abc import Hashable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -51,7 +51,7 @@ from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 from fsspec.utils import get_protocol
 
-from eopf.exceptions import JSONParsingError, MissingConfigurationParameterError
+from eopf.exceptions import JSONParsingError
 
 if TYPE_CHECKING:
     from obstore.store import S3Config
@@ -63,6 +63,8 @@ PROTOCOL_MARK = "://"
 PROTOCOL_SEP = "::"
 
 URL_PROTOCOLS = ("s3://", "file://", "http://", "https://")
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -263,7 +265,7 @@ def resolve_storage_options_from_secrets(
 
     # Format and validate credentials
     opts = {} if opts is None else dict(opts)
-    creds = format_s3_cloud_config(cfg.secrets(secret_name))
+    creds = format_s3_cloud_config(cfg.secrets(secret_name), source=f"secret '{secret_name}' for S3 path '{filename}'")
 
     # Merge without overriding explicit user values
     for k, v in creds.items():
@@ -385,7 +387,10 @@ class AnyPath:
                 from eopf.config.secrets_manager import SecretsManager
 
                 if (new_secret := SecretsManager().resolve_secret_name(path)) is not None:
-                    credentials: dict[str, Any] = format_s3_cloud_config(SecretsManager().secrets(new_secret))
+                    credentials: dict[str, Any] = format_s3_cloud_config(
+                        SecretsManager().secrets(new_secret),
+                        source=f"secret '{new_secret}' for S3 path '{path}'",
+                    )
                 else:
                     credentials = {}
                 # Merge credentials into kwargs
@@ -1452,9 +1457,9 @@ def file_md5(file_path: AnyPath | str) -> str:
     return md5_hash.hexdigest()
 
 
-def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
+def format_s3_cloud_config(s3_cloud: dict[str, Any], source: str | None = None) -> dict[str, Any]:
     """
-    Validate and normalize S3 filesystem configuration.
+    Validate S3 filesystem configuration.
 
     Parameters
     ----------
@@ -1470,24 +1475,13 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
                 },
             }
 
-        Deprecated format::
-
-            {
-                "key": "<key>",
-                "secret": "<secret>",
-                "endpoint_url": "<url>",
-                "region_name": "<region>",
-            }
+    source :
+        Optional secret name or S3 path context included in validation errors.
 
     Returns
     -------
     dict[str, Any]
         Formatted S3 cloud configuration.
-
-    Raises
-    ------
-    MissingConfigurationParameterError
-        If a required S3 filesystem configuration parameter is missing.
     """
     retval = s3_cloud.copy()
 
@@ -1501,26 +1495,19 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
             missing.append(f"s3_cloud.{key}")
 
     client_kwargs = s3_cloud.get("client_kwargs")
-    if client_kwargs is None:
-        warnings.warn(
-            "endpoint_url and region_name should be provided in client_kwargs",
-            DeprecationWarning,
-        )
-        retval["client_kwargs"] = {}
-        for key in required_client_kwargs:
-            if key not in s3_cloud:
-                missing.append(f"s3_cloud.{key}")
-            else:
-                retval["client_kwargs"][key] = s3_cloud[key]
-                retval.pop(key)
-    else:
+    if client_kwargs is not None:
         for key in required_client_kwargs:
             if key not in client_kwargs:
                 missing.append(f"s3_cloud.client_kwargs.{key}")
+    else:
+        missing.extend(f"s3_cloud.client_kwargs.{key}" for key in required_client_kwargs)
 
     if missing:
-        raise MissingConfigurationParameterError(
-            "Missing required S3 configuration parameter(s): " + ", ".join(missing),
+        context = f" for {source}" if source else ""
+        logger.warning(
+            "Missing S3 configuration parameter(s)%s: %s. Falling back to filesystem or environment defaults.",
+            context,
+            ", ".join(missing),
         )
     return retval
 

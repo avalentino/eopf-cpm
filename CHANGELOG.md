@@ -12,6 +12,8 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 ### Description
 
+- Include the secret name or S3 path context in S3 secret resolution validation errors.
+
 
 
 ### Issues

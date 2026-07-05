@@ -197,7 +197,7 @@ corresponding to the sum of two input DataArrays.
         PROCESSOR_NAME = "MyNewProcessor"
         PROCESSOR_VERSION = "1.0.0"
         PROCESSOR_LEVEL = "Level-2 Product"
-        PROCESSOR_MODEL = False
+        PROCESSOR_CONTRACT = False
 
         def __init__(self,identifier: Any = ""):
             super().__init__(identifier)
@@ -516,7 +516,8 @@ This functionality is flagged as optional but highly recommended for real proces
 
 The validation of the correct input variables attributes and so on are done using a Pydantic model.
 
-To enable it you have to set the PROCESSOR_MODEL flag to True on your class implementing the EOProcessingUnit interface
+To enable it you have to set the ``PROCESSOR_CONTRACT`` flag to ``True`` on your class implementing the
+``EOProcessingUnit`` interface.
 
 .. note::
 
@@ -641,7 +642,7 @@ Processing units can be setup to automatically add an history event at the end o
         PROCESSOR_NAME = "TestHistoryProcessor"
         PROCESSOR_VERSION = "1.2"
         PROCESSOR_LEVEL = "Level-2 Product"
-        PROCESSOR_MODEL = False
+        PROCESSOR_CONTRACT = False
 
         def __init__(self, identifier: Any = "") -> None:
             super().__init__(identifier)

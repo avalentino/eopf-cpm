@@ -70,7 +70,7 @@ breakpoints: # Optional
   folder: ./breakpoints # define the breakpoint folder
   breakpoints_params:
     # storage options from the secret file
-    s3_secret_alias: common
+    secret_alias: common
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:

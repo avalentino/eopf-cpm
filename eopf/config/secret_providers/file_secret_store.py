@@ -110,7 +110,18 @@ class FileSecretStore:
         """Return the first secret name whose binding prefix matches ``path``."""
         if "secret_bindings" not in self._secrets:
             return None
-        for k, v in self._secrets["secret_bindings"].items():
-            if path.startswith(k):
-                return v
-        return None
+
+        candidates = {path}
+        if path.startswith("s3://"):
+            candidates.add(path[len("s3://") :])
+        else:
+            candidates.add(f"s3://{path}")
+
+        matches = [
+            (binding, secret_name)
+            for binding, secret_name in self._secrets["secret_bindings"].items()
+            if any(candidate.startswith(binding) for candidate in candidates)
+        ]
+        if not matches:
+            return None
+        return max(matches, key=lambda item: len(item[0]))[1]

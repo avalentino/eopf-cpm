@@ -119,7 +119,7 @@ class EOImageGeneratorUnit(EOProcessingUnit):
     """Generate synthetic image products for triggering and processing tests."""
 
     PROCESSOR_NAME = "EOImageGeneratorUnit"
-    PROCESSOR_MODEL = False
+    PROCESSOR_CONTRACT = False
 
     @eopf_breakpoint_decorator(identifier="eo_image_generator")
     def run(
@@ -228,7 +228,7 @@ class EOHeavyProcessingUnit(EOProcessingUnit):
     """Apply synthetic Dask-backed image operations to generated products."""
 
     PROCESSOR_NAME = "EOHeavyProcessingUnit"
-    PROCESSOR_MODEL = False
+    PROCESSOR_CONTRACT = False
 
     def run(
         self,

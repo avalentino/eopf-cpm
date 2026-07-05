@@ -23,7 +23,7 @@ from .product import datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F4
 from .store.reader_dispatcher import open_datatree
 from .store.writer_dispatcher import write_datatree
 
-__version__ = "3.0.0rc4"
+__version__ = "3.0.0"
 
 
 # More features to be imported and listed here

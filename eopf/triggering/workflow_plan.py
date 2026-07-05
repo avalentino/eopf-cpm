@@ -349,7 +349,7 @@ class WorkflowPlanner:
             punits_indices[workflow_unit.identifier] = index
             indexed_unit_workflow[index] = workflow_unit
             index += 1
-            model: EOProcessingModel | None = workflow_unit.processing_unit.processing_model()
+            model: EOProcessingModel | None = workflow_unit.processing_unit.processor_contract()
             if model is not None:
                 self._validate_io_keys(model, workflow_unit)
             for output in workflow_unit.outputs.items():

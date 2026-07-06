@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.8.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.8.0>`_,
+`3.0.0rc4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0rc4>`_,
 
 
 Software release overview
 -------------------------
 
-EOPF-CPM latest release: `2.8.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.8.0>`_,
+EOPF-CPM latest release: `3.0.0rc4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0rc4>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,9 +35,11 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-This version focuses on correcting/updating several mappings and improving testing procedures.
+This version focuses on aligning mappings of CPM version 3.X.Y with the last version of 2.X.Y (2.8.1).
 
-A last minute patch was added to correct datetime64 variable dtype conversion, issue might arise.
+Nevertheless, some issues still exists, and will be corrected in the next release:
+- Sentinel-1 and Sentinel-2 L0 products can not be converted
+- Sentinel-1 L1 and L2 mappings are not yet mature, major changes are still to be expected.
 
 For a global overview of mappings' status see `supported formats <./eoproduct-user-guide/supported_formats.rst>`_
 
@@ -46,40 +48,22 @@ Evolution since previous version
 
 **Content of the release:**
 
-Evolutions of 2.8.0:
+Evolutions of 3.0.0rc4:
 
-- Add guidance for accessing test data: see MR `956 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/956>`_
-- New integration tests added: see MR `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/620>`_
-- Add proj stac extension: see MR `1140 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1140>`_
-- Replace pytest lazy-fixture with lazy-fixtures: see MR `1142 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1142>`_
-- Update of product pydantic models: see MR `1164 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1164>`_
-- Patch to correct datetime64 variable conversion: see commit `7217d76aa4a9aeadd1f7af8c0f82e4abf62519d4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1158/diffs?commit_id=7217d76aa4a9aeadd1f7af8c0f82e4abf62519d4>`_
-- Multiple corrections to product mappings, as detailed below.
+- sxgeo installation via public address: see MR `1215 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1215>`_
+- triggering allows writing to local disk and then pushing to s3: see MR `1212 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1212>`_
+- EORunner retrieves the output products after running a processor : see MR `1211 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1211>`_
+- Trigerring exposes metrics : see MR `1206 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1206>`_
+- Upon receiving SIGINT CPM now clearns everything and kills the running processor: see MR `1205 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1205>`_
+- Triggering refactor: see MR `1198 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1198>`_
 
 Product related:
 
-- S01 (only Level-1 and Level-2):
-
-    - fix azimuth noise annotation: see MR `1146 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1146>`_
-    - SLC add missing burst geometry polygon: see MR `1136 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1136>`_
-    - add STAC metadata at product level: see MR `1069 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1069>`_
-
-- S02:
-
-    - L1A, L1B add pydantic models: : see MR `1151 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1151>`_
-    - L2A remove masking and scale for SCL: see MR `1144 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1144>`_
-- S03:
-
-    - SRAL mappings updates: see MR `1166 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1166>`_ and MR `1133 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1133>`_
-    - S03SLSFRP mapping update: see MR `1159 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1159>`_ and commit `1dce64e65010394356d856a33eee1246dd7cb156 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1158/diffs?commit_id=1dce64e65010394356d856a33eee1246dd7cb156>`_
-    - SYN mappings updates: see MRs `1141 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1141>`_, `1132 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1132>`_, `1101 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1101>`_
-    - S03OLCEFR mapping update: see MR `1137 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1137>`_
+All product mappings were aligned with the last version of CPM 2.X.Y, i.e., 2.8.1. No specific changes were done for this release.
 
 Dask improvements:
 
-Default local cluster configuration changed to 2 workers and 2 threads per worker, as it was empirically determined
-to better generic configuration for EOPF-CPM activities: see commit `9d91a1c0136e0770a512a4642a7fc1fb6ddb8a78 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1158/diffs?commit_id=9d91a1c0136e0770a512a4642a7fc1fb6ddb8a78>`_
-
+No specific dask improvement
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

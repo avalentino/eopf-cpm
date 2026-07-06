@@ -218,9 +218,9 @@ def setup_basic_logging(
     format_str = DEFAULT_LOG_FORMAT if format is None else format
     normalized_level = _normalize_level(level)
     if file is not None:
-        logging.basicConfig(level=normalized_level, format=format_str, filename=file)
+        logging.basicConfig(level=normalized_level, format=format_str, filename=file, force=True)
     else:
-        logging.basicConfig(level=normalized_level, format=format_str)
+        logging.basicConfig(level=normalized_level, format=format_str, force=True)
     if obfuscate:
         install_password_filter()
 

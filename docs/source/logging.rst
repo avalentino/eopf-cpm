@@ -10,6 +10,10 @@ eopf-cpm uses the standard Python :mod:`logging` package. The
 configuration files, setting up basic logging, resetting logger state, and
 adjusting Dask logger levels.
 
+eopf-cpm does not load any default logging configuration automatically anymore.
+Applications and processors must configure logging explicitly, either with their
+own Python logging configuration or with the helper functions shown below.
+
 ``EOConfiguration().logging__level`` is no longer enforced globally. It is only
 used by triggering when ``triggering__use_basic_logging`` calls
 :func:`logging.basicConfig`; JSON/YAML logging configuration files keep the

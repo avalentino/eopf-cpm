@@ -26,8 +26,6 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-import psutil
-
 from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath, join_uri, resolve_storage_options_from_secrets
 from eopf.common.temp_utils import EOLocalTemporaryFolder
@@ -37,9 +35,8 @@ from eopf.computing.types import DataType, is_iterable
 from eopf.dask_utils.dask_helpers import get_distributed_client
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError, TriggerInvalidWorkflow
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
-from eopf.store.constants import ZARR_EXTENSIONS
+from eopf.store.staging import prepare_staged_local_write
 from eopf.store.writer_dispatcher import get_writer_by_name
-from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering.interfaces import PathType
 from eopf.triggering.workflow_types import OutputWriteStatus
 
@@ -63,7 +60,7 @@ EOConfiguration().register_requested_parameter(
     DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
     description=(
         "Fraction of available runner memory a staged S3 Zarr output may use before switching to "
-        "experimental write_by_subdatatree"
+        "the experimental sub-DataTree writer"
     ),
 )
 EOConfiguration().register_requested_parameter(
@@ -86,14 +83,12 @@ EOConfiguration().register_requested_parameter(
 )
 
 
-def _is_dask_delayed(value: object) -> bool:
-    """Return whether ``value`` is a Dask delayed object without requiring Dask."""
-    if not module_available("dask"):
-        return False
+if module_available("dask"):
+    from dask.delayed import Delayed as DaskDelayed
 
-    from dask.delayed import Delayed
-
-    return isinstance(value, Delayed)
+    DASK_DELAYED_TYPES: tuple[type[Any], ...] = (DaskDelayed,)
+else:
+    DASK_DELAYED_TYPES = ()
 
 
 def _compute_dask_collection(collection: Any) -> list[Any]:
@@ -238,7 +233,7 @@ class ProductWriter:
                 product_path=product_path,
             )
         write_submit_seconds = time.perf_counter() - write_started_at
-        if _is_dask_delayed(writer_result):
+        if isinstance(writer_result, DASK_DELAYED_TYPES):
             writer_future = _compute_dask_collection(writer_result)
             job: Job = DaskWriteJob(futures=writer_future)
             logger.info(
@@ -266,7 +261,7 @@ class ProductWriter:
             engine=engine,
             job=job,
             write_started_at=write_started_at,
-            write_is_delayed=_is_dask_delayed(writer_result),
+            write_is_delayed=isinstance(writer_result, DASK_DELAYED_TYPES),
             write_submit_seconds=write_submit_seconds,
             write_finished_at=write_finished_at,
         )
@@ -297,46 +292,37 @@ class ProductWriter:
         cleanup_immediately = True
         try:
             local_product_path = (staging_folder / Path(product_path).name).fs_path
-            has_remote_client = self._has_remote_distributed_client()
-            local_writer_params = self._local_staging_writer_params(
-                writer_params,
-                force_compute=has_remote_client,
+            logger.warning(
+                "Experimental feature: S3 output staging writes %s through a local temporary product before upload. "
+                "Behavior and failure recovery may change in a future release.",
+                product_path,
             )
             logger.info("Staging S3 output %s through local path %s", product_path, local_product_path)
             local_write_started_at = time.perf_counter()
-            if self._should_write_zarr_by_subdatatree(
+            staged_write = prepare_staged_local_write(
                 eo_data=eo_data,
                 engine=engine,
                 product_path=product_path,
-            ):
-                writer_result = self._write_product(
-                    eo_data=eo_data,
-                    engine=engine,
-                    writer_params={**local_writer_params, "write_by_subdatatree": True},
-                    product_path=local_product_path,
-                )
-            elif has_remote_client:
-                local_product = eo_data.compute()
-                writer_result = self._write_product(
-                    eo_data=local_product,
-                    engine=engine,
-                    writer_params=local_writer_params,
-                    product_path=local_product_path,
-                )
-            else:
-                writer_result = self._write_product(
-                    eo_data=eo_data,
-                    engine=engine,
-                    writer_params=local_writer_params,
-                    product_path=local_product_path,
-                )
+                writer_kwargs=writer_params,
+                has_remote_client=self._has_remote_distributed_client(),
+                memory_fit_safety_ratio_config=STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
+                default_memory_fit_safety_ratio=DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
+                operation_name="Staged S3 output",
+                logger=logger,
+            )
+            writer_result = self._write_product(
+                eo_data=staged_write.eo_data,
+                engine=staged_write.engine,
+                writer_params=staged_write.writer_kwargs,
+                product_path=local_product_path,
+            )
             logger.info(
                 "Wrote staged S3 output %s locally at %s in %.2fs",
                 product_path,
                 local_product_path,
                 time.perf_counter() - local_write_started_at,
             )
-            if _is_dask_delayed(writer_result):
+            if isinstance(writer_result, DASK_DELAYED_TYPES):
                 cleanup_immediately = False
                 return self._upload_staged_product_after_delayed_write(
                     writer_result=writer_result,
@@ -354,15 +340,6 @@ class ProductWriter:
         finally:
             if cleanup_immediately and staging_folder.exists():
                 staging_folder.rm(recursive=True)
-
-    @staticmethod
-    def _local_staging_writer_params(writer_params: dict[str, Any], *, force_compute: bool = False) -> dict[str, Any]:
-        """Return writer parameters suitable for local staging."""
-        local_writer_params = dict(writer_params)
-        local_writer_params.pop("storage_options", None)
-        if force_compute:
-            local_writer_params["compute"] = True
-        return local_writer_params
 
     @staticmethod
     def _upload_staged_product_after_delayed_write(
@@ -405,7 +382,7 @@ class ProductWriter:
         )
         target = AnyPath.cast(product_path, **(storage_options or {}))
         mode = writer_params.get("mode", "w")
-        if ProductWriter._use_temporary_s3_prefix():
+        if bool(EOConfiguration().get("triggering__stage_s3_temporary_prefix", False)):
             ProductWriter._upload_staged_product_through_temporary_prefix(
                 local_product_path=local_product_path,
                 target=target,
@@ -436,7 +413,7 @@ class ProductWriter:
     ) -> None:
         """Upload an experimental staged product to a temporary S3 prefix, then copy it to the final target."""
         ProductWriter._check_staged_target_can_be_replaced(target=target, mode=mode)
-        temporary_target = ProductWriter._temporary_s3_target(target)
+        temporary_target = AnyPath.cast(f"{target.url}.tmp-{uuid.uuid4()}", **target.fs_kwargs)
         upload_started_at = time.perf_counter()
         try:
             AnyPath.cast(local_product_path).copy_to(
@@ -460,11 +437,6 @@ class ProductWriter:
         )
 
     @staticmethod
-    def _temporary_s3_target(target: AnyPath) -> AnyPath:
-        """Return a sibling temporary prefix for a final S3 target."""
-        return AnyPath.cast(f"{target.url}.tmp-{uuid.uuid4()}", **target.fs_kwargs)
-
-    @staticmethod
     def _cleanup_staged_s3_temporary_prefix(target: AnyPath) -> None:
         """Remove an experimental staged S3 temporary prefix without hiding the original error."""
         try:
@@ -472,11 +444,6 @@ class ProductWriter:
                 target.rm(recursive=True)
         except Exception:  # pragma: no cover - defensive cleanup logging
             logger.warning("Failed to cleanup staged S3 temporary prefix %s", target.url, exc_info=True)
-
-    @staticmethod
-    def _use_temporary_s3_prefix() -> bool:
-        """Return whether experimental staged S3 uploads should go through a temporary prefix."""
-        return bool(EOConfiguration().get("triggering__stage_s3_temporary_prefix", False))
 
     @staticmethod
     def _staged_s3_upload_workers() -> int:
@@ -504,71 +471,6 @@ class ProductWriter:
             return
         if mode == "w-":
             raise EOStoreProductAlreadyExistsError(f"Product already exists in {target.url}")
-
-    @staticmethod
-    def _is_s3_path(path: str) -> bool:
-        """Return whether a workflow output path targets S3."""
-        return path.startswith(S3_PROTOCOL_PREFIX)
-
-    @staticmethod
-    def _is_zarr_output(*, engine: str | None, product_path: str) -> bool:
-        """Return whether the selected writer targets a Zarr product."""
-        writer_cls = ProductWriter._writer_cls(engine=engine, product_path=product_path)
-        return any(extension in ZARR_EXTENSIONS for extension in writer_cls.EXTENSIONS)
-
-    @staticmethod
-    def _supports_subdatatree_write(*, engine: str | None, product_path: str) -> bool:
-        """Return whether the selected writer supports experimental ``write_by_subdatatree=True``."""
-        writer_cls = ProductWriter._writer_cls(engine=engine, product_path=product_path)
-        return bool(getattr(writer_cls, "SUPPORTS_WRITE_BY_SUBDATATREE", False))
-
-    @staticmethod
-    def _writer_cls(*, engine: str | None, product_path: str) -> Any:
-        """Return the writer selected for an output."""
-        if engine is None:
-            return EOWriterRegistry.get_by_target(product_path)
-        return get_writer_by_name(engine)
-
-    @staticmethod
-    def _should_write_zarr_by_subdatatree(
-        *,
-        eo_data: DataType,
-        engine: str | None,
-        product_path: str,
-    ) -> bool:
-        """Return whether experimental staged Zarr output must avoid full driver materialization."""
-        return (
-            ProductWriter._is_zarr_output(engine=engine, product_path=product_path)
-            and ProductWriter._supports_subdatatree_write(engine=engine, product_path=product_path)
-            and ProductWriter._has_remote_distributed_client()
-            and not ProductWriter._fits_available_memory(eo_data)
-        )
-
-    @staticmethod
-    def _fits_available_memory(eo_data: DataType) -> bool:
-        """Return whether a full local materialization should fit in driver memory."""
-        estimated_nbytes = ProductWriter._estimated_product_nbytes(eo_data)
-        if estimated_nbytes <= 0:
-            return True
-        available_nbytes = psutil.virtual_memory().available
-        return estimated_nbytes <= available_nbytes * ProductWriter._memory_fit_safety_ratio()
-
-    @staticmethod
-    def _memory_fit_safety_ratio() -> float:
-        """Return the configured memory fit ratio for experimental staged S3 Zarr writes."""
-        configured_ratio = EOConfiguration().get(
-            STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
-            DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
-        )
-        ratio = float(configured_ratio) if configured_ratio is not None else DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO
-        if ratio <= 0:
-            raise ValueError(f"{STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG} must be greater than 0")
-        return ratio
-
-    @staticmethod
-    def _estimated_product_nbytes(eo_data: DataType) -> int:
-        """Return the logical byte size used for staging and memory heuristics."""
-        return eo_data.cpm.datasize()
 
     @staticmethod
     def _has_remote_distributed_client() -> bool:
@@ -603,7 +505,7 @@ class ProductWriter:
     @staticmethod
     def _should_stage_s3_output(*, path: str, eo_data: DataType) -> bool:
         """Return whether an S3 workflow output should use local staging."""
-        if not ProductWriter._is_s3_path(path):
+        if not path.startswith(S3_PROTOCOL_PREFIX):
             return False
         # We don't stage generators as it will consume it
         if is_iterable(eo_data):
@@ -612,7 +514,7 @@ class ProductWriter:
             return False
         configured_min_size = EOConfiguration().get("triggering__stage_s3_outputs_min_size", 0)
         min_size = 0 if configured_min_size is None else int(configured_min_size)
-        return ProductWriter._estimated_product_nbytes(eo_data) >= min_size
+        return eo_data.cpm.datasize() >= min_size
 
     @staticmethod
     def resolve_output_product_name_and_path(

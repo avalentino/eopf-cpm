@@ -26,4 +26,5 @@ memory_limit = "8GiB"
 
 
 [store.convert]
-use_multithreading = true
+use_dask_config = false
+stage_target_memory_fit_safety_ratio = 0.25

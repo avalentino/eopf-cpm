@@ -22,11 +22,13 @@ Utilities for processor implementation
 
 import ast
 from collections.abc import Hashable
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple, cast
 
 import dask.array as da
 import numpy as np
 import xarray as xr
+from numpy.fft import fft2
+from scipy.ndimage import median_filter
 from xarray import DataTree
 
 from eopf.computing import DataType, MappingAuxiliary, MappingDataType
@@ -111,6 +113,229 @@ def image_generator(
 
     image_node.ds = dataset
     return product
+
+
+class EOImageGeneratorUnit(EOProcessingUnit):
+    """Generate synthetic image products for triggering and processing tests."""
+
+    PROCESSOR_NAME = "EOImageGeneratorUnit"
+    PROCESSOR_CONTRACT = False
+
+    @eopf_breakpoint_decorator(identifier="eo_image_generator")
+    def run(
+        self,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> MappingDataType:
+        image_kwargs = {
+            "nb_var": kwargs.get("nb_var", 12),
+            "size_x": kwargs.get("size_x", 500),
+            "size_y": kwargs.get("size_y", 500),
+            "chunk_x": kwargs.get("chunk_x", 125),
+            "chunk_y": kwargs.get("chunk_y", 125),
+            "min_value": kwargs.get("min_value", 0),
+            "max_value": kwargs.get("max_value", 100),
+            "deep_level": kwargs.get("deep_level", 0),
+        }
+        multi_image_kwargs = {
+            **image_kwargs,
+            "nb_var": kwargs.get("multi_nb_var", kwargs.get("nb_var", 1)),
+        }
+
+        return {
+            "out": image_generator("", **image_kwargs),
+            "multi1": image_generator(
+                "multi1",
+                **multi_image_kwargs,
+                stac_properties={"start_datetime": "2021-01-01T01:01:02"},
+            ),
+            "multi2": image_generator("multi2", **multi_image_kwargs),
+        }
+
+    @classmethod
+    def get_mandatory_input_list(
+        cls,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> list[str]:
+        return []
+
+
+def _dask_image_functions() -> tuple[Any, Any, Any, Any]:
+    """Import optional dask-image functions used by the heavy synthetic processor."""
+    try:
+        from dask_image.ndfilters import gaussian_filter, sobel
+        from dask_image.ndinterp import rotate
+        from dask_image.ndmorph import binary_opening
+    except ImportError as exc:  # pragma: no cover - depends on optional environment
+        raise ImportError(
+            "EOHeavyProcessingUnit full_image_ops=True requires the dask-image package.",
+        ) from exc
+    return gaussian_filter, sobel, rotate, binary_opening
+
+
+def _compute_threshold_mask(
+    block: np.ndarray[Any, np.dtype[Any]],
+    threshold: int = 75,
+) -> np.ndarray[Any, np.dtype[np.uint8]]:
+    return (block > threshold).astype(np.uint8) * 255
+
+
+def _compute_fft_magnitude(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[Any]]:
+    return np.abs(fft2(block))
+
+
+def _median_denoise(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[Any]]:
+    return median_filter(block, size=3)
+
+
+def _normalize_uint8(block: np.ndarray[Any, np.dtype[Any]]) -> np.ndarray[Any, np.dtype[np.uint8]]:
+    mn = block.min()
+    mx = block.max()
+    if mx == mn:
+        return np.zeros_like(block, dtype=np.uint8)
+    return ((block - mn) / (mx - mn) * 255).astype(np.uint8)
+
+
+def _image_variable_items(image_group: DataTree) -> list[tuple[str, str, xr.DataArray]]:
+    """Return image variables from a flat or nested synthetic image group."""
+    items: list[tuple[str, str, xr.DataArray]] = []
+    for node in image_group.subtree:
+        if node.ds is None:
+            continue
+        for var_name, var_dataarray in node.ds.data_vars.items():
+            if not isinstance(var_name, str) or not var_name.startswith("b"):
+                continue
+            relative_group = node.path.removeprefix(image_group.path).strip("/")
+            if relative_group == var_name:
+                relative_group = ""
+            elif relative_group.endswith(f"/{var_name}"):
+                relative_group = relative_group.removesuffix(f"/{var_name}")
+            items.append((relative_group, var_name, var_dataarray))
+    return items
+
+
+def _nested_output_group(base_group: str, relative_group: str, variable_name: str, suffix: str) -> str:
+    """Return the output group path for a flat or nested synthetic variable."""
+    if not relative_group:
+        return f"{base_group}/{suffix}"
+    return f"{base_group}/{relative_group}/{variable_name}/{suffix}"
+
+
+class EOHeavyProcessingUnit(EOProcessingUnit):
+    """Apply synthetic Dask-backed image operations to generated products."""
+
+    PROCESSOR_NAME = "EOHeavyProcessingUnit"
+    PROCESSOR_CONTRACT = False
+
+    def run(
+        self,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> MappingDataType:
+        inp = cast(DataTree, inputs["in"])
+        full_image_ops = bool(kwargs.get("full_image_ops", False))
+
+        try:
+            band_group = cast(DataTree, inp["measurements/image"])
+        except KeyError:
+            raise KeyError("Input does not contain /measurements/image") from None
+
+        output = DataTree(name="output")
+        output.attrs = dict(inp.attrs)
+
+        edges_vars: dict[str, xr.DataArray] = {}
+        fft_vars: dict[str, xr.DataArray] = {}
+        denoised_vars: dict[str, xr.DataArray] = {}
+        mask_vars: dict[str, xr.DataArray] = {}
+        nested_outputs: dict[str, dict[str, xr.DataArray]] = {}
+
+        for relative_group, var_name, var_dataarray in _image_variable_items(band_group):
+            xda = var_dataarray
+            coords = xda.coords
+            dims = xda.dims
+            data = xda.data.astype(np.float32)
+
+            if full_image_ops:
+                gaussian_filter, sobel, rotate, binary_opening = _dask_image_functions()
+                smoothed = gaussian_filter(data, sigma=1)
+                mask = smoothed.map_blocks(_compute_threshold_mask, dtype=np.uint8)
+                opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
+                transformed = rotate(smoothed, angle=30, reshape=False, mode="nearest")
+                edges = sobel(transformed).map_blocks(_normalize_uint8, dtype=np.uint8)
+                fft_mag = transformed.map_blocks(_compute_fft_magnitude, dtype=np.float32)
+                denoised = transformed.map_blocks(_median_denoise, dtype=np.float32)
+                denoised = denoised.map_blocks(_normalize_uint8, dtype=np.uint8)
+            else:
+                opened_mask = (data > 75).astype(np.uint8) * 255
+                edges = opened_mask
+                fft_mag = data
+                denoised = data.astype(np.uint8)
+
+            edges_vars[f"edges_{var_name}"] = xr.DataArray(
+                edges,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"edges_{var_name}", "dtype": "uint16"},
+            )
+            fft_vars[f"fft_{var_name}"] = xr.DataArray(
+                fft_mag,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"fft_{var_name}", "dtype": "uint16"},
+            )
+            denoised_vars[f"denoised_{var_name}"] = xr.DataArray(
+                denoised,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"denoised_{var_name}", "dtype": "uint16"},
+            )
+            mask_vars[f"mask_{var_name}"] = xr.DataArray(
+                opened_mask,
+                dims=dims,
+                coords=coords,
+                attrs={"long_name": "truc", "short_name": f"mask_{var_name}", "dtype": "uint16"},
+            )
+
+            if relative_group:
+                nested_outputs[_nested_output_group("measurements/image", relative_group, var_name, "edges")] = {
+                    f"edges_{var_name}": edges_vars.pop(f"edges_{var_name}"),
+                }
+                nested_outputs[_nested_output_group("measurements/image", relative_group, var_name, "fft")] = {
+                    f"fft_{var_name}": fft_vars.pop(f"fft_{var_name}"),
+                }
+                nested_outputs[_nested_output_group("measurements/image", relative_group, var_name, "denoised")] = {
+                    f"denoised_{var_name}": denoised_vars.pop(f"denoised_{var_name}"),
+                }
+                nested_outputs[_nested_output_group("conditions", relative_group, var_name, "mask")] = {
+                    f"mask_{var_name}": mask_vars.pop(f"mask_{var_name}"),
+                }
+
+        if nested_outputs:
+            for group_path, variables in nested_outputs.items():
+                output[group_path] = DataTree(
+                    dataset=xr.Dataset(variables),
+                    name=group_path.rsplit("/", maxsplit=1)[-1],
+                )
+        else:
+            output["measurements/image/edges"] = DataTree(dataset=xr.Dataset(edges_vars), name="edges")
+            output["measurements/image/fft"] = DataTree(dataset=xr.Dataset(fft_vars), name="fft")
+            output["measurements/image/denoised"] = DataTree(dataset=xr.Dataset(denoised_vars), name="denoised")
+            output["conditions/mask"] = DataTree(dataset=xr.Dataset(mask_vars), name="mask")
+
+        return {"out": output}
+
+    @classmethod
+    def get_mandatory_input_list(
+        cls,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> list[str]:
+        return ["in"]
 
 
 class EOExtractRoiUnit(EOProcessingUnit):

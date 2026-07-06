@@ -11,7 +11,6 @@ authors = [{ name = "Sopra-CS" }]
 dynamic = ["description", "version"]
 readme = "README.rst"
 classifiers = [
-    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.13",
@@ -66,7 +65,8 @@ dependencies = [
     "pyarrow",
     "PyYAML >=6",
 ]
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = [ "LICENSE" ]
 
 [project.urls]
 Homepage = "https://eopf.copernicus.eu/"
@@ -124,6 +124,7 @@ typing = [
     "types-lxml",
     "eopf[cluster-plugin]",
     "eopf[telemetry]",
+    "scipy-stubs",
 ]
 formatter = [
     "ruff"
@@ -209,6 +210,7 @@ merge = "eopf.cli.cli_merge:merge_cli"
 convert = "eopf.cli.cli_convert:convert_cli"
 model = "eopf.cli.cli_model:model_cli"
 validate = "eopf.cli.cli_validate:validate_cli"
+analyse = "eopf.cli.cli_analyse:analyse_cli"
 
 [project.entry-points."eopf.io.mapping_folder"]
 default = "eopf.io.mapping"

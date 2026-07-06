@@ -777,3 +777,34 @@ def change_working_dir(destination: None | Path | str) -> Generator[None, Any, N
         yield
     finally:
         os.chdir(prev_dir)
+
+
+def memory_to_mb(memory_str: str) -> float:
+    """
+    Convertit une string (ex: '8GiB', '500MB', '1024kb') en MB.
+    Supporte KB, MB, GB, KiB, MiB, GiB (case insensitive).
+    """
+
+    pattern = re.match(r"^\s*([\d.]+)\s*([a-zA-Z]+)\s*$", memory_str)
+    if not pattern:
+        raise ValueError(f"invalid format: {memory_str}")
+
+    value = float(pattern.group(1))
+    unit = pattern.group(2).lower()
+
+    conversion = {
+        "b": 1 / (1024 * 1024),
+        "kb": 1 / 1024,
+        "kib": 1 / 1024,
+        "mb": 1,
+        "mib": 1,
+        "gb": 1024,
+        "gib": 1024,
+        "tb": 1024 * 1024,
+        "tib": 1024 * 1024,
+    }
+
+    if unit not in conversion:
+        raise ValueError(f"Unité inconnue: {unit}")
+
+    return value * conversion[unit]

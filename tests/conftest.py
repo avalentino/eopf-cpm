@@ -36,7 +36,7 @@ PARENT_DATA_PATH = os.path.abspath(
 EOPF_CPM_TESTS_PATH = os.path.join(os.path.dirname(EOPF_CPM_PATH), "tests")
 TEST_ONLY_ONE_PRODUCT = os.environ.get("TEST_ONLY_ONE_PRODUCT") in [True, "True", "true", 1, "1"]
 TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, os.path.abspath(os.environ.get("TEST_DATA_FOLDER", "data")))
-MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "store", "mapping")
+MAPPING_PATH = os.path.join(EOPF_CPM_PATH, "store", "mapping")
 
 register_yaml_codecs()
 

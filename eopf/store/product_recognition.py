@@ -43,9 +43,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
     Generic super class to recognize different S01S IPF versions
     """
 
-    def __init__(
-        self, mode: str, min_valid_version: float, max_valid_version: float
-    ) -> None:
+    def __init__(self, mode: str, min_valid_version: float, max_valid_version: float) -> None:
         self.mode = mode
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version

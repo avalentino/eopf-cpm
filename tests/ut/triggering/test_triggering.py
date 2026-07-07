@@ -153,6 +153,233 @@ def _workflow_unit(
     )
 
 
+class _RecordingProductWriter:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, str]] = []
+
+    def write(
+        self,
+        eo_data: DataTree,
+        *,
+        output_id: str,
+        output_path: str,
+        engine: str | None = None,
+        writer_params: dict[str, Any] | None = None,
+        reopen_params: dict[str, Any] | None = None,
+        **_: Any,
+    ) -> OutputWriteStatus:
+        self.calls.append((output_id, eo_data.name))
+        return OutputWriteStatus(
+            writer_params=writer_params or {},
+            reopen_params=reopen_params,
+            product_path=output_path,
+            product_name=eo_data.name,
+            product_id=output_id,
+            engine=engine,
+            job=None,
+            write_started_at=0.0,
+            write_is_delayed=False,
+        )
+
+
+def _output_io(output_id: str) -> EOOutputProductParserResult:
+    return EOOutputProductParserResult(
+        id=output_id,
+        path=f"memory://{output_id}",
+        path_type=PathType.File,
+        apply_eoqc=False,
+    )
+
+
+def _output_manager(product_writer: _RecordingProductWriter) -> WorkflowOutputManager:
+    plan = mock.Mock()
+    plan.punits_indices = {"unit": 0}
+    plan.processing_units_weak_graph.is_leaf.return_value = True
+    return WorkflowOutputManager(
+        plan=plan,
+        product_writer=product_writer,
+        product_opener=mock.Mock(),
+        initial_products={},
+    )
+
+
+def _named_products(*names: str):
+    for name in names:
+        yield DataTree(name=name)
+
+
+def _set_output_generator_consumption(mode: str) -> str:
+    previous = EOConfiguration().get("triggering__output_generator_consumption", "round_robin")
+    EOConfiguration()["triggering__output_generator_consumption"] = mode
+    return previous
+
+
+@pytest.mark.unit
+def test_multiple_output_generators_are_consumed_in_output_order():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b"), "out_c": _output_io("out_c")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b", "c": "out_c"}),
+            {
+                "a": _named_products("a1", "a2", "a3"),
+                "b": _named_products("b1", "b2"),
+                "c": _named_products("c1"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [
+        ("out_a", "a1"),
+        ("out_b", "b1"),
+        ("out_c", "c1"),
+        ("out_a", "a2"),
+        ("out_b", "b2"),
+        ("out_a", "a3"),
+    ]
+
+
+@pytest.mark.unit
+def test_exhausted_output_generator_is_removed_from_output_order():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b"}),
+            {
+                "a": _named_products("a1", "a2", "a3"),
+                "b": _named_products("b1"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [("out_a", "a1"), ("out_b", "b1"), ("out_a", "a2"), ("out_a", "a3")]
+
+
+@pytest.mark.unit
+def test_output_generators_can_be_consumed_exhaustively():
+    previous_mode = _set_output_generator_consumption("exhaustive")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b"}),
+            {
+                "a": _named_products("a1", "a2"),
+                "b": _named_products("b1", "b2"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [("out_a", "a1"), ("out_a", "a2"), ("out_b", "b1"), ("out_b", "b2")]
+
+
+@pytest.mark.unit
+def test_regular_outputs_are_written_before_generator_output_order():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"regular": _output_io("regular"), "stream": _output_io("stream")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"regular": "regular", "stream": "stream"}),
+            {
+                "regular": DataTree(name="regular_product"),
+                "stream": _named_products("stream1", "stream2"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [
+        ("regular", "regular_product"),
+        ("stream", "stream1"),
+        ("stream", "stream2"),
+    ]
+
+
+@pytest.mark.unit
+def test_output_generators_are_not_materialized_before_output_order_progress():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+    second_stream_consumed = False
+
+    def first_stream():
+        yield DataTree(name="a1")
+        if not second_stream_consumed:
+            raise AssertionError("first stream consumed twice before second stream progressed")
+        yield DataTree(name="a2")
+
+    def second_stream():
+        nonlocal second_stream_consumed
+        second_stream_consumed = True
+        yield DataTree(name="b1")
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b"}),
+            {"a": first_stream(), "b": second_stream()},
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [("out_a", "a1"), ("out_b", "b1"), ("out_a", "a2")]
+
+
+@pytest.mark.unit
+def test_single_output_generator_is_still_consumed_fully():
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    manager.handle_unit_outputs(
+        _NoQCProcessor(),
+        {"stream": _output_io("stream")},
+        _workflow_unit(_mock_processing_unit("unit"), outputs={"stream": "stream"}),
+        {"stream": _named_products("stream1", "stream2")},
+    )
+
+    assert product_writer.calls == [("stream", "stream1"), ("stream", "stream2")]
+
+
+@pytest.mark.unit
+def test_output_generator_error_includes_output_name():
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    def broken_generator():
+        yield DataTree(name="stream1")
+        raise RuntimeError("boom")
+
+    with pytest.raises(TriggerInvalidWorkflow, match="stream"):
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"stream": _output_io("stream")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"stream": "stream"}),
+            {"stream": broken_generator()},
+        )
+
+    assert product_writer.calls == [("stream", "stream1")]
+
+
 @pytest.mark.unit
 def test_cache_output_uses_configured_write_and_read_params(monkeypatch: pytest.MonkeyPatch):
     class FakeTempFolder:
@@ -2323,6 +2550,36 @@ def test_workflow_unit_active_rejects_non_boolean_expression():
     )
 
     with pytest.raises(TriggeringConfigurationError, match="Expression must evaluate to a boolean"):
+        build_workflow_unit(raw)
+
+
+@pytest.mark.unit
+def test_workflow_unit_accepts_matching_processor_version():
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestHistoryProcessor",
+        processor_version="1.2",
+        inputs={"in": "input"},
+        adfs={"dem": "dem"},
+    )
+
+    unit = build_workflow_unit(raw)
+
+    assert unit is not None
+    assert unit.processing_unit.PROCESSOR_VERSION == "1.2"
+
+
+@pytest.mark.unit
+def test_workflow_unit_rejects_processor_version_mismatch():
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestHistoryProcessor",
+        processor_version="9.9",
+    )
+
+    with pytest.raises(TriggeringConfigurationError, match="Processor version mismatch.*TestHistoryProcessor"):
         build_workflow_unit(raw)
 
 

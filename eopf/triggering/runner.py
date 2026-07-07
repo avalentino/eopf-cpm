@@ -174,6 +174,15 @@ EOConfiguration().register_requested_parameter(
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__output_generator_consumption",
+    "round_robin",
+    description=(
+        "How iterable workflow outputs are consumed: round_robin randomly selects the next active generator, "
+        "output_order consumes one item per generator in output order, and exhaustive consumes one generator fully "
+        "before the next"
+    ),
+)
+EOConfiguration().register_requested_parameter(
     "triggering__id",
     "",
     description="Identifier added to triggering startup logs and telemetry spans",

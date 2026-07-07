@@ -70,7 +70,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             with manifest_path.open() as xml_fobj:
                 tree = etree.parse(xml_fobj)
             sar_ns = self.get_level_namespace(tree)
-            ns: Dict[str, str] = tree.getroot().nsmap
+            ns = tree.getroot().nsmap
             mode_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
                 "xmlData/safe:platform/safe:instrument/safe:extension/"

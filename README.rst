@@ -52,6 +52,7 @@ License
 
 EOPF CPM is licensed under the Apache License, Version 2.0. See LICENSE.txt for the full license text.
 
+The CS-SOPRA STERIA logo at "eopf-cpm/docs/source/_static/logo_cs_soprasteria_small-86x42.png" is generously provided by the entities they represent, but the ownership remains with those entities.
 
 Copyright
 =========

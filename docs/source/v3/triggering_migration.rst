@@ -35,6 +35,14 @@ If you look at the example provided in eopf/triggering/example you can see that:
   ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.
 - ``type: filename`` in input and output product declarations is renamed to ``type: file``.
   Omitted ``type`` values also default to ``file``.
+- Iterable workflow outputs are now consumed according to
+  ``triggering__output_generator_consumption``. The default is
+  ``round_robin``. Set ``output_order`` to consume one item per output in
+  declaration order, or ``exhaustive`` to consume one output generator fully
+  before the next.
+- Workflow units can set ``processor_version`` as a safety check. When present,
+  it must match the imported processing unit class ``PROCESSOR_VERSION`` exactly.
+  Old payloads without this field keep the previous behavior.
 
   Before:
 

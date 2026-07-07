@@ -12,6 +12,22 @@ Most changes are in triggering, observability, secrets, path handling, and store
 I/O. Existing CPM V3 processors should usually need only payload updates and
 small changes in embedded runner code.
 
+Triggering iterable output consumption
+--------------------------------------
+
+Iterable workflow outputs are no longer always consumed exhaustively in the
+first matched output before moving to the next one. The
+``triggering__output_generator_consumption`` configuration controls how several
+active output generators are consumed:
+
+- ``round_robin``: randomly select the next active output generator. This is
+  the default.
+- ``output_order``: consume one item per active output generator in output
+  declaration order.
+- ``exhaustive``: consume one output generator fully before moving to the next.
+
+Use ``exhaustive`` if you need the previous behavior.
+
 Top-level imports
 -----------------
 

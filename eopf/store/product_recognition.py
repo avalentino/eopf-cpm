@@ -73,7 +73,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
                 "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
                 "xmlData/safe:platform/safe:instrument/safe:extension/"
                 f"{sar_ns}:instrumentMode/{sar_ns}:mode",
-                namespaces=root.nsmap,
+                namespaces=root.nsmap,  # type: ignore[assignment]
             )[0]
             if mode_tag is not None:
                 mode = mode_tag.text
@@ -83,7 +83,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             ipf_version_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
                 "xmlData/safe:processing/safe:facility/safe:software",
-                namespaces=root.nsmap,
+                namespaces=root.nsmap,  # type: ignore[assignment]
             )[0]
             if ipf_version_tag is not None:
                 ipf_version = ipf_version_tag.attrib["version"]

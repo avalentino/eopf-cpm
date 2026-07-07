@@ -26,6 +26,8 @@ import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from eopf.cli.cli import setup_cli_basic_logging
+from eopf.cli.configuration import load_default_cli_configuration
 from eopf.triggering.runner import EORunner
 
 logger = logging.getLogger("eopf")
@@ -86,4 +88,6 @@ def create_web_app() -> FastAPI:
 )
 def web_services_cli(host: str, port: int, log_level: str) -> None:
     """Start the web service."""
+    load_default_cli_configuration()
+    setup_cli_basic_logging()
     uvicorn.run(create_web_app(), host=host, port=port, log_level=log_level)

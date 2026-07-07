@@ -26,6 +26,7 @@ import click
 from xarray import DataTree
 
 from eopf import EOConfiguration, __version__, open_datatree
+from eopf.cli.cli import setup_cli_basic_logging
 from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
@@ -66,6 +67,7 @@ def model_cli() -> None:
 def create_model(source_path: str, target_path: str | None) -> None:
     """Create a JSON model from a product."""
     load_default_cli_configuration()
+    setup_cli_basic_logging()
 
     logger = logging.getLogger("eopf.cli.model_create")
     logger.info(f"CPM Version {__version__}")
@@ -105,6 +107,7 @@ def create_model(source_path: str, target_path: str | None) -> None:
 def validate_model(source_path: str, model_path: str | None) -> None:
     """Validate a product against its model."""
     load_default_cli_configuration()
+    setup_cli_basic_logging()
 
     logger = logging.getLogger("eopf.cli.model_validate")
     logger.info(f"CPM Version {__version__}")

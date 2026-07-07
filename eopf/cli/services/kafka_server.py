@@ -24,7 +24,8 @@ import warnings
 import click
 import yaml
 
-from eopf.cli.cli import async_cmd
+from eopf.cli.cli import async_cmd, setup_cli_basic_logging
+from eopf.cli.configuration import load_default_cli_configuration
 from eopf.triggering.runner import EORunner
 
 logger = logging.getLogger("eopf")
@@ -49,6 +50,8 @@ logger = logging.getLogger("eopf")
 @async_cmd
 async def kafka_consumer_cli(kafka_server: str, kafka_topic: str) -> None:
     """Run EOTrigger for each message consumed from Kafka."""
+    load_default_cli_configuration()
+    setup_cli_basic_logging()
     warnings.warn("Kafka call is deprecated, no guarantee to work", DeprecationWarning)
 
     try:

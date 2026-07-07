@@ -1,13 +1,11 @@
 {
-    "product_type": "S01SSMOCN",
-    "processing_version": "1.0.0",
-    "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "rec_S01SSMOCN_IPF4",
+        "product_type": "S01SSMOCN",
         "processing_version": "004.00"
     },
     "finalize_function": {
-        "module": "eopf.store.product_specific.S01",
+        "module": "eopf.store.mapping.S01",
         "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
@@ -1899,11 +1897,12 @@
                         "long_name": "percentage of bright target pixels detected in each wind cell and removed for the computation of the mean NRCS",
                         "dtype": "<f4",
                         "coordinates": "latitude longitude",
-                        "dimensions": "azimuth range"
+                        "dimensions": "azimuth range polarisation"
                     },
                     "dimensions": [
                         "azimuth",
-                        "range"
+                        "range",
+                        "polarisation"
                     ]
                 },
                 "local_path": "owiPBright"

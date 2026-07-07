@@ -1,13 +1,11 @@
 {
-    "product_type": "S01SWVOCN",
-    "processing_version": "1.0.0",
-    "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "rec_S01SWVOCN_IPF3",
+        "product_type": "S01SWVOCN",
         "processing_version": "003.00"
     },
     "finalize_function": {
-        "module": "eopf.store.product_specific.S01",
+        "module": "eopf.store.mapping.S01",
         "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
@@ -416,7 +414,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
-              "transform": {
+                "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
                     },

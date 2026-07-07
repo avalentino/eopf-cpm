@@ -1,13 +1,11 @@
 {
-    "product_type": "S01SSMOCN",
-    "processing_version": "1.0.0",
-    "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "rec_S01SSMOCN_IPF3",
+        "product_type": "S01SSMOCN",
         "processing_version": "003.00"
     },
     "finalize_function": {
-        "module": "eopf.store.product_specific.S01",
+        "module": "eopf.store.mapping.S01",
         "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [

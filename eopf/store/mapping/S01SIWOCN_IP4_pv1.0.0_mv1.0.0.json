@@ -1,13 +1,11 @@
 {
-    "product_type": "S01SIWOCN",
-    "processing_version": "1.0.0",
-    "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "rec_S01SIWOCN_IPF4",
+        "product_type": "S01SIWOCN",
         "processing_version": "004.00"
     },
     "finalize_function": {
-        "module": "eopf.store.product_specific.S01",
+        "module": "eopf.store.mapping.S01",
         "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
@@ -295,7 +293,7 @@
             "local_path": "oswJy"
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_hs",
                 "target_path": "osw/{{product_name}}/measurements/hs",
                 "source_path": "{{product_path}}",
@@ -321,7 +319,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_hs_nv",
                 "target_path": "osw/{{product_name}}/measurements/hs_normalised_variance",
                 "source_path": "{{product_path}}",
@@ -347,7 +345,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_partitions",
                 "target_path": "osw/{{product_name}}/measurements/partitions",
                 "source_path": "{{product_path}}",
@@ -374,7 +372,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_total_hs",
                 "target_path": "osw/{{product_name}}/measurements/total_hs",
                 "source_path": "{{product_path}}",
@@ -400,7 +398,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_total_hs_standard_deviation",
                 "target_path": "osw/{{product_name}}/measurements/total_hs_standard_deviation",
                 "source_path": "{{product_path}}",
@@ -426,7 +424,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_wave_age",
                 "target_path": "osw/{{product_name}}/measurements/wave_age",
                 "source_path": "{{product_path}}",
@@ -449,7 +447,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_wave_direction",
                 "target_path": "osw/{{product_name}}/measurements/wave_direction",
                 "source_path": "{{product_path}}",
@@ -475,7 +473,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_wave_length",
                 "target_path": "osw/{{product_name}}/measurements/wave_length",
                 "source_path": "{{product_path}}",
@@ -501,7 +499,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_wind_sea_hs",
                 "target_path": "osw/{{product_name}}/measurements/wind_sea_hs",
                 "source_path": "{{product_path}}",
@@ -524,7 +522,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_ambiguity_factor",
                 "target_path": "osw/{{product_name}}/conditions/ambiguity_factor",
                 "source_path": "{{product_path}}",
@@ -550,7 +548,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_auxiliary_wind_direction",
                 "target_path": "osw/{{product_name}}/conditions/auxiliary_wind_direction",
                 "source_path": "{{product_path}}",
@@ -573,7 +571,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_auxiliary_wind_speed",
                 "target_path": "osw/{{product_name}}/conditions/auxiliary_wind_speed",
                 "source_path": "{{product_path}}",
@@ -596,7 +594,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_azimuth_cutoff",
                 "target_path": "osw/{{product_name}}/conditions/azimuth_cutoff",
                 "source_path": "{{product_path}}",
@@ -619,7 +617,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_azimuth_size",
                 "target_path": "osw/{{product_name}}/conditions/azimuth_size",
                 "source_path": "{{product_path}}",
@@ -642,7 +640,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_azimuth_size_slc",
                 "target_path": "osw/{{product_name}}/conditions/azimuth_size_slc",
                 "source_path": "{{product_path}}",
@@ -668,7 +666,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "cartesian_spectra_imaginary",
                 "target_path": "osw/{{product_name}}/conditions/cartesian_spectra_imaginary",
                 "source_path": "{{product_path}}",
@@ -712,7 +710,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "cartesian_spectra_real",
                 "target_path": "osw/{{product_name}}/conditions/cartesian_spectra_real",
                 "source_path": "{{product_path}}",
@@ -756,7 +754,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_clutter_noise_cross_covariance_spectra",
                 "target_path": "osw/{{product_name}}/conditions/clutter_noise_cross_covariance_spectra",
                 "source_path": "{{product_path}}",
@@ -783,7 +781,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_clutter_noise_cross_spectra",
                 "target_path": "osw/{{product_name}}/conditions/clutter_noise_cross_spectra",
                 "source_path": "{{product_path}}",
@@ -810,7 +808,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_depth",
                 "target_path": "osw/{{product_name}}/conditions/depth",
                 "source_path": "{{product_path}}",
@@ -833,7 +831,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_ground_range_size",
                 "target_path": "osw/{{product_name}}/conditions/ground_range_size",
                 "source_path": "{{product_path}}",
@@ -859,7 +857,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_heading",
                 "target_path": "osw/{{product_name}}/conditions/heading",
                 "source_path": "{{product_path}}",
@@ -882,7 +880,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_incidence_angle",
                 "target_path": "osw/{{product_name}}/conditions/incidence_angle",
                 "source_path": "{{product_path}}",
@@ -905,7 +903,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_intensity",
                 "target_path": "osw/{{product_name}}/conditions/intensity",
                 "source_path": "{{product_path}}",
@@ -928,7 +926,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_kurtosis",
                 "target_path": "osw/{{product_name}}/conditions/kurtosis",
                 "source_path": "{{product_path}}",
@@ -951,7 +949,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_land_coverage",
                 "target_path": "osw/{{product_name}}/conditions/land_coverage",
                 "source_path": "{{product_path}}",
@@ -978,7 +976,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_land_flag",
                 "target_path": "osw/{{product_name}}/conditions/land_flag",
                 "source_path": "{{product_path}}",
@@ -1002,7 +1000,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_look_separation_time",
                 "target_path": "osw/{{product_name}}/conditions/look_separation_time",
                 "source_path": "{{product_path}}",
@@ -1025,7 +1023,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_non_linear_spectral_width",
                 "target_path": "osw/{{product_name}}/conditions/non_linear_spectral_width",
                 "source_path": "{{product_path}}",
@@ -1048,7 +1046,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_slc_nv",
                 "target_path": "osw/{{product_name}}/conditions/normalised_variance",
                 "source_path": "{{product_path}}",
@@ -1071,7 +1069,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_nrcs",
                 "target_path": "osw/{{product_name}}/conditions/nrcs",
                 "source_path": "{{product_path}}",
@@ -1094,7 +1092,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_nrcs_denoised",
                 "target_path": "osw/{{product_name}}/conditions/nrcs_denoised",
                 "source_path": "{{product_path}}",
@@ -1117,7 +1115,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_polar_spectrum",
                 "target_path": "osw/{{product_name}}/conditions/polar_spectrum",
                 "source_path": "{{product_path}}",
@@ -1141,7 +1139,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_polar_spectrum_nv",
                 "target_path": "osw/{{product_name}}/conditions/polar_spectrum_normalised_variance",
                 "source_path": "{{product_path}}",
@@ -1165,7 +1163,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_range_cutoff",
                 "target_path": "osw/{{product_name}}/conditions/range_cutoff",
                 "source_path": "{{product_path}}",
@@ -1188,7 +1186,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_range_size_slc",
                 "target_path": "osw/{{product_name}}/conditions/range_size_slc",
                 "source_path": "{{product_path}}",
@@ -1211,7 +1209,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_skewness",
                 "target_path": "osw/{{product_name}}/conditions/skewness",
                 "source_path": "{{product_path}}",
@@ -1234,7 +1232,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_spec_res",
                 "target_path": "osw/{{product_name}}/conditions/spectrum_resolution",
                 "source_path": "{{product_path}}",
@@ -1257,7 +1255,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_wind_speed",
                 "target_path": "osw/{{product_name}}/conditions/wind_speed",
                 "source_path": "{{product_path}}",
@@ -1280,7 +1278,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_wind_direction",
                 "target_path": "osw/{{product_name}}/conditions/wind_direction",
                 "source_path": "{{product_path}}",
@@ -1303,7 +1301,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_i_confidence",
                 "target_path": "osw/{{product_name}}/quality/i_confidence",
                 "source_path": "{{product_path}}",
@@ -1330,7 +1328,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_partition_quality_flag",
                 "target_path": "osw/{{product_name}}/quality/partition_quality_flag",
                 "source_path": "{{product_path}}",
@@ -1358,7 +1356,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_quality_cross_spectra_imaginary",
                 "target_path": "osw/{{product_name}}/quality/quality_cross_spectra_imaginary_part",
                 "source_path": "{{product_path}}",
@@ -1382,7 +1380,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_quality_cross_spectra_real",
                 "target_path": "osw/{{product_name}}/quality/quality_cross_spectra_real_part",
                 "source_path": "{{product_path}}",
@@ -1406,7 +1404,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_quality_flag",
                 "target_path": "osw/{{product_name}}/quality/quality_flag",
                 "source_path": "{{product_path}}",
@@ -1434,7 +1432,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_snr",
                 "target_path": "osw/{{product_name}}/quality/snr",
                 "source_path": "{{product_path}}",
@@ -1519,7 +1517,7 @@
         },
         {
             "target_path": "coords:owi:polarisation",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*-iw-.*nc'}#@",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -1536,7 +1534,7 @@
             "local_path": "owiPolarisationName"
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_wind_speed",
                 "target_path": "owi/{{product_name}}/measurements/wind_speed",
                 "source_path": "{{product_path}}",
@@ -1563,7 +1561,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_wind_direction",
                 "target_path": "owi/{{product_name}}/measurements/wind_direction",
                 "source_path": "{{product_path}}",
@@ -1590,7 +1588,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_auxiliary_wind_direction",
                 "target_path": "owi/{{product_name}}/conditions/auxiliary_wind_direction",
                 "source_path": "{{product_path}}",
@@ -1614,7 +1612,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_auxiliary_wind_speed",
                 "target_path": "owi/{{product_name}}/conditions/auxiliary_wind_speed",
                 "source_path": "{{product_path}}",
@@ -1638,7 +1636,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_elevation_angle",
                 "target_path": "owi/{{product_name}}/conditions/elevation_angle",
                 "source_path": "{{product_path}}",
@@ -1661,7 +1659,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_heading",
                 "target_path": "owi/{{product_name}}/conditions/heading",
                 "source_path": "{{product_path}}",
@@ -1687,7 +1685,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "osw_incidence_angle",
                 "target_path": "owi/{{product_name}}/conditions/incidence_angle",
                 "source_path": "{{product_path}}",
@@ -1709,7 +1707,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_mask",
                 "target_path": "owi/{{product_name}}/conditions/mask",
                 "source_path": "{{product_path}}",
@@ -1737,7 +1735,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_nesz",
                 "target_path": "owi/{{product_name}}/conditions/nesz",
                 "source_path": "{{product_path}}",
@@ -1763,7 +1761,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_nrcs",
                 "target_path": "owi/{{product_name}}/conditions/nrcs",
                 "source_path": "{{product_path}}",
@@ -1789,7 +1787,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_nrcs_noise_corrected",
                 "target_path": "owi/{{product_name}}/conditions/nrcs_noise_corrected",
                 "source_path": "{{product_path}}",
@@ -1815,7 +1813,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_nrcs_wind_gmf",
                 "target_path": "owi/{{product_name}}/conditions/nrcs_wind_gmf",
                 "source_path": "{{product_path}}",
@@ -1841,7 +1839,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_calibration_constant",
                 "target_path": "owi/{{product_name}}/quality/calibration_constant",
                 "source_path": "{{product_path}}",
@@ -1864,7 +1862,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_inversion_quality",
                 "target_path": "owi/{{product_name}}/quality/inversion_quality",
                 "source_path": "{{product_path}}",
@@ -1892,7 +1890,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_percentage_bright_points",
                 "target_path": "owi/{{product_name}}/quality/percentage_bright_points",
                 "source_path": "{{product_path}}",
@@ -1909,18 +1907,19 @@
                         "long_name": "percentage of bright target pixels detected in each wind cell and removed for the computation of the mean NRCS",
                         "dtype": "<f4",
                         "coordinates": "latitude longitude",
-                        "dimensions": "azimuth range"
+                        "dimensions": "azimuth range polarisation"
                     },
                     "dimensions": [
                         "azimuth",
-                        "range"
+                        "range",
+                        "polarisation"
                     ]
                 },
                 "local_path": "owiPBright"
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "owi_wind_quality",
                 "target_path": "owi/{{product_name}}/quality/wind_quality",
                 "source_path": "{{product_path}}",
@@ -2013,7 +2012,7 @@
             "local_path": "rvlLat"
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "radial_velocity",
                 "target_path": "rvl/{{product_name}}/measurements/radial_velocity",
                 "source_path": "{{product_path}}",
@@ -2040,7 +2039,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "radial_velocity_std",
                 "target_path": "rvl/{{product_name}}/measurements/radial_velocity_standard_deviation",
                 "source_path": "{{product_path}}",
@@ -2067,7 +2066,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_azimuth_size",
                 "target_path": "rvl/{{product_name}}/conditions/azimuth_size",
                 "source_path": "{{product_path}}",
@@ -2094,7 +2093,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_dc_obs",
                 "target_path": "rvl/{{product_name}}/conditions/dc_obs",
                 "source_path": "{{product_path}}",
@@ -2121,7 +2120,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_dc_geo",
                 "target_path": "rvl/{{product_name}}/conditions/dc_geo",
                 "source_path": "{{product_path}}",
@@ -2148,7 +2147,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_dc_miss",
                 "target_path": "rvl/{{product_name}}/conditions/dc_miss",
                 "source_path": "{{product_path}}",
@@ -2175,7 +2174,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_ground_range_size",
                 "target_path": "rvl/{{product_name}}/conditions/ground_range_size",
                 "source_path": "{{product_path}}",
@@ -2202,7 +2201,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_heading",
                 "target_path": "rvl/{{product_name}}/conditions/heading",
                 "source_path": "{{product_path}}",
@@ -2229,7 +2228,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_incidence_angle",
                 "target_path": "rvl/{{product_name}}/conditions/incidence_angle",
                 "source_path": "{{product_path}}",
@@ -2256,7 +2255,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_nrcs",
                 "target_path": "rvl/{{product_name}}/conditions/nrcs",
                 "source_path": "{{product_path}}",
@@ -2283,7 +2282,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_pitch",
                 "target_path": "rvl/{{product_name}}/conditions/pitch",
                 "source_path": "{{product_path}}",
@@ -2310,7 +2309,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_roll",
                 "target_path": "rvl/{{product_name}}/conditions/roll",
                 "source_path": "{{product_path}}",
@@ -2337,7 +2336,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_land_coverage",
                 "target_path": "rvl/{{product_name}}/conditions/land_coverage",
                 "source_path": "{{product_path}}",
@@ -2365,7 +2364,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_land_flag",
                 "target_path": "rvl/{{product_name}}/conditions/land_flag",
                 "source_path": "{{product_path}}",
@@ -2390,7 +2389,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_slant_range_time",
                 "target_path": "rvl/{{product_name}}/conditions/slant_range_time",
                 "source_path": "{{product_path}}",
@@ -2417,7 +2416,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_stokes_drift_x",
                 "target_path": "rvl/{{product_name}}/conditions/stokes_drift_x",
                 "source_path": "{{product_path}}",
@@ -2444,7 +2443,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_stokes_drift_y",
                 "target_path": "rvl/{{product_name}}/conditions/stokes_drift_y",
                 "source_path": "{{product_path}}",
@@ -2471,7 +2470,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_sweep_angle",
                 "target_path": "rvl/{{product_name}}/conditions/sweep_angle",
                 "source_path": "{{product_path}}",
@@ -2498,7 +2497,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_yaw",
                 "target_path": "rvl/{{product_name}}/conditions/yaw",
                 "source_path": "{{product_path}}",
@@ -2525,7 +2524,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_zero_doppler_time",
                 "target_path": "rvl/{{product_name}}/conditions/zero_doppler_time",
                 "source_path": "{{product_path}}",
@@ -2549,7 +2548,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_dc_obs_confidence",
                 "target_path": "rvl/{{product_name}}/quality/dc_obs_confidence",
                 "source_path": "{{product_path}}",
@@ -2574,7 +2573,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_dc_obs_std",
                 "target_path": "rvl/{{product_name}}/quality/dc_obs_std",
                 "source_path": "{{product_path}}",
@@ -2601,7 +2600,7 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*-iw-.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "short_name": "rvl_snr",
                 "target_path": "rvl/{{product_name}}/quality/snr",
                 "source_path": "{{product_path}}",

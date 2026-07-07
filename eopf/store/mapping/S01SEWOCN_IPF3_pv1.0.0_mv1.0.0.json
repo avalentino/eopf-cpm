@@ -1,13 +1,11 @@
 {
-    "product_type": "S01SEWOCN",
-    "processing_version": "1.0.0",
-    "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "rec_S01SEWOCN_IPF3",
+        "product_type": "S01SEWOCN",
         "processing_version": "003.00"
     },
     "finalize_function": {
-        "module": "eopf.store.product_specific.S01",
+        "module": "eopf.store.mapping.S01",
         "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
@@ -62,6 +60,20 @@
             "accessor_config": {
                 "mapping": {
                     "eopf_category": "Text(eocontainer)"
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/osw:stac_discovery",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "properties": {
+                        "product:type": "Text(S01SEWOCN)"
+                    }
                 },
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"

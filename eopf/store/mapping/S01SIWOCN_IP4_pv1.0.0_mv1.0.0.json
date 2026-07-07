@@ -1,4 +1,7 @@
 {
+    "product_type": "S01SIWOCN",
+    "processing_version": "1.0.0",
+    "mapping_version": "1.0.0",
     "recognition": {
         "function_uid": "rec_S01SIWOCN_IPF4",
         "product_type": "S01SIWOCN",

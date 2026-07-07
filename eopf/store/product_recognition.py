@@ -21,7 +21,7 @@ Recognition functions to establish matching mapping
 
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Optional, Tuple, Type
+from typing import Any, Callable, Dict, Optional, Tuple, Type
 
 from lxml import etree
 
@@ -62,18 +62,23 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             sar_ns = "s1sar"
         return sar_ns
 
+    def get_namespaces(self, tree: Any) -> Dict[str, str]:
+        root = tree.getroot()
+        ns = root.get_root()
+        return ns
+
     def get_mode_and_ipf_version(self, product_path: AnyPath) -> Tuple[Any, Any]:
         manifest_path = product_path / "manifest.safe"
         if manifest_path.exists():
             with manifest_path.open() as xml_fobj:
                 tree = etree.parse(xml_fobj)
             sar_ns = self.get_level_namespace(tree)
-            root = tree.getroot()
+            ns = self.get_namespaces(tree)
             mode_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
                 "xmlData/safe:platform/safe:instrument/safe:extension/"
                 f"{sar_ns}:instrumentMode/{sar_ns}:mode",
-                namespaces=root.nsmap,  # type: ignore[assignment]
+                namespaces=ns,
             )[0]
             if mode_tag is not None:
                 mode = mode_tag.text
@@ -83,7 +88,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             ipf_version_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
                 "xmlData/safe:processing/safe:facility/safe:software",
-                namespaces=root.nsmap,  # type: ignore[assignment]
+                namespaces=ns,
             )[0]
             if ipf_version_tag is not None:
                 ipf_version = ipf_version_tag.attrib["version"]

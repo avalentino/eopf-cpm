@@ -21,7 +21,7 @@ Recognition functions to establish matching mapping
 
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Optional, Tuple, Type
+from typing import Any, Callable, Dict, Optional, Tuple, Type
 
 from lxml import etree
 
@@ -43,15 +43,20 @@ class EOS01IPFProductRecognition(EOProductRecognition):
     Generic super class to recognize different S01S IPF versions
     """
 
-    def __init__(self, mode: str, min_valid_version: float, max_valid_version: float) -> None:
+    def __init__(
+        self, mode: str, min_valid_version: float, max_valid_version: float
+    ) -> None:
         self.mode = mode
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version
 
-    def get_level_namespace(self, tree: Any):
+    def get_level_namespace(self, tree: Any) -> str:
         root = tree.getroot()
         ns = root.nsmap
-        info = tree.xpath("informationPackageMap/xfdu:contentUnit[@unitType='SAFE Archive Information Package']", namespaces=ns)[0]
+        info = tree.xpath(
+            "informationPackageMap/xfdu:contentUnit[@unitType='SAFE Archive Information Package']",
+            namespaces=ns,
+        )[0]
         sar_ns = "s1sarl1"
         if "Level-2" in info.attrib["textInfo"]:
             sar_ns = "s1sarl2"
@@ -65,11 +70,12 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             with manifest_path.open() as xml_fobj:
                 tree = etree.parse(xml_fobj)
             sar_ns = self.get_level_namespace(tree)
+            ns: Dict[str, str] = tree.getroot().nsmap
             mode_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
                 "xmlData/safe:platform/safe:instrument/safe:extension/"
                 f"{sar_ns}:instrumentMode/{sar_ns}:mode",
-                namespaces=tree.getroot().nsmap
+                namespaces=ns,
             )[0]
             if mode_tag is not None:
                 mode = mode_tag.text
@@ -79,7 +85,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             ipf_version_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
                 "xmlData/safe:processing/safe:facility/safe:software",
-                namespaces=tree.getroot().nsmap,
+                namespaces=ns,
             )[0]
             if ipf_version_tag is not None:
                 ipf_version = ipf_version_tag.attrib["version"]

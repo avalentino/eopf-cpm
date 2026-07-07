@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+import logging
 import time
 from pathlib import Path
 from typing import Optional, Tuple
@@ -24,13 +25,13 @@ pytestmark = pytest.mark.dask_only
 dask = pytest.importorskip("dask")
 pytest.importorskip("distributed")
 
-from eopf.common.file_utils import AnyPath
-from eopf.config.config import EOConfiguration
-from eopf.dask_utils import dask_helpers
-from eopf.dask_utils.dask_cluster_type import ClusterType
-from eopf.dask_utils.dask_context_manager import DaskContext
-from eopf.dask_utils.dask_context_utils import init_from_eo_configuration
-from eopf.exceptions.errors import (
+from eopf.common.file_utils import AnyPath  # noqa: E402
+from eopf.config.config import EOConfiguration  # noqa: E402
+from eopf.dask_utils import dask_helpers  # noqa: E402
+from eopf.dask_utils.dask_cluster_type import ClusterType  # noqa: E402
+from eopf.dask_utils.dask_context_manager import DaskContext  # noqa: E402
+from eopf.dask_utils.dask_context_utils import init_from_eo_configuration  # noqa: E402
+from eopf.exceptions.errors import (  # noqa: E402
     DaskClusterNotFound,
     DaskClusterTimeout,
     TriggeringConfigurationError,
@@ -285,7 +286,9 @@ class FakeClient:
 
 
 @pytest.mark.unit
-def test_gateway_mock():
+def test_gateway_mock(caplog):
+    caplog.set_level(logging.INFO, logger="eopf.dask_utils.dask_context_manager")
+    dask_gateway_options = pytest.importorskip("dask_gateway.options")
     # Create mock cluster
     mock_cluster = FakeCluster("foobar")
 
@@ -302,6 +305,10 @@ def test_gateway_mock():
     mock_gateway.connect.side_effect = slow_connect
     mock_gateway.new_cluster.side_effect = slow_new_cluster
     mock_gateway.new_cluster.__name__ = "mocker_new"
+    mock_gateway.cluster_options.return_value = dask_gateway_options.Options(
+        dask_gateway_options.String("image", default="worker:latest", label="Image"),
+        dask_gateway_options.Integer("worker_memory", default=4, min=1, max=32, label="Memory"),
+    )
     mock_gateway.list_clusters.return_value = [
         FakeCluster(name="foo1"),
         FakeCluster(name="foo2"),
@@ -324,9 +331,14 @@ def test_gateway_mock():
                         "n_workers": 4,
                     },
                     client_config={"timeout": "320s"},
-                    connect_timeout=60,
+                        connect_timeout=60,
                 ) as ctx:
                     print(f"DASK Context : {ctx}")
+                assert (
+                    "Available options on gateway: "
+                    "[{'name': 'image', 'value': 'worker:latest'}, {'name': 'worker_memory', 'value': 4}]"
+                    in caplog.text
+                )
 
                 with pytest.raises(DaskClusterNotFound):
                     with DaskContext(
@@ -421,6 +433,41 @@ def test_auto_gc_plugin_can_be_disabled():
 
     assert client.register_plugin_calls == []
     assert client.unregister_worker_plugin_calls == []
+
+
+@pytest.mark.unit
+def test_dashboard_address_warns_when_bokeh_is_missing(caplog):
+    client = FakeClient()
+    caplog.set_level(logging.INFO, logger="eopf.dask_utils.dask_context_manager")
+
+    with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
+        with mock.patch("eopf.dask_utils.dask_context_manager.find_spec", return_value=None):
+            with DaskContext(
+                cluster_type=ClusterType.ADDRESS,
+                client_config={"address": "tcp://scheduler:8786"},
+            ):
+                pass
+
+    assert "Dask dashboard requested but 'bokeh' is not installed." in caplog.text
+    assert "eopf[visualize]" in caplog.text
+    assert "Dask dashboard address:" not in caplog.text
+
+
+@pytest.mark.unit
+def test_dashboard_address_is_logged_when_bokeh_is_installed(caplog):
+    client = FakeClient()
+    caplog.set_level(logging.INFO, logger="eopf.dask_utils.dask_context_manager")
+
+    with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
+        with mock.patch("eopf.dask_utils.dask_context_manager.find_spec", return_value=object()):
+            with DaskContext(
+                cluster_type=ClusterType.ADDRESS,
+                client_config={"address": "tcp://scheduler:8786"},
+            ):
+                pass
+
+    assert "Dask dashboard address:" in caplog.text
+    assert "eopf[visualize]" not in caplog.text
 
 
 @pytest.mark.unit

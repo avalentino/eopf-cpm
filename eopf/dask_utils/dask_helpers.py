@@ -23,11 +23,14 @@ from __future__ import annotations
 
 import gc
 import logging
+import math
 import time
 from asyncio import CancelledError
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable, Optional
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import memory_to_mb
 from eopf.common.type_utils import module_available
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import DaskClusterTimeout, DaskComputingError
@@ -51,6 +54,14 @@ EOConfiguration().register_requested_parameter(
 
 DoneCallback = Callable[[Any], Any]
 COMPUTATION_INTERRUPT_EVENT_NAME = "eopf-cpm-computation-interrupted"
+
+
+@dataclass(frozen=True)
+class LimitDaskParameters:
+    min_array_size: float
+    min_chunk_size: float
+    max_chunk_size: float
+    max_node: int
 
 
 class ImmediateFuture:
@@ -412,3 +423,140 @@ def wait_for_workers(minimum_workers: int = 1, timeout: int = 60) -> None:
             if time.time() - start > timeout:
                 raise DaskClusterTimeout(f"Cluster {client.cluster}, Timed out waiting for {minimum_workers} workers.")
             time.sleep(5)
+
+
+def estimate_limit_from_dask_conf(conf: EOConfiguration | None = None) -> LimitDaskParameters:
+    if conf is None:
+        conf = EOConfiguration()
+
+    memory_limit = conf.get("dask_context__cluster_config__memory_limit", throws=True)
+    if memory_limit is None:
+        raise ValueError("memory_limit is not set")
+    memory_limit = memory_to_mb(memory_limit)
+
+    threads_per_worker = conf.get("dask_context__cluster_config__threads_per_worker", throws=True)
+    if threads_per_worker is None:
+        raise ValueError("threads_per_worker is not set")
+    try:
+        threads_per_worker = int(threads_per_worker)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("threads_per_worker must be an integer") from exc
+
+    n_workers = conf.get("dask_context__cluster_config__n_workers", throws=True)
+    if n_workers is None:
+        raise ValueError("n_workers is not set")
+    try:
+        n_workers = int(n_workers)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("n_workers must be an integer") from exc
+
+    cluster_memory_limit_mb = memory_limit * n_workers
+    min_array_size = estimate_min_array_size_mb(n_workers, threads_per_worker)
+    min_chunk_size = estimate_min_chunk_size_mb(memory_limit, threads_per_worker)
+    max_chunk_size = estimate_maximal_chunk_size(memory_limit, threads_per_worker)
+    max_node = estimate_max_workers(
+        memory_limit,
+        threads_per_worker,
+        (max_chunk_size - min_chunk_size) * 0.5,
+        cluster_memory_limit_mb=cluster_memory_limit_mb,
+        n_workers=n_workers,
+    )
+
+    logger = logging.getLogger("eopf.dask_utils.dask_utils")
+    logger.info(f"Cluster_memory_limit_mb: {cluster_memory_limit_mb}")
+    logger.info(f"Number workers: {n_workers}")
+    logger.info(f"Min_chunk_size: {min_chunk_size}")
+    logger.info(f"Max_chunk_size: {max_chunk_size}")
+    logger.info(f"Max dask nodes: {max_node}")
+
+    return LimitDaskParameters(
+        min_array_size=min_array_size,
+        min_chunk_size=min_chunk_size,
+        max_chunk_size=max_chunk_size,
+        max_node=max_node,
+    )
+
+
+def estimate_maximal_chunk_size(memory_limit: float, threads_per_worker: int) -> float:
+    """
+    estimate chunk maximal size in Megabit from the dask configuration
+    """
+    usable = memory_limit * 0.6
+    per_task = usable / threads_per_worker
+    return per_task * 0.2  # chunk target (20%)
+
+
+def estimate_min_chunk_size_mb(memory_limit: float, threads_per_worker: int) -> float:
+    """
+    Estimate minimal chunk size from dask configuratioon parameters (→ overhead scheduler)
+    """
+    # operational memory (~60%)
+    usable_mb = memory_limit * 0.6
+
+    # memory per task
+    mem_per_task = usable_mb / threads_per_worker
+
+    # minimal chunk (~2–5% mem_per_task)
+    min_chunk = mem_per_task * 0.02
+
+    # absolute limit size 10 MB
+    return max(min_chunk, 100)
+
+
+def estimate_min_array_size_mb(n_workers: int, threads_per_worker: int) -> float:
+    """
+    Estimate minimal size of array to Dask efficiency
+    (otherwise overhead > computation)
+    """
+    total_workers_slots = n_workers * threads_per_worker
+
+    # rule : > 10 task per slot
+    target_chunks = total_workers_slots * 10
+
+    # minimal chunk ≈ 50 MB
+    min_chunk_mb = 100
+
+    return target_chunks * min_chunk_mb
+
+
+def estimate_max_workers(
+    memory_limit: float,
+    threads_per_worker: int,
+    chunk_size_mb: float,
+    memory_overhead_mb: float = 512,
+    safety_factor: float = 0.6,
+    cluster_memory_limit_mb: float | None = None,
+    n_workers: int | None = None,
+) -> int:
+    """
+    Estimate a reasonable upper bound for the number of workers.
+
+    memory_limit is treated as the memory available per worker. If
+    cluster_memory_limit_mb is provided, the total cluster memory is used
+    to cap the maximum number of workers.
+    """
+    if memory_limit <= 0:
+        raise ValueError("memory_limit must be strictly positive")
+    if threads_per_worker <= 0:
+        raise ValueError("threads_per_worker must be strictly positive")
+    if chunk_size_mb <= 0:
+        raise ValueError("chunk_size_mb must be strictly positive")
+    if n_workers is not None and n_workers <= 0:
+        raise ValueError("n_workers must be strictly positive")
+
+    chunk_mb = max(chunk_size_mb, 1.0)
+    per_worker_memory_requirement = max(
+        (threads_per_worker * chunk_mb) * 1.5 + memory_overhead_mb,
+        1.0,
+    )
+
+    if cluster_memory_limit_mb is not None and cluster_memory_limit_mb > 0:
+        cluster_usable_mb = max(cluster_memory_limit_mb * safety_factor, 1.0)
+        max_workers_from_cluster = math.floor(cluster_usable_mb / per_worker_memory_requirement)
+    else:
+        max_workers_from_cluster = math.floor((memory_limit * safety_factor) / per_worker_memory_requirement)
+
+    if n_workers is not None:
+        max_workers_from_cluster = min(max_workers_from_cluster, n_workers)
+
+    return max(int(max_workers_from_cluster), 1)

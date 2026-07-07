@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import json
+import logging
 import os
 import os.path as osp
 import platform
@@ -48,8 +49,6 @@ from eopf.common.temp_utils import EOLocalTemporaryFolder
 from eopf.common.yaml_codecs import register_yaml_codecs
 from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.config.secrets_manager import SecretsManager
-from eopf.exceptions import MissingConfigurationParameterError
-
 SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
 SAMPLE_OL_1_EFR_zip = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3.zip"
@@ -202,6 +201,53 @@ def test_resolve_storage_options_from_secrets_uses_secret_binding(tmp_path: Path
                 "region_name": "eu-west-1",
             },
         }
+    finally:
+        SecretsManager.clear()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "binding",
+    [
+        "dpr-cpm-input/cpm/unit_test_data",
+        "s3://dpr-cpm-input/cpm/unit_test_data",
+    ],
+)
+def test_resolve_storage_options_from_secrets_warns_with_secret_and_s3_path(
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    binding: str,
+):
+    SecretsManager.clear()
+    secrets_manager = SecretsManager()
+
+    secret_file = tmp_path / "secrets.json"
+    secret_file.write_text(
+        json.dumps(
+            {
+                "secret_bindings": {binding: "test_data"},
+                "test_data": {
+                    "key": "resolved-key",
+                    "secret": "resolved-secret",
+                },
+            },
+        ),
+        encoding="utf-8",
+    )
+
+    try:
+        secrets_manager.add_provider(FileSecretStore(secret_file))
+
+        s3_path = "s3://dpr-cpm-input/cpm/unit_test_data/product"
+        with caplog.at_level(logging.WARNING, logger="eopf.common.file_utils"):
+            result = resolve_storage_options_from_secrets(s3_path, None)
+
+        assert result == {"key": "resolved-key", "secret": "resolved-secret"}
+        msg = caplog.text
+        assert "secret 'test_data'" in msg
+        assert s3_path in msg
+        assert "s3_cloud.client_kwargs.endpoint_url" in msg
+        assert "s3_cloud.client_kwargs.region_name" in msg
     finally:
         SecretsManager.clear()
 
@@ -1822,47 +1868,40 @@ def test_storage_options_to_obstore_config():
 
 
 @pytest.mark.unit
-def test_valid_flat_config_is_normalized():
-    cfg = {
-        "key": "my-key",
-        "secret": "my-secret",
-        "endpoint_url": "https://s3.example.com",
-        "region_name": "eu-west-1",
-    }
-
-    result = format_s3_cloud_config(cfg)
-
-    assert result["key"] == "my-key"
-    assert result["secret"] == "my-secret"
-    assert result["client_kwargs"] == {
-        "endpoint_url": "https://s3.example.com",
-        "region_name": "eu-west-1",
-    }
-
-
-@pytest.mark.unit
 @pytest.mark.parametrize(
     "cfg, missing",
     [
         (
             {"secret": "s"},
-            ["s3_cloud.key", "s3_cloud.endpoint_url", "s3_cloud.region_name"],
+            [
+                "s3_cloud.key",
+                "s3_cloud.client_kwargs.endpoint_url",
+                "s3_cloud.client_kwargs.region_name",
+            ],
         ),
         (
             {"key": "k"},
-            ["s3_cloud.secret", "s3_cloud.endpoint_url", "s3_cloud.region_name"],
+            [
+                "s3_cloud.secret",
+                "s3_cloud.client_kwargs.endpoint_url",
+                "s3_cloud.client_kwargs.region_name",
+            ],
         ),
         (
             {"key": "k", "secret": "s"},
-            ["s3_cloud.endpoint_url", "s3_cloud.region_name"],
+            [
+                "s3_cloud.client_kwargs.endpoint_url",
+                "s3_cloud.client_kwargs.region_name",
+            ],
         ),
     ],
 )
-def test_missing_top_level_parameters(cfg, missing):
-    with pytest.raises(MissingConfigurationParameterError) as exc:
-        format_s3_cloud_config(cfg)
+def test_missing_top_level_parameters(cfg, missing, caplog: pytest.LogCaptureFixture):
+    with caplog.at_level(logging.WARNING, logger="eopf.common.file_utils"):
+        result = format_s3_cloud_config(cfg)
 
-    msg = str(exc.value)
+    assert result == cfg
+    msg = caplog.text
     for m in missing:
         assert m in msg
 
@@ -1900,11 +1939,12 @@ def test_missing_top_level_parameters(cfg, missing):
         ),
     ],
 )
-def test_missing_client_kwargs_parameters(cfg, missing):
-    with pytest.raises(MissingConfigurationParameterError) as exc:
-        format_s3_cloud_config(cfg)
+def test_missing_client_kwargs_parameters(cfg, missing, caplog: pytest.LogCaptureFixture):
+    with caplog.at_level(logging.WARNING, logger="eopf.common.file_utils"):
+        result = format_s3_cloud_config(cfg)
 
-    msg = str(exc.value)
+    assert result == cfg
+    msg = caplog.text
     for m in missing:
         assert m in msg
 
@@ -1914,8 +1954,7 @@ def test_original_input_is_not_modified():
     cfg = {
         "key": "k",
         "secret": "s",
-        "endpoint_url": "url",
-        "region_name": "r",
+        "client_kwargs": {"endpoint_url": "url", "region_name": "r"},
     }
 
     original = cfg.copy()

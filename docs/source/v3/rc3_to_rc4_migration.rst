@@ -239,7 +239,7 @@ Triggering S3 output staging
 .. warning::
 
    S3 output staging and temporary-prefix promotion are experimental. Their
-   behavior and configuration may still change.
+   behavior, configuration, and failure recovery may still change.
 
 .. code-block:: yaml
 
@@ -266,15 +266,42 @@ then copies it to the final output prefix and removes the temporary prefix.
 This avoids exposing a partially uploaded product during the initial
 local-to-S3 upload. The final promotion is still S3 copy-based, not atomic.
 
-For remote Dask schedulers, staged Zarr outputs switch to
-``write_by_subdatatree`` when the estimated product size is greater than
+For remote Dask schedulers, staged Zarr outputs switch to the experimental
+sub-DataTree writer when the estimated product size is greater than
 ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner memory.
-The default ratio is ``0.25``. ``write_by_subdatatree`` is experimental and
-does not support ``compute=False``. Each DataTree node is computed back to
-runner memory and written to the local staged Zarr path before upload.
+The default ratio is ``0.25``. The sub-DataTree writer is experimental and is
+intended for local filesystem Zarr targets only. It does not support
+``compute=False``. Direct ``s3://`` sub-DataTree writes are rejected. Each
+DataTree node is computed back to runner memory and written to the local staged
+Zarr path before upload.
 
 Configure ``temporary__folder_local`` when the default local temporary
 directory is not appropriate for staged output size.
+
+For large Zarr workflow outputs on S3, use staging with the normal output
+engine declaration:
+
+.. code-block:: yaml
+
+   general_configuration:
+     triggering__stage_s3_outputs: true
+     triggering__stage_s3_memory_fit_safety_ratio: 0.25
+     triggering__stage_s3_temporary_prefix: true
+
+   io:
+     output_products:
+       - id: OUTPUT_L2
+         path: s3://bucket/products/output.zarr
+         type: file
+         engine: cpm_zarr
+         writer_params:
+           mode: "w"
+           compute: true
+
+Do not declare ``engine: cpm_zarr_subdatatree`` or
+``engine: fast_zarr_subdatatree`` with a direct ``s3://`` path. Those writers
+are intended for local filesystem targets; triggering uses them internally for
+the local staged product when staging decides node-by-node writing is needed.
 
 Dask changes
 ------------
@@ -363,6 +390,29 @@ S3 storage option resolution now uses ``SecretsManager``. Existing payload
 custom code that called ``EOConfiguration.resolve_secret`` should migrate to
 ``SecretsManager.resolve_secret_name``.
 
+**New in rc4: auto-loading a default secret file**
+
+Instead of registering a provider in code, you can now set ``secrets__file``
+in any EOPF configuration file and the provider will be loaded automatically
+the first time a secret is requested:
+
+.. code-block:: toml
+
+   # eopf.toml or any registered configuration file
+   [secrets]
+   file = "/etc/eopf/secrets.yaml"
+
+Or via environment variable (``EOPF_`` prefix maps to ``EOConfiguration``
+after stripping the prefix and lowercasing):
+
+.. code-block:: bash
+
+   export EOPF_SECRETS__FILE=/etc/eopf/secrets.yaml
+
+This is a drop-in replacement for the manual ``add_provider`` call. It is
+particularly useful for deployments where the secret file path comes from a
+configuration file or environment variable rather than code.
+
 See :doc:`secrets_migration` for the full migration.
 
 Path handling changes
@@ -397,10 +447,12 @@ to:
 
    writer.write(dtree, path, zarr_format=2)
 
-The CPM and fast Zarr writers support ``write_by_subdatatree``. This writes one
+The CPM and fast Zarr writers have experimental sub-DataTree variants
+(``cpm_zarr_subdatatree`` and ``fast_zarr_subdatatree``). They write one
 DataTree node at a time, which is useful when the whole product should not be
-materialized at once on the runner. This mode is experimental and its behavior
-may still change. It does not support ``compute=False``.
+materialized at once on the runner. Treat them as local-filesystem-only; S3
+staging uses them only for the local temporary product before uploading the
+completed Zarr directory. They do not support ``compute=False``.
 
 The CPM Zarr reader no longer explicitly sets xarray CF decoding options such
 as ``decode_cf``, ``mask_and_scale``, ``decode_coords`` or ``decode_times``.

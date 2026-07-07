@@ -155,14 +155,28 @@ class EOProcessingUnit(EOProcessingBase):
     PROCESSOR_NAME = ""
     PROCESSOR_VERSION = ""
     PROCESSOR_LEVEL = ""
-    PROCESSOR_MODEL = True
+    PROCESSOR_CONTRACT = True
     PROCESSING_COMPLEXITY = 1.0
     _processing_model: Optional[EOProcessingModel] = None
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION and cls.PROCESSOR_MODEL:
+        if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION and cls._processor_contract_enabled():
             cls._processing_model = _load_processing_model(cls, cls.PROCESSOR_NAME, cls.PROCESSOR_VERSION)
+
+    @classmethod
+    def _processor_contract_enabled(cls) -> bool:
+        """Return whether processing-contract loading is enabled for this class."""
+        if "PROCESSOR_CONTRACT" in cls.__dict__:
+            return bool(cls.PROCESSOR_CONTRACT)
+        if "PROCESSOR_MODEL" in cls.__dict__:
+            warnings.warn(
+                "PROCESSOR_MODEL is deprecated; use PROCESSOR_CONTRACT instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return bool(cls.__dict__["PROCESSOR_MODEL"])
+        return True
 
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)
@@ -176,7 +190,7 @@ class EOProcessingUnit(EOProcessingBase):
         self._load_default_configuration()
 
     @classmethod
-    def processing_model(cls) -> Optional[EOProcessingModel]:
+    def processor_contract(cls) -> Optional[EOProcessingModel]:
         return cls._processing_model
 
     def get_processing_complexity(self, **kwargs: Any) -> float:
@@ -192,7 +206,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The list of processor's mode
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return ["default"]
         return processing_model.available_modes
@@ -206,7 +220,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The default processor mode
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return "default"
         return processing_model.default_mode
@@ -224,7 +238,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         Dictionary describing the tasktable
         """
-        mode = regularize_mode(cls.processing_model(), mode)
+        mode = regularize_mode(cls.processor_contract(), mode)
         tasktable_file_path = Path(
             os.path.join(
                 Path(inspect.getfile(cls)).parent,
@@ -249,7 +263,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         Dictionary describing the tasktable
         """
-        mode = regularize_mode(cls.processing_model(), mode)
+        mode = regularize_mode(cls.processor_contract(), mode)
 
         try:
             source_file_path = inspect.getfile(cls)
@@ -284,7 +298,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         the list of mandatory products to be provided
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return []
         return get_mandatory_input_list(processing_model, mode)
@@ -307,7 +321,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         the list of mandatory ADFs to be provided
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return []
         return get_mandatory_adf_list(processing_model, mode)
@@ -327,7 +341,7 @@ class EOProcessingUnit(EOProcessingBase):
         the list of products provided
 
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return []
         return get_provided_output_list(processing_model, mode)
@@ -388,9 +402,9 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         dict[str, DataType]
         """
-        mode = regularize_mode(self.processing_model(), mode)
+        mode = regularize_mode(self.processor_contract(), mode)
         # verify that the parameters are valid to run
-        processing_model = self.processing_model()
+        processing_model = self.processor_contract()
         if processing_model is not None:
             _ = validate_run_parameters(
                 processing_model,

@@ -26,13 +26,26 @@ from eopf.common.file_utils import format_s3_cloud_config
 from eopf.config.secrets_manager import SecretsManager
 
 
-def resolve_storage_options(store_params: dict[str, Any]) -> dict[str, Any]:
+def resolve_storage_options(store_params: dict[str, Any], target_path: str | None = None) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
-    s3_alias = store_params.pop("s3_secret_alias", None)
+    secret_alias = store_params.pop("secret_alias", None)
     storage_options: Optional[dict[str, Any]] = store_params.pop("storage_options", None)
-    if s3_alias is not None:
-        store_params["storage_options"] = format_s3_cloud_config(SecretsManager().secrets(s3_alias))
+    is_s3_target = isinstance(target_path, str) and target_path.startswith("s3://")
+    if secret_alias is not None:
+        resolved_storage_options = SecretsManager().secrets(secret_alias)
+        if is_s3_target:
+            resolved_storage_options = format_s3_cloud_config(
+                resolved_storage_options,
+                source=f"secret '{secret_alias}' for S3 path '{target_path}'",
+            )
+        store_params["storage_options"] = resolved_storage_options
     elif storage_options is not None:
-        store_params["storage_options"] = format_s3_cloud_config(resolve_env_vars(storage_options))
+        resolved_storage_options = resolve_env_vars(storage_options)
+        if is_s3_target:
+            resolved_storage_options = format_s3_cloud_config(
+                resolved_storage_options,
+                source=f"S3 path '{target_path}'",
+            )
+        store_params["storage_options"] = resolved_storage_options
 
     return store_params

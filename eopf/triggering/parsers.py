@@ -374,7 +374,7 @@ def build_breakpoints(raw: BreakPointRaw | None) -> EOBreakPointParserResult | N
 
     from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
 
-    breakpoint_params = resolve_storage_options(raw.breakpoints_params)
+    breakpoint_params = resolve_storage_options(raw.breakpoints_params, raw.folder)
     return EOBreakPointParserResult(
         ids=raw.ids,
         all=raw.all,
@@ -459,8 +459,8 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     )
     from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
 
-    writer_params = resolve_storage_options(raw.writer_params)
-    reopen_params = resolve_storage_options(raw.reopen_params) if raw.reopen_params is not None else None
+    writer_params = resolve_storage_options(raw.writer_params, raw.path)
+    reopen_params = resolve_storage_options(raw.reopen_params, raw.path) if raw.reopen_params is not None else None
     path_type = PathType(raw.type)
     if raw.engine is not None:
         writer_cls = get_writer_by_name(raw.engine)
@@ -472,9 +472,10 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     else:
         writer_cls = get_writer_by_target(raw.path)
 
-    if "mode" in writer_params and writer_params["mode"] not in writer_cls.allowed_mode():
-        mode = writer_params["mode"]
-        raise TriggeringConfigurationError(f"{mode} not allowed by store {writer_cls.__name__}")
+    try:
+        writer_cls().validate_write_options(raw.path, **writer_params)
+    except (NotImplementedError, TypeError, ValueError) as exc:
+        raise TriggeringConfigurationError(f"Invalid writer configuration for output {raw.id}: {exc}") from exc
 
     return EOOutputProductParserResult(
         id=raw.id,
@@ -514,7 +515,7 @@ def build_input_product(raw: EOInputRaw) -> EOInputProductParserResult:
         assert_reader_available(raw.path, raw.engine)
     else:
         assert_reader_available(None, raw.engine)
-    reader_params = resolve_storage_options(raw.reader_params)
+    reader_params = resolve_storage_options(raw.reader_params, raw.path)
 
     return EOInputProductParserResult(
         id=raw.id,
@@ -543,7 +544,7 @@ def build_adf(raw: EOADFRaw) -> EOADFStoreParserResult:
     """
     from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
 
-    adf_params = resolve_storage_options(raw.adf_params)
+    adf_params = resolve_storage_options(raw.adf_params, raw.path)
     return EOADFStoreParserResult(
         id=raw.id,
         path=raw.path,

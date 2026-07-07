@@ -28,6 +28,7 @@ from typing import Any, cast
 from xarray import DataTree
 from zarr.errors import ContainsGroupError
 
+from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import installed_zarr_format, module_available
 from eopf.common.types import ZarrFormat, ensure_zarr_format
 from eopf.common.xarray_utils import (
@@ -42,6 +43,15 @@ from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
 
 
+def _resolve_zarr_format(zarr_format: ZarrFormat | None) -> ZarrFormat:
+    """Return the configured Zarr format."""
+    if zarr_format is not None:
+        return zarr_format
+    if EOConfiguration().has_value("zarr__format"):
+        return ensure_zarr_format(int(EOConfiguration().zarr__format))
+    return ensure_zarr_format(installed_zarr_format())
+
+
 @EOWriterRegistry.register("cpm_zarr")
 class EODataTreeZarrWriter(EOWriter):
     """
@@ -51,7 +61,6 @@ class EODataTreeZarrWriter(EOWriter):
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
-    SUPPORTS_WRITE_BY_SUBDATATREE = True
 
     def write(
         self,
@@ -61,7 +70,6 @@ class EODataTreeZarrWriter(EOWriter):
         zarr_format: ZarrFormat | None = None,
         encoding: Mapping[Hashable, Any] | None = None,
         default_codec: BloscSpec | Any = None,
-        write_by_subdatatree: bool = False,
         **kwargs: Any,
     ) -> Any:
         """
@@ -73,11 +81,6 @@ class EODataTreeZarrWriter(EOWriter):
         zarr_format
         encoding
         default_codec
-        write_by_subdatatree
-            Experimental feature. Write each DataTree node separately to reduce
-            full-product materialization on the runner. The behavior and
-            supported option combinations may still change. ``compute=False``
-            is not supported with this mode.
         kwargs
 
         Returns
@@ -87,23 +90,12 @@ class EODataTreeZarrWriter(EOWriter):
             writes this is backend-specific. With ``compute=False``, xarray may
             return a Dask delayed write object.
         """
-        zarr_format = self._resolve_zarr_format(zarr_format)
+        zarr_format = _resolve_zarr_format(zarr_format)
         # Replace any BloscDesc with actual blosc codec
         encoding = replace_blosc_codec(encoding, zarr_format=zarr_format) if encoding is not None else encoding
         default_codec = (
             replace_blosc_codec(default_codec, zarr_format=zarr_format) if default_codec is not None else default_codec
         )
-        if write_by_subdatatree:
-            if kwargs.get("compute") is False:
-                raise NotImplementedError("write_by_subdatatree does not support compute=False")
-            return self._write_by_subdatatree(
-                dtree=dtree,
-                filename_or_obj=filename_or_obj,
-                zarr_format=zarr_format,
-                encoding=encoding,
-                default_codec=default_codec,
-                **kwargs,
-            )
 
         logger = logging.getLogger("eopf.store.xarray_zarr_writer")
         # Set default
@@ -130,6 +122,58 @@ class EODataTreeZarrWriter(EOWriter):
 
         except ContainsGroupError as e:
             raise EOStoreProductAlreadyExistsError(f"Product already exists in {filename_or_obj}") from e
+
+
+@EOWriterRegistry.register("cpm_zarr_subdatatree", discoverable_by_target=False)
+class EODataTreeSubDataTreeZarrWriter(EOWriter):
+    """Experimental local filesystem Zarr writer that flushes one DataTree node at a time."""
+
+    EXTENSIONS = ZARR_EXTENSIONS
+    DEFAULT_EXTENSION = ".zarr"
+    ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
+
+    def write(
+        self,
+        dtree: DataTree,
+        filename_or_obj: str | Path | Any,
+        *,
+        zarr_format: ZarrFormat | None = None,
+        encoding: Mapping[Hashable, Any] | None = None,
+        default_codec: BloscSpec | Any = None,
+        **kwargs: Any,
+    ) -> Any:
+        """Write a DataTree one node at a time to a local filesystem Zarr product."""
+        zarr_format = _resolve_zarr_format(zarr_format)
+        encoding = replace_blosc_codec(encoding, zarr_format=zarr_format) if encoding is not None else encoding
+        default_codec = (
+            replace_blosc_codec(default_codec, zarr_format=zarr_format) if default_codec is not None else default_codec
+        )
+        self._reject_s3_target(filename_or_obj)
+        logging.getLogger("eopf.store.xarray_zarr_writer").warning(
+            "Experimental feature: cpm_zarr_subdatatree writes one DataTree node at a time and is supported "
+            "only for local filesystem Zarr targets. Behavior may change in a future release.",
+        )
+        if kwargs.get("compute") is False:
+            raise NotImplementedError("cpm_zarr_subdatatree does not support compute=False")
+        return self._write_by_subdatatree(
+            dtree=dtree,
+            filename_or_obj=filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            **kwargs,
+        )
+
+    def validate_write_options(
+        self,
+        filename_or_obj: str | Path | Any,
+        **kwargs: Any,
+    ) -> None:
+        """Validate sub-DataTree writer options without writing data."""
+        super().validate_write_options(filename_or_obj, **kwargs)
+        self._reject_s3_target(filename_or_obj)
+        if kwargs.get("compute") is False:
+            raise NotImplementedError("cpm_zarr_subdatatree does not support compute=False")
 
     def _write_by_subdatatree(
         self,
@@ -179,7 +223,7 @@ class EODataTreeZarrWriter(EOWriter):
             wrote_node = True
 
         if not wrote_node:
-            return self.write(
+            return EODataTreeZarrWriter().write(
                 dtree=DataTree(name=dtree.name, dataset=dtree.to_dataset().compute()),
                 filename_or_obj=filename_or_obj,
                 zarr_format=zarr_format,
@@ -188,12 +232,41 @@ class EODataTreeZarrWriter(EOWriter):
                 group=base_group,
                 **kwargs,
             )
-        return self._aggregate_subdatatree_results(results)
+        return self._aggregate_results(results)
 
     @staticmethod
-    def _aggregate_subdatatree_results(results: list[Any]) -> Any:
+    def _reject_s3_target(filename_or_obj: str | Path | Any) -> None:
+        """Reject direct S3 targets for sub-DataTree writes."""
+        is_s3_path = isinstance(filename_or_obj, str) and filename_or_obj.startswith("s3://")
+        is_s3_any_path = isinstance(filename_or_obj, AnyPath) and filename_or_obj.protocol == "s3"
+        if is_s3_path or is_s3_any_path:
+            raise NotImplementedError(
+                "sub-DataTree writers only support local filesystem Zarr targets; direct S3 targets are not "
+                "supported. Use S3 output staging or write without write_by_subdatatree.",
+            )
+
+    @staticmethod
+    def _node_zarr_group(*, base_group: str | None, node: DataTree) -> str | None:
+        """Return the target Zarr group for one DataTree node."""
+        node_group = EODataTreeSubDataTreeZarrWriter._zarr_group_from_datatree_path(node.path)
+        if base_group is None:
+            return node_group
+        if node_group is None:
+            return base_group
+        return f"{base_group.strip('/')}/{node_group}"
+
+    @staticmethod
+    def _zarr_group_from_datatree_path(path: str) -> str | None:
+        """Return the Zarr group name corresponding to a DataTree path."""
+        group = path.strip("/")
+        if not group:
+            return None
+        return group
+
+    @staticmethod
+    def _aggregate_results(results: list[Any]) -> Any:
         """Return a single result for a sequence of node write results."""
-        if not EODataTreeZarrWriter._has_dask_delayed(results):
+        if not EODataTreeSubDataTreeZarrWriter._has_dask_delayed(results):
             return results
 
         from dask import delayed  # pylint: disable=import-outside-toplevel
@@ -324,30 +397,3 @@ class EODataTreeZarrWriter(EOWriter):
             filename_or_obj,
             time.perf_counter() - write_started_at,
         )
-
-    @staticmethod
-    def _node_zarr_group(*, base_group: str | None, node: DataTree) -> str | None:
-        """Return the target Zarr group for one DataTree node."""
-        node_group = EODataTreeZarrWriter._zarr_group_from_datatree_path(node.path)
-        if base_group is None:
-            return node_group
-        if node_group is None:
-            return base_group
-        return f"{base_group.strip('/')}/{node_group}"
-
-    @staticmethod
-    def _resolve_zarr_format(zarr_format: ZarrFormat | None) -> ZarrFormat:
-        """Return the configured Zarr format."""
-        if zarr_format is not None:
-            return zarr_format
-        if EOConfiguration().has_value("zarr__format"):
-            return ensure_zarr_format(int(EOConfiguration().zarr__format))
-        return ensure_zarr_format(installed_zarr_format())
-
-    @staticmethod
-    def _zarr_group_from_datatree_path(path: str) -> str | None:
-        """Return the Zarr group name corresponding to a DataTree path."""
-        group = path.strip("/")
-        if not group:
-            return None
-        return group

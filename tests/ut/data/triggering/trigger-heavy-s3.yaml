@@ -11,8 +11,8 @@ general_configuration:
     mode: "w"
     compute: false
 workflow:
-  - module: tests.ut.computing.test_abstract
-    processing_unit: TestAbstractProcessor
+  - module: eopf.computing.utils
+    processing_unit: EOImageGeneratorUnit
     name: test_abstract_processor
     outputs: { }
     parameters:
@@ -24,8 +24,8 @@ workflow:
       max_value: 100
       nb_var: 2
       deep_level: 2
-  - module: tests.ut.computing.test_abstract
-    processing_unit: TestHeavyProcessingProcessor
+  - module: eopf.computing.utils
+    processing_unit: EOHeavyProcessingUnit
     name: test_heavy_processor
     inputs:
       in: test_abstract_processor.out

@@ -63,7 +63,7 @@ MANDATORY_STAC_ATTR = (
 
 STAC_ITEM_SCHEMA = "stac_item_schema_v1.1.0.json"
 STAC_VERSION = "1.1.0"
-MANDATORY_STAC_EXTENSIONS = ["eopf-stac-extension"]
+MANDATORY_STAC_EXTENSIONS: tuple[str, ...] = ()
 KEYWORD_TO_EXTENSION = {"eopf": "eopf-stac-extension", "proj": "projection", "sci": "scientific", "altm": "altimetry"}
 STAC_SCHEMA_BASE_URI = "https://schemas.stacspec.org/v1.1.0/item-spec/json-schema/"
 GEOJSON_SCHEMA_BASE_URI = "https://geojson.org/schema/"

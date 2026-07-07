@@ -48,29 +48,39 @@ class EOS01IPFProductRecognition(EOProductRecognition):
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version
 
+    def get_level_namespace(self, tree: Any):
+        root = tree.getroot()
+        ns = root.nsmap
+        info = tree.xpath("informationPackageMap/xfdu:contentUnit[@unitType='SAFE Archive Information Package']", namespaces=ns)[0]
+        sar_ns = "s1sarl1"
+        if "Level-2" in info.attrib["textInfo"]:
+            sar_ns = "s1sarl2"
+        if "Level-0" in info.attrib["textInfo"]:
+            sar_ns = "s1sar"
+        return sar_ns
+
     def get_mode_and_ipf_version(self, product_path: AnyPath) -> Tuple[Any, Any]:
         manifest_path = product_path / "manifest.safe"
         if manifest_path.exists():
             with manifest_path.open() as xml_fobj:
-                xml_str = xml_fobj.read()
-            tree = etree.fromstring(xml_str)
-
-            mode_tag = tree.find(
+                tree = etree.parse(xml_fobj)
+            sar_ns = self.get_level_namespace(tree)
+            mode_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
-                "xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/"
-                "s1sarl2:mode",
-                tree.nsmap,
-            )
+                "xmlData/safe:platform/safe:instrument/safe:extension/"
+                f"{sar_ns}:instrumentMode/{sar_ns}:mode",
+                namespaces=tree.getroot().nsmap
+            )[0]
             if mode_tag is not None:
                 mode = mode_tag.text
             else:
-                raise ValueError(f"No s1sarl2:mode found in {manifest_path}")
+                raise ValueError(f"No {sar_ns}:mode found in {manifest_path}")
 
-            ipf_version_tag = tree.find(
+            ipf_version_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='processing']/metadataWrap/"
                 "xmlData/safe:processing/safe:facility/safe:software",
-                tree.nsmap,
-            )
+                namespaces=tree.getroot().nsmap,
+            )[0]
             if ipf_version_tag is not None:
                 ipf_version = ipf_version_tag.attrib["version"]
             else:

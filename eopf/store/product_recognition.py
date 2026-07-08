@@ -64,7 +64,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
 
     def get_namespaces(self, tree: Any) -> Dict[str, str]:
         root = tree.getroot()
-        ns = root.get_root()
+        ns = root.nsmap
         return ns
 
     def get_mode_and_ipf_version(self, product_path: AnyPath) -> Tuple[Any, Any]:

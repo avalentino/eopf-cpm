@@ -89,6 +89,7 @@ from eopf.store.safe_reader_helpers import (
     get_finalize_function,
     get_init_function,
     load_external_accessors,
+    clean_dtree,
 )
 
 logger = logging.getLogger(__name__)
@@ -291,11 +292,12 @@ class EODataTreeSafeReader(EOReader):
                 name=resolved_name,
                 init_eop_kwargs=init_eop_kwargs,
             )
-            return self._finalize_loaded_root(
+            dtree = self._finalize_loaded_root(
                 root=root,
                 mapping_manager=mapping_manager,
                 finalize_eop_kwargs=finalize_eop_kwargs,
             )
+            return clean_dtree(dtree)
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err
         finally:

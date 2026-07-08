@@ -10,6 +10,7 @@
         {
             "short_name": "agc_cor_c_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/agc_cor_c_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:agc_cor_c_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -38,6 +39,7 @@
         {
             "short_name": "agc_cor_ku_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/agc_cor_ku_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:agc_cor_ku_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -82,6 +84,7 @@
         {
             "short_name": "agc_ref_c_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/agc_ref_c_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:agc_ref_c_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -110,6 +113,7 @@
         {
             "short_name": "agc_ref_ku_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/agc_ref_ku_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:agc_ref_ku_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -138,6 +142,7 @@
         {
             "short_name": "alt_l1b_cal1_lrm_iq",
             "target_path": "/measurements/cal1_lrm_iq/alt_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:alt_l1b_cal1_lrm_iq",
             "accessor_id": "netcdf",
             "transform": {
@@ -866,6 +871,7 @@
         {
             "short_name": "flag_gnss_status_l1b_cal1_lrm_iq",
             "target_path": "/measurements/cal1_lrm_iq/flag_gnss_status_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:flag_gnss_status_l1b_cal1_lrm_iq",
             "accessor_id": "netcdf",
             "transform": {
@@ -1491,6 +1497,7 @@
         {
             "short_name": "flag_man_plane_l1b_cal1_lrm_iq",
             "target_path": "/measurements/cal1_lrm_iq/flag_man_plane_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:flag_man_plane_l1b_cal1_lrm_iq",
             "accessor_id": "netcdf",
             "transform": {
@@ -1641,6 +1648,7 @@
         {
             "short_name": "flag_man_pres_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/flag_man_pres_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:flag_man_pres_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -1766,6 +1774,7 @@
         {
             "short_name": "flag_man_thrust_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/flag_man_thrust_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:flag_man_thrust_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -2299,6 +2308,7 @@
         {
             "short_name": "flag_time_corr_val_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/flag_time_corr_val_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:flag_time_corr_val_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -2424,6 +2434,7 @@
         {
             "short_name": "flag_time_status_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/flag_time_status_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:flag_time_status_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -3364,6 +3375,7 @@
         {
             "short_name": "gps_time_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/gps_time",
+            "is_optional": true,
             "source_path": "calibration.nc:GPS_time_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -3484,6 +3496,7 @@
         {
             "short_name": "isp_coarse_time_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/isp_coarse_time",
+            "is_optional": true,
             "source_path": "calibration.nc:isp_coarse_time_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -3604,6 +3617,7 @@
         {
             "short_name": "isp_fine_time_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/isp_fine_time",
+            "is_optional": true,
             "source_path": "calibration.nc:isp_fine_time_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -3725,6 +3739,7 @@
         {
             "short_name": "isp_time_status_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/isp_time_status",
+            "is_optional": true,
             "source_path": "calibration.nc:isp_time_status_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -3849,6 +3864,7 @@
         },
         {
             "target_path": "coords:measurements_cal1_sar_auto:latitude",
+            "is_optional": true,
             "source_path": "calibration.nc:lat_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -3974,6 +3990,7 @@
         },
         {
             "target_path": "coords:measurements_cal1_sar_auto:longitude",
+            "is_optional": true,
             "source_path": "calibration.nc:lon_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -4100,6 +4117,7 @@
         {
             "short_name": "oper_instr_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/oper_instr_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:oper_instr_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -4226,6 +4244,7 @@
         {
             "short_name": "orb_alt_rate_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/orb_alt_rate_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:orb_alt_rate_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -4919,6 +4938,7 @@
         {
             "short_name": "seq_count_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/seq_count_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:seq_count_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -5039,6 +5059,7 @@
         {
             "short_name": "sral_fine_time_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/sral_fine_time_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:sral_fine_time_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -5135,6 +5156,7 @@
         {
             "short_name": "switch_att_c_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/switch_att_c_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:switch_att_c_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -5161,6 +5183,7 @@
         {
             "short_name": "switch_att_ku_l1b_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/switch_att_ku_l1b",
+            "is_optional": true,
             "source_path": "calibration.nc:switch_att_ku_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -5208,6 +5231,7 @@
         },
         {
             "target_path": "coords:measurements_cal1_sar_auto:time",
+            "is_optional": true,
             "source_path": "calibration.nc:time_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -5321,6 +5345,7 @@
         {
             "short_name": "utc_day_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/utc_day",
+            "is_optional": true,
             "source_path": "calibration.nc:UTC_day_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {
@@ -5441,6 +5466,7 @@
         {
             "short_name": "utc_sec_cal1_sar_auto",
             "target_path": "/measurements/cal1_sar_auto/utc_sec",
+            "is_optional": true,
             "source_path": "calibration.nc:UTC_sec_l1b_cal1_sar_auto",
             "accessor_id": "netcdf",
             "transform": {

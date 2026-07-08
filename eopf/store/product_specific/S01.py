@@ -3,6 +3,7 @@
 import copy
 import datetime
 import glob
+import itertools
 import logging
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple
@@ -24,6 +25,7 @@ from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize
 # mypy: disable-error-code="union-attr"
 
 ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
+NO_POL_CONDITIONS_GROUPS = ["attitude", "orbit"]
 
 
 def to_snake_recursive(
@@ -41,7 +43,7 @@ def sanitize_dollar_values(values: Any) -> Any:
     """Convert xmlschema dollar-text values to numeric lists when needed."""
     fixed = values
     if isinstance(values, str):
-        fixed = list(map(np.float64, values.split(" ")))
+        fixed = [i.item() for i in map(np.float64, values.split(" "))]
     return fixed
 
 
@@ -102,7 +104,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
             general_annotation = parse_tag(fp, schema, "generalAnnotation")
             image_information = parse_tag(fp, schema, "imageAnnotation")
             swath_merging = parse_tag(fp, schema, "swathMerging")
-            swath_timing = parse_tag(fp, schema, "swathTiming")
+        #   swath_timing = parse_tag(fp, schema, "swathTiming")
 
         annotations_metadata.update(
             {
@@ -110,8 +112,8 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
                     "quality_information": filter_metadata_dict(quality_information),
                     "general_annotation": filter_metadata_dict(general_annotation),
                     "image_annotation": filter_metadata_dict(image_information),
-                    "swath_timing": filter_metadata_dict(swath_timing),
                     "swath_merging": filter_metadata_dict(swath_merging),
+                    # "swath_timing": filter_metadata_dict(swath_timing),
                 },
             },
         )
@@ -405,6 +407,124 @@ def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
     return attrs
 
 
+def create_or_update_field(dict_to_update: Dict[str, Any], key: str, obj: Any) -> None:
+    if key in dict_to_update:
+        dict_to_update[key].update(obj)
+    else:
+        dict_to_update[key] = obj
+
+
+def group_products_for_swath(
+    cntnrs: List[Tuple[str, Any]],
+) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Any]:
+    measurements = {}
+    conditions = {}
+    quality = {}
+    sort_by_swath = sorted(cntnrs, key=lambda x: "_".join(x[0].rsplit("_", 2)[-1:]))
+    pols = list(
+        {
+            pol
+            for pol, _ in itertools.groupby(
+                sort_by_swath, key=lambda x: x[1].attrs["stac_discovery"]["properties"]["sar:polarization"]
+            )
+        }
+    )
+    for _, grouped_cntnr in itertools.groupby(
+        sort_by_swath,
+        key=lambda x: x[1].attrs["other_metadata"]["image_annotation"]["processing_information"][
+            "swath_proc_params_list"
+        ][0]["swath"],
+    ):
+        cntnrs = list(grouped_cntnr)
+        prod_name = cntnrs[0][0]  # name from first container
+        for pol in pols:
+            prod_name = prod_name.replace(f"_{pol}", "")  # remove pol from name
+        measurements_prod: Dict[str, Any] = {prod_name: []}
+        conditions_prod: Dict[str, Any] = {prod_name: {}}
+        quality_prod: Dict[str, Any] = {prod_name: {}}
+        for _, cntnr in cntnrs:
+            pol = cntnr.attrs["stac_discovery"]["properties"]["sar:polarization"]
+            measurements_prod[prod_name].append(cntnr.measurements)
+            for group in cntnr.conditions:
+                if group not in conditions_prod[prod_name]:
+                    conditions_prod[prod_name][group] = [cntnr.conditions[group]]
+                else:
+                    conditions_prod[prod_name][group].append(cntnr.conditions[group])
+            for group in cntnr.quality:
+                if group not in quality_prod[prod_name]:
+                    quality_prod[prod_name][group] = [cntnr.quality[group]]
+                else:
+                    quality_prod[prod_name][group].append(cntnr.quality[group])
+        measurements.update(measurements_prod)
+        conditions.update(conditions_prod)
+        quality.update(quality_prod)
+    return measurements, conditions, quality, pols
+
+
+def concat_to_simple_group(
+    data: Dict[Any, Any], new_dim: str, dim_labels: List[str]
+) -> Dict[Any, Any]:  # group without groups inside
+    group: Dict[Any, Any] = {}
+    for prod_name, arrays in data.items():
+        group[prod_name] = {}
+        group_concat = xr.concat([a.to_dataset() for a in arrays], new_dim, join="outer")
+        group_concat.coords[new_dim] = dim_labels
+        for varname, v in group_concat.items():
+            group[prod_name][varname] = v
+    return group
+
+
+def concat_to_complex_group(
+    data: Dict[Any, Any], new_dim: str, dim_labels: List[str]
+) -> Dict[Any, Any]:  # group with groups inside
+    group: Dict[Any, Any] = {}
+    for prod_name, groups in data.items():
+        group[prod_name] = {}
+        for g, arrays in groups.items():
+            group_concat = xr.concat([a.to_dataset() for a in arrays], new_dim, join="outer")
+            group_concat.coords[new_dim] = dim_labels
+            group[prod_name][g] = group_concat
+    return group
+
+
+def prepare_pol_concat(cntnrs: List[Any]) -> Dict[str, Any]:
+    measurements_swap, conditions_swap, quality_swap, pols = group_products_for_swath(cntnrs)
+    measurements = concat_to_simple_group(measurements_swap, "polarization", pols)
+    conditions = concat_to_complex_group(conditions_swap, "polarization", pols)
+    quality = concat_to_complex_group(quality_swap, "polarization", pols)
+    container_data = {
+        p: {"measurements": measurements[p], "conditions": conditions[p], "quality": quality[p]} for p in measurements
+    }
+    return container_data
+
+
+def rebuild_container(
+    product_name: str, measurements: Dict[str, Any], conditions: Dict[str, Any], quality: Dict[str, Any]
+) -> DataTree:
+    product = DataTree(name=product_name)
+    for var_name, var in measurements.items():
+        product[f"measurements/{var_name}"] = var
+    for group_name, group in conditions.items():
+        for var_name, var in group.items():
+            if group_name in NO_POL_CONDITIONS_GROUPS and "polarization" in var.coords:
+                var = var.isel(polarization=0, drop=True)
+            product[f"conditions/{group_name}/{var_name}"] = var
+    for group_name, group in quality.items():
+        for var_name, var in group.items():
+            if var.__class__.__name__ == "DataArray":
+                product[f"quality/{group_name}/{var_name}"] = var
+            else:
+                for v_name, v in var.items():
+                    product[f"quality/{group_name}/{v_name}"] = v
+    return product
+
+
+def empty_container(container: DataTree) -> None:
+    container_keys = list(container.keys())
+    for product_name in container_keys:
+        del container[product_name]
+
+
 class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
@@ -415,7 +535,6 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             "finalize_function": {
                 "class": "S01GRHSafeFinalize"
             }
-        }
     """
 
     def finalize(
@@ -430,22 +549,35 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             raise ValueError("Only container kind allowed")
         annotations_metadata = parse_annotations(url.fs_path)
 
+        pols = []
+        product_attrs = {}
+        other_metadata: Dict[str, Any] = {}
         # procesing history should only be available at the product level
         processing_history = eop.attrs.pop("processing_history", dict())
-        for _, product in eop.children.items():
+        for name, product in eop.children.items():
+            pol = product.attrs["stac_discovery"]["properties"]["sar:polarization"]
+            pols.append(pol)
+            name_aggreg = name.replace(f"_{pol}", "")
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
-            product_attrs = {
-                "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
-                "processing_history": processing_history,
-            }
-            product.attrs.update(product_attrs)
-            product.attrs["other_metadata"] = reformat_other_metadata(
-                product_attrs["other_metadata"],
+            product_attrs.update(
+                {
+                name_aggreg: {
+                    "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                    "processing_history": processing_history,
+                    }
+                }
+            )
+            product.attrs.update(product_attrs[name_aggreg])
+            metadata = reformat_other_metadata(
+                product_attrs[name_aggreg]["other_metadata"],
                 annotations_metadata,
             )
+            product.attrs["other_metadata"] = metadata
+            obj = {pol: metadata}
+            create_or_update_field(other_metadata, name_aggreg, obj)
 
             # build coordinates
             azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
@@ -470,7 +602,8 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             )
 
             # quality/noise_azimuth
-            prepare_noise_azimuth(product)
+            if "noise_azimuth" in product.quality:
+                prepare_noise_azimuth(product)
             # quality/noise_range
             if "noise_range" in product.quality:
                 sanitize_quality_ground_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
@@ -491,6 +624,21 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
                 additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
+        eop_data = prepare_pol_concat(list(eop.children.items()))
+
+        # empty the eocontainer
+        empty_container(eop)
+        # rebuild eocontainer
+        for product_burst_name, product_burst_data in eop_data.items():
+            subproduct = rebuild_container(
+                product_burst_name,
+                product_burst_data["measurements"],
+                product_burst_data["conditions"],
+                product_burst_data["quality"],
+            )
+            subproduct.attrs = product_attrs[product_burst_name]
+            subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
+            eop[product_burst_name] = subproduct
         return eop
 
 
@@ -558,21 +706,31 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
 
         # procesing history should only be available at the product level
         processing_history = eop.attrs.pop("processing_history", dict())
-        for _, product in eop.children.items():
+        product_attrs = {}
+        other_metadata: Dict[str, Any] = {}
+        for name, product in eop.children.items():
+            pol = product.attrs["stac_discovery"]["properties"]["sar:polarization"]
+            name_aggreg = name.replace(f"_{pol}", "")
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
-            product_attrs = {
-                "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
-                "processing_history": processing_history,
+            product_attrs.update(
+            {
+                name_aggreg: {
+                    "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                    "processing_history": processing_history,
+                }
             }
-            product.attrs.update(product_attrs)
-            product.attrs["other_metadata"] = reformat_other_metadata(
-                product_attrs["other_metadata"],
+            )
+            product.attrs.update(product_attrs[name_aggreg])
+            metadata = reformat_other_metadata(
+                product_attrs[name_aggreg]["other_metadata"],
                 annotations_metadata,
             )
-
+            product.attrs["other_metadata"] = metadata
+            obj = {pol: metadata}
+            create_or_update_field(other_metadata, name_aggreg, obj)
             # build coordinates
             azimuth_time, pixel, line, _, slant_range_time = build_coordinates(additional_info)
 
@@ -618,6 +776,21 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
                 additional_info,
             ):
                 product.conditions.gcp[var_name] = eovar
+        eop_data = prepare_pol_concat(list(eop.children.items()))
+        # empty the eocontainer
+        empty_container(eop)
+
+        # rebuild eocontainer
+        for product_burst_name, product_burst_data in eop_data.items():
+            subproduct = rebuild_container(
+                product_burst_name,
+                product_burst_data["measurements"],
+                product_burst_data["conditions"],
+                product_burst_data["quality"],
+            )
+            subproduct.attrs = product_attrs[product_burst_name]
+            subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
+            eop[product_burst_name] = subproduct
         return eop
 
 
@@ -656,37 +829,19 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         container_data = S01SXWSLCSafeFinalize._extract_container_data(eop)
 
         # empty the eocontainer
-        container_keys = list(eop.keys())
-        for product_name in container_keys:
-            del eop[product_name]
+        empty_container(eop)
 
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
-            self._rebuild_burst_hierarchy(eop, product_burst_data, product_burst_name)
-
+            subproduct = rebuild_container(
+                product_burst_name,
+                product_burst_data["measurements"],
+                product_burst_data["conditions"],
+                product_burst_data["quality"],
+            )
+            subproduct.attrs = build_burst_polygon(product_burst_data)
+            eop[product_burst_name] = subproduct
         return eop
-
-    def _rebuild_burst_hierarchy(self, eop: DataTree, product_burst_data: Any, product_burst_name: str) -> None:
-        product = DataTree(name=product_burst_name)
-        product.attrs = build_burst_polygon(product_burst_data)
-        for var_name, var in product_burst_data["measurements"].items():
-            product[f"measurements/{var_name}"] = var
-        for group_name, group in product_burst_data["conditions"].items():
-            for var_name, var in group.items():
-                product[f"conditions/{group_name}/{var_name}"] = var
-        for group_name, group in product_burst_data["quality"].items():
-            data_vars: dict[str, xr.DataArray] = {}
-
-            for var_name, var in group.items():
-                if isinstance(var, xr.DataArray):
-                    data_vars[var_name] = var
-                else:
-                    for v_name, v in var.items():
-                        data_vars[v_name] = v
-
-            product[f"quality/{group_name}"] = DataTree(xr.Dataset(data_vars=data_vars))
-
-        eop[product_burst_name] = product
 
     @staticmethod
     def _extract_container_data(container: DataTree) -> Dict[str, Any]:
@@ -704,8 +859,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         container_data = {}
         for product_name, product in container.children.items():
             # split into bursts
-            burst_info = product.attrs["other_metadata"].pop("burst_info")
-
+            pols = list(product.attrs["other_metadata"].keys())
+            burst_info = product.attrs["other_metadata"].get(pols[0]).get("burst_info")
             burst_ids = burst_info.get("burst_id", list(range(len(burst_info))))
             burst_azimuth_times = burst_info["burst_azimuth_time"]
 

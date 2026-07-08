@@ -16,7 +16,8 @@ import pytest
 from xarray import DataTree
 
 from eopf.common.constants import EOPRODUCT_CATEGORY
-from eopf.product.conveniences import enforce_eoproduct_rules, init_datatree
+from eopf.exceptions import InvalidProductError
+from eopf.product.conveniences import enforce_eoproduct_rules, get_product_id_stac_based, init_datatree
 
 
 @pytest.mark.unit
@@ -57,3 +58,16 @@ def test_enforce_eoproduct_rules_adds_missing_standard_nodes():
     assert "measurements" in product.children
     assert "quality" not in product.children
     assert "conditions" not in product.children
+
+
+@pytest.mark.unit
+def test_get_product_id_stac_based_pads_product_type_to_nine_characters(fake_quality_datatree):
+    product_id = get_product_id_stac_based("FAKEONE", fake_quality_datatree.attrs)
+
+    assert product_id.startswith("FAKEONE___")
+
+
+@pytest.mark.unit
+def test_get_product_id_stac_based_rejects_product_type_longer_than_nine_characters(fake_quality_datatree):
+    with pytest.raises(InvalidProductError, match="Product type must not exceed 9 characters"):
+        get_product_id_stac_based("FAKEONE123", fake_quality_datatree.attrs)

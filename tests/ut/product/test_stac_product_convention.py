@@ -129,7 +129,7 @@ def test_stac_product_id_uses_product_type(fake_quality_datatree):
 
     product_id = StacProductConvention.product_id(dt)
 
-    assert product_id.startswith("FAKEONE_")
+    assert product_id.startswith("FAKEONE___")
 
 
 @pytest.mark.unit

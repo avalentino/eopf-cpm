@@ -357,6 +357,7 @@
         {
             "short_name": "acq_stat_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/acq_stat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:acq_stat_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -407,6 +408,7 @@
         {
             "short_name": "acq_stat_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/acq_stat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:acq_stat_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -432,6 +434,7 @@
         {
             "short_name": "agc_c_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/agc_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agc_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -484,6 +487,7 @@
         {
             "short_name": "agc_cor_c_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/agc_cor_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agc_cor_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -562,6 +566,7 @@
         {
             "short_name": "agc_cor_ku_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/agc_cor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agc_cor_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -614,6 +619,7 @@
         {
             "short_name": "agc_cor_ku_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/agc_cor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agc_cor_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -640,6 +646,7 @@
         {
             "short_name": "agc_ku_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/agc_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agc_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -692,6 +699,7 @@
         {
             "short_name": "agc_ku_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/agc_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agc_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -718,6 +726,7 @@
         {
             "short_name": "agccode_c_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/agccode_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agccode_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -766,6 +775,7 @@
         {
             "short_name": "agccode_ku_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/agccode_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agccode_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -814,6 +824,7 @@
         {
             "short_name": "agccode_ku_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/agccode_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:agccode_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -838,6 +849,7 @@
         {
             "short_name": "alt_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/alt_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:alt_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -888,6 +900,7 @@
         {
             "short_name": "alt_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/alt_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:alt_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -913,6 +926,7 @@
         {
             "short_name": "beam_ang_stack_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/beam_ang_stack_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:beam_ang_stack_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -941,6 +955,7 @@
         {
             "short_name": "beam_form_l1b_echo_sar_ku_quality",
             "target_path": "/quality/echo_sar_ku/beam_form_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:beam_form_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -967,6 +982,7 @@
         {
             "short_name": "cl_gain_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/cl_gain_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:cl_gain_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1017,6 +1033,7 @@
         {
             "short_name": "cl_gain_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/cl_gain_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:cl_gain_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1068,6 +1085,7 @@
         {
             "short_name": "cor2_applied_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/cor2_applied_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:cor2_applied_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1116,6 +1134,7 @@
         {
             "short_name": "cor2_applied_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/cor2_applied_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:cor2_applied_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1140,6 +1159,7 @@
         {
             "short_name": "cor2_nav_dem_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/cor2_nav_dem_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:cor2_nav_dem_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1188,6 +1208,7 @@
         {
             "short_name": "cor2_nav_dem_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/cor2_nav_dem_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:cor2_nav_dem_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1212,6 +1233,7 @@
         {
             "short_name": "dem_eeprom_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/dem_eeprom_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:dem_eeprom_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1262,6 +1284,7 @@
         {
             "short_name": "dem_eeprom_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/dem_eeprom_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:dem_eeprom_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1287,6 +1310,7 @@
         {
             "short_name": "dh0_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/dh0_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:dh0_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1335,6 +1359,7 @@
         {
             "short_name": "dh0_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/dh0_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:dh0_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1359,6 +1384,7 @@
         {
             "short_name": "dop_cor_c_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/dop_cor_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:dop_cor_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1411,6 +1437,7 @@
         {
             "short_name": "dop_cor_ku_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/dop_cor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:dop_cor_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1536,6 +1563,7 @@
         {
             "short_name": "flag_gnss_status_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/flag_gnss_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_gnss_status_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1586,6 +1614,7 @@
         {
             "short_name": "flag_gnss_status_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/flag_gnss_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_gnss_status_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1636,6 +1665,7 @@
         {
             "short_name": "flag_man_plane_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/flag_man_plane_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_man_plane_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1686,6 +1716,7 @@
         {
             "short_name": "flag_man_plane_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/flag_man_plane_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_man_plane_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1736,6 +1767,7 @@
         {
             "short_name": "flag_man_pres_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/flag_man_pres_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_man_pres_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1786,6 +1818,7 @@
         {
             "short_name": "flag_man_pres_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/flag_man_pres_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_man_pres_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1836,6 +1869,7 @@
         {
             "short_name": "flag_man_thrust_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/flag_man_thrust_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_man_thrust_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1886,6 +1920,7 @@
         {
             "short_name": "flag_man_thrust_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/flag_man_thrust_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_man_thrust_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -1936,6 +1971,7 @@
         {
             "short_name": "flag_time_corr_val_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/flag_time_corr_val_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_time_corr_val_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -1986,6 +2022,7 @@
         {
             "short_name": "flag_time_corr_val_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/flag_time_corr_val_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_time_corr_val_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2011,6 +2048,7 @@
         {
             "short_name": "flag_time_status_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/flag_time_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_time_status_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2061,6 +2099,7 @@
         {
             "short_name": "flag_time_status_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/flag_time_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:flag_time_status_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2129,6 +2168,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:gps_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:GPS_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2151,6 +2191,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:gps_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:GPS_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2239,6 +2280,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:gps_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:GPS_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2283,6 +2325,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:gps_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:GPS_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2306,6 +2349,7 @@
         {
             "short_name": "h0_applied_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/h0_applied_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:h0_applied_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2354,6 +2398,7 @@
         {
             "short_name": "h0_applied_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/h0_applied_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:h0_applied_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2378,6 +2423,7 @@
         {
             "short_name": "h0_nav_dem_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/h0_nav_dem_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:h0_nav_dem_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2426,6 +2472,7 @@
         {
             "short_name": "h0_nav_dem_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/h0_nav_dem_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:h0_nav_dem_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2450,6 +2497,7 @@
         {
             "short_name": "i2q2_meas_c_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/i2q2_meas_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:i2q2_meas_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2506,6 +2554,7 @@
         {
             "short_name": "i2q2_meas_ku_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/i2q2_meas_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:i2q2_meas_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2554,7 +2603,8 @@
                     "safe": [
                         "time_l1b_echo_plrm",
                         "echo_sample_ind"
-                    ]
+                    ],
+                    "is_optional": true
                 }
             },
             "coords_namespace": "measurements_echo_plrm"
@@ -2562,6 +2612,7 @@
         {
             "short_name": "i2q2_meas_ku_l1b_echo_sar_ku_measurements",
             "target_path": "/measurements/echo_sar_ku/i2q2_meas_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:i2q2_meas_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2590,6 +2641,7 @@
         {
             "short_name": "int_path_cor_c_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/int_path_cor_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:int_path_cor_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2642,6 +2694,7 @@
         {
             "short_name": "int_path_cor_ku_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/int_path_cor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:int_path_cor_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2694,6 +2747,7 @@
         {
             "short_name": "int_path_cor_ku_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/int_path_cor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:int_path_cor_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2719,6 +2773,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:isp_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2741,6 +2796,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:isp_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2829,6 +2885,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:isp_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2851,6 +2908,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:isp_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2873,6 +2931,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:isp_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -2895,6 +2954,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:isp_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -2917,6 +2977,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:isp_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3005,6 +3066,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:isp_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3027,6 +3089,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:isp_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3049,6 +3112,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:isp_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3097,6 +3161,7 @@
         {
             "short_name": "isp_time_status_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/isp_time_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_time_status_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3191,6 +3256,7 @@
         {
             "short_name": "isp_time_status_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/isp_time_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:isp_time_status_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3216,6 +3282,7 @@
         {
             "short_name": "kurt_stack_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/kurt_stack_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:kurt_stack_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3241,6 +3308,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:lat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lat_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3266,6 +3334,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:lat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lat_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3366,6 +3435,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:lat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lat_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3391,6 +3461,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:lat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lat_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3416,6 +3487,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:lat_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lat_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3441,6 +3513,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:lon_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lon_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3466,6 +3539,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:lon_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lon_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3566,6 +3640,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:lon_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lon_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3591,6 +3666,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:lon_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lon_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3616,6 +3692,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:lon_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:lon_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3642,6 +3719,7 @@
         {
             "short_name": "loss_track_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/loss_track_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:loss_track_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3692,6 +3770,7 @@
         {
             "short_name": "loss_track_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/loss_track_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:loss_track_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3749,6 +3828,7 @@
         {
             "short_name": "max_stack_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/max_stack_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:max_stack_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3773,6 +3853,7 @@
         {
             "short_name": "mode_id_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/mode_id_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:mode_id_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3841,6 +3922,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:nav_bul_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3863,6 +3945,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:nav_bul_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -3951,6 +4034,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:nav_bul_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3973,6 +4057,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:nav_bul_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -3995,6 +4080,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:nav_bul_coarse_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4061,6 +4147,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:nav_bul_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4083,6 +4170,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:nav_bul_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4171,6 +4259,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:nav_bul_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4193,6 +4282,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:nav_bul_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4215,6 +4305,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:nav_bul_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4238,6 +4329,7 @@
         {
             "short_name": "nav_bul_source_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/nav_bul_source_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_source_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4288,6 +4380,7 @@
         {
             "short_name": "nav_bul_source_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/nav_bul_source_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_source_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4313,6 +4406,7 @@
         {
             "short_name": "nav_bul_status_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/nav_bul_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_status_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4363,6 +4457,7 @@
         {
             "short_name": "nav_bul_status_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/nav_bul_status_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nav_bul_status_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4388,6 +4483,7 @@
         {
             "short_name": "nb_stack_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/nb_stack_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:nb_stack_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4412,6 +4508,7 @@
         {
             "short_name": "oper_instr_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/oper_instr_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:oper_instr_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4462,6 +4559,7 @@
         {
             "short_name": "oper_instr_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/oper_instr_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:oper_instr_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4487,6 +4585,7 @@
         {
             "short_name": "orb_alt_rate_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/orb_alt_rate_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:orb_alt_rate_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4537,6 +4636,7 @@
         {
             "short_name": "orb_alt_rate_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/orb_alt_rate_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:orb_alt_rate_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4612,6 +4712,7 @@
         {
             "short_name": "range_c_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/range_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:range_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4638,6 +4739,7 @@
         {
             "short_name": "range_c_l1b_echo_plrm_measurements",
             "target_path": "/measurements/echo_plrm/range_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:range_c_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4664,6 +4766,7 @@
         {
             "short_name": "range_ku_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/range_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:range_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4716,6 +4819,7 @@
         {
             "short_name": "range_ku_l1b_echo_sar_ku_measurements",
             "target_path": "/measurements/echo_sar_ku/range_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:range_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4768,6 +4872,7 @@
         {
             "short_name": "range_rate_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/range_rate_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:range_rate_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4820,6 +4925,7 @@
         {
             "short_name": "range_rate_l1b_echo_sar_ku_measurements",
             "target_path": "/measurements/echo_sar_ku/range_rate_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:range_rate_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4921,6 +5027,7 @@
         {
             "short_name": "sar_mode_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/sar_mode_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:SAR_mode_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -4946,6 +5053,7 @@
         {
             "short_name": "scale_factor_c_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/scale_factor_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:scale_factor_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -4998,6 +5106,7 @@
         {
             "short_name": "scale_factor_ku_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/scale_factor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:scale_factor_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5024,6 +5133,7 @@
         {
             "short_name": "scale_factor_ku_l1b_echo_plrm_measurements",
             "target_path": "/measurements/echo_plrm/scale_factor_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:scale_factor_ku_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5076,6 +5186,7 @@
         {
             "short_name": "seq_count_l1b_echo_lrm_measurements",
             "target_path": "/measurements/echo_lrm/seq_count_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:seq_count_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5124,6 +5235,7 @@
         {
             "short_name": "seq_count_l1b_echo_sar_ku_measurements",
             "target_path": "/measurements/echo_sar_ku/seq_count_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:seq_count_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5148,6 +5260,7 @@
         {
             "short_name": "sig0_cal_c_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/sig0_cal_c_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sig0_cal_c_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5200,6 +5313,7 @@
         {
             "short_name": "sig0_cal_ku_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/sig0_cal_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sig0_cal_ku_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5252,6 +5366,7 @@
         {
             "short_name": "sig0_cal_ku_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/sig0_cal_ku_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sig0_cal_ku_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5278,6 +5393,7 @@
         {
             "short_name": "skew_stack_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/skew_stack_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:skew_stack_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5355,6 +5471,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:sral_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5377,6 +5494,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:sral_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5465,6 +5583,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:sral_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5487,6 +5606,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:sral_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5509,6 +5629,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:sral_fine_time_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5532,6 +5653,7 @@
         {
             "short_name": "stdev_stack_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/stdev_stack_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:stdev_stack_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5558,6 +5680,7 @@
         {
             "short_name": "surf_type_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/surf_type_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:surf_type_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5608,6 +5731,7 @@
         {
             "short_name": "surf_type_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/surf_type_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:surf_type_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5861,6 +5985,7 @@
         {
             "short_name": "uso_cor_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/uso_cor_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:uso_cor_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5913,6 +6038,7 @@
         {
             "short_name": "uso_cor_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/uso_cor_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:uso_cor_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -5938,6 +6064,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:utc_day_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_day_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -5960,6 +6087,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:utc_day_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_day_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6048,6 +6176,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:utc_day_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_day_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6070,6 +6199,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:utc_day_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_day_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6092,6 +6222,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:utc_day_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_day_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6114,6 +6245,7 @@
         },
         {
             "target_path": "coords:conditions_echo_lrm:utc_sec_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_sec_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6136,6 +6268,7 @@
         },
         {
             "target_path": "coords:measurements_echo_lrm:utc_sec_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_sec_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6224,6 +6357,7 @@
         },
         {
             "target_path": "coords:conditions_echo_sar_ku:utc_sec_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_sec_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6246,6 +6380,7 @@
         },
         {
             "target_path": "coords:measurements_echo_sar_ku:utc_sec_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_sec_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6268,6 +6403,7 @@
         },
         {
             "target_path": "coords:quality_echo_sar_ku:utc_sec_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:UTC_sec_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6291,6 +6427,7 @@
         {
             "short_name": "weighting_l1b_echo_lrm_conditions",
             "target_path": "/conditions/echo_lrm/weighting_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:weighting_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6341,6 +6478,7 @@
         {
             "short_name": "weighting_l1b_echo_sar_ku_conditions",
             "target_path": "/conditions/echo_sar_ku/weighting_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:weighting_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6366,6 +6504,7 @@
         {
             "short_name": "x_pos_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/x_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:x_pos_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6389,6 +6528,7 @@
         {
             "short_name": "x_pos_l1b_orbit_echo_plrm",
             "target_path": "/conditions/echo_plrm/orbit/x_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:x_pos_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6412,6 +6552,7 @@
         {
             "short_name": "x_pos_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/x_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:x_pos_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6435,6 +6576,7 @@
         {
             "short_name": "x_vel_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/x_vel_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:x_vel_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6481,6 +6623,7 @@
         {
             "short_name": "x_vel_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/x_vel_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:x_vel_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6504,6 +6647,7 @@
         {
             "short_name": "y_pos_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/y_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:y_pos_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6550,6 +6694,7 @@
         {
             "short_name": "y_pos_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/y_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:y_pos_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6573,6 +6718,7 @@
         {
             "short_name": "y_vel_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/y_vel_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:y_vel_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6619,6 +6765,7 @@
         {
             "short_name": "y_vel_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/y_vel_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:y_vel_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6692,6 +6839,7 @@
         {
             "short_name": "z_pos_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/z_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:z_pos_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6715,6 +6863,7 @@
         {
             "short_name": "z_pos_l1b_orbit_echo_plrm",
             "target_path": "/conditions/echo_plrm/orbit/z_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:z_pos_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6738,6 +6887,7 @@
         {
             "short_name": "z_pos_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/z_pos_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:z_pos_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
@@ -6761,6 +6911,7 @@
         {
             "short_name": "z_vel_l1b_orbit_echo_lrm",
             "target_path": "/conditions/echo_lrm/orbit/z_vel_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:z_vel_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
@@ -6807,6 +6958,7 @@
         {
             "short_name": "z_vel_l1b_orbit_echo_sar_ku",
             "target_path": "/conditions/echo_sar_ku/orbit/z_vel_l1b",
+            "is_optional": true,
             "source_path": "measurement.nc:z_vel_l1b_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {

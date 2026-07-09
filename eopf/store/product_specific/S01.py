@@ -525,6 +525,20 @@ def empty_container(container: DataTree) -> None:
         del container[product_name]
 
 
+def finalise_container(eop: DataTree, data: Dict[str, Any], product_attrs: Dict[str, Any], other_metadata: Dict[str, Any]) -> DataTree:
+    for product_burst_name, product_burst_data in data.items():
+        subproduct = rebuild_container(
+            product_burst_name,
+            product_burst_data["measurements"],
+            product_burst_data["conditions"],
+            product_burst_data["quality"],
+        )
+        subproduct.attrs = product_attrs[product_burst_name]
+        subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
+        eop[product_burst_name] = subproduct
+    return eop
+
+
 class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
@@ -628,17 +642,9 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
 
         # empty the eocontainer
         empty_container(eop)
+
         # rebuild eocontainer
-        for product_burst_name, product_burst_data in eop_data.items():
-            subproduct = rebuild_container(
-                product_burst_name,
-                product_burst_data["measurements"],
-                product_burst_data["conditions"],
-                product_burst_data["quality"],
-            )
-            subproduct.attrs = product_attrs[product_burst_name]
-            subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
-            eop[product_burst_name] = subproduct
+        finalise_container(eop, eop_data, product_attrs, other_metadata)
         return eop
 
 
@@ -754,11 +760,11 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
             )
 
             # quality/noise_azimuth
-            prepare_noise_azimuth(product)
+            if "noise_azimuth" in product.quality:
+                prepare_noise_azimuth(product)
             # quality/noise_range
             if "noise_range" in product.quality:
                 sanitize_quality_slant_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
-
             # quality/calibration
             if "calibration" in product.quality:
                 for var in product.quality.calibration:
@@ -781,16 +787,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
         empty_container(eop)
 
         # rebuild eocontainer
-        for product_burst_name, product_burst_data in eop_data.items():
-            subproduct = rebuild_container(
-                product_burst_name,
-                product_burst_data["measurements"],
-                product_burst_data["conditions"],
-                product_burst_data["quality"],
-            )
-            subproduct.attrs = product_attrs[product_burst_name]
-            subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
-            eop[product_burst_name] = subproduct
+        finalise_container(eop, eop_data, product_attrs, other_metadata)
         return eop
 
 

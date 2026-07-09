@@ -541,7 +541,9 @@ def finalise_container(
     return eop
 
 
-def finalise_gcp_variables(product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any], range_dim_name:str) -> None:
+def finalise_gcp_variables(
+    product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any], range_dim_name: str
+) -> None:
     for var_name, eovar in build_gcp_variables(
         product.conditions.gcp,
         azimuth_time,

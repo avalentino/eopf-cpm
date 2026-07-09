@@ -563,10 +563,10 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             # duplicate and merge attributes into subproducts
             product_attrs.update(
                 {
-                name_aggreg: {
-                    "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                    "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
-                    "processing_history": processing_history,
+                    name_aggreg: {
+                        "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                        "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                        "processing_history": processing_history,
                     }
                 }
             )
@@ -715,13 +715,13 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
 
             # duplicate and merge attributes into subproducts
             product_attrs.update(
-            {
-                name_aggreg: {
-                    "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                    "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
-                    "processing_history": processing_history,
+                {
+                    name_aggreg: {
+                        "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                        "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                        "processing_history": processing_history,
+                    }
                 }
-            }
             )
             product.attrs.update(product_attrs[name_aggreg])
             metadata = reformat_other_metadata(

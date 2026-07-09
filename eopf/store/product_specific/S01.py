@@ -385,10 +385,10 @@ def assign_range_coord_to_antena_pattern_vars(product: DataTree) -> None:
 
 def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
     """Build a GeoJSON polygon from burst corner coordinates."""
-    corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
+    corners = burst_data["measurements"]["slc"].isel(polarization=0, azimuth_time=[0, -1], slant_range_time=[0, -1])
     gcp = burst_data["conditions"]["gcp"]
-    latitude = gcp["latitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
-    longitude = gcp["longitude"].interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    latitude = gcp["latitude"].isel(polarization=0).interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
+    longitude = gcp["longitude"].isel(polarization=0).interp_like(corners, kwargs={"fill_value": "extrapolate"}).values
     geojson = {
         "coordinates": [
             [
@@ -541,11 +541,11 @@ def finalise_container(
     return eop
 
 
-def finalise_gcp_variables(product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any]) -> None:
+def finalise_gcp_variables(product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any], range_dim_name:str) -> None:
     for var_name, eovar in build_gcp_variables(
         product.conditions.gcp,
         azimuth_time,
-        "ground_range",
+        range_dim_name,
         additional_info,
     ):
         product.conditions.gcp[var_name] = eovar
@@ -643,7 +643,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            finalise_gcp_variables(product, azimuth_time, additional_info)
+            finalise_gcp_variables(product, azimuth_time, additional_info, "ground_range")
 
         eop_data = prepare_pol_concat(list(eop.children.items()))
 
@@ -782,7 +782,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            finalise_gcp_variables(product, azimuth_time, additional_info)
+            finalise_gcp_variables(product, azimuth_time, additional_info, "slant_range_time")
 
         eop_data = prepare_pol_concat(list(eop.children.items()))
         # empty the eocontainer
@@ -865,6 +865,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
                 product_burst_name = f"{product_name}_{burst_id}"
+                lines_per_burst = burst_info["lines_per_burst"]
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
@@ -877,17 +878,17 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 }
 
                 start_idx, end_idx = (
-                    burst_info["lines_per_burst"] * burst_idx,
-                    burst_info["lines_per_burst"] * (burst_idx + 1),
+                    lines_per_burst * burst_idx,
+                    lines_per_burst * (burst_idx + 1),
                 )
                 stop = datetime.datetime.strptime(
                     first_azimuth_time_burst,
                     "%Y-%m-%dT%H:%M:%S.%f",
-                ) + datetime.timedelta(seconds=burst_info["lines_per_burst"] * burst_info["azimuth_time_interval"])
+                ) + datetime.timedelta(seconds=lines_per_burst * burst_info["azimuth_time_interval"])
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,
                     end=stop.isoformat(),
-                    periods=burst_info["lines_per_burst"],
+                    periods=lines_per_burst,
                 ).astype("<M8[ns]")
 
                 for var_name, var in product.measurements.items():

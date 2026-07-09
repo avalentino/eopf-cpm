@@ -539,6 +539,15 @@ def finalise_container(eop: DataTree, data: Dict[str, Any], product_attrs: Dict[
     return eop
 
 
+def finalise_gcp_variables(product: DataArray, azimuth_time: Any, additional_info: Dict[str, Any]):
+    for var_name, eovar in build_gcp_variables(
+        product.conditions.gcp,
+        azimuth_time,
+        "ground_range",
+        additional_info,
+    ):
+        product.conditions.gcp[var_name] = eovar
+
 class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
@@ -631,13 +640,8 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            for var_name, eovar in build_gcp_variables(
-                product.conditions.gcp,
-                azimuth_time,
-                "ground_range",
-                additional_info,
-            ):
-                product.conditions.gcp[var_name] = eovar
+            finalise_gcp_variables(product, azimuth_time, additional_info)
+
         eop_data = prepare_pol_concat(list(eop.children.items()))
 
         # empty the eocontainer
@@ -775,13 +779,8 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            for var_name, eovar in build_gcp_variables(
-                product.conditions.gcp,
-                azimuth_time,
-                "slant_range_time",
-                additional_info,
-            ):
-                product.conditions.gcp[var_name] = eovar
+            finalise_gcp_variables(product, azimuth_time, additional_info)
+
         eop_data = prepare_pol_concat(list(eop.children.items()))
         # empty the eocontainer
         empty_container(eop)

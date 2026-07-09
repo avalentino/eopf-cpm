@@ -49,6 +49,7 @@ Before starting, define the necessary imports and variables:
        configure_logging_from_default,
        configure_logging_from_directory,
        configure_logging_from_file,
+       install_password_filter,
        reset_logging,
        setup_basic_logging,
        set_dask_log_level,
@@ -123,6 +124,29 @@ including ``cache`` outputs.
 When triggering uses ``triggering__use_basic_logging``, the
 ``general_configuration.logging.level`` value is passed to this helper. That
 value is not applied when loading default or custom logging configuration files.
+
+Password filtering
+~~~~~~~~~~~~~~~~~~
+
+The old ``EOLogging`` setup always installed a password filter. With standard
+Python logging, this is explicit. Use
+:py:func:`~eopf.logging.log.install_password_filter` after configuring logging:
+
+.. jupyter-execute::
+
+   setup_basic_logging(level="INFO")
+   install_password_filter()
+
+The filter masks common key/value fields such as ``password``, ``pwd``,
+``passphrase``, ``api_token``, ``username``, ``key``, ``secret`` and ``token``.
+It is idempotent and is installed on the root logger, existing named loggers
+and their handlers. For logging ``dictConfig`` files, you can also reference
+``eopf.logging.log.PasswordFilter`` directly.
+
+Triggering installs this filter automatically after its logging setup when
+``triggering__logging_offuscate`` is true. The default is true. Set
+``triggering__logging_offuscate: false`` only for controlled debugging
+sessions.
 
 
 Loading other logging configurations

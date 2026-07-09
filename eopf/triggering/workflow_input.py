@@ -32,6 +32,7 @@ from eopf.exceptions.errors import (
     StoreLoadFailure,
     TriggerInvalidWorkflow,
 )
+from eopf.logging import obfuscate_passwords
 from eopf.triggering.interfaces import EOADFStoreParserResult, EOInputProductParserResult, PathType
 from eopf.triggering.workflow_types import WorkflowProducts
 
@@ -219,7 +220,7 @@ class WorkflowInputManager:
 
         reader_params = dict(reader_params)
         reader_engine = reader_params.pop("engine", engine)
-        logger.debug(f"Reading : {path} with params {reader_params}")
+        logger.debug("Reading : %s with params %s", path, obfuscate_passwords(repr(reader_params)))
         product = open_datatree(engine=reader_engine, filename_or_obj=path, **reader_params)
         product.name = product_id
         return product

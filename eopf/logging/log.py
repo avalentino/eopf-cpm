@@ -62,7 +62,7 @@ class PasswordFilter(logging.Filter):
         return True
 
 
-SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret"]
+SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret", "token"]
 
 
 def obfuscate_passwords(text: str, mask: str = "****") -> str:
@@ -194,12 +194,25 @@ def _has_password_filter(filters: Sequence[Any]) -> bool:
 
 def install_password_filter(logger_name: str | None = None) -> None:
     """
-    Install the password filter on a logger and on its existing handlers.
+    Install the password filter on loggers and existing handlers.
 
-    This is idempotent. DictConfig users can also reference
+    By default this covers the root logger and all currently registered
+    loggers. Pass ``logger_name`` to limit installation to one logger. This is
+    idempotent. DictConfig users can also reference
     ``eopf.logging.log.PasswordFilter`` directly in their logging file.
     """
+    if logger_name is None:
+        _install_password_filter_on_logger(logging.getLogger())
+        for logger in logging.Logger.manager.loggerDict.values():
+            if isinstance(logger, logging.Logger):
+                _install_password_filter_on_logger(logger)
+        return
+
     logger = logging.getLogger(logger_name)
+    _install_password_filter_on_logger(logger)
+
+
+def _install_password_filter_on_logger(logger: logging.Logger) -> None:
     if not _has_password_filter(logger.filters):
         logger.addFilter(PasswordFilter())
     for handler in logger.handlers:

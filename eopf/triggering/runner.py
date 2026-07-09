@@ -114,6 +114,11 @@ EOConfiguration().register_requested_parameter(
     description="Load the default logging configuration from cpm",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__logging_offuscate",
+    True,
+    description="Install the password filter after triggering logging setup",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__load_default_configuration",
     True,
     description="Load the default EOConfiguration file before payload configuration files",
@@ -463,7 +468,7 @@ class EORunner(ABC):
 
     def _setup_logging(self, logging_config: list[Path]) -> None:
         """Configure logging from payload and EOConfiguration settings."""
-        logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
+        logging_obfuscate = bool(EOConfiguration().get("triggering__logging_offuscate", True))
         use_basic_logging = bool(EOConfiguration().get("triggering__use_basic_logging", False))
         load_default_logging = bool(EOConfiguration().get("triggering__load_default_logging", default=False))
         self._validate_logging_configuration_options(

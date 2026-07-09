@@ -360,6 +360,7 @@ general_configuration:
     * **"triggering__load_default_configuration"** : load the default EOConfiguration file before payload configuration files, default to true. Set it to false to only use configuration files and values provided by the triggering payload.
     * **"triggering__load_default_logging"** : load the default EOPF logging configuration files installed along the software. This is incompatible with ``triggering__use_basic_logging`` and the top-level ``logging`` section.
     * **"logging__level"** or nested **"logging.level"** : logging level used only by ``triggering__use_basic_logging``. It is not enforced globally and does not override levels declared in default or custom logging configuration files.
+    * **"triggering__logging_offuscate"** : install the EOPF password filter after triggering logging setup. Default true. Set to false only for controlled local debugging.
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false

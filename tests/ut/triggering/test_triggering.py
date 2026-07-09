@@ -1156,6 +1156,75 @@ def test_basic_logging_overrides_implicit_handler_from_default_configuration(mon
 
 
 @pytest.mark.unit
+def test_triggering_custom_logging_installs_password_filter(tmp_path):
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+    log_file = tmp_path / "triggering.log"
+    logging_config = tmp_path / "logging.json"
+    logging_config.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "handlers": {
+                    "file": {
+                        "class": "logging.FileHandler",
+                        "filename": str(log_file),
+                    },
+                },
+                "loggers": {
+                    "eopf.test.triggering.mask": {
+                        "handlers": ["file"],
+                        "level": "INFO",
+                        "propagate": False,
+                    },
+                },
+            },
+        ),
+    )
+
+    EORunner(clean=False)._setup_logging([logging_config])
+    logging.getLogger("eopf.test.triggering.mask").info("token=clear-secret")
+
+    assert "token=****" in log_file.read_text()
+    assert "clear-secret" not in log_file.read_text()
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
+def test_triggering_password_filter_can_be_disabled(tmp_path):
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+    EOConfiguration().load_dict({"triggering__logging_offuscate": False})
+    log_file = tmp_path / "triggering.log"
+    logging_config = tmp_path / "logging.json"
+    logging_config.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "handlers": {
+                    "file": {
+                        "class": "logging.FileHandler",
+                        "filename": str(log_file),
+                    },
+                },
+                "root": {
+                    "handlers": ["file"],
+                    "level": "INFO",
+                },
+            },
+        ),
+    )
+
+    EORunner(clean=False)._setup_logging([logging_config])
+    logging.getLogger().info("token=clear-secret")
+
+    assert "token=clear-secret" in log_file.read_text()
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
 def test_clean_runner_clears_configuration_and_logging():
     EOConfiguration().load_dict({"test__clean_runner_marker": "kept"})
     test_logger = logging.getLogger("eopf.test.clean_runner")
@@ -2081,7 +2150,9 @@ def test_triggering_processing_unit_can_set_exit_code(tmp_path, monkeypatch):
         return parser_results
 
     EOConfiguration()["triggering__create_temporary"] = False
-    monkeypatch.setattr(EORunner, "extract_from_payload_and_init_conf_logging", extract_from_payload_and_init_conf_logging)
+    monkeypatch.setattr(
+        EORunner, "extract_from_payload_and_init_conf_logging", extract_from_payload_and_init_conf_logging,
+    )
     try:
         result = CliRunner().invoke(trigger_cli, args=["local", str(payload_file)])
     finally:

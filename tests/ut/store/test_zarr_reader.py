@@ -44,6 +44,30 @@ def test_zarr_read():
 
 
 @pytest.mark.unit
+def test_zarr_reader_does_not_log_storage_secrets(monkeypatch, caplog):
+    monkeypatch.setattr(
+        "eopf.store.zarr_reader.xr.open_datatree",
+        lambda filename_or_obj, **kwargs: DataTree(name="product"),
+    )
+
+    with caplog.at_level("INFO", logger="eopf.store.zarr_reader"):
+        EODataTreeZarrReader().open_datatree(
+            filename_or_obj="product.zarr",
+            use_obstore=False,
+            storage_options={
+                "key": "clear-key",
+                "secret": "clear-secret",
+                "client_kwargs": {"endpoint_url": "https://example.invalid"},
+            },
+        )
+
+    assert "clear-secret" not in caplog.text
+    assert "clear-key" not in caplog.text
+    assert "'secret': '****'" in caplog.text
+    assert "'key': '****'" in caplog.text
+
+
+@pytest.mark.unit
 @pytest.mark.real_s3
 def test_zarr_read_s3(s3_test_data, s3_config_real):
     input_file = f"{s3_test_data[0]}://{s3_test_data[1]}/olci_zarr_test.zarr"
@@ -82,11 +106,11 @@ def test_zarr_read_obstore(s3_test_data, obstore_s3_config_real):
     "store, raw_path",
     [
         (
-                EODataTreeZarrReader,
+            EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr.zip",
         ),
         (
-                EODataTreeZarrReader,
+            EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr",
         ),
         # (
@@ -308,7 +332,7 @@ def test_load_container_from_zarr_2(
     "store, raw_path",
     [
         (
-                EODataTreeZarrReader,
+            EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/test_zarr_container.zarr",
         ),
     ],

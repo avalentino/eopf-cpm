@@ -525,7 +525,9 @@ def empty_container(container: DataTree) -> None:
         del container[product_name]
 
 
-def finalise_container(eop: DataTree, data: Dict[str, Any], product_attrs: Dict[str, Any], other_metadata: Dict[str, Any]) -> DataTree:
+def finalise_container(
+    eop: DataTree, data: Dict[str, Any], product_attrs: Dict[str, Any], other_metadata: Dict[str, Any]
+) -> DataTree:
     for product_burst_name, product_burst_data in data.items():
         subproduct = rebuild_container(
             product_burst_name,
@@ -539,7 +541,7 @@ def finalise_container(eop: DataTree, data: Dict[str, Any], product_attrs: Dict[
     return eop
 
 
-def finalise_gcp_variables(product: DataArray, azimuth_time: Any, additional_info: Dict[str, Any]):
+def finalise_gcp_variables(product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any]) -> None:
     for var_name, eovar in build_gcp_variables(
         product.conditions.gcp,
         azimuth_time,
@@ -547,6 +549,7 @@ def finalise_gcp_variables(product: DataArray, azimuth_time: Any, additional_inf
         additional_info,
     ):
         product.conditions.gcp[var_name] = eovar
+
 
 class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     """

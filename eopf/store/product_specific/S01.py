@@ -425,9 +425,9 @@ def group_products_for_swath(
         {
             pol
             for pol, _ in itertools.groupby(
-                sort_by_swath, key=lambda x: x[1].attrs["stac_discovery"]["properties"]["sar:polarization"]
+                sort_by_swath, key=lambda x: x[1].attrs["stac_discovery"]["properties"]["sar:polarization"],
             )
-        }
+        },
     )
     for _, grouped_cntnr in itertools.groupby(
         sort_by_swath,
@@ -462,7 +462,7 @@ def group_products_for_swath(
 
 
 def concat_to_simple_group(
-    data: Dict[Any, Any], new_dim: str, dim_labels: List[str]
+    data: Dict[Any, Any], new_dim: str, dim_labels: List[str],
 ) -> Dict[Any, Any]:  # group without groups inside
     group: Dict[Any, Any] = {}
     for prod_name, arrays in data.items():
@@ -475,7 +475,7 @@ def concat_to_simple_group(
 
 
 def concat_to_complex_group(
-    data: Dict[Any, Any], new_dim: str, dim_labels: List[str]
+    data: Dict[Any, Any], new_dim: str, dim_labels: List[str],
 ) -> Dict[Any, Any]:  # group with groups inside
     group: Dict[Any, Any] = {}
     for prod_name, groups in data.items():
@@ -499,7 +499,7 @@ def prepare_pol_concat(cntnrs: List[Any]) -> Dict[str, Any]:
 
 
 def rebuild_container(
-    product_name: str, measurements: Dict[str, Any], conditions: Dict[str, Any], quality: Dict[str, Any]
+    product_name: str, measurements: Dict[str, Any], conditions: Dict[str, Any], quality: Dict[str, Any],
 ) -> DataTree:
     product = DataTree(name=product_name)
     for var_name, var in measurements.items():
@@ -526,7 +526,7 @@ def empty_container(container: DataTree) -> None:
 
 
 def finalise_container(
-    eop: DataTree, data: Dict[str, Any], product_attrs: Dict[str, Any], other_metadata: Dict[str, Any]
+    eop: DataTree, data: Dict[str, Any], product_attrs: Dict[str, Any], other_metadata: Dict[str, Any],
 ) -> DataTree:
     for product_burst_name, product_burst_data in data.items():
         subproduct = rebuild_container(
@@ -542,7 +542,7 @@ def finalise_container(
 
 
 def finalise_gcp_variables(
-    product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any], range_dim_name: str
+    product: DataTree, azimuth_time: Any, additional_info: Dict[str, Any], range_dim_name: str,
 ) -> None:
     for var_name, eovar in build_gcp_variables(
         product.conditions.gcp,
@@ -595,8 +595,8 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
                         "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
                         "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                         "processing_history": processing_history,
-                    }
-                }
+                    },
+                },
             )
             product.attrs.update(product_attrs[name_aggreg])
             metadata = reformat_other_metadata(
@@ -735,8 +735,8 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
                         "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
                         "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                         "processing_history": processing_history,
-                    }
-                }
+                    },
+                },
             )
             product.attrs.update(product_attrs[name_aggreg])
             metadata = reformat_other_metadata(

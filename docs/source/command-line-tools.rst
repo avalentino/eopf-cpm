@@ -11,6 +11,10 @@ List of available command line tools
 
 All the command line tools are available using the 'eopf' command :
 
+Standalone commands configure basic console logging using ``logging__level``,
+or ``INFO`` when it is not configured. The ``trigger`` command is an exception:
+triggering keeps its own payload-driven logging setup.
+
 .. code-block:: text
 
     Usage: eopf [OPTIONS] COMMAND [ARGS]...

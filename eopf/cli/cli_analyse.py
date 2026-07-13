@@ -25,6 +25,8 @@ import click
 from xarray import DataTree
 
 from eopf import __version__, open_datatree
+from eopf.cli.cli import setup_cli_basic_logging
+from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.dask_utils.datatree_analyser import AnalysisMode, run_analysis
 
@@ -112,6 +114,8 @@ def analyse_cli(
     max_node: int | None,
 ) -> None:
     """Analysis a product."""
+    load_default_cli_configuration()
+    setup_cli_basic_logging()
     logger = logging.getLogger("eopf.cli.analyse")
     logger.info(f"CPM Version {__version__}")
     logger.info(f"Analysis product {source_path}")

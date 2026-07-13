@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,7 +20,13 @@ import pytest
 
 from eopf.exceptions import LoggingConfigurationDirDoesNotExist, LoggingConfigurationFileTypeNotSupported
 from eopf.exceptions.warnings import LoggingLevelIsNoneStandard, NoLoggingConfigurationFile
-from eopf.logging import configure_logging_from_directory, configure_logging_from_file, reset_logging, setup_basic_logging
+from eopf.logging import (
+    configure_logging_from_directory,
+    configure_logging_from_file,
+    install_password_filter,
+    reset_logging,
+    setup_basic_logging,
+)
 from eopf.logging.log import obfuscate_passwords
 
 
@@ -141,3 +147,21 @@ def test_unit_logging_configures_eopf_dask_and_distributed_loggers(FOLDER_WITH_L
 )
 def test_password_filter(instr: str, outstr: str):
     assert outstr == obfuscate_passwords(instr)
+
+
+@pytest.mark.unit
+def test_install_password_filter_masks_existing_named_logger_handlers(tmp_path: Path):
+    reset_logging()
+    log_file = tmp_path / "masked.log"
+    logger = logging.getLogger("eopf.test.masked")
+    handler = logging.FileHandler(log_file)
+    logger.addHandler(handler)
+    logger.propagate = False
+    logger.setLevel(INFO)
+
+    install_password_filter()
+    logger.info("service password=clear-secret")
+    handler.close()
+
+    assert "password=****" in log_file.read_text()
+    assert "clear-secret" not in log_file.read_text()

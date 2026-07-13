@@ -106,6 +106,7 @@
             "target_path": "/measurements/gps_time_mon",
             "source_path": "MonCalData.nc:GPS_time_mon_mwr_l1b",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "dimensions": [
                     "time_mon"
@@ -176,6 +177,7 @@
         },
         {
             "target_path": "coords:measurements:latitude_mon",
+            "is_optional": true,
             "source_path": "MonCalData.nc:lat_mon_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -257,6 +259,7 @@
         },
         {
             "target_path": "coords:measurements:longitude_mon",
+            "is_optional": true,
             "source_path": "MonCalData.nc:lon_mon_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -285,6 +288,7 @@
         {
             "short_name": "mon_noise_inj_temp",
             "target_path": "/measurements/mon_noise_inj_temp",
+            "is_optional": true,
             "source_path": "MonCalData.nc:mon_noise_inj_temp_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -450,6 +454,7 @@
         },
         {
             "target_path": "coords:measurements:time_mon",
+            "is_optional": true,
             "source_path": "MonCalData.nc:time_mon_mwr_l1b",
             "accessor_id": "netcdf",
             "transform": {
@@ -505,6 +510,7 @@
         },
         {
             "short_name": "utc_day_mon",
+            "is_optional": true,
             "target_path": "/measurements/utc_day_mon",
             "source_path": "MonCalData.nc:UTC_day_mon_mwr_l1b",
             "accessor_id": "netcdf",
@@ -562,6 +568,7 @@
         },
         {
             "short_name": "utc_sec_mon",
+            "is_optional": true,
             "target_path": "/measurements/utc_sec_mon",
             "source_path": "MonCalData.nc:UTC_sec_mon_mwr_l1b",
             "accessor_id": "netcdf",

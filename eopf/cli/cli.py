@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,7 +21,8 @@ from typing import Any, Callable, Coroutine, TypeVar
 
 import click
 
-from eopf import __version__
+from eopf import EOConfiguration, __version__
+from eopf.logging import setup_basic_logging
 
 
 class EOPFCLI(click.Group):
@@ -67,6 +68,11 @@ class EOPFCLI(click.Group):
 def eopf_cli() -> None:  # pragma: no cover
     """Root command group for CPM command-line tools."""
     return None
+
+
+def setup_cli_basic_logging() -> None:
+    """Set up default console logging for standalone CLI commands."""
+    setup_basic_logging(level=EOConfiguration().get("logging__level", "INFO"))
 
 
 T = TypeVar("T")

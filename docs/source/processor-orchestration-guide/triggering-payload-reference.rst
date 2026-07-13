@@ -108,6 +108,8 @@ following template can be found in the installation folder
       module: eopf.computing.utils
       # python class to import from the module
       processing_unit: EORechunkingUnit
+      # Optional safety check: must match the class PROCESSOR_VERSION when set.
+      processor_version: "1.0.0"
       # input products identifications
       inputs: # Optional
         # "processing_unit_input_name" : "io input id" | "source_processing_unit_name.outputname"
@@ -358,6 +360,7 @@ general_configuration:
     * **"triggering__load_default_configuration"** : load the default EOConfiguration file before payload configuration files, default to true. Set it to false to only use configuration files and values provided by the triggering payload.
     * **"triggering__load_default_logging"** : load the default EOPF logging configuration files installed along the software. This is incompatible with ``triggering__use_basic_logging`` and the top-level ``logging`` section.
     * **"logging__level"** or nested **"logging.level"** : logging level used only by ``triggering__use_basic_logging``. It is not enforced globally and does not override levels declared in default or custom logging configuration files.
+    * **"triggering__logging_offuscate"** : install the EOPF password filter after triggering logging setup. Default true. Set to false only for controlled local debugging.
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
@@ -370,6 +373,7 @@ general_configuration:
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
     * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
     * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are weighted with minimal input-read weight, each processing unit's ``PROCESSING_COMPLEXITY`` marker, and the number of declared outputs including ``cache`` outputs. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
+    * **"triggering__output_generator_consumption"** : iterable workflow output consumption mode. ``round_robin`` randomly selects the next active output generator and is the default. ``output_order`` consumes one item per active generator in output declaration order. ``exhaustive`` consumes one generator fully before moving to the next.
     * **"logging__progress_level"** : log level used for workflow progress messages, default ``INFO``. Set it to ``PROGRESS`` to emit progress records with the custom CPM progress logging level.
     * **"logging__progress_format"** : progress log message format, default ``FULL``. Set it to ``PERCENTAGE`` to log only the percentage, for example ``42%``. The aliases ``PERCENT`` and ``PERCENTAGE_ONLY`` are also accepted.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
@@ -461,6 +465,8 @@ workflow:
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (e.g. "SumProcessor")
+        * **"processor_version"**: (optional) expected ``PROCESSOR_VERSION`` for the processing unit class.
+          If set, triggering raises an error when the imported class declares a different version.
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs
           Can also use an output id from the ``io.output_products`` section if a previous processing unit had used it for output writing.
           In this case, this firstly writes it to disc then reload it for the next processing unit.

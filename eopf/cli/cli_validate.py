@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,6 +23,7 @@ import click
 from xarray import DataTree
 
 from eopf import __version__, open_datatree
+from eopf.cli.cli import setup_cli_basic_logging
 from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.functions_utils import parse_flag_expr
 from eopf.product.datatree_validation import ValidationMode
@@ -46,6 +47,7 @@ from eopf.product.datatree_validation import ValidationMode
 def validate_cli(source_path: str, mode: str | None) -> None:
     """Validate a product."""
     load_default_cli_configuration()
+    setup_cli_basic_logging()
 
     logger = logging.getLogger("eopf.cli.validate")
     logger.info(f"CPM Version {__version__}")

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -114,6 +114,11 @@ EOConfiguration().register_requested_parameter(
     description="Load the default logging configuration from cpm",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__logging_offuscate",
+    True,
+    description="Install the password filter after triggering logging setup",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__load_default_configuration",
     True,
     description="Load the default EOConfiguration file before payload configuration files",
@@ -172,6 +177,15 @@ EOConfiguration().register_requested_parameter(
     "triggering__progress_logging",
     True,
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__output_generator_consumption",
+    "round_robin",
+    description=(
+        "How iterable workflow outputs are consumed: round_robin randomly selects the next active generator, "
+        "output_order consumes one item per generator in output order, and exhaustive consumes one generator fully "
+        "before the next"
+    ),
 )
 EOConfiguration().register_requested_parameter(
     "triggering__id",
@@ -454,7 +468,7 @@ class EORunner(ABC):
 
     def _setup_logging(self, logging_config: list[Path]) -> None:
         """Configure logging from payload and EOConfiguration settings."""
-        logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
+        logging_obfuscate = bool(EOConfiguration().get("triggering__logging_offuscate", True))
         use_basic_logging = bool(EOConfiguration().get("triggering__use_basic_logging", False))
         load_default_logging = bool(EOConfiguration().get("triggering__load_default_logging", default=False))
         self._validate_logging_configuration_options(

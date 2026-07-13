@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -27,6 +27,7 @@ from typing import Any
 import click
 
 from eopf import EOConfiguration, __version__
+from eopf.cli.cli import setup_cli_basic_logging
 from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.file_utils import format_s3_cloud_config
 from eopf.config.secrets_manager import SecretsManager
@@ -134,6 +135,7 @@ def convert_cli(
 ) -> int:
     """Convert a product to another format."""
     load_default_cli_configuration()
+    setup_cli_basic_logging()
 
     logger = logging.getLogger("eopf.cli.convert")
     logger.info(f"CPM Version {__version__}")

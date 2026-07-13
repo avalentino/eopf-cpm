@@ -6,6 +6,7 @@ from typing import Any, Dict, Optional
 
 from xarray import DataTree
 
+
 from eopf.accessor import EOAccessor
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import StoreOpenFailure
@@ -220,3 +221,25 @@ def load_external_accessors(mapping: dict[str, Any]) -> None:
                 raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
             if not issubclass(accessor_class, EOAccessor):
                 raise StoreOpenFailure(f"{accessor_class} is not implementing EOAccessor")
+
+
+def remove_ds_elem_with_empty_dims(ds: Any) -> Any:
+    """ "
+    Removes DataSet elements, variables and coordinates, that have 0 dimensions.
+    Xarray zarr writer does not allow data with 0 dimensions to be written.
+    """
+    # remove variables with dimensions 0
+    for k, v in ds.items():
+        if 0 in v.data.shape:
+            ds = ds.drop_vars(k)
+    # remove coords with dimension 0
+    for k, v in ds.coords.items():
+        if 0 in v.data.shape:
+            ds = ds.drop_vars(k)
+
+    return ds
+
+
+def clean_dtree(dtree: DataTree) -> DataTree:
+    """Cleans a DataTee from non-standard data"""
+    return dtree.map_over_datasets(remove_ds_elem_with_empty_dims)

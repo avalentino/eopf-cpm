@@ -1600,6 +1600,7 @@ msgpack==1.2.1 \
     #   blosc2
     #   cachecontrol
     #   distributed
+    #   eopf
 multidict==6.7.1 \
     --hash=sha256:03ede2a6ffbe8ef936b92cb4529f27f42be7f56afcdab5ab739cd5f27fb1cbf9 \
     --hash=sha256:0458c978acd8e6ea53c81eefaddbbee9c6c5e591f41b3f5e8e194780fe026581 \

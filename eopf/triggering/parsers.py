@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -272,6 +272,7 @@ class WorkflowRaw:
     name: str
     module: str
     processing_unit: str
+    processor_version: str | None = None
 
     parameters: Dict[str, Any] = field(default_factory=dict)
     inputs: Dict[str, Any] = field(default_factory=dict)
@@ -623,6 +624,7 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
         module = importlib.import_module(raw.module)
         try:
             unit_class = getattr(module, raw.processing_unit)
+            _validate_processor_version(raw, unit_class)
             unit = unit_class(raw.name)
         except AttributeError as e:
             raise TriggeringConfigurationError(
@@ -672,6 +674,19 @@ def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
         raw.validate,
         raw.allowed_to_fail,
     )
+
+
+def _validate_processor_version(raw: WorkflowRaw, unit_class: type) -> None:
+    if raw.processor_version is None:
+        return
+
+    processor_version = getattr(unit_class, "PROCESSOR_VERSION", "")
+    if processor_version != raw.processor_version:
+        raise TriggeringConfigurationError(
+            f"Processor version mismatch for workflow unit {raw.name}: "
+            f"{raw.module}.{raw.processing_unit} declares PROCESSOR_VERSION={processor_version!r}, "
+            f"payload expects processor_version={raw.processor_version!r}",
+        )
 
 
 def _evaluate_workflow_active(active: bool | str) -> bool:

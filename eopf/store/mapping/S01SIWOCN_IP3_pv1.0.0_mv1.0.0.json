@@ -669,6 +669,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
@@ -786,6 +787,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
@@ -814,6 +816,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
@@ -1236,6 +1239,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw",
+                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "m",

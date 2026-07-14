@@ -2629,7 +2629,12 @@
                         "azimuth",
                         "range",
                         "swath"
-                    ]
+                    ],
+                    "rechunk": {
+                        "azimuth": 60,
+                        "range": 19,
+                        "swath": 5
+                    }
                 },
                 "local_path": "rvlZeroDopplerTime"
             }

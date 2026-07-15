@@ -1957,8 +1957,8 @@ def test_original_input_is_not_modified():
         "client_kwargs": {"endpoint_url": "url", "region_name": "r"},
     }
 
-    original = cfg.copy()
-    with pytest.warns(DeprecationWarning):
-        format_s3_cloud_config(cfg)
+    original = json.loads(json.dumps(cfg))
+    result = format_s3_cloud_config(cfg)
 
     assert cfg == original
+    assert result == original

@@ -26,6 +26,24 @@ from eopf.store.safe_reader_helpers import EODataTreeSafeFinalize
 
 ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
 NO_POL_CONDITIONS_GROUPS = ["attitude", "orbit"]
+CAMEL_CASE_EXCEPTIONS = {
+    "t_0": "t0",
+}
+DEPRECATED_ATTRS = [
+    "general_annotation/attitude_list",
+    "general_annotation/product_information/pass",
+    "general_annotation/product_information/radar_frequency",
+    "general_annotation/product_information/timeliness_category",
+    "general_annotation/orbit_listimage_annotation/image_information/azimuth_pixel_spacing",
+    "image_annotation/image_information/range_pixel_spacing",
+    "processing_information/azimuth_processing",
+    "processing_information/processor_scaling_factor",
+    "processing_information/range_processing",
+    "processing_information/input_dimensions",
+    "projection",
+    "range_sampling_rate",
+    "timeliness_category",
+]
 
 
 def to_snake_recursive(
@@ -61,14 +79,49 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
                     fixed[k] = fix_lists(fix_lists(struct[k]))
             elif k == "$":
                 fixed = sanitize_dollar_values(v)
+            elif k in CAMEL_CASE_EXCEPTIONS:
+                fixed[CAMEL_CASE_EXCEPTIONS[k]] = v
             else:
                 fixed[k] = fix_lists(struct[k])
-
     elif isinstance(struct, list):
         fixed = [fix_lists(v) for v in struct]  # type: ignore
     else:
         fixed = struct
     return fixed
+
+
+def clean_leaves(d: Dict[Any, Any] | list[Any]) -> Dict[str, Any] | list[Any]:
+    if not isinstance(d, (dict, list)):
+        return d
+    elif isinstance(d, list):
+        return [
+            clean_leaves(v)
+            for v in d
+            if clean_leaves(v) is not None and (not isinstance(v, (dict, list)) or clean_leaves(v))
+        ]
+    else:  # It is a dict
+        cleaned: dict[str, Any] = {}
+        for k, v in d.items():
+            v_clean = clean_leaves(v)
+            if v_clean is not None:
+                # Check if it is an empty dict or empty list
+                if isinstance(v_clean, (dict, list)) and not v_clean:
+                    continue
+                cleaned[k] = v_clean
+        return cleaned
+
+
+def delete_path_from_dict(d: dict[str, Any] | list[Any], path: str) -> None:
+    if isinstance(d, list):
+        d.remove(path)
+    elif isinstance(d, Dict):
+        current: dict[str, Any] = d
+        keys = path.split("/")
+        branches = keys[:-1]
+        leaf = keys[-1]
+        for k in branches:
+            current = current.get(k, {})
+        current.pop(leaf, None)
 
 
 def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
@@ -104,7 +157,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
             general_annotation = parse_tag(fp, schema, "generalAnnotation")
             image_information = parse_tag(fp, schema, "imageAnnotation")
             swath_merging = parse_tag(fp, schema, "swathMerging")
-        #   swath_timing = parse_tag(fp, schema, "swathTiming")
+            swath_timing = parse_tag(fp, schema, "swathTiming")
 
         annotations_metadata.update(
             {
@@ -113,7 +166,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
                     "general_annotation": filter_metadata_dict(general_annotation),
                     "image_annotation": filter_metadata_dict(image_information),
                     "swath_merging": filter_metadata_dict(swath_merging),
-                    # "swath_timing": filter_metadata_dict(swath_timing),
+                    "burst_timing": filter_metadata_dict(swath_timing),
                 },
             },
         )
@@ -130,7 +183,7 @@ def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata
     return other_metadata
 
 
-def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
+def build_coordinates(additional_info: Dict[str, Any], range_dim_name: str) -> Tuple[Any, Any, Any, Any]:
     """Build coordinates from metadata for Sentinel-1 products."""
 
     azimuth_time = pd.date_range(
@@ -140,18 +193,20 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     ).astype("<M8[ns]")
     pixel = np.arange(0, additional_info["number_of_samples"], dtype=int)
     line = np.arange(0, additional_info["number_of_lines"], dtype=int)
-    ground_range = np.linspace(
-        0,
-        additional_info["range_pixel_spacing"] * (additional_info["number_of_samples"] - 1),
-        additional_info["number_of_samples"],
-    )
-    slant_range_time = np.linspace(
-        additional_info["image_slant_range_time"],
-        additional_info["image_slant_range_time"]
-        + (additional_info["number_of_samples"] - 1) / additional_info["range_sampling_rate"],
-        additional_info["number_of_samples"],
-    )
-    return azimuth_time, pixel, line, ground_range, slant_range_time
+    if range_dim_name == "ground_range":
+        range = np.linspace(
+            0,
+            additional_info["range_pixel_spacing"] * (additional_info["number_of_samples"] - 1),
+            additional_info["number_of_samples"],
+        )
+    else:  # "range_dim_name == "slant_range_time""
+        range = np.linspace(
+            additional_info["image_slant_range_time"],
+            additional_info["image_slant_range_time"]
+            + (additional_info["number_of_samples"] - 1) / additional_info["range_sampling_rate"],
+            additional_info["number_of_samples"],
+        )
+    return azimuth_time, pixel, line, range
 
 
 def sanitize_quality_ground_range_coord(
@@ -414,6 +469,39 @@ def create_or_update_field(dict_to_update: Dict[str, Any], key: str, obj: Any) -
         dict_to_update[key] = obj
 
 
+def refine_attrs(
+    attrs: Dict[Any, Any],
+    other_metadata: Dict[Any, Any],
+    eop: DataTree,
+    name: str,
+    product: DataTree,
+    annotations_metadata: Dict[Any, Any],
+    processing_history: Dict[Any, Any],
+) -> None:
+    pol = product.attrs["stac_discovery"]["properties"]["sar:polarization"]
+    name_aggreg = name.replace(f"_{pol}", "")
+    # duplicate and merge attributes into subproducts
+    attrs.update(
+        {
+            name_aggreg: {
+                "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "processing_history": processing_history,
+            },
+        },
+    )
+    product.attrs.update(attrs[name_aggreg])
+    metadata = reformat_other_metadata(
+        attrs[name_aggreg]["other_metadata"],
+        annotations_metadata,
+    )
+    for k in DEPRECATED_ATTRS:
+        delete_path_from_dict(metadata, k)
+    product.attrs["other_metadata"] = metadata
+    obj = {pol: metadata}
+    create_or_update_field(other_metadata, name_aggreg, obj)
+
+
 def group_products_for_swath(
     cntnrs: List[Tuple[str, Any]],
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Any]:
@@ -579,6 +667,11 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             }
     """
 
+    def __init__(self) -> None:
+        self.var_name = "grd"
+        self.range_dim_name = "ground_range"
+        self.sanitize_quality_range_function = sanitize_quality_ground_range_coord
+
     def finalize(
         self,
         eop: DataTree,
@@ -591,56 +684,36 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             raise ValueError("Only container kind allowed")
         annotations_metadata = parse_annotations(url.fs_path)
 
-        pols = []
-        product_attrs = {}
+        product_attrs: Dict[str, Any] = {}
         other_metadata: Dict[str, Any] = {}
         # procesing history should only be available at the product level
         processing_history = eop.attrs.pop("processing_history", dict())
         for name, product in eop.children.items():
-            pol = product.attrs["stac_discovery"]["properties"]["sar:polarization"]
-            pols.append(pol)
-            name_aggreg = name.replace(f"_{pol}", "")
-            additional_info = product.attrs.pop("additional_info")
-
-            # duplicate and merge attributes into subproducts
-            product_attrs.update(
-                {
-                    name_aggreg: {
-                        "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                        "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
-                        "processing_history": processing_history,
-                    },
-                },
-            )
-            product.attrs.update(product_attrs[name_aggreg])
-            metadata = reformat_other_metadata(
-                product_attrs[name_aggreg]["other_metadata"],
-                annotations_metadata,
-            )
-            product.attrs["other_metadata"] = metadata
-            obj = {pol: metadata}
-            create_or_update_field(other_metadata, name_aggreg, obj)
+            # refine metadata
+            refine_attrs(product_attrs, other_metadata, eop, name, product, annotations_metadata, processing_history)
 
             # build coordinates
-            azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
+            additional_info = product.attrs.pop("additional_info")
+            azimuth_time, pixel, line, range = build_coordinates(additional_info, self.range_dim_name)
+            range_obj = {self.range_dim_name: (self.range_dim_name, range)}
 
-            # measurements/grd
+            # measurements/<var_name>
             # There is no straightforward way to assign coordinates to existing variable,
             # so we have to recreate them. The DataArray.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-            data = product.measurements.grd.assign_coords(
+            data = product.measurements[self.var_name].assign_coords(
                 azimuth_time=("azimuth_time", azimuth_time),
                 line=("azimuth_time", line),
-                pixel=("ground_range", pixel),
-                ground_range=("ground_range", ground_range),
+                pixel=(self.range_dim_name, pixel),
+                **range_obj,
             )
             chunk_sizes = {
                 dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
             }
-            product.measurements["grd"] = DataArray(
+            product.measurements[self.var_name] = DataArray(
                 data=data.chunk(chunk_sizes),
-                attrs=product.measurements.grd.attrs,
+                attrs=product.measurements[self.var_name].attrs,
             )
 
             # quality/noise_azimuth
@@ -648,18 +721,18 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
                 prepare_noise_azimuth(product)
             # quality/noise_range
             if "noise_range" in product.quality:
-                sanitize_quality_ground_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
+                self.sanitize_quality_range_function(product.quality.noise_range, "noise_range_lut", additional_info)
             # quality/calibration
             if "calibration" in product.quality:
                 for var in product.quality.calibration:
-                    sanitize_quality_ground_range_coord(product.quality.calibration, var, additional_info)
+                    self.sanitize_quality_range_function(product.quality.calibration, var, additional_info)
 
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
             assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            finalise_gcp_variables(product, azimuth_time, additional_info, "ground_range")
+            finalise_gcp_variables(product, azimuth_time, additional_info, self.range_dim_name)
 
         eop_data = prepare_pol_concat(list(eop.children.items()))
 
@@ -667,6 +740,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
         empty_container(eop)
 
         # rebuild eocontainer
+        other_metadata = clean_leaves(other_metadata)
         finalise_container(eop, eop_data, product_attrs, other_metadata)
         return eop
 
@@ -708,7 +782,7 @@ class S01OCNSafeFinalize(EODataTreeSafeFinalize):
         return eop
 
 
-class S01SLCSafeFinalize(EODataTreeSafeFinalize):
+class S01SLCSafeFinalize(S01GRHSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 SLC products.
 
@@ -721,92 +795,10 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
         }
     """
 
-    def finalize(
-        self,
-        eop: DataTree,
-        url: AnyPath,
-        mapping: Optional[dict[str, Any]],
-        mapping_manager: EOPFMappingManager,
-        **eop_kwargs: Any,
-    ) -> DataTree:
-        if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
-            raise ValueError("Only container kind allowed")
-        annotations_metadata = parse_annotations(url.fs_path)
-
-        # procesing history should only be available at the product level
-        processing_history = eop.attrs.pop("processing_history", dict())
-        product_attrs = {}
-        other_metadata: Dict[str, Any] = {}
-        for name, product in eop.children.items():
-            pol = product.attrs["stac_discovery"]["properties"]["sar:polarization"]
-            name_aggreg = name.replace(f"_{pol}", "")
-            additional_info = product.attrs.pop("additional_info")
-
-            # duplicate and merge attributes into subproducts
-            product_attrs.update(
-                {
-                    name_aggreg: {
-                        "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                        "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
-                        "processing_history": processing_history,
-                    },
-                },
-            )
-            product.attrs.update(product_attrs[name_aggreg])
-            metadata = reformat_other_metadata(
-                product_attrs[name_aggreg]["other_metadata"],
-                annotations_metadata,
-            )
-            product.attrs["other_metadata"] = metadata
-            obj = {pol: metadata}
-            create_or_update_field(other_metadata, name_aggreg, obj)
-            # build coordinates
-            azimuth_time, pixel, line, _, slant_range_time = build_coordinates(additional_info)
-
-            # measurements/slc
-            # There is no straightforward way to assign coordinates to existing variable,
-            # so we have to recreate them. The DataArray.assign_coords shortcut does not
-            # operate inplace.
-            # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-            data = product.measurements.slc.assign_coords(
-                azimuth_time=("azimuth_time", azimuth_time),
-                line=("azimuth_time", line),
-                pixel=("slant_range_time", pixel),
-                slant_range_time=("slant_range_time", slant_range_time),
-            )
-            chunk_sizes = {
-                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
-            }
-            product.measurements["slc"] = DataArray(
-                data=data.chunk(chunk_sizes),
-                attrs=product.measurements.slc.attrs,
-            )
-
-            # quality/noise_azimuth
-            if "noise_azimuth" in product.quality:
-                prepare_noise_azimuth(product)
-            # quality/noise_range
-            if "noise_range" in product.quality:
-                sanitize_quality_slant_range_coord(product.quality.noise_range, "noise_range_lut", additional_info)
-            # quality/calibration
-            if "calibration" in product.quality:
-                for var in product.quality.calibration:
-                    sanitize_quality_slant_range_coord(product.quality.calibration, var, additional_info)
-
-            assign_degree_coord_to_doppler_centroid_vars(product)
-            assign_axis_coord_to_orbit_vars(product)
-            assign_range_coord_to_antena_pattern_vars(product)
-
-            # gcp
-            finalise_gcp_variables(product, azimuth_time, additional_info, "slant_range_time")
-
-        eop_data = prepare_pol_concat(list(eop.children.items()))
-        # empty the eocontainer
-        empty_container(eop)
-
-        # rebuild eocontainer
-        finalise_container(eop, eop_data, product_attrs, other_metadata)
-        return eop
+    def __init__(self) -> None:
+        self.var_name = "slc"
+        self.range_dim_name = "slant_range_time"
+        self.sanitize_quality_range_function = sanitize_quality_slant_range_coord
 
 
 class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
@@ -855,6 +847,14 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 product_burst_data["quality"],
             )
             subproduct.attrs = build_burst_polygon(product_burst_data)
+            burst_id = subproduct.attrs["other_metadata"]["burst_id"]
+            pols = subproduct.attrs["other_metadata"].keys() - ["burst_id"]  # only polarisation codes
+            for pol in pols:
+                burst_list = subproduct.attrs["other_metadata"][pol]["burst_timing"].pop("burst_list")
+                for burst in burst_list:
+                    if burst["burst_id"] == int(burst_id):
+                        subproduct.attrs["other_metadata"][pol]["burst_timing"].update(**burst)
+                        break
             eop[product_burst_name] = subproduct
         return eop
 
@@ -916,26 +916,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var
-
-                first_valid_sample = DataArray(
-                    data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
-                    dims=("azimuth_time",),
-                )
-                last_valid_sample = DataArray(
-                    data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
-                    dims=("azimuth_time",),
-                )
-
-                first_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
-                last_valid_sample.assign_coords({"azimuth_time": azimuth_time_burst})
-                container_data[product_burst_name]["conditions"]["burst_info"] = DataTree(
-                    dataset=Dataset(
-                        data_vars={
-                            "first_valid_sample": first_valid_sample,
-                            "last_valid_sample": last_valid_sample,
-                        },
-                    ),
-                )
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})

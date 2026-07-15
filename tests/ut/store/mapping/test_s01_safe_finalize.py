@@ -41,7 +41,8 @@ def test_build_coordinates():
         "range_sampling_rate": 2.0,
     }
 
-    azimuth_time, pixel, line, ground_range, slant_range_time = build_coordinates(additional_info)
+    azimuth_time, pixel, line, ground_range = build_coordinates(additional_info, "ground_range")
+    azimuth_time, pixel, line, slant_range_time = build_coordinates(additional_info, "slant_range_time")
 
     np.testing.assert_array_equal(
         azimuth_time.values,

@@ -14,7 +14,7 @@ import xarray as xr
 import xmlschema
 from defusedxml.ElementTree import fromstring, tostring
 from pydantic import alias_generators
-from xarray import DataArray, Dataset, DataTree
+from xarray import DataArray, DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY
 from eopf.common.file_utils import AnyPath
@@ -93,22 +93,24 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
 def clean_leaves(d: Dict[Any, Any] | list[Any]) -> Dict[str, Any] | list[Any]:
     if not isinstance(d, (dict, list)):
         return d
-    elif isinstance(d, list):
-        return [
-            clean_leaves(v)
-            for v in d
-            if clean_leaves(v) is not None and (not isinstance(v, (dict, list)) or clean_leaves(v))
-        ]
-    else:  # It is a dict
-        cleaned: dict[str, Any] = {}
-        for k, v in d.items():
-            v_clean = clean_leaves(v)
-            if v_clean is not None:
-                # Check if it is an empty dict or empty list
-                if isinstance(v_clean, (dict, list)) and not v_clean:
-                    continue
-                cleaned[k] = v_clean
-        return cleaned
+    if isinstance(d, list):
+        cleaned_list = []
+        for item in d:
+            cleaned_item = clean_leaves(item)
+            # Only keep if it is not None AND not an empty collection
+            if isinstance(cleaned_item, (dict, list)) and not cleaned_item:
+                continue
+            cleaned_list.append(cleaned_item)
+        return cleaned_list
+    # else It is a dict
+    cleaned: dict[str, Any] = {}
+    for k, v in d.items():
+        v_clean = clean_leaves(v)
+        # Check if it is an empty dict or empty list
+        if isinstance(v_clean, (dict, list)) and not v_clean:
+            continue
+        cleaned[k] = v_clean
+    return cleaned
 
 
 def delete_path_from_dict(d: dict[str, Any] | list[Any], path: str) -> None:
@@ -740,8 +742,12 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
         empty_container(eop)
 
         # rebuild eocontainer
-        other_metadata = clean_leaves(other_metadata)
-        finalise_container(eop, eop_data, product_attrs, other_metadata)
+        other_metadata_clean = clean_leaves(other_metadata)
+
+        if not isinstance(other_metadata_clean, dict):  # this check that fixes typing error
+            raise TypeError("Expected cleaned metadata to be a dict")
+
+        finalise_container(eop, eop_data, product_attrs, other_metadata_clean)
         return eop
 
 

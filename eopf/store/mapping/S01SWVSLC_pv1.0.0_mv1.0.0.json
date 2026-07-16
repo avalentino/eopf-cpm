@@ -20,7 +20,7 @@
         "filename_pattern": "S1._WV_SLC__1.*SAFE"
     },
     "chunk_sizes": {
-        "azimuth_time": 2048,
+        "azimuth_time": 4096,
         "degree": -1,
         "slant_range_time": 4096
     },
@@ -1794,6 +1794,7 @@
     },
     "stac_discovery_annotation_manifest": {
         "properties": {
+            "mission": "Text(copernicus)",
             "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
@@ -1820,6 +1821,8 @@
             "product:type": "Text(S01SWVSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "processing:datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
+            "processing:facility": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "processing:lineage": "Text(systematic)",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",

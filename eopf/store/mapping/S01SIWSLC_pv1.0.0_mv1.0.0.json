@@ -1736,6 +1736,7 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
         "properties": {
+            "mission": "Text(copernicus)",
             "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
@@ -1762,6 +1763,8 @@
             "product:type": "Text(S01SIWSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "processing:datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
+            "processing:facility": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "processing:lineage": "Text(systematic)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
@@ -1793,8 +1796,7 @@
             "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
             "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
             "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
-            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
-            "sar:polarization": "adsHeader/polarisation"
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)"
         }
     },
     "stac_discovery_annotation_manifest": {

@@ -185,7 +185,7 @@ def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata
     return other_metadata
 
 
-def build_coordinates(additional_info: Dict[str, Any], range_dim_name: str) -> Tuple[Any, Any, Any, Any]:
+def build_coordinates(additional_info: Dict[str, Any], range_dim_name: str) -> Tuple[Any, Any]:
     """Build coordinates from metadata for Sentinel-1 products."""
 
     azimuth_time = pd.date_range(
@@ -193,8 +193,6 @@ def build_coordinates(additional_info: Dict[str, Any], range_dim_name: str) -> T
         end=additional_info["product_last_line_utc_time"],
         periods=additional_info["number_of_lines"],
     ).astype("<M8[ns]")
-    pixel = np.arange(0, additional_info["number_of_samples"], dtype=int)
-    line = np.arange(0, additional_info["number_of_lines"], dtype=int)
     if range_dim_name == "ground_range":
         range = np.linspace(
             0,
@@ -208,7 +206,7 @@ def build_coordinates(additional_info: Dict[str, Any], range_dim_name: str) -> T
             + (additional_info["number_of_samples"] - 1) / additional_info["range_sampling_rate"],
             additional_info["number_of_samples"],
         )
-    return azimuth_time, pixel, line, range
+    return azimuth_time, range
 
 
 def sanitize_quality_ground_range_coord(
@@ -480,8 +478,11 @@ def refine_attrs(
     annotations_metadata: Dict[Any, Any],
     processing_history: Dict[Any, Any],
 ) -> None:
-    pol = product.attrs["stac_discovery"]["properties"]["sar:polarization"]
-    name_aggreg = name.replace(f"_{pol}", "")
+    pols = eop.attrs["stac_discovery"]["properties"]["sar:polarizations"]
+    for pol in pols:
+        if f"_{pol}" in name:
+            name_aggreg = name.replace(f"_{pol}", "")
+            break
     # duplicate and merge attributes into subproducts
     attrs.update(
         {
@@ -506,20 +507,12 @@ def refine_attrs(
 
 def group_products_for_swath(
     cntnrs: List[Tuple[str, Any]],
+    pols: List[str]
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Any]:
     measurements = {}
     conditions = {}
     quality = {}
     sort_by_swath = sorted(cntnrs, key=lambda x: "_".join(x[0].rsplit("_", 2)[-1:]))
-    pols = list(
-        {
-            pol
-            for pol, _ in itertools.groupby(
-                sort_by_swath,
-                key=lambda x: x[1].attrs["stac_discovery"]["properties"]["sar:polarization"],
-            )
-        },
-    )
     for _, grouped_cntnr in itertools.groupby(
         sort_by_swath,
         key=lambda x: x[1].attrs["other_metadata"]["image_annotation"]["processing_information"][
@@ -534,7 +527,6 @@ def group_products_for_swath(
         conditions_prod: Dict[str, Any] = {prod_name: {}}
         quality_prod: Dict[str, Any] = {prod_name: {}}
         for _, cntnr in cntnrs:
-            pol = cntnr.attrs["stac_discovery"]["properties"]["sar:polarization"]
             measurements_prod[prod_name].append(cntnr.measurements)
             for group in cntnr.conditions:
                 if group not in conditions_prod[prod_name]:
@@ -582,8 +574,10 @@ def concat_to_complex_group(
     return group
 
 
-def prepare_pol_concat(cntnrs: List[Any]) -> Dict[str, Any]:
-    measurements_swap, conditions_swap, quality_swap, pols = group_products_for_swath(cntnrs)
+def prepare_pol_concat(eop: DataTree) -> Dict[str, Any]:
+    cntnrs = list(eop.children.items())
+    pols = eop.attrs["stac_discovery"]["properties"]["sar:polarizations"]
+    measurements_swap, conditions_swap, quality_swap, pols = group_products_for_swath(cntnrs, pols)
     measurements = concat_to_simple_group(measurements_swap, "polarization", pols)
     conditions = concat_to_complex_group(conditions_swap, "polarization", pols)
     quality = concat_to_complex_group(quality_swap, "polarization", pols)
@@ -696,7 +690,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
 
             # build coordinates
             additional_info = product.attrs.pop("additional_info")
-            azimuth_time, pixel, line, range = build_coordinates(additional_info, self.range_dim_name)
+            azimuth_time, range = build_coordinates(additional_info, self.range_dim_name)
             range_obj = {self.range_dim_name: (self.range_dim_name, range)}
 
             # measurements/<var_name>
@@ -706,8 +700,6 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
             data = product.measurements[self.var_name].assign_coords(
                 azimuth_time=("azimuth_time", azimuth_time),
-                line=("azimuth_time", line),
-                pixel=(self.range_dim_name, pixel),
                 **range_obj,
             )
             chunk_sizes = {
@@ -736,7 +728,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             # gcp
             finalise_gcp_variables(product, azimuth_time, additional_info, self.range_dim_name)
 
-        eop_data = prepare_pol_concat(list(eop.children.items()))
+        eop_data = prepare_pol_concat(eop)
 
         # empty the eocontainer
         empty_container(eop)
@@ -843,7 +835,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
         # empty the eocontainer
         empty_container(eop)
-
+        
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
             subproduct = rebuild_container(
@@ -891,6 +883,9 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
+                product_burst_stac_properties = container.attrs["stac_discovery"]["properties"] | product_burst_attrs["stac_discovery"]["properties"]
+                product_burst_attrs["stac_discovery"]["properties"] = product_burst_stac_properties
+                product_burst_attrs["stac_discovery"]["properties"]["sar:relative_burst"] = burst_id
 
                 container_data[product_burst_name] = {
                     "attributes": product_burst_attrs,

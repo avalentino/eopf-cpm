@@ -506,8 +506,7 @@ def refine_attrs(
 
 
 def group_products_for_swath(
-    cntnrs: List[Tuple[str, Any]],
-    pols: List[str]
+    cntnrs: List[Tuple[str, Any]], pols: List[str]
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Any]:
     measurements = {}
     conditions = {}
@@ -835,7 +834,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
         # empty the eocontainer
         empty_container(eop)
-        
+
         # rebuild eocontainer
         for product_burst_name, product_burst_data in container_data.items():
             subproduct = rebuild_container(
@@ -883,7 +882,10 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
-                product_burst_stac_properties = container.attrs["stac_discovery"]["properties"] | product_burst_attrs["stac_discovery"]["properties"]
+                product_burst_stac_properties = (
+                    container.attrs["stac_discovery"]["properties"]
+                    | product_burst_attrs["stac_discovery"]["properties"]
+                )
                 product_burst_attrs["stac_discovery"]["properties"] = product_burst_stac_properties
                 product_burst_attrs["stac_discovery"]["properties"]["sar:relative_burst"] = burst_id
 

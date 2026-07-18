@@ -50,10 +50,10 @@ Examples of 1D, 2D, and 3D variables (from SLSTR L1B):
            visible_detectors = 4
 
 
-Variables that represent a single value shall be avoided. This
-information usually is better represented by a data content-related
-attribute. Tie-point grids shall be represented
-in variables and not in attributes. More on variable names, data types,
+Variables that represent a single value by product definition should be
+avoided. This information usually is better
+represented by a data content-related attribute. Tie-point grids shall
+be represented in variables and not in attributes. More on variable names, data types,
 and dimensions follows in sub-sections 6.2, 6.3, and 6.5.
 
 CF shall be used to represent variable metadata in variable attributes.

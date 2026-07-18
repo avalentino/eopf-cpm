@@ -83,9 +83,10 @@ acquisitions, the pixels.
 The set of variables are the main constituent of the product type. Each
 product type has a certain set of variables (more formal, types of
 variables) to represent the measurements and additional data for that
-type. Variables can be 2-dimensional, but also 1D, 3D, 4D or more.
-(Scalar or single value should be kept as a top-level attribute.) They
-may represent measurements of the sensor, geometric information, quality
+type. Variables can be 1D, 2D, 3D, 4D or more. Variables that
+represent a single value by product definition should be kept as a top-level attribute.
+Variables may contain a single value when represented with one or more dimensions.
+They may represent measurements of the sensor, geometric information, quality
 information like flags, or conditions of the acquisition like
 atmospheric data. Each product instance of a product type has its set of
 variables with individual data.

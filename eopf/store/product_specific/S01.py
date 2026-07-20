@@ -129,6 +129,8 @@ def delete_deprecated_attrs(d: dict[str, Any] | list[Any], path: str) -> None:
             d.remove(path)
     elif isinstance(d, Dict):
         delete_deprecated_attrs_from_dict(d, path)
+    for e in d.get("general_annotation", {}).get("downlink_information_list", []):
+        e.get("downlink_values", {}).pop("data_take_id", None)
 
 
 def sanitize_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:

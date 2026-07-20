@@ -1848,15 +1848,6 @@
     },
     "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "other_metadata_annotations": {
-        "burst_info": {
-            "lines_per_burst": "to_int(swathTiming/linesPerBurst)",
-            "samples_per_burst": "to_int(swathTiming/samplesPerBurst)",
-            "azimuth_time_interval": "to_float(imageAnnotation/imageInformation/azimuthTimeInterval)",
-            "burst_id": "swathTiming/burstList/burst/burstId",
-            "burst_azimuth_time": "swathTiming/burstList/burst/azimuthTime",
-            "first_valid_sample": "swathTiming/burstList/burst/firstValidSample",
-            "last_valid_sample": "swathTiming/burstList/burst/lastValidSample"
-        },
         "image_number": "to_str(adsHeader/imageNumber)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",

@@ -34,7 +34,8 @@ DEPRECATED_ATTRS = [
     "general_annotation/product_information/pass",
     "general_annotation/product_information/radar_frequency",
     "general_annotation/product_information/timeliness_category",
-    "general_annotation/orbit_listimage_annotation/image_information/azimuth_pixel_spacing",
+    "general_annotation/orbit_list",
+    "image_annotation/image_information/azimuth_pixel_spacing",
     "image_annotation/image_information/range_pixel_spacing",
     "processing_information/azimuth_processing",
     "processing_information/processor_scaling_factor",
@@ -113,20 +114,24 @@ def clean_leaves(d: Dict[Any, Any] | list[Any]) -> Dict[str, Any] | list[Any]:
     return cleaned
 
 
-def delete_path_from_dict(d: dict[str, Any] | list[Any], path: str) -> None:
+def delete_deprecated_attrs_from_dict(d: dict[str, Any], path: str) -> None:
+    keys = path.split("/")
+    branches = keys[:-1]
+    leaf = keys[-1]
+    for k in branches:
+        d = d.get(k, {})
+    d.pop(leaf, None)
+
+
+def delete_deprecated_attrs(d: dict[str, Any] | list[Any], path: str) -> None:
     if isinstance(d, list):
-        d.remove(path)
+        if path in d:
+            d.remove(path)
     elif isinstance(d, Dict):
-        current: dict[str, Any] = d
-        keys = path.split("/")
-        branches = keys[:-1]
-        leaf = keys[-1]
-        for k in branches:
-            current = current.get(k, {})
-        current.pop(leaf, None)
+        delete_deprecated_attrs_from_dict(d, path)
 
 
-def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+def sanitize_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
     """Normalize decoded annotation metadata keys and list structures."""
     image_information = to_snake_recursive(image_information)
     image_information = fix_lists(image_information)
@@ -164,11 +169,11 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
         annotations_metadata.update(
             {
                 annotation: {
-                    "quality_information": filter_metadata_dict(quality_information),
-                    "general_annotation": filter_metadata_dict(general_annotation),
-                    "image_annotation": filter_metadata_dict(image_information),
-                    "swath_merging": filter_metadata_dict(swath_merging),
-                    "burst_timing": filter_metadata_dict(swath_timing),
+                    "quality_information": sanitize_metadata_dict(quality_information),
+                    "general_annotation": sanitize_metadata_dict(general_annotation),
+                    "image_annotation": sanitize_metadata_dict(image_information),
+                    "swath_merging": sanitize_metadata_dict(swath_merging),
+                    "burst_timing": sanitize_metadata_dict(swath_timing),
                 },
             },
         )
@@ -223,7 +228,6 @@ def sanitize_quality_ground_range_coord(
         range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
         coords = {
             "ground_range": ("ground_range", range_values),
-            "pixel": ("ground_range", pixel_indexes),
         }
         eoc[var_path] = DataArray(
             data=var.assign_coords(coords=coords),
@@ -250,7 +254,6 @@ def sanitize_quality_slant_range_coord(
         )
         coords = {
             "slant_range_time": ("slant_range_time", range_values),
-            "pixel": ("slant_range_time", pixel_indexes),
         }
         eoc[var_path] = DataArray(
             data=var.assign_coords(coords=coords),
@@ -258,37 +261,26 @@ def sanitize_quality_slant_range_coord(
         )
 
 
-def prepare_noise_azimuth(product: DataTree) -> None:
+def prepare_noise_azimuth(product: DataTree, var: str = "slc") -> None:
     """Split noise azimuth lookup tables into per-swath nodes."""
     noise_azimuth_node = product["quality/noise_azimuth"]
     noise_azimuth = noise_azimuth_node.ds.compute()
+    line_indexes = noise_azimuth.coords["line"].values.squeeze()
+    azimuth_time = product.measurements[var].azimuth_time.isel(azimuth_time=line_indexes.tolist())
 
-    noise_azimuth_lut_with_coords = noise_azimuth["noise_azimuth_lut"].assign_coords(
-        first_azimuth_line=noise_azimuth["first_azimuth_line"],
-        last_azimuth_line=noise_azimuth["last_azimuth_line"],
-        first_range_sample=noise_azimuth["first_range_sample"],
-        last_range_sample=noise_azimuth["last_range_sample"],
+    lut = DataArray(
+        noise_azimuth["noise_azimuth_lut"].isel(swath=0).squeeze().values.tolist(),
+        coords=[("azimuth_time", azimuth_time.values.tolist())]
     )
-
-    parent_attrs = dict(noise_azimuth.attrs)
+    lut = lut.assign_coords(azimuth_time=lut.azimuth_time.astype('datetime64[ns]'))
     lut_attrs = dict(noise_azimuth["noise_azimuth_lut"].attrs)
 
-    # Remove variables from the parent dataset, but keep parent attrs
-    noise_azimuth_node.ds = xr.Dataset(attrs=parent_attrs)
-
-    for swath in noise_azimuth_lut_with_coords["swath"].values:
-        swath_name = str(swath)
-
-        swath_lut = (
-            noise_azimuth_lut_with_coords.sel(swath=swath).drop_vars("swath", errors="ignore").assign_attrs(lut_attrs)
-        )
-
-        noise_azimuth_node[swath_name] = DataTree(
-            xr.Dataset(
-                data_vars={"noise_azimuth_lut": swath_lut},
-                attrs=parent_attrs,
-            ),
-        )
+    product["quality/noise_azimuth"] = DataTree(
+        xr.Dataset(
+            data_vars={"noise_azimuth_lut": lut},
+            attrs=lut_attrs,
+        ),
+    )
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
@@ -458,15 +450,7 @@ def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
     }
     attrs = copy.deepcopy(burst_data["attributes"])
     attrs["stac_discovery"]["geometry"] = geojson
-    attrs["stac_discovery"]["properties"]["burts"] = burst_data["attributes"]["other_metadata"]["burst_id"]
     return attrs
-
-
-def create_or_update_field(dict_to_update: Dict[str, Any], key: str, obj: Any) -> None:
-    if key in dict_to_update:
-        dict_to_update[key].update(obj)
-    else:
-        dict_to_update[key] = obj
 
 
 def refine_attrs(
@@ -484,25 +468,24 @@ def refine_attrs(
             name_aggreg = name.replace(f"_{pol}", "")
             break
     # duplicate and merge attributes into subproducts
+    full_other_metadata = eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {})
+    metadata = reformat_other_metadata(
+        full_other_metadata,
+        annotations_metadata,
+    )
+    for path in DEPRECATED_ATTRS:
+        delete_deprecated_attrs(metadata, path)
     attrs.update(
         {
             name_aggreg: {
                 "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
-                "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "other_metadata": metadata,
                 "processing_history": processing_history,
             },
         },
     )
     product.attrs.update(attrs[name_aggreg])
-    metadata = reformat_other_metadata(
-        attrs[name_aggreg]["other_metadata"],
-        annotations_metadata,
-    )
-    for k in DEPRECATED_ATTRS:
-        delete_path_from_dict(metadata, k)
-    product.attrs["other_metadata"] = metadata
-    obj = {pol: metadata}
-    create_or_update_field(other_metadata, name_aggreg, obj)
+    other_metadata[name_aggreg] = {pol: metadata}
 
 
 def group_products_for_swath(
@@ -629,7 +612,10 @@ def finalise_container(
             product_burst_data["conditions"],
             product_burst_data["quality"],
         )
-        subproduct.attrs = product_attrs[product_burst_name]
+        attrs = product_attrs[product_burst_name]
+        product_burst_stac_properties = eop.attrs["stac_discovery"]["properties"] | product_attrs[product_burst_name]["stac_discovery"]["properties"]
+        attrs["stac_discovery"]["properties"] = product_burst_stac_properties
+        subproduct.attrs = attrs
         subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
         eop[product_burst_name] = subproduct
     return eop
@@ -844,12 +830,12 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 product_burst_data["quality"],
             )
             subproduct.attrs = build_burst_polygon(product_burst_data)
-            burst_id = subproduct.attrs["other_metadata"]["burst_id"]
-            pols = subproduct.attrs["other_metadata"].keys() - ["burst_id"]  # only polarisation codes
-            for pol in pols:
+            burst_id = subproduct.attrs["stac_discovery"]["properties"]["sar:relative_burst"]
+            for pol in subproduct.attrs["other_metadata"]:
                 burst_list = subproduct.attrs["other_metadata"][pol]["burst_timing"].pop("burst_list")
-                for burst in burst_list:
-                    if burst["burst_id"] == int(burst_id):
+                for n, burst in enumerate(burst_list):
+                    if burst.get("burst_id", n) == int(burst_id):
+                        burst.pop("byte_offset")
                         subproduct.attrs["other_metadata"][pol]["burst_timing"].update(**burst)
                         break
             eop[product_burst_name] = subproduct
@@ -869,23 +855,20 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         """
         logger = logging.getLogger("eopf.s01.safe_finalizer")
         container_data = {}
+        pols = container.attrs["stac_discovery"]["properties"]["sar:polarizations"]
         for product_name, product in container.children.items():
             # split into bursts
-            pols = list(product.attrs["other_metadata"].keys())
-            burst_info = product.attrs["other_metadata"].get(pols[0]).get("burst_info")
-            burst_ids = burst_info.get("burst_id", list(range(len(burst_info))))
-            burst_azimuth_times = burst_info["burst_azimuth_time"]
-
-            for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
+            azimuth_time_interval = product.attrs["other_metadata"][pols[0]]["image_annotation"]["image_information"]["azimuth_time_interval"]
+            burst_info = product.attrs["other_metadata"][pols[0]].get("burst_timing")
+            burst_list = burst_info["burst_list"]
+            for burst_idx, b in enumerate(burst_list):
+                burst_id = b.get("burst_id", burst_idx)
+                first_azimuth_time_burst = b.get("azimuth_time")
                 product_burst_name = f"{product_name}_{burst_id}"
                 lines_per_burst = burst_info["lines_per_burst"]
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
-                product_burst_attrs["other_metadata"]["burst_id"] = burst_id
-                product_burst_stac_properties = (
-                    container.attrs["stac_discovery"]["properties"]
-                    | product_burst_attrs["stac_discovery"]["properties"]
-                )
+                product_burst_stac_properties = container.attrs["stac_discovery"]["properties"] | product_burst_attrs["stac_discovery"]["properties"]
                 product_burst_attrs["stac_discovery"]["properties"] = product_burst_stac_properties
                 product_burst_attrs["stac_discovery"]["properties"]["sar:relative_burst"] = burst_id
 
@@ -903,7 +886,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 stop = datetime.datetime.strptime(
                     first_azimuth_time_burst,
                     "%Y-%m-%dT%H:%M:%S.%f",
-                ) + datetime.timedelta(seconds=lines_per_burst * burst_info["azimuth_time_interval"])
+                ) + datetime.timedelta(seconds=lines_per_burst * azimuth_time_interval)
                 azimuth_time_burst = pd.date_range(
                     start=first_azimuth_time_burst,
                     end=stop.isoformat(),

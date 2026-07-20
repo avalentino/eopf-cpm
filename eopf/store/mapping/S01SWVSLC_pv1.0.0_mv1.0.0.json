@@ -1845,12 +1845,9 @@
     "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "other_metadata_annotations": {
         "image_number": "to_str(adsHeader/imageNumber)",
-        "polarisation": "to_str(adsHeader/polarisation)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
-        "platform_heading": "generalAnnotation/productInformation/platformHeading",
         "projection": "generalAnnotation/productInformation/projection",
-        "pulse_repetition_frequency": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/prf)",
         "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
         "processing_information": {
             "swath": "to_int(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/swath)",
@@ -1879,12 +1876,6 @@
                 "number_of_input_samples": "to_int(imageAnnotation/processingInformation/inputDimensionsList/inputDimensions/numberOfInputSamples)",
                 "number_of_input_lines": "to_int(imageAnnotation/processingInformation/inputDimensionsList/inputDimensions/numberOfInputLines)"
             }
-        },
-        "image_information": {
-            "slice_number": "to_int(imageAnnotation/imageInformation/sliceNumber)",
-            "slices": "imageAnnotation/imageInformation/sliceList/slice/sliceNumber",
-            "slice_sensing_start_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStartTime",
-            "slice_sensing_stop_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStopTime"
         },
         "swath_merging": {
             "swath_id": "to_int(swathMerging/swathMergeList/swathMerge/swath)",

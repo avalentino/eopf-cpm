@@ -214,38 +214,21 @@ def build_coordinates(additional_info: Dict[str, Any], range_dim_name: str) -> T
     return azimuth_time, range
 
 
-def sanitize_quality_ground_range_coord(
+def sanitize_quality_range_coord(
+    var: DataArray,
     eoc: DataTree,
-    var_path: str,
+    range_dim: str,
     additional_info: Dict[Any, Any],
 ) -> None:
     """Convert quality variables from pixel to ground-range coordinates."""
-    var = eoc[var_path]
-    if not isinstance(var, DataArray):
-        raise TypeError(f"There is no DataArray at path {var_path}")
-    else:
-        pixel_indexes = var.coords["pixel"].isel(azimuth_time=0).values
+    var_name = str(var.name)
+    pixel_indexes = var.coords["pixel"].isel(azimuth_time=0).values
+    if range_dim == "ground_range":
         range_values = np.array([n * additional_info["range_pixel_spacing"] for n in pixel_indexes])
         coords = {
             "ground_range": ("ground_range", range_values),
         }
-        eoc[var_path] = DataArray(
-            data=var.assign_coords(coords=coords),
-            attrs=var.attrs,
-        )
-
-
-def sanitize_quality_slant_range_coord(
-    eoc: DataTree,
-    var_path: str,
-    additional_info: Dict[Any, Any],
-) -> None:
-    """Convert quality variables from pixel to slant-range coordinates."""
-    var = eoc[var_path]
-    if not isinstance(var, DataArray):
-        raise TypeError(f"There is no DataArray at path {var_path}")
-    else:
-        pixel_indexes = var.coords["pixel"].isel(azimuth_time=0).values
+    elif range_dim == "slant_range_time":
         range_values = np.array(
             [
                 additional_info["image_slant_range_time"] + n / additional_info["range_sampling_rate"]
@@ -255,32 +238,24 @@ def sanitize_quality_slant_range_coord(
         coords = {
             "slant_range_time": ("slant_range_time", range_values),
         }
-        eoc[var_path] = DataArray(
-            data=var.assign_coords(coords=coords),
-            attrs=var.attrs,
-        )
+    var = var.assign_coords(coords=coords)
+    var = var.drop_vars(["line", "pixel"], errors="ignore")
+    eoc[var_name] = DataArray(
+        data=var,
+        attrs=var.attrs,
+    )
 
 
-def prepare_noise_azimuth(product: DataTree, var: str = "slc") -> None:
+def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var: str) -> None:
     """Split noise azimuth lookup tables into per-swath nodes."""
-    noise_azimuth_node = product["quality/noise_azimuth"]
     noise_azimuth = noise_azimuth_node.ds.compute()
-    line_indexes = noise_azimuth.coords["line"].values.squeeze()
-    azimuth_time = product.measurements[var].azimuth_time.isel(azimuth_time=line_indexes.tolist())
-
-    lut = DataArray(
-        noise_azimuth["noise_azimuth_lut"].isel(swath=0).squeeze().values.tolist(),
-        coords=[("azimuth_time", azimuth_time.values.tolist())]
-    )
-    lut = lut.assign_coords(azimuth_time=lut.azimuth_time.astype('datetime64[ns]'))
-    lut_attrs = dict(noise_azimuth["noise_azimuth_lut"].attrs)
-
-    product["quality/noise_azimuth"] = DataTree(
-        xr.Dataset(
-            data_vars={"noise_azimuth_lut": lut},
-            attrs=lut_attrs,
-        ),
-    )
+    for s in range(noise_azimuth.swath.size):
+        line_indexes = noise_azimuth.isel(swath=s).coords["line"].values.tolist()
+        azimuth_time = product.measurements[var].azimuth_time.isel(azimuth_time=line_indexes)
+        noise_azimuth.isel(swath=s).line.values[:] = azimuth_time.values[:]
+    noise_azimuth = noise_azimuth.rename({"line": "azimuth_time"})
+    noise_azimuth = noise_azimuth.assign_coords(azimuth_time=noise_azimuth.azimuth_time.astype('datetime64[ns]'))
+    product["quality/noise_azimuth"] = DataTree(noise_azimuth)
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
@@ -485,7 +460,10 @@ def refine_attrs(
         },
     )
     product.attrs.update(attrs[name_aggreg])
-    other_metadata[name_aggreg] = {pol: metadata}
+    name_aggreg_attrs: Dict[str, Any] = {}
+    for pol in pols:
+        name_aggreg_attrs.update({pol: metadata})
+    other_metadata[name_aggreg] = name_aggreg_attrs
 
 
 def group_products_for_swath(
@@ -651,7 +629,6 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
     def __init__(self) -> None:
         self.var_name = "grd"
         self.range_dim_name = "ground_range"
-        self.sanitize_quality_range_function = sanitize_quality_ground_range_coord
 
     def finalize(
         self,
@@ -695,16 +672,21 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
                 attrs=product.measurements[self.var_name].attrs,
             )
 
+            quality = product.quality
+            del product["quality"]
+            product["quality"] = DataTree(name="quality")
             # quality/noise_azimuth
-            if "noise_azimuth" in product.quality:
-                prepare_noise_azimuth(product)
+            if "noise_azimuth" in quality:
+                prepare_noise_azimuth(quality["noise_azimuth"], product, self.var_name)
             # quality/noise_range
-            if "noise_range" in product.quality:
-                self.sanitize_quality_range_function(product.quality.noise_range, "noise_range_lut", additional_info)
+            if "noise_range" in quality:
+                product.quality["noise_range"] = DataTree(name="noise_range")
+                sanitize_quality_range_coord(quality.noise_range["noise_range_lut"], product.quality.noise_range, self.range_dim_name, additional_info)
             # quality/calibration
-            if "calibration" in product.quality:
-                for var in product.quality.calibration:
-                    self.sanitize_quality_range_function(product.quality.calibration, var, additional_info)
+            if "calibration" in quality:
+                product.quality["calibration"] = DataTree(name="calibration")
+                for var in quality.calibration:
+                    sanitize_quality_range_coord(quality.calibration[var], product.quality.calibration, self.range_dim_name, additional_info)
 
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
@@ -781,7 +763,6 @@ class S01SLCSafeFinalize(S01GRHSafeFinalize):
     def __init__(self) -> None:
         self.var_name = "slc"
         self.range_dim_name = "slant_range_time"
-        self.sanitize_quality_range_function = sanitize_quality_slant_range_coord
 
 
 class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):

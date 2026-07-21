@@ -881,7 +881,7 @@
                 "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
-                        "long_name": "Swath",
+                        "long_name": "swath",
                         "short_name": "swath",
                         "dtype": "U3",
                         "dimensions": "azimuth_time"
@@ -1180,7 +1180,7 @@
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "Swath",
+                        "long_name": "swath",
                         "short_name": "swath",
                         "dtype": "U3",
                         "dimensions": "swath"

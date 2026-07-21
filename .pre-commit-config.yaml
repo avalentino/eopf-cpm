@@ -5,7 +5,7 @@ default_stages:
 repos:
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.
-    rev: 0.11.7
+    rev: 0.11.29
     hooks:
       - id: uv-lock
       - id: uv-export
@@ -38,14 +38,14 @@ repos:
           - --unsafe
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.13.9
+    rev: v4.16.5
     hooks:
       - id: commitizen
         stages:
           - commit-msg
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.11
+    rev: v0.15.22
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -79,7 +79,7 @@ repos:
         additional_dependencies: [ 'rstcheck[sphinx]' ]
 
   - repo: https://github.com/yunojuno/pre-commit-xenon
-    rev: cc59b0431a5d072786b59430e9b342b2881064f6
+    rev: v0.1
     hooks:
       - id: xenon
         # dask_context_utils enumerates EOConfiguration prefixes; the

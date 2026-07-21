@@ -880,7 +880,7 @@ Figure 7‑1-8: presents the JSON schema for the detailed processing history lev
 7.2 Other metadata attributes of Sentinel products
 ############################################################
 
-The single-scalar variables (dimension “one”) are now placed into the "other_metadata".
+Variables that represent a single value by product definition should be placed into the "other_metadata".
 
 The product must be self-explanatory, the user should not be obliged to
 read a document to understand the data, that is why all possible details

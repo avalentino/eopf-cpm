@@ -212,12 +212,12 @@ def test_fast_zarr_matches_cpm_zarr_for_zarr_format(tmp_path, zarr_format):
     fast_zarr_path = tmp_path / f"fast-v{zarr_format}.zarr"
     reader = EODataTreeZarrReader()
 
-    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format)
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format)
+    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
+    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
 
     xr.testing.assert_identical(
-        reader.open_datatree(cpm_zarr_path),
-        reader.open_datatree(fast_zarr_path),
+        reader.open_datatree(cpm_zarr_path, consolidated=(zarr_format == 2)),
+        reader.open_datatree(fast_zarr_path, consolidated=(zarr_format == 2)),
     )
     if zarr_format == 2:
         assert (cpm_zarr_path / ".zmetadata").exists()
@@ -240,12 +240,12 @@ def test_fast_zarr_matches_cpm_zarr_with_encoding(tmp_path, zarr_format):
         },
     }
 
-    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, encoding=encoding)
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, encoding=encoding)
+    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
+    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
 
     xr.testing.assert_identical(
-        reader.open_datatree(cpm_zarr_path),
-        reader.open_datatree(fast_zarr_path),
+        reader.open_datatree(cpm_zarr_path, consolidated=(zarr_format == 2)),
+        reader.open_datatree(fast_zarr_path, consolidated=(zarr_format == 2)),
     )
 
 

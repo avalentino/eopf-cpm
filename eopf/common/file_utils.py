@@ -1489,7 +1489,6 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any], source: str | None = None) 
     required_client_kwargs = ["endpoint_url", "region_name"]
 
     missing = []
-
     for key in required_top_level:
         if key not in s3_cloud:
             missing.append(f"s3_cloud.{key}")

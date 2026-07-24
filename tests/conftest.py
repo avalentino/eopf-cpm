@@ -26,7 +26,7 @@ import pytest
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.common.yaml_codecs import register_yaml_codecs
-
+pytest.register_assert_rewrite("tests.ut.store.utils")
 # ----------------------------------#
 # --- pytest command line options --#
 # ----------------------------------#

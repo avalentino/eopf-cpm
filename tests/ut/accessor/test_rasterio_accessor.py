@@ -207,6 +207,7 @@ def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: 
 
 
 class DataArrayWithRio(xarray.DataArray):
+    __slots__ = ()
     """Subclass that exposes a .rio attribute."""
 
     @property

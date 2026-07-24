@@ -43,6 +43,8 @@ OpenDatasetKwargs = TypedDict(
         "chunks": dict[str, int],
         "engine": str,
         "drop_variables": list[str],
+        "zarr_format": int,
+        "consolidated": bool,
     },
 )
 # Keyword arguments for merging xarray datasets
@@ -69,6 +71,8 @@ NON_SPATIAL_GROUPS = [
 OPEN_DATASET_KWARGS: OpenDatasetKwargs = {
     "chunks": {},
     "engine": "zarr",
+    "zarr_format": 3,
+    "consolidated": False,
     "drop_variables": [
         "mean_vaa",  # L1
         "mean_vza",  # L1
@@ -124,7 +128,7 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
     """
     # Concat the tiles into a single dataset
     tiles = _open_tiles(paths)
-    ds = xr.concat(tiles, "tile")
+    ds = xr.concat(tiles, "tile", join="outer")
     slicers = {}
     for ds_tile in tiles:
         path = ds_tile["tile"].item()
@@ -233,7 +237,6 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
     paths = list(map(str, Path(input_dir).absolute().iterdir()))
     logger.debug(f"{len(paths)} products found")
     slicers = _find_slicers(paths)
-
     sample_dict = open_datatree(paths[0], **OPEN_DATASET_KWARGS).to_dict()
     output_dict: dict[str, Dataset] = {}
     for group, ds in sample_dict.items():
@@ -306,6 +309,7 @@ def _merge_group(ds: Dataset, tiles: list[Dataset], merge_kwargs: MergeKwargs) -
             **merge_kwargs,
             data_vars="minimal",
             coords="minimal",
+            join="outer",
         )
         if not isinstance(ds_combined, Dataset):
             raise MergingError("Combined data is not an Xarray dataset")
@@ -360,7 +364,7 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
     dt : DataTree
         Combined DataTree.
     """
-    dt_tile = open_datatree(path, engine="zarr")
+    dt_tile = open_datatree(path, engine="zarr", consolidated=False)
     for group, ds_tile in dt_tile.to_dict().items():
         if group in GROUPS_TO_SKIP:
             if group in dt.groups:

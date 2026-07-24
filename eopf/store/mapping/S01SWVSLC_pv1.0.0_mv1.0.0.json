@@ -157,8 +157,6 @@
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
                     "short_name": "azimuth_time",
-                    "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -538,8 +536,6 @@
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
                         "short_name": "azimuth_time",
-                        "dtype": "<M8[ns]",
-                        "units": "microseconds since 2000-01-01",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -786,8 +782,6 @@
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
                         "short_name": "azimuth_time",
-                        "dtype": "<M8[ns]",
-                        "units": "microseconds since 2000-01-01",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -856,8 +850,6 @@
                     "attributes": {
                         "long_name": "zero doppler azimuth time of antenna pattern measurement",
                         "short_name": "azimuth_time",
-                        "dtype": "<M8[ns]",
-                        "units": "microseconds since 2000-01-01",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1018,8 +1010,6 @@
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
                     "short_name": "azimuth_time",
-                    "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1038,8 +1028,6 @@
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which noise vector applies",
                     "short_name": "azimuth_time",
-                    "dtype": "<M8[ns]",
-                    "units": "microseconds since 2000-01-01",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1060,8 +1048,6 @@
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
                         "short_name": "azimuth_time",
-                        "dtype": "<M8[ns]",
-                        "units": "microseconds since 2000-01-01",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1312,8 +1298,6 @@
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which calibration vector applies",
                         "short_name": "azimuth_time",
-                        "dtype": "<M8[ns]",
-                        "units": "microseconds since 2000-01-01",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [

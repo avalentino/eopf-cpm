@@ -23,7 +23,7 @@ Yet again an other factory pattern
 # pylint: disable=import-outside-toplevel
 
 import re
-from typing import Any, Optional, Union
+from typing import Any
 
 from eopf.exceptions.warnings import FormatterAlreadyRegistered
 from eopf.formatting.abstract import EOAbstractFormatter
@@ -163,7 +163,7 @@ class EOFormatterFactory:
     def get_formatter(
         self,
         path: Any,
-    ) -> tuple[Union[str, None], Optional[EOAbstractFormatter], Any]:
+    ) -> tuple[str | None, EOAbstractFormatter | None, Any]:
         """
         Function retrieves a formatter and path without the formatter pattern
 
@@ -182,13 +182,13 @@ class EOFormatterFactory:
         # try to get a string representation of the path
         try:
             str_repr = str(path)
-        except ValueError:  # noqa
+        except ValueError:
             # path can not be searched and is passed to the reader/accessor as is
             return None, None, path
 
         # build regex expression for formatters
         registered_formaters = "|".join(self._formatters.keys())
-        regex = re.compile("^(.+:/{2,})?(%s)\\((.+)\\)" % registered_formaters)
+        regex = re.compile(f"^(.+:/{{2,}})?({registered_formaters})\\((.+)\\)")
         # check if regex matches
         m = regex.match(str_repr)
         if m:

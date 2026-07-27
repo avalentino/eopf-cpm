@@ -2,9 +2,9 @@
 
 import logging
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from re import match
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 from warnings import warn
 
 from xarray import DataTree
@@ -62,7 +62,7 @@ def init_history_entry(
     add_asgard_version_field: bool = False,
     add_python_version_field: bool = False,
     add_processing_parameters_field: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Initialise a processing history entry with the mandatory fields; see PROCESSING_HISTORY_MANDATORY_FIELDS
     At user request the PROCESSING_HISTORY_OPTIONAL_FIELDS can also be initialised
@@ -85,7 +85,7 @@ def init_history_entry(
     Dict[str, Any]
     """
 
-    entry: Dict[str, Any] = {}
+    entry: dict[str, Any] = {}
 
     entry[PROCESSING_HISTORY_PROCESSOR_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
     entry[PROCESSING_HISTORY_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
@@ -114,8 +114,8 @@ def init_history_entry(
 
 def _extend_eop_history(
     eop: DataTree,
-    new_entry: Dict[str, Any],
-    new_level: Optional[str],
+    new_entry: dict[str, Any],
+    new_level: str | None,
 ) -> None:
     """
     Add processing history entry to DataTree history in the highest processing level
@@ -135,7 +135,7 @@ def _extend_eop_history(
     None
     """
 
-    if PROCESSING_HISTORY_ATTR not in eop.attrs.keys():
+    if PROCESSING_HISTORY_ATTR not in eop.attrs:
         eop.attrs[PROCESSING_HISTORY_ATTR] = {}
 
     existing_levels = list(eop.attrs[PROCESSING_HISTORY_ATTR].keys())
@@ -174,7 +174,7 @@ def _extend_eop_history(
         )
 
 
-def _recursive_dict_check(val: Dict[str, Any]) -> Tuple[bool, str]:
+def _recursive_dict_check(val: dict[str, Any]) -> tuple[bool, str]:
     for k, v in val.items():
         if not isinstance(v, (str, list, dict)):
             message = f"Field: {k}; the value must be either a str, list or dict"
@@ -192,7 +192,7 @@ def _recursive_dict_check(val: Dict[str, Any]) -> Tuple[bool, str]:
     return True, message
 
 
-def _recursive_list_check(val: list[Any]) -> Tuple[bool, str]:
+def _recursive_list_check(val: list[Any]) -> tuple[bool, str]:
     for item in val:
         if not isinstance(item, (str, list, dict)):
             message = f"Field: {item}; the value must be either a str, list or dict"
@@ -206,7 +206,7 @@ def _recursive_list_check(val: list[Any]) -> Tuple[bool, str]:
     return True, message
 
 
-def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
+def check_history_entry(entry: dict[str, Any]) -> tuple[bool, str]:
     """
     Perform validity checks on processing history entry and returns invalidity reason
 
@@ -228,7 +228,7 @@ def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
 
         # check the existence of mandatory fields and their values
         for mandatory_field in PROCESSING_HISTORY_MANDATORY_FIELDS:
-            if mandatory_field not in entry.keys():
+            if mandatory_field not in entry:
                 message = f"Missing mandatory field: {mandatory_field}"
                 return False, message
 
@@ -248,8 +248,8 @@ def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
 
 def _extend_history(
     root_eoobj: DataTree,
-    new_entry: Dict[str, Any],
-    new_level: Optional[str] = None,
+    new_entry: dict[str, Any],
+    new_level: str | None = None,
 ) -> None:
     """
     Traverse EOObject hierarchy and call EOProduct extend history
@@ -282,8 +282,8 @@ def _extend_history(
 
 def extend_history(
     root_eoobj: DataTree,
-    new_entry: Dict[str, Any],
-    new_level: Optional[str] = None,
+    new_entry: dict[str, Any],
+    new_level: str | None = None,
 ) -> None:
     """
     Add processing history entry to EOProduct history (recursively) in the highest processing level
@@ -390,7 +390,7 @@ def add_eopf_cpm_entry_to_history(
     cpm_history_entry[PROCESSING_HISTORY_VERSION_FIELD] = __version__
     cpm_history_entry[PROCESSING_HISTORY_FACILITY_FIELD] = EOConfiguration().get("general__facility")
     cpm_history_entry[PROCESSING_HISTORY_PROCESSOR_FIELD] = EOConfiguration().get("general__title")
-    utc_now = datetime.now().replace(tzinfo=timezone.utc)
+    utc_now = datetime.now().replace(tzinfo=UTC)
     cpm_history_entry[PROCESSING_HISTORY_TIME_FIELD] = utc_now.strftime(PROCESSING_HISTORY_TIME_FORMAT)
     cpm_history_entry[PROCESSING_HISTORY_INPUTS_FIELD] = [safe_output]
     cpm_history_entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = [cpm_output]
@@ -401,9 +401,9 @@ def _get_eop_history_entry(
     eop: DataTree,
     level_id: str | int,
     entry_id: str | int,
-    level_entries: list[Dict[str, Any]],
-) -> Optional[Dict[str, Any]]:
-    entry: Dict[str, Any]
+    level_entries: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    entry: dict[str, Any]
     if isinstance(entry_id, str):
         for entry in level_entries:
             # we suppose the processors are unique, thus we retrieve only the first occurrence
@@ -416,8 +416,8 @@ def _get_eop_history_entry(
     return level_entries[entry_id]
 
 
-def _get_eop_history_level(eop: DataTree, level_id: str | int) -> list[Dict[str, Any]]:
-    level_entries: list[Dict[str, Any]]
+def _get_eop_history_level(eop: DataTree, level_id: str | int) -> list[dict[str, Any]]:
+    level_entries: list[dict[str, Any]]
     if isinstance(level_id, int):
         existing_levels = list(eop.attrs[PROCESSING_HISTORY_ATTR].keys())
         level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][existing_levels[level_id]]
@@ -429,9 +429,9 @@ def _get_eop_history_level(eop: DataTree, level_id: str | int) -> list[Dict[str,
 
 def _get_eop_history(
     eop: DataTree,
-    level_id: Optional[str | int] = None,
-    entry_id: Optional[str | int] = None,
-) -> Optional[Dict[str, List[dict[str, Any]]] | List[dict[str, Any]] | dict[str, Any]]:
+    level_id: str | int | None = None,
+    entry_id: str | int | None = None,
+) -> dict[str, list[dict[str, Any]]] | list[dict[str, Any]] | dict[str, Any] | None:
     """
     Retrieve entire processing history, level or entry from an EOProduct
 
@@ -468,7 +468,7 @@ def _get_eop_history(
     try:
         level_entries = _get_eop_history_level(eop, level_id)
     except Exception as err:
-        msg = f"Level: {str(level_id)} not present under EOProduct: {eop.name}, see error: {err}"  # noqa: E501
+        msg = f"Level: {level_id!s} not present under EOProduct: {eop.name}, see error: {err}"
 
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
@@ -481,8 +481,8 @@ def _get_eop_history(
         return _get_eop_history_entry(eop, level_id, entry_id, level_entries)
     except Exception as err:
         msg = (
-            f"No processor with id: {str(entry_id)} is present under EOProduct: "
-            f"{eop.name} processing history level: {str(level_id)}, see error: {err}"
+            f"No processor with id: {entry_id!s} is present under EOProduct: "
+            f"{eop.name} processing history level: {level_id!s}, see error: {err}"
         )
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
@@ -490,17 +490,17 @@ def _get_eop_history(
 
 
 def _filter_history_result(
-    result: Dict[str, Any],
-    eop_id: Optional[str] = None,
-) -> Dict[str, Any]:
+    result: dict[str, Any],
+    eop_id: str | None = None,
+) -> dict[str, Any]:
     # remove None results
-    none_filtered_product: Dict[str, Any] = {}
+    none_filtered_product: dict[str, Any] = {}
     for k, v in result.items():
         if v is not None:
             none_filtered_product[k] = v
 
     # remove results according to eop_id
-    product_filtered_result: Dict[str, Any] = deepcopy(none_filtered_product)
+    product_filtered_result: dict[str, Any] = deepcopy(none_filtered_product)
     if eop_id is not None:
         for k, v in result.items():
             if eop_id not in k:
@@ -511,10 +511,10 @@ def _filter_history_result(
 
 def get_history(
     root_eoobj: DataTree,
-    level_id: Optional[str | int] = None,
-    entry_id: Optional[str | int] = None,
-    eop_id: Optional[str] = None,
-) -> Optional[Dict[str, Any]]:
+    level_id: str | int | None = None,
+    entry_id: str | int | None = None,
+    eop_id: str | None = None,
+) -> dict[str, Any] | None:
     """
     Retrieve entire processing history, level or entry from an EOProduct or EOContainer
     When retrieving history for an EOContainer there will be multiple results,
@@ -576,7 +576,7 @@ def get_history(
             raise TypeError("Only product category and container category are supported")
 
         name = root_eoobj.name or root_eoobj.path or "unnamed"
-        result: Dict[str, Any] = {}
+        result: dict[str, Any] = {}
         if root_eoobj.cpm.product_kind == EOPRODUCT_CATEGORY:
             eop_res = _get_eop_history(root_eoobj, level_id, entry_id)
             result = {name: eop_res}
@@ -595,7 +595,7 @@ def get_history(
         return product_filtered_result
 
     except Exception as err:
-        msg = f"Can not retrieve processing history due to {str(err)}"  # noqa: E501
+        msg = f"Can not retrieve processing history due to {err!s}"
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
         return None

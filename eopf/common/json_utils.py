@@ -19,9 +19,10 @@ json format utilities to centralize calls
 
 """
 
+from collections.abc import Mapping
 from json import JSONDecodeError, dumps, loads
 from numbers import Number
-from typing import Any, Mapping
+from typing import Any
 
 import xarray
 

@@ -21,7 +21,7 @@ Secret manager
 """
 
 import logging
-from typing import Any, Optional, Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 from eopf.common.singleton import Singleton
 from eopf.config.config import EOConfiguration
@@ -46,8 +46,8 @@ class SecretsProvider(Protocol):
 
     def secrets(
         self,
-        secret_name: Optional[str] = None,
-    ) -> Optional[dict[str, Any]]:
+        secret_name: str | None = None,
+    ) -> dict[str, Any] | None:
         """
         Return the requested secret mapping.
 
@@ -63,7 +63,7 @@ class SecretsProvider(Protocol):
         """
         raise NotImplementedError
 
-    def resolve_secret_name(self, path: str) -> Optional[str]:
+    def resolve_secret_name(self, path: str) -> str | None:
         """
         Return the secret name bound to a path.
 
@@ -104,7 +104,9 @@ class SecretsManager(metaclass=Singleton):
             return
         self._default_secret_file_loaded = True
         try:
-            from eopf.config.secret_providers.file_secret_store import FileSecretStore  # pylint: disable=import-outside-toplevel
+            from eopf.config.secret_providers.file_secret_store import (
+                FileSecretStore,  # pylint: disable=import-outside-toplevel
+            )
 
             secret_file = EOConfiguration().get("secrets__file", None)
             if not secret_file:
@@ -126,7 +128,7 @@ class SecretsManager(metaclass=Singleton):
         if provider is not None and isinstance(provider, SecretsProvider):
             self.providers.append(provider)
 
-    def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
+    def secrets(self, secret_name: str | None = None) -> dict[str, Any]:
         """
         Retrieve secrets from the first provider able to resolve them.
 
@@ -168,7 +170,7 @@ class SecretsManager(metaclass=Singleton):
             return secrets
         raise InvalidConfigurationError(f"Error loading secret file {secret_name}")
 
-    def resolve_secret_name(self, path: str) -> Optional[str]:
+    def resolve_secret_name(self, path: str) -> str | None:
         """
         Resolve a secret name from a path.
 

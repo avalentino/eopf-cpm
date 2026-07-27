@@ -30,9 +30,9 @@ Usage:
 """
 
 import logging
+
 import xarray as xr
 from xarray import DataArray
-
 
 logger = logging.getLogger(__name__)
 

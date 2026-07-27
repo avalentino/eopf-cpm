@@ -20,13 +20,12 @@ basic formatter : float etc
 """
 
 from ast import literal_eval
-from typing import Any, List, Union
+from typing import Any
 
 import numpy
 
 from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
-
 from eopf.formatting.abstract import EOAbstractFormatter, EOAbstractListValuesFormatter, EOAbstractSingleValueFormatter
 
 
@@ -67,7 +66,7 @@ class ToLowerStr(EOAbstractListValuesFormatter):
     name = "to_str_lower"
 
     # docstr-coverage: inherited
-    def _format(self, xpath_input: List[str]) -> list[str] | str:
+    def _format(self, xpath_input: list[str]) -> list[str] | str:
         """Convert input to string
 
         Parameters
@@ -129,7 +128,7 @@ class ToInt(EOAbstractSingleValueFormatter):
     # docstr-coverage: inherited
     name = "to_int"
 
-    def _format(self, xpath_input: str) -> Union[int, float]:
+    def _format(self, xpath_input: str) -> int | float:
         """Convert input to int
 
         Parameters
@@ -240,7 +239,7 @@ class ToMicromFromNanom(EOAbstractSingleValueFormatter):
             When formatting can not be carried out
         """
         try:
-            return float(xpath_input) * float(0.001)
+            return float(xpath_input) * 0.001
         except Exception as e:
             raise FormattingError(f"{e}") from e
 
@@ -326,7 +325,7 @@ class ToNumber(EOAbstractSingleValueFormatter):
             ):
                 return tested_type(xpath_input)
             return None
-        except Exception as _:  # nosec # noqa: F841
+        except Exception as _:  # nosec
             return None
 
 

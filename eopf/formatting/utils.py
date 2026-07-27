@@ -20,13 +20,12 @@ formatting utility functions
 """
 
 import itertools
-from typing import List
 
 from shapely.affinity import translate
 from shapely.geometry import MultiPolygon, Polygon
 
 
-def poly_coords_parsing(a_string: str) -> List[List[float]]:
+def poly_coords_parsing(a_string: str) -> list[list[float]]:
     """Used to parse a string with coordinates and convert it to a list of points (latitude, longitude)
 
     Parameters
@@ -50,7 +49,7 @@ def poly_coords_parsing(a_string: str) -> List[List[float]]:
     return [[float(lon), float(lat)] for lat, lon in zip(iter_string, iter_string)]
 
 
-def detect_pole_or_antemeridian(coordinates: List[List[float]]) -> bool:
+def detect_pole_or_antemeridian(coordinates: list[list[float]]) -> bool:
     """Verify if a list of coordinates crosses a antemeridian or a pole
 
     Parameters

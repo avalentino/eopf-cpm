@@ -21,10 +21,10 @@ Processing Unit input/output validation
 
 import logging
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import (
     Any,
-    Iterable,
     cast,
 )
 

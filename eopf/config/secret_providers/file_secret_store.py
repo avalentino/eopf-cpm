@@ -22,7 +22,7 @@ Secret manager from a JSON, YAML, or TOML file
 
 import json
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import toml
 import yaml
@@ -98,7 +98,7 @@ class FileSecretStore:
             f"Unsupported secret file format '{suffix}'. Supported formats are: .json, .yaml, .yml, .toml",
         )
 
-    def secrets(self, secret_name: Optional[str] = None) -> Optional[dict[str, Any]]:
+    def secrets(self, secret_name: str | None = None) -> dict[str, Any] | None:
         """Return one named secret, all secrets, or None if the name is not present."""
         if secret_name:
             if secret_name not in self._secrets:
@@ -106,7 +106,7 @@ class FileSecretStore:
             return self._secrets[secret_name]
         return self._secrets
 
-    def resolve_secret_name(self, path: str) -> Optional[str]:
+    def resolve_secret_name(self, path: str) -> str | None:
         """Return the first secret name whose binding prefix matches ``path``."""
         if "secret_bindings" not in self._secrets:
             return None

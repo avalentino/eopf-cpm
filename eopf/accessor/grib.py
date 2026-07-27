@@ -22,16 +22,17 @@ GRIB data accessor implementation
 
 """
 
-from typing import TYPE_CHECKING, Any, MutableMapping, Optional
+from collections.abc import MutableMapping
+from typing import TYPE_CHECKING, Any
 
 import xarray as xr
 from xarray import DataArray
 
 from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.opening import OpeningMode
 from eopf.common.types import ChunkType
 from eopf.product.utils.eopath_utils import downsplit_eo_path
 
@@ -60,12 +61,12 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         # open is the file reader class.
-        self._ds: Optional[xr.Dataset] = None
+        self._ds: xr.Dataset | None = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
@@ -141,5 +142,5 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def guess_can_read(file_path: str) -> bool:
         return AnyPath(file_path).suffix in [".grib"]
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         raise NotImplementedError()

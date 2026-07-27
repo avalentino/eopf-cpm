@@ -2,10 +2,9 @@
 
 import importlib
 from abc import ABC, abstractmethod
-from typing import Any, Dict, Optional
+from typing import Any
 
 from xarray import DataTree
-
 
 from eopf.accessor import EOAccessor
 from eopf.common.file_utils import AnyPath
@@ -44,10 +43,10 @@ class EODataTreeSafeInit(ABC):
         self,
         url: AnyPath,
         name: str,
-        attrs: Dict[str, Any],
+        attrs: dict[str, Any],
         product_type: str,
         processing_version: str,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
@@ -101,7 +100,7 @@ class EODataTreeSafeFinalize(ABC):
         self,
         eop: DataTree,
         url: AnyPath,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:

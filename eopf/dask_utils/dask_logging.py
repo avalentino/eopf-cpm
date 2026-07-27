@@ -25,7 +25,6 @@ from typing import TYPE_CHECKING, Any
 import dask.config
 from distributed.config import initialize_logging
 
-
 if TYPE_CHECKING:  # pragma: no cover
     from distributed.client import Client
 

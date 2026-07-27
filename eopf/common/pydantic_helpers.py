@@ -19,7 +19,7 @@ Pydantic helpers common
 
 """
 
-from typing import Annotated, Any, Optional, Self
+from typing import Annotated, Any, Self
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -32,7 +32,7 @@ class BaseRegexSpec(BaseModel):
 
     min_occurs: Annotated[int, Field(ge=0, description="Minimum number of matches required")] = 1
     max_occurs: Annotated[
-        Optional[int],
+        int | None,
         Field(ge=1, description="Maximum number of matches allowed (None = unlimited)"),
     ] = None
 

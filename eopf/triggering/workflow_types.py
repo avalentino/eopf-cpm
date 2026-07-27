@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import Any, TypeAlias
+from typing import Any
 
 from eopf.common.types import Job
 from eopf.computing.types import MutableMappingDataType
@@ -221,6 +221,6 @@ def _round_seconds(seconds: float) -> float:
     return round(seconds, 2)
 
 
-WorkflowProducts: TypeAlias = MutableMappingDataType
-OutputWriteStatuses: TypeAlias = dict[str, list[OutputWriteStatus]]
+type WorkflowProducts = MutableMappingDataType
+type OutputWriteStatuses = dict[str, list[OutputWriteStatus]]
 WORKFLOW_CACHE_OUTPUT = "cache"

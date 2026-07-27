@@ -17,7 +17,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Mapping
+from collections.abc import Mapping
+from typing import TYPE_CHECKING
 
 from eopf import EOConfiguration
 from eopf.exceptions.errors import MissingConfigurationParameterError, TriggerInvalidWorkflow

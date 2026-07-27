@@ -18,7 +18,7 @@ Exception recovering mechanism
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Optional
+from typing import Any
 
 import click
 
@@ -76,7 +76,7 @@ class RecoverableException(ExceptionWithExitCode):
         self,
         *args: Any,
         context: Any = None,
-        policy: Optional[BaseRecoveryPolicy] = None,
+        policy: BaseRecoveryPolicy | None = None,
     ) -> None:
         """
         Constructor

@@ -21,15 +21,15 @@ abstract classes definition for EOAccessors
 
 """
 
-import logging
 import enum
+import logging
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Optional, Type, Union
+from typing import TYPE_CHECKING, Any, Self, Union
 
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.opening import OpeningMode
 from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 
@@ -71,12 +71,12 @@ class EOAccessor(ABC):
         self._mode: OpeningMode = "r"
         self._config: dict[str, Any] = {}
         self._kwargs = kwargs
-        self._chunk_sizes: Optional[ChunkType] = None
+        self._chunk_sizes: ChunkType | None = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
@@ -126,7 +126,7 @@ class EOAccessor(ABC):
         """
 
     @abstractmethod
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         """Update attrs in the store
 
         Parameters
@@ -150,14 +150,14 @@ class EOAccessor(ABC):
                 # Caused by deletion caused by exceptions in the init issues.
                 self._status = AccessorStatus.CLOSE
 
-    def __enter__(self) -> "EOAccessor":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(
         self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
     ) -> None:
         if self._status != AccessorStatus.CLOSE:
             try:
@@ -279,7 +279,7 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, chunk_sizes, **kwargs)
@@ -287,5 +287,5 @@ class EOReadOnlyAccessor(EOAccessor, ABC):
             raise NotImplementedError("Read only accessor, only ")
         return self
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         raise NotImplementedError()

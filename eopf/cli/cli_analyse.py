@@ -39,32 +39,28 @@ def _validate_mode_compatibility(
     max_node: int | None,
 ) -> None:
     """Validate that options are compatible with the selected mode."""
-    if min_chunk_size is not None:
-        if not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooSmallChunks)):
-            raise click.ClickException(
-                f"Option --min_chunk_size requires 'Full' or 'TooSmallChunks' mode to be enabled. "
-                f"Current mode: {analysis_mode}",
-            )
+    if min_chunk_size is not None and not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooSmallChunks)):
+        raise click.ClickException(
+            f"Option --min_chunk_size requires 'Full' or 'TooSmallChunks' mode to be enabled. "
+            f"Current mode: {analysis_mode}",
+        )
 
-    if max_chunk_size is not None:
-        if not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooBigChunks)):
-            raise click.ClickException(
-                f"Option --max_chunk_size requires 'Full' or 'TooBigChunks' mode to be enabled. "
-                f"Current mode: {analysis_mode}",
-            )
+    if max_chunk_size is not None and not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooBigChunks)):
+        raise click.ClickException(
+            f"Option --max_chunk_size requires 'Full' or 'TooBigChunks' mode to be enabled. "
+            f"Current mode: {analysis_mode}",
+        )
 
-    if min_array_size is not None:
-        if not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooSmallArray)):
-            raise click.ClickException(
-                f"Option --min_array_size requires 'Full' or 'TooSmallArray' mode to be enabled. "
-                f"Current mode: {analysis_mode}",
-            )
+    if min_array_size is not None and not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooSmallArray)):
+        raise click.ClickException(
+            f"Option --min_array_size requires 'Full' or 'TooSmallArray' mode to be enabled. "
+            f"Current mode: {analysis_mode}",
+        )
 
-    if max_node is not None:
-        if not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooMuchNode)):
-            raise click.ClickException(
-                f"Option --max_node requires 'Full' or 'TooMuchNode' mode to be enabled. Current mode: {analysis_mode}",
-            )
+    if max_node is not None and not (analysis_mode & (AnalysisMode.Full | AnalysisMode.TooMuchNode)):
+        raise click.ClickException(
+            f"Option --max_node requires 'Full' or 'TooMuchNode' mode to be enabled. Current mode: {analysis_mode}",
+        )
 
 
 def _log_analysis_results(

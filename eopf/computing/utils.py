@@ -21,8 +21,8 @@ Utilities for processor implementation
 """
 
 import ast
-from collections.abc import Hashable
-from typing import Any, Dict, List, Mapping, Optional, Tuple, cast
+from collections.abc import Hashable, Mapping
+from typing import Any, cast
 
 import dask.array as da
 import numpy as np
@@ -125,8 +125,8 @@ class EOImageGeneratorUnit(EOProcessingUnit):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         image_kwargs = {
@@ -157,7 +157,7 @@ class EOImageGeneratorUnit(EOProcessingUnit):
     @classmethod
     def get_mandatory_input_list(
         cls,
-        mode: Optional[str] = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> list[str]:
         return []
@@ -233,8 +233,8 @@ class EOHeavyProcessingUnit(EOProcessingUnit):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         inp = cast(DataTree, inputs["in"])
@@ -332,7 +332,7 @@ class EOHeavyProcessingUnit(EOProcessingUnit):
     @classmethod
     def get_mandatory_input_list(
         cls,
-        mode: Optional[str] = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> list[str]:
         return ["in"]
@@ -342,7 +342,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible for extracting of the region of interest to be processed"""
 
     @classmethod
-    def get_available_modes(cls) -> List[str]:
+    def get_available_modes(cls) -> list[str]:
         return ["nominal", "passthrought"]
 
     @classmethod
@@ -353,8 +353,8 @@ class EOExtractRoiUnit(EOProcessingUnit):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         """
@@ -377,7 +377,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
             containing the ROI processed
         """
         region: str = kwargs["region"]
-        ref_variable: Optional[str] = kwargs.get("ref_variable", None)
+        ref_variable: str | None = kwargs.get("ref_variable", None)
 
         # return the ROI
         ret: dict[str, DataType] = {}
@@ -394,8 +394,8 @@ class EORechunkingUnit(EOProcessingUnit):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         """
@@ -421,7 +421,7 @@ class EORechunkingUnit(EOProcessingUnit):
         Mapping[str, EOProduct|DataTree]
             rechunked inputs using the provided dimensions sizes
         """
-        chunks: Dict[Hashable, int] = kwargs["chunks"]
+        chunks: dict[Hashable, int] = kwargs["chunks"]
         for eoproduct in inputs.values():
             if not isinstance(eoproduct, DataTree):
                 raise TypeError("Only Datatree allowed on this ProcessingUnit")
@@ -431,7 +431,7 @@ class EORechunkingUnit(EOProcessingUnit):
     @staticmethod
     def rechunk_all_variables(
         node: DataTree,
-        chunks: Dict[Hashable, int],
+        chunks: dict[Hashable, int],
     ) -> None:
         """
         Rechunk all variables in all datasets of the DataTree.
@@ -459,8 +459,8 @@ class EOConstantUnit(EOProcessingUnit):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         """
@@ -495,7 +495,7 @@ class EOConstantUnit(EOProcessingUnit):
         """
         value: np.float64 = kwargs["value"]
         variable_path: str = kwargs["variable_path"]
-        shape: Tuple[int, ...] = kwargs["shape"]
+        shape: tuple[int, ...] = kwargs["shape"]
         return EOConstantUnit.add_constant_to_datatree(inputs, value, variable_path, shape)
 
     @staticmethod
@@ -503,7 +503,7 @@ class EOConstantUnit(EOProcessingUnit):
         inputs: MappingDataType,
         value: np.float64,
         variable_path: str,
-        shape: Tuple[int, ...],
+        shape: tuple[int, ...],
     ) -> MappingDataType:
         """Add a constant DataArray at the given variable path in each input tree."""
         for tree in inputs.values():
@@ -535,8 +535,8 @@ class EODummyUnit(EOProcessingUnit):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         """

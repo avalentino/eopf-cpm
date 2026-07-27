@@ -28,16 +28,14 @@ from __future__ import annotations
 import warnings
 import weakref
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from types import TracebackType
 from typing import (
     TYPE_CHECKING,
     Any,
     Literal,
-    Mapping,
-    Optional,
     Protocol,
     Self,
-    Type,
     Union,
     cast,
 )
@@ -60,12 +58,12 @@ if TYPE_CHECKING:
 ZarrFormat = Literal[2, 3]
 
 __all__ = [
-    "ZarrStoreLike",
-    "ZarrFormat",
-    "ZarrArray",
-    "ZarrGroup",
-    "Job",
     "ImmediateJob",
+    "Job",
+    "ZarrArray",
+    "ZarrFormat",
+    "ZarrGroup",
+    "ZarrStoreLike",
 ]
 ChunkType = Union[
     None,
@@ -298,7 +296,7 @@ class EOHandle(ABC):
             raise RuntimeError(f"{type(self).__name__} is closed")
 
     @staticmethod
-    def _finalize(type_name: str, self_ref: "weakref.ReferenceType[EOHandle]") -> None:
+    def _finalize(type_name: str, self_ref: weakref.ReferenceType[EOHandle]) -> None:
         """
         Best-effort cleanup if user forgot close().
 
@@ -330,8 +328,8 @@ class EOHandle(ABC):
 
     def __exit__(
         self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
     ) -> None:
         self.close()

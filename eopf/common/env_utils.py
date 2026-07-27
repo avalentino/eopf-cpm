@@ -25,8 +25,9 @@ env utils to set/get env variables etc
 import contextlib
 import os
 import re
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, ContextManager, Iterator
+from typing import Any, ContextManager
 
 
 @contextlib.contextmanager

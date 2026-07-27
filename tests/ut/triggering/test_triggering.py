@@ -101,6 +101,12 @@ from eopf.triggering.workflow_writer import ProductWriter
 
 WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
 CONTEXT_MANAGER_EVENTS: list[str] = []
+
+
+class TriggeringTestProductConvention:
+    pass
+
+
 SAMPLE_OL_1_EFR_ZIP = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
 )
@@ -1665,6 +1671,10 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
             },
         ],
         "external_modules": [{"name": "missing_module"}],
+        "product_convention": {
+            "module": "tests.ut.triggering.test_triggering",
+            "convention": "TriggeringTestProductConvention",
+        },
         "workflow": [
             {
                 "name": "unit",
@@ -1681,7 +1691,34 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
 
     assert payload == original_payload
     assert structure.io.io.input_products[0].engine == "missing-reader"
+    assert structure.product_convention.product_convention.convention == "TriggeringTestProductConvention"
     assert structure.workflow.workflow[0].module == "missing_module"
+
+
+@pytest.mark.unit
+def test_triggering_configures_product_convention_before_default_lookup(monkeypatch):
+    from eopf.product import product_convention_provider
+    from eopf.product.product_stac_convention import StacProductConvention
+
+    monkeypatch.setattr(product_convention_provider, "_product_convention", StacProductConvention)
+    monkeypatch.setattr(product_convention_provider, "_product_convention_locked", True)
+
+    def assert_convention_configured(_payload):
+        assert product_convention_provider._product_convention is TriggeringTestProductConvention
+        assert product_convention_provider._product_convention_locked is False
+        raise RuntimeError("stop after convention configuration")
+
+    monkeypatch.setattr(EORunner, "_load_eo_configuration", staticmethod(assert_convention_configured))
+
+    with pytest.raises(RuntimeError, match="stop after convention configuration"):
+        EORunner(clean=True).extract_from_payload_and_init_conf_logging(
+            {
+                "product_convention": {
+                    "module": "tests.ut.triggering.test_triggering",
+                    "convention": "TriggeringTestProductConvention",
+                },
+            },
+        )
 
 
 @pytest.mark.unit

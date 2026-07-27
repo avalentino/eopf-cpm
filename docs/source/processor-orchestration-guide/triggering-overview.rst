@@ -157,6 +157,7 @@ Most users start with one of these situations:
 
 You usually do not need these features at first:
 
+- ``product_convention`` for custom product metadata semantics
 - ``external_modules`` for dynamic imports
 - advanced Dask context tuning beyond the cluster or client setup
   required by your processor

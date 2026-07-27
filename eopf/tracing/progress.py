@@ -20,15 +20,15 @@ progress bar implementation including dask one
 """
 
 import logging
+from collections.abc import Callable
 from datetime import datetime
-from typing import Any, Callable, Optional
+from typing import Any, Self
 
 from dask.diagnostics import ProgressBar
 from dask.distributed import progress
 
 from eopf.exceptions import ProgressConfigurationError
 from eopf.exceptions.errors import TriggeringInternalError
-
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +88,7 @@ class EOProgress:
         self._start_time = datetime.now()
         self._end_time = datetime.now()
 
-    def __enter__(self) -> "EOProgress":
+    def __enter__(self) -> Self:
         """Function that ensure the setup of the EOProgress upon entering the with clause"""
 
         if not self._cfg_set:
@@ -102,7 +102,7 @@ class EOProgress:
         self._step_start_time = self._start_time
         return self
 
-    def __exit__(self, *_: Any) -> None:
+    def __exit__(self, *_: object) -> None:
         """Function that ensures the reset of the EOProgress exiting the with clause"""
 
         self._end_time = datetime.now()
@@ -113,11 +113,11 @@ class EOProgress:
         self._max_progress = 1
         self._cfg_set = False
 
-    def __new__(cls) -> "EOProgress":
+    def __new__(cls) -> Self:
         """Ensures there is only one object of EOProgress (singletone)"""
 
         if not hasattr(cls, "instance"):
-            cls.instance = super(EOProgress, cls).__new__(cls)
+            cls.instance = super().__new__(cls)
         return cls.instance
 
     def cfg(
@@ -148,7 +148,7 @@ class EOProgress:
         self._cfg_set = True
         return self
 
-    def step(self, msg: Optional[str] = None, step_progress: int = 1) -> None:
+    def step(self, msg: str | None = None, step_progress: int = 1) -> None:
         """Function to mark the completion of one step
 
         Parameters

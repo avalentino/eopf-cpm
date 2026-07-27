@@ -20,7 +20,7 @@ xml utils to access data in xml to centralize all the xml calls
 """
 
 from io import TextIOWrapper
-from typing import Any, Dict, List, Optional, TextIO, Union, overload
+from typing import Any, TextIO, Union, overload
 
 import xarray as xr
 from lxml import etree
@@ -56,7 +56,7 @@ def parse_xml(path: str) -> Any:
     return etree.parse(path)
 
 
-def get_namespaces(dom: Any) -> Dict[str, str]:
+def get_namespaces(dom: Any) -> dict[str, str]:
     """
     Get the namespaces listed in th dom etree
     Parameters
@@ -148,7 +148,7 @@ def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> 
     return ret
 
 
-def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
+def get_text(xml_data: Any) -> list[str] | str | None:
     """
     Get the text of the xml node
     None if this is not a text node
@@ -175,7 +175,7 @@ def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
     return None
 
 
-def flatten_str_list(xpath_result: list[etree._Element]) -> Optional[str]:
+def flatten_str_list(xpath_result: list[etree._Element]) -> str | None:
     """
     Use to flatten all elements into a single str using , join
 

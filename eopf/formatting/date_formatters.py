@@ -27,7 +27,6 @@ from pandas import Timedelta, to_datetime
 from pytz import UTC
 
 from eopf.exceptions import FormattingError
-
 from eopf.formatting.abstract import EOAbstractSingleValueFormatter
 
 

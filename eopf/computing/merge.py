@@ -303,7 +303,7 @@ def _merge_group(ds: Dataset, tiles: list[Dataset], merge_kwargs: MergeKwargs) -
     datasets = [xr.merge([tile.drop_dims(spatial_coords, errors="ignore") for tile in tiles], **merge_kwargs)]
     # Merge spatial variables, grouped by resolution
     for suffix in {coord[1:] for coord in spatial_coords}:
-        dims_to_drop = [coord for coord in spatial_coords if not coord[1:] == suffix]
+        dims_to_drop = [coord for coord in spatial_coords if coord[1:] != suffix]
         ds_combined = xr.combine_by_coords(
             [tile.drop_dims(dims_to_drop, errors="ignore") for tile in tiles],
             **merge_kwargs,

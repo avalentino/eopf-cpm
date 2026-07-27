@@ -16,8 +16,9 @@
 
 import asyncio
 import importlib
+from collections.abc import Callable, Coroutine
 from functools import wraps
-from typing import Any, Callable, Coroutine, TypeVar
+from typing import Any, TypeVar
 
 import click
 
@@ -67,7 +68,7 @@ class EOPFCLI(click.Group):
 )
 def eopf_cli() -> None:  # pragma: no cover
     """Root command group for CPM command-line tools."""
-    return None
+    return
 
 
 def setup_cli_basic_logging() -> None:
@@ -78,7 +79,7 @@ def setup_cli_basic_logging() -> None:
 T = TypeVar("T")
 
 
-def async_cmd(func: Callable[..., Coroutine[Any, Any, T]]) -> Callable[..., T]:
+def async_cmd[T](func: Callable[..., Coroutine[Any, Any, T]]) -> Callable[..., T]:
     """Wrap an async Click command so it runs in an event loop."""
 
     @wraps(func)

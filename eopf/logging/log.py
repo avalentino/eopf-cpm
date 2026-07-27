@@ -25,11 +25,12 @@ from __future__ import annotations
 import copy
 import logging
 import re
+from collections.abc import Iterator, Sequence
 from json import load
 from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, LogRecord
 from logging.config import dictConfig
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import Any
 
 import yaml
 from yaml import SafeLoader

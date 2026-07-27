@@ -2,7 +2,8 @@
 
 import copy
 import logging
-from typing import Any, Hashable, Optional
+from collections.abc import Hashable
+from typing import Any
 
 from xarray import DataTree
 
@@ -80,7 +81,7 @@ class L0GenericSafeFinalize(EODataTreeSafeFinalize):
         self,
         eop: DataTree,
         url: AnyPath,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:

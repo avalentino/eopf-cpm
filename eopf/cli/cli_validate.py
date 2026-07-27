@@ -19,6 +19,7 @@ CLI command to validate products
 """
 
 import logging
+
 import click
 from xarray import DataTree
 

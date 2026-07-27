@@ -73,7 +73,7 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
         for k, v in struct.items():
             if k == "@count":
                 continue
-            elif k[-5:] == "_list":
+            if k[-5:] == "_list":
                 try:
                     fixed[k] = fix_lists(struct[k][k[:-5]])
                 except Exception:
@@ -258,7 +258,16 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
     for sw in swaths:
         noise_azimuth_swath = noise_azimuth.sel(swath=sw)
         if noise_azimuth_swath.swath.size > 1:
-            azimuth_sub_sizes.append(sum([noise_azimuth_swath.line.isel(swath=isw).where(noise_azimuth_swath.line.isel(swath=isw) >= 0, drop=True).size for isw in range(noise_azimuth_swath.swath.size)]))
+            azimuth_sub_sizes.append(
+                sum(
+                    [
+                        noise_azimuth_swath.line.isel(swath=isw)
+                        .where(noise_azimuth_swath.line.isel(swath=isw) >= 0, drop=True)
+                        .size
+                        for isw in range(noise_azimuth_swath.swath.size)
+                    ]
+                )
+            )
         else:
             azimuth_sub_sizes.append(noise_azimuth_swath.line.where(noise_azimuth_swath.line >= 0, drop=True).size)
     max_length_azimuth = max(azimuth_sub_sizes)
@@ -275,7 +284,7 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
             sel_drop = sel.where(sel.line >= 0, drop=True)
             lines.extend(sel_drop.line.values)
             lut = sel_drop["noise_azimuth_lut"].values
-            noise_azimuth_lut[lut_index: lut_index + lut.size, n] = lut
+            noise_azimuth_lut[lut_index : lut_index + lut.size, n] = lut
             lut_index += lut.size
 
         if n < len(swaths) - 1:
@@ -283,39 +292,38 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
         azimuth_time = np.full(max_length_azimuth, np.nan)
         first_azimuth_line = np.full(max_length_subswath, np.nan)
         fl = noise_azimuth_swath["first_azimuth_line"].values
-        first_azimuth_line[:fl.size] = fl
+        first_azimuth_line[: fl.size] = fl
         last_azimuth_line = np.full(max_length_subswath, np.nan)
         ll = noise_azimuth_swath["last_azimuth_line"].values
-        last_azimuth_line[:ll.size] = ll
+        last_azimuth_line[: ll.size] = ll
         first_range_sample = np.full(max_length_subswath, np.nan)
         fs = noise_azimuth_swath["first_range_sample"].values
-        first_range_sample[:fs.size] = fs
+        first_range_sample[: fs.size] = fs
         last_range_sample = np.full(max_length_subswath, np.nan)
         ls = noise_azimuth_swath["last_range_sample"].values
-        last_range_sample[:ls.size] = ls
-        azimuth_time[:len(lines)] = product.measurements[var].azimuth_time.isel(azimuth_time=lines)
-        azimuth_time[len(lines):] = [azimuth_time[len(lines)-1]] * (max_length_azimuth - len(lines))
-        noise_lut = {"noise_azimuth_lut": (["azimuth_time", "swath"], noise_azimuth_lut, noise_azimuth["noise_azimuth_lut"].attrs)}
+        last_range_sample[: ls.size] = ls
+        azimuth_time[: len(lines)] = product.measurements[var].azimuth_time.isel(azimuth_time=lines)
+        azimuth_time[len(lines) :] = [azimuth_time[len(lines) - 1]] * (max_length_azimuth - len(lines))
+        noise_lut = {
+            "noise_azimuth_lut": (
+                ["azimuth_time", "swath"],
+                noise_azimuth_lut,
+                noise_azimuth["noise_azimuth_lut"].attrs,
+            )
+        }
         dims = ["swath"]
         data_vars = {
             "first_azimuth_line": (dims, first_azimuth_line, noise_azimuth["first_azimuth_line"].attrs),
             "last_azimuth_line": (dims, last_azimuth_line, noise_azimuth["last_azimuth_line"].attrs),
             "first_range_sample": (dims, first_range_sample, noise_azimuth["first_range_sample"].attrs),
-            "last_range_sample": (dims, last_range_sample, noise_azimuth["last_range_sample"].attrs)
+            "last_range_sample": (dims, last_range_sample, noise_azimuth["last_range_sample"].attrs),
         }
     noise_da = xr.Dataset(
         data_vars=noise_lut,
-        coords={
-            "azimuth_time": ("azimuth_time", azimuth_time.astype('datetime64[ns]')),
-            "swath": ("swath", swaths)
-        },
-        attrs=noise_azimuth.attrs
+        coords={"azimuth_time": ("azimuth_time", azimuth_time.astype("datetime64[ns]")), "swath": ("swath", swaths)},
+        attrs=noise_azimuth.attrs,
     )
-    vars = xr.Dataset(
-        data_vars=data_vars,
-        coords={"swath": ("swath", swaths)},
-        attrs=noise_azimuth.attrs
-    )
+    vars = xr.Dataset(data_vars=data_vars, coords={"swath": ("swath", swaths)}, attrs=noise_azimuth.attrs)
     product.quality["noise_azimuth"] = xr.merge([noise_da, vars])
 
 
@@ -652,7 +660,10 @@ def finalise_container(
             product_burst_data["quality"],
         )
         attrs = product_attrs[product_burst_name]
-        product_burst_stac_properties = eop.attrs["stac_discovery"]["properties"] | product_attrs[product_burst_name]["stac_discovery"]["properties"]
+        product_burst_stac_properties = (
+            eop.attrs["stac_discovery"]["properties"]
+            | product_attrs[product_burst_name]["stac_discovery"]["properties"]
+        )
         attrs["stac_discovery"]["properties"] = product_burst_stac_properties
         subproduct.attrs = attrs
         subproduct.attrs["other_metadata"] = other_metadata[product_burst_name]
@@ -742,12 +753,19 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
             # quality/noise_range
             if "noise_range" in quality:
                 product.quality["noise_range"] = DataTree(name="noise_range")
-                sanitize_quality_range_coord(quality.noise_range["noise_range_lut"], product.quality.noise_range, self.range_dim_name, additional_info)
+                sanitize_quality_range_coord(
+                    quality.noise_range["noise_range_lut"],
+                    product.quality.noise_range,
+                    self.range_dim_name,
+                    additional_info,
+                )
             # quality/calibration
             if "calibration" in quality:
                 product.quality["calibration"] = DataTree(name="calibration")
                 for var in quality.calibration:
-                    sanitize_quality_range_coord(quality.calibration[var], product.quality.calibration, self.range_dim_name, additional_info)
+                    sanitize_quality_range_coord(
+                        quality.calibration[var], product.quality.calibration, self.range_dim_name, additional_info
+                    )
 
             assign_degree_coord_to_doppler_centroid_vars(product)
             assign_axis_coord_to_orbit_vars(product)
@@ -900,7 +918,9 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         pols = container.attrs["stac_discovery"]["properties"]["sar:polarizations"]
         for product_name, product in container.children.items():
             # split into bursts
-            azimuth_time_interval = product.attrs["other_metadata"][pols[0]]["image_annotation"]["image_information"]["azimuth_time_interval"]
+            azimuth_time_interval = product.attrs["other_metadata"][pols[0]]["image_annotation"]["image_information"][
+                "azimuth_time_interval"
+            ]
             burst_info = product.attrs["other_metadata"][pols[0]].get("burst_timing")
             burst_list = burst_info["burst_list"]
             for burst_idx, b in enumerate(burst_list):
@@ -910,7 +930,10 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 lines_per_burst = burst_info["lines_per_burst"]
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
-                product_burst_stac_properties = container.attrs["stac_discovery"]["properties"] | product_burst_attrs["stac_discovery"]["properties"]
+                product_burst_stac_properties = (
+                    container.attrs["stac_discovery"]["properties"]
+                    | product_burst_attrs["stac_discovery"]["properties"]
+                )
                 product_burst_attrs["stac_discovery"]["properties"] = product_burst_stac_properties
                 product_burst_attrs["stac_discovery"]["properties"]["sar:relative_burst"] = burst_id
 

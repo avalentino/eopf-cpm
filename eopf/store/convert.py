@@ -26,7 +26,7 @@ import socket
 import time
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Optional, Tuple, Union
+from typing import Any
 from urllib.parse import urlparse
 
 from xarray import DataTree
@@ -68,12 +68,12 @@ class NamingStrategy(StrEnum):
 def convert(
     source_path: str,
     target_path: str,
-    source_store_kwargs: Optional[dict[str, Any]] = None,
-    target_store_kwargs: Optional[dict[str, Any]] = None,
+    source_store_kwargs: dict[str, Any] | None = None,
+    target_store_kwargs: dict[str, Any] | None = None,
     naming_strategy: NamingStrategy = NamingStrategy.GIVEN,
     stage_source: bool = False,
     stage_target: bool = False,
-) -> Tuple[DataTree, str]:
+) -> tuple[DataTree, str]:
     """
     Converts a product from one format to another
 
@@ -138,7 +138,8 @@ def convert(
             if naming_strategy in (NamingStrategy.PRODUCT_ID, NamingStrategy.PRODUCT_NAME):
                 if "engine" not in target_store_kwargs:
                     raise ValueError(
-                        "engine must be specified in target store kwargs for PRODUCT_ID or PRODUCT_NAME naming_strategy",
+                        "engine must be specified in target store kwargs for PRODUCT_ID or PRODUCT_NAME "
+                        "naming_strategy",
                     )
                 writer = get_writer_by_name(target_store_kwargs["engine"])
                 if naming_strategy == NamingStrategy.PRODUCT_ID:
@@ -179,12 +180,12 @@ def _validate_converted(eop: DataTree, logger: logging.Logger) -> None:
         logger.warning(f"** {anom.description}")
 
 
-def _setup_dask() -> Union[Any]:
+def _setup_dask() -> Any:
     LOGGER = logging.getLogger("eopf.store.convert")
     eopf_config = EOConfiguration()
     # Check if a Dask client is already available. If so, reuse it instead of
     # creating another one from EOConfiguration.
-    dask_context_manager: Union[Any] = contextlib.nullcontext()
+    dask_context_manager: Any = contextlib.nullcontext()
     if eopf_config.store__convert__use_dask_config:
         LOGGER.debug("Dask EOConfiguration convert context enabled")
         try:

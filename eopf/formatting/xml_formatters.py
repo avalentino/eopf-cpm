@@ -22,13 +22,12 @@ WML data formatters
 import datetime
 import logging
 from re import match
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import lxml.etree
 import numpy
 
 from eopf.common import date_utils, xml_utils
-from eopf.common.xml_utils import xml_tag_text
 from eopf.common.constants import (
     PROCESSING_HISTORY_ADFS_FIELD,
     PROCESSING_HISTORY_FACILITY_FIELD,
@@ -42,6 +41,7 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     PROCESSING_HISTORY_VERSION_FIELD,
 )
+from eopf.common.xml_utils import xml_tag_text
 from eopf.exceptions import FormattingError
 from eopf.formatting.abstract import (
     EOAbstractGenericXMLFormatter,
@@ -50,7 +50,6 @@ from eopf.formatting.abstract import (
     EOAbstractXMLFormatter,
 )
 from eopf.product import history_utils
-
 
 logger = logging.getLogger(__name__)
 
@@ -61,7 +60,7 @@ class ToDatetime(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_datetime"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Optional[str]:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> str | None:
         """
         The datetime retrived from the product from XML search, the datetime STAC attribute
         should contain the middle time between the start_datetime and the end_datetime.
@@ -97,7 +96,7 @@ class ToBands(EOAbstractXMLFormatter):
 
     name = "to_bands"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> list[str]:
         bands_set = set()
         for element in xpath_input:
             band_id = str(element.attrib["bandId"])
@@ -129,7 +128,7 @@ class ToPosList(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_pos_list"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Optional[str]:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> str | None:
         """
         Use to filter the posList element to provide a specific formatting for them
 
@@ -192,7 +191,7 @@ class ToDetectors(EOAbstractXMLFormatter):
 
     name = "to_detectors"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> list[str]:
         detectors_set = set()
         for element in xpath_input:
             detector_id = str(element.attrib["detectorId"])
@@ -211,7 +210,7 @@ class ToMean(EOAbstractListValuesFormatter):
 
     name = "to_mean"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         return numpy.mean([float(element) for element in xpath_input])
 
 
@@ -222,7 +221,7 @@ class ToList(EOAbstractListValuesFormatter):
 
     name = "to_list"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         return [float(element) for element in xpath_input]
 
 
@@ -233,7 +232,7 @@ class ToListStr(EOAbstractListValuesFormatter):
 
     name = "to_list_str"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         return xpath_input
 
 
@@ -244,7 +243,7 @@ class ToListFloat(EOAbstractListValuesFormatter):
 
     name = "to_list_float"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         return [float(element) for element in xpath_input]
 
 
@@ -255,7 +254,7 @@ class ToListInt(EOAbstractListValuesFormatter):
 
     name = "to_list_int"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         return [int(element) for element in xpath_input]
 
 
@@ -263,7 +262,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
     """Extract processing history from legacy S01 and S03 products (generic functionality)"""
 
     _product_level = True
-    _processing_history: Dict[str, List[Dict[str, str]]] = {}
+    _processing_history: dict[str, list[dict[str, str]]] = {}
     name = "TBD"
     _safe_namespace = "TBD"
     _auxiliary_data_marker = "TBD"
@@ -282,12 +281,12 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         # go one level up in the xml hierarchy untill we reach the root node
         while node.getparent() is not None:
             node = node.getparent()  # type: ignore
-        if "version" in node.keys():
+        if "version" in node:
             version = str(node.attrib["version"])
             level_pattern = r".*[Ll]evel-(\d).*"
             m = match(level_pattern, version)
             if m is not None:
-                product_output_level = f"Level-{str(m[1])} Product"
+                product_output_level = f"Level-{m[1]!s} Product"
 
         return product_output_level
 
@@ -302,18 +301,18 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             # extract data only from processing nodes
 
             cur_node_data, level = self._retrieve_node_data(node, output_level=output_level)
-            if level in self._processing_history.keys():
+            if level in self._processing_history:
                 self._processing_history[level].append(cur_node_data)
             else:
                 self._processing_history[level] = [cur_node_data]
 
         for child_node in node.getchildren():
             # parse children
-            if "name" in child_node.keys() and self._auxiliary_data_marker not in child_node.attrib["name"]:
+            if "name" in child_node and self._auxiliary_data_marker not in child_node.attrib["name"]:
                 # the adf processing history is not of interest
                 self._parse_xml_history(child_node, output_level)
 
-    def _format(self, packed_data: Tuple[lxml.etree._Element, Dict[str, str]]) -> Any:  # type: ignore
+    def _format(self, packed_data: tuple[lxml.etree._Element, dict[str, str]]) -> Any:  # type: ignore
         """
 
         Parameters
@@ -327,13 +326,13 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             Returns the input
         """
         xml_node, self._namespaces = packed_data
-        self._processing_history: Dict[str, Any] = {}
+        self._processing_history: dict[str, Any] = {}
 
         self._parse_xml_history(xml_node)
         # sort the entries for each level according to the time of processing (ascending)
         return self._processing_history
 
-    def _retrieve_facility(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> None:
+    def _retrieve_facility(self, node: lxml.etree._Element, node_data: dict[str, Any]) -> None:
         facility = self._get_attr(node, f"{self._safe_namespace}:facility/@name")
         organisation = self._get_attr(node, f"{self._safe_namespace}:facility/@organisation")
         if facility is not None and organisation is not None:
@@ -343,20 +342,20 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         elif organisation is not None:
             node_data[PROCESSING_HISTORY_FACILITY_FIELD] = f"{organisation}"
 
-    def _retrieve_adfs_and_inputs(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> None:
+    def _retrieve_adfs_and_inputs(self, node: lxml.etree._Element, node_data: dict[str, Any]) -> None:
         for child_node in node.getchildren():
-            if "role" in child_node.keys():
+            if "role" in child_node:
                 if self._auxiliary_data_marker in child_node.attrib["name"]:
                     # all adf should have an AX marker in the name
-                    if PROCESSING_HISTORY_ADFS_FIELD not in node_data.keys():
+                    if PROCESSING_HISTORY_ADFS_FIELD not in node_data:
                         # adfs field is not mandatory
                         node_data[PROCESSING_HISTORY_ADFS_FIELD] = []
                     node_data[PROCESSING_HISTORY_ADFS_FIELD].append(child_node.attrib["name"])
                 else:
                     node_data[PROCESSING_HISTORY_INPUTS_FIELD].append(child_node.attrib["name"])
 
-    def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
-        node_data: Dict[str, Any] = history_utils.init_history_entry()
+    def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> tuple[dict[str, Any], str]:
+        node_data: dict[str, Any] = history_utils.init_history_entry()
         try:
             # processor
             processor = self._get_attr(
@@ -378,7 +377,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             self._retrieve_facility(node, node_data)
 
             # time
-            if "stop" in node.keys():
+            if "stop" in node:
                 time = str(node.attrib["stop"])
                 # make sure the time has the UTC marker
                 if not time.endswith("Z"):
@@ -398,7 +397,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
             # extract outputs
             parent_node = node.getparent()
-            if parent_node is not None and "name" in parent_node.keys():
+            if parent_node is not None and "name" in parent_node:
                 node_data[PROCESSING_HISTORY_OUTPUTS_FIELD] = [parent_node.attrib["name"]]
 
             output_level = self._determine_output_level(node, node_data)
@@ -408,7 +407,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
         return node_data, output_level
 
-    def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
+    def _determine_output_level(self, node: lxml.etree._Element, node_data: dict[str, Any]) -> str:
         raise NotImplementedError()
 
 
@@ -419,33 +418,33 @@ class ToProcessingHistoryS01(ToProcessingHistory):
     _safe_namespace = "safe"
     _auxiliary_data_marker = "AUX"
 
-    def _determine_output_level_based_on_outputs(self, node_data: Dict[str, Any]) -> Optional[str]:
+    def _determine_output_level_based_on_outputs(self, node_data: dict[str, Any]) -> str | None:
         s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
         level_pattern = r".*[Ll]evel.?(\d).*"
         if len(node_data[PROCESSING_HISTORY_OUTPUTS_FIELD]) > 0:
             m = match(s1_product_name_pattern, node_data[PROCESSING_HISTORY_OUTPUTS_FIELD][0])
             if m is not None:
-                return f"Level-{str(m[1])} Product"
+                return f"Level-{m[1]!s} Product"
             m = match(level_pattern, node_data[PROCESSING_HISTORY_OUTPUTS_FIELD][0])
             if m is not None:
-                return f"Level-{str(m[1])} Product"
+                return f"Level-{m[1]!s} Product"
 
         return None
 
-    def _determine_output_level_based_on_inputs(self, node_data: Dict[str, Any]) -> Optional[str]:
+    def _determine_output_level_based_on_inputs(self, node_data: dict[str, Any]) -> str | None:
         s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
         level_pattern = r".*[Ll]evel.?(\d).*"
         if len(node_data[PROCESSING_HISTORY_INPUTS_FIELD]) > 0:
             m = match(s1_product_name_pattern, node_data[PROCESSING_HISTORY_INPUTS_FIELD][0])
             if m is not None:
-                return f"Level-{str(m[1])} Product"
+                return f"Level-{m[1]!s} Product"
             m = match(level_pattern, node_data[PROCESSING_HISTORY_INPUTS_FIELD][0])
             if m is not None:
-                return f"Level-{str(m[1])} Product"
+                return f"Level-{m[1]!s} Product"
 
         return None
 
-    def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
+    def _determine_output_level(self, node: lxml.etree._Element, node_data: dict[str, Any]) -> str:
         # the product level is the first entry in the xml history
         # this entry does not have outputs or much information from where we can deduce the output level
         # hence we retrieve this level from the root node of the manifest
@@ -454,7 +453,7 @@ class ToProcessingHistoryS01(ToProcessingHistory):
             return self._get_product_output_level(node)
 
         parent_node = node.getparent()
-        if parent_node is not None and "role" in parent_node.keys():
+        if parent_node is not None and "role" in parent_node:
             role = str(parent_node.attrib["role"])
             m = match(PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN, role)
             if m is not None:
@@ -489,7 +488,7 @@ class ToProcessingHistoryS03(ToProcessingHistory):
     _safe_namespace = "sentinel-safe"
     _auxiliary_data_marker = "AX"
 
-    def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
+    def _determine_output_level(self, node: lxml.etree._Element, node_data: dict[str, Any]) -> str:
         # the product level is the first entry in the xml history
         # this entry does not have outputs or much information from where we can deduce the output level
         # hence we retrieve this level from the root node of the manifest
@@ -497,15 +496,15 @@ class ToProcessingHistoryS03(ToProcessingHistory):
             self._product_level = False
             return self._get_product_output_level(node)
 
-        if "outputLevel" in node.keys():
+        if "outputLevel" in node:
             output_level = node.attrib["outputLevel"]
-            return f"Level-{str(output_level)} Product"
+            return f"Level-{output_level!s} Product"
 
         s3_product_name_pattern = r".*S3[A-D]_[A-Z]{2}_(\d).*"
         if len(node_data[PROCESSING_HISTORY_OUTPUTS_FIELD]) > 0:
             m = match(s3_product_name_pattern, node_data[PROCESSING_HISTORY_OUTPUTS_FIELD][0])
             if m is not None:
-                return f"Level-{str(m[1])} Product"
+                return f"Level-{m[1]!s} Product"
 
         return PROCESSING_HISTORY_UNKNOWN_MARKER
 
@@ -526,7 +525,7 @@ class ToProcessingSoftware(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_processing_software"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> dict[str, str]:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> dict[str, str]:
         """retrieve the name and version of the xml node xpath_input"""
         try:
             dict_attrib = xpath_input[0].attrib
@@ -542,7 +541,7 @@ class ToSciDOI(EOAbstractListValuesFormatter):
     # docstr-coverage: inherited
     name = "to_sci_doi"
 
-    def _format(self, xpath_input: List[str]) -> str:
+    def _format(self, xpath_input: list[str]) -> str:
         # retrieve the right part of the DOI url
         try:
             if xpath_input and len(xpath_input) == 1:
@@ -598,7 +597,7 @@ class ToSatOrbitState(EOAbstractListValuesFormatter):
     # docstr-coverage: inherited
     name = "to_sat_orbit_state"
 
-    def _format(self, xpath_input: List[str]) -> str:
+    def _format(self, xpath_input: list[str]) -> str:
         """There are cases when that xml data is with uppercase or
         it has several xml data attributes about ascending, descending, etc"""
         # the data might come in uppercase | has usage for S1 products
@@ -637,7 +636,7 @@ class ToSarPolarizations(EOAbstractListValuesFormatter):
     # docstr-coverage: inherited
     name = "to_sar_polarizations"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         """The input parameter from this function should be a list with all polarizations"""
         if isinstance(xpath_input, list):
             return xpath_input
@@ -650,7 +649,7 @@ class TomissingElements(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_missing_elements"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> list[dict[str, str]]:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> list[dict[str, str]]:
         if not isinstance(xpath_input, list):
             raise FormattingError(
                 "The xml path for other_metadata/data_information/missing_elements is wrong or it doesn't exist!",
@@ -683,7 +682,7 @@ class ToS02Adfs(EOAbstractGenericXMLFormatter):
     # docstr-coverage: inherited
     name = "to_s02_adfs"
 
-    def _format(self, xpath_input: Tuple[lxml.etree._Element, str]) -> Any:
+    def _format(self, xpath_input: tuple[lxml.etree._Element, str]) -> Any:
         """The input parameter from this function should be a list with all polarizations"""
         from ast import literal_eval
 
@@ -692,7 +691,7 @@ class ToS02Adfs(EOAbstractGenericXMLFormatter):
         aux_data_info_node: lxml.etree._Element = xpath_input[0]
         # sub elements of AUXILIARY_DATA_INFO serialised as str of list
         sub_paths_as_str: str = xpath_input[1]
-        sub_paths: List[str] = literal_eval(sub_paths_as_str)
+        sub_paths: list[str] = literal_eval(sub_paths_as_str)
         for sub_path in sub_paths:
             sub_elements = aux_data_info_node.xpath(sub_path)
             if isinstance(sub_elements, list):
@@ -711,9 +710,8 @@ class ToBandSets(EOAbstractGenericXMLFormatter):
     name = "to_band_sets"
 
     def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
-        if xpath_input:
-            if xml_tag_text(xpath_input[0].tag).endswith("bandSetConfiguration"):
-                xpath_input = [elem for elem in xpath_input[0]]
+        if xpath_input and xml_tag_text(xpath_input[0].tag).endswith("bandSetConfiguration"):
+            xpath_input = [elem for elem in xpath_input[0]]
         band_sets = []
 
         if not isinstance(xpath_input, list):

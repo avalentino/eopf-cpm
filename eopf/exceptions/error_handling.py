@@ -23,10 +23,8 @@ Mostly used in triggering
 
 import logging
 from abc import ABC, abstractmethod
-from typing import Optional, Type
 
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
-
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +36,7 @@ class ErrorPolicy(ABC):
 
     def __init__(self) -> None:
         self._errors: list[Exception] = []
-        self._raised_error: Optional[Exception] = None
+        self._raised_error: Exception | None = None
 
     @abstractmethod
     def handle(self, exc: Exception) -> None:
@@ -56,10 +54,10 @@ class ErrorPolicy(ABC):
         has_critical: bool = False
         for f in self.errors:
             if isinstance(f, ExceptionWithExitCode):
-                exit_code = f.exit_code if f.exit_code > exit_code else exit_code
+                exit_code = max(exit_code, f.exit_code)
             if isinstance(f, CriticalException):
                 has_critical = True
-            message += f"{str(f)};"
+            message += f"{f!s};"
         if has_critical:
             raise CriticalException(message, exit_code=exit_code)
         raise ExceptionWithExitCode(message, exit_code=exit_code)
@@ -124,7 +122,7 @@ class FailOnCriticalPolicy(ErrorPolicy):
             raise exc
 
 
-ERROR_POLICY_MAPPING: dict[str, Type[FailFastPolicy] | Type[FailOnCriticalPolicy] | Type[BestEffortPolicy]] = {
+ERROR_POLICY_MAPPING: dict[str, type[FailFastPolicy] | type[FailOnCriticalPolicy] | type[BestEffortPolicy]] = {
     "FAIL_FAST": FailFastPolicy,
     "FAIL_ON_CRITICAL": FailOnCriticalPolicy,
     "BEST_EFFORT": BestEffortPolicy,

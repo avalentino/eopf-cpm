@@ -28,7 +28,7 @@ import uuid
 import warnings
 import weakref
 from tempfile import TemporaryDirectory
-from typing import Any, Optional
+from typing import Any
 
 from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath, format_s3_cloud_config
@@ -61,7 +61,7 @@ EOConfiguration().register_requested_parameter(
 class S3TemporaryDirectory:
     """Mimics tempfile.TemporaryDirectory but for S3 using fsspec, with automatic cleanup."""
 
-    def __init__(self, directory: AnyPath, prefix: Optional[str] = None) -> None:
+    def __init__(self, directory: AnyPath, prefix: str | None = None) -> None:
         """
         constructor
         Parameters
@@ -191,7 +191,7 @@ class EOTemporaryFolder(metaclass=Singleton):
         logger.debug(f"Temporary folder is {self._user_anypath}")
         self._dont_clean = dont_clean
         if not self._dont_clean and not isinstance(self._tmp_dir, AnyPath):
-            self._finalizer: Optional[Any] = weakref.finalize(
+            self._finalizer: Any | None = weakref.finalize(
                 self,
                 self._cleanup,
                 self._tmp_dir,
@@ -201,7 +201,7 @@ class EOTemporaryFolder(metaclass=Singleton):
             self._finalizer = None
 
     @staticmethod
-    def _resolve_s3_secret_name() -> Optional[str]:
+    def _resolve_s3_secret_name() -> str | None:
         """Return the configured S3 secret name for the temporary folder, if any."""
         if EOConfiguration().has_value("temporary__folder_s3_secret"):
             return EOConfiguration().temporary__folder_s3_secret
@@ -230,7 +230,7 @@ class EOTemporaryFolder(metaclass=Singleton):
         *,
         prefix: str,
         dont_clean: bool,
-    ) -> tuple[TemporaryDirectory[str] | S3TemporaryDirectory | AnyPath, Optional[AnyPath]]:
+    ) -> tuple[TemporaryDirectory[str] | S3TemporaryDirectory | AnyPath, AnyPath | None]:
         """Create the backing temp directory and its user-facing AnyPath."""
         if self._base_anypath.islocal():
             return self._create_local_temp_target(prefix=prefix, dont_clean=dont_clean)
@@ -300,7 +300,7 @@ class EOLocalTemporaryFolder(metaclass=Singleton):
                 dir=self._base_anypath.fs_path,
                 prefix=prefix,
             )
-            self._user_anypath: Optional[AnyPath] = AnyPath.cast(self._tmp_dir.name)
+            self._user_anypath: AnyPath | None = AnyPath.cast(self._tmp_dir.name)
         else:
             raise ValueError("Only local folder accepted")
         logger.debug(f"Temporary local folder is {self._user_anypath}")

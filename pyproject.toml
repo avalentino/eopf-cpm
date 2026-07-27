@@ -219,6 +219,9 @@ default = "eopf.io.mapping"
 line-length = 120
 include = ["pyproject.toml", "eopf/**/*.py"]
 
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
 [tool.pytest.ini_options]
 markers = [
     "integration",

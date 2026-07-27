@@ -32,10 +32,10 @@ import yaml
 
 from eopf import EOConfiguration, __version__
 from eopf.cli.cli import async_cmd, click_callback
+from eopf.common.execution_status import get_execution_status
 from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.triggering.payload_loader import load_triggering_payload_file
 from eopf.triggering.runner import EORunner
-from eopf.common.execution_status import get_execution_status
 
 
 def _load_yaml_file(file_name: str) -> dict[str, Any]:
@@ -168,7 +168,7 @@ def local_command(
         runner.run_from_file(yaml_data_file, working_dir=working_dir)
     except ExceptionWithExitCode as err:
         logger.error(f"Error running {yaml_data_file}: {err}")
-        raise err
+        raise
     except Exception as err:
         logger.error(f"Standard exception : Error running {yaml_data_file}: {err}")
         raise

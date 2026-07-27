@@ -21,7 +21,6 @@ eopath ( posix path applied to eo objects)
 
 import posixpath
 from pathlib import PurePosixPath
-from typing import Optional
 
 from eopf.exceptions.errors import EOPathError
 
@@ -29,7 +28,7 @@ from eopf.exceptions.errors import EOPathError
 # As we work with strings we use posixpath (the unix path specific implementation of os.path) as much as possible.
 
 
-def downsplit_eo_path(eo_path: str) -> tuple[str, Optional[str]]:
+def downsplit_eo_path(eo_path: str) -> tuple[str, str | None]:
     """Extract base path and sub path
 
     Parameters
@@ -44,7 +43,7 @@ def downsplit_eo_path(eo_path: str) -> tuple[str, Optional[str]]:
         sub path
     """
     folder_name = partition_eo_path(eo_path)[0]
-    sub_path: Optional[str] = posixpath.relpath(eo_path, start=folder_name)
+    sub_path: str | None = posixpath.relpath(eo_path, start=folder_name)
     if sub_path == ".":
         sub_path = None
     return folder_name, sub_path
@@ -80,7 +79,7 @@ def join_eo_path(*subpaths: str) -> str:
     return norm_eo_path(posixpath.join(*subpaths))
 
 
-def join_eo_path_optional(*subpaths: Optional[str]) -> str:
+def join_eo_path_optional(*subpaths: str | None) -> str:
     """Join eo object paths.
 
     Parameters

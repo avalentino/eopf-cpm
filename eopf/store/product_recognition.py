@@ -21,7 +21,8 @@ Recognition functions to establish matching mapping
 
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Optional, Type
+from collections.abc import Callable
+from typing import Any
 
 from lxml import etree
 
@@ -69,15 +70,15 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
     Product recognition factory impl
     """
 
-    function_uids: dict[str, Type[EOProductRecognition]] = {}
+    function_uids: dict[str, type[EOProductRecognition]] = {}
 
     @classmethod
     def register_recognition_function(
         cls,
         *args: Any,
         **kwargs: Any,
-    ) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
-        def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
+    ) -> Callable[[type[EOProductRecognition]], type[EOProductRecognition]]:
+        def inner_register(wrapped: type[EOProductRecognition]) -> type[EOProductRecognition]:
             for mapping in args:
                 cls.function_uids[mapping] = wrapped
             return wrapped
@@ -87,12 +88,11 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
     @classmethod
     def get_recognition_function(
         cls,
-        function_uid: Optional[str] = None,
+        function_uid: str | None = None,
         **kwargs: Any,
-    ) -> Type[EOProductRecognition]:
-        if function_uid is not None:
-            if function_uid in cls.function_uids:
-                return cls.function_uids[function_uid]
+    ) -> type[EOProductRecognition]:
+        if function_uid is not None and function_uid in cls.function_uids:
+            return cls.function_uids[function_uid]
         raise RecognitionFunctionNotDefinedError(
             f"Recognition function with uid : {function_uid} is not registered in the RecognitionFactory",
         )

@@ -5,7 +5,8 @@ import datetime
 import glob
 import logging
 import xml.etree.ElementTree as ET
-from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple
+from collections.abc import Iterable
+from typing import Any, TextIO
 
 import numpy as np
 import pandas as pd
@@ -54,13 +55,13 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
                 continue
             elif k[-5:] == "_list":
                 try:
-                    fixed[k] = fix_lists(struct[k][k[:-5]])
+                    fixed[k] = fix_lists(v[k[:-5]])
                 except Exception:
-                    fixed[k] = fix_lists(fix_lists(struct[k]))
+                    fixed[k] = fix_lists(fix_lists(v))
             elif k == "$":
                 fixed = sanitize_dollar_values(v)
             else:
-                fixed[k] = fix_lists(struct[k])
+                fixed[k] = fix_lists(v)
 
     elif isinstance(struct, list):
         fixed = [fix_lists(v) for v in struct]  # type: ignore
@@ -91,7 +92,7 @@ def parse_tag(
     return tag_dict
 
 
-def parse_annotations(safe_path: str) -> Dict[str, Any]:
+def parse_annotations(safe_path: str) -> dict[str, Any]:
     """Parse Sentinel-1 annotation XML files from a SAFE product."""
     schema = f"{safe_path}/{ANNOTATION_SCHEMA}"
     annotations = glob.glob(f"{safe_path}/annotation/*.xml")
@@ -118,7 +119,7 @@ def parse_annotations(safe_path: str) -> Dict[str, Any]:
     return annotations_metadata
 
 
-def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]) -> Dict[str, Any]:
+def reformat_other_metadata(other_metadata: dict[str, Any], annotations_metadata: dict[str, Any]) -> dict[str, Any]:
     """Merge annotation metadata into the matching other_metadata entry."""
     image_number = other_metadata["image_number"]
     for a in annotations_metadata:
@@ -128,7 +129,7 @@ def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata
     return other_metadata
 
 
-def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
+def build_coordinates(additional_info: dict[str, Any]) -> tuple[Any, Any, Any, Any, Any]:
     """Build coordinates from metadata for Sentinel-1 products."""
 
     azimuth_time = pd.date_range(
@@ -155,7 +156,7 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 def sanitize_quality_ground_range_coord(
     eoc: DataTree,
     var_path: str,
-    additional_info: Dict[Any, Any],
+    additional_info: dict[Any, Any],
 ) -> None:
     """Convert quality variables from pixel to ground-range coordinates."""
     var = eoc[var_path]
@@ -177,7 +178,7 @@ def sanitize_quality_ground_range_coord(
 def sanitize_quality_slant_range_coord(
     eoc: DataTree,
     var_path: str,
-    additional_info: Dict[Any, Any],
+    additional_info: dict[Any, Any],
 ) -> None:
     """Convert quality variables from pixel to slant-range coordinates."""
     var = eoc[var_path]
@@ -246,7 +247,7 @@ def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:
     return azimuth_time_val
 
 
-def compute_gcp_range_coord(additional_info: Dict[Any, Any], pixel: int, range_coord_name: str) -> Any:
+def compute_gcp_range_coord(additional_info: dict[Any, Any], pixel: int, range_coord_name: str) -> Any:
     """Compute a GCP range coordinate for ground or slant range."""
     if "slant" in range_coord_name:
         range_coord_val = additional_info["image_slant_range_time"] + (pixel / additional_info["range_sampling_rate"])
@@ -259,8 +260,8 @@ def build_gcp_variables(
     gcp: DataTree,
     azimuth_time: Any,
     range_coord_name: str,
-    additional_info: Dict[Any, Any],
-) -> Iterable[Tuple[str, DataArray]]:
+    additional_info: dict[Any, Any],
+) -> Iterable[tuple[str, DataArray]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
     from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
@@ -320,9 +321,9 @@ def build_gcp_variables(
         )
 
 
-def _generate_geolocation_grid(gcp: DataTree) -> List[Dict[str, Any]]:
+def _generate_geolocation_grid(gcp: DataTree) -> list[dict[str, Any]]:
     # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
-    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.sizes["grid_point"])]
+    geolocation_grid_points: list[dict[str, Any]] = [{} for _ in range(gcp.sizes["grid_point"])]
     for coord_name, coord_values in gcp.coords.items():
         for idx, v in enumerate(coord_values.values):
             geolocation_grid_points[idx].update({str(coord_name): v})
@@ -381,7 +382,7 @@ def assign_range_coord_to_antena_pattern_vars(product: DataTree) -> None:
             product.conditions.antenna_pattern[var] = updated
 
 
-def build_burst_polygon(burst_data: Dict[Any, Any]) -> Dict[Any, Any]:
+def build_burst_polygon(burst_data: dict[Any, Any]) -> dict[Any, Any]:
     """Build a GeoJSON polygon from burst corner coordinates."""
     corners = burst_data["measurements"]["slc"].isel(azimuth_time=[0, -1], slant_range_time=[0, -1])
     gcp = burst_data["conditions"]["gcp"]
@@ -422,7 +423,7 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
         self,
         eop: DataTree,
         url: AnyPath,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
@@ -431,8 +432,8 @@ class S01GRHSafeFinalize(EODataTreeSafeFinalize):
         annotations_metadata = parse_annotations(url.fs_path)
 
         # procesing history should only be available at the product level
-        processing_history = eop.attrs.pop("processing_history", dict())
-        for _, product in eop.children.items():
+        processing_history = eop.attrs.pop("processing_history", {})
+        for product in eop.children.values():
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -511,17 +512,17 @@ class S01OCNSafeFinalize(EODataTreeSafeFinalize):
         self,
         eop: DataTree,
         url: AnyPath,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
         if not eop.cpm.product_kind == EOCONTAINER_CATEGORY:
             raise ValueError("Only container kind allowed")
         # procesing history should only be available at the product level
-        processing_history = eop.attrs.pop("processing_history", dict())
+        processing_history = eop.attrs.pop("processing_history", {})
         # duplicate and merge attributes into subproducts
-        for _, category in eop.children.items():
-            for _, product in category.children.items():
+        for category in eop.children.values():
+            for product in category.children.values():
                 product_attrs = {
                     "stac_discovery": eop.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
                     "other_metadata": eop.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
@@ -548,7 +549,7 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
         self,
         eop: DataTree,
         url: AnyPath,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
@@ -557,8 +558,8 @@ class S01SLCSafeFinalize(EODataTreeSafeFinalize):
         annotations_metadata = parse_annotations(url.fs_path)
 
         # procesing history should only be available at the product level
-        processing_history = eop.attrs.pop("processing_history", dict())
-        for _, product in eop.children.items():
+        processing_history = eop.attrs.pop("processing_history", {})
+        for product in eop.children.values():
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -638,7 +639,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         self,
         eop: DataTree,
         url: AnyPath,
-        mapping: Optional[dict[str, Any]],
+        mapping: dict[str, Any] | None,
         mapping_manager: EOPFMappingManager,
         **eop_kwargs: Any,
     ) -> DataTree:
@@ -689,7 +690,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         eop[product_burst_name] = product
 
     @staticmethod
-    def _extract_container_data(container: DataTree) -> Dict[str, Any]:
+    def _extract_container_data(container: DataTree) -> dict[str, Any]:
         """
         Extract the container data to further rebuild a new one
         Parameters
@@ -834,7 +835,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
                 for source_bloc_child in source_bloc_children:
                     merged_bloc.append(source_bloc_child)
 
-    def _merge_manifests(self, manifests: List[ET.ElementTree]) -> ET.ElementTree:
+    def _merge_manifests(self, manifests: list[ET.ElementTree]) -> ET.ElementTree:
         """Merge multiple Sentinel-1 IW manifest files into a single one.
 
         This function combines multiple Sentinel-1 IW (Interferometric Wide swath) manifest files,
@@ -909,7 +910,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
 
         # copy the contents of the inputs in a temporary folder
         # manifest are not copied since they need to be merged
-        manifest_paths: List[AnyPath] = []
+        manifest_paths: list[AnyPath] = []
         self._tmp_dir = EOLocalTemporaryFolder().get()
         subpath = self._tmp_dir / url.basename
         logger.info(f"Creating local copy of {url.fs_path} to {self._tmp_dir.fs_path}")
@@ -931,7 +932,7 @@ class S01SL0_SafePreprocess(EOPreprocess):
         # run the manifest merge
         # even if we have one manifest file, as the mapping xml paths use namespaces added by merge script
         # retrieve the contents of all manifests
-        parsed_manifests: List[ET.ElementTree] = []
+        parsed_manifests: list[ET.ElementTree] = []
         for manifest_path in manifest_paths:
             with manifest_path.open(mode="r") as manifest_fobj:
                 parsed_manifest = self._ET.parse(manifest_fobj)

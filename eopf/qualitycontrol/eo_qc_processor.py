@@ -24,12 +24,13 @@ inspections, builds a QC report, optionally stores it in product attributes,
 and optionally writes it to disk as JSON.
 """
 
-import logging
 import json
+import logging
 import time
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Mapping, Optional, Sequence, Union
+from typing import Any
 
 from xarray import Dataset, DataTree
 
@@ -40,7 +41,6 @@ from eopf.exceptions import InvalidProductError
 from eopf.product.product_convention_provider import get_product_convention
 from eopf.qualitycontrol.eo_qc import EOQCCheckResult
 from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigRepository
-
 
 logger = logging.getLogger(__name__)
 
@@ -79,10 +79,10 @@ class EOQCProcessor:
 
     def __init__(
         self,
-        config_folders: Optional[Sequence[Union[Path, str]]] = None,
-        parameters: Optional[dict[str, Any]] = None,
+        config_folders: Sequence[Path | str] | None = None,
+        parameters: dict[str, Any] | None = None,
         update_attrs: bool = True,
-        report_folder: Optional[Union[Path, str]] = None,
+        report_folder: Path | str | None = None,
     ) -> None:
         """
         Initialize the QC processor.
@@ -110,15 +110,14 @@ class EOQCProcessor:
             If both `update_attrs` is False and `report_folder` is None.
         """
         self._qc_config_repository: EOQCConfigRepository = EOQCConfigRepository(config_folders)
-        self._qc_parameters: Optional[dict[str, Any]] = parameters
+        self._qc_parameters: dict[str, Any] | None = parameters
         self._update_attrs: bool = update_attrs
         self._write_report: bool = report_folder is not None
         if not self._write_report and not self._update_attrs:
             raise ValueError("Neither update_attr nor write_report are activated, doing nothing !!!")
-        self._report_folder: Optional[Path] = Path(report_folder) if report_folder is not None else None
-        if self._write_report:
-            if self._report_folder is None:
-                raise ValueError("Can't write report no path given")
+        self._report_folder: Path | None = Path(report_folder) if report_folder is not None else None
+        if self._write_report and self._report_folder is None:
+            raise ValueError("Can't write report no path given")
 
     @property
     def qc_config_repository(self) -> EOQCConfigRepository:
@@ -137,7 +136,7 @@ class EOQCProcessor:
         -------
         str repr
         """
-        return f"[{id(self)}]{str(self)}"
+        return f"[{id(self)}]{self!s}"
 
     def check(self, eo_object: DataTree, sub_path: str = "") -> DataTree:
         """
@@ -276,9 +275,9 @@ class EOQCProcessor:
             logger.debug(f"Writing report to {report_path}")
             with report_path.open("w") as outfile:
                 json.dump(report, outfile, indent=4)
-        except IOError as e:
+        except OSError as e:
             logger.error(f"An error is occurred while trying to write the QC Report : {e}")
-            raise e
+            raise
 
     def _build_report(
         self,

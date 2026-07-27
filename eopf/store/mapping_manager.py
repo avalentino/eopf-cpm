@@ -25,12 +25,13 @@ import copy
 import re
 from abc import ABC, abstractmethod
 from ast import literal_eval
+from collections.abc import Callable
 from datetime import datetime
 from functools import reduce
 from importlib import import_module
 from os.path import basename
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable, Dict, List, Optional, Type, Union
+from typing import Any
 
 from lxml import etree
 
@@ -101,7 +102,7 @@ class MappingFormatterFactory:
     Mapping formatter factory
     """
 
-    formatters: dict[str, Type[AbstractMappingFormatter]] = {}
+    formatters: dict[str, type[AbstractMappingFormatter]] = {}
 
     def __new__(cls, *args: Any, **kwargs: Any) -> None:
         raise TypeError("MappingFormatterFactory can not be instantiated : static class !!")
@@ -110,7 +111,7 @@ class MappingFormatterFactory:
     def register_formatter(
         cls,
         name: str,
-    ) -> Callable[[Type[AbstractMappingFormatter]], Type[AbstractMappingFormatter]]:
+    ) -> Callable[[type[AbstractMappingFormatter]], type[AbstractMappingFormatter]]:
         """
         Register a formatter
 
@@ -124,15 +125,15 @@ class MappingFormatterFactory:
         """
 
         def inner_register(
-            wrapped: Type[AbstractMappingFormatter],
-        ) -> Type[AbstractMappingFormatter]:
+            wrapped: type[AbstractMappingFormatter],
+        ) -> type[AbstractMappingFormatter]:
             cls.formatters[name] = wrapped
             return wrapped
 
         return inner_register
 
     @classmethod
-    def get_formater(cls, name: str) -> Optional[Type[AbstractMappingFormatter]]:
+    def get_formater(cls, name: str) -> type[AbstractMappingFormatter] | None:
         """
         Get a formatter based on the name
         Parameters
@@ -326,7 +327,7 @@ class UnrollFormater(AbstractMappingFormatter):
         return list_eoobj_descriptions
 
 
-def recursive_replace(eo_obj_template: Dict[str, Any], replace_map: Dict[str, str]) -> Dict[str, Any]:
+def recursive_replace(eo_obj_template: dict[str, Any], replace_map: dict[str, str]) -> dict[str, Any]:
     """
     Recursive replace
     Parameters
@@ -363,7 +364,7 @@ def recursive_replace(eo_obj_template: Dict[str, Any], replace_map: Dict[str, st
     return new_eo_obj_template
 
 
-def zip_unroll(eo_obj_template: Dict[str, Any], unroll_map: Dict[str, List[str]]) -> List[Dict[str, Any]]:
+def zip_unroll(eo_obj_template: dict[str, Any], unroll_map: dict[str, list[str]]) -> list[dict[str, Any]]:
     """
 
     Parameters
@@ -401,7 +402,7 @@ class FindUnrollFormatter(AbstractMappingFormatter):
     Find product and unroll
     """
 
-    def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
+    def format(self, **kwargs: Any) -> list[dict[str, Any]]:
         """
         Apply the formatter
         Parameters
@@ -493,7 +494,7 @@ class BurstFormatter(FindUnrollFormatter):
     Unroll for burst version
     """
 
-    def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
+    def format(self, **kwargs: Any) -> list[dict[str, Any]]:
         """
         Apply the formatter
         Parameters
@@ -555,14 +556,14 @@ class EOPFMappingManager:
 
     def __init__(
         self,
-        mapping_path: Optional[Union[Path, str]] = "default",
-        mapping_factory: Optional[EOPFMappingFactory] = None,
+        mapping_path: Path | str | None = "default",
+        mapping_factory: EOPFMappingFactory | None = None,
     ) -> None:
         if isinstance(mapping_path, AnyPath):
             raise TypeError("mapping_path must be a local pathlib.Path or local path string, not AnyPath")
         self._map: dict[str, Any] = {}
-        self._url: Optional[AnyPath] = None
-        self._type: Optional[str] = None
+        self._url: AnyPath | None = None
+        self._type: str | None = None
         self._mapping_formatter_factory = MappingFormatterFactory
         self._mapping_factory = (
             mapping_factory if mapping_factory is not None else EOPFMappingFactory(mapping_path=mapping_path)
@@ -570,12 +571,12 @@ class EOPFMappingManager:
 
     def parse_mapping(
         self,
-        product_url: Optional[Union[AnyPath, str]] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        mapping_version: Optional[str] = None,
+        product_url: AnyPath | str | None = None,
+        product_type: str | None = None,
+        processing_version: str | None = None,
+        mapping_version: str | None = None,
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]], Optional[AnyPath]]:
+    ) -> tuple[dict[str, Any] | None, list[tuple[str, str]] | None, AnyPath | None]:
         """
         Retrieve a mapping from the factory, parse it, and return the parsed mapping.
 
@@ -653,12 +654,12 @@ class EOPFMappingManager:
 
     def parse_shortnames(
         self,
-        product_url: Optional[Union[AnyPath, str]] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        mapping_version: Optional[str] = None,
+        product_url: AnyPath | str | None = None,
+        product_type: str | None = None,
+        processing_version: str | None = None,
+        mapping_version: str | None = None,
         **kwargs: Any,
-    ) -> Optional[list[tuple[str, str]]]:
+    ) -> list[tuple[str, str]] | None:
         """
         Retrieve a mapping from the factory, parse it in short-names mode, and return
         the extracted short names.
@@ -721,7 +722,7 @@ class EOPFMappingManager:
     def _parse_formatter_parameters(
         self,
         formatter_parameters: dict[str, Any],
-        key_value: Optional[Any],
+        key_value: Any | None,
     ) -> dict[str, Any]:
         """
         Parse a formatter parameters
@@ -793,7 +794,7 @@ class EOPFMappingManager:
                     parsed_data_map.append(var_description)
                 else:
                     formmater_name: str = match[1]
-                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formater(
+                    formatter: type[AbstractMappingFormatter] | None = self._mapping_formatter_factory.get_formater(
                         formmater_name,
                     )
                     # In case of short names we skip the find formatter not to need a real product file
@@ -839,7 +840,7 @@ class EOPFMappingManager:
                 match = re.match(self.FORMATTER_PATTERN, v)
                 if match:
                     formmater_name: str = match[1]
-                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formater(
+                    formatter: type[AbstractMappingFormatter] | None = self._mapping_formatter_factory.get_formater(
                         formmater_name,
                     )
                     # In case of short names we skip the find formatter not to need a real product file
@@ -852,9 +853,7 @@ class EOPFMappingManager:
 
                     if formatter is not None:
                         mapping[k] = formatter().format(**parsed_formmatter_parameters)
-            elif isinstance(v, dict):
-                mapping[k] = self._parse_map_values(v, **kwargs)
-            elif isinstance(v, list):
+            elif isinstance(v, (dict, list)):
                 mapping[k] = self._parse_map_values(v, **kwargs)
             else:
                 mapping[k] = v
@@ -922,11 +921,11 @@ class EOPFMappingManager:
 
 def get_short_names_from_mappings(
     *,
-    mapping_manager: "EOPFMappingManager",
+    mapping_manager: EOPFMappingManager,
     product_type: str,
-    processing_version: Optional[str] = None,
-    mapping_version: Optional[str] = None,
-    relative_path: Optional[str] = None,
+    processing_version: str | None = None,
+    mapping_version: str | None = None,
+    relative_path: str | None = None,
 ) -> dict[str, str]:
     """
     Retrieve short names from a mapping selected by product type and optional versions.

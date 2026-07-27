@@ -21,11 +21,12 @@ CLI command to request/validate pydantic models
 import logging
 from logging import Logger
 from pathlib import Path
+from typing import Any
 
 import click
 from xarray import DataTree
 
-from eopf import EOConfiguration, __version__, open_datatree
+from eopf import EOConfiguration, __version__, open_datatree, write_datatree
 from eopf.cli.cli import setup_cli_basic_logging
 from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
@@ -34,6 +35,7 @@ from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.product.datatree_container_model import (
     EOContainerModel,
     container_to_model_json_file,
+    model_to_container,
 )
 from eopf.product.datatree_container_validation import (
     validate_container_against_installed_model,
@@ -41,6 +43,7 @@ from eopf.product.datatree_container_validation import (
 )
 from eopf.product.datatree_product_model import (
     EOProductModel,
+    model_to_product,
     product_to_model_json_file,
 )
 from eopf.product.datatree_product_validation import (
@@ -48,6 +51,7 @@ from eopf.product.datatree_product_validation import (
     validate_product_against_model,
 )
 from eopf.product.datatree_validation import AnomalyDescriptor
+from eopf.product.model_factory import EOPFModelFactory
 
 
 @click.group(
@@ -96,6 +100,67 @@ def create_model(source_path: str, target_path: str | None) -> None:
         raise click.ClickException("Error while generating product model") from exc
 
     logger.info("Model successfully written")
+
+
+@model_cli.command(
+    name="generate",
+    help=(f"Generate a dummy Zarr product from a model\n\nCPM Version {__version__}"),
+)
+@click.argument("product_type", required=False)
+@click.option("--target-path", type=click.Path())
+@click.option("--model-path", type=click.Path(exists=True))
+@click.option("--processing-version")
+@click.option("--model-version")
+@click.option("--overwrite", is_flag=True, help="Overwrite the target Zarr if it already exists.")
+def generate_model_product(
+    product_type: str | None,
+    target_path: str | None,
+    model_path: str | None,
+    processing_version: str | None,
+    model_version: str | None,
+    overwrite: bool,
+) -> None:
+    """Generate a dummy product/container from a model and write it as Zarr."""
+    load_default_cli_configuration()
+    setup_cli_basic_logging()
+
+    logger = logging.getLogger("eopf.cli.model_generate")
+    logger.info(f"CPM Version {__version__}")
+
+    try:
+        if model_path is not None:
+            model_content = load_json_file(model_path)
+            default_name = Path(model_path).stem
+            logger.info(f"Using model file {model_path}")
+        else:
+            if product_type is None:
+                raise click.UsageError("Missing PRODUCT_TYPE or --model-path")
+            model_content = EOPFModelFactory().get_model_content(
+                product_type=product_type,
+                processing_version=processing_version,
+                model_version=model_version,
+            )
+            default_name = product_type
+            logger.info(f"Using installed model for product type {product_type}")
+
+        eop = _model_content_to_datatree(model_content)
+        target_fpath = Path(target_path) if target_path is not None else Path(f"{default_name}.zarr")
+        write_datatree(eop, target_fpath, engine="cpm_zarr", mode="w" if overwrite else "w-")
+
+    except click.ClickException:
+        raise
+    except Exception as exc:
+        logger.error("Error while generating dummy product")
+        logger.error(f"{exc}")
+        raise click.ClickException("Error while generating dummy product") from exc
+
+    logger.info(f"Dummy product successfully written to {target_fpath}")
+
+
+def _model_content_to_datatree(model_content: dict[str, Any]) -> DataTree:
+    if "sub_products" in model_content or "sub_containers" in model_content:
+        return model_to_container(EOContainerModel(**model_content))
+    return model_to_product(EOProductModel(**model_content))
 
 
 @model_cli.command(

@@ -22,9 +22,10 @@ import logging
 import re
 import secrets
 import time
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import TYPE_CHECKING, Any, Callable, Iterable, Iterator, Mapping
+from typing import TYPE_CHECKING, Any
 
 from xarray import DataTree
 
@@ -43,17 +44,17 @@ from eopf.triggering.workflow_callbacks import (
     WORKFLOW_EVENT_ON_OUTPUT_WRITE_FLUSH_ERROR,
     WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR,
 )
-from eopf.triggering.workflow_writer import ProductWriter
 from eopf.triggering.workflow_types import (
     WORKFLOW_CACHE_OUTPUT,
     OutputWriteStatus,
     OutputWriteStatuses,
-    WrittenProductReport,
     WorkflowProducts,
+    WrittenProductReport,
 )
+from eopf.triggering.workflow_writer import ProductWriter
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow_plan import WorkFlowUnitDescription, WorkflowPlan
+    from eopf.triggering.workflow_plan import WorkflowPlan, WorkFlowUnitDescription
 
 logger = logging.getLogger(__name__)
 
@@ -132,7 +133,7 @@ class WorkflowOutputManager:
         active_generators: list[ActiveOutputGenerator] = []
         for output_payload_regex, output_payload_id in unit_description.outputs.items():
             matched = False
-            for output_name in unit_outputs.keys():
+            for output_name in unit_outputs:
                 if re.match(output_payload_regex, output_name):
                     matched = True
                     logger.debug(

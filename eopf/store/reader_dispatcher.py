@@ -23,7 +23,7 @@ from __future__ import annotations
 import logging
 import warnings
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from eopf.exceptions.errors import EONoRegisteredReaderError
 from eopf.store.constants import NETCDF_EXTENSIONS, SAFE_EXTENSIONS_LOWER, ZARR_EXTENSIONS
@@ -90,8 +90,8 @@ def _ensure_default_readers_registered(filename_or_obj: str | Path | Any | None 
 
 # --- utilities functions ---
 def assert_reader_available(
-    path: Optional[str] = None,
-    engine: Optional[str] = None,
+    path: str | None = None,
+    engine: str | None = None,
 ) -> None:
     """
     Test if a reader is available to handle this file

@@ -1,11 +1,12 @@
-from enum import Flag, auto
-from typing import Any, Literal
-from xarray import DataTree
+import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from enum import Flag, auto
+from typing import Any, Literal
+
 import numpy as np
 import xarray as xr
-import logging
+from xarray import DataTree
 
 logger = logging.getLogger("eopf.dask_utils.datatree_analyser")
 AnalysisAnomalyCategories = Literal["TooSmallChunks", "TooBigChunks", "TooSmallArray", "TooMuchNode"]

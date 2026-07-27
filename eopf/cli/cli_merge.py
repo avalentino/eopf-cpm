@@ -19,6 +19,7 @@ Merging CLI command implementation
 """
 
 import logging
+
 import click
 from zarr.errors import ContainsGroupError
 

@@ -22,7 +22,6 @@ Miscellaneous formatters
 from typing import Any
 
 from eopf.common import xml_utils
-
 from eopf.formatting.abstract import EOAbstractFormatter
 
 

@@ -59,7 +59,7 @@ class WorkflowProgressLogger:
         workflow_units: Sequence[WorkFlowUnitDescription],
         *,
         input_product_count: int = 0,
-    ) -> "WorkflowProgressLogger":
+    ) -> WorkflowProgressLogger:
         """Create a progress logger using static workflow work markers."""
         progress_logger = cls(total_units=len(workflow_units))
         progress_logger._input_read_weight = max(input_product_count, 0) * _INPUT_PRODUCT_READ_WEIGHT

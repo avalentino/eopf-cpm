@@ -19,8 +19,9 @@ EOWriterRegistry
 
 """
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, Type
+from typing import Any
 
 from eopf.exceptions.errors import EOAmbiguousWriterError, EONoRegisteredWriterError
 from eopf.store.abstract import EOWriter
@@ -31,7 +32,7 @@ class EOWriterRegistry:
     The EOWriter registry
     """
 
-    _writers: dict[str, Type[EOWriter]] = {}
+    _writers: dict[str, type[EOWriter]] = {}
     _discoverable_by_target: dict[str, bool] = {}
 
     @classmethod
@@ -41,8 +42,8 @@ class EOWriterRegistry:
         *,
         discoverable_by_target: bool = True,
     ) -> Callable[
-        [Type[EOWriter]],
-        Type[EOWriter],
+        [type[EOWriter]],
+        type[EOWriter],
     ]:
         """
         Register a writer
@@ -59,8 +60,8 @@ class EOWriterRegistry:
         """
 
         def decorator(
-            writer_cls: Type[EOWriter],
-        ) -> Type[EOWriter]:
+            writer_cls: type[EOWriter],
+        ) -> type[EOWriter]:
             if name in cls._writers:
                 raise ValueError(f"Writer {name!r} already registered")
             cls._writers[name] = writer_cls
@@ -70,7 +71,7 @@ class EOWriterRegistry:
         return decorator
 
     @classmethod
-    def get_by_target(cls, filename_or_obj: str | Path | Any) -> Type[EOWriter]:
+    def get_by_target(cls, filename_or_obj: str | Path | Any) -> type[EOWriter]:
         """
         Get the writer able to write this filename, this is a simple dummy test on the filename
         Parameters
@@ -101,7 +102,7 @@ class EOWriterRegistry:
         return matches[0]
 
     @classmethod
-    def get_by_name(cls, name: str) -> Type[EOWriter]:
+    def get_by_name(cls, name: str) -> type[EOWriter]:
         """
         Get the product writer by asking with a specific name ( zarr etc)
         Parameters
@@ -121,7 +122,7 @@ class EOWriterRegistry:
     @classmethod
     def available(
         cls,
-    ) -> dict[str, Type[EOWriter]]:
+    ) -> dict[str, type[EOWriter]]:
         """
         Get the available product writer dict
         Returns

@@ -29,7 +29,7 @@ from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from dacite import Config, MissingValueError, WrongTypeError, from_dict
 
@@ -74,7 +74,7 @@ def build_dacite_config() -> Config:
     )
 
 
-def load_section(data: dict[str, Any], section: type[T]) -> T:
+def load_section[T](data: dict[str, Any], section: type[T]) -> T:
     """
     Deserialize a payload into a raw section dataclass.
 
@@ -155,12 +155,12 @@ class BreakPointRaw:
     ids: list[str]
     all: bool = False
     breakpoints_params: dict[str, Any] = field(default_factory=dict)
-    folder: Optional[str] = None
+    folder: str | None = None
 
 
 @dataclass
 class BreakPointSectionRaw:
-    breakpoints: Optional[BreakPointRaw] = None
+    breakpoints: BreakPointRaw | None = None
 
 
 @dataclass
@@ -170,7 +170,7 @@ class ConfigFilesSection:
 
 @dataclass
 class DaskConfigSectionRaw:
-    dask_config: Optional[dict[str, Any]] = None
+    dask_config: dict[str, Any] | None = None
 
 
 @dataclass
@@ -198,6 +198,25 @@ class DotEnvSection:
 @dataclass
 class ExternalModulesSection:
     external_modules: list[EOExternalModuleImportParserResult] = field(default_factory=list)
+
+
+@dataclass
+class ProductConventionRaw:
+    module: str
+    convention: str
+    folder: Path | None = None
+
+    def make_absolute(self, reference: Path | None = None) -> ProductConventionRaw:
+        from eopf.common.file_utils import make_absolute_path  # pylint: disable=import-outside-toplevel
+
+        if self.folder is not None:
+            self.folder = make_absolute_path(self.folder, reference)
+        return self
+
+
+@dataclass
+class ProductConventionSection:
+    product_convention: ProductConventionRaw | None = None
 
 
 @dataclass
@@ -257,7 +276,7 @@ class LoggingFilesSection:
 
 @dataclass
 class QualityControlSection:
-    eoqc: Optional[EOQCTriggeringConf] = None
+    eoqc: EOQCTriggeringConf | None = None
 
 
 @dataclass
@@ -274,16 +293,16 @@ class WorkflowRaw:
     processing_unit: str
     processor_version: str | None = None
 
-    parameters: Dict[str, Any] = field(default_factory=dict)
-    inputs: Dict[str, Any] = field(default_factory=dict)
-    outputs: Dict[str, Any] = field(default_factory=dict)
-    adfs: Dict[str, Any] = field(default_factory=dict)
+    parameters: dict[str, Any] = field(default_factory=dict)
+    inputs: dict[str, Any] = field(default_factory=dict)
+    outputs: dict[str, Any] = field(default_factory=dict)
+    adfs: dict[str, Any] = field(default_factory=dict)
 
     step: int = 0
     active: bool | str = True
     validate: bool = True
     allowed_to_fail: bool = False
-    mode: Optional[str] = None
+    mode: str | None = None
 
 
 @dataclass
@@ -321,6 +340,7 @@ class TriggeringPayloadStructure:
     general_configuration: GeneralConfigurationSection
     io: EOIOSectionRaw
     logging: LoggingFilesSection
+    product_convention: ProductConventionSection
     quality_control: QualityControlSection
     secret: SecretSection
     workflow: WorkflowSectionRaw
@@ -346,6 +366,7 @@ def validate_triggering_payload_structure(payload: dict[str, Any]) -> Triggering
         general_configuration=load_section(payload, GeneralConfigurationSection),
         io=load_section(payload, EOIOSectionRaw),
         logging=load_section(payload, LoggingFilesSection),
+        product_convention=load_section(payload, ProductConventionSection),
         quality_control=load_section(payload, QualityControlSection),
         secret=load_section(payload, SecretSection),
         workflow=load_section(payload, WorkflowSectionRaw),
@@ -384,7 +405,7 @@ def build_breakpoints(raw: BreakPointRaw | None) -> EOBreakPointParserResult | N
     )
 
 
-def build_dask_config_context(raw: Optional[dict[str, Any]]) -> AbstractContextManager[None]:
+def build_dask_config_context(raw: dict[str, Any] | None) -> AbstractContextManager[None]:
     """
     Build a plain Dask config context from the top-level triggering payload.
 
@@ -465,9 +486,8 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     path_type = PathType(raw.type)
     if raw.engine is not None:
         writer_cls = get_writer_by_name(raw.engine)
-        if path_type is PathType.File:
-            if not writer_cls.guess_can_write(raw.path):
-                raise TriggeringConfigurationError(f"Engine {raw.engine} is not able to write {raw.path}")
+        if path_type is PathType.File and not writer_cls.guess_can_write(raw.path):
+            raise TriggeringConfigurationError(f"Engine {raw.engine} is not able to write {raw.path}")
     elif path_type in (PathType.Regex, PathType.Folder):
         raise TriggeringConfigurationError("engine param is mandatory in output desc type is regex or folder")
     else:
@@ -592,7 +612,7 @@ def build_io(raw: EOIORaw) -> EOIOParserResult:
     )
 
 
-def build_workflow_unit(raw: WorkflowRaw) -> Optional[WorkFlowUnitDescription]:
+def build_workflow_unit(raw: WorkflowRaw) -> WorkFlowUnitDescription | None:
     """
     Build a workflow unit description from a raw workflow unit configuration.
 

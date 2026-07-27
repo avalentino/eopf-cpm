@@ -167,6 +167,26 @@ the latest compatible model version is automatically selected.
 A specific model version is not selected during automatic validation,
 but can still be loaded manually if required.
 
+Models generated from products with ``eopf model create`` now include
+``model_version``. Generated models use ``1.0.0`` by default.
+
+Dummy products can be generated from installed models with the same selection
+rules:
+
+.. code-block:: text
+
+    eopf model generate S02MSIL1C --processing-version 1.0.0 --target-path dummy.zarr
+    eopf model generate S02MSIL1C --processing-version 1.0.0 --model-version 1.2.0 --target-path dummy.zarr
+
+or directly from a model file:
+
+.. code-block:: text
+
+    eopf model generate --model-path S02MSIL1C_pv1.0.0_mv1.0.0.json --target-path dummy.zarr
+
+The generated dummy product is written as Zarr with the CPM Zarr writer by
+default.
+
 Recommended filename format:
 
 .. code-block:: text

@@ -2,7 +2,7 @@
 
 import re
 from dataclasses import dataclass
-from typing import Any, Literal, Self, Union, cast
+from typing import Any, Literal, Self, cast
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -16,7 +16,7 @@ class DataTypeModel(BaseRegexSpec):
     """Model describing an input or output data type specification."""
 
     type: Literal["product", "container"]
-    spec: Union[EOProductModel, EOContainerModel]
+    spec: EOProductModel | EOContainerModel
     is_iterable: bool = False
 
     @model_validator(mode="before")
@@ -142,7 +142,7 @@ class ModeConfig(BaseModel):
             ("adfs", self.adfs),
             ("outputs", self.outputs),
         ]:
-            for key in cast(dict[str, Any], mapping).keys():
+            for key in cast(dict[str, Any], mapping):
                 try:
                     re.compile(key)
                 except re.error as exc:

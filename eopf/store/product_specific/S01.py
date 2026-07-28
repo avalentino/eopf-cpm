@@ -248,6 +248,11 @@ def sanitize_quality_range_coord(
     )
 
 
+def prepare_noise_azimuth_subvars(var: DataArray):
+    fl = var.values.tolist()
+    return fl[0] if isinstance(fl, list) else fl
+
+
 def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var: str) -> None:
     """Split noise azimuth lookup tables into per-swath nodes."""
     noise_azimuth = noise_azimuth_node.ds.compute()
@@ -291,14 +296,10 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
             lut_index += lut.size
 
         azimuth_time = np.full(max_length_azimuth, np.nan)
-        fl = noise_azimuth_swath["first_azimuth_line"].values.tolist()
-        first_azimuth_line[n] = fl[0] if isinstance(fl, list) else fl
-        ll = noise_azimuth_swath["last_azimuth_line"].values.tolist()
-        last_azimuth_line[n] = ll[-1] if isinstance(ll, list) else ll
-        fr = noise_azimuth_swath["first_range_sample"].values.tolist()
-        first_range_sample[n] = fr[0] if isinstance(fr, list) else fr
-        lr = noise_azimuth_swath["last_range_sample"].values.tolist()
-        last_range_sample[n] = lr[-1] if isinstance(lr, list) else lr
+        first_azimuth_line[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["first_azimuth_line"])
+        last_azimuth_line[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["last_azimuth_line"])
+        first_range_sample[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["first_range_sample"])
+        last_range_sample[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["last_range_sample"])
         azimuth_time[: len(lines)] = product.measurements[var].azimuth_time.isel(azimuth_time=lines)
         azimuth_time[len(lines) :] = [azimuth_time[len(lines) - 1]] * (max_length_azimuth - len(lines))
         noise_lut = {

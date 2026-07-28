@@ -248,7 +248,7 @@ def sanitize_quality_range_coord(
     )
 
 
-def prepare_noise_azimuth_subvars(var: DataArray):
+def prepare_noise_azimuth_subvars(var: DataArray) -> Any:
     fl = var.values.tolist()
     return fl[0] if isinstance(fl, list) else fl
 

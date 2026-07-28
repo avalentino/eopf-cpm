@@ -64,6 +64,7 @@ dependencies = [
     "pandas >=2.2",
     "pyarrow",
     "PyYAML >=6",
+    "psutil >= 7"
 ]
 license = "Apache-2.0"
 license-files = [ "LICENSE" ]

@@ -236,3 +236,13 @@ markers = [
 report_level = "ERROR"
 ignore_messages = "\\.*Unknown directive type\\.*" #jupyter-execute, automodule, spelling:word-list
 ignore_substitutions = ["version", "python_supported_version", "python_tested_version", "pip_supported_version"]
+
+[[tool.uv.dependency-metadata]]
+name = "eccodes"
+requires-dist = [
+    "numpy",
+    "attrs",
+    "cffi",
+    "findlibs",
+    "eccodeslib; platform_system != 'Windows'",
+]

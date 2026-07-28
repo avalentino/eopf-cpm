@@ -73,7 +73,7 @@ def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
         for k, v in struct.items():
             if k == "@count":
                 continue
-            elif k[-5:] == "_list":
+            if k[-5:] == "_list":
                 try:
                     fixed[k] = fix_lists(struct[k][k[:-5]])
                 except Exception:
@@ -248,16 +248,81 @@ def sanitize_quality_range_coord(
     )
 
 
+def prepare_noise_azimuth_subvars(var: DataArray) -> Any:
+    fl = var.values.tolist()
+    return fl[0] if isinstance(fl, list) else fl
+
+
 def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var: str) -> None:
     """Split noise azimuth lookup tables into per-swath nodes."""
     noise_azimuth = noise_azimuth_node.ds.compute()
-    for s in range(noise_azimuth.swath.size):
-        line_indexes = noise_azimuth.isel(swath=s).coords["line"].values.tolist()
-        azimuth_time = product.measurements[var].azimuth_time.isel(azimuth_time=line_indexes)
-        noise_azimuth.isel(swath=s).line.values[:] = azimuth_time.values[:]
-    noise_azimuth = noise_azimuth.rename({"line": "azimuth_time"})
-    noise_azimuth = noise_azimuth.assign_coords(azimuth_time=noise_azimuth.azimuth_time.astype("datetime64[ns]"))
-    product["quality/noise_azimuth"] = DataTree(noise_azimuth)
+    swaths = list(set(noise_azimuth.swath.values.tolist()))
+    swaths.sort()
+    azimuth_sub_sizes: List[Any] = []
+    for sw in swaths:
+        noise_azimuth_swath = noise_azimuth.sel(swath=sw)
+        if noise_azimuth_swath.swath.size > 1:
+            azimuth_sub_sizes.append(
+                sum(
+                    [
+                        noise_azimuth_swath.line.isel(swath=isw)
+                        .where(noise_azimuth_swath.line.isel(swath=isw) >= 0, drop=True)
+                        .size
+                        for isw in range(noise_azimuth_swath.swath.size)
+                    ],
+                ),
+            )
+        else:
+            azimuth_sub_sizes.append(noise_azimuth_swath.line.where(noise_azimuth_swath.line >= 0, drop=True).size)
+    max_length_azimuth = max(azimuth_sub_sizes)
+    noise_azimuth_lut = np.full((max_length_azimuth, len(swaths)), np.nan)
+    first_azimuth_line = np.full(len(swaths), np.nan)
+    last_azimuth_line = np.full(len(swaths), np.nan)
+    first_range_sample = np.full(len(swaths), np.nan)
+    last_range_sample = np.full(len(swaths), np.nan)
+    for n, sw in enumerate(swaths):
+        noise_azimuth_swath = noise_azimuth.sel(swath=sw)
+        lines: List[Any] = []
+        lut_index = 0
+        for isw in range(noise_azimuth_swath.swath.size):
+            if noise_azimuth_swath.swath.size > 1:
+                sel = noise_azimuth_swath.isel(swath=isw)
+            else:
+                sel = noise_azimuth_swath
+            sel_drop = sel.where(sel.line >= 0, drop=True)
+            lines.extend(sel_drop.line.values)
+            lut = sel_drop["noise_azimuth_lut"].values
+            noise_azimuth_lut[lut_index : lut_index + lut.size, n] = lut
+            lut_index += lut.size
+
+        azimuth_time = np.full(max_length_azimuth, np.nan)
+        first_azimuth_line[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["first_azimuth_line"])
+        last_azimuth_line[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["last_azimuth_line"])
+        first_range_sample[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["first_range_sample"])
+        last_range_sample[n] = prepare_noise_azimuth_subvars(noise_azimuth_swath["last_range_sample"])
+        azimuth_time[: len(lines)] = product.measurements[var].azimuth_time.isel(azimuth_time=lines)
+        azimuth_time[len(lines) :] = [azimuth_time[len(lines) - 1]] * (max_length_azimuth - len(lines))
+        noise_lut = {
+            "noise_azimuth_lut": (
+                ["azimuth_time", "swath"],
+                noise_azimuth_lut,
+                noise_azimuth["noise_azimuth_lut"].attrs,
+            ),
+        }
+        dims = ["swath"]
+        data_vars = {
+            "first_azimuth_line": (dims, first_azimuth_line, noise_azimuth["first_azimuth_line"].attrs),
+            "last_azimuth_line": (dims, last_azimuth_line, noise_azimuth["last_azimuth_line"].attrs),
+            "first_range_sample": (dims, first_range_sample, noise_azimuth["first_range_sample"].attrs),
+            "last_range_sample": (dims, last_range_sample, noise_azimuth["last_range_sample"].attrs),
+        }
+    noise_da = xr.Dataset(
+        data_vars=noise_lut,
+        coords={"azimuth_time": ("azimuth_time", azimuth_time.astype("datetime64[ns]")), "swath": ("swath", swaths)},
+        attrs=noise_azimuth.attrs,
+    )
+    vars = xr.Dataset(data_vars=data_vars, coords={"swath": ("swath", swaths)}, attrs=noise_azimuth.attrs)
+    product.quality["noise_azimuth"] = xr.merge([noise_da, vars])
 
 
 def compute_gcp_azimuth_time(azimuth_time: Any, line: int) -> np.datetime64:

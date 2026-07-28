@@ -272,6 +272,10 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
             azimuth_sub_sizes.append(noise_azimuth_swath.line.where(noise_azimuth_swath.line >= 0, drop=True).size)
     max_length_azimuth = max(azimuth_sub_sizes)
     noise_azimuth_lut = np.full((max_length_azimuth, len(swaths)), np.nan)
+    first_azimuth_line = np.full(len(swaths), np.nan)
+    last_azimuth_line = np.full(len(swaths), np.nan)
+    first_range_sample = np.full(len(swaths), np.nan)
+    last_range_sample = np.full(len(swaths), np.nan)
     for n, sw in enumerate(swaths):
         noise_azimuth_swath = noise_azimuth.sel(swath=sw)
         lines: List[Any] = []
@@ -287,21 +291,15 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
             noise_azimuth_lut[lut_index : lut_index + lut.size, n] = lut
             lut_index += lut.size
 
-        if n < len(swaths) - 1:
-            continue
         azimuth_time = np.full(max_length_azimuth, np.nan)
-        first_azimuth_line = np.full(max_length_subswath, np.nan)
-        fl = noise_azimuth_swath["first_azimuth_line"].values
-        first_azimuth_line[: fl.size] = fl
-        last_azimuth_line = np.full(max_length_subswath, np.nan)
-        ll = noise_azimuth_swath["last_azimuth_line"].values
-        last_azimuth_line[: ll.size] = ll
-        first_range_sample = np.full(max_length_subswath, np.nan)
-        fs = noise_azimuth_swath["first_range_sample"].values
-        first_range_sample[: fs.size] = fs
-        last_range_sample = np.full(max_length_subswath, np.nan)
-        ls = noise_azimuth_swath["last_range_sample"].values
-        last_range_sample[: ls.size] = ls
+        fl = noise_azimuth_swath["first_azimuth_line"].values.tolist()
+        first_azimuth_line[n] = fl[0] if isinstance(fl, list) else fl
+        ll = noise_azimuth_swath["last_azimuth_line"].values.tolist()
+        last_azimuth_line[n] = ll[-1] if isinstance(ll, list) else ll
+        fr = noise_azimuth_swath["first_range_sample"].values.tolist()
+        first_range_sample[n] = fr[0] if isinstance(fr, list) else fr
+        lr = noise_azimuth_swath["last_range_sample"].values.tolist()
+        last_range_sample[n] = lr[-1] if isinstance(lr, list) else lr
         azimuth_time[: len(lines)] = product.measurements[var].azimuth_time.isel(azimuth_time=lines)
         azimuth_time[len(lines) :] = [azimuth_time[len(lines) - 1]] * (max_length_azimuth - len(lines))
         noise_lut = {

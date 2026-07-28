@@ -253,7 +253,6 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
     noise_azimuth = noise_azimuth_node.ds.compute()
     swaths = list(set(noise_azimuth.swath.values.tolist()))
     swaths.sort()
-    max_length_subswath = max([noise_azimuth.swath.sel(swath=sw).size for sw in swaths])
     azimuth_sub_sizes: List[Any] = []
     for sw in swaths:
         noise_azimuth_swath = noise_azimuth.sel(swath=sw)

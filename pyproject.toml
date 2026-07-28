@@ -25,7 +25,7 @@ dependencies = [
     "deepdiff >=8.6.1", # deps-sec
     "msgpack >=1.2.1", # deps-sec GHSA-6v7p-g79w-8964
     "setuptools >=78.1.1",
-    "dotenv",
+    "python-dotenv",
     "pydantic >=2, <3",
     "Jinja2 >=3",
     "beautifulsoup4 >=4",
@@ -42,7 +42,6 @@ dependencies = [
     "lxml >=6",
     "cfgrib >= 0.9.15.1",
     "eccodes>=2.43.0",
-    "eccodeslib; platform_system != 'Windows'",
     "rioxarray >=0.22",
     "rasterio >=1.4.3",
     "h5py >=3",
@@ -237,3 +236,13 @@ markers = [
 report_level = "ERROR"
 ignore_messages = "\\.*Unknown directive type\\.*" #jupyter-execute, automodule, spelling:word-list
 ignore_substitutions = ["version", "python_supported_version", "python_tested_version", "pip_supported_version"]
+
+[[tool.uv.dependency-metadata]]
+name = "eccodes"
+requires-dist = [
+    "numpy",
+    "attrs",
+    "cffi",
+    "findlibs",
+    "eccodeslib; platform_system != 'Windows'",
+]
